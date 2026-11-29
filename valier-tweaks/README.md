@@ -6,6 +6,42 @@ Gameplay additions for the Valier server. **Since 2.0.0 it is needed on the serv
 The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar
 (the same jar, named `valiertweaks.jar`; keep only one Valier Tweaks jar in `mods`).
 
+## 2.4.1: the Valier Logistics quest line (server side; 2.4.0 players can still join)
+
+A new BetterQuesting tab, **Valier Logistics**, right after GTNH's "Handle Logistics with Pipes". It has 36 quests that
+teach Valier pipes, Valier Barrels and the Barrel Controller, and the Valier Grid, by GregTech tier:
+
+- **Start:** "Valier Logistics", open from the beginning.
+- **Pipes (Steam on):** Basic pipes, the six face modes, keeping a machine stocked with a Request face, the Allow, Deny
+  and Void lists, priority and spread, fluid pipes and the Valier Configurator. Then Advanced (LV), Elite and Wireless
+  with tags (MV), Superior (HV) and Ultimate (EV).
+- **Barrels (from the start):** the barrel and its clicks, lock, keep and void, linked barrels on channels, the Barrel
+  Controller, and controllers with pipes and AE2. Then Barrel Upgrades LV to LuV, each at its tier.
+- **The Valier Grid (LV on):** Plug and Point, networks, Points on GregTech cables, Grid Cells, the Grid Controller
+  (MV), and Plugs or Points MV to UV.
+
+**Barrel Upgrades without circuits:** each tier is now 4 of its plates in the corners, 3 pistons, a chest in the middle
+and a rod of the same metal, with no circuits and no tools (the assembler: 2 plates, 2 pistons, the chest and the
+rod). That follows GTNH's own Storage Drawers upgrades, which take no circuits either (4 plates, a rod, a plate in the
+middle and 3 Upgrade Templates), a little dearer because the metals are GregTech's tier metals (steel at LV up to
+chrome at LuV) and each tier holds 8 times more. Players on 2.4.0 can still join, but their NEI shows the old recipe
+until they update.
+
+Each age's first quest needs GTNH's milestone quest for that tier. Rewards are GTNH's own loot bags and coins for the
+tier. Crafting and retrieval tasks never take your items.
+
+**How it gets there:** the mod adds the tab to the server's live quest database by itself, when BetterQuesting loads
+it (server start) and after `/bq_admin default load` (as after a pack update), only when it is missing or out of date.
+- It only adds or updates its own quests (fixed ids) and keeps everyone's progress, even through a pack update.
+- It backs up the whole quest database first, to `World/betterquesting/backup/valiertweaks-<time>/` (the newest 10 are
+  kept).
+- It never touches GTNH's DefaultQuests files.
+- `questsAutoInstall` (category `quests`, on) turns it off.
+- `/valiertweaks quests` (ops) shows the last run; `quests check` counts what it would do; `quests install` runs it.
+
+The quests are written in `quests/make_specs.py`, then `tools/build_quests.py` (from Valier Magic's) checks them against
+GTNH's own quests and writes `assets/valiertweaks/quests/bundle.json`.
+
 ## 2.4.0: the Valier Barrel Controller (every player needs 2.4.0)
 
 A new block, so every player needs Valier Tweaks 2.4.0 (a 2.3 jar can't join a 2.4 server).
@@ -579,7 +615,7 @@ conveyors, pumps, emitters, sensors, hulls) stay one each.
 | Valier Configurator | Basic item pipe, Basic fluid pipe, redstone, paper | ×2 from the same |
 | XP Crafter | 3 tanks, 2 LV pumps, LV conveyor, LV robot arm, crafting table, LV circuit | 1 tank, 1 pump, the rest |
 | Basic barrel | 4 wood slabs, 4 planks, chest | 2 slabs, 2 planks, chest |
-| Barrel Upgrade | 4 plates, 2 circuits, chest (LV) or conveyor, hammer, wrench | 2 plates, 1 circuit, chest or conveyor |
+| Barrel Upgrade (2.4.1) | 4 plates of its tier, 3 pistons, a chest, a rod of its tier's metal (no circuits, no tools) | 2 plates, 2 pistons, the chest, the rod |
 | Barrel Controller (2.4.0) | 5 stone, 2 comparators, Basic barrel, diamond | 2 stone, 1 comparator, the barrel, the diamond |
 | Satchel / Flask (LV) | 4 steel plates, 2 LV circuits, LV conveyor/pump, chest/large steel fluid cell, hammer | 2 plates, 1 circuit, the rest |
 | Satchel / Flask Upgrade | 4 plates, 2 circuits, conveyor/pump, hammer, wrench | 2 plates, 1 circuit, conveyor/pump |
@@ -986,6 +1022,7 @@ still shows the small piles. The arc furnace (nuggets) is unchanged.
 | `barrels` / `barrelStacks` | `64, 512, 4096, 32768, 262144, 2097152, 16777216` | Stacks of its item a barrel of each tier holds (Basic, LV to LuV). (2.3.0) |
 | `barrels` / `barrelControllerMax` | `2048` | Barrels one Barrel Controller reaches at most. (2.4.0) |
 | `barrels` / `barrelControllerRange` | `64` | How far (blocks, along each axis) a Barrel Controller reaches barrels. (2.4.0) |
+| `quests` / `questsAutoInstall` | `true` | Add the Valier Logistics quest tab to BetterQuesting by itself at server start and after `/bq_admin default load`, when missing or out of date (its own quests only, progress kept, backup first). (2.4.1) |
 | `satchels` / `satchelSlots` | `9, 18, 27, 36, 45, 54, 54` | Slots of each Satchel tier (LV to LuV, Creative), 1 to 54. |
 | `satchelPerSlot` | `1024, 4096, 16384, 65536, 262144, 2147483647, …` | Items one Satchel slot holds, per tier. |
 | `flaskTanks` | `9, 9, 18, 18, 27, 27, 27` | Tanks of each Flask tier. |

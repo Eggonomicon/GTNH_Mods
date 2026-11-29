@@ -173,6 +173,7 @@ public class ValierTweaks {
             .bus()
             .register(new EndlessWand()); // endless wands: topping up (server ticks), handing over (logins)
         proxy.preInit(event);
+        if (Loader.isModLoaded("betterquesting")) com.valier.tweaks.quests.QuestAutoInstall.register(); // 2.4.1: the quest line
         if (Loader.isModLoaded("Railcraft")) {
             RailcraftBoilers boilers = RailcraftBoilers.make();
             if (boilers != null) MinecraftForge.EVENT_BUS.register(boilers); // explosions

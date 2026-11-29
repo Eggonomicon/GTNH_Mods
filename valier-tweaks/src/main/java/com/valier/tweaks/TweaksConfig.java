@@ -50,6 +50,7 @@ public final class TweaksConfig {
     public static int[] barrelStacks = com.valier.tweaks.storage.BarrelTier.STACKS.clone();
     public static int barrelControllerMax = 2048;
     public static int barrelControllerRange = 64;
+    public static boolean questsAutoInstall = true;
     public static int[] satchelSlots = com.valier.tweaks.storage.SatchelTier.SLOTS.clone();
     public static int[] satchelPerSlot = com.valier.tweaks.storage.SatchelTier.PER_SLOT.clone();
     public static int[] flaskTanks = com.valier.tweaks.storage.SatchelTier.TANKS.clone();
@@ -325,6 +326,12 @@ public final class TweaksConfig {
             + "reaches at most (barrels touching it, or touching one that does).");
         barrelControllerRange = c.getInt("barrelControllerRange", cat, 64, 1, 512, "How far (blocks, along each axis) a "
             + "Barrel Controller reaches barrels from itself.");
+        cat = "quests";
+        c.setCategoryComment(cat, "The Valier Logistics quest line (BetterQuesting): Valier pipes, barrels and the Valier Grid.");
+        questsAutoInstall = c.getBoolean("questsAutoInstall", cat, true, "Add the Valier Logistics quest line to "
+            + "BetterQuesting's quest database by itself at server start and after /bq_admin default load (a pack update), "
+            + "when it is missing or out of date. It only adds or updates its own quests, keeps everyone's progress, and "
+            + "backs up the quest database first (world/betterquesting/backup/valiertweaks-*).");
         cat = "satchels";
         c.setCategoryComment(cat, "Valier Satchels (items) and Flasks (fluids). Seven tiers each: LV, MV, HV, EV, IV, LuV, "
             + "Creative (Creative is endless whatever these say). Slots and tanks: 1 to 54.");

@@ -1,0 +1,1704 @@
+{
+  "line": "valierlogistics",
+  "quests": [
+    {
+      "key": "logistics.intro",
+      "name": "§c§lValier Logistics",
+      "desc": "§eGoal:§r Learn what Valier's own logistics blocks do. They are made for this server.\n\n1. §6Valier Pipes§r move items and fluids straight from block to block. Nothing travels inside them and idle pipes cost the server nothing, so build as many as you like.\n2. §6Valier Barrels§r hold lots of one item. Barrels on one channel share their contents anywhere in the world, and a §6Barrel Controller§r sorts whatever goes in into the right barrel.\n3. The §6Valier Grid§r sends EU (and RF) wirelessly, LV to UV, and never overvolts a GregTech machine.\n\nEverything here has a crafting-table recipe and a cheaper assembler recipe. NEI shows both. WAILA shows what every pipe face, barrel and Grid block is doing.",
+      "icon": {
+        "id": "valiertweaks:item_pipe",
+        "damage": 0
+      },
+      "x": 0,
+      "y": 144,
+      "main": true,
+      "requires": [],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.pipes",
+      "name": "§c§lValier Pipes",
+      "desc": "§eGoal:§r Craft 8 §6Basic Item Pipes§r.\n\n1. Recipe: 6 bronze plates, 2 glass panes and a hopper make 8 (the assembler needs half the plates and panes).\n2. A pipe joins other Valier pipes of its kind (any tier) and every block beside it that has an inventory.\n3. Where a pipe touches a block, a coloured plate shows that §6face's§r mode. New faces are green: Provide.\n4. A wrench: sneak-right-click an arm to close that side, or the pipe's centre to pick the pipe up. Pickaxes break pipes too.\n\n[note]Pipes never join a block in someone else's claim.[/note]",
+      "icon": {
+        "id": "valiertweaks:item_pipe",
+        "damage": 0
+      },
+      "x": 48,
+      "y": 48,
+      "main": true,
+      "requires": [
+        "logistics.intro",
+        "gtnh:44"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:item_pipe",
+              "damage": 0,
+              "count": 8
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.pipes.faces",
+      "name": "§c§lFaces and Modes",
+      "desc": "§eGoal:§r Learn the six face modes.\n\nRight-click a pipe's arm where it touches a block to open that face's menu. Sneak-right-click it with an empty hand to cycle the mode instead.\n\n§aProvide§r (green): passive. Request faces may take from this block.\n§9Push§r (blue): passive. Pulling faces put things into this block.\n§6Pull§r (orange): takes things out of this block every interval and sends them to Push faces, then to Request faces that are short.\n§3Push/Pull§r (teal): both at once, a buffer.\n§5Request§r (purple): keeps what its Allow list names stocked in this block.\n§7Off§r (grey): leaves the block alone.\n\nNothing moves until some face pulls or requests. Try it: a chest of cobblestone on a Pull face and a second chest on a Push face.\n\n[note]WAILA on an arm shows its mode, tag and lists, what it moved in the last minute, and anything it is holding back. On the centre it shows what flows through the network.[/note]",
+      "icon": {
+        "id": "valiertweaks:item_pipe",
+        "damage": 0
+      },
+      "x": 96,
+      "y": 48,
+      "requires": [
+        "logistics.pipes"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.pipes.fluid",
+      "name": "§c§lFluid Pipes",
+      "desc": "§eGoal:§r Craft a §6Basic Fluid Pipe§r.\n\n1. Recipe: like the item pipe, with a bucket instead of the hopper.\n2. Fluid pipes join tanks and machines with tanks. Faces, lists, tags and priorities work as on item pipes, with amounts in mB.\n3. To name a fluid in a list, click the slot with a bucket or cell holding it, or drag the fluid from NEI.\n4. A Basic fluid pipe moves 1,000 L a second for each pulling face. Higher tiers move much more.",
+      "icon": {
+        "id": "valiertweaks:fluid_pipe",
+        "damage": 0
+      },
+      "x": 96,
+      "y": 96,
+      "requires": [
+        "logistics.pipes"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:fluid_pipe",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.pipes.request",
+      "name": "§c§lKeep a Machine Stocked",
+      "desc": "§eGoal:§r Feed a machine from a chest with a Request face.\n\n1. Pipe a chest and a machine together. Leave the chest's face on §aProvide§r (no setup).\n2. Set the machine's face to §5Request§r. Open its menu and put what it needs on the §6Allow§r list, for example iron dust.\n3. An item's amount is how much to keep stocked (click with a stack, or use the mouse wheel on the slot). With no amount, it keeps a stack (fluids: 1,000 mB).\n4. The face takes only what is missing, from any Provide face on the network.\n\n[note]Items dragged from NEI work in every list, so you don't need to own the item.[/note]",
+      "icon": {
+        "id": "valiertweaks:item_pipe",
+        "damage": 1
+      },
+      "x": 144,
+      "y": 48,
+      "requires": [
+        "logistics.pipes.faces"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.pipes.filters",
+      "name": "§c§lAllow, Deny and Void",
+      "desc": "§eGoal:§r Learn the three filter lists on every face.\n\nThe tabs over the filter pick a list. All three work at once:\n§6Allow§r: only what it names passes. Its amounts are how much to keep in this block.\n§6Deny§r: what it names is never moved or destroyed by this face. It wins over the other two.\n§6Void§r: on a Pull face, what it names is destroyed in the block. An amount means \"keep this many\", so \"Cobblestone, 1,000\" destroys only the cobblestone over 1,000. On a Push face, what doesn't fit is destroyed, which makes overflow trash.\n\nEach list can match the items, their whole mod, or what the block already holds. It can also match damage (same, any, damaged or undamaged, worn 25/50/75%), NBT (same or any) and the ore dictionary. The snapshot button copies the block's items into the list.",
+      "icon": {
+        "id": "valiertweaks:item_pipe",
+        "damage": 2
+      },
+      "x": 144,
+      "y": 96,
+      "requires": [
+        "logistics.pipes.faces"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.pipes.priority",
+      "name": "§c§lPriority and Spread",
+      "desc": "§eGoal:§r Decide where things go first.\n\n1. §6Priority§r (in the face menu): destinations always fill highest first. A lower priority only gets what the higher ones can't take.\n2. The order is Push faces, then Request faces that are short, then Provide faces with §6Overflow§r on (a barrel as the network's buffer).\n3. §6Spread§r, on the pulling face, decides how equal priorities share: §6In order§r (the first fills first), §6Round robin§r (the default, one transfer each) or §6Even split§r (64 into three chests is 22, 21, 21).\n4. §6Redstone§r: a face can work always, only with a signal, or only without one.",
+      "icon": {
+        "id": "valiertweaks:item_pipe",
+        "damage": 2
+      },
+      "x": 144,
+      "y": 144,
+      "requires": [
+        "logistics.pipes.filters"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.pipes.configurator",
+      "name": "§c§lValier Configurator",
+      "desc": "§eGoal:§r Craft a §6Valier Configurator§r to copy face settings.\n\n1. Recipe (shapeless): a Basic item pipe, a Basic fluid pipe, redstone and paper.\n2. Sneak-right-click a pipe's arm to copy that face: its mode, amount, interval, priority, redstone, tag, overflow, spread and all three lists.\n3. Right-click another face on the same kind of pipe to paste. It also copies and pastes Valier Grid block settings.\n4. Sneak-right-click the air to clear it. Its tooltip shows what it holds.",
+      "icon": {
+        "id": "valiertweaks:pipe_configurator",
+        "damage": 0
+      },
+      "x": 48,
+      "y": 96,
+      "requires": [
+        "logistics.pipes.fluid"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:pipe_configurator",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.pipes.advanced",
+      "name": "§2§lAdvanced Pipes",
+      "desc": "§eGoal:§r Make an §6Advanced§r item or fluid pipe.\n\n1. 8 Basic pipes around an LV conveyor (item) or LV pump (fluid) make 8.\n2. Advanced pipes move 32 items or 4,000 mB every half second: 64 items or 8,000 L a second for each pulling face.\n3. Tiers mix freely on one network. Each face works at its own pipe's speed, so upgrade only where it's needed.\n\n[note]Faster tiers move bigger batches at the same interval rather than running more often, so they cost the server about the same.[/note]",
+      "icon": {
+        "id": "valiertweaks:item_pipe",
+        "damage": 1
+      },
+      "x": 216,
+      "y": 48,
+      "requires": [
+        "logistics.pipes.request",
+        "gtnh:88"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:item_pipe",
+              "damage": 1
+            },
+            {
+              "id": "valiertweaks:fluid_pipe",
+              "damage": 1
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.pipes.elite",
+      "name": "§6§lElite Pipes",
+      "desc": "§eGoal:§r Make an §6Elite§r item or fluid pipe.\n\n1. 8 Advanced pipes around an MV conveyor or MV pump make 8.\n2. 64 items or 16,000 mB every 5 ticks: 256 items or 64,000 L a second for each pulling face.",
+      "icon": {
+        "id": "valiertweaks:item_pipe",
+        "damage": 2
+      },
+      "x": 336,
+      "y": 48,
+      "requires": [
+        "logistics.pipes.advanced",
+        "gtnh:1148"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:item_pipe",
+              "damage": 2
+            },
+            {
+              "id": "valiertweaks:fluid_pipe",
+              "damage": 2
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 5
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.pipes.wireless",
+      "name": "§6§lWireless Pipes and Tags",
+      "desc": "§eGoal:§r Make a §6Wireless§r item or fluid pipe.\n\n1. Recipe: an Elite pipe, an ender pearl, an MV emitter and an MV sensor.\n2. §6Tags§r: a face only trades with faces that carry the same tag (no tag matches no tag). On ordinary pipes that makes channels within one network.\n3. On Wireless pipes, a tag is a link. A tagged face trades with every Wireless face with the same tag, anywhere, in any dimension, while both chunks are loaded. \"001 in, 001 out\".\n4. A Wireless pipe joined into other pipes counts for the whole network, so every tagged face on that network links too.\n5. Tags are private to your ServerUtilities team (or to you alone without one).",
+      "icon": {
+        "id": "valiertweaks:item_pipe",
+        "damage": 3
+      },
+      "x": 336,
+      "y": 96,
+      "requires": [
+        "logistics.pipes.elite"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:item_pipe",
+              "damage": 3
+            },
+            {
+              "id": "valiertweaks:fluid_pipe",
+              "damage": 3
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 5
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.pipes.superior",
+      "name": "§5§lSuperior Pipes",
+      "desc": "§eGoal:§r Make a §6Superior§r item or fluid pipe.\n\n1. 8 Elite pipes around an HV conveyor or HV pump make 8.\n2. 160 items or 40,000 mB every 5 ticks: 640 items or 160,000 L a second for each pulling face.",
+      "icon": {
+        "id": "valiertweaks:item_pipe",
+        "damage": 4
+      },
+      "x": 456,
+      "y": 48,
+      "requires": [
+        "logistics.pipes.elite",
+        "gtnh:160"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:item_pipe",
+              "damage": 4
+            },
+            {
+              "id": "valiertweaks:fluid_pipe",
+              "damage": 4
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.pipes.ultimate",
+      "name": "§8§lUltimate Pipes",
+      "desc": "§eGoal:§r Make an §6Ultimate§r item or fluid pipe.\n\n1. 8 Superior pipes around an EV conveyor or EV pump make 8.\n2. 320 items or 160,000 mB every 5 ticks: 1,280 items or 640,000 L a second for each pulling face. That is more than a Huge Dark Steel GregTech pipe.",
+      "icon": {
+        "id": "valiertweaks:item_pipe",
+        "damage": 5
+      },
+      "x": 528,
+      "y": 48,
+      "requires": [
+        "logistics.pipes.superior",
+        "gtnh:176"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:item_pipe",
+              "damage": 5
+            },
+            {
+              "id": "valiertweaks:fluid_pipe",
+              "damage": 5
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 7
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.barrels",
+      "name": "§c§lValier Barrels",
+      "desc": "§eGoal:§r Craft a §6Valier Barrel§r.\n\n1. Recipe: 4 wood slabs, 4 planks and a chest. It holds 64 stacks of one item and shows the item and its count on the front.\n2. Right-click puts the held stack in. A quick second right-click puts in every matching item you carry.\n3. Left-click takes a stack. Sneak + left-click takes one.\n4. Hoppers, pipes and conveyors put items in and take them out. Comparators read how full it is.\n5. A wrench (sneaking) picks it up with everything in it. Broken any other way, it still drops as an item holding it all.",
+      "icon": {
+        "id": "valiertweaks:barrel",
+        "damage": 0
+      },
+      "x": 48,
+      "y": 192,
+      "main": true,
+      "requires": [
+        "logistics.intro"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:barrel",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.barrels.settings",
+      "name": "§c§lLock, Keep and Void",
+      "desc": "§eGoal:§r Learn a barrel's settings.\n\nSneak + right-click a barrel with an empty hand for its menu:\n§6Lock§r: it keeps its item even at 0, so nothing else takes its place.\n§6Void overflow§r: when full, it still takes its item and destroys it. Use it as a cobblestone sink.\n§6Ore dictionary§r: items that share an ore name with its item go in as its item.\n§6Keep§r: hoppers, pipes and the like leave this many behind.\n§6Channel§r: see Linked Barrels.",
+      "icon": {
+        "id": "valiertweaks:barrel",
+        "damage": 0
+      },
+      "x": 96,
+      "y": 192,
+      "requires": [
+        "logistics.barrels"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.barrels.linked",
+      "name": "§c§lLinked Barrels",
+      "desc": "§eGoal:§r Link barrels on a channel.\n\n1. In the barrel menu, type a channel name (or click one of your team's) and press Link.\n2. Every barrel on a channel shares one store, anywhere, in any dimension, loaded or not. Take one item out of any of them and it is gone from all of them.\n3. A channel holds the sum of its barrels' capacities.\n4. A barrel that already holds something can join only an empty channel or one with the same item.\n5. A barrel that leaves (Unlink, broken or picked up) takes away what the rest can't hold, so nothing is lost. Placed again, it rejoins its channel.\n6. Channels belong to your team (or to you alone).\n\n[note]A Valier Satchel can send items you pick up home to a barrel channel.[/note]",
+      "icon": {
+        "id": "valiertweaks:barrel",
+        "damage": 1
+      },
+      "x": 144,
+      "y": 192,
+      "requires": [
+        "logistics.barrels.settings"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.barrels.controller",
+      "name": "§c§lBarrel Controller",
+      "desc": "§eGoal:§r Craft a §6Valier Barrel Controller§r.\n\n1. Recipe: 5 stone, 2 comparators, a Basic barrel in the middle and a diamond.\n2. It reaches every barrel touching it, and every barrel touching those, in a chain (up to 2,048 barrels within 64 blocks).\n3. Whatever goes in goes to the barrel holding that item. Enchanted books go by their enchantment. An item no barrel holds is refused and stays where it came from, unless you turn on §6Fill empty barrels§r in its menu.\n4. Right-click with an item puts the stack in. A quick second right-click puts in everything you carry that a barrel already holds. An empty hand opens the menu.",
+      "icon": {
+        "id": "valiertweaks:barrel_controller",
+        "damage": 0
+      },
+      "x": 96,
+      "y": 240,
+      "requires": [
+        "logistics.barrels"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:barrel_controller",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.barrels.automation",
+      "name": "§c§lControllers, Pipes and AE2",
+      "desc": "§eGoal:§r Run a barrel wall from pipes or AE2.\n\n1. A pipe face on the controller works on every barrel behind it.\n2. §aProvide§r on the controller, §5Request§r on a machine: the machine asking for 32 charcoal gets charcoal from whichever barrel holds it, never coal. Wireless pipes work too.\n3. §6Pull§r with items on its Allow list takes those items. A Pull with no list takes everything.\n4. §9Push§r into the controller: each item goes to its barrel.\n5. §6AE2§r: one storage bus on the controller sees every barrel's whole count, and fills and empties them.\n\n[note]The controller never ticks. It looks for its barrels again only after a barrel near it changes.[/note]",
+      "icon": {
+        "id": "valiertweaks:barrel_controller",
+        "damage": 0
+      },
+      "x": 144,
+      "y": 240,
+      "requires": [
+        "logistics.barrels.controller",
+        {
+          "key": "logistics.pipes.request",
+          "type": "hidden"
+        }
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.barrels.lv",
+      "name": "§2§lLV Barrels",
+      "desc": "§eGoal:§r Make a §6Barrel Upgrade (LV)§r.\n\n1. Recipe: 4 steel plates in the corners, 3 pistons, a chest in the middle and a steel rod. No circuits and no tools. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it. The barrel becomes an LV barrel holding 512 stacks and keeps everything in it.\n3. Each tier holds 8 times more than the one before, up to LuV. Upgrade linked barrels one at a time; the channel grows with each.\n",
+      "icon": {
+        "id": "valiertweaks:barrel_upgrade",
+        "damage": 1
+      },
+      "x": 216,
+      "y": 192,
+      "requires": [
+        "logistics.barrels.linked",
+        "gtnh:88"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:barrel_upgrade",
+              "damage": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.barrels.mv",
+      "name": "§6§lMV Barrels",
+      "desc": "§eGoal:§r Make a §6Barrel Upgrade (MV)§r.\n\n1. Recipe: 4 aluminium plates in the corners, 3 pistons, a chest in the middle and a aluminium rod. No circuits and no tools. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it. The barrel becomes an MV barrel holding 4,096 stacks and keeps everything in it.\n",
+      "icon": {
+        "id": "valiertweaks:barrel_upgrade",
+        "damage": 2
+      },
+      "x": 336,
+      "y": 192,
+      "requires": [
+        "logistics.barrels.lv",
+        "gtnh:1148"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:barrel_upgrade",
+              "damage": 2
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 5
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.barrels.hv",
+      "name": "§5§lHV Barrels",
+      "desc": "§eGoal:§r Make a §6Barrel Upgrade (HV)§r.\n\n1. Recipe: 4 stainless steel plates in the corners, 3 pistons, a chest in the middle and a stainless steel rod. No circuits and no tools. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it. The barrel becomes an HV barrel holding 32,768 stacks and keeps everything in it.\n",
+      "icon": {
+        "id": "valiertweaks:barrel_upgrade",
+        "damage": 3
+      },
+      "x": 456,
+      "y": 192,
+      "requires": [
+        "logistics.barrels.mv",
+        "gtnh:160"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:barrel_upgrade",
+              "damage": 3
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.barrels.ev",
+      "name": "§8§lEV Barrels",
+      "desc": "§eGoal:§r Make a §6Barrel Upgrade (EV)§r.\n\n1. Recipe: 4 titanium plates in the corners, 3 pistons, a chest in the middle and a titanium rod. No circuits and no tools. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it. The barrel becomes an EV barrel holding 262,144 stacks and keeps everything in it.\n",
+      "icon": {
+        "id": "valiertweaks:barrel_upgrade",
+        "damage": 4
+      },
+      "x": 528,
+      "y": 192,
+      "requires": [
+        "logistics.barrels.hv",
+        "gtnh:176"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:barrel_upgrade",
+              "damage": 4
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 7
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.barrels.iv",
+      "name": "§9§lIV Barrels",
+      "desc": "§eGoal:§r Make a §6Barrel Upgrade (IV)§r.\n\n1. Recipe: 4 tungstensteel plates in the corners, 3 pistons, a chest in the middle and a tungstensteel rod. No circuits and no tools. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it. The barrel becomes an IV barrel holding 2,097,152 stacks and keeps everything in it.\n",
+      "icon": {
+        "id": "valiertweaks:barrel_upgrade",
+        "damage": 5
+      },
+      "x": 600,
+      "y": 192,
+      "requires": [
+        "logistics.barrels.ev",
+        "gtnh:213"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:barrel_upgrade",
+              "damage": 5
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 8
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardII",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.barrels.luv",
+      "name": "§d§lLuV Barrels",
+      "desc": "§eGoal:§r Make a §6Barrel Upgrade (LuV)§r.\n\n1. Recipe: 4 chrome plates in the corners, 3 pistons, a chest in the middle and a chrome rod. No circuits and no tools. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it. The barrel becomes an LuV barrel holding 16,777,216 stacks and keeps everything in it.\n",
+      "icon": {
+        "id": "valiertweaks:barrel_upgrade",
+        "damage": 6
+      },
+      "x": 672,
+      "y": 192,
+      "requires": [
+        "logistics.barrels.iv",
+        "gtnh:1493"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:barrel_upgrade",
+              "damage": 6
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.grid",
+      "name": "§2§lThe Valier Grid",
+      "desc": "§eGoal:§r Craft an LV §6Grid Plug§r and an LV §6Grid Point§r.\n\n1. Plug: LV hull, LV emitter, 2 LV circuits and 2 LV cables. Point: the same with an LV sensor.\n2. Put a §6Plug§r next to a generator or a cable. Power goes in: EU from GregTech up to its tier's voltage (more is refused and nothing explodes), IC2 EU, and RF.\n3. Put a §6Point§r next to a machine. Power comes out: GregTech machines get EU at §6their own input voltage§r, so nothing explodes. RF machines get RF.\n4. Give both blocks the same §6network§r name in their menu. They share power anywhere, in any dimension, while their chunks are loaded.",
+      "icon": {
+        "id": "valiertweaks:grid_plug",
+        "damage": 0
+      },
+      "x": 216,
+      "y": 336,
+      "main": true,
+      "requires": [
+        "logistics.intro",
+        "gtnh:88"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:grid_plug",
+              "damage": 0
+            },
+            {
+              "id": "valiertweaks:grid_point",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.grid.networks",
+      "name": "§2§lNetworks",
+      "desc": "§eGoal:§r Learn how a Grid network shares power.\n\n1. A network is a name in your team, chosen in any block's menu. Its colour shows as a ring of light on its blocks. You can pick one of the 16 dye colours in the menu.\n2. Points fill by §6priority§r (Surge goes before all). Equal points share by what they want.\n3. What plugs give and no point takes charges the cells. Points draw on cells when plugs don't give enough.\n4. Each block has a §6limit§r (EU a tick) and a §6redstone§r setting.\n5. The menu's §6Blocks§r page lists the network's blocks: where each is, what it moved last second, and the network's last minute in and out.\n\n[note]A wrench picks a Grid block up with its settings and network. The Valier Configurator copies and pastes them.[/note]",
+      "icon": {
+        "id": "valiertweaks:grid_point",
+        "damage": 0
+      },
+      "x": 264,
+      "y": 336,
+      "requires": [
+        "logistics.grid"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.grid.cables",
+      "name": "§2§lPoints on GregTech Cables",
+      "desc": "§eGoal:§r Feed a whole cable line from a Grid Point.\n\n1. A GregTech cable connects to a Point as it would to a generator.\n2. Set the Point's voltage in its menu. It never sends more than the cable carries, so the cable doesn't burn.\n3. Machines touching a Point directly always get their own voltage. Use cables for machines further away.\n4. RF goes to RF machines. EU becomes RF at GregTech's own rate (3.6 RF per EU). RF does not become EU, as in GregTech itself.",
+      "icon": {
+        "id": "valiertweaks:grid_point",
+        "damage": 0
+      },
+      "x": 264,
+      "y": 288,
+      "requires": [
+        "logistics.grid"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.grid.cell",
+      "name": "§2§lGrid Cells",
+      "desc": "§eGoal:§r Craft an LV §6Grid Cell§r.\n\n1. Recipe: LV hull, an LV battery and 2 LV circuits.\n2. A cell stores EU for its network: 1,000,000 EU at LV, 4 times more each tier (16,384,000,000 at UV).\n3. It charges from what plugs give and nothing takes, and gives back when points need more.\n4. Broken or picked up, it keeps its energy.",
+      "icon": {
+        "id": "valiertweaks:grid_cell",
+        "damage": 0
+      },
+      "x": 264,
+      "y": 384,
+      "requires": [
+        "logistics.grid"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:grid_cell",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.grid.controller",
+      "name": "§6§lGrid Controller",
+      "desc": "§eGoal:§r Craft a §6Grid Controller§r.\n\n1. Recipe: MV hull, 2 MV emitters and an MV field generator.\n2. On a network, it charges your team's online players' items every half second, in any dimension: armour, inventory and baubles (GregTech, IC2 and RF items).\n3. Each player can turn it off for themselves (\"not me\") in its menu.",
+      "icon": {
+        "id": "valiertweaks:grid_controller",
+        "damage": 0
+      },
+      "x": 336,
+      "y": 336,
+      "requires": [
+        "logistics.grid.networks",
+        "gtnh:1148"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:grid_controller",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 5
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.grid.mv",
+      "name": "§6§lMV Grid",
+      "desc": "§eGoal:§r Make an MV Grid Plug or Point.\n\n1. The same recipe as LV, with the MV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to MV voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. MV cells store 4 times more than the tier before.",
+      "icon": {
+        "id": "valiertweaks:grid_plug",
+        "damage": 1
+      },
+      "x": 384,
+      "y": 384,
+      "requires": [
+        "logistics.grid",
+        "gtnh:1148"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grid_plug",
+              "damage": 1
+            },
+            {
+              "id": "valiertweaks:grid_point",
+              "damage": 1
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 5
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.grid.hv",
+      "name": "§5§lHV Grid",
+      "desc": "§eGoal:§r Make an HV Grid Plug or Point.\n\n1. The same recipe as LV, with the HV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to HV voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. HV cells store 4 times more than the tier before.",
+      "icon": {
+        "id": "valiertweaks:grid_plug",
+        "damage": 2
+      },
+      "x": 456,
+      "y": 336,
+      "requires": [
+        "logistics.grid.mv",
+        "gtnh:160"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grid_plug",
+              "damage": 2
+            },
+            {
+              "id": "valiertweaks:grid_point",
+              "damage": 2
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.grid.ev",
+      "name": "§8§lEV Grid",
+      "desc": "§eGoal:§r Make an EV Grid Plug or Point.\n\n1. The same recipe as LV, with the EV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to EV voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. EV cells store 4 times more than the tier before.",
+      "icon": {
+        "id": "valiertweaks:grid_plug",
+        "damage": 3
+      },
+      "x": 528,
+      "y": 336,
+      "requires": [
+        "logistics.grid.hv",
+        "gtnh:176"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grid_plug",
+              "damage": 3
+            },
+            {
+              "id": "valiertweaks:grid_point",
+              "damage": 3
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 7
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.grid.iv",
+      "name": "§9§lIV Grid",
+      "desc": "§eGoal:§r Make an IV Grid Plug or Point.\n\n1. The same recipe as LV, with the IV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to IV voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. IV cells store 4 times more than the tier before.",
+      "icon": {
+        "id": "valiertweaks:grid_plug",
+        "damage": 4
+      },
+      "x": 600,
+      "y": 336,
+      "requires": [
+        "logistics.grid.ev",
+        "gtnh:213"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grid_plug",
+              "damage": 4
+            },
+            {
+              "id": "valiertweaks:grid_point",
+              "damage": 4
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 8
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardII",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.grid.luv",
+      "name": "§d§lLuV Grid",
+      "desc": "§eGoal:§r Make an LuV Grid Plug or Point.\n\n1. The same recipe as LV, with the LuV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to LuV voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. LuV cells store 4 times more than the tier before.",
+      "icon": {
+        "id": "valiertweaks:grid_plug",
+        "damage": 5
+      },
+      "x": 672,
+      "y": 336,
+      "requires": [
+        "logistics.grid.iv",
+        "gtnh:1493"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grid_plug",
+              "damage": 5
+            },
+            {
+              "id": "valiertweaks:grid_point",
+              "damage": 5
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.grid.zpm",
+      "name": "§c§lZPM Grid",
+      "desc": "§eGoal:§r Make an ZPM Grid Plug or Point.\n\n1. The same recipe as LV, with the ZPM hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to ZPM voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. ZPM cells store 4 times more than the tier before.",
+      "icon": {
+        "id": "valiertweaks:grid_plug",
+        "damage": 6
+      },
+      "x": 744,
+      "y": 336,
+      "requires": [
+        "logistics.grid.luv",
+        "gtnh:2610"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grid_plug",
+              "damage": 6
+            },
+            {
+              "id": "valiertweaks:grid_point",
+              "damage": 6
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 42
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.grid.uv",
+      "name": "§3§lUV Grid",
+      "desc": "§eGoal:§r Make an UV Grid Plug or Point.\n\n1. The same recipe as LV, with the UV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to UV voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. UV cells store 4 times more than the tier before.",
+      "icon": {
+        "id": "valiertweaks:grid_plug",
+        "damage": 7
+      },
+      "x": 816,
+      "y": 336,
+      "requires": [
+        "logistics.grid.zpm",
+        "gtnh:2613"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grid_plug",
+              "damage": 7
+            },
+            {
+              "id": "valiertweaks:grid_point",
+              "damage": 7
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 43
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIV",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

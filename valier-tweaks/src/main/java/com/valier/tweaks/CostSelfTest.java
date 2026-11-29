@@ -160,9 +160,11 @@ public final class CostSelfTest { // public: Forge calls its tick handler from a
             .getCommandManager()
             .executeCommand(op, "valier cost");
         for (String s : said) SelfTest.log("cost: " + s);
-        int parts = ValierCost.Part.values().length;
+        int parts = 0;
         boolean everyPart = true;
         for (ValierCost.Part p : ValierCost.Part.values()) {
+            if (!ValierCost.shown(p)) continue;
+            parts++;
             boolean found = false;
             for (String s : said) if (s.startsWith(" " + p.label + ": ")) found = true;
             everyPart &= found;

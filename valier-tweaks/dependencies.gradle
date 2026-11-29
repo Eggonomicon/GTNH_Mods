@@ -36,5 +36,6 @@ dependencies {
         // 2.3.6: /pdim reset (only used when Personal Space is loaded).
         "${gtnh}/mods/personalspace-1.0.42.jar",
         // 2.3.7: real terrain for personal dimensions (only used when RWG2 is loaded too).
-        "${gtnh}/mods/rwg2-2.0.9.jar"))
+        "${gtnh}/mods/rwg2-2.0.9.jar",
+        "${gtnh}/mods/BetterQuesting-3.8.94-GTNH.jar"))
 }

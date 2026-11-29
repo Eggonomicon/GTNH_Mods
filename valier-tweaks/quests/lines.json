@@ -1,0 +1,15 @@
+{
+  "lines": [
+    {
+      "key": "valierlogistics",
+      "name": "Valier Logistics",
+      "desc": "Valier's own pipes, barrels and wireless power, made for this server: they cost it next to nothing.",
+      "icon": {
+        "id": "valiertweaks:item_pipe",
+        "damage": 2
+      },
+      "visibility": "UNLOCKED",
+      "after": "Handle Logistics with Pipes"
+    }
+  ]
+}

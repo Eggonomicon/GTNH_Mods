@@ -1,6 +1,11 @@
 # Not published (yet)
 /gtnh-kinetics/
 /_staging/
+# Valier Magic (core + schools): published only as one finished mod
+/valier-magic/
+/valier-embers/
+/valier-sorcery/
+/valier-magic-sorcery/
 
 # Build output and IDE files, in every mod
 build/

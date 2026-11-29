@@ -93,5 +93,67 @@ final class ModSelfTest {
                 if (in != null && in.getItem() == out.getItem() && in.getItemDamage() == com.valier.tweaks.pipe.PipeTier.BASIC) basics = in.stackSize;
         }
         SelfTest.check(basics == 6, "the assembler makes 8 Advanced item pipes from 6 Basic ones (" + basics + ")");
+        barrelUpgrades();
+    }
+
+    /**
+     * 2.4.1: Barrel Upgrades take no circuits, by hand or in the assembler: by hand 4 of the tier's plates, 3 pistons, a
+     * chest and the tier's rod; in the assembler 2 plates, 2 pistons, the chest and the rod.
+     */
+    static void barrelUpgrades() {
+        java.util.List<String> bad = new java.util.ArrayList<>();
+        int hand = 0, assembler = 0;
+        for (int t = 1; t < com.valier.tweaks.storage.BarrelTier.COUNT; t++) {
+            String rod = com.valier.tweaks.storage.StorageRecipes.rod(t), plate = com.valier.tweaks.storage.BarrelTier.PLATES[t];
+            for (Object r : net.minecraft.item.crafting.CraftingManager.getInstance().getRecipeList()) {
+                if (!(r instanceof net.minecraftforge.oredict.ShapedOreRecipe)) continue;
+                net.minecraft.item.ItemStack out = ((net.minecraftforge.oredict.ShapedOreRecipe) r).getRecipeOutput();
+                if (out == null || out.getItem() != ModBlocks.barrelUpgrade || out.getItemDamage() != t) continue;
+                hand++;
+                int[] n = count(java.util.Arrays.asList(((net.minecraftforge.oredict.ShapedOreRecipe) r).getInput()), plate, rod);
+                if (n[0] != 4 || n[1] != 3 || n[2] != 1 || n[3] != 1 || n[4] != 0 || n[5] != 9)
+                    bad.add("by hand " + t + ": plates " + n[0] + ", pistons " + n[1] + ", chests " + n[2] + ", rods " + n[3] + ", circuits " + n[4] + ", slots " + n[5]);
+            }
+            for (gregtech.api.util.GTRecipe r : gregtech.api.recipe.RecipeMaps.assemblerRecipes.getAllRecipes()) {
+                if (r.mOutputs == null || r.mOutputs.length == 0 || r.mOutputs[0] == null) continue;
+                net.minecraft.item.ItemStack out = r.mOutputs[0];
+                if (out.getItem() != ModBlocks.barrelUpgrade || out.getItemDamage() != t) continue;
+                assembler++;
+                int[] n = count(java.util.Arrays.asList((Object[]) r.mInputs), plate, rod);
+                if (n[0] != 2 || n[1] != 2 || n[2] != 1 || n[3] != 1 || n[4] != 0)
+                    bad.add("assembler " + t + ": plates " + n[0] + ", pistons " + n[1] + ", chests " + n[2] + ", rods " + n[3] + ", circuits " + n[4]);
+            }
+        }
+        SelfTest.check(hand == 6 && assembler == 6 && bad.isEmpty(), "Barrel Upgrades LV to LuV: no circuits; by hand 4 plates, 3 pistons, a "
+            + "chest and a rod; in the assembler 2 plates, 2 pistons, the chest and the rod (" + hand + " by hand, " + assembler
+            + " assembler" + (bad.isEmpty() ? "" : "; " + bad) + ")");
+    }
+
+    /** {plates, pistons, chests, rods, circuits, filled slots}, items counted by stack size. */
+    private static int[] count(java.util.List<Object> inputs, String plate, String rod) {
+        int[] n = new int[6];
+        for (Object o : inputs) {
+            if (o == null) continue;
+            n[5]++;
+            java.util.List<net.minecraft.item.ItemStack> options = new java.util.ArrayList<>();
+            if (o instanceof net.minecraft.item.ItemStack) options.add((net.minecraft.item.ItemStack) o);
+            else if (o instanceof java.util.List) for (Object e : (java.util.List<?>) o) if (e instanceof net.minecraft.item.ItemStack) options.add((net.minecraft.item.ItemStack) e);
+            if (options.isEmpty()) continue;
+            net.minecraft.item.ItemStack s = options.get(0);
+            int size = o instanceof net.minecraft.item.ItemStack ? Math.max(1, s.stackSize) : 1;
+            if (s.getItem() == net.minecraft.item.Item.getItemFromBlock(net.minecraft.init.Blocks.piston)) n[1] += size;
+            else if (s.getItem() == net.minecraft.item.Item.getItemFromBlock(net.minecraft.init.Blocks.chest)) n[2] += size;
+            boolean isPlate = false, isRod = false, isCircuit = false;
+            for (net.minecraft.item.ItemStack e : options) for (int id : net.minecraftforge.oredict.OreDictionary.getOreIDs(e)) {
+                String name = net.minecraftforge.oredict.OreDictionary.getOreName(id);
+                isPlate |= name.equals(plate);
+                isRod |= name.equals(rod);
+                isCircuit |= name.startsWith("circuit");
+            }
+            if (isPlate) n[0] += size;
+            if (isRod) n[3] += size;
+            if (isCircuit) n[4] += size;
+        }
+        return n;
     }
 }

@@ -16,9 +16,11 @@ import gregtech.api.enums.ItemList;
  *
  * <pre>
  * Basic barrel:        4 wood slabs, 4 planks and a chest      (assembler: 2 slabs, 2 planks, the chest)
- * Barrel Upgrade, LV:  4 steel plates, 2 LV circuits, a chest, hammer and wrench
- * Barrel Upgrade, MV+: 4 of the tier's plates, 2 of its circuits, its conveyor, hammer and wrench
- *                      (assembler: 2 plates, 1 circuit, the chest or conveyor)
+ * Barrel Upgrade:      4 of the tier's plates, 3 pistons, a chest and a rod of the tier's metal, no circuits and no
+ *                      tools (2.4.1, the user's ask: like GTNH's Storage Drawers upgrades, a little dearer, no circuits:
+ *                      theirs are 4 plates, a rod, a plate in the middle and 3 Upgrade Templates, each a drawer, a
+ *                      piston and 4 steel screws)
+ *                      (assembler: 2 plates, 2 pistons, the chest, the rod)
  * Barrel Controller:   5 stone, 2 comparators, a Basic barrel and a diamond, laid out as Storage Drawers' controller
  *                      (assembler: 2 stone, 1 comparator, the barrel, the diamond)
  * </pre>
@@ -51,13 +53,18 @@ public final class StorageRecipes {
                     new ItemStack(Blocks.chest)));
                 continue;
             }
-            Object core = t == 1 ? new ItemStack(Blocks.chest) : Gt.conveyor(t);
-            String plate = BarrelTier.PLATES[t], circuit = ValierRecipes.circuit(t);
-            GameRegistry.addRecipe(new ShapedOreRecipe(out, "PhP", "CMC", "PwP", 'P', plate, 'C', circuit, 'M', core, 'h',
-                "craftingToolHardHammer", 'w', "craftingToolWrench"));
-            ValierRecipes.assembler(out, 10, eut[t], ValierRecipes.ore(plate, 2), ValierRecipes.ore(circuit, 1), core);
+            String plate = BarrelTier.PLATES[t], rod = rod(t);
+            GameRegistry.addRecipe(new ShapedOreRecipe(out, "PKP", "KCK", "PRP", 'P', plate, 'K', new ItemStack(Blocks.piston), 'C',
+                new ItemStack(Blocks.chest), 'R', rod));
+            ValierRecipes.assembler(out, 10, eut[t], ValierRecipes.ore(plate, 2), new ItemStack(Blocks.piston, 2),
+                new ItemStack(Blocks.chest), ValierRecipes.ore(rod, 1));
         }
         satchels(gt);
+    }
+
+    /** The rod of a barrel tier's metal: "stickSteel" for "plateSteel". */
+    public static String rod(int tier) {
+        return "stick" + BarrelTier.PLATES[tier].substring("plate".length());
     }
 
     /**

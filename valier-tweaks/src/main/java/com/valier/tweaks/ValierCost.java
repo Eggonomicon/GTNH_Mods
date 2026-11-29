@@ -41,7 +41,9 @@ public final class ValierCost {
         LOOT("Loot spawners"),
         XP("XP crafters"),
         TREES("Tree felling"),
-        PEACEFUL("Peaceful dimensions");
+        PEACEFUL("Peaceful dimensions"),
+        /** Valier Magic's work (its core finds this entry by reflection); listed only while Valier Magic is installed. */
+        MAGIC("Valier Magic");
 
         final String label;
 
@@ -118,6 +120,11 @@ public final class ValierCost {
         return String.format("%.3f", ticks <= 0 ? 0 : nanos / 1e6 / ticks);
     }
 
+    /** Whether the command lists part p: Valier Magic's line only while Valier Magic is installed. */
+    static boolean shown(Part p) {
+        return p != Part.MAGIC || cpw.mods.fml.common.Loader.isModLoaded("valiermagic");
+    }
+
     /** What the command says: a header, a line a part (costliest first), and the total against the server's tick. */
     public static List<String> report() {
         List<String> out = new ArrayList<>();
@@ -133,6 +140,7 @@ public final class ValierCost {
         out.add("Valier cost, ms of server time a tick: last " + (n10 / 20) + " s, last " + secs(n60) + ", worst tick.");
         long all10 = 0, all60 = 0;
         for (Part p : order) {
+            if (!shown(p)) continue;
             long s10 = sum(p, n10), s60 = sum(p, n60);
             all10 += s10;
             all60 += s60;

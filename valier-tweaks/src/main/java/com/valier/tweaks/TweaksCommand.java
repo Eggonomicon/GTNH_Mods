@@ -12,9 +12,9 @@ import net.minecraft.command.WrongUsageException;
  */
 public class TweaksCommand extends CommandBase {
 
-    private static final String USAGE = "/valier cost | pipes [reset] | revertblocks | wand <player> (console)"
+    private static final String USAGE = "/valier cost | pipes [reset] | quests [check|install] | revertblocks | wand <player> (console)"
         + (SelfTest.ENABLED ? " | selftest trees|peaceful|boilers|lootspawner|xpcrafter|railboiler|mod|pipes|pipeperf|"
-            + "barrels|barrelperf|satchels|grid|gridperf|cost|oplock|wand" : "");
+            + "barrels|barrelperf|barrelcontroller|satchels|grid|gridperf|cost|oplock|quests|wand" : "");
 
     @Override
     public String getCommandName() {
@@ -29,7 +29,7 @@ public class TweaksCommand extends CommandBase {
     @Override
     @SuppressWarnings("rawtypes")
     public java.util.List addTabCompletionOptions(ICommandSender sender, String[] args) {
-        return args.length == 1 ? getListOfStringsMatchingLastWord(args, "cost", "pipes", "revertblocks") : null;
+        return args.length == 1 ? getListOfStringsMatchingLastWord(args, "cost", "pipes", "quests", "revertblocks") : null;
     }
 
     @Override
@@ -77,6 +77,15 @@ public class TweaksCommand extends CommandBase {
                     .setColor(net.minecraft.util.EnumChatFormatting.YELLOW);
                 sender.addChatMessage(c);
             }
+            return;
+        }
+        if (args.length >= 1 && "quests".equals(args[0])) {
+            if (!cpw.mods.fml.common.Loader.isModLoaded("betterquesting")) {
+                sender.addChatMessage(new net.minecraft.util.ChatComponentText("BetterQuesting isn't loaded: no Valier Logistics quests."));
+                return;
+            }
+            sender.addChatMessage(new net.minecraft.util.ChatComponentText(com.valier.tweaks.quests.QuestAutoInstall.command(
+                args.length >= 2 ? args[1] : "")));
             return;
         }
         if (args.length >= 1 && "pipes".equals(args[0])) {
