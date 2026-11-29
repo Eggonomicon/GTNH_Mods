@@ -81,7 +81,7 @@ public class GuiPipeFace extends ValierScreen {
 
     @Override
     boolean kindShown(FaceConfig.Kind k) {
-        return k == FaceConfig.Kind.ITEMS || !c.source() && (k == FaceConfig.Kind.MODS || c.list != FaceConfig.VOID);
+        return k == FaceConfig.Kind.ITEMS || !c.source() && (k == FaceConfig.Kind.MODS || FaceConfig.base(c.list) != FaceConfig.VOID);
     }
 
     @Override
@@ -95,7 +95,9 @@ public class GuiPipeFace extends ValierScreen {
         FaceMode m = cfg().mode;
         if (m == FaceMode.OFF) return false;
         if (c.source()) return list == FaceConfig.ALLOW;
-        if (list == FaceConfig.VOID) return m.pulls() || m.takesPushes();
+        boolean in = list >= FaceConfig.IN, split = cfg().splitNow();
+        if (in && !split) return false;
+        if (FaceConfig.base(list) == FaceConfig.VOID) return split ? in ? m.takesPushes() : m.pulls() : m.pulls() || m.takesPushes();
         return true;
     }
 
@@ -114,14 +116,17 @@ public class GuiPipeFace extends ValierScreen {
             out.add(list == FaceConfig.ALLOW ? "What this creative pipe makes, endlessly." : "Not used by a creative source.");
             return out;
         }
-        switch (list) {
+        boolean split = cfg().splitNow(), in = list >= FaceConfig.IN;
+        if (split) out.add(EnumChatFormatting.AQUA + (in ? "In: only what other faces send into this block."
+            : "Out: only what this face pulls out of the block."));
+        switch (FaceConfig.base(list)) {
             case FaceConfig.ALLOW:
                 if (m == FaceMode.REQUEST) {
                     out.add("What to keep stocked in this block:");
                     out.add("each entry's amount (none: a stack, 1,000 mB).");
                 } else {
                     out.add("Only the " + what + " it names pass (empty: all).");
-                    out.add(m == FaceMode.INSERT ? "An amount: fill the block up to it."
+                    out.add(m == FaceMode.INSERT || split && in ? "An amount: fill the block up to it."
                         : "An amount: leave that many in the block.");
                 }
                 break;
@@ -134,11 +139,11 @@ public class GuiPipeFace extends ValierScreen {
                     out.add("Not used in " + m.words + " mode.");
                     break;
                 }
-                if (m.pulls()) {
+                if (m.pulls() && !(split && in)) {
                     out.add(EnumChatFormatting.LIGHT_PURPLE + "Destroys the " + what + " it names in this block,");
                     out.add(EnumChatFormatting.LIGHT_PURPLE + "within each transfer. An amount: leave that many.");
                 }
-                if (m.takesPushes()) {
+                if (m.takesPushes() && !(split && !in)) {
                     out.add(EnumChatFormatting.LIGHT_PURPLE + "Destroys the " + what + " it names that are sent");
                     out.add(EnumChatFormatting.LIGHT_PURPLE + "here and don't fit (overflow trash).");
                 }
@@ -206,7 +211,47 @@ public class GuiPipeFace extends ValierScreen {
                 ? "Wireless: links to your team's Wireless pipes" : "Within the pipes joined together; with a",
             PipeTier.wireless(c.pipe.tier()) ? "with the same tag, anywhere." : "Wireless pipe joined in, it links like one.");
         // The three lists, as tabs over the filter, and the toolbar for the one shown.
+        int from = widgets.size();
         addListTabs(8, 73, FaceConfig.ALLOW, FaceConfig.DENY, FaceConfig.VOID);
+        for (int i = from; i < widgets.size(); i++) widgets.get(i).visible = () -> cfg().mode != FaceMode.PUSH_PULL || c.source();
+        // 2.4.2, Push/Pull faces: narrower tabs and the In/Out button (an advanced option: separate In and Out lists).
+        for (int k = 0; k < 3; k++) {
+            int base = k;
+            Widget t = add(8 + 45 * k, 73, 44, 11, b -> {
+                selected = -1;
+                pickList(base + (c.list >= FaceConfig.IN ? FaceConfig.IN : 0));
+            });
+            t.text = () -> FaceConfig.LIST_NAMES[base] + " " + listAt(base + (c.list >= FaceConfig.IN ? FaceConfig.IN : 0)).entries();
+            t.on = () -> FaceConfig.base(c.list) == base;
+            t.colour = () -> listUsed(base + (c.list >= FaceConfig.IN ? FaceConfig.IN : 0)) ? LIST_COLOURS[base] : 0x909090;
+            t.tip = () -> listExplain(base + (c.list >= FaceConfig.IN ? FaceConfig.IN : 0));
+            t.visible = () -> cfg().mode == FaceMode.PUSH_PULL && !c.source();
+        }
+        Widget way = add(143, 73, 25, 11, b -> {
+            selected = -1;
+            if (b == 1) { // right-click: back to one set of lists for both ways
+                if (cfg().split) {
+                    c.list = FaceConfig.base(c.list);
+                    send(PipeActionMessage.SPLIT, 0, 0);
+                }
+            } else if (!cfg().split) send(PipeActionMessage.SPLIT, 1, 0);
+            else pickList(c.list >= FaceConfig.IN ? c.list - FaceConfig.IN : c.list + FaceConfig.IN);
+        });
+        way.text = () -> !cfg().split ? "Both" : c.list >= FaceConfig.IN ? "In" : "Out";
+        way.on = () -> cfg().split;
+        way.colour = () -> cfg().split ? 0x55DDEE : 0x909090;
+        way.visible = () -> cfg().mode == FaceMode.PUSH_PULL && !c.source();
+        way.tip = () -> cfg().split
+            ? lines(EnumChatFormatting.WHITE + "Lists: separate In and Out (advanced)",
+                "Showing the " + (c.list >= FaceConfig.IN ? "In lists: what other faces send" : "Out lists: what this face pulls"),
+                (c.list >= FaceConfig.IN ? "into this block." : "out of this block."),
+                "Example: pull a machine's output out, and deny", "that same fluid or item on the In lists.",
+                EnumChatFormatting.GRAY + "Click: show the " + (c.list >= FaceConfig.IN ? "Out" : "In") + " lists.",
+                EnumChatFormatting.GRAY + "Right-click: one set of lists for both ways again.")
+            : lines(EnumChatFormatting.WHITE + "Lists: the same both ways",
+                "Allow, Deny and Void filter both what this face", "pulls out and what other faces send in.",
+                EnumChatFormatting.GRAY + "Click: separate In and Out lists (advanced),",
+                EnumChatFormatting.GRAY + "to keep what you pull out from being sent back in.");
         addToolbar(85);
         // The selected slot's amount.
         int[] steps = fluid ? new int[] { -1000, -100, 100, 1000 } : new int[] { -16, -1, 1, 16 };
@@ -227,7 +272,7 @@ public class GuiPipeFace extends ValierScreen {
 
     /** Whether the list shown takes amounts (Allow and Void item lists). */
     boolean amounts() {
-        return c.list != FaceConfig.DENY && fl().kind == FaceConfig.Kind.ITEMS && !c.source();
+        return FaceConfig.base(c.list) != FaceConfig.DENY && fl().kind == FaceConfig.Kind.ITEMS && !c.source();
     }
 
     boolean amountRow() {
@@ -307,7 +352,7 @@ public class GuiPipeFace extends ValierScreen {
         if (amountRow()) {
             int k = fl().count[selected];
             String unit = c.fluid() ? " mB" : "";
-            String s = c.list == FaceConfig.VOID ? (k > 0 ? "Void over " + number(k) + unit : "Void all of it")
+            String s = FaceConfig.base(c.list) == FaceConfig.VOID ? (k > 0 ? "Void over " + number(k) + unit : "Void all of it")
                 : k > 0 ? "Keep " + number(k) + unit + " here" : "No amount (slot " + (selected + 1) + ")";
             fontRendererObj.drawString(s, 8, 147, TEXT);
         } else if (!listUsed(c.list)) {
@@ -368,8 +413,8 @@ public class GuiPipeFace extends ValierScreen {
         List list = stack.getTooltip(mc.thePlayer, mc.gameSettings.advancedItemTooltips);
         int k = fl().count[slot];
         String unit = c.fluid() ? " mB" : "";
-        if (c.list == FaceConfig.DENY) list.add(EnumChatFormatting.RED + "Denied: never moved or destroyed here");
-        else if (amounts()) list.add(c.list == FaceConfig.VOID
+        if (FaceConfig.base(c.list) == FaceConfig.DENY) list.add(EnumChatFormatting.RED + "Denied: never moved or destroyed here");
+        else if (amounts()) list.add(FaceConfig.base(c.list) == FaceConfig.VOID
             ? EnumChatFormatting.LIGHT_PURPLE + (k > 0 ? "Destroys what is over " + k + unit : "Destroys all of it")
             : EnumChatFormatting.YELLOW + (k > 0 ? "Keep " + k + unit + " in the block" : "No amount"));
         list.add(EnumChatFormatting.GRAY + (amounts() ? "Right-click: clear. Wheel: amount (shift: more)." : "Right-click: clear."));

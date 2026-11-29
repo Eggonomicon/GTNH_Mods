@@ -155,7 +155,7 @@ public abstract class ValierScreen extends GuiContainer {
             w.tip = () -> lines(EnumChatFormatting.WHITE + k.words + (fl().kind == k ? " (on)" : ""), k.explain);
         }
         Widget info = add(62, y, 18, 18, null);
-        info.icon = () -> LIST_ICONS[listShown()];
+        info.icon = () -> LIST_ICONS[FaceConfig.base(listShown())];
         info.flat = true;
         info.visible = this::toolbarShown;
         info.tip = () -> listExplain(listShown());

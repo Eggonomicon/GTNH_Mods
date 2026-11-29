@@ -109,13 +109,21 @@ public final class PipeHud implements IWailaDataProvider {
             FaceConfig.Spread[] spreads = FaceConfig.Spread.values();
             out.add(grey + "Spread: " + spreads[Math.max(0, Math.min(spreads.length - 1, c.getByte("Spread")))].words);
         }
-        int[] lists = c.getIntArray("Lists");
+        int[] lists = c.getIntArray("Lists"), ins = c.getIntArray("InLists");
         if (lists.length == 3) {
-            StringBuilder l = new StringBuilder(grey + "Lists:");
+            StringBuilder l = new StringBuilder(grey + (ins.length == 3 ? "Out lists:" : "Lists:"));
             for (int i = 0; i < 3; i++) l.append(i == 0 ? " " : ", ")
                 .append(FaceConfig.LIST_NAMES[i])
                 .append(' ')
                 .append(lists[i] < 0 ? "existing" : String.valueOf(lists[i]));
+            out.add(l.toString());
+        }
+        if (ins.length == 3) {
+            StringBuilder l = new StringBuilder(grey + "In lists:");
+            for (int i = 0; i < 3; i++) l.append(i == 0 ? " " : ", ")
+                .append(FaceConfig.LIST_NAMES[i])
+                .append(' ')
+                .append(ins[i] < 0 ? "existing" : String.valueOf(ins[i]));
             out.add(l.toString());
         }
         long moved = c.getLong("Moved"), voided = c.getLong("Voided");

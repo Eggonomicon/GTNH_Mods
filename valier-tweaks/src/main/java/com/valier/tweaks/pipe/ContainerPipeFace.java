@@ -125,7 +125,7 @@ public class ContainerPipeFace extends Container implements ValierMenu {
     void setSlot(int i, ItemStack s, int amount) {
         FilterList l = fl();
         l.filter[i] = one(s);
-        if (amount >= 0 && list != FaceConfig.DENY && !source()) {
+        if (amount >= 0 && FaceConfig.base(list) != FaceConfig.DENY && !source()) {
             FluidStack f = fluid() ? Fluids.of(s) : null;
             l.count[i] = f != null ? f.amount * Math.max(1, amount) : amount;
         }
@@ -159,6 +159,7 @@ public class ContainerPipeFace extends Container implements ValierMenu {
             case PipeActionMessage.MODE:
                 do cfg.mode = cfg.mode.next(a < 0 ? -1 : 1);
                 while (source() && cfg.mode != FaceMode.PROVIDE && cfg.mode != FaceMode.EXTRACT && cfg.mode != FaceMode.OFF);
+                if (!cfg.splitNow()) list = FaceConfig.base(list); // In lists only show on a split Push/Pull face
                 break;
             case PipeActionMessage.REDSTONE:
                 cfg.redstone = Math.floorMod(cfg.redstone + (a < 0 ? -1 : 1), 3);
@@ -183,7 +184,7 @@ public class ContainerPipeFace extends Container implements ValierMenu {
                 break;
             case PipeActionMessage.KIND:
                 if (a < 0 || a >= FaceConfig.Kind.values().length) return;
-                if (a == FaceConfig.Kind.EXISTING.ordinal() && list == FaceConfig.VOID) return; // never "void everything"
+                if (a == FaceConfig.Kind.EXISTING.ordinal() && FaceConfig.base(list) == FaceConfig.VOID) return; // never "void everything"
                 fl().kind = FaceConfig.Kind.values()[a];
                 break;
             case PipeActionMessage.BLACKLIST: // 2.0's button: the Deny list does it now
@@ -206,14 +207,19 @@ public class ContainerPipeFace extends Container implements ValierMenu {
                 fl().clear();
                 break;
             case PipeActionMessage.COUNT:
-                if (a < 0 || a >= FaceConfig.FILTER || fl().filter[a] == null || list == FaceConfig.DENY) return;
+                if (a < 0 || a >= FaceConfig.FILTER || fl().filter[a] == null || FaceConfig.base(list) == FaceConfig.DENY) return;
                 fl().count[a] = Math.max(0, Math.min(fluid() ? 10_000_000 : 1_000_000, fl().count[a] + clampStep(b)));
                 break;
             case PipeActionMessage.LIST:
-                if (a < 0 || a >= cfg.lists.length) return;
+                if (a < 0 || a >= cfg.lists.length || a >= FaceConfig.IN && !cfg.splitNow()) return;
                 list = a;
                 detectAndSendChanges(); // only what the menu shows changed, not the face
                 return;
+            case PipeActionMessage.SPLIT: // 2.4.2: separate In and Out lists, Push/Pull faces only
+                if (cfg.mode != FaceMode.PUSH_PULL) return;
+                cfg.split = a != 0;
+                if (!cfg.split) list = FaceConfig.base(list);
+                break;
             case PipeActionMessage.SPREAD: {
                 FaceConfig.Spread[] all = FaceConfig.Spread.values();
                 cfg.spread = all[Math.floorMod(cfg.spread.ordinal() + (a < 0 ? -1 : 1), all.length)];
@@ -311,7 +317,7 @@ public class ContainerPipeFace extends Container implements ValierMenu {
         cfg = FaceConfig.read(t);
         max = t.getInteger("Max");
         minTicks = t.getInteger("MinTicks");
-        list = Math.max(0, Math.min(2, t.getByte("List")));
+        list = Math.max(0, Math.min(cfg.lists.length - 1, t.getByte("List")));
         netState = t.getString("Net");
     }
 

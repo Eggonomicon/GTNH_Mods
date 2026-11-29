@@ -82,6 +82,7 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         wireless();
         lootSpawner();
         filters();
+        split();
         v21();
         wirelessJoined();
         FMLCommonHandler.instance()
@@ -375,6 +376,75 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         f.allow.filter[0] = new ItemStack(Blocks.dirt);
         boolean mods = f.passes(worn, null) && !f.passes(fresh, null);
         SelfTest.check(mods, "damaged 50%+ passes a worn pickaxe, not a fresh one; a mod list of dirt passes any vanilla item");
+    }
+
+    // ---- 2.4.2: separate In and Out lists on a Push/Pull face -------------------------------------------------------
+
+    int[] spM, spS, spQ;
+
+    /**
+     * A "machine" chest M on a split Push/Pull face: its Out list allows only paper (its product), its In list denies
+     * books. S's Pull face sends flint and books; Q's Push face takes only paper. So M's paper goes to Q, S's flint into M
+     * (and stays: M only lets paper out), and S's books stay in S: nothing else takes them, and M's In list keeps them
+     * out (with one shared set of lists they would go into M and stay there).
+     */
+    void split() {
+        int ly = y + 9; // y + 7 is the wireless-joined rig's layer
+        spM = new int[] { bx + 2, ly, bz + 2 };
+        spS = new int[] { bx + 3, ly, bz + 3 };
+        spQ = new int[] { bx + 5, ly, bz + 2 };
+        chest(spM).setInventorySlotContents(0, new ItemStack(Items.paper, 8));
+        IInventory s = chest(spS);
+        s.setInventorySlotContents(0, new ItemStack(Items.flint, 5));
+        s.setInventorySlotContents(1, new ItemStack(Items.book, 6));
+        chest(spQ);
+        TilePipe p = pipe(new int[] { bx + 3, ly, bz + 2 }, ModBlocks.itemPipe, PipeTier.ELITE, OWNER);
+        TilePipe q = pipe(new int[] { bx + 4, ly, bz + 2 }, ModBlocks.itemPipe, PipeTier.ELITE, OWNER);
+        p.updateConnections();
+        q.updateConnections();
+        FaceConfig m = p.face(ForgeDirection.WEST.ordinal());
+        if (m != null) {
+            m.split = true;
+            m.allow.filter[0] = new ItemStack(Items.paper);
+            m.inDeny.filter[0] = new ItemStack(Items.book);
+        }
+        mode(p, ForgeDirection.WEST, FaceMode.PUSH_PULL);
+        mode(p, ForgeDirection.SOUTH, FaceMode.EXTRACT);
+        FaceConfig qf = q.face(ForgeDirection.EAST.ordinal());
+        if (qf != null) qf.allow.filter[0] = new ItemStack(Items.paper);
+        mode(q, ForgeDirection.EAST, FaceMode.INSERT);
+    }
+
+    void checkSplit() {
+        IInventory m = inv(spM), s = inv(spS), q = inv(spQ);
+        SelfTest.check(count(q, Items.paper) == 8 && count(m, Items.paper) == 0,
+            "split Push/Pull: its Out list (paper) pulled the machine's 8 paper out (" + count(q, Items.paper) + " there, "
+                + count(m, Items.paper) + " left)");
+        SelfTest.check(count(m, Items.flint) == 5 && count(s, Items.flint) == 0,
+            "split Push/Pull: the flint another face sent went in, and stayed (only paper may leave) (" + count(m, Items.flint) + ")");
+        SelfTest.check(count(s, Items.book) == 6 && count(m, Items.book) == 0,
+            "split Push/Pull: its In list kept the books out (" + count(s, Items.book) + " still in their chest, "
+                + count(m, Items.book) + " went in)");
+        // The settings themselves.
+        FaceConfig f = new FaceConfig();
+        f.mode = FaceMode.PUSH_PULL;
+        f.allow.filter[0] = new ItemStack(Items.paper);
+        f.inDeny.filter[0] = new ItemStack(Items.paper);
+        ItemStack paper = new ItemStack(Items.paper);
+        boolean shared = f.in() == f.out && f.in().passes(paper, null);
+        f.split = true;
+        boolean apart = f.in() == f.inward && !f.in().passes(paper, null) && f.out.passes(paper, null);
+        FaceConfig back = FaceConfig.read(f.write());
+        boolean saved = back.split && back.inDeny.filter[0] != null && back.inDeny.filter[0].getItem() == Items.paper
+            && back.allow.filter[0] != null && back.allow.filter[0].getItem() == Items.paper;
+        FaceConfig pasted = new FaceConfig();
+        pasted.applySettings(f.settings());
+        boolean copied = pasted.split && pasted.inDeny.filter[0] != null;
+        f.mode = FaceMode.INSERT;
+        boolean onlyPushPull = !f.splitNow() && f.in() == f.out;
+        SelfTest.check(shared && apart && saved && copied && onlyPushPull, "split lists: one set both ways until split; split, "
+            + "the In list filters what comes in and the Out list what leaves; saved, pasted by the configurator, and only "
+            + "used in Push/Pull mode (" + shared + ", " + apart + ", " + saved + ", " + copied + ", " + onlyPushPull + ")");
     }
 
     // ---- 2.1 ---------------------------------------------------------------------------------------------------------
@@ -873,6 +943,7 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         SelfTest.check(net != null && net.pipeCount() == 1 && net.faceCount() == 2 && !net.isTooBig(),
             "the network knows its pipe and two faces");
         checkFilters();
+        checkSplit();
         checkV21();
         checkWirelessJoined();
         List<String> stats = PipeNetworks.stats();

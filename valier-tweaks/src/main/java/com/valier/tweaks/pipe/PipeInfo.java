@@ -88,6 +88,7 @@ public final class PipeInfo {
             if (f.priority != 0) c.setInteger("Priority", f.priority);
             c.setByte("Spread", (byte) f.spread.ordinal());
             c.setIntArray("Lists", new int[] { count(f.allow), count(f.deny), count(f.voids) });
+            if (f.splitNow()) c.setIntArray("InLists", new int[] { count(f.inAllow), count(f.inDeny), count(f.inVoid) });
             c.setLong("Moved", f.flow.movedPerMinute(tick));
             c.setLong("Voided", f.flow.voidedPerMinute(tick));
             if (f.flow.last != null && f.flow.lastTick >= 0) {

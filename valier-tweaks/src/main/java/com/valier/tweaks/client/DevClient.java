@@ -31,6 +31,7 @@ public final class DevClient {
 
     private boolean launched, quitting, closing;
     private int shots, ticks;
+    private boolean splitAsked, splitShot; // 2.4.2
     /** Shots taken so far (DevScene, on the integrated server's thread, waits for each menu's). */
     static volatile int taken;
 
@@ -120,7 +121,30 @@ public final class DevClient {
             }
         }
         if (shots == 5 && t >= 250) shot(mc, "valier-5b-void-list.png");
-        if (shots == 6 && t >= 256 && !(mc.currentScreen instanceof net.minecraft.client.gui.inventory.GuiContainerCreative)) {
+        if (shots == 6 && t >= 251 && !splitAsked && mc.currentScreen instanceof GuiPipeFace) { // 2.4.2: Push/Pull, split lists
+            splitAsked = true;
+            GuiPipeFace g = (GuiPipeFace) mc.currentScreen;
+            com.valier.tweaks.pipe.FaceMode m = g.cfg().mode;
+            for (int i = 0; i < 6 && m != com.valier.tweaks.pipe.FaceMode.PUSH_PULL; i++) {
+                m = m.next(1);
+                ValierTweaks.NET.sendToServer(new com.valier.tweaks.pipe.PipeActionMessage(g.c.windowId,
+                    com.valier.tweaks.pipe.PipeActionMessage.MODE, 1, 0, null, null));
+            }
+            ValierTweaks.NET.sendToServer(new com.valier.tweaks.pipe.PipeActionMessage(g.c.windowId,
+                com.valier.tweaks.pipe.PipeActionMessage.SPLIT, 1, 0, null, null));
+            g.c.list = com.valier.tweaks.pipe.FaceConfig.IN + com.valier.tweaks.pipe.FaceConfig.DENY;
+            ValierTweaks.NET.sendToServer(new com.valier.tweaks.pipe.PipeActionMessage(g.c.windowId,
+                com.valier.tweaks.pipe.PipeActionMessage.LIST, g.c.list, 0, null, null));
+            ValierTweaks.NET.sendToServer(new com.valier.tweaks.pipe.PipeActionMessage(g.c.windowId,
+                com.valier.tweaks.pipe.PipeActionMessage.SET_SLOT, 0, 0, new net.minecraft.item.ItemStack(net.minecraft.init.Items.paper), null));
+        }
+        if (shots == 6 && splitAsked && !splitShot && mc.currentScreen instanceof GuiPipeFace
+            && (((GuiPipeFace) mc.currentScreen).cfg().splitNow() && t >= 258 || t >= 275)) { // once the server says so
+            splitShot = true;
+            ScreenShotHelper.saveScreenshot(mc.mcDataDir, "valier-5c-split-lists.png", mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
+            ValierTweaks.LOG.info("[DevClient] screenshot valier-5c-split-lists.png");
+        }
+        if (shots == 6 && t >= 256 && (splitShot || t >= 276) && !(mc.currentScreen instanceof net.minecraft.client.gui.inventory.GuiContainerCreative)) {
             creativeTab(mc); // every Valier block and item, as the creative tab lists them
         }
         if (shots == 6 && t >= 281) shot(mc, "valier-6-creative-tab.png");

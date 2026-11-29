@@ -104,9 +104,17 @@ public final class FaceConfig {
         }
     }
 
-    /** Which list: the face's three filters, all at once. */
-    public static final int ALLOW = 0, DENY = 1, VOID = 2;
-    public static final String[] LIST_NAMES = { "Allow", "Deny", "Void" };
+    /**
+     * Which list: the face's three filters, all at once. 3 to 5 are the same three for what goes in, used only when a
+     * Push/Pull face has its lists split ({@link #split}, 2.4.2).
+     */
+    public static final int ALLOW = 0, DENY = 1, VOID = 2, IN = 3;
+    public static final String[] LIST_NAMES = { "Allow", "Deny", "Void", "In: Allow", "In: Deny", "In: Void" };
+
+    /** Allow, Deny or Void, whichever way the list faces. */
+    public static int base(int list) {
+        return Math.floorMod(list, IN);
+    }
 
     public FaceMode mode = FaceMode.PROVIDE;
     /** Items (or mB) one transfer moves, up to the tier's most; 0: the tier's most. */
@@ -117,7 +125,16 @@ public final class FaceConfig {
     public int ticks;
     /** What may pass (empty: everything), what never does (wins over both others), what is destroyed. */
     public final FilterList allow = new FilterList(), deny = new FilterList(), voids = new FilterList();
-    public final FilterList[] lists = { allow, deny, voids };
+    /**
+     * 2.4.2, Push/Pull faces only (an advanced option): when on, Allow, Deny and Void above filter only what the face
+     * pulls out of its block, and these three only what other faces send into it. So one face can pull a machine's
+     * output and keep that same fluid or item from being pushed back in. Off: the three above do both, as before.
+     */
+    public boolean split;
+    public final FilterList inAllow = new FilterList(), inDeny = new FilterList(), inVoid = new FilterList();
+    public final FilterList[] lists = { allow, deny, voids, inAllow, inDeny, inVoid };
+    /** The lists for what leaves the block through this face, and for what comes in ({@link #in()}). */
+    public final Lists out = new Lists(allow, deny, voids), inward = new Lists(inAllow, inDeny, inVoid);
     public Spread spread = Spread.ROUND_ROBIN;
     public int redstone = ALWAYS;
     /** Faces only trade with faces of the same tag ("" with ""): channels, and on Wireless pipes, links. */
@@ -135,6 +152,52 @@ public final class FaceConfig {
 
     public FilterList list(int i) {
         return lists[Math.max(0, Math.min(lists.length - 1, i))];
+    }
+
+    /** Whether this face uses separate In lists now: split, and in Push/Pull mode. */
+    public boolean splitNow() {
+        return split && mode == FaceMode.PUSH_PULL;
+    }
+
+    /** The lists that filter what other faces send into this face's block: the In lists when split, else its own. */
+    public Lists in() {
+        return splitNow() ? inward : out;
+    }
+
+    /** Three lists that work together: Deny wins, Allow lets through (empty: everything), Void destroys. */
+    public static final class Lists {
+
+        public final FilterList allow, deny, voids;
+
+        Lists(FilterList allow, FilterList deny, FilterList voids) {
+            this.allow = allow;
+            this.deny = deny;
+            this.voids = voids;
+        }
+
+        public boolean passes(ItemStack s, IInventory own) {
+            return s != null && !deny.matches(s, own) && allow.allows(s, own);
+        }
+
+        public boolean voids(ItemStack s, IInventory own) {
+            return s != null && voids.active() && !deny.matches(s, own) && voids.matches(s, own);
+        }
+
+        public int stockOf(ItemStack s) {
+            return allow.stockOf(s);
+        }
+
+        public boolean passes(FluidStack fluid, List<FluidStack> own) {
+            return fluid != null && !deny.matches(fluid, own) && allow.allows(fluid, own);
+        }
+
+        public boolean voids(FluidStack fluid, List<FluidStack> own) {
+            return fluid != null && !deny.matches(fluid, own) && voids.matches(fluid, own);
+        }
+
+        public int stockOf(FluidStack fluid) {
+            return allow.stockOf(fluid);
+        }
     }
 
     // ---- items ------------------------------------------------------------------------------------------------------
@@ -214,6 +277,20 @@ public final class FaceConfig {
             voids.write(v);
             t.setTag("Void", v);
         }
+        if (split || inAllow.active() || inAllow.hasEntries() || inDeny.active() || inDeny.hasEntries() || inVoid.active()
+            || inVoid.hasEntries()) {
+            // its own compound: older versions ignore it, and read the face as unsplit
+            NBTTagCompound in = new NBTTagCompound();
+            if (split) in.setBoolean("Split", true);
+            String[] keys = { "Allow", "Deny", "Void" };
+            FilterList[] ins = { inAllow, inDeny, inVoid };
+            for (int i = 0; i < 3; i++) if (ins[i].active() || ins[i].hasEntries()) {
+                NBTTagCompound l = new NBTTagCompound();
+                ins[i].write(l);
+                in.setTag(keys[i], l);
+            }
+            t.setTag("In", in);
+        }
         if (spread != Spread.ROUND_ROBIN) t.setByte("Spread", (byte) spread.ordinal());
         if (redstone != ALWAYS) t.setByte("Redstone", (byte) redstone);
         if (!tag.isEmpty()) t.setString("Tag", tag);
@@ -242,6 +319,13 @@ public final class FaceConfig {
         }
         if (t.hasKey("Deny", 10)) f.deny.read(t.getCompoundTag("Deny"));
         if (t.hasKey("Void", 10)) f.voids.read(t.getCompoundTag("Void"));
+        if (t.hasKey("In", 10)) {
+            NBTTagCompound in = t.getCompoundTag("In");
+            f.split = in.getBoolean("Split");
+            if (in.hasKey("Allow", 10)) f.inAllow.read(in.getCompoundTag("Allow"));
+            if (in.hasKey("Deny", 10)) f.inDeny.read(in.getCompoundTag("Deny"));
+            if (in.hasKey("Void", 10)) f.inVoid.read(in.getCompoundTag("Void"));
+        }
         Spread[] spreads = Spread.values();
         f.spread = t.hasKey("Spread") ? spreads[Math.max(0, Math.min(spreads.length - 1, t.getByte("Spread")))] : Spread.ROUND_ROBIN;
         f.redstone = Math.max(0, Math.min(2, t.getByte("Redstone")));
@@ -272,6 +356,7 @@ public final class FaceConfig {
         priority = o.priority;
         ticks = o.ticks;
         for (int i = 0; i < lists.length; i++) lists[i].copyFrom(o.lists[i]);
+        split = o.split;
         spread = o.spread;
         redstone = o.redstone;
         tag = o.tag;

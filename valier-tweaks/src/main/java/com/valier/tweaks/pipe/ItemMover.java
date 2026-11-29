@@ -217,15 +217,16 @@ final class ItemMover {
             if (short_ <= 0) return 0;
             return space(inv, d.access, s, Math.min(max, short_));
         }
-        if (d.cfg.voids(s, inv)) return max;
+        if (d.cfg.in().voids(s, inv)) return max;
         return fits(d, inv, s, max);
     }
 
     /** What a pushing face's block takes of s by the face's lists and amounts (up to max). */
     static int fits(PipeNetwork.Face d, IInventory inv, ItemStack s, int max) {
-        if (!d.cfg.passes(s, inv)) return 0;
-        int keep = d.cfg.stockOf(s);
-        if (keep > 0) max = Math.min(max, keep - count(inv, d.cfg.allow, s));
+        FaceConfig.Lists in = d.cfg.in(); // a split Push/Pull face's In lists
+        if (!in.passes(s, inv)) return 0;
+        int keep = in.stockOf(s);
+        if (keep > 0) max = Math.min(max, keep - count(inv, in.allow, s));
         if (max <= 0) return 0;
         return space(inv, d.access, s, max);
     }
@@ -294,7 +295,7 @@ final class ItemMover {
         int take = accepts(d, srcKey, stack, Math.min(max, stack.stackSize));
         if (take <= 0) return 0;
         IInventory inv = inventory(d.pipe.getWorldObj(), d.tx, d.ty, d.tz);
-        boolean voids = d.cfg.mode != FaceMode.REQUEST && d.cfg.voids(stack, inv);
+        boolean voids = d.cfg.mode != FaceMode.REQUEST && d.cfg.in().voids(stack, inv);
         ItemStack part = stack.splitStack(take);
         int fit = voids ? fits(d, inv, part, part.stackSize) : part.stackSize;
         ItemStack in = part.splitStack(Math.min(fit, part.stackSize)); // part keeps what is to be destroyed

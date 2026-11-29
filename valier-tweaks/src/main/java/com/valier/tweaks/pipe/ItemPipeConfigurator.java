@@ -107,6 +107,7 @@ public class ItemPipeConfigurator extends Item {
 
     static String summary(FaceConfig cfg) {
         StringBuilder sb = new StringBuilder(cfg.mode.words);
+        if (cfg.split) sb.append(", In and Out lists apart");
         for (int i = 0; i < cfg.lists.length; i++) {
             int n = cfg.lists[i].entries();
             if (n > 0 || cfg.lists[i].kind != FaceConfig.Kind.ITEMS) sb.append(", ")

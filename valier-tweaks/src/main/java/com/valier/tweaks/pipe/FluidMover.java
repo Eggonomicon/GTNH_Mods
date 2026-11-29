@@ -132,14 +132,15 @@ final class FluidMover {
             if (short_ <= 0) return 0;
             return Math.max(0, t.fill(side, Fluids.copy(s, Math.min(s.amount, short_)), false));
         }
-        if (d.cfg.voids(s, holds)) return s.amount;
+        if (d.cfg.in().voids(s, holds)) return s.amount;
         return fits(d, t, holds, s, s.amount);
     }
 
     /** What a pushing face's tank takes of s by the face's lists and amounts (up to max). */
     static int fits(PipeNetwork.Face d, IFluidHandler t, List<FluidStack> holds, FluidStack s, int max) {
-        if (!d.cfg.passes(s, holds)) return 0;
-        int keep = d.cfg.stockOf(s);
+        FaceConfig.Lists in = d.cfg.in(); // a split Push/Pull face's In lists
+        if (!in.passes(s, holds)) return 0;
+        int keep = in.stockOf(s);
         if (keep > 0) max = Math.min(max, keep - have(holds, s));
         if (max <= 0) return 0;
         return Math.max(0, t.fill(ForgeDirection.getOrientation(d.access), Fluids.copy(s, max), false));
@@ -204,7 +205,7 @@ final class FluidMover {
         IFluidHandler t = tank(d.pipe.getWorldObj(), d.tx, d.ty, d.tz);
         ForgeDirection side = ForgeDirection.getOrientation(d.access);
         List<FluidStack> holds = contents(t, side);
-        boolean voids = d.cfg.mode != FaceMode.REQUEST && d.cfg.voids(s, holds);
+        boolean voids = d.cfg.mode != FaceMode.REQUEST && d.cfg.in().voids(s, holds);
         int fit = voids ? fits(d, t, holds, s, take) : take;
         int filled = fit > 0 ? Math.max(0, Math.min(fit, t.fill(side, Fluids.copy(s, fit), true))) : 0;
         if (filled > 0 && !d.cfg.mode.active()) d.cfg.flow.add(s, filled, false, tick);

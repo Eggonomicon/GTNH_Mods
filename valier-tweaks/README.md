@@ -6,6 +6,22 @@ Gameplay additions for the Valier server. **Since 2.0.0 it is needed on the serv
 The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar
 (the same jar, named `valiertweaks.jar`; keep only one Valier Tweaks jar in `mods`).
 
+## 2.4.2: separate In and Out lists on Push/Pull faces (an advanced option)
+
+For a machine you both feed and empty through one face. A Push/Pull face's menu has a small button beside the list
+tabs:
+- **Both** (as before): Allow, Deny and Void filter both what the face pulls out of the block and what other faces
+  send into it.
+- **Click it** to split the lists. There are then two sets, and the button shows which one the tabs edit:
+  - **Out:** what this face pulls out of the block. An Allow amount leaves that many in; Void destroys in the block.
+  - **In:** what other faces send into the block. An Allow amount fills up to it; Void destroys what doesn't fit.
+- **Example:** a machine makes steam and takes water. With Allow steam on Out and Deny steam on In, the face pulls
+  the steam out, and no steam pulled from elsewhere is ever pushed back into the machine. Water still goes in.
+- **Right-click** the button for one set of lists again. The In lists are kept (unused) in case you split again.
+- **Other places:** the Valier Configurator copies the split and both sets. WAILA shows "Out lists" and "In lists".
+  Other modes ignore the split.
+- **Older jars:** a 2.4.0 or 2.4.1 client still joins and sees the face as it was. Only 2.4.2 menus show the button.
+
 ## 2.4.1: the Valier Logistics quest line (server side; 2.4.0 players can still join)
 
 A new BetterQuesting tab, **Valier Logistics**, right after GTNH's "Handle Logistics with Pipes". It has 36 quests that
@@ -275,7 +291,7 @@ nothing in transit. They are built to cost the server as little as possible:
 | Provide (new faces) | green | Passive. Request faces may take what they ask for from this block. With "Overflow" on, it also takes what pulling faces can't put anywhere else (a barrel as the network's buffer). |
 | Push | blue | Passive. Pulling faces put things into this block. |
 | Pull | orange | Every interval, takes up to its amount out of this block and sends it to Push faces, then Request faces short of it, then overflow Provide faces. |
-| Push/Pull | teal | Both: pulls out of its block, and takes in what other faces send (a buffer). |
+| Push/Pull | teal | Both: pulls out of its block, and takes in what other faces send (a buffer). Its lists can be split into In and Out sets (2.4.2). |
 | Request | purple | Keeps what its Allow list names stocked in this block, taking only what's missing from Provide faces. Each entry keeps its own amount; without one, a stack (fluids: 1,000 mB). |
 | Off | grey | Leaves the block alone. |
 
