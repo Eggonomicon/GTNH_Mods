@@ -30,12 +30,45 @@ public final class GridEnergy {
         return Math.max(0.01, TweaksConfig.gridRfPerEu);
     }
 
-    /** Whether a plug or point reaches out to this neighbour (drawn as an arm): anything that carries EU or RF. */
+    /**
+     * Whether a plug or point reaches out to this neighbour (drawn as an arm): anything that carries EU or RF. A
+     * GregTech cable only when it is connected on the side facing it: Valier runs GT6-style cables ({@code gt6Cable}),
+     * which connect only where a player connects them, and an unconnected one carries nothing to or from it.
+     */
     public static boolean connects(TileEntity te, ForgeDirection towards) {
         if (te == null || te.isInvalid() || te instanceof TileGrid) return false;
-        if (GT && Gt.is(te)) return true;
+        if (GT && Gt.is(te)) return Gt.joined(te, towards.getOpposite());
         if (IC2 && Ic2.isTile(te)) return true;
         return RF && Rf.connects(te, towards.getOpposite());
+    }
+
+    /**
+     * Connects the GregTech cables beside a plug or point that aren't connected on the side facing it, as wire cutters
+     * would (GT6-style cables don't connect to a block placed next to them). Only cables the player may change (claims).
+     * Returns how many it connected.
+     */
+    static int connectCables(TileGrid t, EntityPlayer p) {
+        if (!GT || t.getWorldObj() == null || t.getWorldObj().isRemote) return 0;
+        int n = 0;
+        for (ForgeDirection d : ForgeDirection.VALID_DIRECTIONS) {
+            int x = t.xCoord + d.offsetX, y = t.yCoord + d.offsetY, z = t.zCoord + d.offsetZ;
+            if (!t.getWorldObj().blockExists(x, y, z)) continue;
+            TileEntity te = t.getWorldObj().getTileEntity(x, y, z);
+            if (te == null || te.isInvalid() || p != null && !com.valier.tweaks.LootSpawners.mayChange(p, t.getWorldObj(), x, y, z)) continue;
+            if (Gt.connectCable(te, d.getOpposite())) n++;
+        }
+        if (n > 0) t.nearDirty = true;
+        return n;
+    }
+
+    /** The sides (a bit each, by ForgeDirection) where a GregTech cable touches it without being connected to it. */
+    static int looseCables(TileGrid t) {
+        if (!GT) return 0;
+        t.refreshNear();
+        int m = 0;
+        for (int s = 0; s < 6; s++)
+            if (t.nearKind[s] == 1 && !Gt.joined(t.near[s], ForgeDirection.getOrientation(s).getOpposite())) m |= 1 << s;
+        return m;
     }
 
     /** What a neighbour is to a point: 0 nothing, 1 a GregTech machine or cable, 2 an IC2 sink, 3 an RF receiver. */
@@ -141,8 +174,22 @@ public final class GridEnergy {
                 : null;
         }
 
+        /** Whether a GregTech neighbour is joined to us on its side: a cable only when connected there; machines always. */
+        static boolean joined(TileEntity te, ForgeDirection side) {
+            gregtech.api.metatileentity.implementations.MTECable c = cable(te);
+            return c == null || c.isConnectedAtSide(side);
+        }
+
+        /** Connects a GregTech cable on its side toward us, if it isn't already. True when it connected. */
+        static boolean connectCable(TileEntity te, ForgeDirection side) {
+            gregtech.api.metatileentity.implementations.MTECable c = cable(te);
+            if (c == null || c.isConnectedAtSide(side)) return false;
+            return c.connect(side) > 0 && c.isConnectedAtSide(side);
+        }
+
         static long demand(TileEntity te, ForgeDirection side, long cap, long maxVolts, long amps) {
-            if (cable(te) != null) return cap; // a cable says only by taking
+            gregtech.api.metatileentity.implementations.MTECable c = cable(te);
+            if (c != null) return c.isConnectedAtSide(side) ? cap : 0; // a cable says only by taking; unconnected, it takes nothing
             if (te instanceof gregtech.api.interfaces.tileentity.IBasicEnergyContainer) {
                 gregtech.api.interfaces.tileentity.IBasicEnergyContainer m = (gregtech.api.interfaces.tileentity.IBasicEnergyContainer) te;
                 if (!m.inputEnergyFrom(side)) return 0;

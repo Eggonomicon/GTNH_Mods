@@ -43,6 +43,8 @@ import gregtech.api.util.GTOreDictUnificator;
  * network of the same name is another network; the menu's buttons; a cell picked up keeps its energy and network; items
  * charged (a GregTech battery); a network's colour (from its name, then picked, saved and sent to its blocks); 10% loss
  * (32 EU delivers 29); an IC2 machine fed in IC2 packets.</li>
+ * <li>2.4.3: a point placed beside a GregTech cable connects it (GT6-style cables don't); a cable nothing connected takes
+ * no share and shows in WAILA.</li>
  * </ul>
  */
 public final class GridSelfTest { // public: Forge calls its tick handler from another class loader
@@ -59,7 +61,8 @@ public final class GridSelfTest { // public: Forge calls its tick handler from a
     final List<Object[]> placed = new ArrayList<>();
     TileGridPlug plugA, plugB, plugC, plugD, plugE, plugF;
     TileGridPoint pointA, pointN, pointB1, pointB2, pointC, pointD, pointE, pointF;
-    TileEntity cableF, hullF;
+    TileEntity cableF, hullF, cableB;
+    boolean cableFLoose;
     TileGridCell cellC;
     TileEntity hullA, hullN, hullB1, hullB2, hullC, hullE;
     RfSink rfSink;
@@ -104,16 +107,19 @@ public final class GridSelfTest { // public: Forge calls its tick handler from a
         plugE = (TileGridPlug) grid(world, bx + 10, y, bz + 14, ModBlocks.gridPlug, 0, "selftest-e");
         pointE = (TileGridPoint) grid(world, bx + 12, y, bz + 14, ModBlocks.gridPoint, 0, "selftest-e");
         hullE = hull(world, bx + 13, y, bz + 14);
-        // F: a point feeding an LV hull through a GregTech tin cable (1 A, 32 V).
+        // F: a point feeding an LV hull through a GregTech tin cable (1 A, 32 V). As a player builds it: the cable first
+        // (connected only to the hull), then the point placed beside it, which connects the cable to itself (2.4.3:
+        // GT6-style cables don't connect to a block placed next to them).
         plugF = (TileGridPlug) grid(world, bx + 2, y, bz + 18, ModBlocks.gridPlug, 0, "selftest-f");
-        pointF = (TileGridPoint) grid(world, bx + 6, y, bz + 18, ModBlocks.gridPoint, 0, "selftest-f");
         cableF = cable(world, bx + 7, y, bz + 18);
         hullF = hull(world, bx + 8, y, bz + 18);
-        if (cableF instanceof IGregTechTileEntity && ((IGregTechTileEntity) cableF).getMetaTileEntity() instanceof MetaPipeEntity) {
-            MetaPipeEntity c = (MetaPipeEntity) ((IGregTechTileEntity) cableF).getMetaTileEntity();
-            c.connect(ForgeDirection.WEST);
-            c.connect(ForgeDirection.EAST);
-        }
+        MetaPipeEntity pipeF = pipe(cableF);
+        if (pipeF != null) pipeF.connect(ForgeDirection.EAST);
+        cableFLoose = pipeF != null && !pipeF.isConnectedAtSide(ForgeDirection.WEST);
+        pointF = (TileGridPoint) grid(world, bx + 6, y, bz + 18, ModBlocks.gridPoint, 0, "selftest-f");
+        ModBlocks.gridPoint.onBlockPlacedBy(world, bx + 6, y, bz + 18, player, new ItemStack(ModBlocks.gridPoint, 1, 0));
+        // B1 also gets a cable beside it (south) that nothing connects: it takes no share, draws no arm, and WAILA says so.
+        cableB = cable(world, bx + 6, y, bz + 7);
         long refused = plugA.injectEnergyUnits(ForgeDirection.UP, 128, 1);
         SelfTest.check(refused == 0 && world.getBlock(plugA.xCoord, plugA.yCoord, plugA.zCoord) == ModBlocks.gridPlug,
             "128 V into an LV plug is refused (0 amps taken), and nothing blows up");
@@ -188,10 +194,18 @@ public final class GridSelfTest { // public: Forge calls its tick handler from a
         SelfTest.check(rfSink.got >= rfWant && rfSink.got <= rfWant + 32 * 4, "a point turns EU into RF at 3.6 RF per EU (" + rfSink.got
             + " RF for about 20 × 32 EU)");
         long f = stored(hullF);
-        boolean connected = cableF instanceof IGregTechTileEntity && ((IGregTechTileEntity) cableF).getMetaTileEntity() instanceof MetaPipeEntity
-            && ((MetaPipeEntity) ((IGregTechTileEntity) cableF).getMetaTileEntity()).isConnectedAtSide(ForgeDirection.WEST);
-        SelfTest.check(connected && f > 0 && world.getTileEntity(cableF.xCoord, cableF.yCoord, cableF.zCoord) == cableF,
-            "a GregTech tin cable connects to a point, and the point's EU reaches a hull through it, the cable unburnt (" + f + " EU)");
+        MetaPipeEntity pipeF = pipe(cableF);
+        boolean connected = pipeF != null && pipeF.isConnectedAtSide(ForgeDirection.WEST);
+        SelfTest.check(cableFLoose && connected && f > 0 && world.getTileEntity(cableF.xCoord, cableF.yCoord, cableF.zCoord) == cableF
+            && GridEnergy.connects(cableF, ForgeDirection.EAST),
+            "a point placed beside a GregTech tin cable connects it (GT6-style cables don't by themselves), and the point's EU "
+                + "reaches a hull through it, the cable unburnt (was loose: " + cableFLoose + ", " + f + " EU)");
+        MetaPipeEntity pipeB = pipe(cableB);
+        int south = 1 << ForgeDirection.SOUTH.ordinal();
+        SelfTest.check(pipeB != null && !pipeB.isConnectedAtSide(ForgeDirection.NORTH) && pointB1.looseCables == south
+            && GridEnergy.Gt.demand(cableB, ForgeDirection.NORTH, 1000, 32, 1) == 0 && !GridEnergy.connects(cableB, ForgeDirection.SOUTH),
+            "a cable beside a point that nothing connected takes no share, draws no arm, and WAILA says it isn't connected (sides "
+                + pointB1.looseCables + ")");
     }
 
     void checkSecond() {
@@ -376,6 +390,12 @@ public final class GridSelfTest { // public: Forge calls its tick handler from a
         placed.add(new Object[] { w, x, yy, z });
         placed.add(new Object[] { w, x, yy - 1, z });
         return w.getTileEntity(x, yy, z);
+    }
+
+    static MetaPipeEntity pipe(TileEntity te) {
+        return te instanceof IGregTechTileEntity && ((IGregTechTileEntity) te).getMetaTileEntity() instanceof MetaPipeEntity
+            ? (MetaPipeEntity) ((IGregTechTileEntity) te).getMetaTileEntity()
+            : null;
     }
 
     static long stored(TileEntity te) {

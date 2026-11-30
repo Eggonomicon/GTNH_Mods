@@ -51,6 +51,8 @@ public final class GridHud implements IWailaDataProvider {
         if (s.hasKey("Capacity")) out.add(grey + String.format("Stored: %,d / %,d EU", s.getLong("Stored"), s.getLong("Capacity")));
         out.add(grey + String.format("Network: in %,d, out %,d EU/s", s.getLong("In"), s.getLong("Out")));
         if (s.hasKey("Lost")) out.add(grey + String.format("Lost on the way: %,d EU/s", s.getLong("Lost")));
+        if (s.hasKey("Loose")) out.add(EnumChatFormatting.YELLOW + (s.getInteger("Loose") == 1 ? "A GregTech cable beside it isn't connected"
+            : s.getInteger("Loose") + " GregTech cables beside it aren't connected") + ": use wire cutters on the cable");
         return out;
     }
 

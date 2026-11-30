@@ -6,6 +6,33 @@ Gameplay additions for the Valier server. **Since 2.0.0 it is needed on the serv
 The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar
 (the same jar, named `valiertweaks.jar`; keep only one Valier Tweaks jar in `mods`).
 
+## 2.4.3: Grid blocks and Valier pipes connect to GregTech cables and pipes (server side; 2.4.x players can still join)
+
+GTNH uses GT6-style cables and pipes (`gt6Cable`, `gt6Pipe`). A GregTech cable or pipe only connects on the sides a
+player connects it, so a block placed next to an existing one isn't connected.
+
+### Valier pipes and GregTech pipes
+- **Item pipes:** placing a Valier item pipe now connects the GregTech item pipes next to it on the side facing it, as
+  a wrench would. It only connects pipes you may change (claims).
+  - A Push face sends items into the GregTech pipe, which carries them on.
+  - A GregTech item pipe delivers into the Valier pipe through a **Provide** or **Push/Pull** face, on to the network's
+    Push faces.
+  - Only GregTech item pipes push into Valier pipes this way. Machines that push their output into item ducts can't, so
+    a face left on Provide doesn't start taking a machine's output.
+  - **For a GregTech item pipe placed before 2.4.3:** use a wrench on its side facing the Valier pipe. Before 2.4.3 it
+    couldn't connect at all.
+- **Fluid pipes** needed no change. A GregTech fluid pipe lets fluid in and out on a side with no tank, so Valier fluid
+  pipe faces fill it (Push) and drain it (Pull) whether or not it's connected. It just doesn't draw a connection.
+
+### Grid Plugs and Points and GregTech cables
+- **Placing a Grid Plug or Point** now connects the GregTech cables next to it on the side facing it, as wire cutters
+  would. It only connects cables you may change (claims).
+- **For one placed before 2.4.3:** use wire cutters on the cable's side facing the Grid block. Placing a cable by
+  clicking on the Grid block also connects it.
+- **WAILA** on a Plug or Point says when a cable next to it isn't connected.
+- **Arms** are drawn only to connected cables. This needs the 2.4.3 jar on your computer; older jars still draw them.
+- **Unconnected cables:** a point no longer asks its network for power for a cable that isn't connected to it.
+
 ## 2.4.2: separate In and Out lists on Push/Pull faces (an advanced option)
 
 For a machine you both feed and empty through one face. A Push/Pull face's menu has a small button beside the list

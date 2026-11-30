@@ -4,6 +4,7 @@ import java.util.UUID;
 
 import net.minecraft.block.Block;
 import net.minecraft.inventory.IInventory;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.network.NetworkManager;
@@ -14,6 +15,8 @@ import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.FluidTankInfo;
 import net.minecraftforge.fluids.IFluidHandler;
 
+import cpw.mods.fml.common.Optional;
+
 /**
  * A pipe. It never ticks and holds nothing in transit: {@link PipeNetworks} finds which pipes join up and runs only the
  * Extract and Request faces, each on its own timer, moving straight from block to block. The pipe keeps which of its
@@ -23,7 +26,8 @@ import net.minecraftforge.fluids.IFluidHandler;
  * Players' computers get one number per pipe: its joins and the face modes ({@link #renderState}), all the renderer
  * reads.
  */
-public class TilePipe extends TileEntity {
+@Optional.Interface(iface = "cofh.api.transport.IItemDuct", modid = "CoFHAPI|transport")
+public class TilePipe extends TileEntity implements cofh.api.transport.IItemDuct {
 
     /** Sides shut with a wrench (bit per ForgeDirection ordinal). */
     int blocked;
@@ -86,6 +90,23 @@ public class TilePipe extends TileEntity {
         FaceConfig f = faces[side];
         FaceMode m = f == null ? FaceMode.PROVIDE : f.mode;
         return m == FaceMode.EXTRACT || m == FaceMode.PROVIDE || m == FaceMode.PUSH_PULL;
+    }
+
+    /**
+     * 2.4.3: as a CoFH item duct, GregTech item pipes (GT6-style) connect to an item pipe and deliver into it
+     * ({@link GtPipes}). Only a GregTech item pipe on that side pushes in this way, through a Provide or Push/Pull face,
+     * on to the network's Push faces (as a loot spawner does). Machines that push their output into ducts are refused,
+     * so a face on Provide doesn't start taking every neighbour's output. Returns what's left.
+     */
+    @Override
+    @Optional.Method(modid = "CoFHAPI|transport")
+    public ItemStack insertItem(ForgeDirection from, ItemStack item) {
+        if (item == null || worldObj == null || worldObj.isRemote || from == null || from == ForgeDirection.UNKNOWN
+            || kind() != PipeKind.ITEM) return item;
+        int x = xCoord + from.offsetX, y = yCoord + from.offsetY, z = zCoord + from.offsetZ;
+        if (y < 0 || y >= worldObj.getHeight() || !worldObj.blockExists(x, y, z) || !GtPipes.isItemPipe(worldObj.getTileEntity(x, y, z)))
+            return item;
+        return PipeNetworks.pushInto(worldObj, xCoord, yCoord, zCoord, from.ordinal(), item);
     }
 
     public UUID owner() {

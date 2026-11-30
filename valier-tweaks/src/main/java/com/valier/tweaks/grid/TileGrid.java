@@ -42,6 +42,8 @@ public abstract class TileGrid extends TileEntity {
     GridNet network;
     /** EU in or out this tick and last second (for menus and WAILA). */
     long moved, movedSecond, movedLast;
+    /** Plugs and points: sides where a GregTech cable touches it unconnected (a bit each; checked once a second). */
+    int looseCables;
 
     // On players' computers: its network's name and colour (RGB; -1: on none).
     public String shownNet = "";

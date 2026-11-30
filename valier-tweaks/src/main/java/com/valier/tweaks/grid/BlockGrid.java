@@ -217,6 +217,9 @@ public class BlockGrid extends BlockContainer {
         if (w.isRemote || !(te instanceof TileGrid)) return;
         TileGrid t = (TileGrid) te;
         if (placer instanceof EntityPlayer) t.setOwner(((EntityPlayer) placer).getUniqueID());
+        // GT6-style cables don't connect to a block placed beside them: connect those facing a plug or point.
+        if (placer instanceof EntityPlayer && (t instanceof TileGridPlug || t instanceof TileGridPoint))
+            GridEnergy.connectCables(t, (EntityPlayer) placer);
         NBTTagCompound tag = stack.hasTagCompound() ? stack.getTagCompound()
             .getCompoundTag(ITEM_TAG) : null;
         if (tag != null) {

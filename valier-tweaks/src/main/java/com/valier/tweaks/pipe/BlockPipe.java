@@ -135,6 +135,8 @@ public class BlockPipe extends BlockContainer {
             TileEntity n = world.getTileEntity(x + d.offsetX, y + d.offsetY, z + d.offsetZ);
             if (n instanceof TilePipe) ((TilePipe) n).updateConnections();
         }
+        // 2.4.3: GT6-style GregTech item pipes don't connect to a block placed beside them: connect those facing it.
+        if (placer instanceof EntityPlayer) GtPipes.connect(p, (EntityPlayer) placer);
     }
 
     @Override

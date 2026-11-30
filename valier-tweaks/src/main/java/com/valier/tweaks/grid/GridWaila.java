@@ -34,6 +34,7 @@ public final class GridWaila implements IWailaDataProvider {
         s.setString("Net", t.net);
         s.setLong("Moved", t.movedLast);
         s.setInteger("Kind", t.kind());
+        if (t.looseCables != 0) s.setInteger("Loose", Integer.bitCount(t.looseCables));
         if (t instanceof TileGridCell) {
             s.setLong("Stored", ((TileGridCell) t).stored);
             s.setLong("Capacity", ((TileGridCell) t).capacity());

@@ -83,9 +83,9 @@ public final class SelfTest {
         if (!"trees".equals(step) && !"peaceful".equals(step) && !"boilers".equals(step) && !"lootspawner".equals(step)
             && !"xpcrafter".equals(step) && !"railboiler".equals(step) && !"mod".equals(step) && !"pipes".equals(step) && !"pipeperf".equals(step)
             && !"barrels".equals(step) && !"barrelperf".equals(step) && !"barrelcontroller".equals(step) && !"satchels".equals(step)
-            && !"grid".equals(step) && !"gridperf".equals(step) && !"cost".equals(step) && !"pipebench".equals(step)
+            && !"grid".equals(step) && !"gridperf".equals(step) && !"gtpipes".equals(step) && !"cost".equals(step) && !"pipebench".equals(step)
             && !"oplock".equals(step) && !"quests".equals(step) && !"wand".equals(step) && !"pdimreset".equals(step) && !"pdimterrain".equals(step) && !"spectate".equals(step)) {
-            sender.addChatMessage(new ChatComponentText("Steps: trees, peaceful, boilers, lootspawner, xpcrafter, railboiler, mod, pipes, pipeperf, barrels, barrelperf, barrelcontroller, satchels, grid, gridperf, cost, pipebench, oplock, quests, wand, pdimreset, pdimterrain, spectate"));
+            sender.addChatMessage(new ChatComponentText("Steps: trees, peaceful, boilers, lootspawner, xpcrafter, railboiler, mod, pipes, pipeperf, barrels, barrelperf, barrelcontroller, satchels, grid, gridperf, gtpipes, cost, pipebench, oplock, quests, wand, pdimreset, pdimterrain, spectate"));
             return;
         }
         passed = failed = 0;
@@ -105,6 +105,7 @@ public final class SelfTest {
             else if ("satchels".equals(step)) new com.valier.tweaks.storage.SatchelSelfTest().start();
             else if ("grid".equals(step)) new com.valier.tweaks.grid.GridSelfTest().start();
             else if ("gridperf".equals(step)) new com.valier.tweaks.grid.GridPerfTest().start();
+            else if ("gtpipes".equals(step)) new GtPipeSelfTest().start();
             else if ("cost".equals(step)) new CostSelfTest().start();
             else if ("pipebench".equals(step)) new PipeBench().start();
             else if ("pdimreset".equals(step)) new PdimResetSelfTest().start();
@@ -555,6 +556,9 @@ public final class SelfTest {
      */
     public static void keepLoaded(net.minecraft.world.WorldServer w, int cx0, int cz0, int cx1, int cz1) {
         if (w == null) return;
+        // A world with no player (and no forced chunk) stops ticking its blocks after a minute: GregTech machines and
+        // loot spawners would stand still in any step run later than that on an empty test server (2.4.3).
+        w.resetUpdateEntityTick();
         for (int cx = cx0; cx <= cx1; cx++) for (int cz = cz0; cz <= cz1; cz++) w.theChunkProviderServer.loadChunk(cx, cz);
     }
 
