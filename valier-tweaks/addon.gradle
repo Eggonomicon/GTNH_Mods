@@ -3,7 +3,8 @@
 // Plain Forge: no GregTech, so XP crafters don't work there, they are only shown.
 if (project.hasProperty("valierDevClient")) {
     tasks.named("runClient") {
-        systemProperty("valiertweaks.devclient", "true")
+        // -PvalierDevClient=skins (2.4.4): only the barrel skins (DevSkins)
+        systemProperty("valiertweaks.devclient", project.property("valierDevClient") == "skins" ? "skins" : "true")
         args("--width", "1280", "--height", "720")
     }
 }

@@ -58,7 +58,7 @@ public final class ModBlocks {
         GameRegistry.registerTileEntity(com.valier.tweaks.storage.TileBarrel.class, ValierTweaks.MODID + ".Barrel");
         barrelController = new com.valier.tweaks.storage.BlockBarrelController(); // 2.4.0
         barrelController.setCreativeTab(tab);
-        GameRegistry.registerBlock(barrelController, "barrel_controller");
+        GameRegistry.registerBlock(barrelController, com.valier.tweaks.storage.ItemBlockBarrelController.class, "barrel_controller");
         GameRegistry.registerTileEntity(com.valier.tweaks.storage.TileBarrelController.class, ValierTweaks.MODID + ".BarrelController");
         barrelUpgrade = new com.valier.tweaks.storage.ItemBarrelUpgrade();
         barrelUpgrade.setCreativeTab(tab);

@@ -26,15 +26,21 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * The Valier Barrel block (metadata: its tier, {@link BarrelTier}). JABBA's controls: right-click puts the held stack
+ * The Valier Barrel block (metadata: its tier, {@link BarrelTier}; its look, {@link BarrelSkin}, is in its tile). JABBA's controls: right-click puts the held stack
  * in (a quick second right-click puts in every matching item you carry), left-click takes a stack (sneaking: one), sneak
  * + right-click with an empty hand opens its menu ({@link BarrelMenu}), a wrench (sneaking) picks it up with what it
  * holds, a Barrel Upgrade makes it the next tier. Broken any way, it drops as a barrel item holding what it held.
  */
 public class BlockBarrel extends BlockContainer {
 
+    /** By skin, then tier ({@link BarrelSkin}, {@link BarrelTier}). */
     @SideOnly(Side.CLIENT)
-    private IIcon[] side, top, front;
+    private IIcon[][] side, top, front;
+    /**
+     * The skin an item is being drawn in (set only while {@link com.valier.tweaks.client.RenderSkinnedItem} draws a
+     * barrel item that has one; the item's faces come from {@link #getIcon(int, int)}, which has no stack to ask).
+     */
+    public static int itemSkin;
 
     public BlockBarrel() {
         super(Material.wood);
@@ -68,36 +74,41 @@ public class BlockBarrel extends BlockContainer {
     @Override
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister r) {
-        side = new IIcon[BarrelTier.METAS];
-        top = new IIcon[BarrelTier.METAS];
-        front = new IIcon[BarrelTier.METAS];
-        for (int t = 0; t < BarrelTier.METAS; t++) {
-            side[t] = r.registerIcon(ValierTweaks.MODID + ":barrel_side_" + t);
-            top[t] = r.registerIcon(ValierTweaks.MODID + ":barrel_top_" + t);
-            front[t] = r.registerIcon(ValierTweaks.MODID + ":barrel_front_" + t);
+        side = new IIcon[BarrelSkin.COUNT][BarrelTier.METAS];
+        top = new IIcon[BarrelSkin.COUNT][BarrelTier.METAS];
+        front = new IIcon[BarrelSkin.COUNT][BarrelTier.METAS];
+        for (int k = 0; k < BarrelSkin.COUNT; k++) {
+            String name = ValierTweaks.MODID + ":barrel_" + BarrelSkin.KEYS[k];
+            for (int t = 0; t < BarrelTier.METAS; t++) {
+                side[k][t] = r.registerIcon(name + "side_" + t);
+                top[k][t] = r.registerIcon(name + "top_" + t);
+                front[k][t] = r.registerIcon(name + "front_" + t);
+            }
         }
-        blockIcon = side[0];
+        blockIcon = side[0][0];
     }
 
     /** As an item: its label faces south (towards the player in an inventory). */
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(int s, int meta) {
-        return icon(s, BarrelTier.clamp(meta), 3);
+        return icon(s, BarrelTier.clamp(meta), 3, itemSkin);
     }
 
+    /** In the world: drawn once when its chunk is (not per frame), with the facing and skin its tile already holds. */
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(IBlockAccess w, int x, int y, int z, int s) {
         TileEntity te = w.getTileEntity(x, y, z);
-        int facing = te instanceof TileBarrel ? ((TileBarrel) te).facing : 3;
-        return icon(s, BarrelTier.clamp(w.getBlockMetadata(x, y, z)), facing);
+        TileBarrel b = te instanceof TileBarrel ? (TileBarrel) te : null;
+        return icon(s, BarrelTier.clamp(w.getBlockMetadata(x, y, z)), b != null ? b.facing : 3, b != null ? b.skin : 0);
     }
 
     @SideOnly(Side.CLIENT)
-    private IIcon icon(int s, int t, int facing) {
-        if (s == 0 || s == 1) return top[t];
-        return s == facing ? front[t] : side[t];
+    private IIcon icon(int s, int t, int facing, int skin) {
+        int k = BarrelSkin.clamp(skin);
+        if (s == 0 || s == 1) return top[k][t];
+        return s == facing ? front[k][t] : side[k][t];
     }
 
     /** The label faces the player who placed it. */
@@ -164,9 +175,12 @@ public class BlockBarrel extends BlockContainer {
         return new ArrayList<>(); // breakBlock dropped it, with what it held
     }
 
+    /** Middle-click (creative): an empty barrel of its tier, in its skin. */
     @Override
     public ItemStack getPickBlock(MovingObjectPosition target, World w, int x, int y, int z) {
-        return new ItemStack(this, 1, BarrelTier.clamp(w.getBlockMetadata(x, y, z)));
+        TileEntity te = w.getTileEntity(x, y, z);
+        return BarrelSkin.set(new ItemStack(this, 1, BarrelTier.clamp(w.getBlockMetadata(x, y, z))),
+            te instanceof TileBarrel ? ((TileBarrel) te).skin : BarrelSkin.CLASSIC);
     }
 
     @Override

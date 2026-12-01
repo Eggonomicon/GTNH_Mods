@@ -22,14 +22,15 @@ import com.valier.tweaks.pipe.ValierMenu;
 
 /**
  * A barrel's menu (sneak + right-click with an empty hand): what it holds, lock, void overflow, ore dictionary (2.3.3),
- * keep (for automation),
+ * its look ({@link BarrelSkin}, 2.4.4), keep (for automation),
  * and its channel: type a name (or click one of your team's channels) and link, or unlink. The server sends its state
  * as one compound ({@link PipeFaceMessage}); buttons come back as {@link com.valier.tweaks.pipe.PipeActionMessage}s
  * with the codes below.
  */
 public class BarrelMenu extends Container implements ValierMenu {
 
-    public static final int LOCK = 30, VOID = 31, KEEP = 32, LINK = 33, UNLINK = 34, ORE = 35;
+    /** SKIN (2.4.4): a = 1 for the next look, -1 for the one before. */
+    public static final int LOCK = 30, VOID = 31, KEEP = 32, LINK = 33, UNLINK = 34, ORE = 35, SKIN = 36;
     public static final int INV_Y = 140, HOTBAR_Y = 198;
 
     final TileBarrel tile;
@@ -38,7 +39,7 @@ public class BarrelMenu extends Container implements ValierMenu {
     // What the screen shows (from the server).
     public ItemStack item;
     public long count, capacity, keep, stacks;
-    public int tier, barrels;
+    public int tier, barrels, skin;
     public boolean locked, voidOverflow, ore;
     public String channel = "", note = "";
     public final List<String[]> channels = new ArrayList<>();
@@ -111,6 +112,9 @@ public class BarrelMenu extends Container implements ValierMenu {
                     .isEmpty()) d.leave(tile);
                 break;
             }
+            case SKIN:
+                tile.setSkin(BarrelSkin.step(tile.skin, a < 0 ? -1 : 1));
+                break;
             default:
                 return;
         }
@@ -149,6 +153,7 @@ public class BarrelMenu extends Container implements ValierMenu {
         t.setLong("Stacks", st.stacks);
         t.setLong("Keep", st.keep);
         t.setInteger("Tier", tile.tier);
+        t.setInteger("Skin", tile.skin);
         t.setBoolean("Locked", st.locked);
         t.setBoolean("Void", st.voidOverflow);
         t.setBoolean("Ore", st.ore);
@@ -182,6 +187,7 @@ public class BarrelMenu extends Container implements ValierMenu {
         stacks = t.getLong("Stacks");
         keep = t.getLong("Keep");
         tier = t.getInteger("Tier");
+        skin = BarrelSkin.clamp(t.getInteger("Skin"));
         locked = t.getBoolean("Locked");
         voidOverflow = t.getBoolean("Void");
         ore = t.getBoolean("Ore");

@@ -13,7 +13,8 @@ import net.minecraft.world.World;
 
 /**
  * A barrel as an item (metadata: its tier). Picked up with a wrench or broken, it holds what the barrel held and the
- * channel it was on ({@value BarrelClicks#ITEM_TAG}); placed, it holds that again and joins that channel again.
+ * channel it was on ({@value BarrelClicks#ITEM_TAG}), and its skin ({@link BarrelSkin}); placed, it holds that again,
+ * joins that channel again and looks the same.
  */
 public class ItemBlockBarrel extends ItemBlock {
 
@@ -50,8 +51,10 @@ public class ItemBlockBarrel extends ItemBlock {
         float hz, int meta) {
         if (!super.placeBlockAt(stack, player, world, x, y, z, side, hx, hy, hz, meta)) return false;
         TileEntity te = world.getTileEntity(x, y, z);
-        if (world.isRemote || !(te instanceof TileBarrel)) return true;
+        if (!(te instanceof TileBarrel)) return true;
         TileBarrel t = (TileBarrel) te;
+        t.skin = BarrelSkin.of(stack); // both sides: the player's own computer draws it in its look straight away
+        if (world.isRemote) return true;
         t.tier = BarrelTier.clamp(stack.getItemDamage());
         t.owner = player == null ? null : player.getUniqueID();
         NBTTagCompound tag = tag(stack);
@@ -108,8 +111,11 @@ public class ItemBlockBarrel extends ItemBlock {
             if (!tag.getString("Channel")
                 .isEmpty()) list.add(EnumChatFormatting.LIGHT_PURPLE + "Rejoins channel \"" + tag.getString("Channel") + "\" when placed");
         }
+        int skin = BarrelSkin.of(stack);
+        if (skin != BarrelSkin.CLASSIC) list.add(EnumChatFormatting.GRAY + "Look: " + BarrelSkin.NAMES[skin]);
         if (!creative) list.add(EnumChatFormatting.DARK_GRAY + "Right-click: put in. Left-click: take a stack.");
         else list.add(EnumChatFormatting.DARK_GRAY + "Left-click: take a stack. Sneaking: one.");
         list.add(EnumChatFormatting.DARK_GRAY + "Sneak + right-click, empty hand: its menu.");
+        list.add(EnumChatFormatting.DARK_GRAY + "Sneak + mouse wheel in the hand: its look.");
     }
 }

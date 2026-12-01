@@ -22,13 +22,14 @@ import com.valier.tweaks.pipe.PipeFaceMessage;
 import com.valier.tweaks.pipe.ValierMenu;
 
 /**
- * A Barrel Controller's menu (right-click with an empty hand): how many barrels it reaches, what they hold, and the
- * "fill empty barrels" switch. The state goes out as one compound ({@link PipeFaceMessage}) at most twice a second while
+ * A Barrel Controller's menu (right-click with an empty hand): how many barrels it reaches, what they hold, the
+ * "fill empty barrels" switch and its look ({@link BarrelSkin}, 2.4.4). The state goes out as one compound ({@link PipeFaceMessage}) at most twice a second while
  * it is open; the switch comes back as a {@link com.valier.tweaks.pipe.PipeActionMessage}.
  */
 public class BarrelControllerMenu extends Container implements ValierMenu {
 
-    public static final int FILL = 40;
+    /** SKIN (2.4.4): a = 1 for the next look, -1 for the one before. */
+    public static final int FILL = 40, SKIN = 41;
     /** Kinds of item the menu lists (the most first). */
     public static final int SHOWN = 8;
 
@@ -36,7 +37,7 @@ public class BarrelControllerMenu extends Container implements ValierMenu {
     final World world;
     public final int x, y, z;
     // What the screen shows (from the server).
-    public int barrels, stores, kinds, empties, max, range;
+    public int barrels, stores, kinds, empties, max, range, skin;
     public boolean fillEmpty, capped;
     public final List<ItemStack> top = new ArrayList<>();
     public final List<Long> topCount = new ArrayList<>();
@@ -69,11 +70,13 @@ public class BarrelControllerMenu extends Container implements ValierMenu {
     @Override
     public void apply(EntityPlayer player, int action, int a, int b, ItemStack stack, String text) {
         if (!server() || !LootSpawners.mayChange(player, world, x, y, z)) return;
-        if (action != FILL) return;
-        tile.fillEmpty = !tile.fillEmpty;
-        tile.markDirty();
-        ValierTweaks.LOG.info("{} turned fill empty barrels {} on the Barrel Controller at {} {} {}", player.getCommandSenderName(),
-            tile.fillEmpty ? "on" : "off", x, y, z);
+        if (action == SKIN) tile.setSkin(BarrelSkin.step(tile.skin, a < 0 ? -1 : 1));
+        else if (action == FILL) {
+            tile.fillEmpty = !tile.fillEmpty;
+            tile.markDirty();
+            ValierTweaks.LOG.info("{} turned fill empty barrels {} on the Barrel Controller at {} {} {}", player.getCommandSenderName(),
+                tile.fillEmpty ? "on" : "off", x, y, z);
+        } else return;
         ticks = 0;
         lastSent = null;
         detectAndSendChanges();
@@ -112,6 +115,7 @@ public class BarrelControllerMenu extends Container implements ValierMenu {
         t.setInteger("Range", TweaksConfig.barrelControllerRange);
         t.setBoolean("Fill", tile.fillEmpty);
         t.setBoolean("Capped", tile.capped);
+        t.setInteger("Skin", tile.skin);
         // The kinds held most of (summed over barrels holding the same item).
         Map<TileBarrelController.Key, long[]> sum = new HashMap<>();
         Map<TileBarrelController.Key, ItemStack> item = new HashMap<>();
@@ -146,6 +150,7 @@ public class BarrelControllerMenu extends Container implements ValierMenu {
         range = t.getInteger("Range");
         fillEmpty = t.getBoolean("Fill");
         capped = t.getBoolean("Capped");
+        skin = BarrelSkin.clamp(t.getInteger("Skin"));
         top.clear();
         topCount.clear();
         NBTTagList list = t.getTagList("Top", 10);

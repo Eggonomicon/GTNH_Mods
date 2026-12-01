@@ -3,7 +3,8 @@
 Every texture in `src/main/resources/assets/valiertweaks/textures/` is drawn by `tools/gen_textures.py`, from code: no
 image is used as input, and nothing is copied or traced from vanilla Minecraft, GregTech, EnderIO, Create or any other
 mod. Run `python tools/gen_textures.py --preview` to draw them again; `docs/textures-preview.png` shows them side by
-side.
+side. The one exception is the Sci-fi barrel skin (2.4.4, below): Codex drew it, also from code, and
+`tools/codex_skins.py` makes the game textures from its layers in `art/codex-32/`.
 
 | Texture | What it is |
 |---|---|
@@ -19,6 +20,12 @@ side.
 | `blocks/barrel_side_0..6.png`, `barrel_front_0..6.png`, `barrel_top_0..6.png` (2.3.0) | Wooden staves held by two metal bands and a rim in each tier's GregTech hull metal (iron, steel, aluminium, stainless steel, titanium, tungstensteel, chrome); the front with a recessed label panel; the lid with planks across and a small metal plate |
 | `items/barrel_upgrade_1..6.png` (2.3.0) | A band of the tier's metal around a green up arrow |
 | `blocks/barrel_controller_side.png`, `barrel_controller_front.png`, `barrel_controller_top.png` (2.4.0) | The Barrel Controller: a 2 px stone frame around barrel staves with an iron band (sides), four small barrel heads around a red lamp (front), and smooth stone with a set diamond (top) |
+| `blocks/barrel_dark_side_0..7.png`, `barrel_dark_front_0..7.png`, `barrel_dark_top_0..7.png` (2.4.4) | The Dark oak barrel skin: the same barrel shapes (rim, bands and lid plate in each tier's metal) with near-black staves and a darker label panel |
+| `blocks/barrel_hull_side_0..7.png`, `barrel_hull_front_0..7.png`, `barrel_hull_top_0..7.png` (2.4.4) | The Machine hull barrel skin: grey steel plates with a middle seam and rivets in place of staves (the lid in four riveted plates), a dark steel label panel; rim and bands in each tier's metal |
+| `blocks/barrel_gilded_side_0..7.png`, `barrel_gilded_front_0..7.png`, `barrel_gilded_top_0..7.png` (2.4.4) | The Gilded barrel skin: mahogany staves with gold corner flourishes, gold studs, gold rivets, a gold label frame and a gold lid plate; rim and bands in each tier's metal |
+| `blocks/barrel_controller_dark_*.png`, `barrel_controller_hull_*.png`, `barrel_controller_gilded_*.png` (side, front, top; 2.4.4) | The Barrel Controller's skins: its frame in dark basalt, riveted steel or gold around that skin's barrel body; the band, lamp cross and diamond ring in the skin's metal |
+| `blocks/barrel_scifi_side_0..7.png`, `barrel_scifi_front_0..7.png`, `barrel_scifi_top_0..7.png` (32x32, 2.4.4) | The Sci-fi barrel skin: blue-grey chamfered panels with cyan lights, a dark display on the front with a darker count strip; a 4 px frame in each tier's metal. Drawn by OpenAI Codex at the user's request on 30 Nov 2026 with its own script (`art/codex-32/make_textures.py`: every pixel placed in code; no image model, images, fonts or asset packs read; see `art/codex-32/SCI-FI/NOTES.md` and `validation.json`). `tools/codex_skins.py` takes its body layers as drawn and recolours its grey frame layers into the tiers' metals (the same metals as the other barrels) |
+| `blocks/barrel_controller_scifi_side.png`, `_front.png`, `_top.png` (32x32, 2.4.4) | The Barrel Controller's Sci-fi skin: steel panels and four small framed panels round a cyan core; from the same Codex script, copied as drawn |
 | `items/satchel_0..6.png` (2.3.0) | A leather satchel with a strap loop, a flap edged in the tier's metal and a clasp (Creative: rainbow bands) |
 | `items/flask_0..6.png` (2.3.0) | A round glass flask of blue fluid with a neck band and cap in the tier's metal |
 | `items/satchel_upgrade_1..5.png`, `flask_upgrade_1..5.png` (2.3.0) | The barrel upgrade's band around a small satchel or a blue drop |

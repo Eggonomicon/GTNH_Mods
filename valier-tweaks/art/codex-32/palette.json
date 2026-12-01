@@ -1,0 +1,98 @@
+{
+  "ARCANE": {
+    "palette": {
+      "ink": "#211D21",
+      "strip": "#141216",
+      "base": "#45414A",
+      "shade": "#3C3841",
+      "grain": "#4F4A54",
+      "edge": "#644A3C",
+      "metal": "#947651",
+      "shine": "#BEA17A",
+      "rune": "#4B8A88",
+      "glow": "#8DCCBB",
+      "violet": "#7C638A",
+      "wood": "#70513E"
+    },
+    "faces": [
+      "Broad recessed slate display inside timber uprights; two tiny teal inlays.",
+      "Dark boarded crate with a split-V brace, bronze joints and a teal maker seal.",
+      "Three broad violet-brown lid boards, bronze end rails and an offset teal seal.",
+      "Four miniature framed storage panels surrounding a teal routing crystal.",
+      "Split-V timber brace with a three-pixel teal routing mark.",
+      "Boarded controller lid with a bronze socket and teal crystal cap."
+    ]
+  },
+  "SCI-FI": {
+    "palette": {
+      "ink": "#172029",
+      "strip": "#0E151C",
+      "base": "#3C4850",
+      "shade": "#333E46",
+      "grain": "#435058",
+      "edge": "#4C5C65",
+      "metal": "#7E9199",
+      "shine": "#AFBEC2",
+      "rune": "#338F98",
+      "glow": "#8DD5CF",
+      "violet": "#566B75",
+      "wood": "#3F5059"
+    },
+    "faces": [
+      "Large quiet cargo display with narrow reinforced rails and one cyan status slit.",
+      "Solid cargo crate: wide split-V struts, bolted joins and a cyan identity tab.",
+      "Three simple cargo-lid slabs with end rails, two recessed joints and a cyan latch.",
+      "Four miniature cargo displays around a square cyan sorting lamp.",
+      "Reinforced V-strut cargo side with a small cyan routing indicator.",
+      "Three-slab controller lid with a compact illuminated routing socket."
+    ]
+  },
+  "WOODEN": {
+    "palette": {
+      "ink": "#2B2119",
+      "strip": "#1A1610",
+      "base": "#5B5548",
+      "shade": "#514C40",
+      "grain": "#635D50",
+      "edge": "#725132",
+      "metal": "#997448",
+      "shine": "#BF9B66",
+      "rune": "#8E6E44",
+      "glow": "#C9AF78",
+      "violet": "#65442C",
+      "wood": "#805B36"
+    },
+    "faces": [
+      "Broad muted sand-brown display recessed between heavy timber posts and pegs.",
+      "Three solid boards behind a broad split-V timber brace with inset joinery.",
+      "Plain three-plank lid with thick end rails and staggered dark board joints.",
+      "Four small framed timber barrels around an amber sorting lamp.",
+      "Pegged split-V crate brace with a small amber routing mark.",
+      "Simple boarded lid with a square amber lamp socket."
+    ]
+  },
+  "STEAMPUNK": {
+    "palette": {
+      "ink": "#2C211B",
+      "strip": "#1A1410",
+      "base": "#51483C",
+      "shade": "#473F34",
+      "grain": "#5B5144",
+      "edge": "#785337",
+      "metal": "#A17945",
+      "shine": "#C29D61",
+      "rune": "#A66A49",
+      "glow": "#D5BE88",
+      "violet": "#755741",
+      "wood": "#62432F"
+    },
+    "faces": [
+      "Large quiet display in dark timber posts with isolated brass and copper fasteners.",
+      "Dark boarded crate with split-V brass struts and a short copper supply elbow.",
+      "Three dark lid boards held by brass end rails and a small copper latch.",
+      "Four miniature timber barrels around a compact brass pressure gauge.",
+      "Brass V-struts with a short copper pipe and amber pressure indicator.",
+      "Boarded lid with a riveted brass manifold and copper feed."
+    ]
+  }
+}

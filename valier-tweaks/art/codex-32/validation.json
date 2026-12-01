@@ -1,0 +1,86 @@
+{
+  "resolution": [
+    32,
+    32
+  ],
+  "production_textures": 36,
+  "preview_images": 5,
+  "themes": {
+    "ARCANE": {
+      "passed": true,
+      "textures": 9,
+      "native_detail_comparisons": 9,
+      "item_luminance_min": 57.5,
+      "item_luminance_max": 75.785,
+      "count_luminance_max": 18.714,
+      "sha256": {
+        "barrel_front_body.png": "5769b8deac184ef5b96cb360e3c6788e7b29b8b896941715f02a66d53bef9d85",
+        "barrel_front_frame.png": "d1817c6d2851d6199e387f9961effe45733170189764b1adb72f001fdbe70f9d",
+        "barrel_side_body.png": "4c1586723afb760035e182be193f6a719051d10600423cd115aeb490cd315431",
+        "barrel_side_frame.png": "d1817c6d2851d6199e387f9961effe45733170189764b1adb72f001fdbe70f9d",
+        "barrel_top_body.png": "f6e2d0e18f7e2cad086d033ee2374fd51b5e31bf6973704730341f7c9b974158",
+        "barrel_top_frame.png": "29e22a80e244c2891b71704bfc2ec469fdba36926ad7a4519100d38dac9e9b5b",
+        "controller_front.png": "4e404db517b1c7753940aec883dd1e05e0494040412a9d3cc4aaecfd18154e8a",
+        "controller_side.png": "57f7acb1014dc085c85753490b89ffb66797971e93c5c45b0147597ceb0a89f4",
+        "controller_top.png": "5bfc72ae916b4a6192bbc6a21f0c3dec2b448fadf3333a5f1e0635fadc43706b"
+      }
+    },
+    "SCI-FI": {
+      "passed": true,
+      "textures": 9,
+      "native_detail_comparisons": 9,
+      "item_luminance_min": 60.239,
+      "item_luminance_max": 77.814,
+      "count_luminance_max": 20.017,
+      "sha256": {
+        "barrel_front_body.png": "f0b37f59f8c1ca54965b1894fd2261ac49cb011e9b0d2f3db2144b94bb650642",
+        "barrel_front_frame.png": "d1817c6d2851d6199e387f9961effe45733170189764b1adb72f001fdbe70f9d",
+        "barrel_side_body.png": "18c83a928831d3a835029132db7a6b19677b8f599b0383befffa27a3da28c122",
+        "barrel_side_frame.png": "d1817c6d2851d6199e387f9961effe45733170189764b1adb72f001fdbe70f9d",
+        "barrel_top_body.png": "18539a5ba08b40530d55f41456f648bd32c63bf641ffd33848fb2639df693d7f",
+        "barrel_top_frame.png": "29e22a80e244c2891b71704bfc2ec469fdba36926ad7a4519100d38dac9e9b5b",
+        "controller_front.png": "159787443c4261207a5fdad5ccf15edab64679e648a50b8c9a09be388195d36f",
+        "controller_side.png": "0ad2d6b203c8e7b72cfb1234247359770b68fec84c71cced84ab8d1ec7a64c23",
+        "controller_top.png": "1e18a620d3bc39c9b2ae63db9bfc67962df898c98dd467fe0fe1a46613b4697c"
+      }
+    },
+    "WOODEN": {
+      "passed": true,
+      "textures": 9,
+      "native_detail_comparisons": 9,
+      "item_luminance_min": 76.197,
+      "item_luminance_max": 93.337,
+      "count_luminance_max": 22.417,
+      "sha256": {
+        "barrel_front_body.png": "43d48dd4a37ab8c61e9d87d6679e39917915a4d64189b365d20451f36b4912bd",
+        "barrel_front_frame.png": "d1817c6d2851d6199e387f9961effe45733170189764b1adb72f001fdbe70f9d",
+        "barrel_side_body.png": "98b2727c2c95e9d413ee412a5f38386a8677b66a5395db37939c8f5a4e7d4642",
+        "barrel_side_frame.png": "d1817c6d2851d6199e387f9961effe45733170189764b1adb72f001fdbe70f9d",
+        "barrel_top_body.png": "b1ef2be40e20fcd1640dce30bb84a06ddb5f01563d3e8453a8135d627a9cbce0",
+        "barrel_top_frame.png": "29e22a80e244c2891b71704bfc2ec469fdba36926ad7a4519100d38dac9e9b5b",
+        "controller_front.png": "ece90c8561ef45a3a788e5f8b90f62604e9be13870acedd9f055f7819220f293",
+        "controller_side.png": "f1848724a958e2ff975d278a1a68cb4724dc8fe8d3f774fc4f3c366c28f05a1d",
+        "controller_top.png": "7579e7a3a7755936a9e2d96796c5d19919e2bd69404f2b0670f4af16ff405cf0"
+      }
+    },
+    "STEAMPUNK": {
+      "passed": true,
+      "textures": 9,
+      "native_detail_comparisons": 9,
+      "item_luminance_min": 63.907,
+      "item_luminance_max": 82.187,
+      "count_luminance_max": 20.987,
+      "sha256": {
+        "barrel_front_body.png": "791c0c4b56bb762eab0a702cda41e6a63a597e282e2ef6f71b76e0e75ad44de1",
+        "barrel_front_frame.png": "d1817c6d2851d6199e387f9961effe45733170189764b1adb72f001fdbe70f9d",
+        "barrel_side_body.png": "35a0b38f0f54d534d24fbaf91258cdfeee05ca88c2bf0793f70283d5178e5e95",
+        "barrel_side_frame.png": "d1817c6d2851d6199e387f9961effe45733170189764b1adb72f001fdbe70f9d",
+        "barrel_top_body.png": "8e27298a88c31ec35416c93e9fe2b61a3545a79b829ddf447351b4671bf31885",
+        "barrel_top_frame.png": "29e22a80e244c2891b71704bfc2ec469fdba36926ad7a4519100d38dac9e9b5b",
+        "controller_front.png": "b66ac32b64a1615c80fda2c6822fb0b53a92167091c8ec5f6db0e666bb15cf1e",
+        "controller_side.png": "e07bb7a20de55fe4f3f09edc3bbe166de94928554c4e1481a3d081eb41f0ccbf",
+        "controller_top.png": "b35658b2c4ee37b053cc82d552834339354da3b33a6d3667d4ad5e58e3b31775"
+      }
+    }
+  }
+}

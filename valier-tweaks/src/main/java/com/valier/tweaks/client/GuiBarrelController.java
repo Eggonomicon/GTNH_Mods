@@ -9,10 +9,11 @@ import org.lwjgl.opengl.GL11;
 import com.valier.tweaks.ValierTweaks;
 import com.valier.tweaks.pipe.PipeActionMessage;
 import com.valier.tweaks.storage.BarrelControllerMenu;
+import com.valier.tweaks.storage.BarrelSkin;
 
 /**
- * A Barrel Controller's menu ({@link BarrelControllerMenu}): the barrels it reaches, the items they hold most of, and
- * the "fill empty barrels" switch.
+ * A Barrel Controller's menu ({@link BarrelControllerMenu}): the barrels it reaches, the items they hold most of, the
+ * "fill empty barrels" switch and its look (2.4.4).
  */
 public class GuiBarrelController extends ValierScreen {
 
@@ -42,6 +43,11 @@ public class GuiBarrelController extends ValierScreen {
                 "an empty, unlocked barrel.", EnumChatFormatting.GRAY + "Click to turn it off.")
             : lines(EnumChatFormatting.WHITE + "Fill empty barrels: off", "Only items a barrel already holds (or is",
                 "locked to) go in; anything else stays", "where it came from.", EnumChatFormatting.GRAY + "Click to turn it on.");
+        Widget look = add(150, 44, 18, 18, b -> send(BarrelControllerMenu.SKIN, b == 1 ? -1 : 1, 0)); // 2.4.4
+        look.item = () -> BarrelSkin.set(new ItemStack(com.valier.tweaks.ModBlocks.barrelController), c.skin);
+        look.wheel = dir -> send(BarrelControllerMenu.SKIN, dir > 0 ? -1 : 1, 0);
+        look.tip = () -> lines(EnumChatFormatting.WHITE + "Look: " + BarrelSkin.NAMES[c.skin], "Only how it looks; it keeps its look",
+            "when broken or picked up with a wrench.", EnumChatFormatting.GRAY + "Click: next look. Right-click: back.");
         for (int i = 0; i < BarrelControllerMenu.SHOWN; i++) {
             int k = i;
             Widget w = add(8 + 20 * i, 90, 18, 18, null);
@@ -84,5 +90,12 @@ public class GuiBarrelController extends ValierScreen {
     public void drawScreen(int mx, int my, float partial) {
         super.drawScreen(mx, my, partial);
         widgetTip(mx, my);
+    }
+
+    @Override
+    public void handleMouseInput() {
+        super.handleMouseInput();
+        int dir = wheel();
+        if (dir != 0) wheelWidgets(mouseX(), mouseY(), dir);
     }
 }

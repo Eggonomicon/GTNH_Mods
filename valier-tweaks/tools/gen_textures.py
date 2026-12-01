@@ -216,13 +216,43 @@ WOOD_LO = (84, 56, 30)
 WOOD = (128, 88, 48)
 WOOD_HI = (178, 130, 76)
 
+# Barrel skins (2.4.4, BarrelSkin in Java, same order): the same barrel or Barrel Controller in another look, picked in
+# its menu. Classic keeps its 2.3/2.4 textures and names; every other skin has its own set, named
+# barrel_<skin>_side_<tier> (and _front_, _top_) and barrel_controller_<skin>_<face>. Every skin keeps the tier's metal
+# on the rim and bands (the tier still shows at a glance) and a dark label panel (the white count still reads).
+BARREL_SKINS = ['classic', 'dark', 'hull', 'gilded']
+DARK_WOOD = ((30, 20, 14), (58, 38, 26), (92, 62, 40))
+MAHOGANY = ((60, 22, 20), (104, 40, 32), (146, 66, 46))
+HULL_LO, HULL, HULL_HI = (52, 56, 64), (88, 92, 102), (136, 142, 154)
+SKIN_WOOD = {'classic': (WOOD_LO, WOOD, WOOD_HI), 'dark': DARK_WOOD, 'gilded': MAHOGANY}
+# The Gilded skin's gold flourishes: the corners inside the rim, and four studs round each band gap.
+GILT_CORNERS = {(1, 1), (2, 1), (1, 2), (14, 1), (13, 1), (14, 2), (1, 14), (2, 14), (1, 13), (14, 14), (13, 14), (14, 13)}
+GILT_STUDS = {(6, 4), (7, 5), (8, 5), (9, 4), (6, 11), (7, 10), (8, 10), (9, 11)}
 
-def barrel_wood(x, y, n):
-    """Vertical staves, a dark seam every 4 px, grain from the noise."""
+
+def barrel_wood(x, y, n, wood=None):
+    """Vertical staves, a dark seam every 4 px, grain from the noise (wood: (lo, mid, hi), classic oak by default)."""
+    lo, mid, hi = wood or (WOOD_LO, WOOD, WOOD_HI)
     if x % 4 == 0:
-        return shade(WOOD_LO, 0.95)
+        return shade(lo, 0.95)
     t = 0.3 + n[y][x] * 0.45 + (0.1 if x % 4 == 1 else 0.0)
-    return mix(WOOD, WOOD_HI, t)
+    return mix(mid, hi, t)
+
+
+def hull_plate(x, y, n):
+    """The Machine hull skin's body: riveted steel plates with a seam down the middle (light on its right edge)."""
+    if x == 8:
+        return shade(HULL_LO, 0.8)
+    if x == 9:
+        return shade(HULL_HI, 0.95)
+    if x in (6, 11) and y in (4, 11):
+        return shade(HULL_HI, 1.15)
+    return shade(mix(HULL, HULL_HI, 0.1 + n[y][x] * 0.25), 1.0)
+
+
+def skin_body(skin, x, y, n):
+    """What a skin's barrel is made of, between its bands: staves of its wood, or hull plates."""
+    return hull_plate(x, y, n) if skin == 'hull' else barrel_wood(x, y, n, SKIN_WOOD[skin])
 
 
 def barrel_metal(tier, x, y):
@@ -230,10 +260,12 @@ def barrel_metal(tier, x, y):
     return CREATIVE_BANDS[((x + y) // 3) % 3] if tier == 7 else BARREL_METAL[tier]
 
 
-def barrel_side(tier, label=False):
+def barrel_side(tier, label=False, skin='classic'):
     """Wooden staves held by two metal bands (the tier's metal) and a metal rim; the front has a recessed label panel
-    where the item and its count are drawn."""
+    where the item and its count are drawn. Skins: dark oak staves; hull plates (a dark steel panel behind the label);
+    mahogany with gold corners, studs, rivets and label frame."""
     n = noise(71 + tier * 5 + (2 if label else 0))
+    gilt = skin == 'gilded'
 
     def px(x, y):
         lo, hi = barrel_metal(tier, x, y)
@@ -241,19 +273,30 @@ def barrel_side(tier, label=False):
             return shade(hi if (x == 0 or y == 0) else lo, 1.05 if (x == 0 or y == 0) else 0.8) + (255,)
         if label and 3 <= x <= 12 and 3 <= y <= 12:
             if x in (3, 12) or y in (3, 12):
+                if gilt:
+                    return (GOLD_HI if (x == 3 or y == 3) else GOLD_LO) + (255,)
                 return shade(hi if (x == 3 or y == 3) else lo, 1.0) + (255,)
-            return shade(mix(WOOD_LO, WOOD, 0.3 + n[y][x] * 0.2), 0.75) + (255,)
+            if skin == 'hull':
+                return shade(HULL_LO, 0.55 + n[y][x] * 0.1) + (255,)
+            wlo, wmid, _ = SKIN_WOOD[skin]
+            return shade(mix(wlo, wmid, 0.3 + n[y][x] * 0.2), 0.75) + (255,)
+        if gilt and not label:
+            if (x, y) in GILT_CORNERS:
+                return (GOLD_HI if x + y < 16 else GOLD) + (255,)
+            if (x, y) in GILT_STUDS:
+                return shade(GOLD, 1.05) + (255,)
         if y in (2, 13) or (not label and y in (7, 8)):
             if x in (2, 13) and y in (2, 13):
-                return shade(hi, 1.2) + (255,)  # rivets
+                return shade(GOLD_HI if gilt else hi, 1.2) + (255,)  # rivets
             return shade(mix(lo, hi, 0.45 + n[y][x] * 0.2), 1.1 if y in (2, 7) else 0.85) + (255,)
-        return barrel_wood(x, y, n) + (255,)
+        return skin_body(skin, x, y, n) + (255,)
 
     return px
 
 
-def barrel_top(tier):
-    """The lid: a 2 px metal rim, planks across, and a small metal plate in the middle."""
+def barrel_top(tier, skin='classic'):
+    """The lid: a 2 px metal rim, planks across, and a small metal plate in the middle (Gilded: a gold plate; Machine
+    hull: four plates with corner rivets instead of planks)."""
     n = noise(97 + tier * 5)
 
     def px(x, y):
@@ -263,8 +306,16 @@ def barrel_top(tier):
         if x in (1, 14) or y in (1, 14):
             return shade(mix(lo, hi, 0.5), 0.95) + (255,)
         if 6 <= x <= 9 and 6 <= y <= 9:
+            if skin == 'gilded':
+                return (GOLD_HI if (x == 6 or y == 6) else GOLD) + (255,)
             return shade(mix(lo, hi, 0.6), 1.15 if (x == 6 or y == 6) else 0.9) + (255,)
-        return barrel_wood(y, x, n) + (255,)
+        if skin == 'hull':
+            if x == 8 or y == 8:
+                return shade(HULL_LO, 0.8) + (255,)
+            if (x, y) in ((3, 3), (12, 3), (3, 12), (12, 12)):
+                return shade(HULL_HI, 1.15) + (255,)
+            return shade(mix(HULL, HULL_HI, 0.1 + n[y][x] * 0.25), 1.0) + (255,)
+        return skin_body(skin, y, x, n) + (255,)
 
     return px
 
@@ -294,49 +345,61 @@ CTRL_RED = (214, 40, 30)
 CTRL_RED_HI = (255, 150, 120)
 GEM = (70, 200, 210)
 GEM_HI = (190, 250, 250)
+# A Barrel Controller skin: its frame's (lo, mid, hi), and the metal (lo, hi) of its band, cross and ring.
+CTRL_SKINS = {
+    'classic': ((STONE_LO, STONE, STONE_HI), (IRON, IRON_HI)),
+    'dark': (((30, 30, 36), (52, 52, 60), (84, 84, 96)), (IRON, IRON_HI)),  # dark basalt
+    'hull': ((HULL_LO, HULL, HULL_HI), ((40, 44, 50), (120, 126, 138))),  # a steel casing with corner rivets
+    'gilded': ((GOLD_LO, GOLD, GOLD_HI), (GOLD_LO, GOLD_HI)),  # gold
+}
 
 
-def ctrl_frame(x, y, n):
-    """The Barrel Controller's 2 px stone frame, lit from the top left; None inside it."""
+def ctrl_frame(x, y, n, frame=None, rivets=False):
+    """The Barrel Controller's 2 px frame (stone unless a skin's), lit from the top left; None inside it."""
+    lo, mid, hi = frame or (STONE_LO, STONE, STONE_HI)
     if x in (0, 15) or y in (0, 15):
-        return shade(mix(STONE, STONE_HI if (x == 0 or y == 0) else STONE_LO, 0.6), 1.05 if (x == 0 or y == 0) else 0.8)
+        return shade(mix(mid, hi if (x == 0 or y == 0) else lo, 0.6), 1.05 if (x == 0 or y == 0) else 0.8)
     if x in (1, 14) or y in (1, 14):
-        return shade(mix(STONE_LO, STONE, 0.5 + n[y][x] * 0.3), 1.1 if (x == 1 or y == 1) else 0.85)
+        if rivets and x in (1, 14) and y in (1, 14):
+            return shade(hi, 1.2)
+        return shade(mix(lo, mid, 0.5 + n[y][x] * 0.3), 1.1 if (x == 1 or y == 1) else 0.85)
     return None
 
 
-def barrel_controller(face):
+def barrel_controller(face, skin='classic'):
     """The Valier Barrel Controller (2.4.0): a stone block around barrel wood. Sides: staves with an iron band. Front:
-    four little barrel heads round a red lamp. Top: smooth stone with a diamond set in the middle."""
+    four little barrel heads round a red lamp. Top: smooth stone with a diamond set in the middle. Skins (2.4.4): the
+    frame in dark basalt, riveted steel or gold, around the skin's barrel body; the band, cross and ring in its metal."""
     n = noise({'side': 131, 'front': 137, 'top': 139}[face])
-    lo, hi = BARREL_METAL[0]
+    frame, (lo, hi) = CTRL_SKINS[skin]
+    flo, fmid, fhi = frame
 
     def px(x, y):
-        f = ctrl_frame(x, y, n)
+        f = ctrl_frame(x, y, n, frame, skin == 'hull')
         if f is not None:
             return f + (255,)
         if face == 'side':
             if y in (7, 8):
                 if x in (2, 13):
-                    return shade(IRON_HI, 1.2) + (255,)
-                return shade(mix(IRON, IRON_HI, 0.45 + n[y][x] * 0.2), 1.1 if y == 7 else 0.85) + (255,)
-            return barrel_wood(x, y, n) + (255,)
+                    return shade(hi, 1.2) + (255,)
+                return shade(mix(lo, hi, 0.45 + n[y][x] * 0.2), 1.1 if y == 7 else 0.85) + (255,)
+            return skin_body(skin, x, y, n) + (255,)
         if face == 'front':
             if 7 <= x <= 8 and 7 <= y <= 8:
                 return (CTRL_RED_HI if (x == 7 and y == 7) else CTRL_RED) + (255,)
             if x in (7, 8) or y in (7, 8):
-                return shade(mix(IRON, IRON_HI, 0.35 + n[y][x] * 0.2), 0.9) + (255,)
+                return shade(mix(lo, hi, 0.35 + n[y][x] * 0.2), 0.9) + (255,)
             tx, ty = x - 2 if x < 7 else x - 9, y - 2 if y < 7 else y - 9
             if tx in (0, 4) or ty in (0, 4):
                 return shade(mix(lo, hi, 0.5), 1.15 if (tx == 0 or ty == 0) else 0.8) + (255,)
-            return shade(barrel_wood(x, y, n), 0.95) + (255,)
+            return shade(skin_body(skin, x, y, n), 0.95) + (255,)
         # top
         d = abs(x - 7.5) + abs(y - 7.5)
         if d <= 2.0:
             return (GEM_HI if (x + y) <= 14 and d <= 1.0 else GEM) + (255,)
         if d <= 3.0:
-            return shade(IRON_HI, 1.1 if (x + y) < 15 else 0.8) + (255,)
-        return shade(mix(STONE, STONE_HI, 0.25 + n[y][x] * 0.3), 1.0) + (255,)
+            return shade(hi, 1.1 if (x + y) < 15 else 0.8) + (255,)
+        return shade(mix(fmid, fhi, 0.25 + n[y][x] * 0.3), 1.0) + (255,)
 
     return px
 
@@ -556,12 +619,14 @@ TEXTURES = {
     'xp_crafter_top': ('blocks', xp_crafter_top),
     'xp_crafter_bottom': ('blocks', xp_crafter_bottom),
 }
-for _t in range(8):
-    TEXTURES['barrel_side_%d' % _t] = ('blocks', (lambda t: lambda: barrel_side(t))(_t))
-    TEXTURES['barrel_front_%d' % _t] = ('blocks', (lambda t: lambda: barrel_side(t, True))(_t))
-    TEXTURES['barrel_top_%d' % _t] = ('blocks', (lambda t: lambda: barrel_top(t))(_t))
-for _f in ('side', 'front', 'top'):
-    TEXTURES['barrel_controller_' + _f] = ('blocks', (lambda f: lambda: barrel_controller(f))(_f))
+for _s in BARREL_SKINS:
+    _k = '' if _s == 'classic' else _s + '_'  # Classic keeps its first names
+    for _t in range(8):
+        TEXTURES['barrel_%sside_%d' % (_k, _t)] = ('blocks', (lambda t, s: lambda: barrel_side(t, False, s))(_t, _s))
+        TEXTURES['barrel_%sfront_%d' % (_k, _t)] = ('blocks', (lambda t, s: lambda: barrel_side(t, True, s))(_t, _s))
+        TEXTURES['barrel_%stop_%d' % (_k, _t)] = ('blocks', (lambda t, s: lambda: barrel_top(t, s))(_t, _s))
+    for _f in ('side', 'front', 'top'):
+        TEXTURES['barrel_controller_%s%s' % (_k, _f)] = ('blocks', (lambda f, s: lambda: barrel_controller(f, s))(_f, _s))
 for _t in range(1, 7):
     TEXTURES['barrel_upgrade_%d' % _t] = ('items', (lambda t: lambda: barrel_upgrade(t))(_t))
 for _t in range(7):

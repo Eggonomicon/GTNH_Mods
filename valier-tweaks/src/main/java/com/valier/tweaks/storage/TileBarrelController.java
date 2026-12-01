@@ -59,6 +59,8 @@ public class TileBarrelController extends TileEntity
     public boolean fillEmpty;
     /** The side its front faces (2 to 5). */
     public int facing = 3;
+    /** Its look ({@link BarrelSkin}, 2.4.4): only which textures its faces use. */
+    public int skin;
 
     // The network (server, rebuilt when topology changed).
     private long builtFor = -1;
@@ -611,6 +613,7 @@ public class TileBarrelController extends TileEntity
         super.writeToNBT(nbt);
         if (fillEmpty) nbt.setBoolean("FillEmpty", true);
         nbt.setByte("Facing", (byte) facing);
+        BarrelSkin.write(nbt, skin);
     }
 
     @Override
@@ -618,6 +621,7 @@ public class TileBarrelController extends TileEntity
         super.readFromNBT(nbt);
         fillEmpty = nbt.getBoolean("FillEmpty");
         facing = TileBarrel.facingOf(nbt.getByte("Facing"));
+        skin = BarrelSkin.read(nbt);
         builtFor = -1;
     }
 
@@ -625,15 +629,32 @@ public class TileBarrelController extends TileEntity
     public Packet getDescriptionPacket() {
         NBTTagCompound t = new NBTTagCompound();
         t.setByte("Facing", (byte) facing);
+        BarrelSkin.write(t, skin);
         return new S35PacketUpdateTileEntity(xCoord, yCoord, zCoord, 1, t);
     }
 
     @Override
     public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
-        int old = facing;
-        facing = TileBarrel.facingOf(pkt.func_148857_g()
-            .getByte("Facing"));
-        if (old != facing && worldObj != null) worldObj.markBlockRangeForRenderUpdate(xCoord, yCoord, zCoord, xCoord, yCoord, zCoord);
+        int old = facing, oldSkin = skin;
+        NBTTagCompound t = pkt.func_148857_g();
+        facing = TileBarrel.facingOf(t.getByte("Facing"));
+        skin = BarrelSkin.read(t);
+        if ((old != facing || oldSkin != skin) && worldObj != null)
+            worldObj.markBlockRangeForRenderUpdate(xCoord, yCoord, zCoord, xCoord, yCoord, zCoord);
+    }
+
+    /** A new look (server): saved, and players near it see it at once. */
+    void setSkin(int s) {
+        s = BarrelSkin.clamp(s);
+        if (s == skin) return;
+        skin = s;
+        markDirty();
+        if (worldObj != null && !worldObj.isRemote) worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
+    }
+
+    /** The controller as an item, in its skin (broken, picked up with a wrench, or middle-clicked). */
+    ItemStack toItem() {
+        return BarrelSkin.set(new ItemStack(com.valier.tweaks.ModBlocks.barrelController), skin);
     }
 
     /** An item as the lookup knows it: item, damage and NBT. */

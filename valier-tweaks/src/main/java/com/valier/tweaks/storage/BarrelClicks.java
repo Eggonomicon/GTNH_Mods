@@ -165,7 +165,7 @@ public final class BarrelClicks {
 
     /**
      * The barrel as an item: it leaves its channel first (keeping what the others can't hold) and the item remembers the
-     * channel, so placed again it joins it again. The tile is emptied.
+     * channel, so placed again it joins it again, and its skin. The tile is emptied.
      */
     static ItemStack toItem(TileBarrel t) {
         String scope = t.scope, channel = t.channel();
@@ -184,6 +184,7 @@ public final class BarrelClicks {
             root.setTag(ITEM_TAG, tag);
             s.setTagCompound(root);
         }
+        BarrelSkin.set(s, t.skin); // 2.4.4: its look goes with it
         t.own.item = null;
         t.own.count = 0;
         return s;
@@ -200,20 +201,29 @@ public final class BarrelClicks {
         p.addChatMessage(c);
     }
 
-    /** Sneak + right-click with a wrench (Forge doesn't always pass sneak-clicks with an item to the block). */
+    /**
+     * Sneak + right-click with a wrench on a barrel or a Barrel Controller (Forge doesn't always pass sneak-clicks with an
+     * item to the block).
+     */
     public static final class Events {
 
         @SubscribeEvent(priority = EventPriority.LOW)
         public void onClick(PlayerInteractEvent event) {
             if (event.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || event.world.isRemote) return;
             EntityPlayer p = event.entityPlayer;
-            if (!p.isSneaking() || event.world.getBlock(event.x, event.y, event.z) != ModBlocks.barrel) return;
+            if (!p.isSneaking()) return;
+            Block b = event.world.getBlock(event.x, event.y, event.z);
+            if (b != ModBlocks.barrel && b != ModBlocks.barrelController) return;
             ItemStack held = p.getHeldItem();
             if (!LootSpawners.isWrench(held, p, event.x, event.y, event.z)) return;
             Object te = event.world.getTileEntity(event.x, event.y, event.z);
-            if (!(te instanceof TileBarrel)) return;
-            event.setCanceled(true);
-            pickUp(p, (TileBarrel) te, held);
+            if (te instanceof TileBarrel) {
+                event.setCanceled(true);
+                pickUp(p, (TileBarrel) te, held);
+            } else if (te instanceof TileBarrelController) { // 2.4.4: the controller too (it keeps its skin)
+                event.setCanceled(true);
+                BlockBarrelController.pickUp(p, (TileBarrelController) te, held);
+            }
         }
     }
 }

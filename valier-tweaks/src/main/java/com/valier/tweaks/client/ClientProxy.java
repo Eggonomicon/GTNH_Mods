@@ -18,13 +18,20 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerBlockHandler(new RenderGrid(com.valier.tweaks.grid.BlockGrid.renderId)); // network colours
         cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.storage.TileBarrel.class,
             new RenderBarrel()); // barrel labels
+        RenderSkinnedItem skinned = new RenderSkinnedItem(); // 2.4.4: barrel and controller items in their skin
+        net.minecraftforge.client.MinecraftForgeClient
+            .registerItemRenderer(net.minecraft.item.Item.getItemFromBlock(com.valier.tweaks.ModBlocks.barrel), skinned);
+        net.minecraftforge.client.MinecraftForgeClient
+            .registerItemRenderer(net.minecraft.item.Item.getItemFromBlock(com.valier.tweaks.ModBlocks.barrelController), skinned);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new SatchelHud()); // sneak + wheel, the held satchel's slot
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new SkinHud()); // 2.4.4: sneak + wheel, a held barrel's look
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new ClientSpectator.Events()); // spectator: hello, no overlay
         cpw.mods.fml.common.FMLCommonHandler.instance()
             .bus()
             .register(new ClientSpectator.Ticks()); // spectator: through blocks
         if (DevClient.ENABLED) DevClient.register();
         else if (DevClient.JOIN) DevClient.registerJoin();
+        else if (DevSkins.ENABLED) DevSkins.register(); // 2.4.4: -PvalierDevClient=skins
         if (cpw.mods.fml.common.Loader.isModLoaded("NotEnoughItems")) NeiPipes.register(); // drag items into pipe filters
     }
 

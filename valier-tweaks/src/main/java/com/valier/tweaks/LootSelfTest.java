@@ -117,6 +117,11 @@ public final class LootSelfTest {
     boolean infernalWas, specialWas;
 
     void start() {
+        // new land is held by world generation for up to 30 s; the chunk this step unloads must be free (2.4.4)
+        SelfTest.whenUnloadable(world, new int[][] { { rx >> 4, bz >> 4 } }, this::begin);
+    }
+
+    void begin() {
         infernalWas = TweaksConfig.lootSpawnerInfernalMobs;
         specialWas = TweaksConfig.lootSpawnerSpecialMobs;
         TweaksConfig.lootSpawnerInfernalMobs = false; // elites' extra loot would make the counts below random

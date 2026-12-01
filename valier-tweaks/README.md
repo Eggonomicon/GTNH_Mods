@@ -6,6 +6,28 @@ Gameplay additions for the Valier server. **Since 2.0.0 it is needed on the serv
 The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar
 (the same jar, named `valiertweaks.jar`; keep only one Valier Tweaks jar in `mods`).
 
+## 2.4.4: Barrel skins (2.4.x players can still join; they see every barrel in Classic)
+
+Valier Barrels and the Barrel Controller come in five looks: **Classic** (as before), **Dark oak**, **Machine hull**,
+**Gilded** and **Sci-fi** (32x32, drawn by Codex). Only the look changes: a barrel's tier still shows in its frame
+and bands, and the count still reads. Sci-fi's front has no label panel: the item is drawn a little larger and the
+count sits on its dark strip.
+
+- **Picking a look before placing:** hold the barrel or controller and **sneak + turn the mouse wheel**. The whole
+  stack in the hand changes; "Look: ..." shows beside the hotbar for two seconds.
+- **Changing a placed one:** the **Look** button in its menu (a barrel: sneak + right-click with an empty hand; the
+  controller: right-click with an empty hand). Click for the next look, right-click (or the mouse wheel) for the one
+  before. Free; it needs the right to change the block (claims).
+- **Marks:** a locked barrel shows a small iron door, and a voiding one a lava bucket, in the bottom corners of its
+  front, beside the count.
+- **It stays with the block:** picked up with a wrench or broken, the item keeps the look and shows it, and the block
+  placed again has it. Upgrades and channel links leave it alone (each linked barrel keeps its own look). Empty
+  barrels of one look stack.
+- **The controller** can now be picked up with a wrench too (sneak + right-click), like a barrel.
+- **Cost:** none while the game runs. Nothing ticks. A block's faces pick their textures when its chunk is drawn, as
+  they already did for the facing; the item only draws differently when it has a look. The marks are drawn only on
+  locked or voiding barrels whose label is drawn (within 16 blocks, from the front).
+
 ## 2.4.3: Grid blocks and Valier pipes connect to GregTech cables and pipes (server side; 2.4.x players can still join)
 
 GTNH uses GT6-style cables and pipes (`gt6Cable`, `gt6Pipe`). A GregTech cable or pipe only connects on the sides a
@@ -1319,6 +1341,25 @@ still shows the small piles. The arc furnace (nuggets) is unchanged.
   - **27 Nov 2026, as 2.4.0:** barrelcontroller 40, barrels 48, pipes 47, mod 8 (59 craftable items with both recipes),
     143 checks, none failed. With 1,024 barrels: found in 6.0 ms, put in 0.67 us, a pipe's lookup 0.81 us, an unknown
     item 0.17 us, the pipes' list 1.77 ms, a hopper's look over all 1,025 slots 1.19 ms.
+- **`valiertweaks selftest barrelskins`** (`BarrelSkinSelfTest`, 2.4.4): barrel and Barrel Controller looks.
+  - **Saving:** a barrel's and a controller's look come back from their saved tags and go out in the block's packet.
+    Classic writes nothing, so older saves read the same; an unknown look reads as Classic.
+  - **Menus:** Look steps on and back round the list; the screen gets it; nothing changes where a claim protects it.
+  - **In the hand:** sneak + wheel steps a stack of 5 on and back (Classic takes the tag off again). A barrel item
+    keeps the channel it remembers; a controller changes too; iron ingots don't.
+  - **A GregTech wrench** through the click event: a linked barrel comes off in its look with its channel and goes
+    back on both; one holding 300 diamonds keeps them and its look. Empty barrels of one look stack, not with Classic.
+  - **Upgrades and breaking:** an LV upgrade keeps the look. Broken with an axe, a barrel drops in its look. A
+    controller picked up with a wrench, broken with a pickaxe, its drops and middle-click all keep its look.
+- **New land in a fresh test world (2.4.4, from the main session):** Hodgepodge's `throttleChunkGeneration` (on in
+  GTNH) keeps freshly generated chunks loaded while they or a neighbour wait for population, up to 600 ticks. The grid,
+  barrels and lootspawner steps unload a chunk, so they now start through `SelfTest.whenUnloadable`: at once on older
+  land, otherwise once Hodgepodge lets go (about 30 s in a brand-new world).
+- **30 Nov 2026, as 2.4.4:** all 24 steps, one at a time (each sent after the last one's summary), on the test server
+  matching live (Valier Magic 1.5.1), in a brand-new world: 692 checks, none failed. grid 21, lootspawner 153,
+  gtpipes 9, pipes 51, pipeperf, mod 9, barrels 48, barrelperf, barrelcontroller 40, barrelskins 26, satchels 67,
+  quests 16, xpcrafter 70, gridperf, cost 11, railboiler 12, boilers 18, trees 12, peaceful 15, oplock 10, wand 10,
+  pdimreset 44, pdimterrain 30, spectate 14.
 - **`valiertweaks selftest pipebench`** (`PipeBench`, after 2.3.3; a benchmark, not part of a release's checks): Valier
   pipes against GregTech pipes and EnderIO conduits on the same rigs, each at its starting tier with default settings.
   It times the overworld's tick and the server's tick handlers with each case built, against the same empty corner

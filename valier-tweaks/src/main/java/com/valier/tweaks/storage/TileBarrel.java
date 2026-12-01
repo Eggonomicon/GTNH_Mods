@@ -32,6 +32,8 @@ public class TileBarrel extends TileEntity
     public int tier;
     /** The side its label faces (2 to 5). */
     public int facing = 3;
+    /** Its look ({@link BarrelSkin}): only which textures its faces use. */
+    public int skin;
     /** Who placed it; channels are in their team ({@link TeamScope}). */
     UUID owner;
     /** The scope and name of its channel ("" when not linked). */
@@ -336,6 +338,7 @@ public class TileBarrel extends TileEntity
         super.writeToNBT(nbt);
         nbt.setByte("Tier", (byte) tier);
         nbt.setByte("Facing", (byte) facing);
+        BarrelSkin.write(nbt, skin);
         if (owner != null) nbt.setString("Owner", owner.toString());
         if (!channel.isEmpty()) {
             nbt.setString("Scope", scope);
@@ -349,6 +352,7 @@ public class TileBarrel extends TileEntity
         super.readFromNBT(nbt);
         tier = BarrelTier.clamp(nbt.getByte("Tier"));
         facing = facingOf(nbt.getByte("Facing"));
+        skin = BarrelSkin.read(nbt);
         try {
             owner = nbt.hasKey("Owner") ? UUID.fromString(nbt.getString("Owner")) : null;
         } catch (IllegalArgumentException e) {
@@ -370,6 +374,7 @@ public class TileBarrel extends TileEntity
         BarrelStore st = store();
         t.setByte("Tier", (byte) tier);
         t.setByte("Facing", (byte) facing);
+        BarrelSkin.write(t, skin);
         if (st.item != null) t.setTag("Item", st.item.writeToNBT(new NBTTagCompound()));
         t.setLong("Amount", st.count);
         t.setLong("Capacity", st.capacity());
@@ -385,9 +390,10 @@ public class TileBarrel extends TileEntity
     @Override
     public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
         NBTTagCompound t = pkt.func_148857_g();
-        int oldFacing = facing;
+        int oldFacing = facing, oldSkin = skin;
         tier = BarrelTier.clamp(t.getByte("Tier"));
         facing = facingOf(t.getByte("Facing"));
+        skin = BarrelSkin.read(t);
         shownItem = t.hasKey("Item", 10) ? ItemStack.loadItemStackFromNBT(t.getCompoundTag("Item")) : null;
         shownCount = t.getLong("Amount");
         shownCapacity = t.getLong("Capacity");
@@ -395,7 +401,17 @@ public class TileBarrel extends TileEntity
         shownVoid = t.getBoolean("Void");
         shownChannel = t.getString("Channel");
         shownBarrels = t.getInteger("Barrels");
-        if (oldFacing != facing && worldObj != null) worldObj.markBlockRangeForRenderUpdate(xCoord, yCoord, zCoord, xCoord, yCoord, zCoord);
+        if ((oldFacing != facing || oldSkin != skin) && worldObj != null)
+            worldObj.markBlockRangeForRenderUpdate(xCoord, yCoord, zCoord, xCoord, yCoord, zCoord);
+    }
+
+    /** A new look (server): saved, and players near it see it at once. */
+    void setSkin(int s) {
+        s = BarrelSkin.clamp(s);
+        if (s == skin) return;
+        skin = s;
+        markChunk();
+        if (worldObj != null && !worldObj.isRemote) worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
     }
 
     /** What this barrel's item carries (its own contents and channel), for a wrench or a break. */

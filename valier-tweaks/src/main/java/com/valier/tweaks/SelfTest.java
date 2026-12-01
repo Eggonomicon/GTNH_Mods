@@ -82,10 +82,10 @@ public final class SelfTest {
     static void run(ICommandSender sender, String step) {
         if (!"trees".equals(step) && !"peaceful".equals(step) && !"boilers".equals(step) && !"lootspawner".equals(step)
             && !"xpcrafter".equals(step) && !"railboiler".equals(step) && !"mod".equals(step) && !"pipes".equals(step) && !"pipeperf".equals(step)
-            && !"barrels".equals(step) && !"barrelperf".equals(step) && !"barrelcontroller".equals(step) && !"satchels".equals(step)
+            && !"barrels".equals(step) && !"barrelperf".equals(step) && !"barrelcontroller".equals(step) && !"barrelskins".equals(step) && !"satchels".equals(step)
             && !"grid".equals(step) && !"gridperf".equals(step) && !"gtpipes".equals(step) && !"cost".equals(step) && !"pipebench".equals(step)
             && !"oplock".equals(step) && !"quests".equals(step) && !"wand".equals(step) && !"pdimreset".equals(step) && !"pdimterrain".equals(step) && !"spectate".equals(step)) {
-            sender.addChatMessage(new ChatComponentText("Steps: trees, peaceful, boilers, lootspawner, xpcrafter, railboiler, mod, pipes, pipeperf, barrels, barrelperf, barrelcontroller, satchels, grid, gridperf, gtpipes, cost, pipebench, oplock, quests, wand, pdimreset, pdimterrain, spectate"));
+            sender.addChatMessage(new ChatComponentText("Steps: trees, peaceful, boilers, lootspawner, xpcrafter, railboiler, mod, pipes, pipeperf, barrels, barrelperf, barrelcontroller, barrelskins, satchels, grid, gridperf, gtpipes, cost, pipebench, oplock, quests, wand, pdimreset, pdimterrain, spectate"));
             return;
         }
         passed = failed = 0;
@@ -102,6 +102,7 @@ public final class SelfTest {
             else if ("barrels".equals(step)) new com.valier.tweaks.storage.BarrelSelfTest().start();
             else if ("barrelperf".equals(step)) new com.valier.tweaks.storage.BarrelPerfTest().start();
             else if ("barrelcontroller".equals(step)) new com.valier.tweaks.storage.BarrelControllerSelfTest().start();
+            else if ("barrelskins".equals(step)) new com.valier.tweaks.storage.BarrelSkinSelfTest().start();
             else if ("satchels".equals(step)) new com.valier.tweaks.storage.SatchelSelfTest().start();
             else if ("grid".equals(step)) new com.valier.tweaks.grid.GridSelfTest().start();
             else if ("gridperf".equals(step)) new com.valier.tweaks.grid.GridPerfTest().start();
@@ -578,5 +579,91 @@ public final class SelfTest {
 
     public static void log(String text) {
         ValierTweaks.LOG.info("[ValierTweaks SelfTest] " + text);
+    }
+
+    /**
+     * Runs a step that unloads chunks once world generation lets them go. Hodgepodge (throttleChunkGeneration, on in
+     * GTNH) keeps a freshly generated chunk loaded while it or a neighbour waits for population, up to 600 ticks, so in
+     * a new test world a step could not unload its chunk at once (2.4.4's run in a fresh world). This loads the 3x3
+     * around each chunk the step will unload, then starts the step: at once if nothing holds them (older land), else
+     * once Hodgepodge releases them (at most about 30 s).
+     */
+    public static void whenUnloadable(WorldServer w, int[][] chunks, Runnable step) {
+        Settle s = new Settle(w, chunks, step, stepName);
+        s.load();
+        if (!s.held()) {
+            step.run();
+            return;
+        }
+        log(stepName + ": waiting for world generation to let go of the chunk(s) this step unloads (new land)");
+        FMLCommonHandler.instance()
+            .bus()
+            .register(s);
+    }
+
+    private static Method protects, schedulerFor;
+
+    /** True while Hodgepodge's chunk generation scheduler keeps this chunk from unloading (false without Hodgepodge). */
+    public static boolean heldByWorldGen(WorldServer w, int cx, int cz) {
+        try {
+            if (schedulerFor == null) {
+                Class<?> c = Class.forName("com.mitchej123.hodgepodge.mixins.hooks.ChunkGenScheduler");
+                schedulerFor = c.getMethod("getForDimension", int.class);
+                protects = c.getMethod("shouldProtectFromUnload", long.class);
+            }
+            Object s = schedulerFor.invoke(null, w.provider.dimensionId);
+            return s != null && (Boolean) protects.invoke(s, net.minecraft.world.ChunkCoordIntPair.chunkXZ2Int(cx, cz));
+        } catch (Throwable t) {
+            return false; // no Hodgepodge, or another version: nothing to wait for
+        }
+    }
+
+    /** Waits, ticking, until no chunk a step will unload is held by world generation, then starts the step. */
+    public static final class Settle {
+
+        final WorldServer w;
+        final int[][] chunks;
+        final Runnable step;
+        final String name;
+        int ticks;
+
+        Settle(WorldServer w, int[][] chunks, Runnable step, String name) {
+            this.w = w;
+            this.chunks = chunks;
+            this.step = step;
+            this.name = name;
+        }
+
+        void load() {
+            for (int[] c : chunks) for (int dx = -1; dx <= 1; dx++)
+                for (int dz = -1; dz <= 1; dz++) w.theChunkProviderServer.loadChunk(c[0] + dx, c[1] + dz);
+        }
+
+        boolean held() {
+            for (int[] c : chunks) if (heldByWorldGen(w, c[0], c[1])) return true;
+            return false;
+        }
+
+        @SubscribeEvent
+        public void onTick(TickEvent.ServerTickEvent event) {
+            if (event.phase != TickEvent.Phase.START) return;
+            ticks++;
+            w.resetUpdateEntityTick();
+            load();
+            boolean held = held();
+            if (held && ticks < 700) return;
+            FMLCommonHandler.instance()
+                .bus()
+                .unregister(this);
+            log(name + ": " + (held ? "world generation still holds a chunk after 700 ticks; starting anyway"
+                : "world generation let go after " + ticks + " ticks; starting"));
+            try {
+                step.run();
+            } catch (Throwable t) {
+                ValierTweaks.LOG.error("[ValierTweaks SelfTest] " + name + " threw", t);
+                check(false, name + " ran without an exception (" + t + ")");
+                summary();
+            }
+        }
     }
 }

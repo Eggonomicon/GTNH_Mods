@@ -69,6 +69,11 @@ public final class GridSelfTest { // public: Forge calls its tick handler from a
     long b1Before, b2Before, cellFull, hullCBefore, hullEBefore;
 
     public void start() {
+        // new land is held by world generation for up to 30 s; the chunk this step unloads must be free (2.4.4)
+        SelfTest.whenUnloadable(world, new int[][] { { fx >> 4, bz >> 4 } }, this::begin);
+    }
+
+    void begin() {
         for (int cx = -1; cx <= 2; cx++) for (int cz = -1; cz <= 1; cz++) world.theChunkProviderServer.loadChunk((bx >> 4) + cx, (bz >> 4) + cz);
         world.theChunkProviderServer.loadChunk(fx >> 4, bz >> 4);
         y = world.getHeightValue(bx + 8, bz + 8) + 2;

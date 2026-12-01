@@ -149,6 +149,8 @@ public class ValierTweaks {
             Side.SERVER);
         NET.registerMessage(SpectatorMessage.HelloHandler.class, SpectatorMessage.Hello.class, 3, Side.SERVER); // spectator mode
         NET.registerMessage(SpectatorMessage.StateHandler.class, SpectatorMessage.State.class, 4, Side.CLIENT);
+        NET.registerMessage(com.valier.tweaks.storage.BarrelSkin.Scroll.Handler.class, com.valier.tweaks.storage.BarrelSkin.Scroll.class, 5,
+            Side.SERVER); // 2.4.4: sneak + wheel, a held barrel's look
         Spectators spectators = new Spectators();
         MinecraftForge.EVENT_BUS.register(spectators); // hands off: clicks, breaking, picking up, mobs
         FMLCommonHandler.instance()

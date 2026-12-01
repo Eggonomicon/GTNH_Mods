@@ -13,11 +13,12 @@ import com.valier.tweaks.ValierTweaks;
 import com.valier.tweaks.pipe.PipeActionMessage;
 import com.valier.tweaks.storage.BarrelChannels;
 import com.valier.tweaks.storage.BarrelMenu;
+import com.valier.tweaks.storage.BarrelSkin;
 import com.valier.tweaks.storage.BarrelTier;
 
 /**
- * A barrel's menu ({@link BarrelMenu}): what it holds and how full it is; lock, void overflow, ore dictionary (2.3.3)
- * and keep; its channel
+ * A barrel's menu ({@link BarrelMenu}): what it holds and how full it is; lock, void overflow, ore dictionary (2.3.3),
+ * its look (2.4.4) and keep; its channel
  * (type a name or click one of your team's, then Link; Unlink takes it off).
  */
 public class GuiBarrel extends ValierScreen {
@@ -61,7 +62,12 @@ public class GuiBarrel extends ValierScreen {
         ore.badge = () -> c.ore ? ICON_CHECK : ICON_CROSS;
         ore.tip = () -> lines(EnumChatFormatting.WHITE + "Ore dictionary " + (c.ore ? "on" : "off"), "On: items sharing an ore name with",
             "its item go in as its item (every mod's", "copper ingots into one barrel).", EnumChatFormatting.GRAY + "AE2 still sees each item apart.");
-        stepper(96, 48, 18, 40, BarrelMenu.KEEP, 1, 64, () -> number(c.keep),
+        Widget look = add(68, 48, 18, 18, b -> send(BarrelMenu.SKIN, b == 1 ? -1 : 1, 0)); // 2.4.4
+        look.item = () -> BarrelSkin.set(new ItemStack(com.valier.tweaks.ModBlocks.barrel, 1, BarrelTier.clamp(c.tier)), c.skin);
+        look.wheel = dir -> send(BarrelMenu.SKIN, dir > 0 ? -1 : 1, 0);
+        look.tip = () -> lines(EnumChatFormatting.WHITE + "Look: " + BarrelSkin.NAMES[c.skin], "Only how it looks: it holds and",
+            "links as before, and keeps its look", "when picked up with a wrench.", EnumChatFormatting.GRAY + "Click: next look. Right-click: back.");
+        stepper(114, 48, 18, 30, BarrelMenu.KEEP, 1, 64, () -> number(c.keep),
             () -> lines(EnumChatFormatting.WHITE + "Keep " + String.format("%,d", c.keep), "Hoppers, pipes and other automation",
                 "leave this many in it.", EnumChatFormatting.GRAY + "Shift: by 64. Mouse wheel works too."));
         name = new GuiTextField(fontRendererObj, guiLeft + 9, guiTop + 85, 108, 12);
@@ -128,7 +134,7 @@ public class GuiBarrel extends ValierScreen {
         fontRendererObj.drawString(trimTo(what, 140), 28, 18, 0x303030);
         fontRendererObj.drawString(c.tier == BarrelTier.CREATIVE ? (c.item == null ? "Right-click it with an item" : "Endless")
             : String.format("%,d / %,d", c.count, c.capacity), 28, 28, 0x505050);
-        fontRendererObj.drawString("Keep", 72, 53, TEXT);
+        fontRendererObj.drawString("Keep", 89, 53, TEXT);
         fontRendererObj.drawString(c.channel.isEmpty() ? "Channel: not linked"
             : "Channel: " + c.channel + " (" + c.barrels + (c.barrels == 1 ? " barrel)" : " barrels)"), 8, 73, TEXT);
         if (!c.note.isEmpty()) fontRendererObj.drawString(trimTo(c.note, 160), 8, 132, 0x9A1A1A);

@@ -1,5 +1,6 @@
 package com.valier.tweaks.storage;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -14,6 +15,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
+import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
@@ -27,14 +29,18 @@ import cpw.mods.fml.relauncher.SideOnly;
 /**
  * The Valier Barrel Controller block (2.4.0, {@link TileBarrelController}). Right-click with an item: it goes to its
  * barrel (a quick second right-click: everything you carry that the barrels hold). Right-click with an empty hand: its
- * menu (only for players who may change it). It holds nothing itself, so it breaks like any block.
+ * menu (only for players who may change it). It holds nothing itself, so it breaks like any block; its item keeps its
+ * skin ({@link BarrelSkin}, 2.4.4), broken or picked up with a wrench (sneaking).
  */
 public class BlockBarrelController extends BlockContainer {
 
     private static final Map<UUID, long[]> lastClick = new HashMap<>();
 
+    /** By skin ({@link BarrelSkin}). */
     @SideOnly(Side.CLIENT)
-    private IIcon side, top, front;
+    private IIcon[] side, top, front;
+    /** The skin an item is being drawn in ({@link BlockBarrel#itemSkin}). */
+    public static int itemSkin;
 
     public BlockBarrelController() {
         super(Material.rock);
@@ -55,39 +61,94 @@ public class BlockBarrelController extends BlockContainer {
     @Override
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister r) {
-        side = r.registerIcon(ValierTweaks.MODID + ":barrel_controller_side");
-        top = r.registerIcon(ValierTweaks.MODID + ":barrel_controller_top");
-        front = r.registerIcon(ValierTweaks.MODID + ":barrel_controller_front");
-        blockIcon = side;
+        side = new IIcon[BarrelSkin.COUNT];
+        top = new IIcon[BarrelSkin.COUNT];
+        front = new IIcon[BarrelSkin.COUNT];
+        for (int k = 0; k < BarrelSkin.COUNT; k++) {
+            String name = ValierTweaks.MODID + ":barrel_controller_" + BarrelSkin.KEYS[k];
+            side[k] = r.registerIcon(name + "side");
+            top[k] = r.registerIcon(name + "top");
+            front[k] = r.registerIcon(name + "front");
+        }
+        blockIcon = side[0];
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(int s, int meta) {
-        return icon(s, 3);
+        return icon(s, 3, itemSkin);
     }
 
+    /** In the world: drawn once when its chunk is (not per frame), with the facing and skin its tile already holds. */
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(IBlockAccess w, int x, int y, int z, int s) {
         TileEntity te = w.getTileEntity(x, y, z);
-        return icon(s, te instanceof TileBarrelController ? ((TileBarrelController) te).facing : 3);
+        TileBarrelController c = te instanceof TileBarrelController ? (TileBarrelController) te : null;
+        return icon(s, c != null ? c.facing : 3, c != null ? c.skin : 0);
     }
 
     @SideOnly(Side.CLIENT)
-    private IIcon icon(int s, int facing) {
-        if (s == 0 || s == 1) return top;
-        return s == facing ? front : side;
+    private IIcon icon(int s, int facing, int skin) {
+        int k = BarrelSkin.clamp(skin);
+        if (s == 0 || s == 1) return top[k];
+        return s == facing ? front[k] : side[k];
     }
 
-    /** The front faces the player who placed it. */
+    /** The front faces the player who placed it; it takes its item's skin. */
     @Override
     public void onBlockPlacedBy(World w, int x, int y, int z, EntityLivingBase placer, ItemStack stack) {
         TileEntity te = w.getTileEntity(x, y, z);
         if (!(te instanceof TileBarrelController)) return;
         int dir = MathHelper.floor_double(placer.rotationYaw * 4.0F / 360.0F + 0.5D) & 3;
         ((TileBarrelController) te).facing = new int[] { 2, 5, 3, 4 }[dir];
+        ((TileBarrelController) te).skin = BarrelSkin.of(stack);
         w.markBlockForUpdate(x, y, z);
+    }
+
+    // ---- its item: in its skin ----------------------------------------------------------------------------------------
+
+    /** A player breaking it: the block stays until harvestBlock has asked for its drops (its skin is in the tile). */
+    @Override
+    public boolean removedByPlayer(World w, EntityPlayer player, int x, int y, int z, boolean willHarvest) {
+        return willHarvest || super.removedByPlayer(w, player, x, y, z, willHarvest);
+    }
+
+    @Override
+    public void harvestBlock(World w, EntityPlayer player, int x, int y, int z, int meta) {
+        super.harvestBlock(w, player, x, y, z, meta);
+        w.setBlockToAir(x, y, z);
+    }
+
+    @Override
+    public ArrayList<ItemStack> getDrops(World w, int x, int y, int z, int meta, int fortune) {
+        TileEntity te = w.getTileEntity(x, y, z);
+        if (!(te instanceof TileBarrelController)) return super.getDrops(w, x, y, z, meta, fortune);
+        ArrayList<ItemStack> out = new ArrayList<>();
+        out.add(((TileBarrelController) te).toItem());
+        return out;
+    }
+
+    /** Middle-click (creative): the controller in its skin. */
+    @Override
+    public ItemStack getPickBlock(MovingObjectPosition target, World w, int x, int y, int z) {
+        TileEntity te = w.getTileEntity(x, y, z);
+        return te instanceof TileBarrelController ? ((TileBarrelController) te).toItem() : new ItemStack(this);
+    }
+
+    /** Sneak + right-click with a wrench (BarrelClicks.Events): it comes off as its item, in its skin. */
+    static void pickUp(EntityPlayer p, TileBarrelController t, ItemStack wrench) {
+        World w = t.getWorldObj();
+        int x = t.xCoord, y = t.yCoord, z = t.zCoord;
+        if (!LootSpawners.mayChange(p, w, x, y, z)) {
+            BarrelClicks.tell(p, EnumChatFormatting.RED, "You can't change this controller: it's protected.");
+            return;
+        }
+        ItemStack item = t.toItem();
+        w.playAuxSFX(2001, x, y, z, net.minecraft.block.Block.getIdFromBlock(t.getBlockType()));
+        w.setBlockToAir(x, y, z);
+        LootSpawners.give(p, item);
+        LootSpawners.wrenchUsed(wrench, p, x, y, z);
     }
 
     // ---- clicks -----------------------------------------------------------------------------------------------------
