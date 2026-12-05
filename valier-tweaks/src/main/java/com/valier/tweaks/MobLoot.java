@@ -171,6 +171,9 @@ public final class MobLoot {
                 entity.readFromNBT(tag);
                 entity.setLocationAndAngles(x, y, z, entity.rotationYaw, 0.0F);
             }
+            // 2.4.5: a Thaumcraft wisp picks its aspect on its first tick, and this one never ticks, so it dropped no Wisp
+            // Essence at all (live: "not dropping wisp essences"). Pick it here as the wisp would.
+            if (THAUMCRAFT) WispTc.pickType(entity, world);
             // Special Mobs swaps a spawned mob for one of its variants a tick after it joins the world; this one never
             // joins, so ask it now. The variant it spawns is caught by Guard (into joinedMobs) and the original dies.
             if (TweaksConfig.lootSpawnerSpecialMobs) Special.replace((EntityLiving) entity);
@@ -433,5 +436,40 @@ public final class MobLoot {
             }
         }
         return out;
+    }
+
+    private static final boolean THAUMCRAFT = cpw.mods.fml.common.Loader.isModLoaded("Thaumcraft");
+
+    /**
+     * 2.4.5: Thaumcraft's wisp, loaded only with Thaumcraft. A wisp without an aspect takes one as its first tick would
+     * give it: in the Eerie biome darkness, undead, entropy, eldritch, poison or death; elsewhere a primal aspect nine
+     * times in ten, else a compound one. A wisp whose spawn data names its aspect keeps it.
+     */
+    static final class WispTc {
+
+        static void pickType(Entity e, World world) {
+            if (!(e instanceof thaumcraft.common.entities.monster.EntityWisp)) return;
+            thaumcraft.common.entities.monster.EntityWisp w = (thaumcraft.common.entities.monster.EntityWisp) e;
+            if (thaumcraft.api.aspects.Aspect.getAspect(w.getType()) != null) return;
+            Random r = world.rand;
+            net.minecraft.world.biome.BiomeGenBase b = world.getBiomeGenForCoords(
+                net.minecraft.util.MathHelper.floor_double(w.posX),
+                net.minecraft.util.MathHelper.floor_double(w.posZ));
+            net.minecraft.world.biome.BiomeGenBase eerie = thaumcraft.common.lib.world.ThaumcraftWorldGenerator.biomeEerie;
+            thaumcraft.api.aspects.Aspect a;
+            if (b != null && eerie != null && b.biomeID == eerie.biomeID) {
+                thaumcraft.api.aspects.Aspect[] dark = { thaumcraft.api.aspects.Aspect.DARKNESS,
+                    thaumcraft.api.aspects.Aspect.UNDEAD, thaumcraft.api.aspects.Aspect.ENTROPY,
+                    thaumcraft.api.aspects.Aspect.ELDRITCH, thaumcraft.api.aspects.Aspect.POISON,
+                    thaumcraft.api.aspects.Aspect.DEATH };
+                a = dark[r.nextInt(dark.length)];
+            } else {
+                List<thaumcraft.api.aspects.Aspect> from = r.nextInt(10) != 0 ? thaumcraft.api.aspects.Aspect.getPrimalAspects()
+                    : thaumcraft.api.aspects.Aspect.getCompoundAspects();
+                if (from.isEmpty()) return;
+                a = from.get(r.nextInt(from.size()));
+            }
+            w.setType(a.getTag());
+        }
     }
 }

@@ -93,6 +93,24 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
 
     // ---- building ------------------------------------------------------------------------------------------------
 
+    /** The tester's eyes at a point, looking straight down (pitch 90) or up (-90). */
+    void aim(double x, double eyeY, double z, float pitch) {
+        double y = eyeY - tester.getEyeHeight() + (tester.isSneaking() ? 0.08 : 0);
+        tester.setPosition(x, y, z);
+        tester.prevPosX = tester.lastTickPosX = x;
+        tester.prevPosY = tester.lastTickPosY = y;
+        tester.prevPosZ = tester.lastTickPosZ = z;
+        tester.rotationYaw = tester.prevRotationYaw = 0F;
+        tester.rotationPitch = tester.prevRotationPitch = pitch;
+    }
+
+    /** A click on a pipe's east arm as the server gets it from a player: the block click, then the use-item packet. */
+    void clickArm(int[] p, ItemStack tool) {
+        aim(p[0] + 0.9, p[1] + 2.4, p[2] + 0.5, 90F);
+        tester.theItemInWorldManager.activateBlockOrUseItem(tester, world, tool, p[0], p[1], p[2], 1, 0.9F, 1F, 0.5F);
+        tester.theItemInWorldManager.tryUseItem(tester, world, tool);
+    }
+
     TilePipe pipe(int[] p, Block block, int tier, UUID owner) {
         world.setBlock(p[0], p[1], p[2], block, tier, 3);
         placed.add(p);
@@ -451,7 +469,7 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
 
     int y2, y4;
     int[] prSrc, prHi, prLo, prPull, rrA, rrB, ev1, ev2, ev3, evSrc, io1, io2, lsSrc, lsDst, kvSrc, kvPipe, ovSrc, ovDst,
-        ovPipe, fvTank, fdTank, crChest, rqChest, wlChest, cfTank;
+        ovPipe, fvTank, fdTank, crChest, rqChest, wlChest, cfTank, frChest;
     FakePlayer tester;
 
     int[] at2(int dx, int dz) {
@@ -746,6 +764,15 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         if (xp != null) cf.face(TilePipe.SOURCE).allow.filter[0] = xp.copy();
         cf.face(TilePipe.SOURCE).mode = FaceMode.EXTRACT;
         mode(cf, ForgeDirection.EAST, FaceMode.INSERT);
+        // 2.4.5: a fresh creative pipe set up only as a player sets it up, with its source's Allow list and nothing else.
+        // Before, its source and its face both started on Provide, so it moved nothing (the live report).
+        frChest = at4(11, 14);
+        chest(frChest);
+        TilePipe fr = pipe(at4(10, 14), ip, PipeTier.CREATIVE, OWNER);
+        fr.face(TilePipe.SOURCE).allow.filter[0] = new ItemStack(Items.redstone);
+        fr.faceChanged();
+        SelfTest.check(fr.face(TilePipe.SOURCE).mode == FaceMode.EXTRACT && fr.face(e).mode == FaceMode.INSERT,
+            "a new creative pipe's source starts on Pull and its face on Push");
         // Who may touch a creative pipe.
         SelfTest.check(!PipeClicks.may(cr, tester), "a survival player who isn't an op can't change a creative pipe");
         tester.capabilities.isCreativeMode = true;
@@ -784,14 +811,29 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         k1.faceChanged();
         k2.face(e).heldItems.add(new ItemStack(Items.flint, 3));
         ItemStack tool = new ItemStack(ModBlocks.pipeConfigurator);
-        ItemPipeConfigurator.use(tool, tester, k1, e, true);
-        ItemPipeConfigurator.use(tool, tester, k2, e, false);
+        // 2.4.5: as a player clicks. Aim at the east arm from above and send both packets a click makes on the server:
+        // the block click, then the use-item packet a 2.4.4 client also sent (it cleared the copy at once, live).
+        int[] kp1 = at4(10, 6), kp2 = at4(13, 6);
+        tester.inventory.setInventorySlotContents(tester.inventory.currentItem, tool);
+        tester.setSneaking(true);
+        clickArm(kp1, tool);
+        boolean kept = tool.stackTagCompound != null && tool.stackTagCompound.hasKey("ValierPipeSettings");
+        SelfTest.check(kept, "a sneak-click with the Pipe Configurator copies a face, and the rest of the click doesn't clear it");
+        tester.setSneaking(false);
+        clickArm(kp2, tool);
         FaceConfig b = k2.face(e);
         boolean same = b.mode == FaceMode.EXTRACT && b.priority == 3 && "cf".equals(b.tag) && b.spread == FaceConfig.Spread.EVEN
             && b.allow.filter[0] != null && b.allow.filter[0].getItem() == Items.iron_ingot && b.deny.filter[0] != null
             && b.voids.filter[0] != null && b.voids.count[0] == 7 && b.heldItems.size() == 1 && b.heldItems.get(0).stackSize == 3;
         SelfTest.check(same, "the Pipe Configurator copies a face (mode, priority, tag, spread, all three lists) onto another; "
             + "that one keeps what it holds");
+        aim(kp1[0] + 0.5, kp1[1] + 3.0, kp1[2] + 0.5, -90F); // into the sky
+        tester.setSneaking(true);
+        tester.theItemInWorldManager.tryUseItem(tester, world, tool);
+        tester.setSneaking(false);
+        SelfTest.check(tool.stackTagCompound == null || !tool.stackTagCompound.hasKey("ValierPipeSettings"),
+            "a sneak-right-click into the air clears the Pipe Configurator");
+        tester.inventory.setInventorySlotContents(tester.inventory.currentItem, null);
         mode(k1, ForgeDirection.EAST, FaceMode.OFF);
         mode(k2, ForgeDirection.EAST, FaceMode.OFF);
         // 2.0 filters read in: a whitelist is the Allow list, a blacklist the Deny list (the wear setting on both).
@@ -868,6 +910,16 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
             "a creative pipe tagged c21 fills a far Wireless pipe's chest with the same tag (" + count(inv(wlChest), Items.diamond) + ")");
         SelfTest.check(mB(world.getTileEntity(cfTank[0], cfTank[1], cfTank[2])) > 0,
             "a creative fluid pipe fills an XP crafter (" + mB(world.getTileEntity(cfTank[0], cfTank[1], cfTank[2])) + " mB)");
+        SelfTest.check(count(inv(frChest), Items.redstone) > 0,
+            "a fresh creative pipe with only its Allow list set fills the chest it touches ("
+                + count(inv(frChest), Items.redstone) + " redstone)");
+        com.valier.tweaks.pipe.PipeNetwork crNet = PipeNetworks.networkAt(world, crChest[0] - 1, crChest[1], crChest[2]);
+        FaceConfig provideOnly = new FaceConfig();
+        provideOnly.allow.filter[0] = new ItemStack(Items.iron_ingot);
+        String hint = crNet == null ? null : com.valier.tweaks.pipe.ContainerPipeFace.sourceHint(provideOnly, crNet);
+        SelfTest.check(crNet != null && com.valier.tweaks.pipe.ContainerPipeFace.sourceHint(pipeAt(at4(2, 2)).face(TilePipe.SOURCE), crNet) == null
+            && hint != null && hint.startsWith("Provide"),
+            "a creative source's menu says why it moves nothing (Provide with no Request face: " + hint + ")");
         net.minecraft.nbt.NBTTagCompound info = PipeInfo.snapshot(world, prPull[0], prPull[1], prPull[2]);
         List<String> atFace = info == null ? new ArrayList<>() : com.valier.tweaks.client.PipeHud.lines(info, ForgeDirection.WEST.ordinal());
         List<String> atCore = info == null ? new ArrayList<>() : com.valier.tweaks.client.PipeHud.lines(info, 6);

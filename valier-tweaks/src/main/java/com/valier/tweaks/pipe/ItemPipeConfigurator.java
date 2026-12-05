@@ -8,6 +8,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 
 import com.valier.tweaks.ValierTweaks;
@@ -25,7 +26,8 @@ import cpw.mods.fml.relauncher.SideOnly;
  * <li>A creative pipe's centre copies and pastes its source settings (only onto another creative pipe's centre).</li>
  * <li>Sneak-right-click the air: forget what it holds.</li>
  * </ul>
- * Works on the server only ({@link #onItemUseFirst} returns false on the player's computer, so the click reaches it).
+ * Works on the server only ({@link #onItemUseFirst} returns false on the player's computer, so the click reaches it;
+ * {@link #onItemUse} then takes the click there, so no use-item packet follows).
  */
 public class ItemPipeConfigurator extends Item {
 
@@ -35,6 +37,19 @@ public class ItemPipeConfigurator extends Item {
         setMaxStackSize(1);
         setUnlocalizedName(ValierTweaks.MODID + ".pipe_configurator");
         setTextureName(ValierTweaks.MODID + ":pipe_configurator");
+    }
+
+    /**
+     * 2.4.5: the click's client half on a pipe or Grid block is taken here, after its packet has gone, so no use-item
+     * packet follows. Before, that second packet reached {@link #onItemRightClick}, which cleared what the click had
+     * just copied (live: "copies then clears immediately").
+     */
+    @Override
+    public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side, float hx,
+        float hy, float hz) {
+        if (!world.isRemote) return false;
+        TileEntity te = world.getTileEntity(x, y, z);
+        return te instanceof TilePipe || te instanceof com.valier.tweaks.grid.TileGrid;
     }
 
     @Override
@@ -124,10 +139,16 @@ public class ItemPipeConfigurator extends Item {
         return sb.toString();
     }
 
-    /** Sneak-right-click the air: it forgets what it holds. */
+    /**
+     * Sneak-right-click the air: it forgets what it holds. 2.4.5: only the air. A click on a block also sends a use-item
+     * packet from clients before 2.4.5, and that one must not clear what the click just copied.
+     */
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
-        if (!world.isRemote && player.isSneaking() && stack.stackTagCompound != null && stack.stackTagCompound.hasKey(TAG)) {
+        if (world.isRemote) return stack;
+        MovingObjectPosition at = getMovingObjectPositionFromPlayer(world, player, false);
+        if (at != null && at.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK) return stack;
+        if (player.isSneaking() && stack.stackTagCompound != null && stack.stackTagCompound.hasKey(TAG)) {
             stack.stackTagCompound.removeTag(TAG);
             if (stack.stackTagCompound.hasNoTags()) stack.stackTagCompound = null;
             player.inventoryContainer.detectAndSendChanges();

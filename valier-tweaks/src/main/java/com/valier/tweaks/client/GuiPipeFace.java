@@ -467,13 +467,15 @@ public class GuiPipeFace extends ValierScreen {
                 tag.setFocused(false);
                 return;
             }
-            if (key == Keyboard.KEY_ESCAPE) {
+            if (key == Keyboard.KEY_ESCAPE) { // 2.4.5: Esc keeps what was typed, as Enter does
+                sendTag();
                 tag.setFocused(false);
                 return;
             }
             tag.textboxKeyTyped(ch, key);
             return;
         }
+        if (key == Keyboard.KEY_ESCAPE || key == mc.gameSettings.keyBindInventory.getKeyCode()) sendTag(); // before the close
         super.keyTyped(ch, key);
     }
 

@@ -79,7 +79,84 @@ public final class SelfTest {
 
     private static String stepName = "trees";
 
+    /**
+     * Every step {@code selftest all} runs (2.4.5), in the order of the green 2.4.4 run, where they were sent one at a
+     * time. Some steps leave the server in a state a later one notices: with trees, peaceful, boilers and railboiler
+     * before it, gridperf's points delivered nothing. pipebench is a benchmark and stays opt-in.
+     */
+    static final String[] ALL = { "grid", "lootspawner", "gtpipes", "pipes", "pipeperf", "mod", "barrels", "barrelperf",
+        "barrelcontroller", "barrelskins", "satchels", "quests", "xpcrafter", "gridperf", "cost", "railboiler", "boilers",
+        "trees", "peaceful", "oplock", "wand", "pdimreset", "pdimterrain", "spectate" }; // the order of the 2.4.4 run
+
+    /** {@code selftest all}: the steps still to run, the totals so far, and a watchdog per step. */
+    private static final java.util.ArrayDeque<String> queue = new java.util.ArrayDeque<>();
+    private static ICommandSender queueSender;
+    private static int allPassed, allFailed, allSteps, waited;
+    private static final List<String> failedSteps = new ArrayList<>();
+    private static boolean advance;
+    private static AllRunner runner;
+
+    /** Runs every step one after another, each when the one before has written its SUMMARY. */
+    static void runAll(ICommandSender sender, String[] steps) {
+        queue.clear();
+        java.util.Collections.addAll(queue, steps);
+        queueSender = sender;
+        allPassed = allFailed = allSteps = 0;
+        failedSteps.clear();
+        log("RUN START all: " + java.util.Arrays.toString(steps));
+        if (runner == null) {
+            runner = new AllRunner();
+            FMLCommonHandler.instance()
+                .bus()
+                .register(runner);
+        }
+        advance = true;
+    }
+
+    /** {@code selftest all}'s tick: the next step 5 s after the last one's SUMMARY (public: FML's handler calls it). */
+    public static final class AllRunner {
+
+        /** Ticks between one step's SUMMARY and the next step, as when they were sent one by one. */
+        static final int GAP = 100;
+        private int gap;
+
+        @SubscribeEvent
+        public void onTick(TickEvent.ServerTickEvent e) {
+            // START, as a typed command runs before the tick's END handlers: a step started in END ran after the Grid's
+            // END handler, so gridperf's blocks joined a tick late and wiped the machines it had just given its points
+            if (e.phase != TickEvent.Phase.START || queueSender == null) return;
+            if (!advance) {
+                if (++waited < 20 * 600) return;
+                log("TIMEOUT " + stepName + ": no SUMMARY in 10 minutes"); // count it failed and go on
+                allFailed++;
+                failedSteps.add(stepName);
+                advance = true;
+            }
+            if (allSteps > 0 && ++gap < GAP) return;
+            gap = 0;
+            advance = false;
+            waited = 0;
+            next();
+        }
+    }
+
+    private static void next() {
+        String step = queue.poll();
+        if (step == null) {
+            log("RUN DONE: " + allSteps + " steps, " + (allPassed + allFailed) + " checks, " + failedSteps.size()
+                + " failed steps " + failedSteps);
+            queueSender = null;
+            return;
+        }
+        allSteps++;
+        run(queueSender, step);
+    }
+
     static void run(ICommandSender sender, String step) {
+        if ("all".equals(step) || step.startsWith("all:")) { // all:a,b,c runs just those, the same way
+            runAll(sender, "all".equals(step) ? ALL : step.substring(4).split(","));
+            return;
+        }
         if (!"trees".equals(step) && !"peaceful".equals(step) && !"boilers".equals(step) && !"lootspawner".equals(step)
             && !"xpcrafter".equals(step) && !"railboiler".equals(step) && !"mod".equals(step) && !"pipes".equals(step) && !"pipeperf".equals(step)
             && !"barrels".equals(step) && !"barrelperf".equals(step) && !"barrelcontroller".equals(step) && !"barrelskins".equals(step) && !"satchels".equals(step)
@@ -566,6 +643,12 @@ public final class SelfTest {
     public static void summary() {
         String s = "SUMMARY " + stepName + ": " + passed + " passed, " + failed + " failed" + (failures.isEmpty() ? "" : " " + failures);
         log(s);
+        if (queueSender != null && !advance) { // selftest all: the next step on the next tick
+            allPassed += passed;
+            allFailed += failed;
+            if (failed > 0) failedSteps.add(stepName);
+            advance = true;
+        }
     }
 
     public static void check(boolean ok, String what) {

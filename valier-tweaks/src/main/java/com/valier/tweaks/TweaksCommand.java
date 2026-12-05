@@ -14,7 +14,7 @@ public class TweaksCommand extends CommandBase {
 
     private static final String USAGE = "/valier cost | pipes [reset] | quests [check|install] | revertblocks | wand <player> (console)"
         + (SelfTest.ENABLED ? " | selftest trees|peaceful|boilers|lootspawner|xpcrafter|railboiler|mod|pipes|pipeperf|"
-            + "barrels|barrelperf|barrelcontroller|barrelskins|satchels|grid|gridperf|cost|oplock|quests|wand" : "");
+            + "barrels|barrelperf|barrelcontroller|barrelskins|satchels|grid|gridperf|cost|oplock|quests|wand|all" : "");
 
     @Override
     public String getCommandName() {

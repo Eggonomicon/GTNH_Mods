@@ -284,6 +284,30 @@ public class ContainerPipeFace extends Container implements ValierMenu {
         detectAndSendChanges();
     }
 
+    /**
+     * 2.4.5: a creative source's menu says why it moves nothing, when that is plain from its own network (a tagged
+     * source may have takers elsewhere, so it says nothing then).
+     */
+    String sourceHint(PipeNetwork net) {
+        return source() ? sourceHint(cfg, net) : null;
+    }
+
+    public static String sourceHint(FaceConfig cfg, PipeNetwork net) {
+        if (!cfg.allow.hasEntries()) return "Allow list empty: it makes nothing";
+        if (cfg.tag != null && !cfg.tag.isEmpty()) return null;
+        boolean request = false, taker = false;
+        for (PipeNetwork.Face f : net.all) {
+            if (f.side == TilePipe.SOURCE) continue;
+            FaceMode m = f.cfg.mode;
+            if (m == FaceMode.REQUEST) request = true;
+            if (m == FaceMode.INSERT || m == FaceMode.PUSH_PULL || m == FaceMode.REQUEST
+                || m == FaceMode.PROVIDE && f.cfg.acceptOverflow) taker = true;
+        }
+        if (cfg.mode == FaceMode.PROVIDE && !request) return "Provide: only Request faces take it (none here)";
+        if (cfg.mode == FaceMode.EXTRACT && !taker) return "Pull: no Push face here takes it";
+        return null;
+    }
+
     /** Sends the settings (as one compound) to the player when they changed. */
     @Override
     public void detectAndSendChanges() {
@@ -294,8 +318,8 @@ public class ContainerPipeFace extends Container implements ValierMenu {
         t.setInteger("MinTicks", minTicks);
         t.setByte("List", (byte) list);
         PipeNetwork net = PipeNetworks.networkAt(pipe.getWorldObj(), pipe.xCoord, pipe.yCoord, pipe.zCoord);
-        t.setString("Net", net == null ? "" : net.tooBig ? "network too big: it does nothing" : net.pipes.size() + " pipes, "
-            + net.all.size() + " faces on this network");
+        t.setString("Net", net == null ? "" : net.tooBig ? "network too big: it does nothing" : sourceHint(net) != null ? sourceHint(net)
+            : net.pipes.size() + " pipes, " + net.all.size() + " faces on this network");
         String s = t.toString();
         if (s.equals(lastSent)) return;
         lastSent = s;

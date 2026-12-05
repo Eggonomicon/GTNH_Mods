@@ -6,6 +6,30 @@ Gameplay additions for the Valier server. **Since 2.0.0 it is needed on the serv
 The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar
 (the same jar, named `valiertweaks.jar`; keep only one Valier Tweaks jar in `mods`).
 
+## 2.4.5: Fixes from live play (2.4.x players can still join; update for the client-side parts)
+
+- **Pipe Configurator copies again.** A sneak-right-click on a face copied its settings and cleared them in the same
+  click: the click's second packet (use item) reached "sneak-right-click the air: clear". Now it clears only when
+  you look at no block. That part is on the server, so it works for 2.4.4 clients too. With 2.4.5 the client no
+  longer sends the second packet at all.
+- **Creative pipes supply out of the box.** A new creative pipe's source starts on Pull and its faces on Push, so
+  setting the source's Allow list is all it takes. Before, both started on Provide, which only answers Request faces,
+  so a fresh creative pipe beside a chest moved nothing.
+  - Creative pipes placed before keep their saved modes. Set the source to Pull and the face to Push.
+  - The source menu now says why nothing moves: an empty Allow list, Provide with no Request face, or Pull with no
+    Push face.
+- **A pipe menu keeps a typed tag** when you leave the box with Esc or close the menu with Esc or the inventory key.
+  Before, the menu closed on the server first and the tag was dropped. This part is client-side.
+- **Wisp spawners give Wisp Essence.** A Thaumcraft wisp picks its aspect on its first tick, and a loot spawner's mob
+  never ticks, so it dropped nothing. The spawner now picks the aspect as the wisp would. Spawn data naming one, such
+  as `{Type:"ignis"}`, keeps it.
+- **`valiertweaks selftest all`** runs all 24 steps one after another (each 5 s after the last one's SUMMARY, with a
+  10-minute watchdog) and ends with a `RUN DONE` line. `selftest all:a,b` runs just those steps the same way.
+  - It keeps the order of the 2.4.4 run, where the steps were sent one at a time.
+  - It starts each step at the start of a tick, as a typed command runs. Started at a tick's end, gridperf's Grid blocks
+    joined a tick late, and the machines it had just given its points were wiped.
+  - It leaves 5 s between steps. Started on the very next tick, satchels' Railcraft tank didn't form.
+
 ## 2.4.4: Barrel skins (2.4.x players can still join; they see every barrel in Classic)
 
 Valier Barrels and the Barrel Controller come in five looks: **Classic** (as before), **Dark oak**, **Machine hull**,

@@ -72,15 +72,25 @@ public class TilePipe extends TileEntity implements cofh.api.transport.IItemDuct
     /**
      * The face settings of a side touching a block (made with the defaults the first time), or null. Side
      * {@link #SOURCE}: a creative pipe's source settings.
+     * <p>
+     * 2.4.5: a creative pipe supplies what it touches out of the box. Its new source starts on Pull and its new faces on
+     * Push, so setting the source's Allow list is all it takes. Before, both started on Provide, which only answers
+     * Request faces, so a fresh creative pipe beside a chest moved nothing. Saved settings keep their modes.
      */
     public FaceConfig face(int side) {
         if (side == SOURCE) {
             if (!creative()) return null;
-            if (source == null) source = new FaceConfig();
+            if (source == null) {
+                source = new FaceConfig();
+                source.mode = FaceMode.EXTRACT;
+            }
             return source;
         }
         if (side < 0 || side > 5 || !blockOn(side)) return null;
-        if (faces[side] == null) faces[side] = new FaceConfig();
+        if (faces[side] == null) {
+            faces[side] = new FaceConfig();
+            if (creative()) faces[side].mode = FaceMode.INSERT;
+        }
         return faces[side];
     }
 
@@ -88,7 +98,7 @@ public class TilePipe extends TileEntity implements cofh.api.transport.IItemDuct
     public boolean pullsFrom(int side) {
         if (kind() != PipeKind.ITEM || !blockOn(side)) return false;
         FaceConfig f = faces[side];
-        FaceMode m = f == null ? FaceMode.PROVIDE : f.mode;
+        FaceMode m = f == null ? creative() ? FaceMode.INSERT : FaceMode.PROVIDE : f.mode;
         return m == FaceMode.EXTRACT || m == FaceMode.PROVIDE || m == FaceMode.PUSH_PULL;
     }
 
@@ -179,7 +189,7 @@ public class TilePipe extends TileEntity implements cofh.api.transport.IItemDuct
         int s = conn & 0xFFF;
         for (int i = 0; i < 6; i++) {
             FaceConfig f = blockOn(i) ? faces[i] : null;
-            int m = f == null ? FaceMode.PROVIDE.ordinal() : f.mode.ordinal();
+            int m = (f == null ? creative() ? FaceMode.INSERT : FaceMode.PROVIDE : f.mode).ordinal();
             s |= (m & 7) << (12 + 3 * i);
         }
         return s;

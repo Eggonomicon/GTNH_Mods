@@ -234,6 +234,30 @@ public final class LootSelfTest {
         List<ItemStack> ws = rollMany("Skeleton", false, wither, 400);
         SelfTest.check(has(ws, Items.skull, 1), "wither skeletons from spawn data drop the rare wither skull");
         SelfTest.check(!has(ws, Items.arrow, -1), "and no arrows (the spawn data made them wither skeletons)");
+        // 2.4.5: Thaumcraft's wisp picks its aspect on its first tick; a spawner's wisp never ticks, so it dropped no Wisp
+        // Essence (live). Each roll now gives one essence that carries an aspect; spawn data naming one keeps it.
+        if (cpw.mods.fml.common.Loader.isModLoaded("Thaumcraft")) {
+            List<ItemStack> wisps = rollMany("Thaumcraft.Wisp", true, null, 20);
+            int essences = 0, aspected = 0;
+            for (ItemStack s : wisps) {
+                if (s == null || !"thaumcraft.common.items.ItemWispEssence".equals(s.getItem().getClass().getName())) continue;
+                essences += s.stackSize;
+                if (s.hasTagCompound() && !s.getTagCompound().hasNoTags()) aspected += s.stackSize;
+            }
+            SelfTest.check(essences >= 20 && aspected == essences,
+                "a wisp spawner's rolls give Wisp Essence, each with an aspect (" + essences + " from 20 rolls, " + aspected
+                    + " with an aspect)");
+            NBTTagCompound ignis = new NBTTagCompound();
+            ignis.setString("Type", "ignis");
+            boolean onlyIgnis = true;
+            int n = 0;
+            for (ItemStack s : rollMany("Thaumcraft.Wisp", false, ignis, 10)) {
+                if (s == null || !s.hasTagCompound()) continue;
+                n++;
+                onlyIgnis &= s.getTagCompound().toString().contains("ignis");
+            }
+            SelfTest.check(n > 0 && onlyIgnis, "a wisp from spawn data naming ignis gives ignis essence only (" + n + ")");
+        }
         SelfTest.check(rollMany("WitherBoss", true, null, 5).isEmpty(), "a blocked mob makes nothing");
         SelfTest.check(rollMany("Arrow", true, null, 5).isEmpty(), "something that isn't a mob makes nothing");
         SelfTest.check(world.loadedEntityList.size() == before,
