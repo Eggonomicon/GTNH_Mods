@@ -19,6 +19,7 @@ import com.valier.tweaks.pipe.ContainerPipeFace;
 import com.valier.tweaks.pipe.FaceConfig;
 import com.valier.tweaks.pipe.FilterList;
 import com.valier.tweaks.pipe.ListView;
+import com.valier.tweaks.pipe.Pages;
 import com.valier.tweaks.pipe.PipeActionMessage;
 import com.valier.tweaks.pipe.PipeFaceMessage;
 import com.valier.tweaks.pipe.ValierMenu;
@@ -33,6 +34,8 @@ import com.valier.tweaks.pipe.ValierMenu;
  * <p>
  * Slots: 0-17 the ghosts, 18-44 the store, then the player's inventory. The screen moves whichever of the first two
  * isn't shown off screen.
+ * <p>
+ * 2.5.0: the lists have pages ({@link Pages}); the ghosts show one, and only that page's entries are sent.
  */
 public class LootMenu extends Container implements ValierMenu {
 
@@ -52,6 +55,8 @@ public class LootMenu extends Container implements ValierMenu {
     /** Which view is shown, and the list the ghost slots show (the last list picked). */
     public boolean store = true;
     public int list = FaceConfig.VOID;
+    /** 2.5.0: the page of the list the ghosts show (from 0), and how many it has (the client's from the server). */
+    public int page, pages = 1;
     /** From the server, for the screen. */
     public String line1 = "", line2 = "", line3 = "", full = "", note = "";
     public long voided;
@@ -68,7 +73,7 @@ public class LootMenu extends Container implements ValierMenu {
         this.x = x;
         this.y = y;
         this.z = z;
-        IInventory view = new ListView(this::fl);
+        IInventory view = new ListView(this::fl, () -> Pages.first(page));
         for (int i = 0; i < FaceConfig.FILTER; i++) addSlotToContainer(new ContainerPipeFace.Ghost(view, i, 8 + (i % 9) * 18,
             GHOST_Y + (i / 9) * 18));
         for (int i = 0; i < LootSpawnerTile.SLOTS; i++) addSlotToContainer(new TakeOnly(store, i, 8 + (i % 9) * 18, STORE_Y + (i / 9) * 18));
@@ -90,6 +95,11 @@ public class LootMenu extends Container implements ValierMenu {
         return tile != null && !world.isRemote;
     }
 
+    /** Pages the list shown has. */
+    int pagesNow() {
+        return fl().pages();
+    }
+
     boolean may(EntityPlayer player) {
         return LootSpawners.mayChange(player, world, x, y, z);
     }
@@ -103,21 +113,14 @@ public class LootMenu extends Container implements ValierMenu {
 
     // ---- clicks --------------------------------------------------------------------------------------------------
 
-    /** Ghost slots: left-click with an item sets it, right-click clears; never take. */
+    /**
+     * Ghost slots: left-click with an item sets it, right-click clears; never take. (2.5.0 clients send these as
+     * {@link PipeActionMessage#GHOST}, naming the entry; a click that still comes this way lands on the page shown.)
+     */
     @Override
     public ItemStack slotClick(int slot, int button, int mode, EntityPlayer player) {
         if (slot >= 0 && slot < STORE_FROM) {
-            if (mode == 0 && server() && !store && may(player)) {
-                ItemStack cursor = player.inventory.getItemStack();
-                if (button == 1) {
-                    fl().filter[slot] = null;
-                    fl().count[slot] = 0;
-                    changed();
-                } else if (cursor != null) {
-                    fl().filter[slot] = ContainerPipeFace.one(cursor);
-                    changed();
-                }
-            }
+            if (mode == 0 && server() && !store && may(player)) ghost(Pages.first(page) + slot, button, player);
             return null;
         }
         if (mode == 6) return null; // double-click collect would reach into the ghosts
@@ -129,7 +132,23 @@ public class LootMenu extends Container implements ValierMenu {
         return !(slot instanceof ContainerPipeFace.Ghost);
     }
 
-    /** Shift-click: from the store into the inventory; from the inventory into the list shown, as a ghost. */
+    /** A click on entry {@code at} of the list shown: with an item, set it; right: clear. */
+    void ghost(int at, int button, EntityPlayer player) {
+        if (at < 0 || at >= pagesNow() * FilterList.PAGE) return;
+        ItemStack cursor = player.inventory.getItemStack();
+        if (button == 1) {
+            fl().remove(at);
+            changed();
+        } else if (cursor != null) {
+            fl().set(at, ContainerPipeFace.one(cursor));
+            changed();
+        }
+    }
+
+    /**
+     * Shift-click: from the store into the inventory; from the inventory into the list shown, as a ghost (2.5.0: the
+     * first free slot from the page shown on, going round; the menu turns to it).
+     */
     @Override
     public ItemStack transferStackInSlot(EntityPlayer player, int index) {
         Slot slot = (Slot) inventorySlots.get(index);
@@ -144,14 +163,12 @@ public class LootMenu extends Container implements ValierMenu {
         }
         if (store || !server() || !may(player)) return null;
         FilterList l = fl();
-        ItemStack one = ContainerPipeFace.one(s);
-        for (int i = 0; i < FaceConfig.FILTER; i++) if (l.filter[i] != null && ItemStack.areItemStacksEqual(l.filter[i], one)) return null;
-        for (int i = 0; i < FaceConfig.FILTER; i++) {
-            if (l.filter[i] == null) {
-                l.filter[i] = one;
-                changed();
-                break;
-            }
+        if (l.listed(s)) return null;
+        int free = l.firstFree(Pages.first(page));
+        if (free >= 0) {
+            l.set(free, ContainerPipeFace.one(s));
+            page = free / FilterList.PAGE;
+            changed();
         }
         return null;
     }
@@ -176,8 +193,14 @@ public class LootMenu extends Container implements ValierMenu {
             if (a == STORE) store = true;
             else if (a == FaceConfig.ALLOW || a == FaceConfig.VOID) {
                 store = false;
+                if (a != list) page = 0;
                 list = a;
             }
+            detectAndSendChanges();
+            return;
+        }
+        if (action == PipeActionMessage.PAGE) { // 2.5.0, only what the menu shows
+            page = Pages.turn(0, pagesNow(), a);
             detectAndSendChanges();
             return;
         }
@@ -201,33 +224,37 @@ public class LootMenu extends Container implements ValierMenu {
                 break;
             case PipeActionMessage.SNAPSHOT:
                 snapshot(l);
+                page = 0;
                 break;
             case PipeActionMessage.CLEAR:
                 l.clear();
+                page = 0;
                 break;
-            case PipeActionMessage.SET_SLOT:
-                if (a < 0 || a >= FaceConfig.FILTER || stack == null || stack.getItem() == null) return;
-                l.filter[a] = ContainerPipeFace.one(stack);
+            case PipeActionMessage.SET_SLOT: // a: the entry (any page)
+                if (a < 0 || a >= pagesNow() * FilterList.PAGE || stack == null || stack.getItem() == null) return;
+                l.set(a, ContainerPipeFace.one(stack));
                 break;
+            case PipeActionMessage.GHOST: // 2.5.0: a click on a ghost slot, naming the entry (its page included)
+                ghost(a, b, player);
+                return;
             default:
                 return;
         }
         changed();
     }
 
-    /** The list becomes what the store holds now (each item once, up to 18). */
+    /** The list becomes what the store holds now (each item once, up to the list's room). */
     void snapshot(FilterList l) {
+        int room = FilterList.MAX;
         List<ItemStack> found = new ArrayList<>();
         for (ItemStack s : tile.items) {
-            if (s == null || found.size() >= FaceConfig.FILTER) continue;
+            if (s == null || found.size() >= room) continue;
             boolean seen = false;
             for (ItemStack f : found) seen |= MobLoot.sameItem(f, s);
             if (!seen) found.add(ContainerPipeFace.one(s));
         }
-        for (int i = 0; i < FaceConfig.FILTER; i++) {
-            l.filter[i] = i < found.size() ? found.get(i) : null;
-            l.count[i] = 0;
-        }
+        l.clear();
+        for (int i = 0; i < found.size(); i++) l.set(i, found.get(i));
         l.kind = FaceConfig.Kind.ITEMS;
     }
 
@@ -245,6 +272,10 @@ public class LootMenu extends Container implements ValierMenu {
 
     @Override
     public void detectAndSendChanges() {
+        if (server()) {
+            pages = pagesNow();
+            page = Math.max(0, Math.min(pages - 1, page));
+        }
         super.detectAndSendChanges();
         if (!server()) return;
         NBTTagCompound t = state();
@@ -256,16 +287,22 @@ public class LootMenu extends Container implements ValierMenu {
         }
     }
 
-    /** What the screen is sent: the lists, the view, and how the spawner is doing (server side). */
+    /**
+     * What the screen is sent: the lists (2.5.0: their settings and counts, and the entries of the page shown only),
+     * the view, and how the spawner is doing (server side).
+     */
     NBTTagCompound state() {
         NBTTagCompound t = new NBTTagCompound();
         NBTTagCompound a = new NBTTagCompound(), v = new NBTTagCompound();
-        tile.allow.write(a);
-        tile.voids.write(v);
+        int from = Pages.first(page), to = store ? from : from + FilterList.PAGE;
+        tile.allow.write(a, list == FaceConfig.ALLOW ? from : 0, list == FaceConfig.ALLOW ? to : 0, true);
+        tile.voids.write(v, list == FaceConfig.VOID ? from : 0, list == FaceConfig.VOID ? to : 0, true);
         t.setTag("Allow", a);
         t.setTag("Void", v);
         t.setBoolean("Store", store);
         t.setByte("List", (byte) list);
+        t.setByte("Page", (byte) page);
+        t.setByte("Pages", (byte) pages);
         String[] lines = lines(tile);
         t.setString("L1", lines[0]);
         t.setString("L2", lines[1]);
@@ -316,6 +353,8 @@ public class LootMenu extends Container implements ValierMenu {
         store = t.getBoolean("Store");
         int l = t.getByte("List");
         list = l == FaceConfig.ALLOW ? FaceConfig.ALLOW : FaceConfig.VOID;
+        pages = Math.max(1, t.getByte("Pages"));
+        page = Math.max(0, Math.min(pages - 1, t.getByte("Page")));
         line1 = t.getString("L1");
         line2 = t.getString("L2");
         line3 = t.getString("L3");

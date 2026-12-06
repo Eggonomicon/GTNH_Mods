@@ -32,6 +32,10 @@ public final class DevClient {
     private boolean launched, quitting, closing;
     private int shots, ticks;
     private boolean splitAsked, splitShot; // 2.4.2
+    /** 2.5.0: page 3 of the pipe face's Void list (an amount picked) and of the loot spawner's; DevScene waits for them. */
+    static volatile boolean pipePageShot, lootPageShot;
+    private boolean pipePaged, lootPaged;
+    private int pipeWait, lootWait, pipeHere, lootHere;
     /** Shots taken so far (DevScene, on the integrated server's thread, waits for each menu's). */
     static volatile int taken;
 
@@ -121,7 +125,32 @@ public final class DevClient {
             }
         }
         if (shots == 5 && t >= 250) shot(mc, "valier-5b-void-list.png");
-        if (shots == 6 && t >= 251 && !splitAsked && mc.currentScreen instanceof GuiPipeFace) { // 2.4.2: Push/Pull, split lists
+        if (shots == 6 && !pipePaged && mc.currentScreen instanceof GuiPipeFace) { // 2.5.0: its page 3, an amount picked
+            pipePaged = true;
+            GuiPipeFace g = (GuiPipeFace) mc.currentScreen;
+            g.turnPage(2);
+            g.selected = 44;
+        }
+        if (shots == 6 && pipePaged && !pipePageShot && mc.currentScreen instanceof GuiPipeFace) {
+            // the page's entries come from the server: shoot two ticks after they are here (DevScene waits at 256)
+            GuiPipeFace g = (GuiPipeFace) mc.currentScreen;
+            boolean here = g.c.page == 2 && g.c.fl()
+                .get(44) != null;
+            if (here) pipeHere++;
+            else pipeWait++;
+            if (pipeHere >= 3 || pipeWait > 60) {
+                pipePageShot = true;
+                ValierTweaks.LOG.info("[DevClient] the Void list's page 3: page {} of {}, {} entries, entry 45 {}, entry 37 {}", g.c.page + 1,
+                    g.c.pages, g.c.fl()
+                        .entries(),
+                    g.c.fl()
+                        .get(44),
+                    g.c.fl()
+                        .get(36));
+                pageShot(mc, "valier-5d-void-page-3.png");
+            }
+        }
+        if (shots == 6 && t >= 251 && pipePageShot && !splitAsked && mc.currentScreen instanceof GuiPipeFace) { // 2.4.2: Push/Pull, split lists
             splitAsked = true;
             GuiPipeFace g = (GuiPipeFace) mc.currentScreen;
             com.valier.tweaks.pipe.FaceMode m = g.cfg().mode;
@@ -139,12 +168,12 @@ public final class DevClient {
                 com.valier.tweaks.pipe.PipeActionMessage.SET_SLOT, 0, 0, new net.minecraft.item.ItemStack(net.minecraft.init.Items.paper), null));
         }
         if (shots == 6 && splitAsked && !splitShot && mc.currentScreen instanceof GuiPipeFace
-            && (((GuiPipeFace) mc.currentScreen).cfg().splitNow() && t >= 258 || t >= 275)) { // once the server says so
+            && (((GuiPipeFace) mc.currentScreen).cfg().splitNow() && t >= 262 || t >= 275)) { // once the server says so
             splitShot = true;
             ScreenShotHelper.saveScreenshot(mc.mcDataDir, "valier-5c-split-lists.png", mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
             ValierTweaks.LOG.info("[DevClient] screenshot valier-5c-split-lists.png");
         }
-        if (shots == 6 && t >= 256 && (splitShot || t >= 276) && !(mc.currentScreen instanceof net.minecraft.client.gui.inventory.GuiContainerCreative)) {
+        if (shots == 6 && t >= 263 && (splitShot || t >= 276) && !(mc.currentScreen instanceof net.minecraft.client.gui.inventory.GuiContainerCreative)) {
             creativeTab(mc); // every Valier block and item, as the creative tab lists them
         }
         if (shots == 6 && t >= 281) shot(mc, "valier-6-creative-tab.png");
@@ -156,6 +185,26 @@ public final class DevClient {
             ((GuiLootSpawner) open).pickList(com.valier.tweaks.pipe.FaceConfig.VOID); // its Void list
         }
         menuShot(mc, t, 10, DevScene.LOOT_MENU + 28, open instanceof GuiLootSpawner, "valier-10-loot-void-list.png");
+        if (shots == 11 && !lootPaged && open instanceof GuiLootSpawner) { // 2.5.0: its Void list's page 3
+            lootPaged = true;
+            ((GuiLootSpawner) open).turnPage(2);
+        }
+        if (shots == 11 && lootPaged && !lootPageShot && open instanceof GuiLootSpawner) {
+            GuiLootSpawner g = (GuiLootSpawner) open;
+            boolean here = g.c.page == 2 && g.c.fl()
+                .get(36) != null;
+            if (here) lootHere++;
+            else lootWait++;
+            if (lootHere >= 3 || lootWait > 60) {
+                lootPageShot = true;
+                ValierTweaks.LOG.info("[DevClient] the loot Void list's page 3: page {} of {}, {} entries, entry 37 {}", g.c.page + 1, g.c.pages,
+                    g.c.fl()
+                        .entries(),
+                    g.c.fl()
+                        .get(36));
+                pageShot(mc, "valier-10b-loot-void-page-3.png");
+            }
+        }
         menuShot(mc, t, 11, DevScene.BARREL_MENU + 15, open instanceof GuiBarrel, "valier-11-barrel-menu.png");
         if (t >= DevScene.SATCHEL_MENU && t < DevScene.SATCHEL_MENU + 6 && !usedSatchel) usedSatchel = useInAir(mc, false);
         if (t >= DevScene.FLASK_MENU && t < DevScene.FLASK_MENU + 6 && !usedFlask) usedFlask = useInAir(mc, true);
@@ -587,6 +636,13 @@ public final class DevClient {
             ValierTweaks.LOG.warn("[DevClient] couldn't pick the Valier tab", e);
         }
         mc.displayGuiScreen(new net.minecraft.client.gui.inventory.GuiContainerCreative(mc.thePlayer));
+    }
+
+    /** A shot outside the numbered ones (DevScene waits on its flag instead). */
+    static void pageShot(Minecraft mc, String name) {
+        org.lwjgl.input.Mouse.setCursorPosition(mc.displayWidth - 20, 20);
+        ScreenShotHelper.saveScreenshot(mc.mcDataDir, name, mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
+        ValierTweaks.LOG.info("[DevClient] screenshot " + name);
     }
 
     void shot(Minecraft mc, String name) {

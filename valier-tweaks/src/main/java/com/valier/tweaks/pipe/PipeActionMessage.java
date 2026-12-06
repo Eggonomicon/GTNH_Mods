@@ -21,6 +21,11 @@ public class PipeActionMessage implements IMessage {
     public static final int MODE = 0, REDSTONE = 1, AMOUNT = 2, TICKS = 3, PRIORITY = 4, OVERFLOW = 5, KIND = 6, BLACKLIST = 7,
         DAMAGE = 8, NBT = 9, ORE = 10, SNAPSHOT = 11, CLEAR = 12, COUNT = 13, SET_SLOT = 14, TAG = 15, FACE = 16, LIST = 17,
         SPREAD = 18, SPLIT = 19;
+    /**
+     * 2.5.0, filter pages: a click on a ghost slot ({@code a} the entry, from 0 over all pages; {@code b} the mouse
+     * button), so it lands on the page the player sees; and turning the page ({@code a} the page, from 0).
+     */
+    public static final int GHOST = 20, PAGE = 21;
 
     /** Work handed from netty's thread to the server thread ({@link PipeNetworks} runs it each server tick). */
     public static final ConcurrentLinkedQueue<Runnable> TASKS = new ConcurrentLinkedQueue<>();

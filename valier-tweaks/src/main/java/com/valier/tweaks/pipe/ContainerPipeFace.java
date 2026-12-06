@@ -22,6 +22,9 @@ import com.valier.tweaks.ValierTweaks;
  * Deny, Void): clicking one with an item sets a copy (the item stays on the cursor; a stack of more than one also sets
  * the amount), right-clicking clears it, and nothing can be taken out of them or collected from them. Everything else comes as {@link PipeActionMessage}s, checked here. The
  * server sends the face's settings to the player as one compound ({@link PipeFaceMessage}) whenever they change.
+ * <p>
+ * 2.5.0: a list has pages ({@link Pages}); the slots show one. The compound carries only the entries of the page shown
+ * (and how many each list has), and the slots only ever hold that page, so a long list costs the network no more.
  */
 public class ContainerPipeFace extends Container implements ValierMenu {
 
@@ -37,6 +40,8 @@ public class ContainerPipeFace extends Container implements ValierMenu {
     public String netState = "";
     /** Which list the filter slots show ({@link FaceConfig#ALLOW}, DENY, VOID): the server's say, sent with the settings. */
     public int list;
+    /** 2.5.0: the page of that list the slots show (from 0), and how many it has (the client's from the server). */
+    public int page, pages = 1;
     private String lastSent;
     final IInventory filterView;
 
@@ -46,7 +51,7 @@ public class ContainerPipeFace extends Container implements ValierMenu {
         this.cfg = cfg;
         this.max = PipeTier.max(pipe.kind(), pipe.tier());
         this.minTicks = PipeTier.interval(pipe.tier());
-        filterView = new ListView(this::fl);
+        filterView = new ListView(this::fl, () -> Pages.first(page));
         for (int i = 0; i < FaceConfig.FILTER; i++)
             addSlotToContainer(new Ghost(filterView, i, FILTER_X + (i % 9) * 18, FILTER_Y + (i / 9) * 18));
         for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlotToContainer(new Slot(inv, 9 + r * 9 + c, 8 + c * 18, INV_Y + r * 18));
@@ -62,6 +67,11 @@ public class ContainerPipeFace extends Container implements ValierMenu {
         return cfg.list(list);
     }
 
+    /** Pages the list shown has. */
+    int pagesNow() {
+        return fl().pages();
+    }
+
     @Override
     public boolean canInteractWith(EntityPlayer player) {
         return !pipe.isInvalid() && pipe.getWorldObj()
@@ -70,21 +80,14 @@ public class ContainerPipeFace extends Container implements ValierMenu {
             && player.getDistanceSq(pipe.xCoord + 0.5, pipe.yCoord + 0.5, pipe.zCoord + 0.5) <= 64.0;
     }
 
-    /** Ghost filter slots: left-click with an item sets it, right-click clears; never take. */
+    /**
+     * Ghost filter slots: left-click with an item sets it, right-click clears; never take. (2.5.0 clients send these as
+     * {@link PipeActionMessage#GHOST}, naming the entry; a click that still comes this way lands on the page shown.)
+     */
     @Override
     public ItemStack slotClick(int slot, int button, int mode, EntityPlayer player) {
         if (slot >= 0 && slot < FaceConfig.FILTER) {
-            if (mode == 0 && !pipe.getWorldObj().isRemote && PipeClicks.may(pipe, player)) {
-                ItemStack cursor = player.inventory.getItemStack();
-                if (button == 1) {
-                    fl().filter[slot] = null;
-                    fl().count[slot] = 0;
-                    changed();
-                } else if (cursor != null) {
-                    setSlot(slot, cursor, cursor.stackSize > 1 ? cursor.stackSize : -1);
-                    changed();
-                }
-            }
+            if (mode == 0 && !pipe.getWorldObj().isRemote && PipeClicks.may(pipe, player)) ghost(Pages.first(page) + slot, button, player);
             return null;
         }
         if (mode == 6) return null; // double-click collect would reach into the ghosts
@@ -96,7 +99,23 @@ public class ContainerPipeFace extends Container implements ValierMenu {
         return !(slot instanceof Ghost);
     }
 
-    /** Shift-click from the inventory: into the first empty filter slot, as a ghost. */
+    /** A click on entry {@code at} of the list shown: with an item, set it (a stack sets the amount too); right: clear. */
+    void ghost(int at, int button, EntityPlayer player) {
+        if (at < 0 || at >= pagesNow() * FilterList.PAGE) return;
+        ItemStack cursor = player.inventory.getItemStack();
+        if (button == 1) {
+            fl().remove(at);
+            changed();
+        } else if (cursor != null) {
+            setSlot(at, cursor, cursor.stackSize > 1 ? cursor.stackSize : -1);
+            changed();
+        }
+    }
+
+    /**
+     * Shift-click from the inventory: into the first empty filter slot, as a ghost (2.5.0: from the page shown on,
+     * going round the pages; the menu turns to where it went).
+     */
     @Override
     public ItemStack transferStackInSlot(EntityPlayer player, int index) {
         Slot slot = (Slot) inventorySlots.get(index);
@@ -104,13 +123,12 @@ public class ContainerPipeFace extends Container implements ValierMenu {
         if (!PipeClicks.may(pipe, player)) return null;
         ItemStack s = slot.getStack();
         FilterList l = fl();
-        for (int i = 0; i < FaceConfig.FILTER; i++) if (l.filter[i] != null && ItemStack.areItemStacksEqual(one(l.filter[i]), one(s))) return null;
-        for (int i = 0; i < FaceConfig.FILTER; i++) {
-            if (l.filter[i] == null) {
-                setSlot(i, s, -1);
-                changed();
-                break;
-            }
+        if (l.listed(s)) return null;
+        int free = l.firstFree(Pages.first(page));
+        if (free >= 0) {
+            setSlot(free, s, -1);
+            page = free / FilterList.PAGE;
+            changed();
         }
         return null;
     }
@@ -124,10 +142,10 @@ public class ContainerPipeFace extends Container implements ValierMenu {
     /** Sets a filter slot to a ghost of s; amount -1 keeps the slot's amount (fluids: amount buckets' worth). */
     void setSlot(int i, ItemStack s, int amount) {
         FilterList l = fl();
-        l.filter[i] = one(s);
+        l.set(i, one(s));
         if (amount >= 0 && FaceConfig.base(list) != FaceConfig.DENY && !source()) {
             FluidStack f = fluid() ? Fluids.of(s) : null;
-            l.count[i] = f != null ? f.amount * Math.max(1, amount) : amount;
+            l.setCount(i, f != null ? f.amount * Math.max(1, amount) : amount);
         }
     }
 
@@ -159,7 +177,7 @@ public class ContainerPipeFace extends Container implements ValierMenu {
             case PipeActionMessage.MODE:
                 do cfg.mode = cfg.mode.next(a < 0 ? -1 : 1);
                 while (source() && cfg.mode != FaceMode.PROVIDE && cfg.mode != FaceMode.EXTRACT && cfg.mode != FaceMode.OFF);
-                if (!cfg.splitNow()) list = FaceConfig.base(list); // In lists only show on a split Push/Pull face
+                if (!cfg.splitNow()) pick(FaceConfig.base(list)); // In lists only show on a split Push/Pull face
                 break;
             case PipeActionMessage.REDSTONE:
                 cfg.redstone = Math.floorMod(cfg.redstone + (a < 0 ? -1 : 1), 3);
@@ -202,31 +220,40 @@ public class ContainerPipeFace extends Container implements ValierMenu {
                 break;
             case PipeActionMessage.SNAPSHOT:
                 snapshot();
+                page = 0;
                 break;
             case PipeActionMessage.CLEAR:
                 fl().clear();
+                page = 0;
                 break;
-            case PipeActionMessage.COUNT:
-                if (a < 0 || a >= FaceConfig.FILTER || fl().filter[a] == null || FaceConfig.base(list) == FaceConfig.DENY) return;
-                fl().count[a] = Math.max(0, Math.min(fluid() ? 10_000_000 : 1_000_000, fl().count[a] + clampStep(b)));
+            case PipeActionMessage.COUNT: // a: the entry (any page)
+                if (a < 0 || a >= fl().slots() || fl().get(a) == null || FaceConfig.base(list) == FaceConfig.DENY) return;
+                fl().setCount(a, Math.max(0, Math.min(fluid() ? 10_000_000 : 1_000_000, fl().count(a) + clampStep(b))));
                 break;
             case PipeActionMessage.LIST:
                 if (a < 0 || a >= cfg.lists.length || a >= FaceConfig.IN && !cfg.splitNow()) return;
-                list = a;
+                pick(a);
                 detectAndSendChanges(); // only what the menu shows changed, not the face
+                return;
+            case PipeActionMessage.PAGE: // 2.5.0
+                page = Pages.turn(0, pagesNow(), a);
+                detectAndSendChanges(); // only what the menu shows
+                return;
+            case PipeActionMessage.GHOST: // 2.5.0: a click on a ghost slot, naming the entry (its page included)
+                ghost(a, b, player);
                 return;
             case PipeActionMessage.SPLIT: // 2.4.2: separate In and Out lists, Push/Pull faces only
                 if (cfg.mode != FaceMode.PUSH_PULL) return;
                 cfg.split = a != 0;
-                if (!cfg.split) list = FaceConfig.base(list);
+                if (!cfg.split) pick(FaceConfig.base(list));
                 break;
             case PipeActionMessage.SPREAD: {
                 FaceConfig.Spread[] all = FaceConfig.Spread.values();
                 cfg.spread = all[Math.floorMod(cfg.spread.ordinal() + (a < 0 ? -1 : 1), all.length)];
                 break;
             }
-            case PipeActionMessage.SET_SLOT:
-                if (a < 0 || a >= FaceConfig.FILTER || stack == null || stack.getItem() == null) return;
+            case PipeActionMessage.SET_SLOT: // a: the entry (any page)
+                if (a < 0 || a >= pagesNow() * FilterList.PAGE || stack == null || stack.getItem() == null) return;
                 setSlot(a, stack, -1);
                 break;
             case PipeActionMessage.TAG:
@@ -241,13 +268,20 @@ public class ContainerPipeFace extends Container implements ValierMenu {
         changed();
     }
 
+    /** Shows another list, from its first page. */
+    void pick(int l) {
+        if (l != list) page = 0;
+        list = l;
+    }
+
     static int clampStep(int step) {
         return Math.max(-100_000, Math.min(100_000, step));
     }
 
-    /** The filter becomes a list of what the block on this face holds now (each item once, up to 18). */
+    /** The filter becomes a list of what the block on this face holds now (each item once, up to the list's room). */
     void snapshot() {
         if (source()) return;
+        int room = FilterList.MAX;
         List<ItemStack> found = new ArrayList<>();
         ForgeDirection d = ForgeDirection.getOrientation(side);
         int x = pipe.xCoord + d.offsetX, y = pipe.yCoord + d.offsetY, z = pipe.zCoord + d.offsetZ;
@@ -256,12 +290,12 @@ public class ContainerPipeFace extends Container implements ValierMenu {
             if (t != null) for (FluidStack f : FluidMover.contents(t, d.getOpposite())) {
                 ItemStack filled = net.minecraftforge.fluids.FluidContainerRegistry.fillFluidContainer(f.copy(),
                     new ItemStack(net.minecraft.init.Items.bucket));
-                if (filled != null && found.size() < FaceConfig.FILTER) found.add(filled);
+                if (filled != null && found.size() < room) found.add(filled);
             }
         } else {
             IInventory inv = ItemMover.inventory(pipe.getWorldObj(), x, y, z);
             if (inv != null) {
-                for (int i = 0; i < inv.getSizeInventory() && found.size() < FaceConfig.FILTER; i++) {
+                for (int i = 0; i < inv.getSizeInventory() && found.size() < room; i++) {
                     ItemStack s = inv.getStackInSlot(i);
                     if (s == null) continue;
                     boolean seen = false;
@@ -271,10 +305,8 @@ public class ContainerPipeFace extends Container implements ValierMenu {
             }
         }
         FilterList l = fl();
-        for (int i = 0; i < FaceConfig.FILTER; i++) {
-            l.filter[i] = i < found.size() ? found.get(i) : null;
-            l.count[i] = 0;
-        }
+        l.clear();
+        for (int i = 0; i < found.size(); i++) l.set(i, found.get(i));
         l.kind = FaceConfig.Kind.ITEMS;
     }
 
@@ -308,24 +340,40 @@ public class ContainerPipeFace extends Container implements ValierMenu {
         return null;
     }
 
-    /** Sends the settings (as one compound) to the player when they changed. */
+    /**
+     * Sends the settings (as one compound) to the player when they changed: 2.5.0, only the entries of the page shown
+     * ({@link FaceConfig#view}); the slots hold that page too.
+     */
     @Override
     public void detectAndSendChanges() {
+        boolean server = !pipe.getWorldObj().isRemote;
+        if (server) {
+            pages = pagesNow();
+            page = Math.max(0, Math.min(pages - 1, page));
+        }
         super.detectAndSendChanges();
-        if (pipe.getWorldObj().isRemote) return;
-        NBTTagCompound t = cfg.write();
-        t.setInteger("Max", max);
-        t.setInteger("MinTicks", minTicks);
-        t.setByte("List", (byte) list);
-        PipeNetwork net = PipeNetworks.networkAt(pipe.getWorldObj(), pipe.xCoord, pipe.yCoord, pipe.zCoord);
-        t.setString("Net", net == null ? "" : net.tooBig ? "network too big: it does nothing" : sourceHint(net) != null ? sourceHint(net)
-            : net.pipes.size() + " pipes, " + net.all.size() + " faces on this network");
+        if (!server) return;
+        NBTTagCompound t = state();
         String s = t.toString();
         if (s.equals(lastSent)) return;
         lastSent = s;
         for (Object o : crafters) {
             if (o instanceof EntityPlayerMP) ValierTweaks.NET.sendTo(new PipeFaceMessage(windowId, t), (EntityPlayerMP) o);
         }
+    }
+
+    /** What the player's screen is sent (server side; public for the self-tests). */
+    public NBTTagCompound state() {
+        NBTTagCompound t = cfg.view(list, Pages.first(page), Pages.first(page) + FilterList.PAGE);
+        t.setInteger("Max", max);
+        t.setInteger("MinTicks", minTicks);
+        t.setByte("List", (byte) list);
+        t.setByte("Page", (byte) page);
+        t.setByte("Pages", (byte) pages);
+        PipeNetwork net = PipeNetworks.networkAt(pipe.getWorldObj(), pipe.xCoord, pipe.yCoord, pipe.zCoord);
+        t.setString("Net", net == null ? "" : net.tooBig ? "network too big: it does nothing" : sourceHint(net) != null ? sourceHint(net)
+            : net.pipes.size() + " pipes, " + net.all.size() + " faces on this network");
+        return t;
     }
 
     @Override
@@ -342,6 +390,8 @@ public class ContainerPipeFace extends Container implements ValierMenu {
         max = t.getInteger("Max");
         minTicks = t.getInteger("MinTicks");
         list = Math.max(0, Math.min(cfg.lists.length - 1, t.getByte("List")));
+        pages = Math.max(1, t.getByte("Pages"));
+        page = Math.max(0, Math.min(pages - 1, t.getByte("Page")));
         netState = t.getString("Net");
     }
 

@@ -213,7 +213,7 @@ final class ItemMover {
         if (d.cfg.mode == FaceMode.REQUEST) {
             int i = d.cfg.allow.indexOf(s);
             if (i < 0 || d.cfg.deny.matches(s, inv)) return 0;
-            int short_ = d.cfg.allow.requestOf(i) - count(inv, d.cfg.allow, d.cfg.allow.filter[i]);
+            int short_ = d.cfg.allow.requestOf(i) - count(inv, d.cfg.allow, d.cfg.allow.get(i));
             if (short_ <= 0) return 0;
             return space(inv, d.access, s, Math.min(max, short_));
         }
@@ -313,6 +313,12 @@ final class ItemMover {
 
     // ---- Request -----------------------------------------------------------------------------------------------------
 
+    /**
+     * Entries a Request face looks at in one transfer while things move (2.5.0). A list of more goes round: the next
+     * transfer goes on where this one stopped. One that finds nothing to do looks at all of them, then sleeps as before.
+     */
+    static final int REQUEST_LOOK = FilterList.PAGE;
+
     /** Tops up each filter item to its amount from Provide faces (only what they have over theirs), within budget. */
     static int request(PipeNetwork.Face f, IInventory dst, int budget) {
         List<PipeNetwork.Face> providers = PipeNetworks.partners(f, FaceMode.PROVIDE, false);
@@ -321,8 +327,13 @@ final class ItemMover {
         long tick = w.getTotalWorldTime();
         Object dstKey = key(w, f.tx, f.ty, f.tz);
         int moved = 0;
-        for (int i = 0; i < FaceConfig.FILTER && moved < budget; i++) {
-            ItemStack want = f.cfg.allow.filter[i];
+        int[] order = f.cfg.allow.order();
+        int entries = order.length, start = entries <= REQUEST_LOOK ? 0 : Math.floorMod(f.cfg.requestAt, entries), last = start - 1;
+        for (int step = 0; step < entries && moved < budget; step++) {
+            if (step >= REQUEST_LOOK && moved > 0) break; // a page's worth looked at and something moved: the rest next time
+            int i = order[(start + step) % entries];
+            last = start + step;
+            ItemStack want = f.cfg.allow.get(i);
             if (want == null || f.cfg.deny.matches(want, dst)) continue;
             int short_ = f.cfg.allow.requestOf(i) - count(dst, f.cfg.allow, want);
             if (short_ <= 0) continue;
@@ -362,6 +373,7 @@ final class ItemMover {
                 }
             }
         }
+        if (entries > REQUEST_LOOK) f.cfg.requestAt = (moved >= budget ? last : last + 1) % entries; // a budget cut short: that one again
         return moved;
     }
 
@@ -421,7 +433,8 @@ final class ItemMover {
     }
 
     private static void addNamed(List<ItemStack> out, ManyStorage m, FilterList list) {
-        for (ItemStack want : list.filter) {
+        for (int i : list.order()) {
+            ItemStack want = list.get(i);
             if (want == null) continue;
             for (ItemStack s : m.manyPeek(want, !list.matchNbt)) {
                 if (s.stackSize <= 0) continue;

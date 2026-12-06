@@ -120,6 +120,8 @@ public final class DevScene {
     /** Whether the client is behind at this tick: not yet by the block whose menu opens next, or without its shot. */
     boolean behind(EntityPlayerMP p) {
         int y = baseY;
+        if (tick == 256) return !DevClient.pipePageShot; // 2.5.0: the Void list's page 3
+        if (tick == LOOT_MENU + 33) return !DevClient.lootPageShot;
         if (tick == 214) return !near(p, baseX + 2, y, baseZ + 6);
         if (tick == LOOT_MENU - 1) return !near(p, baseX + 14, y, baseZ);
         if (tick == BARREL_MENU - 1) return !near(p, baseX + BARRELS_X + 10, y, baseZ);
@@ -196,8 +198,10 @@ public final class DevScene {
         t.setInventorySlotContents(1, new ItemStack(Items.beef, 64));
         t.setInventorySlotContents(2, new ItemStack(Items.beef, 21));
         t.setInventorySlotContents(3, new ItemStack(Items.experience_bottle, 12));
-        t.voids.filter[0] = new ItemStack(Items.rotten_flesh);
-        t.voids.filter[1] = Items.enchanted_book.getEnchantedItemStack(new EnchantmentData(Enchantment.baneOfArthropods, 5));
+        t.voids.set(0, new ItemStack(Items.rotten_flesh));
+        t.voids.set(1, Items.enchanted_book.getEnchantedItemStack(new EnchantmentData(Enchantment.baneOfArthropods, 5)));
+        fill(t.voids, 2, 45); // 2.5.0: three pages
+        fill(t.allow, 0, 20);
         t.voids.matchNbt = true;
         t.markDirty();
     }
@@ -308,6 +312,13 @@ public final class DevScene {
         return s;
     }
 
+    static final net.minecraft.block.Block[] FILL = { Blocks.wool, Blocks.stained_hardened_clay, Blocks.stained_glass, Blocks.carpet };
+
+    /** 2.5.0: entries from..to-1 of a list, each a different coloured block (wool, clay, glass, carpet). */
+    static void fill(com.valier.tweaks.pipe.FilterList l, int from, int to) {
+        for (int i = from; i < to; i++) l.set(i, new ItemStack(FILL[(i / 16) % FILL.length], 1, i % 16));
+    }
+
     static TilePipe pipe(WorldServer w, int x, int y, int z, net.minecraft.block.Block b, int tier) {
         w.setBlock(x, y, z, b, tier, 3);
         TileEntity te = w.getTileEntity(x, y, z);
@@ -328,21 +339,29 @@ public final class DevScene {
         if (fa != null) fa.mode = left;
         if (fb != null) {
             fb.mode = right;
-            fb.allow.filter[0] = new ItemStack(Blocks.cobblestone);
-            fb.allow.count[0] = 32;
+            fb.allow.set(0, new ItemStack(Blocks.cobblestone));
+            fb.allow.setCount(0, 32);
         }
         if (fa != null && left == FaceMode.EXTRACT) { // something to see in the menu's filter
-            fa.allow.filter[0] = new ItemStack(Blocks.cobblestone);
-            fa.allow.filter[1] = new ItemStack(net.minecraft.init.Items.iron_ingot);
-            fa.allow.count[1] = 16;
-            fa.allow.filter[2] = new ItemStack(net.minecraft.init.Items.diamond_pickaxe);
-            fa.allow.filter[3] = new ItemStack(Blocks.log, 1, 2);
-            fa.allow.count[3] = 128;
+            fa.allow.set(0, new ItemStack(Blocks.cobblestone));
+            fa.allow.set(1, new ItemStack(net.minecraft.init.Items.iron_ingot));
+            fa.allow.setCount(1, 16);
+            fa.allow.set(2, new ItemStack(net.minecraft.init.Items.diamond_pickaxe));
+            fa.allow.set(3, new ItemStack(Blocks.log, 1, 2));
+            fa.allow.setCount(3, 128);
             fa.allow.oreDict = true;
-            fa.deny.filter[0] = new ItemStack(Blocks.dirt);
-            fa.voids.filter[0] = new ItemStack(net.minecraft.init.Items.rotten_flesh);
-            fa.voids.filter[1] = new ItemStack(Blocks.cobblestone);
-            fa.voids.count[1] = 1000;
+            fa.deny.set(0, new ItemStack(Blocks.dirt));
+            fa.voids.set(0, new ItemStack(net.minecraft.init.Items.rotten_flesh));
+            fa.voids.set(1, new ItemStack(Blocks.cobblestone));
+            fa.voids.setCount(1, 1000);
+            // 2.5.0: lists of three pages, amounts on every page
+            fill(fa.allow, 4, 40);
+            fa.allow.setCount(22, 48);
+            fa.allow.setCount(37, 256);
+            fill(fa.voids, 2, 47);
+            fa.voids.setCount(38, 64);
+            fa.voids.setCount(44, 1500);
+            fill(fa.deny, 1, 20);
             fa.spread = FaceConfig.Spread.EVEN;
             fa.tag = "001";
         }

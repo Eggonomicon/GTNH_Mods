@@ -1,6 +1,5 @@
 package com.valier.tweaks.pipe;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.entity.player.EntityPlayer;
@@ -38,7 +37,7 @@ final class CreativeSource implements IInventory, IFluidHandler {
 
     @Override
     public int getSizeInventory() {
-        return kind == PipeKind.ITEM ? FaceConfig.FILTER : 0;
+        return kind == PipeKind.ITEM ? cfg.allow.slots() : 0; // 2.5.0: every page of its Allow list
     }
 
     @Override
@@ -47,8 +46,8 @@ final class CreativeSource implements IInventory, IFluidHandler {
     }
 
     private ItemStack make(int i, int n) {
-        if (kind != PipeKind.ITEM || i < 0 || i >= FaceConfig.FILTER) return null;
-        ItemStack f = cfg.allow.filter[i];
+        if (kind != PipeKind.ITEM || i < 0) return null;
+        ItemStack f = cfg.allow.get(i);
         if (f == null || f.getItem() == null || n <= 0) return null;
         ItemStack s = f.copy();
         s.stackSize = n;
@@ -104,14 +103,9 @@ final class CreativeSource implements IInventory, IFluidHandler {
 
     // ---- fluids -----------------------------------------------------------------------------------------------------
 
+    /** The fluids its Allow list names, each once (2.5.0: looked up once per change of the list). */
     private List<Fluid> fluids() {
-        List<Fluid> out = new ArrayList<>();
-        if (kind != PipeKind.FLUID) return out;
-        for (ItemStack s : cfg.allow.filter) {
-            FluidStack f = Fluids.of(s);
-            if (f != null && f.getFluid() != null && !out.contains(f.getFluid())) out.add(f.getFluid());
-        }
-        return out;
+        return kind == PipeKind.FLUID ? cfg.allow.fluidList() : java.util.Collections.<Fluid>emptyList();
     }
 
     @Override
@@ -121,7 +115,7 @@ final class CreativeSource implements IInventory, IFluidHandler {
 
     @Override
     public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
-        if (resource == null || resource.amount <= 0 || !fluids().contains(resource.getFluid())) return null;
+        if (resource == null || resource.amount <= 0 || kind != PipeKind.FLUID || !cfg.allow.namesFluid(resource.getFluid())) return null;
         FluidStack out = resource.copy();
         out.amount = Math.min(resource.amount, each());
         return out;
@@ -141,7 +135,7 @@ final class CreativeSource implements IInventory, IFluidHandler {
 
     @Override
     public boolean canDrain(ForgeDirection from, Fluid fluid) {
-        return fluids().contains(fluid);
+        return kind == PipeKind.FLUID && cfg.allow.namesFluid(fluid);
     }
 
     @Override

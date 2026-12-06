@@ -472,8 +472,8 @@ public final class BarrelControllerSelfTest { // public: Forge calls its tick ha
         mode(a1, ForgeDirection.WEST, FaceMode.PROVIDE);
         FaceConfig req = a2.face(ForgeDirection.EAST.ordinal());
         if (req != null) {
-            req.allow.filter[0] = new ItemStack(Items.coal, 1, 1);
-            req.allow.count[0] = 32;
+            req.allow.set(0, new ItemStack(Items.coal, 1, 1));
+            req.allow.setCount(0, 32);
         }
         mode(a2, ForgeDirection.EAST, FaceMode.REQUEST);
 
@@ -488,8 +488,8 @@ public final class BarrelControllerSelfTest { // public: Forge calls its tick ha
         FaceConfig wr = w2.face(ForgeDirection.EAST.ordinal());
         if (wr != null) {
             wr.tag = "c40";
-            wr.allow.filter[0] = new ItemStack(Items.diamond);
-            wr.allow.count[0] = 10;
+            wr.allow.set(0, new ItemStack(Items.diamond));
+            wr.allow.setCount(0, 10);
         }
         mode(w2, ForgeDirection.EAST, FaceMode.REQUEST);
 
@@ -502,7 +502,7 @@ public final class BarrelControllerSelfTest { // public: Forge calls its tick ha
             .insert(new ItemStack(Items.gold_ingot), 100, false);
         pullChest = chest(bx + 5, y, z);
         TilePipe c1 = pipe(bx + 3, y, z, PipeTier.ELITE), c2 = pipe(bx + 4, y, z, PipeTier.ELITE);
-        if (c1.face(ForgeDirection.WEST.ordinal()) != null) c1.face(ForgeDirection.WEST.ordinal()).allow.filter[0] = new ItemStack(Items.iron_ingot);
+        if (c1.face(ForgeDirection.WEST.ordinal()) != null) c1.face(ForgeDirection.WEST.ordinal()).allow.set(0, new ItemStack(Items.iron_ingot));
         mode(c1, ForgeDirection.WEST, FaceMode.EXTRACT);
         mode(c2, ForgeDirection.EAST, FaceMode.INSERT);
 
@@ -546,8 +546,8 @@ public final class BarrelControllerSelfTest { // public: Forge calls its tick ha
         mode(f1, ForgeDirection.WEST, FaceMode.PROVIDE);
         FaceConfig fr = f2.face(ForgeDirection.EAST.ordinal());
         if (fr != null) {
-            fr.allow.filter[0] = new ItemStack(Blocks.wool, 1, 0);
-            fr.allow.count[0] = 16;
+            fr.allow.set(0, new ItemStack(Blocks.wool, 1, 0));
+            fr.allow.setCount(0, 16);
             fr.allow.damage = FaceConfig.Damage.ANY;
         }
         mode(f2, ForgeDirection.EAST, FaceMode.REQUEST);

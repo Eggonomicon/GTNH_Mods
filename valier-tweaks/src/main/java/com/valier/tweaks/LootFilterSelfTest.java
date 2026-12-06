@@ -71,7 +71,7 @@ final class LootFilterSelfTest {
         int[] p = { bx + 2, y, bz + 2 };
         LootSpawnerTile t = holding(p, new ItemStack(Items.iron_sword));
         IInventory chest = chestUnder(p);
-        t.voids.filter[0] = new ItemStack(Items.iron_sword);
+        t.voids.set(0, new ItemStack(Items.iron_sword));
         cycle(t);
         int swords = LootSelfTest.count(chest, Items.iron_sword) + LootSelfTest.countHeld(t, Items.iron_sword);
         SelfTest.check(t.rolls == 1 && swords == 0 && t.voidedLastHour() >= 4,
@@ -83,7 +83,7 @@ final class LootFilterSelfTest {
         int[] pa = { bx + 6, y, bz + 2 }, pb = { bx + 10, y, bz + 2 };
         LootSpawnerTile a = holding(pa, sharp), b = holding(pb, smite);
         for (LootSpawnerTile s : new LootSpawnerTile[] { a, b }) {
-            s.voids.filter[0] = sharp.copy();
+            s.voids.set(0, sharp.copy());
             s.voids.matchNbt = true;
         }
         cycle(a);
@@ -98,14 +98,14 @@ final class LootFilterSelfTest {
     void matching() {
         LootSpawnerTile t = new LootSpawnerTile();
         ItemStack oak = new ItemStack(Blocks.log, 1, 0), acacia = new ItemStack(Blocks.log2, 1, 0);
-        t.voids.filter[0] = oak.copy();
+        t.voids.set(0, oak.copy());
         SelfTest.check(!t.lets(oak) && t.lets(acacia), "an item entry names that item only");
         t.voids.oreDict = true;
         SelfTest.check(!t.lets(acacia), "with the ore dictionary on, an oak log entry names acacia logs too (logWood)");
         t.voids.clear();
         t.voids.oreDict = false;
         t.voids.kind = FaceConfig.Kind.MODS;
-        t.voids.filter[0] = ItemList.Conveyor_Module_LV.get(1);
+        t.voids.set(0, ItemList.Conveyor_Module_LV.get(1));
         SelfTest.check(!t.lets(ItemList.Electric_Pump_LV.get(1)) && t.lets(new ItemStack(Items.rotten_flesh)),
             "a mod entry (a GregTech conveyor) names every GregTech item, nothing else");
         t.voids.clear();
@@ -118,7 +118,7 @@ final class LootFilterSelfTest {
     void allow() {
         int[] p = { bx + 2, y, bz + 6 };
         LootSpawnerTile t = holding(p, new ItemStack(Items.iron_sword));
-        t.allow.filter[0] = new ItemStack(Items.rotten_flesh);
+        t.allow.set(0, new ItemStack(Items.rotten_flesh));
         cycle(t);
         IInventory chest = chestUnder(p);
         int swords = LootSelfTest.count(chest, Items.iron_sword);
@@ -126,7 +126,7 @@ final class LootFilterSelfTest {
             + " came out, " + t.voidedLastHour() + " destroyed)");
         SelfTest.check(t.lets(new ItemStack(Items.rotten_flesh)) && !t.lets(new ItemStack(Items.bone)),
             "only what the Allow list names comes out");
-        t.voids.filter[0] = new ItemStack(Items.rotten_flesh);
+        t.voids.set(0, new ItemStack(Items.rotten_flesh));
         SelfTest.check(!t.lets(new ItemStack(Items.rotten_flesh)), "the Void list wins over the Allow list");
     }
 
@@ -134,7 +134,7 @@ final class LootFilterSelfTest {
         int[] p = { bx + 6, y, bz + 6 };
         LootSpawnerTile t = holding(p, new ItemStack(Items.stick));
         t.xpBottles = true;
-        t.voids.filter[0] = new ItemStack(Items.experience_bottle);
+        t.voids.set(0, new ItemStack(Items.experience_bottle));
         cycle(t);
         int bottles = LootSelfTest.count(chestUnder(p), Items.experience_bottle);
         SelfTest.check(bottles == 0 && t.voidedLastHour() >= 1, "XP bottles are filtered too (" + bottles + " came out, "
@@ -157,27 +157,27 @@ final class LootFilterSelfTest {
         SelfTest.check(m.store && t.voids.entries() == 0, "in the store view, list buttons change nothing");
         m.apply(player, PipeActionMessage.LIST, FaceConfig.VOID, 0, null, null);
         m.apply(player, PipeActionMessage.SET_SLOT, 0, 0, new ItemStack(Items.iron_sword), null);
-        SelfTest.check(!m.store && t.voids.filter[0] != null && t.voids.filter[0].getItem() == Items.iron_sword
+        SelfTest.check(!m.store && t.voids.get(0) != null && t.voids.get(0).getItem() == Items.iron_sword
             && LootSelfTest.countHeld(t, Items.iron_sword) == 0 && LootSelfTest.countHeld(t, Items.rotten_flesh) == 5
             && m.note.contains("destroyed 2"), "a sword dragged into the Void list: the 2 swords it kept are destroyed, the "
                 + "flesh kept, and the menu says so (" + m.note + ")");
         player.inventory.setItemStack(new ItemStack(Items.bone, 3));
         m.slotClick(1, 0, 0, player);
-        SelfTest.check(t.voids.filter[1] != null && t.voids.filter[1].getItem() == Items.bone && t.voids.filter[1].stackSize == 1
+        SelfTest.check(t.voids.get(1) != null && t.voids.get(1).getItem() == Items.bone && t.voids.get(1).stackSize == 1
             && player.inventory.getItemStack() != null && player.inventory.getItemStack().stackSize == 3,
             "clicking a ghost slot with bones sets it, and the bones stay on the cursor");
         player.inventory.setItemStack(null);
         m.slotClick(1, 1, 0, player);
-        SelfTest.check(t.voids.filter[1] == null, "right-clicking it clears it");
+        SelfTest.check(t.voids.get(1) == null, "right-clicking it clears it");
         player.inventory.setInventorySlotContents(9, new ItemStack(Items.arrow, 7));
         m.transferStackInSlot(player, LootMenu.INV_FROM);
-        SelfTest.check(t.voids.filter[1] != null && t.voids.filter[1].getItem() == Items.arrow
+        SelfTest.check(t.voids.get(1) != null && t.voids.get(1).getItem() == Items.arrow
             && player.inventory.getStackInSlot(9) != null && player.inventory.getStackInSlot(9).stackSize == 7,
             "shift-clicking arrows in the inventory adds them to the list and keeps them");
         player.inventory.setInventorySlotContents(9, null);
         m.apply(player, PipeActionMessage.LIST, FaceConfig.ALLOW, 0, null, null);
         m.apply(player, PipeActionMessage.SNAPSHOT, 0, 0, null, null);
-        SelfTest.check(t.allow.entries() == 1 && t.allow.filter[0].getItem() == Items.rotten_flesh,
+        SelfTest.check(t.allow.entries() == 1 && t.allow.get(0).getItem() == Items.rotten_flesh,
             "snapshot: the Allow list becomes what the store holds (rotten flesh)");
         m.apply(player, PipeActionMessage.LIST, FaceConfig.VOID, 0, null, null);
         m.apply(player, PipeActionMessage.KIND, FaceConfig.Kind.EXISTING.ordinal(), 0, null, null);
@@ -211,7 +211,7 @@ final class LootFilterSelfTest {
         } finally {
             MinecraftForge.EVENT_BUS.unregister(guard);
         }
-        SelfTest.check(refused == null && t.voids.filter[5] == null, "where a claim protects it, the menu doesn't open and "
+        SelfTest.check(refused == null && t.voids.get(5) == null, "where a claim protects it, the menu doesn't open and "
             + "changes are refused");
     }
 
@@ -292,9 +292,9 @@ final class LootFilterSelfTest {
     void saving() {
         int[] p = { bx + 2, y, bz + 10 };
         LootSpawnerTile t = holding(p, new ItemStack(Items.stick));
-        t.voids.filter[3] = book(Enchantment.sharpness, 1);
+        t.voids.set(3, book(Enchantment.sharpness, 1));
         t.voids.matchNbt = true;
-        t.allow.filter[0] = new ItemStack(Items.rotten_flesh);
+        t.allow.set(0, new ItemStack(Items.rotten_flesh));
         t.allow.kind = FaceConfig.Kind.MODS;
         NBTTagCompound tag = new NBTTagCompound();
         t.writeToNBT(tag);

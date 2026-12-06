@@ -84,9 +84,9 @@ public final class SelfTest {
      * time. Some steps leave the server in a state a later one notices: with trees, peaceful, boilers and railboiler
      * before it, gridperf's points delivered nothing. pipebench is a benchmark and stays opt-in.
      */
-    static final String[] ALL = { "grid", "lootspawner", "gtpipes", "pipes", "pipeperf", "mod", "barrels", "barrelperf",
+    static final String[] ALL = { "grid", "lootspawner", "gtpipes", "pipes", "filterpages", "pipeperf", "filterperf", "mod", "barrels", "barrelperf",
         "barrelcontroller", "barrelskins", "satchels", "quests", "xpcrafter", "gridperf", "gridbalance", "cost", "railboiler", "boilers",
-        "trees", "peaceful", "oplock", "wand", "pdimreset", "pdimterrain", "spectate" }; // the order of the 2.4.4 run
+        "trees", "peaceful", "oplock", "wand", "pdimreset", "pdimterrain", "spectate" }; // the order of the 2.4.4 run (2.5.0: filter pages after pipes)
 
     /** {@code selftest all}: the steps still to run, the totals so far, and a watchdog per step. */
     private static final java.util.ArrayDeque<String> queue = new java.util.ArrayDeque<>();
@@ -161,8 +161,9 @@ public final class SelfTest {
             && !"xpcrafter".equals(step) && !"railboiler".equals(step) && !"mod".equals(step) && !"pipes".equals(step) && !"pipeperf".equals(step)
             && !"barrels".equals(step) && !"barrelperf".equals(step) && !"barrelcontroller".equals(step) && !"barrelskins".equals(step) && !"satchels".equals(step)
             && !"grid".equals(step) && !"gridperf".equals(step) && !"gridbalance".equals(step) && !"gtpipes".equals(step) && !"cost".equals(step) && !"pipebench".equals(step)
-            && !"oplock".equals(step) && !"quests".equals(step) && !"wand".equals(step) && !"pdimreset".equals(step) && !"pdimterrain".equals(step) && !"spectate".equals(step)) {
-            sender.addChatMessage(new ChatComponentText("Steps: trees, peaceful, boilers, lootspawner, xpcrafter, railboiler, mod, pipes, pipeperf, barrels, barrelperf, barrelcontroller, barrelskins, satchels, grid, gridperf, gridbalance, gtpipes, cost, pipebench, oplock, quests, wand, pdimreset, pdimterrain, spectate"));
+            && !"oplock".equals(step) && !"quests".equals(step) && !"wand".equals(step) && !"pdimreset".equals(step) && !"pdimterrain".equals(step) && !"spectate".equals(step)
+            && !"filterpages".equals(step) && !"filterperf".equals(step)) {
+            sender.addChatMessage(new ChatComponentText("Steps: trees, peaceful, boilers, lootspawner, xpcrafter, railboiler, mod, pipes, filterpages, pipeperf, filterperf, barrels, barrelperf, barrelcontroller, barrelskins, satchels, grid, gridperf, gridbalance, gtpipes, cost, pipebench, oplock, quests, wand, pdimreset, pdimterrain, spectate"));
             return;
         }
         passed = failed = 0;
@@ -176,6 +177,8 @@ public final class SelfTest {
             else if ("railboiler".equals(step)) new RailBoilerSelfTest().start();
             else if ("pipes".equals(step)) new PipeSelfTest().start();
             else if ("pipeperf".equals(step)) new PipePerfTest().start();
+            else if ("filterpages".equals(step)) new FilterPagesSelfTest().start(); // 2.5.0
+            else if ("filterperf".equals(step)) new FilterPerfTest().start(); // 2.5.0
             else if ("barrels".equals(step)) new com.valier.tweaks.storage.BarrelSelfTest().start();
             else if ("barrelperf".equals(step)) new com.valier.tweaks.storage.BarrelPerfTest().start();
             else if ("barrelcontroller".equals(step)) new com.valier.tweaks.storage.BarrelControllerSelfTest().start();

@@ -26,6 +26,7 @@ import com.valier.tweaks.ValierTweaks;
 import com.valier.tweaks.pipe.ContainerPipeFace;
 import com.valier.tweaks.pipe.FaceConfig;
 import com.valier.tweaks.pipe.FilterList;
+import com.valier.tweaks.pipe.Pages;
 import com.valier.tweaks.pipe.PipeActionMessage;
 
 /**
@@ -34,6 +35,10 @@ import com.valier.tweaks.pipe.PipeActionMessage;
  * filter lists: tabs (Allow, Deny, Void), the toolbar for the list shown (items / mods / existing, damage, NBT, ore
  * dictionary, snapshot, clear) and its ghost slots ({@link ContainerPipeFace.Ghost}). Clicks go to the server as
  * {@link PipeActionMessage}s, whose codes every Valier menu reads the same way.
+ * <p>
+ * 2.5.0: a list has pages ({@link Pages}). The ghost slots show one; arrows and a "2/3" label under them turn it, and
+ * so does the mouse wheel over the slots. Ghost slots are told apart by their entry over all pages ({@link #ghostAt},
+ * {@link #selected}), and a click on one goes to the server naming that entry ({@link PipeActionMessage#GHOST}).
  */
 public abstract class ValierScreen extends GuiContainer {
 
@@ -48,7 +53,7 @@ public abstract class ValierScreen extends GuiContainer {
     static final int TEXT = 0x404040;
 
     final List<Widget> widgets = new ArrayList<>();
-    /** The ghost slot picked last (for its amount), or -1. */
+    /** The ghost slot picked last (for its amount): its entry over all pages, or -1. */
     int selected = -1;
 
     ValierScreen(Container c) {
@@ -94,6 +99,33 @@ public abstract class ValierScreen extends GuiContainer {
     }
 
     boolean snapshotShown() {
+        return true;
+    }
+
+    /** 2.5.0: the page of the list shown (from 0), how many it has, and showing another (the screen's copy at once). */
+    int page() {
+        return 0;
+    }
+
+    int pages() {
+        return 1;
+    }
+
+    void showPage(int page) {}
+
+    /** Turns to a page: the screen's copy at once, then the server's say. */
+    void turnPage(int to) {
+        int p = Pages.turn(0, pages(), to);
+        if (p == page()) return;
+        selected = -1;
+        showPage(p);
+        send(PipeActionMessage.PAGE, p, 0);
+    }
+
+    /** The mouse wheel over the ghost slots turns the page (true: it did something there). */
+    boolean wheelPages(int mx, int my, int dir) {
+        if (!toolbarShown() || pages() <= 1 || !overGhosts(mx, my)) return false;
+        turnPage(Pages.wheel(page(), pages(), dir));
         return true;
     }
 
@@ -187,6 +219,32 @@ public abstract class ValierScreen extends GuiContainer {
         clear.tip = () -> lines(EnumChatFormatting.WHITE + "Clear the " + FaceConfig.LIST_NAMES[listShown()] + " list");
     }
 
+    /** 2.5.0: how wide the page arrows and label are ({@link #addPager}). */
+    static final int PAGER_W = 72;
+
+    /**
+     * 2.5.0, the page arrows and label, from x: an 11-wide arrow, the "Page 2/3" label (50 wide), an arrow. Shown when
+     * the list has more than one page. The wheel over any of them turns the page too.
+     */
+    void addPager(int x, int y, int h) {
+        Widget prev = add(x, y, 11, h, b -> turnPage(page() - 1));
+        prev.text = () -> "<";
+        Widget label = add(x + 11, y, 50, h, null);
+        label.text = () -> Pages.label(page(), pages());
+        label.flat = true;
+        Widget next = add(x + 61, y, 11, h, b -> turnPage(page() + 1));
+        next.text = () -> ">";
+        for (Widget w : new Widget[] { prev, label, next }) {
+            w.visible = () -> toolbarShown() && pages() > 1;
+            w.wheel = d -> turnPage(Pages.wheel(page(), pages(), d));
+            w.tip = () -> lines(EnumChatFormatting.WHITE + "Page " + (page() + 1) + " of " + pages(),
+                FaceConfig.LIST_NAMES[listShown()] + " list: " + listAt(listShown()).entries() + " entries, "
+                    + FilterList.PAGE + " a page.", EnumChatFormatting.GRAY + "Arrows, or the mouse wheel over the slots.");
+        }
+        prev.colour = () -> page() > 0 ? 0xFFFFFF : 0x707070;
+        next.colour = () -> page() < pages() - 1 ? 0xFFFFFF : 0x707070;
+    }
+
     int damageShown() {
         switch (fl().damage) {
             case D25:
@@ -218,6 +276,16 @@ public abstract class ValierScreen extends GuiContainer {
             default:
                 return "75";
         }
+    }
+
+    /** A line cut to a width at a word, with ".." when cut (2.5.0: the line beside the page arrows). */
+    String fit(String s, int w) {
+        if (fontRendererObj.getStringWidth(s) <= w) return s;
+        String cut = fontRendererObj.trimStringToWidth(s, w - fontRendererObj.getStringWidth(".."));
+        int space = cut.lastIndexOf(' ');
+        if (space > cut.length() / 2) cut = cut.substring(0, space);
+        while (cut.endsWith(",") || cut.endsWith(":") || cut.endsWith(" ")) cut = cut.substring(0, cut.length() - 1);
+        return cut + "..";
     }
 
     static List<String> lines(String... l) {
@@ -263,11 +331,12 @@ public abstract class ValierScreen extends GuiContainer {
 
     /** Every slot on screen (ghosts and hidden slots, moved off screen, told apart). */
     void drawSlots() {
+        int first = Pages.first(page());
         for (Object o : inventorySlots.inventorySlots) {
             Slot s = (Slot) o;
             if (s.xDisplayPosition < -500) continue;
             boolean ghost = s instanceof ContainerPipeFace.Ghost;
-            slot(guiLeft + s.xDisplayPosition, guiTop + s.yDisplayPosition, ghost && s.getSlotIndex() == selected, ghost);
+            slot(guiLeft + s.xDisplayPosition, guiTop + s.yDisplayPosition, ghost && first + s.getSlotIndex() == selected, ghost);
         }
     }
 
@@ -309,16 +378,50 @@ public abstract class ValierScreen extends GuiContainer {
 
     // ---- input -----------------------------------------------------------------------------------------------------
 
-    /** The ghost slot under the mouse (its index in the list), or -1. */
+    /** The ghost slot under the mouse: its entry in the list (2.5.0: over all pages), or -1. */
     int ghostAt(int mx, int my) {
         if (!toolbarShown()) return -1;
         for (Object o : inventorySlots.inventorySlots) {
             if (!(o instanceof ContainerPipeFace.Ghost)) continue;
             Slot s = (Slot) o;
             int x = guiLeft + s.xDisplayPosition, y = guiTop + s.yDisplayPosition;
-            if (s.xDisplayPosition > -500 && mx >= x - 1 && mx < x + 17 && my >= y - 1 && my < y + 17) return s.getSlotIndex();
+            if (s.xDisplayPosition > -500 && mx >= x - 1 && mx < x + 17 && my >= y - 1 && my < y + 17)
+                return Pages.first(page()) + s.getSlotIndex();
         }
         return -1;
+    }
+
+    /** Whether the mouse is over the block of ghost slots (gaps included). */
+    boolean overGhosts(int mx, int my) {
+        if (!toolbarShown()) return false;
+        int x0 = Integer.MAX_VALUE, y0 = Integer.MAX_VALUE, x1 = Integer.MIN_VALUE, y1 = Integer.MIN_VALUE;
+        for (Object o : inventorySlots.inventorySlots) {
+            if (!(o instanceof ContainerPipeFace.Ghost)) continue;
+            Slot s = (Slot) o;
+            if (s.xDisplayPosition < -500) continue;
+            x0 = Math.min(x0, s.xDisplayPosition - 1);
+            y0 = Math.min(y0, s.yDisplayPosition - 1);
+            x1 = Math.max(x1, s.xDisplayPosition + 17);
+            y1 = Math.max(y1, s.yDisplayPosition + 17);
+        }
+        return x0 <= x1 && mx >= guiLeft + x0 && mx < guiLeft + x1 && my >= guiTop + y0 && my < guiTop + y1;
+    }
+
+    /**
+     * 2.5.0: a click on a ghost slot goes to the server as the entry it shows ({@link PipeActionMessage#GHOST}), so it
+     * lands on the page the player sees even right after turning it. Other clicks on a ghost (shift, double) do nothing.
+     */
+    @Override
+    protected void handleMouseClick(Slot slot, int slotId, int button, int type) {
+        if (slot instanceof ContainerPipeFace.Ghost) {
+            if (type == 0 && (button == 0 || button == 1)) {
+                int at = Pages.first(page()) + slot.getSlotIndex();
+                selected = at;
+                send(PipeActionMessage.GHOST, at, button);
+            }
+            return;
+        }
+        super.handleMouseClick(slot, slotId, button, type);
     }
 
     /** A click on a widget (true: taken). */

@@ -204,7 +204,7 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         a.setInventorySlotContents(0, new ItemStack(Blocks.cobblestone, 20));
         a.setInventorySlotContents(1, new ItemStack(Items.iron_ingot, 5));
         TilePipe t1 = pipe(p1, ModBlocks.itemPipe, PipeTier.ELITE, OWNER), t2 = pipe(p2, ModBlocks.itemPipe, PipeTier.ELITE, OWNER);
-        t1.face(ForgeDirection.WEST.ordinal()).allow.filter[0] = new ItemStack(Items.iron_ingot);
+        t1.face(ForgeDirection.WEST.ordinal()).allow.set(0, new ItemStack(Items.iron_ingot));
         mode(t1, ForgeDirection.WEST, FaceMode.EXTRACT);
         mode(t2, ForgeDirection.EAST, FaceMode.INSERT);
 
@@ -216,8 +216,8 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         c.setInventorySlotContents(0, new ItemStack(Items.iron_ingot, 64));
         TilePipe u1 = pipe(q1, ModBlocks.itemPipe, PipeTier.ELITE, OWNER), u2 = pipe(q2, ModBlocks.itemPipe, PipeTier.ELITE, OWNER);
         FaceConfig r = u2.face(ForgeDirection.EAST.ordinal());
-        r.allow.filter[0] = new ItemStack(Items.iron_ingot);
-        r.allow.count[0] = 10;
+        r.allow.set(0, new ItemStack(Items.iron_ingot));
+        r.allow.setCount(0, 10);
         mode(u2, ForgeDirection.EAST, FaceMode.REQUEST);
         u1.faceChanged(); // its west face stays Provide
     }
@@ -308,7 +308,7 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         chest(lsPushOut);
         TilePipe pp = pipe(at(6, 3), ModBlocks.itemPipe, PipeTier.BASIC, OWNER);
         mode(pp, ForgeDirection.NORTH, FaceMode.PROVIDE);
-        if (pp.face(ForgeDirection.NORTH.ordinal()) != null) pp.face(ForgeDirection.NORTH.ordinal()).deny.filter[0] = new ItemStack(Items.leather);
+        if (pp.face(ForgeDirection.NORTH.ordinal()) != null) pp.face(ForgeDirection.NORTH.ordinal()).deny.set(0, new ItemStack(Items.leather));
         mode(pp, ForgeDirection.SOUTH, FaceMode.INSERT);
 
         idle = at(8, 12);
@@ -331,8 +331,8 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         chest(stockSrc).setInventorySlotContents(0, new ItemStack(Items.iron_ingot, 20));
         chest(stockDst);
         TilePipe a = pipe(at(2, 15), ModBlocks.itemPipe, PipeTier.ELITE, OWNER), b = pipe(at(3, 15), ModBlocks.itemPipe, PipeTier.ELITE, OWNER);
-        a.face(ForgeDirection.WEST.ordinal()).allow.filter[0] = new ItemStack(Items.iron_ingot);
-        a.face(ForgeDirection.WEST.ordinal()).allow.count[0] = 5;
+        a.face(ForgeDirection.WEST.ordinal()).allow.set(0, new ItemStack(Items.iron_ingot));
+        a.face(ForgeDirection.WEST.ordinal()).allow.setCount(0, 5);
         mode(a, ForgeDirection.WEST, FaceMode.EXTRACT);
         mode(b, ForgeDirection.EAST, FaceMode.INSERT);
         // Push filling its chest up to 8 cobblestone.
@@ -341,8 +341,8 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         chest(limSrc).setInventorySlotContents(0, new ItemStack(Blocks.cobblestone, 30));
         chest(limDst);
         TilePipe c = pipe(at(13, 6), ModBlocks.itemPipe, PipeTier.ELITE, OWNER), d = pipe(at(14, 6), ModBlocks.itemPipe, PipeTier.ELITE, OWNER);
-        d.face(ForgeDirection.EAST.ordinal()).allow.filter[0] = new ItemStack(Blocks.cobblestone);
-        d.face(ForgeDirection.EAST.ordinal()).allow.count[0] = 8;
+        d.face(ForgeDirection.EAST.ordinal()).allow.set(0, new ItemStack(Blocks.cobblestone));
+        d.face(ForgeDirection.EAST.ordinal()).allow.setCount(0, 8);
         mode(c, ForgeDirection.WEST, FaceMode.EXTRACT);
         mode(d, ForgeDirection.EAST, FaceMode.INSERT);
         // Push taking only what its chest already holds (existing items).
@@ -364,7 +364,7 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         chest(ppQ);
         chest(ppR).setInventorySlotContents(0, new ItemStack(Items.flint, 6));
         TilePipe p = pipe(at(13, 14), ModBlocks.itemPipe, PipeTier.ELITE, OWNER), q = pipe(at(14, 14), ModBlocks.itemPipe, PipeTier.ELITE, OWNER);
-        q.face(ForgeDirection.EAST.ordinal()).allow.filter[0] = new ItemStack(Items.stick);
+        q.face(ForgeDirection.EAST.ordinal()).allow.set(0, new ItemStack(Items.stick));
         p.updateConnections();
         mode(p, ForgeDirection.WEST, FaceMode.PUSH_PULL);
         mode(p, ForgeDirection.SOUTH, FaceMode.EXTRACT);
@@ -391,7 +391,7 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         ItemStack worn = new ItemStack(Items.iron_pickaxe), fresh = new ItemStack(Items.iron_pickaxe);
         worn.setItemDamage(200);
         f.allow.kind = FaceConfig.Kind.MODS;
-        f.allow.filter[0] = new ItemStack(Blocks.dirt);
+        f.allow.set(0, new ItemStack(Blocks.dirt));
         boolean mods = f.passes(worn, null) && !f.passes(fresh, null);
         SelfTest.check(mods, "damaged 50%+ passes a worn pickaxe, not a fresh one; a mod list of dirt passes any vanilla item");
     }
@@ -423,13 +423,13 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         FaceConfig m = p.face(ForgeDirection.WEST.ordinal());
         if (m != null) {
             m.split = true;
-            m.allow.filter[0] = new ItemStack(Items.paper);
-            m.inDeny.filter[0] = new ItemStack(Items.book);
+            m.allow.set(0, new ItemStack(Items.paper));
+            m.inDeny.set(0, new ItemStack(Items.book));
         }
         mode(p, ForgeDirection.WEST, FaceMode.PUSH_PULL);
         mode(p, ForgeDirection.SOUTH, FaceMode.EXTRACT);
         FaceConfig qf = q.face(ForgeDirection.EAST.ordinal());
-        if (qf != null) qf.allow.filter[0] = new ItemStack(Items.paper);
+        if (qf != null) qf.allow.set(0, new ItemStack(Items.paper));
         mode(q, ForgeDirection.EAST, FaceMode.INSERT);
     }
 
@@ -446,18 +446,18 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         // The settings themselves.
         FaceConfig f = new FaceConfig();
         f.mode = FaceMode.PUSH_PULL;
-        f.allow.filter[0] = new ItemStack(Items.paper);
-        f.inDeny.filter[0] = new ItemStack(Items.paper);
+        f.allow.set(0, new ItemStack(Items.paper));
+        f.inDeny.set(0, new ItemStack(Items.paper));
         ItemStack paper = new ItemStack(Items.paper);
         boolean shared = f.in() == f.out && f.in().passes(paper, null);
         f.split = true;
         boolean apart = f.in() == f.inward && !f.in().passes(paper, null) && f.out.passes(paper, null);
         FaceConfig back = FaceConfig.read(f.write());
-        boolean saved = back.split && back.inDeny.filter[0] != null && back.inDeny.filter[0].getItem() == Items.paper
-            && back.allow.filter[0] != null && back.allow.filter[0].getItem() == Items.paper;
+        boolean saved = back.split && back.inDeny.get(0) != null && back.inDeny.get(0).getItem() == Items.paper
+            && back.allow.get(0) != null && back.allow.get(0).getItem() == Items.paper;
         FaceConfig pasted = new FaceConfig();
         pasted.applySettings(f.settings());
-        boolean copied = pasted.split && pasted.inDeny.filter[0] != null;
+        boolean copied = pasted.split && pasted.inDeny.get(0) != null;
         f.mode = FaceMode.INSERT;
         boolean onlyPushPull = !f.splitNow() && f.in() == f.out;
         SelfTest.check(shared && apart && saved && copied && onlyPushPull, "split lists: one set both ways until split; split, "
@@ -686,11 +686,11 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         chest(lsDst);
         TilePipe[] lp = row(y2, 10, 13, 2, ip, PipeTier.ELITE);
         FaceConfig lf = lp[0].face(w);
-        lf.allow.filter[0] = new ItemStack(Blocks.cobblestone);
-        lf.allow.filter[1] = new ItemStack(Blocks.dirt);
-        lf.deny.filter[0] = new ItemStack(Blocks.dirt);
-        lf.voids.filter[0] = new ItemStack(Items.stick);
-        lf.voids.filter[1] = new ItemStack(Blocks.dirt);
+        lf.allow.set(0, new ItemStack(Blocks.cobblestone));
+        lf.allow.set(1, new ItemStack(Blocks.dirt));
+        lf.deny.set(0, new ItemStack(Blocks.dirt));
+        lf.voids.set(0, new ItemStack(Items.stick));
+        lf.voids.set(1, new ItemStack(Blocks.dirt));
         mode(lp[0], ForgeDirection.WEST, FaceMode.EXTRACT);
         mode(lp[2], ForgeDirection.NORTH, FaceMode.INSERT);
         // Void on a Pull face, keeping 40: no destination at all.
@@ -700,8 +700,8 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         kv.setInventorySlotContents(1, new ItemStack(Blocks.cobblestone, 36));
         kvPipe = at2(10, 6);
         TilePipe kp = pipe(kvPipe, ip, PipeTier.ELITE, OWNER);
-        kp.face(w).voids.filter[0] = new ItemStack(Blocks.cobblestone);
-        kp.face(w).voids.count[0] = 40;
+        kp.face(w).voids.set(0, new ItemStack(Blocks.cobblestone));
+        kp.face(w).voids.setCount(0, 40);
         mode(kp, ForgeDirection.WEST, FaceMode.EXTRACT);
         // Void on a Push face: its chest has room for 10 cobblestone; the other 54 sent there are destroyed.
         ovSrc = at2(9, 10);
@@ -713,7 +713,7 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         TilePipe[] op = row(y2, 10, 12, 10, ip, PipeTier.ELITE);
         ovPipe = at2(12, 10);
         mode(op[0], ForgeDirection.WEST, FaceMode.EXTRACT);
-        op[2].face(n).voids.filter[0] = new ItemStack(Blocks.cobblestone);
+        op[2].face(n).voids.set(0, new ItemStack(Blocks.cobblestone));
         mode(op[2], ForgeDirection.NORTH, FaceMode.INSERT);
         // Fluids: void liquid XP keeping 4,000 mB; Deny wins over Void.
         ItemStack xp = fluidItem("xpjuice");
@@ -724,10 +724,10 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         crafter(fdTank, 10000);
         TilePipe fv = pipe(at2(10, 14), fp, PipeTier.ELITE, OWNER), fd = pipe(at2(13, 14), fp, PipeTier.ELITE, OWNER);
         if (xp != null) {
-            fv.face(w).voids.filter[0] = xp.copy();
-            fv.face(w).voids.count[0] = 4000;
-            fd.face(w).deny.filter[0] = xp.copy();
-            fd.face(w).voids.filter[0] = xp.copy();
+            fv.face(w).voids.set(0, xp.copy());
+            fv.face(w).voids.setCount(0, 4000);
+            fd.face(w).deny.set(0, xp.copy());
+            fd.face(w).voids.set(0, xp.copy());
         }
         mode(fv, ForgeDirection.WEST, FaceMode.EXTRACT);
         mode(fd, ForgeDirection.WEST, FaceMode.EXTRACT);
@@ -736,23 +736,23 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         chest(crChest);
         TilePipe cr = pipe(at4(2, 2), ip, PipeTier.CREATIVE, OWNER);
         FaceConfig src = cr.face(TilePipe.SOURCE);
-        src.allow.filter[0] = new ItemStack(Items.iron_ingot);
+        src.allow.set(0, new ItemStack(Items.iron_ingot));
         src.mode = FaceMode.EXTRACT;
         mode(cr, ForgeDirection.EAST, FaceMode.INSERT);
         rqChest = at4(4, 6);
         chest(rqChest);
         TilePipe cq = pipe(at4(2, 6), ip, PipeTier.CREATIVE, OWNER), rq1 = pipe(at4(3, 6), ip, PipeTier.ELITE, OWNER);
         cq.updateConnections();
-        cq.face(TilePipe.SOURCE).allow.filter[0] = new ItemStack(Items.gold_ingot);
+        cq.face(TilePipe.SOURCE).allow.set(0, new ItemStack(Items.gold_ingot));
         cq.face(TilePipe.SOURCE).mode = FaceMode.PROVIDE;
         cq.faceChanged();
-        rq1.face(e).allow.filter[0] = new ItemStack(Items.gold_ingot);
-        rq1.face(e).allow.count[0] = 100;
+        rq1.face(e).allow.set(0, new ItemStack(Items.gold_ingot));
+        rq1.face(e).allow.setCount(0, 100);
         mode(rq1, ForgeDirection.EAST, FaceMode.REQUEST);
         wlChest = at4(7, 10);
         chest(wlChest);
         TilePipe cw = pipe(at4(2, 10), ip, PipeTier.CREATIVE, OWNER), ww = pipe(at4(6, 10), ip, PipeTier.WIRELESS, OWNER);
-        cw.face(TilePipe.SOURCE).allow.filter[0] = new ItemStack(Items.diamond);
+        cw.face(TilePipe.SOURCE).allow.set(0, new ItemStack(Items.diamond));
         cw.face(TilePipe.SOURCE).tag = "c21";
         cw.face(TilePipe.SOURCE).mode = FaceMode.EXTRACT;
         cw.faceChanged();
@@ -761,7 +761,7 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         cfTank = at4(3, 14);
         crafter(cfTank, 0);
         TilePipe cf = pipe(at4(2, 14), fp, PipeTier.CREATIVE, OWNER);
-        if (xp != null) cf.face(TilePipe.SOURCE).allow.filter[0] = xp.copy();
+        if (xp != null) cf.face(TilePipe.SOURCE).allow.set(0, xp.copy());
         cf.face(TilePipe.SOURCE).mode = FaceMode.EXTRACT;
         mode(cf, ForgeDirection.EAST, FaceMode.INSERT);
         // 2.4.5: a fresh creative pipe set up only as a player sets it up, with its source's Allow list and nothing else.
@@ -769,7 +769,7 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         frChest = at4(11, 14);
         chest(frChest);
         TilePipe fr = pipe(at4(10, 14), ip, PipeTier.CREATIVE, OWNER);
-        fr.face(TilePipe.SOURCE).allow.filter[0] = new ItemStack(Items.redstone);
+        fr.face(TilePipe.SOURCE).allow.set(0, new ItemStack(Items.redstone));
         fr.faceChanged();
         SelfTest.check(fr.face(TilePipe.SOURCE).mode == FaceMode.EXTRACT && fr.face(e).mode == FaceMode.INSERT,
             "a new creative pipe's source starts on Pull and its face on Push");
@@ -804,10 +804,10 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         a.priority = 3;
         a.tag = "cf";
         a.spread = FaceConfig.Spread.EVEN;
-        a.allow.filter[0] = new ItemStack(Items.iron_ingot);
-        a.deny.filter[0] = new ItemStack(Blocks.dirt);
-        a.voids.filter[0] = new ItemStack(Items.stick);
-        a.voids.count[0] = 7;
+        a.allow.set(0, new ItemStack(Items.iron_ingot));
+        a.deny.set(0, new ItemStack(Blocks.dirt));
+        a.voids.set(0, new ItemStack(Items.stick));
+        a.voids.setCount(0, 7);
         k1.faceChanged();
         k2.face(e).heldItems.add(new ItemStack(Items.flint, 3));
         ItemStack tool = new ItemStack(ModBlocks.pipeConfigurator);
@@ -823,8 +823,8 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         clickArm(kp2, tool);
         FaceConfig b = k2.face(e);
         boolean same = b.mode == FaceMode.EXTRACT && b.priority == 3 && "cf".equals(b.tag) && b.spread == FaceConfig.Spread.EVEN
-            && b.allow.filter[0] != null && b.allow.filter[0].getItem() == Items.iron_ingot && b.deny.filter[0] != null
-            && b.voids.filter[0] != null && b.voids.count[0] == 7 && b.heldItems.size() == 1 && b.heldItems.get(0).stackSize == 3;
+            && b.allow.get(0) != null && b.allow.get(0).getItem() == Items.iron_ingot && b.deny.get(0) != null
+            && b.voids.get(0) != null && b.voids.count(0) == 7 && b.heldItems.size() == 1 && b.heldItems.get(0).stackSize == 3;
         SelfTest.check(same, "the Pipe Configurator copies a face (mode, priority, tag, spread, all three lists) onto another; "
             + "that one keeps what it holds");
         aim(kp1[0] + 0.5, kp1[1] + 3.0, kp1[2] + 0.5, -90F); // into the sky
@@ -915,7 +915,7 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
                 + count(inv(frChest), Items.redstone) + " redstone)");
         com.valier.tweaks.pipe.PipeNetwork crNet = PipeNetworks.networkAt(world, crChest[0] - 1, crChest[1], crChest[2]);
         FaceConfig provideOnly = new FaceConfig();
-        provideOnly.allow.filter[0] = new ItemStack(Items.iron_ingot);
+        provideOnly.allow.set(0, new ItemStack(Items.iron_ingot));
         String hint = crNet == null ? null : com.valier.tweaks.pipe.ContainerPipeFace.sourceHint(provideOnly, crNet);
         SelfTest.check(crNet != null && com.valier.tweaks.pipe.ContainerPipeFace.sourceHint(pipeAt(at4(2, 2)).face(TilePipe.SOURCE), crNet) == null
             && hint != null && hint.startsWith("Provide"),

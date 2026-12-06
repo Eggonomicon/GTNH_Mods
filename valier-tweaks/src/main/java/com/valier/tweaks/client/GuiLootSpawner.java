@@ -17,7 +17,8 @@ import com.valier.tweaks.pipe.PipeActionMessage;
 /**
  * A loot spawner's menu ({@link LootMenu}): what it is doing on top, then three tabs. Store: the loot it is keeping
  * (take it out). Allow and Void: its loot filter, with the pipe lists' toolbar and ghost slots (click with an item or
- * drag one from NEI to set, right-click to clear).
+ * drag one from NEI to set, right-click to clear). 2.5.0: the lists have pages (arrows and "2/3" under the slots, or
+ * the mouse wheel over them).
  */
 public class GuiLootSpawner extends ValierScreen {
 
@@ -52,10 +53,26 @@ public class GuiLootSpawner extends ValierScreen {
 
     @Override
     void pickList(int list) {
+        if (list != c.list) c.page = 0;
         c.store = false;
         c.list = list;
         place();
         send(PipeActionMessage.LIST, list, 0);
+    }
+
+    @Override
+    int page() {
+        return c.page;
+    }
+
+    @Override
+    int pages() {
+        return c.pages;
+    }
+
+    @Override
+    void showPage(int page) {
+        c.page = page;
     }
 
     @Override
@@ -116,6 +133,7 @@ public class GuiLootSpawner extends ValierScreen {
         storeTab.tip = () -> lines(EnumChatFormatting.WHITE + "Store", "Loot nothing touching it took yet.", "Take it out; nothing goes in.");
         addListTabs(61, 67, FaceConfig.ALLOW, FaceConfig.VOID);
         addToolbar(80);
+        addPager(xSize - 6 - PAGER_W, 140, 11); // 2.5.0
         place();
     }
 
@@ -236,11 +254,17 @@ public class GuiLootSpawner extends ValierScreen {
         fontRendererObj.drawString(upgradeLabel(LootMenu.SPEED), 92, 39, c.speed > 0 ? 0x303030 : 0x808080);
         fontRendererObj.drawString("XP bottles", 8, 53, 0x303030);
         fontRendererObj.drawString("Damaged", 92, 53, 0x303030);
-        fontRendererObj.drawString(trim(info()), 8, 142, !c.store && !c.note.isEmpty() ? 0x9A1A1A : 0x606060);
+        fontRendererObj.drawString(fit(shortInfo(), infoWidth()), 8, 142,
+            !c.store && !c.note.isEmpty() ? 0x9A1A1A : 0x606060);
     }
 
     String trim(String s) {
         return fontRendererObj.trimStringToWidth(s, xSize - 16);
+    }
+
+    /** Room for the line under the slots: up to the page arrows when they show (2.5.0). */
+    int infoWidth() {
+        return !c.store && c.pages > 1 ? xSize - 6 - PAGER_W - 8 - 2 : xSize - 16;
     }
 
     /** The line under the store or the list. */
@@ -256,6 +280,13 @@ public class GuiLootSpawner extends ValierScreen {
         return "What this list names is destroyed";
     }
 
+    /** The same, short beside the page arrows (2.5.0; the long one shows on hover). */
+    String shortInfo() {
+        if (c.store || !c.note.isEmpty() || c.pages <= 1) return info();
+        if (c.list == FaceConfig.ALLOW) return fl().active() ? "Rest is voided" : "Empty: all out";
+        return "Voided as made";
+    }
+
     @Override
     public void drawScreen(int mx, int my, float partial) {
         super.drawScreen(mx, my, partial);
@@ -267,10 +298,17 @@ public class GuiLootSpawner extends ValierScreen {
             return;
         }
         int slot = ghostAt(mx, my);
-        if (slot >= 0 && fl().filter[slot] == null && mc.thePlayer.inventory.getItemStack() == null) {
-            drawHoveringText(lines(EnumChatFormatting.WHITE + FaceConfig.LIST_NAMES[c.list] + " slot " + (slot + 1),
-                "Click with an item (or drag one from NEI)", "to set it.", EnumChatFormatting.GRAY + "Right-click clears."), mx, my,
+        if (slot >= 0 && fl().get(slot) == null && mc.thePlayer.inventory.getItemStack() == null) {
+            drawHoveringText(lines(EnumChatFormatting.WHITE + FaceConfig.LIST_NAMES[c.list] + " slot " + (slot + 1)
+                + (c.pages > 1 ? " (page " + (c.page + 1) + ")" : ""), "Click with an item (or drag one from NEI)", "to set it.",
+                EnumChatFormatting.GRAY + (c.pages > 1 ? "Right-click clears. Wheel: page." : "Right-click clears.")), mx, my,
                 fontRendererObj);
+            return;
+        }
+        // The line under the slots, cut short beside the page arrows: in full when hovered.
+        if (mx >= guiLeft + 8 && mx < guiLeft + 8 + infoWidth() && my >= guiTop + 141 && my < guiTop + 151
+            && !info().equals(fit(shortInfo(), infoWidth()))) {
+            drawHoveringText(lines(info()), mx, my, fontRendererObj);
         }
     }
 
@@ -296,6 +334,6 @@ public class GuiLootSpawner extends ValierScreen {
     public void handleMouseInput() {
         super.handleMouseInput();
         int dir = wheel();
-        if (dir != 0) wheelWidgets(mouseX(), mouseY(), dir);
+        if (dir != 0 && !wheelPages(mouseX(), mouseY(), dir)) wheelWidgets(mouseX(), mouseY(), dir);
     }
 }

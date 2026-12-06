@@ -6,6 +6,41 @@ Gameplay additions for the Valier server. **Since 2.0.0 it is needed on the serv
 The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar
 (the same jar, named `valiertweaks.jar`; keep only one Valier Tweaks jar in `mods`).
 
+## 2.5.0: Filter lists in pages, 54 entries each (every player needs 2.5.0)
+
+Every filter list now holds **54 entries in three pages of 18**: a pipe face's Allow, Deny and Void lists (and the In
+lists of a split Push/Pull face), a creative pipe's source list, and a loot spawner's Allow and Void lists. The menus
+keep their size: the 18 ghost slots show one page at a time.
+
+**Players must update.** The menus and the server now talk about pages (new menu messages), so a 2.4.x jar can't
+join a 2.5 server: put `valiertweaks.jar` from the link above in your `mods` folder, in place of the old one.
+
+- **Turning pages:** the arrows and the "Page 2/3" label right under the slots, or the mouse wheel over the slots.
+  - A list opens on page 1; another tab starts on its page 1 too.
+  - Shift-clicking an item in your inventory puts it in the first free slot from the page shown on, and the menu turns
+    to where it went. A snapshot fills as many pages as the block's items need.
+- **Amounts on every page.** Pipe faces' amounts (keep, void over, Request counts) work on all 54 entries.
+  - The wheel changes an amount only over the slot you clicked last (it is framed); anywhere else over the slots it
+    turns the page, so scrolling a list never changes an amount by accident.
+  - The amount row under the slots is now one number with - and + (shift: by 16, or 1,000 mB for fluids), as the
+    other numbers in the menu. It used to be four buttons, which the page arrows needed room for.
+- **Old saves load unchanged.** A 2.4 list's 18 entries are page 1 and pages 2 and 3 are free. The save format is the
+  same (each entry keeps its slot number), so a list of 18 or fewer is saved exactly as 2.4.5 saved it, and an older
+  jar reading a longer list keeps its page 1. An entry with a broken or doubled slot number goes into the first free
+  slot rather than being lost.
+- **The Pipe Configurator** copies and pastes whole lists, all three pages and their amounts. A loot spawner picked up
+  with a wrench keeps both lists in full.
+- **No slower with full lists.** Matching no longer walks the list:
+  - Each list keeps a look-up by item and damage (and by NBT, ore name, mod and fluid when those are on). It is rebuilt
+    only when the list or its settings change. Only entries of the same item get an NBT check.
+  - Fluid entries are looked up once per change, not on every transfer.
+  - A Request face with more than 18 entries looks at 18 a transfer while things are moving and goes on from there
+    next time. One with nothing to do still looks at all of them before it sleeps.
+  - A menu is sent only the page it shows (and how many entries each list has, for the tabs), never every entry.
+  - New self-test steps, in `selftest all`: `filterpages` (paging, saving, old saves, matching on page 3,
+    the configurator, pipes and a loot spawner end to end) and `filterperf` (lists of 54 against 2.4.5's 18; see
+    Build and test).
+
 ## 2.4.5: Fixes from live play (2.4.x players can still join; update for the client-side parts)
 
 - **Pipe Configurator copies again.** A sneak-right-click on a face copied its settings and cleared them in the same
@@ -404,9 +439,10 @@ instead. The menu has:
 - the three **filter lists**.
 
 **Filter lists (2.1.0).** Each face has three lists, picked by the tabs over the filter. All three work at once.
-- **What each list has:** 18 ghost slots.
+- **What each list has:** 54 entries in three pages of 18 ghost slots (2.5.0; 18 before). The arrows and "Page 2/3"
+  under the slots, or the mouse wheel over them, turn the page.
   - Click a slot with an item to set it (a stack sets an amount too); right-click to clear it.
-  - The mouse wheel changes a slot's amount.
+  - The mouse wheel over the slot clicked last changes its amount; so does the number under the slots.
   - Items dragged from NEI work too, so nobody needs to own the item.
 - **Each list is a whole filter of its own:**
   - what it matches: the listed items, anything from their mods, or (Allow and Deny) anything the block already holds;
@@ -542,7 +578,7 @@ pulls from the spawner's store on its timer, as before (so it keeps the pipe tie
   the config's item missing or empty, the button can't switch it.
 - **Store tab:** the 27 slots of loot nothing touching it took yet. Take from them; nothing goes in. The line under it
   says how much the filter destroyed in the last hour.
-- **Allow and Void tabs**, the loot filter, each a full filter like a pipe face's list: 18 ghost slots (click with an
+- **Allow and Void tabs**, the loot filter, each a full filter like a pipe face's list: 54 entries in three pages of 18 ghost slots (2.5.0; click with an
   item, drag one from NEI, or shift-click one in your inventory; right-click clears), items or mods, damage (exact, any,
   only damaged, only undamaged, worn 25/50/75%), NBT, ore dictionary, snapshot (the list becomes what the store holds),
   clear.
@@ -1401,6 +1437,22 @@ still shows the small piles. The arc furnace (nuggets) is unchanged.
   GTNH) keeps freshly generated chunks loaded while they or a neighbour wait for population, up to 600 ticks. The grid,
   barrels and lootspawner steps unload a chunk, so they now start through `SelfTest.whenUnloadable`: at once on older
   land, otherwise once Hodgepodge lets go (about 30 s in a brand-new world).
+- **2.5.0 filter pages (6 Dec 2026):** `valiertweaks selftest filterpages` and `valiertweaks selftest filterperf`, both
+  in `selftest all` (after `pipes` and `pipeperf`).
+  - **filterpages** (34 checks, an empty corner of its own): pages, arrows, the wheel and the "Page 2/3" label; the
+    pipe and loot spawner menus turning pages, clicks, NEI drops, amounts and shift-clicks landing on the entry shown,
+    and only the page shown sent; saving and loading past 18 entries (faces, pipes, loot spawners, a wrench's item);
+    a 2.4.5 list loading as page 1 and written back unchanged, a 2.5.0 list read as 2.4.5 reads it, broken slots never
+    lost; matching on page 3 (items, NBT, wildcard and ignored damage, ore dictionary, mods, fluids); the index against
+    walking the list for every setting (3,600 look-ups, none different); the Pipe Configurator copying a 3-page face;
+    a Pull face, a Request face and a loot spawner working on page-3 entries end to end.
+  - **filterperf** (5 checks): one look-up, 18 entries the 2.4.5 way against 54 through the index: plain items 61 ns
+    against 28 ns, NBT 580 against 89, ore dictionary 2,911 against 105, a loot spawner's filter 217 against 42. Pipes
+    (256 Pull faces each looking past 18 other items a transfer, with full Allow, Deny and Void lists and a Push face
+    with full lists, and 64 stocked Request faces): 0.472 ms a tick with 2.4.5's 18 entries, 0.494 ms with 54 through
+    the index; 54 the 2.4.5 way would have cost 0.814 ms.
+  - All 27 steps in a fresh world (VT250Fresh1, Valier Magic 1.7.3 beside it): `RUN DONE: 27 steps, 746 checks, 0 failed
+    steps`.
 - **30 Nov 2026, as 2.4.4:** all 24 steps, one at a time (each sent after the last one's summary), on the test server
   matching live (Valier Magic 1.5.1), in a brand-new world: 692 checks, none failed. grid 21, lootspawner 153,
   gtpipes 9, pipes 51, pipeperf, mod 9, barrels 48, barrelperf, barrelcontroller 40, barrelskins 26, satchels 67,

@@ -223,8 +223,14 @@ final class FluidMover {
         long tick = f.pipe.getWorldObj()
             .getTotalWorldTime();
         int moved = 0;
-        for (int i = 0; i < FaceConfig.FILTER && moved < budget; i++) {
-            FluidStack want = Fluids.of(f.cfg.allow.filter[i]);
+        // 2.5.0: the fluids looked up once per change; a long list goes round as a Request item face's does
+        int[] order = f.cfg.allow.order();
+        int entries = order.length, start = entries <= ItemMover.REQUEST_LOOK ? 0 : Math.floorMod(f.cfg.requestAt, entries), last = start - 1;
+        for (int step = 0; step < entries && moved < budget; step++) {
+            if (step >= ItemMover.REQUEST_LOOK && moved > 0) break;
+            int i = order[(start + step) % entries];
+            last = start + step;
+            FluidStack want = f.cfg.allow.fluidAt(i);
             if (want == null || f.cfg.deny.matches(want, contents(dst, dside))) continue;
             int need = Math.min(shortOf(f, dst, want), budget - moved);
             for (PipeNetwork.Face p : providers) {
@@ -255,20 +261,14 @@ final class FluidMover {
                 need -= filled;
             }
         }
+        if (entries > ItemMover.REQUEST_LOOK) f.cfg.requestAt = (moved >= budget ? last : last + 1) % entries;
         return moved;
     }
 
     /** How much more of that fluid a Request face wants in its tank (its amount, 1,000 mB when not set). */
     static int shortOf(PipeNetwork.Face f, IFluidHandler t, FluidStack fluid) {
-        int keep = 0;
-        boolean named = false;
-        for (int i = 0; i < FaceConfig.FILTER; i++) {
-            FluidStack w = Fluids.of(f.cfg.allow.filter[i]);
-            if (w == null || w.getFluid() != fluid.getFluid()) continue;
-            named = true;
-            keep = Math.max(keep, f.cfg.allow.count[i] > 0 ? f.cfg.allow.count[i] : 1000);
-        }
-        if (!named) return 0;
+        int keep = f.cfg.allow.requestOf(fluid.getFluid()); // 2.5.0: one look-up (the most its entries ask)
+        if (keep <= 0) return 0;
         int have = 0;
         for (FluidStack s : contents(t, ForgeDirection.getOrientation(f.access))) if (s.getFluid() == fluid.getFluid()) have += s.amount;
         return keep - have;

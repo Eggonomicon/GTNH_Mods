@@ -29,7 +29,8 @@ import net.minecraftforge.fluids.FluidStack;
  */
 public final class FaceConfig {
 
-    public static final int FILTER = 18;
+    /** Ghost slots a menu shows: one page of a list (2.5.0: lists hold more, in pages; {@link FilterList#PAGE}). */
+    public static final int FILTER = FilterList.PAGE;
     public static final int MAX_TAG = 32;
     /** Redstone: always, only with a signal, only without one. */
     public static final int ALWAYS = 0, WITH_SIGNAL = 1, WITHOUT_SIGNAL = 2;
@@ -148,6 +149,8 @@ public final class FaceConfig {
 
     /** Not saved: whose turn it is (round robin), and what it moved lately (WAILA). */
     int turn;
+    /** Not saved, 2.5.0: where a Request face with a long list goes on next ({@link ItemMover#REQUEST_LOOK}). */
+    int requestAt;
     public final Flow flow = new Flow();
 
     public FilterList list(int i) {
@@ -261,20 +264,38 @@ public final class FaceConfig {
     }
 
     public NBTTagCompound write() {
+        return write(-1, 0, 0, true);
+    }
+
+    /**
+     * 2.5.0, what a face's menu is sent: the settings, every list's settings and entry count, and only the entries
+     * {@code from} to {@code to - 1} of the list shown (its page). Nothing it holds.
+     */
+    public NBTTagCompound view(int shown, int from, int to) {
+        return write(shown, from, to, false);
+    }
+
+    /** One list into t: all of it (shown -1), or its settings and count, with entries only on the list shown. */
+    private void writeList(NBTTagCompound t, int i, int shown, int from, int to) {
+        if (shown < 0) lists[i].write(t);
+        else lists[i].write(t, i == shown ? from : 0, i == shown ? to : 0, true);
+    }
+
+    private NBTTagCompound write(int shown, int from, int to, boolean held) {
         NBTTagCompound t = new NBTTagCompound();
         t.setByte("Mode", (byte) mode.ordinal());
         if (amount > 0) t.setInteger("Amount", amount);
         if (priority != 0) t.setInteger("Priority", priority);
         if (ticks > 0) t.setInteger("Ticks", ticks);
-        allow.write(t); // at the top level, as 2.0 saved its one list: a 2.0 whitelist reads as the Allow list
+        writeList(t, ALLOW, shown, from, to); // at the top level, as 2.0 saved its one list: a 2.0 whitelist reads as the Allow list
         if (deny.active() || deny.hasEntries()) {
             NBTTagCompound d = new NBTTagCompound();
-            deny.write(d);
+            writeList(d, DENY, shown, from, to);
             t.setTag("Deny", d);
         }
         if (voids.active() || voids.hasEntries()) {
             NBTTagCompound v = new NBTTagCompound();
-            voids.write(v);
+            writeList(v, VOID, shown, from, to);
             t.setTag("Void", v);
         }
         if (split || inAllow.active() || inAllow.hasEntries() || inDeny.active() || inDeny.hasEntries() || inVoid.active()
@@ -286,7 +307,7 @@ public final class FaceConfig {
             FilterList[] ins = { inAllow, inDeny, inVoid };
             for (int i = 0; i < 3; i++) if (ins[i].active() || ins[i].hasEntries()) {
                 NBTTagCompound l = new NBTTagCompound();
-                ins[i].write(l);
+                writeList(l, IN + i, shown, from, to);
                 in.setTag(keys[i], l);
             }
             t.setTag("In", in);
@@ -295,9 +316,10 @@ public final class FaceConfig {
         if (redstone != ALWAYS) t.setByte("Redstone", (byte) redstone);
         if (!tag.isEmpty()) t.setString("Tag", tag);
         if (acceptOverflow) t.setBoolean("Overflow", true);
-        NBTTagList held = new NBTTagList();
-        for (ItemStack s : heldItems) if (s != null) held.appendTag(s.writeToNBT(new NBTTagCompound()));
-        if (held.tagCount() > 0) t.setTag("Held", held);
+        if (!held) return t;
+        NBTTagList list = new NBTTagList();
+        for (ItemStack s : heldItems) if (s != null) list.appendTag(s.writeToNBT(new NBTTagCompound()));
+        if (list.tagCount() > 0) t.setTag("Held", list);
         if (heldFluid != null && heldFluid.amount > 0) t.setTag("HeldFluid", heldFluid.writeToNBT(new NBTTagCompound()));
         return t;
     }

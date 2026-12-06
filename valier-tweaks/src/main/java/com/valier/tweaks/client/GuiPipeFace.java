@@ -20,6 +20,7 @@ import com.valier.tweaks.pipe.ContainerPipeFace;
 import com.valier.tweaks.pipe.FaceConfig;
 import com.valier.tweaks.pipe.FaceMode;
 import com.valier.tweaks.pipe.FilterList;
+import com.valier.tweaks.pipe.Pages;
 import com.valier.tweaks.pipe.PipeActionMessage;
 import com.valier.tweaks.pipe.PipeTier;
 import com.valier.tweaks.pipe.TilePipe;
@@ -37,6 +38,9 @@ import com.valier.tweaks.pipe.TilePipe;
  * the block; Void: destroy only what is over it); items dragged from NEI set a slot too, so nobody needs to own the
  * item.</li>
  * <li>Pulling faces: the spread (in order, round robin, even split) where the overflow button sits on Provide faces.</li>
+ * <li>2.5.0: each list has pages of 18 (54 entries by default): arrows and "2/3" right under the slots, and the mouse
+ * wheel over the slots, turn them. The wheel changes an amount only over the slot picked (clicked) last, so scrolling a
+ * list never changes one by accident.</li>
  * </ul>
  */
 public class GuiPipeFace extends ValierScreen {
@@ -75,8 +79,24 @@ public class GuiPipeFace extends ValierScreen {
 
     @Override
     void pickList(int list) {
+        if (list != c.list) c.page = 0;
         c.list = list;
         send(PipeActionMessage.LIST, list, 0);
+    }
+
+    @Override
+    int page() {
+        return c.page;
+    }
+
+    @Override
+    int pages() {
+        return c.pages;
+    }
+
+    @Override
+    void showPage(int page) {
+        c.page = page;
     }
 
     @Override
@@ -253,15 +273,31 @@ public class GuiPipeFace extends ValierScreen {
                 EnumChatFormatting.GRAY + "Click: separate In and Out lists (advanced),",
                 EnumChatFormatting.GRAY + "to keep what you pull out from being sent back in.");
         addToolbar(85);
-        // The selected slot's amount.
-        int[] steps = fluid ? new int[] { -1000, -100, 100, 1000 } : new int[] { -16, -1, 1, 16 };
-        for (int i = 0; i < 4; i++) {
-            int step = steps[i];
-            Widget w = add(96 + 18 * i, 144, 18, 13, b -> {
-                if (selected >= 0) send(PipeActionMessage.COUNT, selected, step);
-            });
-            w.text = () -> (step > 0 ? "+" : "") + (Math.abs(step) >= 1000 ? (step / 1000) + "k" : String.valueOf(step));
+        // 2.5.0: the page arrows and "Page 2/3", right under the slots on the right.
+        addPager(xSize - 6 - PAGER_W, 144, 13);
+        // The selected slot's amount: a stepper as the others (2.5.0; it was four buttons, which the page arrows need room
+        // for). Click: the small step, shift: the big one; the wheel on the number works too.
+        int small = fluid ? 100 : 1, big = fluid ? 1000 : 16;
+        Widget minus = add(38, 144, 12, 13, b -> {
+            if (selected >= 0) send(PipeActionMessage.COUNT, selected, -(shift() ? big : small));
+        });
+        minus.text = () -> "-";
+        Widget box = add(50, 144, 32, 13, null);
+        box.flat = true;
+        box.text = () -> {
+            int k = selected >= 0 ? fl().count(selected) : 0;
+            return k > 0 ? brief(k) : FaceConfig.base(c.list) == FaceConfig.VOID ? "all" : "-";
+        };
+        box.wheel = d -> {
+            if (selected >= 0) send(PipeActionMessage.COUNT, selected, d * (shift() ? big : small));
+        };
+        Widget plus = add(82, 144, 12, 13, b -> {
+            if (selected >= 0) send(PipeActionMessage.COUNT, selected, shift() ? big : small);
+        });
+        plus.text = () -> "+";
+        for (Widget w : new Widget[] { minus, box, plus }) {
             w.visible = this::amountRow;
+            w.tip = () -> amountTip(small, big);
         }
         Keyboard.enableRepeatEvents(true);
     }
@@ -276,7 +312,42 @@ public class GuiPipeFace extends ValierScreen {
     }
 
     boolean amountRow() {
-        return amounts() && selected >= 0 && fl().filter[selected] != null;
+        return amounts() && selected >= 0 && fl().get(selected) != null;
+    }
+
+    /** An amount in at most 4 characters (the row under the slots is short since 2.5.0). */
+    static String brief(int n) {
+        if (n >= 1000 && n < 10_000) return String.format(java.util.Locale.ROOT, "%.1fk", n / 1000.0)
+            .replace(".0k", "k");
+        return number(n);
+    }
+
+    List<String> amountTip(int small, int big) {
+        int k = selected >= 0 ? fl().count(selected) : 0;
+        String unit = c.fluid() ? " mB" : "";
+        boolean v = FaceConfig.base(c.list) == FaceConfig.VOID;
+        return lines(EnumChatFormatting.WHITE + (v ? k > 0 ? "Destroys what is over " + k + unit : "Destroys all of it"
+            : k > 0 ? "Keep " + k + unit + " in the block" : "No amount") + " (entry " + (selected + 1) + ")",
+            EnumChatFormatting.GRAY + "Click: by " + small + ". Shift: by " + big + ". Mouse wheel works too.");
+    }
+
+    /** The line under the slots: the amount of the slot picked, or how the list or network is doing. */
+    String statusLine() {
+        if (!listUsed(c.list)) return FaceConfig.LIST_NAMES[c.list] + ": not used in " + cfg().mode.words + " mode";
+        if (fl().kind == FaceConfig.Kind.EXISTING) return "Matches what the block holds";
+        return c.netState.isEmpty() ? "Inventory" : c.netState;
+    }
+
+    /** The same, without "on this network" when it doesn't fit beside the page arrows (2.5.0). */
+    String shortStatus() {
+        String s = statusLine();
+        return fontRendererObj.getStringWidth(s) > statusWidth() && s.endsWith(" on this network")
+            ? s.substring(0, s.length() - " on this network".length()) : s;
+    }
+
+    /** Room for the line under the slots: up to the page arrows when they show. */
+    int statusWidth() {
+        return (c.pages > 1 ? xSize - 6 - PAGER_W : xSize - 8) - 8 - 2;
     }
 
     // ---- the pipe's other faces, as tabs ----------------------------------------------------------------------------
@@ -349,25 +420,19 @@ public class GuiPipeFace extends ValierScreen {
         fontRendererObj.drawString(face, xSize - 8 - fontRendererObj.getStringWidth(face), 5, 0x707070);
         fontRendererObj.drawString(c.fluid() ? "mB" : "Move", 8, 42, TEXT);
         fontRendererObj.drawString("Every", 87, 42, TEXT);
-        if (amountRow()) {
-            int k = fl().count[selected];
-            String unit = c.fluid() ? " mB" : "";
-            String s = FaceConfig.base(c.list) == FaceConfig.VOID ? (k > 0 ? "Void over " + number(k) + unit : "Void all of it")
-                : k > 0 ? "Keep " + number(k) + unit + " here" : "No amount (slot " + (selected + 1) + ")";
-            fontRendererObj.drawString(s, 8, 147, TEXT);
-        } else if (!listUsed(c.list)) {
-            fontRendererObj.drawString(FaceConfig.LIST_NAMES[c.list] + ": not used in " + cfg().mode.words + " mode", 8, 147, 0x806060);
-        } else if (fl().kind == FaceConfig.Kind.EXISTING) {
-            fontRendererObj.drawString("Matches what the block holds", 8, 147, 0x606060);
+        if (amountRow()) { // the stepper says the number (its tooltip says it in full)
+            fontRendererObj.drawString(FaceConfig.base(c.list) == FaceConfig.VOID ? "Void >" : "Keep", 8, 147, TEXT);
         } else {
-            fontRendererObj.drawString(c.netState.isEmpty() ? "Inventory" : c.netState, 8, 147, 0x606060);
+            fontRendererObj.drawString(fit(shortStatus(), statusWidth()), 8, 147,
+                !listUsed(c.list) ? 0x806060 : 0x606060);
         }
-        // Amounts on the filter slots, as stack sizes are drawn.
+        // Amounts on the filter slots (the page shown), as stack sizes are drawn.
         GL11.glDisable(GL11.GL_LIGHTING);
         GL11.glDisable(GL11.GL_DEPTH_TEST);
+        int first = Pages.first(c.page);
         for (int i = 0; i < FaceConfig.FILTER; i++) {
-            if (!amounts() || fl().filter[i] == null || fl().count[i] <= 0) continue;
-            String n = number(fl().count[i]);
+            if (!amounts() || fl().get(first + i) == null || fl().count(first + i) <= 0) continue;
+            String n = number(fl().count(first + i));
             int x = ContainerPipeFace.FILTER_X + (i % 9) * 18, y = ContainerPipeFace.FILTER_Y + (i / 9) * 18;
             GL11.glPushMatrix();
             GL11.glTranslatef(0, 0, 300);
@@ -394,10 +459,17 @@ public class GuiPipeFace extends ValierScreen {
             }
         }
         int slot = ghostAt(mx, my);
-        if (slot >= 0 && fl().filter[slot] == null && mc.thePlayer.inventory.getItemStack() == null) {
-            drawHoveringText(lines(EnumChatFormatting.WHITE + FaceConfig.LIST_NAMES[c.list] + " slot " + (slot + 1), "Click with an item (or drag one from NEI)",
-                "to set it; a stack sets the amount too.", EnumChatFormatting.GRAY + "Right-click clears. Wheel: amount."), mx, my,
-                fontRendererObj);
+        if (slot >= 0 && fl().get(slot) == null && mc.thePlayer.inventory.getItemStack() == null) {
+            drawHoveringText(lines(EnumChatFormatting.WHITE + FaceConfig.LIST_NAMES[c.list] + " slot " + (slot + 1)
+                + (c.pages > 1 ? " (page " + (c.page + 1) + ")" : ""), "Click with an item (or drag one from NEI)",
+                "to set it; a stack sets the amount too.", EnumChatFormatting.GRAY + (c.pages > 1 ? "Right-click clears. Wheel: page."
+                    : "Right-click clears.")), mx, my, fontRendererObj);
+            return;
+        }
+        // The line under the slots, cut short beside the page arrows: in full when hovered.
+        if (!amountRow() && mx >= guiLeft + 8 && mx < guiLeft + 8 + statusWidth() && my >= guiTop + 145 && my < guiTop + 157
+            && !statusLine().equals(fit(shortStatus(), statusWidth()))) {
+            drawHoveringText(lines(statusLine()), mx, my, fontRendererObj);
         }
     }
 
@@ -411,13 +483,14 @@ public class GuiPipeFace extends ValierScreen {
             return;
         }
         List list = stack.getTooltip(mc.thePlayer, mc.gameSettings.advancedItemTooltips);
-        int k = fl().count[slot];
+        int k = fl().count(slot);
         String unit = c.fluid() ? " mB" : "";
         if (FaceConfig.base(c.list) == FaceConfig.DENY) list.add(EnumChatFormatting.RED + "Denied: never moved or destroyed here");
         else if (amounts()) list.add(FaceConfig.base(c.list) == FaceConfig.VOID
             ? EnumChatFormatting.LIGHT_PURPLE + (k > 0 ? "Destroys what is over " + k + unit : "Destroys all of it")
             : EnumChatFormatting.YELLOW + (k > 0 ? "Keep " + k + unit + " in the block" : "No amount"));
-        list.add(EnumChatFormatting.GRAY + (amounts() ? "Right-click: clear. Wheel: amount (shift: more)." : "Right-click: clear."));
+        list.add(EnumChatFormatting.GRAY + (!amounts() ? "Right-click: clear." : slot == selected || c.pages <= 1
+            ? "Right-click: clear. Wheel: amount (shift: more)." : "Right-click: clear. Click, then wheel: amount."));
         drawHoveringText(list, x, y, fontRendererObj);
     }
 
@@ -450,12 +523,14 @@ public class GuiPipeFace extends ValierScreen {
         if (dir == 0) return;
         int mx = mouseX(), my = mouseY();
         int g = ghostAt(mx, my);
-        if (g >= 0 && fl().filter[g] != null && amounts()) {
+        // 2.5.0: with pages, an amount only on the slot picked last; anywhere else over the slots the wheel turns the page
+        if (g >= 0 && (g == selected || c.pages <= 1) && fl().get(g) != null && amounts()) {
             selected = g;
             int step = c.fluid() ? (shift() ? 1000 : 100) : (shift() ? 16 : 1);
             send(PipeActionMessage.COUNT, g, dir * step);
             return;
         }
+        if (wheelPages(mx, my, dir)) return;
         wheelWidgets(mx, my, dir);
     }
 
