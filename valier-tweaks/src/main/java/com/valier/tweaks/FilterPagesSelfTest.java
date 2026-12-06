@@ -603,7 +603,8 @@ public final class FilterPagesSelfTest { // public: Forge calls its tick handler
         LootFilterSelfTest.cycle(t);
         int bones = LootSelfTest.count(under, Items.bone) + LootSelfTest.countHeld(t, Items.bone);
         long voided = t.voidedLastHour() - voidedBefore;
-        SelfTest.check(t.rolls == 2 && before > 0 && bones == 0 && voided >= before,
+        // (a batch's mobs don't all drop the same: compare with nothing coming out, not with the first batch's count)
+        SelfTest.check(t.rolls == 2 && before > 0 && bones == 0 && voided > 0,
             "a loot spawner whose Void list names bones on page 3 destroys its zombies' bones (" + before + " came out without it; with it "
                 + bones + " came out, " + voided + " destroyed)");
         t.voids.clear();

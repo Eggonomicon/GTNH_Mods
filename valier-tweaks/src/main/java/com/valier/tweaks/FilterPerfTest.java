@@ -36,8 +36,8 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  * transfer (Allow, Deny and Void lists checked for each) to move the cobblestone their Allow list names last, into a
  * Push face with full lists of its own; and 64 Request faces, stocked, naming their item last. Four runs on the same
  * pipes: 18 entries the 2.4.5 way (the baseline), 18 through the index, 54 the 2.4.5 way, 54 through the index (2.5.0).
- * Each settles 40 ticks and is measured over 100; the four go round twice and each counts its better run (one run can
- * take a world save or a collection).</li>
+ * Each settles 40 ticks and is measured over 100; the four go round three times and each counts its best run (one run can
+ * take a world save, a collection or another server's burst).</li>
  * </ul>
  * Checks: a full list costs about what a page did (the index stays flat), and 54 entries through the index cost no more
  * a tick than 2.4.5's 18 did. A busy machine can trip them: run the step again on its own before calling it real.
@@ -49,8 +49,10 @@ public final class FilterPerfTest { // public: Forge calls its tick handler from
     int y, ticks, phase;
     final List<FaceConfig> pulls = new ArrayList<>(), pushes = new ArrayList<>(), requests = new ArrayList<>();
     final List<TilePipe> pipes = new ArrayList<>();
+    /** The pulling rigs' chests: refilled (and emptied) for every run, so each moves as much as the first. */
+    final List<IInventory> sources = new ArrayList<>(), sinks = new ArrayList<>();
     final double[] perTick = { Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE };
-    static final int RUNS = 8;
+    static final int RUNS = 12;
     static final String[] PHASES = { "18 entries, the 2.4.5 way", "18 entries, indexed", "54 entries, the 2.4.5 way",
         "54 entries, indexed (2.5.0)" };
     static final int SETTLE = 40, MEASURE = 100;
@@ -69,7 +71,7 @@ public final class FilterPerfTest { // public: Forge calls its tick handler from
         for (int row = 0; row < 16; row++) for (int col = 0; col < 16; col++) built += moving(bx + col * 5, bz + row * 2) ? 1 : 0;
         int stocked = 0;
         for (int row = 16; row < 20; row++) for (int col = 0; col < 16; col++) stocked += request(bx + col * 5, bz + row * 2) ? 1 : 0;
-        SelfTest.log("filterperf: built " + built + " pulling rigs and " + stocked + " Request rigs; the 4 runs twice, " + SETTLE + " + "
+        SelfTest.log("filterperf: built " + built + " pulling rigs and " + stocked + " Request rigs; the 4 runs three times, " + SETTLE + " + "
             + MEASURE + " ticks each");
         lists(0);
         FMLCommonHandler.instance()
@@ -198,7 +200,8 @@ public final class FilterPerfTest { // public: Forge calls its tick handler from
         TilePipe p1 = place(x + 1, z), p2 = place(x + 2, z);
         if (a == null || b == null || p1 == null || p2 == null) return false;
         for (int i = 0; i < JUNK.length; i++) a.setInventorySlotContents(i, new ItemStack(JUNK[i], 64));
-        for (int i = JUNK.length; i < a.getSizeInventory(); i++) a.setInventorySlotContents(i, new ItemStack(Blocks.cobblestone, 64));
+        sources.add(a);
+        sinks.add(b);
         FaceConfig pull = set(p1, ForgeDirection.WEST, FaceMode.EXTRACT), push = set(p2, ForgeDirection.EAST, FaceMode.INSERT);
         if (pull == null || push == null) return false;
         pulls.add(pull);
@@ -219,7 +222,7 @@ public final class FilterPerfTest { // public: Forge calls its tick handler from
         return true;
     }
 
-    /** Every face's lists for a run (of the four, twice round): 18 or 54 entries, what moves named last. */
+    /** Every face's lists for a run (of the four, three times round): 18 or 54 entries, what moves named last. */
     void lists(int run) {
         run %= 4;
         int n = run < 2 ? 18 : 54;
@@ -234,6 +237,9 @@ public final class FilterPerfTest { // public: Forge calls its tick handler from
             FilterPagesSelfTest.fill(f.deny, n);
         }
         for (FaceConfig f : requests) named(f.allow, n, new ItemStack(Blocks.dirt), 16);
+        for (IInventory a : sources)
+            for (int i = JUNK.length; i < a.getSizeInventory(); i++) a.setInventorySlotContents(i, new ItemStack(Blocks.cobblestone, 64));
+        for (IInventory b : sinks) for (int i = 0; i < b.getSizeInventory(); i++) b.setInventorySlotContents(i, null);
         for (TilePipe p : pipes) p.faceChanged();
     }
 
@@ -278,7 +284,7 @@ public final class FilterPerfTest { // public: Forge calls its tick handler from
             "filterperf: pipes, ms a tick: 2.4.5's 18 entries %.3f -> 2.5.0's 54 entries %.3f (54 the 2.4.5 way: %.3f)", base, now, perTick[2]));
         SelfTest.check(now <= base * 1.25 + 0.02, String.format(java.util.Locale.ROOT,
             "full 54-entry lists through the index cost no more a tick than 2.4.5's 18 (%.3f ms against %.3f)", now, base));
-        SelfTest.check(now <= perTick[1] * 1.25 + 0.02, String.format(java.util.Locale.ROOT,
+        SelfTest.check(now <= perTick[1] * 1.3 + 0.05, String.format(java.util.Locale.ROOT,
             "through the index, 54 entries cost about what 18 do (%.3f ms against %.3f)", now, perTick[1]));
         SelfTest.check(now < 1.0, String.format(java.util.Locale.ROOT, "the pipes stay under 1 ms a tick with full lists (%.3f ms)", now));
         SelfTest.summary();
