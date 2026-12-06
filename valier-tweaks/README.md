@@ -1446,13 +1446,17 @@ still shows the small piles. The arc furnace (nuggets) is unchanged.
     lost; matching on page 3 (items, NBT, wildcard and ignored damage, ore dictionary, mods, fluids); the index against
     walking the list for every setting (3,600 look-ups, none different); the Pipe Configurator copying a 3-page face;
     a Pull face, a Request face and a loot spawner working on page-3 entries end to end.
-  - **filterperf** (5 checks): one look-up, 18 entries the 2.4.5 way against 54 through the index: plain items 61 ns
-    against 28 ns, NBT 580 against 89, ore dictionary 2,911 against 105, a loot spawner's filter 217 against 42. Pipes
+  - **filterperf** (5 checks): one look-up, 18 entries the 2.4.5 way against 54 through the index: plain items 102 ns
+    against 25 ns, NBT 670 against 99, ore dictionary 2,267 against 73, a loot spawner's filter 122 against 29. Pipes
     (256 Pull faces each looking past 18 other items a transfer, with full Allow, Deny and Void lists and a Push face
-    with full lists, and 64 stocked Request faces): 0.472 ms a tick with 2.4.5's 18 entries, 0.494 ms with 54 through
-    the index; 54 the 2.4.5 way would have cost 0.814 ms.
-  - All 27 steps in a fresh world (VT250Fresh1, Valier Magic 1.7.3 beside it): `RUN DONE: 27 steps, 746 checks, 0 failed
-    steps`.
+    with full lists, and 64 stocked Request faces; the four runs three times round, the best of each): 0.398 ms a tick
+    with 2.4.5's 18 entries, 0.331 ms with 54 through the index; 54 the 2.4.5 way would have cost 0.590 ms.
+  - `pipeperf` on the same world, three runs each: 2.4.5 0.426, 0.431, 0.379 ms; 2.5.0 0.377, 0.281, 0.320 ms.
+  - **All 27 steps** in fresh worlds with Valier Magic 1.7.3 beside it: `RUN DONE: 27 steps, 746 checks, 0 failed
+    steps` (VT250Fresh1). With the committed jar (VT250Fresh3): 746 checks, only `pdimterrain` failed, there and again
+    alone in that world: a river runs through its sample of Jungle Canyon in that seed (137 and 57 of 256 columns).
+    Alone in a new world (VT250Fresh4) it passed (255 of 256), as in the other worlds (256 of 256). Earlier
+    runs had `barrelcontroller`'s listing timing at 10.67 ms once under load (5.02 and 1.68 ms alone).
 - **30 Nov 2026, as 2.4.4:** all 24 steps, one at a time (each sent after the last one's summary), on the test server
   matching live (Valier Magic 1.5.1), in a brand-new world: 692 checks, none failed. grid 21, lootspawner 153,
   gtpipes 9, pipes 51, pipeperf, mod 9, barrels 48, barrelperf, barrelcontroller 40, barrelskins 26, satchels 67,
