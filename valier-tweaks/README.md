@@ -41,6 +41,10 @@ The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/release
   - **Roles shown:** the tooltip and WAILA say "Plug: takes power IN from cables, generators and batteries" and
     "Point: sends power OUT to cables and machines". WAILA and the menu warn "Nothing on this network sends power
     out: add a Grid Point" when a network has Plugs and no Point. The menu already shows in, out and stored.
+- **Recipe clashes fixed** (found by Valier Magic 1.7.3's `recipes.conflicts` scan). Grid Plugs, Points and Cells and
+  Satchel and Flask Upgrades are made from only a few common parts, which are also inside bigger GregTech recipes.
+  So an assembler holding, say, Super Tank IV's parts also matched the EV Flask Upgrade. Their assembler recipes now
+  take a programmed circuit: Plugs 21, Points 22, Cells 23, Upgrades 19.
 - **`valiertweaks selftest all`** runs all 25 steps one after another (each 5 s after the last one's SUMMARY, with a
   10-minute watchdog) and ends with a `RUN DONE` line. `selftest all:a,b` runs just those steps the same way.
   - It keeps the order of the 2.4.4 run, where the steps were sent one at a time.

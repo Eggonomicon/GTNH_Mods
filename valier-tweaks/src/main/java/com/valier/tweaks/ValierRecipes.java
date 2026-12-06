@@ -48,6 +48,23 @@ public final class ValierRecipes {
         }
     }
 
+    /**
+     * 2.4.5: the programmed circuit of a part made from only a few common inputs (a hull and one component and a
+     * circuit; plates, a circuit and a pump), which are also part of bigger GregTech recipes. Without one, an assembler
+     * holding a bigger recipe's inputs matched ours too: the EV Flask Upgrade inside Super Tank IV, the IV Grid Point
+     * inside the Electrode Detector Hatch, the UV Grid Plug inside the Microwave Energy Transmitter (found by Valier
+     * Magic's recipes.conflicts scan). Grid Plugs 21, Points 22, Cells 23, Satchel and Flask Upgrades 19; 0: none.
+     */
+    public static int circuitFor(ItemStack out) {
+        if (out == null || out.getItem() == null) return 0;
+        net.minecraft.item.Item i = out.getItem();
+        if (i == net.minecraft.item.Item.getItemFromBlock(ModBlocks.gridPlug)) return 21;
+        if (i == net.minecraft.item.Item.getItemFromBlock(ModBlocks.gridPoint)) return 22;
+        if (i == net.minecraft.item.Item.getItemFromBlock(ModBlocks.gridCell)) return 23;
+        if (i == ModBlocks.satchelUpgrade) return 19;
+        return 0;
+    }
+
     /** GregTech's classes (only touched with GregTech loaded). */
     private static final class Gt {
 
@@ -60,10 +77,12 @@ public final class ValierRecipes {
         }
 
         static void assembler(ItemStack out, int seconds, long eut, Object... inputs) {
-            GTValues.RA.stdBuilder()
+            int c = circuitFor(out);
+            gregtech.api.util.GTRecipeBuilder b = GTValues.RA.stdBuilder()
                 .itemInputs(inputs)
-                .itemOutputs(out.copy())
-                .duration(seconds * 20)
+                .itemOutputs(out.copy());
+            if (c > 0) b = b.circuit(c);
+            b.duration(seconds * 20)
                 .eut(eut)
                 .addTo(RecipeMaps.assemblerRecipes);
         }
