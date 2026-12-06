@@ -46,12 +46,14 @@ public class ItemBlockGrid extends ItemBlock {
         String v = String.format("%,d", GridTier.volts(t));
         switch (kind) {
             case TileGrid.PLUG:
-                list.add(EnumChatFormatting.GRAY + "Takes EU up to " + v + " V (" + GridTier.amps() + " A), IC2 EU and RF");
-                list.add(EnumChatFormatting.GRAY + "into its Grid network.");
+                list.add(EnumChatFormatting.AQUA + "Takes power IN from cables, generators and batteries");
+                list.add(EnumChatFormatting.GRAY + "EU up to " + v + " V (" + GridTier.amps() + " A), IC2 EU and RF, into its network.");
+                list.add(EnumChatFormatting.GRAY + "It sends nothing out: a Grid Point does that.");
                 break;
             case TileGrid.POINT:
-                list.add(EnumChatFormatting.GRAY + "Sends EU (up to " + v + " V, " + GridTier.amps() + " A) and RF out of its");
-                list.add(EnumChatFormatting.GRAY + "network; GregTech machines at their own voltage.");
+                list.add(EnumChatFormatting.GOLD + "Sends power OUT to cables and machines");
+                list.add(EnumChatFormatting.GRAY + "EU (up to " + v + " V, " + GridTier.amps() + " A) and RF from its network;");
+                list.add(EnumChatFormatting.GRAY + "GregTech machines at their own voltage.");
                 break;
             case TileGrid.CELL:
                 list.add(EnumChatFormatting.GRAY + "Stores " + String.format("%,d", GridTier.cellEu(t)) + " EU for its network.");

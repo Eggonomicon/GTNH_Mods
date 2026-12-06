@@ -43,6 +43,12 @@ public final class GridNet {
     volatile int colour;
     private int ticks;
     long lastIn, lastOut;
+    /**
+     * 2.4.5: the network whose points are delivering right now. GregTech cables deliver at once, inside the point's
+     * push, so a cable from a point back into a plug of the same network would hand the energy straight back (and lose
+     * the cable's loss on every lap). Its own plugs refuse it while this is set; other networks' plugs still take it.
+     */
+    static GridNet delivering;
 
     GridNet(String scope, String name) {
         this.scope = scope;
@@ -136,7 +142,8 @@ public final class GridNet {
         long cellGive = 0;
         for (TileGridCell c : cells) if (c.active()) cellGive += Math.min(c.stored, c.maxPerTick());
         long out = 0, rfOut = 0;
-        if (supply + cellGive > 0 || rf > 0) {
+        if (supply + cellGive > 0 || rf > 0) try {
+            delivering = this;
             // With a loss, what may arrive is what there is less the loss on it (what arrives costs that much more).
             int loss = TweaksConfig.gridLossPercent;
             long pool = loss > 0 ? (supply + cellGive) * 100 / (100 + loss) : supply + cellGive;
@@ -194,6 +201,8 @@ public final class GridNet {
             long lost = loss > 0 ? lossOn(out, loss) : 0, lostRf = loss > 0 ? lossOn(rfOut, loss) : 0;
             lostNow += lost + (long) (lostRf / per);
             take(out + lost, rfOut + lostRf);
+        } finally {
+            delivering = null;
         }
         // What the plugs still hold charges the cells.
         long surplus = 0;

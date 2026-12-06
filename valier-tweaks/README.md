@@ -23,7 +23,25 @@ The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/release
 - **Wisp spawners give Wisp Essence.** A Thaumcraft wisp picks its aspect on its first tick, and a loot spawner's mob
   never ticks, so it dropped nothing. The spawner now picks the aspect as the wisp would. Spawn data naming one, such
   as `{Type:"ignis"}`, keeps it.
-- **`valiertweaks selftest all`** runs all 24 steps one after another (each 5 s after the last one's SUMMARY, with a
+- **Valier Grid, checked against a source** (live: "1 LV machine drained reserves quickly", "plugs didn't send power
+  to cables"). The new `gridbalance` step measures where every EU goes over 60 s.
+  - **Normal:** an idle LV machine fills its internal buffer once (an LV hull 2,112 EU, an electric furnace 2,048) and
+    then takes nothing. A working LV furnace takes exactly its 4 EU/t. Plugs with nothing to send to fill their own
+    4-tick buffer and stop.
+  - **Normal, but it looks like a drain:** with a Cell on the network, Plugs keep taking their full rate until the
+    Cell is full. An LV Cell holds 1,000,000 EU, so a battery bank behind a Plug empties into the Cell. Nothing is
+    lost: it is stored there.
+  - **Fixed: an energy loop.** A Point whose GregTech cable led back into a Plug of the same network handed energy
+    round and round, losing the cable's loss on every lap: about 1 EU a tick from a full Cell with nothing running
+    (1,201 EU in 60 s on the test). A network's own Plugs now refuse what its Points are sending out. Another
+    network's Plugs still take it.
+  - **Fixed: a limit under one packet.** A Plug or Point limited below its tier's voltage (the menu went down to
+    1 EU/t) took or sent nothing to GregTech blocks, which move whole packets. It now never goes below one packet a
+    tick (32 EU/t at LV), and saved limits below that read as one packet.
+  - **Roles shown:** the tooltip and WAILA say "Plug: takes power IN from cables, generators and batteries" and
+    "Point: sends power OUT to cables and machines". WAILA and the menu warn "Nothing on this network sends power
+    out: add a Grid Point" when a network has Plugs and no Point. The menu already shows in, out and stored.
+- **`valiertweaks selftest all`** runs all 25 steps one after another (each 5 s after the last one's SUMMARY, with a
   10-minute watchdog) and ends with a `RUN DONE` line. `selftest all:a,b` runs just those steps the same way.
   - It keeps the order of the 2.4.4 run, where the steps were sent one at a time.
   - It starts each step at the start of a tick, as a typed command runs. Started at a tick's end, gridperf's Grid blocks

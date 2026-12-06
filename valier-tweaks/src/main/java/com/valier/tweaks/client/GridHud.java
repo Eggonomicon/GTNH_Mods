@@ -37,10 +37,16 @@ public final class GridHud implements IWailaDataProvider {
         return tip;
     }
 
+    /** 2.4.5: plugs only take power in; without a point nothing leaves the network. */
+    public static final String NO_POINT = "Nothing on this network sends power out: add a Grid Point";
+
     public static List<String> lines(NBTTagCompound s) {
         List<String> out = new ArrayList<>();
         String grey = EnumChatFormatting.GRAY.toString();
         String net = s.getString("Net");
+        int kind = s.getInteger("Kind");
+        if (kind == com.valier.tweaks.grid.TileGrid.PLUG) out.add(EnumChatFormatting.AQUA + "Plug: takes power IN from cables, generators and batteries");
+        else if (kind == com.valier.tweaks.grid.TileGrid.POINT) out.add(EnumChatFormatting.GOLD + "Point: sends power OUT to cables and machines");
         if (net.isEmpty()) {
             out.add(EnumChatFormatting.RED + "Not on a network");
             return out;
@@ -51,6 +57,7 @@ public final class GridHud implements IWailaDataProvider {
         if (s.hasKey("Capacity")) out.add(grey + String.format("Stored: %,d / %,d EU", s.getLong("Stored"), s.getLong("Capacity")));
         out.add(grey + String.format("Network: in %,d, out %,d EU/s", s.getLong("In"), s.getLong("Out")));
         if (s.hasKey("Lost")) out.add(grey + String.format("Lost on the way: %,d EU/s", s.getLong("Lost")));
+        if (s.hasKey("Points") && s.getInteger("Points") == 0) out.add(EnumChatFormatting.YELLOW + NO_POINT);
         if (s.hasKey("Loose")) out.add(EnumChatFormatting.YELLOW + (s.getInteger("Loose") == 1 ? "A GregTech cable beside it isn't connected"
             : s.getInteger("Loose") + " GregTech cables beside it aren't connected") + ": use wire cutters on the cable");
         return out;

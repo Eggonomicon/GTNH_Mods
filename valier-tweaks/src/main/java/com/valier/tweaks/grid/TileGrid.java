@@ -80,7 +80,11 @@ public abstract class TileGrid extends TileEntity {
     /** EU a tick it moves at most. */
     public long maxPerTick() {
         long m = GridTier.perTick(tier);
-        return limit > 0 ? Math.min(limit, m) : m;
+        if (limit <= 0) return m;
+        // 2.4.5: a plug or point moves whole GregTech packets, so it never goes below one (its tier's voltage): a limit
+        // under that took or sent nothing at all
+        long min = kind() == PLUG || kind() == POINT ? GridTier.volts(tier) : 1;
+        return Math.max(min, Math.min(limit, m));
     }
 
     boolean active() {

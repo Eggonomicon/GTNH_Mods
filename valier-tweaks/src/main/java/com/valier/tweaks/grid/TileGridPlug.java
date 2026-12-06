@@ -43,7 +43,8 @@ public class TileGridPlug extends TileGrid implements gregtech.api.interfaces.ti
     }
 
     private boolean takes() {
-        return worldObj != null && !worldObj.isRemote && !net.isEmpty() && network != null && active();
+        return worldObj != null && !worldObj.isRemote && !net.isEmpty() && network != null && active()
+            && network != GridNet.delivering; // 2.4.5: never what its own points are sending out right now (a loop)
     }
 
     /** EU in (any source), within this tick's allowance and its buffer. Returns EU taken. */

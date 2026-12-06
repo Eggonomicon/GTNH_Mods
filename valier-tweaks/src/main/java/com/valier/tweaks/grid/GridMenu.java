@@ -94,7 +94,8 @@ public class GridMenu extends Container implements ValierMenu {
                 long full = t instanceof TileGridCell ? GridTier.perTick(t.tier) * 4
                     : t instanceof TileGridController ? GridTier.perTick(2) * 4 : GridTier.perTick(t.tier);
                 long now = t.limit > 0 ? t.limit : full;
-                long next = Math.max(1, Math.min(full, now + (long) a));
+                long min = t instanceof TileGridPlug || t instanceof TileGridPoint ? GridTier.volts(t.tier) : 1; // one packet
+                long next = Math.max(min, Math.min(full, now + (long) a));
                 t.limit = next >= full ? 0 : next;
                 break;
             }

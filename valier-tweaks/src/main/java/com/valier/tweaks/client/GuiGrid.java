@@ -271,6 +271,8 @@ public class GuiGrid extends ValierScreen {
         }
         fontRendererObj.drawString(s.getInteger("Plugs") + " plugs, " + s.getInteger("Points") + " points, " + s.getInteger("Cells")
             + " cells, " + s.getInteger("Controllers") + " ctrl", 8, y, 0x606060);
+        if (s.getInteger("Points") == 0 && s.getInteger("Plugs") > 0) // 2.4.5: plugs only take power in
+            fontRendererObj.drawString(fontRendererObj.trimStringToWidth(GridHud.NO_POINT, xSize - 16), 8, y + 10, 0x9A4A1A);
     }
 
     @Override

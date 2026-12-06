@@ -43,6 +43,7 @@ public final class GridWaila implements IWailaDataProvider {
         if (n != null) {
             s.setLong("In", n.lastIn);
             s.setLong("Out", n.lastOut);
+            s.setInteger("Points", n.points.size()); // 2.4.5: warns when nothing sends power out
             s.setString("Colour", GridColours.name(n.colour));
             if (n.lastLost > 0) s.setLong("Lost", n.lastLost);
         }
