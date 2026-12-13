@@ -130,7 +130,7 @@ public class GuiBarrel extends ValierScreen {
     @Override
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
         fontRendererObj.drawString("Valier Barrel (" + BarrelTier.NAMES[BarrelTier.clamp(c.tier)] + ")", 8, 5, TEXT);
-        String what = c.item == null ? (c.locked ? "Locked, empty" : "Empty") : c.item.getDisplayName();
+        String what = c.item == null ? (c.locked ? "Locked, empty" : "Empty") : com.valier.tweaks.storage.Essence.name(c.item);
         fontRendererObj.drawString(trimTo(what, 140), 28, 18, 0x303030);
         fontRendererObj.drawString(c.tier == BarrelTier.CREATIVE ? (c.item == null ? "Right-click it with an item" : "Endless")
             : String.format("%,d / %,d", c.count, c.capacity), 28, 28, 0x505050);

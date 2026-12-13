@@ -56,8 +56,7 @@ public class GuiBarrelController extends ValierScreen {
             w.item = () -> k < c.top.size() ? c.top.get(k) : null;
             w.overlay = () -> k < c.topCount.size() ? number(c.topCount.get(k)) : "";
             w.tip = () -> k < c.top.size()
-                ? lines(EnumChatFormatting.WHITE + c.top.get(k)
-                    .getDisplayName(), String.format("%,d", c.topCount.get(k)))
+                ? lines(EnumChatFormatting.WHITE + com.valier.tweaks.storage.Essence.name(c.top.get(k)), String.format("%,d", c.topCount.get(k)))
                 : null;
         }
     }

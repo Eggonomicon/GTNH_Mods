@@ -1,0 +1,73 @@
+package com.valier.tweaks.storage;
+
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
+
+/**
+ * 2.5.1: items that hold Thaumcraft aspects (Ethereal and Crystallized Essence, phials, ...) all share one name, so a
+ * barrel's label, menu and WAILA lines add the aspect: "Ethereal Essence (Ignis)". Only these items; nothing without
+ * Thaumcraft.
+ */
+public final class Essence {
+
+    private static final boolean TC = cpw.mods.fml.common.Loader.isModLoaded("Thaumcraft");
+
+    private Essence() {}
+
+    /** The item's aspects ("Ignis", or "Ignis, Aer"), or null when it holds none. */
+    public static String aspects(ItemStack s) {
+        if (!TC || s == null || s.getItem() == null) return null;
+        try {
+            return Tc.aspects(s);
+        } catch (Throwable e) {
+            return null;
+        }
+    }
+
+    /** Its name, with its aspects after it in brackets when it holds any. */
+    public static String name(ItemStack s) {
+        String a = aspects(s);
+        return a == null ? s.getDisplayName() : s.getDisplayName() + " (" + a + ")";
+    }
+
+    /** {image, colour (Integer), blend (Integer)} of its first aspect, or null (client: the label's small icon). */
+    public static Object[] icon(ItemStack s) {
+        if (!TC || s == null || s.getItem() == null) return null;
+        try {
+            return Tc.icon(s);
+        } catch (Throwable e) {
+            return null;
+        }
+    }
+
+    /** Only loaded with Thaumcraft. */
+    private static final class Tc {
+
+        static thaumcraft.api.aspects.Aspect[] of(ItemStack s) {
+            if (!(s.getItem() instanceof thaumcraft.api.aspects.IEssentiaContainerItem)) return null;
+            thaumcraft.api.aspects.AspectList l = ((thaumcraft.api.aspects.IEssentiaContainerItem) s.getItem()).getAspects(s);
+            if (l == null || l.size() == 0) return null;
+            thaumcraft.api.aspects.Aspect[] a = l.getAspects();
+            return a == null || a.length == 0 || a[0] == null ? null : a;
+        }
+
+        static String aspects(ItemStack s) {
+            thaumcraft.api.aspects.Aspect[] a = of(s);
+            if (a == null) return null;
+            StringBuilder b = new StringBuilder();
+            for (thaumcraft.api.aspects.Aspect x : a) {
+                if (x == null) continue;
+                if (b.length() > 0) b.append(", ");
+                b.append(x.getName());
+            }
+            return b.length() == 0 ? null : b.toString();
+        }
+
+        static Object[] icon(ItemStack s) {
+            thaumcraft.api.aspects.Aspect[] a = of(s);
+            if (a == null) return null;
+            ResourceLocation img = a[0].getImage();
+            return img == null ? null : new Object[] { img, a[0].getColor(), a[0].getBlend() };
+        }
+    }
+}

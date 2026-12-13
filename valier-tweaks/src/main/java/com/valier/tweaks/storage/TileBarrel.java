@@ -58,6 +58,13 @@ public class TileBarrel extends TileEntity
     /** The label's text and the count it was made for (client only). */
     public String label;
     public long labelFor = -1;
+    /**
+     * 2.5.1, client only: for an item holding Thaumcraft aspects, its name with them ({@link Essence}) and its first
+     * aspect's {image, colour, blend}; made once per item sent, not per frame. {@code nameFor} is the item they were made for.
+     */
+    public ItemStack nameFor;
+    public String essenceName;
+    public Object[] essenceIcon;
 
     public TileBarrel() {
         own.onChange = this::ownChanged;

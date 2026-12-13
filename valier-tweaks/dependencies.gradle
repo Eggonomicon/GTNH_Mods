@@ -39,3 +39,11 @@ dependencies {
         "${gtnh}/mods/rwg2-2.0.9.jar",
         "${gtnh}/mods/BetterQuesting-3.8.94-GTNH.jar"))
 }
+
+// -PvalierDevClient=essence (2.5.1): the dev client runs with Thaumcraft (and the Baubles it needs), deobfuscated.
+if (project.findProperty("valierDevClient") == "essence") {
+    dependencies {
+        runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/Thaumcraft-1.7.10-4.2.3.5.jar")))
+        runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/BaublesExpanded-2.2.29-GTNH.jar")))
+    }
+}

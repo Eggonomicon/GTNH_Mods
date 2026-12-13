@@ -6,6 +6,17 @@ Gameplay additions for the Valier server. **Since 2.0.0 it is needed on the serv
 The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar
 (the same jar, named `valiertweaks.jar`; keep only one Valier Tweaks jar in `mods`).
 
+## 2.5.1: Essence barrels show their aspect (2.5.0 players can still join; update to see it)
+
+- A barrel holding Thaumcraft **Ethereal Essence, Crystallized Essence** or any other item that holds aspects now shows
+  its name with the aspect at the top of its front, e.g. "Ethereal Essence (Ignis)", and the aspect's icon, small, on
+  the item's upper left. Other items' labels are unchanged.
+- The barrel's menu, its WAILA lines and the Barrel Controller's "Holds most of" tips name the aspect too.
+- Cost: the name and icon are worked out once per label update (at most every 10 ticks, only when its item changes),
+  not per frame. Nothing changes on the server; without Thaumcraft nothing changes at all.
+- Dev client: `gradlew runClient -PvalierDevClient=essence` (DevEssence) runs with Thaumcraft and Baubles and shoots
+  essence barrels in three looks and a barrel's menu.
+
 ## 2.5.0: Filter lists in pages, 54 entries each (every player needs 2.5.0)
 
 Every filter list now holds **54 entries in three pages of 18**: a pipe face's Allow, Deny and Void lists (and the In

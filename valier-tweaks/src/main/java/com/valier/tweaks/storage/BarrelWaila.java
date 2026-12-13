@@ -42,14 +42,14 @@ public final class BarrelWaila implements IWailaDataProvider {
         ItemStack item = t.shownItem;
         if (t.tier == BarrelTier.CREATIVE) {
             out.add(item == null ? grey + "Empty: right-click it with an item" : white + "Endless " + EnumChatFormatting.AQUA
-                + item.getDisplayName());
+                + Essence.name(item));
             out.add(grey + "Tier: " + EnumChatFormatting.LIGHT_PURPLE + "Creative" + grey + (t.shownVoid ? " (destroys its item put in)"
                 : " (takes nothing in)"));
             return out;
         }
         if (item == null) out.add(grey + "Empty");
         else out.add(white + String.format("%,d", t.shownCount) + grey + " of " + white + String.format("%,d", t.shownCapacity) + " "
-            + EnumChatFormatting.AQUA + item.getDisplayName());
+            + EnumChatFormatting.AQUA + Essence.name(item));
         int per = item == null ? 64 : Math.max(1, item.getMaxStackSize());
         long stacks = t.shownCapacity > 0 ? t.shownCapacity / per : BarrelTier.stacks(t.tier);
         String size = per > 1 && item != null && t.shownCount >= per

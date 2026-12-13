@@ -55,6 +55,18 @@ public class RenderBarrel extends TileEntitySpecialRenderer {
         OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, light % 65536, light / 65536f);
         // The item, flat, half a block wide (Sci-fi: a little more), a little above the middle.
         flat(mc, font, t.shownItem, 0, 0.1, itemSize);
+        // 2.5.1: an item holding Thaumcraft aspects: its aspect's icon on the item's upper left, its name over it.
+        if (t.nameFor != t.shownItem) {
+            t.nameFor = t.shownItem;
+            t.essenceName = com.valier.tweaks.storage.Essence.aspects(t.shownItem) == null ? null
+                : com.valier.tweaks.storage.Essence.name(t.shownItem);
+            t.essenceIcon = t.essenceName == null ? null : com.valier.tweaks.storage.Essence.icon(t.shownItem);
+        }
+        if (t.essenceIcon != null) {
+            float h = itemSize / 2;
+            aspect(mc, t.essenceIcon, -h + itemSize * 0.12, 0.1 + h - itemSize * 0.12, itemSize * 0.42);
+        }
+        if (t.essenceName != null) name(font, t.essenceName, big ? 0.455 : 0.425, big);
         // 2.4.4: small marks in the bottom corners, beside the count: locked (left), voiding (right). Only these barrels.
         if (t.shownLocked) flat(mc, font, LOCK_MARK, -0.30, markY, 0.13F);
         if (t.shownVoid) flat(mc, font, VOID_MARK, 0.30, markY, 0.13F);
@@ -85,6 +97,51 @@ public class RenderBarrel extends TileEntitySpecialRenderer {
         items.renderItemAndEffectIntoGUI(font, mc.getTextureManager(), stack, 0, 0);
         RenderHelper.disableStandardItemLighting();
         GL11.glDisable(GL12.GL_RESCALE_NORMAL);
+        GL11.glPopMatrix();
+    }
+
+    /** A line of text centred at the top of the label (its top at y), shrunk to fit the face. */
+    private static void name(FontRenderer font, String text, double y, boolean shadow) {
+        int w = Math.max(1, font.getStringWidth(text));
+        float ts = Math.min(0.0075F, 0.82F / w);
+        GL11.glPushMatrix();
+        GL11.glTranslated(0, y, 0.002);
+        GL11.glScalef(ts, -ts, ts);
+        GL11.glDisable(GL11.GL_LIGHTING);
+        GL11.glDepthMask(false);
+        if (shadow) font.drawStringWithShadow(text, -w / 2, 0, 0xFFFFFF);
+        else font.drawString(text, -w / 2, 0, 0xFFFFFF);
+        GL11.glDepthMask(true);
+        GL11.glEnable(GL11.GL_LIGHTING);
+        GL11.glColor4f(1, 1, 1, 1);
+        GL11.glPopMatrix();
+    }
+
+    /** A Thaumcraft aspect's icon ({image, colour, blend}), size wide, centred at (x, y), in front of the item. */
+    private static void aspect(Minecraft mc, Object[] icon, double x, double y, double size) {
+        int c = (Integer) icon[1], blend = (Integer) icon[2];
+        mc.getTextureManager()
+            .bindTexture((net.minecraft.util.ResourceLocation) icon[0]);
+        GL11.glPushMatrix();
+        GL11.glTranslated(x, y, 0.002);
+        GL11.glDisable(GL11.GL_LIGHTING);
+        GL11.glEnable(GL11.GL_BLEND);
+        GL11.glBlendFunc(GL11.GL_SRC_ALPHA, blend == 1 ? GL11.GL_ONE : GL11.GL_ONE_MINUS_SRC_ALPHA);
+        GL11.glDepthMask(false);
+        GL11.glColor4f((c >> 16 & 255) / 255F, (c >> 8 & 255) / 255F, (c & 255) / 255F, 1F);
+        double h = size / 2;
+        net.minecraft.client.renderer.Tessellator q = net.minecraft.client.renderer.Tessellator.instance;
+        q.startDrawingQuads();
+        q.addVertexWithUV(-h, -h, 0, 0, 1);
+        q.addVertexWithUV(h, -h, 0, 1, 1);
+        q.addVertexWithUV(h, h, 0, 1, 0);
+        q.addVertexWithUV(-h, h, 0, 0, 0);
+        q.draw();
+        GL11.glDepthMask(true);
+        GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+        GL11.glDisable(GL11.GL_BLEND);
+        GL11.glEnable(GL11.GL_LIGHTING);
+        GL11.glColor4f(1, 1, 1, 1);
         GL11.glPopMatrix();
     }
 

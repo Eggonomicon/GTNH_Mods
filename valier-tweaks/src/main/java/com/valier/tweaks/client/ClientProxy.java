@@ -32,6 +32,7 @@ public class ClientProxy extends CommonProxy {
         if (DevClient.ENABLED) DevClient.register();
         else if (DevClient.JOIN) DevClient.registerJoin();
         else if (DevSkins.ENABLED) DevSkins.register(); // 2.4.4: -PvalierDevClient=skins
+        else if (DevEssence.ENABLED) DevEssence.register(); // 2.5.1: -PvalierDevClient=essence (Thaumcraft)
         if (cpw.mods.fml.common.Loader.isModLoaded("NotEnoughItems")) NeiPipes.register(); // drag items into pipe filters
     }
 
