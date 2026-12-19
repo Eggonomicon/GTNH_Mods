@@ -53,6 +53,8 @@ public class PipeNetworks {
 
     // Numbers for /valiertweaks pipes.
     static long runs, moves, moved, nanos, overBudget;
+    /** 2.8.0: essentia Thaumcraft blocks (the Thaumatorium, TC tubes, the infusion matrix) took through Essentia Tubes. */
+    static long tcPulled;
 
     private PipeNetworks(World world) {
         this.world = world;
@@ -346,7 +348,7 @@ public class PipeNetworks {
         if (!world.blockExists(f.tx, f.ty, f.tz)) return -1;
         if (!f.powered()) return 0;
         runs++;
-        int n = f.net.kind == PipeKind.ITEM ? ItemMover.work(f) : FluidMover.work(f);
+        int n = f.net.kind == PipeKind.ITEM ? ItemMover.work(f) : f.net.kind == PipeKind.ESSENTIA ? EssentiaMover.work(f) : FluidMover.work(f);
         if (n > 0) {
             moves++;
             moved += n;
@@ -418,7 +420,7 @@ public class PipeNetworks {
         out.add(nets + " pipe networks (" + big + " too big), " + faces + " faces touching blocks, " + active
             + " Extract/Request (" + asleep + " waiting for something to do)");
         out.add(runs + " face turns so far, " + moves + " moved something (" + moved + " items or mB); " + overBudget
-            + " ticks hit the time budget");
+            + " ticks hit the time budget; " + tcPulled + " essentia drawn by Thaumcraft blocks through tubes");
         out.add(String.format("%.1f ms in all on pipes since start", nanos / 1e6));
         return out;
     }
@@ -431,6 +433,6 @@ public class PipeNetworks {
     }
 
     public static void resetStats() {
-        runs = moves = moved = nanos = overBudget = 0;
+        runs = moves = moved = nanos = overBudget = tcPulled = 0;
     }
 }

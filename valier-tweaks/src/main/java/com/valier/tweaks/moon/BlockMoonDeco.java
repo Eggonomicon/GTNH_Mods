@@ -50,6 +50,10 @@ public class BlockMoonDeco extends Block implements IGrowable {
         this.kind = kind;
         setBlockName(ValierTweaks.MODID + "." + NAMES[kind]);
         setBlockTextureName(ValierTweaks.MODID + ":moon/" + NAMES[kind]);
+        // 2.8.0 fix: Block's constructor sets light opacity and "opaque" from isOpaqueCube() before kind is set, so every
+        // kind counted as a solid cube: plants and glass blocked the light (unlit ferns and reeds drew black).
+        opaque = isOpaqueCube();
+        setLightOpacity(isOpaqueCube() ? 255 : 0);
         switch (kind) {
             case MARE:
                 setHardness(0.5F).setStepSound(soundTypeGravel);
@@ -96,6 +100,31 @@ public class BlockMoonDeco extends Block implements IGrowable {
                 setHardness(0F).setStepSound(soundTypeGrass);
                 setBlockBounds(0.1F, 0F, 0.1F, 0.9F, kind == REEDS ? 1F : 0.8F, 0.9F);
         }
+    }
+
+    /** 2.8.0: grass (1) or foliage (2) takes the biome's tint; 0: its own colours. */
+    private int tint() {
+        switch (kind) {
+            case MOSS:
+            case GRASS:
+                return 1;
+            case LEAVES:
+            case FERN:
+            case FROST_FERN:
+            case REEDS:
+            case GLOWVINE:
+            case SAPLING:
+                return 2;
+            default:
+                return 0;
+        }
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public int colorMultiplier(IBlockAccess w, int x, int y, int z) {
+        int t = tint();
+        return t == 0 ? 0xFFFFFF : BiomeTints.at(w, x, z, t == 1);
     }
 
     public boolean plant() {

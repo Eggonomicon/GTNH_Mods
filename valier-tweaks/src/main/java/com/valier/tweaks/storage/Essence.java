@@ -24,6 +24,17 @@ public final class Essence {
         }
     }
 
+    /** 2.8.0: the tag of the first aspect it holds ("ignis"), or null: what an Essentia Tube list entry names. */
+    public static String tag(ItemStack s) {
+        if (!TC || s == null || s.getItem() == null) return null;
+        try {
+            thaumcraft.api.aspects.Aspect[] a = Tc.of(s);
+            return a == null ? null : a[0].getTag();
+        } catch (Throwable e) {
+            return null;
+        }
+    }
+
     /** Its name, with its aspects after it in brackets when it holds any. */
     public static String name(ItemStack s) {
         String a = aspects(s);

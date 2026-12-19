@@ -6,6 +6,35 @@ Gameplay additions for the Valier server. **Since 2.0.0 it is needed on the serv
 The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar
 (the same jar, named `valiertweaks.jar`; keep only one Valier Tweaks jar in `mods`).
 
+## 2.8.0: Essentia Tubes, the Aspect Prism, Moon trades and Moon colours (every player needs 2.8.0: new blocks and an item)
+
+- **Valier Essentia Tubes** move Thaumcraft essentia the way Valier pipes move items and fluids: instantly, by aspect,
+  with the same menus, face modes (Provide, Push, Pull, Push/Pull, Request, Off), priorities, spread, Allow/Deny/Void
+  lists and tags. Seven tiers as the pipes (Basic 8, Advanced 32, Elite 64, Superior 160, Ultimate 320, Wireless 64,
+  Creative 4096 essentia a transfer); config `pipes/pipeEssentia`.
+- **They join Thaumcraft's blocks:** jars (a labelled jar only takes its label's aspect; a void jar takes all), alembics,
+  the centrifuge (in below, out above), the Thaumatorium, essentia mirrors and reservoirs, TC tubes and buffers at the
+  edge, and addon blocks that hold essentia. Never the infusion matrix itself: it draws from them.
+- **Thaumcraft can draw from them.** The Thaumatorium, TC tubes and the infusion matrix (and anything else using TC's
+  essentia sources) take what the tube network's Provide faces offer.
+- **Lists name aspects** with anything that holds one: a phial, a crystal, a filled jar. A
+  Request face keeps 64 of each aspect it names unless an amount is set.
+- **Wireless tubes** link by tag across dimensions for your team, as Wireless pipes do. The **Pipe Configurator**
+  copies and pastes tube faces too (modes, priority, lists, tag); tube settings only paste onto tubes.
+- Recipes: Basic is thaumium plates around a Thaumcraft essentia tube with glass panes; the next tiers take LV to EV
+  pumps; Wireless an Elite tube, an ender pearl, an MV emitter and an MV sensor. Assembler versions as for pipes.
+- **Alien villagers on the Moon trade.** Right-click one for the vanilla trade menu. Each is an **Outfitter** (oxygen
+  masks, gear and tanks, tier-1 thermal padding, parachutes, sensor glasses, frequency modules, fuel canisters), a
+  **Prospector** (moon rock, turf and dirt, cheese, sapphire, Moon ores as crushed ore and dust, helium-3 cells) or a
+  **Gardener** (Silverwood, glowcap, starbloom, moss, ferns, glow vines, starglass, impact glass). They take raw meteoric
+  iron or meteoric iron ingots. No schematics and nothing above the Moon's tier. Offers lock after 7 trades and unlock
+  when the villager's last offer is traded, as vanilla's do. The lists and prices are in config (`moon/moonTrades`).
+- **Moon biome colours.** Each Moon biome tints our grass, moss, leaves and plants, and colours its water (silver-blue
+  Silverwood, violet Glowcap Jungle, gold-green Starbloom Meadows, ink-dark Mare Lakes, pale cyan Frost Hollows...),
+  blended across biome edges like vanilla. Client side.
+- **Aspect Prism** (admin and creative only, no recipe): holds 1 of every aspect in the pack (69 with the addons). Smelt
+  it in an empty Alchemical Furnace for 1 essentia of each, or scan it to learn them all.
+
 ## 2.7.0: Space infusions (every player needs 2.7.0: new research)
 
 - Three Thaumic Horizons self-infusions, made in its Vat, protect a player on planets **alongside** suits (masks, tanks,

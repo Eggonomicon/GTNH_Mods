@@ -145,7 +145,7 @@ public final class PipeHud implements IWailaDataProvider {
         if (c.hasKey("Item", 10)) {
             ItemStack s = ItemStack.loadItemStackFromNBT(c.getCompoundTag("Item"));
             if (s != null) try {
-                return s.getDisplayName();
+                return com.valier.tweaks.storage.Essence.name(s); // 2.8.0: an Essentia Tube's crystal says its aspect
             } catch (Throwable e) {
                 return "?";
             }

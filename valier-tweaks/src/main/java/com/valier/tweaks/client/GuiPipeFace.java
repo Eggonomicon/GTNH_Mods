@@ -125,7 +125,7 @@ public class GuiPipeFace extends ValierScreen {
     @Override
     List<String> listExplain(int list) {
         FaceMode m = cfg().mode;
-        String what = c.fluid() ? "fluids" : "items";
+        String what = c.fluid() ? "fluids" : c.essentia() ? "aspects (phials, crystals, jars)" : "items";
         List<String> out = new ArrayList<>();
         out.add(EnumChatFormatting.WHITE + FaceConfig.LIST_NAMES[list] + " list (" + cfg().list(list).entries() + ")");
         if (m == FaceMode.OFF) {
@@ -414,7 +414,7 @@ public class GuiPipeFace extends ValierScreen {
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
-        String title = PipeTier.NAMES[c.pipe.tier()] + (c.fluid() ? " Fluid" : " Item") + " Pipe";
+        String title = PipeTier.NAMES[c.pipe.tier()] + (c.fluid() ? " Fluid Pipe" : c.essentia() ? " Essentia Tube" : " Item Pipe");
         fontRendererObj.drawString(title, 8, 5, TEXT);
         String face = c.source() ? "Source (endless)" : SIDES[c.side] + " face";
         fontRendererObj.drawString(face, xSize - 8 - fontRendererObj.getStringWidth(face), 5, 0x707070);

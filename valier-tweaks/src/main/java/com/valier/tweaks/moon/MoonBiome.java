@@ -8,7 +8,7 @@ import net.minecraft.world.biome.BiomeGenBase;
  * there ({@link Life}, see {@link MoonFeatures}), and the same mob lists as Galacticraft's one Moon biome, so evolved
  * mobs spawn as before.
  */
-public final class MoonBiome extends BiomeGenBase {
+public final class MoonBiome extends BiomeGenBase implements BiomeTints.Tinted {
 
     /** Top block: alien grass, lunar moss, dark mare soil, or bare moon turf. */
     public enum Surface {
@@ -74,6 +74,36 @@ public final class MoonBiome extends BiomeGenBase {
             if (src != null) to.addAll(src);
         }
         this.temperature = from.temperature;
+    }
+
+    /** 2.8.0: grass and foliage tints (see {@link BiomeTints}); water colour in {@code waterColorMultiplier}. */
+    int grassTint = 0xFFFFFF, foliageTint = 0xFFFFFF;
+
+    MoonBiome colours(int grass, int foliage, int water) {
+        grassTint = grass;
+        foliageTint = foliage;
+        waterColorMultiplier = water;
+        return this;
+    }
+
+    @Override
+    public int grassTint() {
+        return grassTint;
+    }
+
+    @Override
+    public int foliageTint() {
+        return foliageTint;
+    }
+
+    @Override
+    public int getBiomeGrassColor(int x, int y, int z) {
+        return grassTint;
+    }
+
+    @Override
+    public int getBiomeFoliageColor(int x, int y, int z) {
+        return foliageTint;
     }
 
     @Override

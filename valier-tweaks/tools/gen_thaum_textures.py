@@ -34,7 +34,38 @@ def prism():
     return im
 
 
+def tube(tier):
+    """An Essentia Tube tier: our own fluid pipe's tier shell, its blue stripe turned into glowing essentia
+    (violet to magenta, with bright motes) and a thaumium-dark rim."""
+    src = Image.open(os.path.join(ROOT, 'blocks', 'fluid_pipe_%d.png' % tier)).convert('RGBA')
+    base = Image.open(os.path.join(ROOT, 'blocks', 'fluid_pipe_0.png')).convert('RGBA').load()  # the stripe's shape
+    im = src.copy()
+    px, sp = im.load(), src.load()
+    for y in range(16):
+        for x in range(16):
+            r, g, b, a = sp[x, y]
+            if a == 0: continue
+            br, bg, bb_, _ = base[x, y]
+            if bb_ > br + 40 and bb_ > bg + 10:                         # the stripe (where the Basic pipe's is)
+                b = bb_
+                t_ = (x + (y - 5) * 2) / 26.0
+                hue = 0.76 + 0.12 * t_                                  # violet to magenta
+                light = 0.42 + 0.30 * ((b - 150) / 105.0 if b > 150 else 0)
+                rr, gg, bb = colorsys.hls_to_rgb(hue % 1.0, min(0.85, light), 0.9)
+                px[x, y] = (int(rr * 255), int(gg * 255), int(bb * 255), 255)
+            elif x in (0, 15) or y in (0, 15):                          # the rim: thaumium-dark
+                px[x, y] = (int(r * 0.35 + 40), int(g * 0.25 + 20), int(b * 0.4 + 60), a)
+    for (x, y) in [(3, 7), (11, 8), (7, 6), (13, 6)]:                   # motes of essentia
+        if 5 <= y <= 10: px[x, y] = (255, 230, 255, 255)
+    return im
+
+
 if __name__ == '__main__':
+    for t_ in range(7):
+        tube(t_).save(os.path.join(ROOT, 'blocks', 'essentia_pipe_%d.png' % t_))
+    sheet = Image.new('RGBA', (7 * 136, 128), (20, 20, 28, 255))
+    for t_ in range(7): sheet.paste(tube(t_).resize((128, 128), Image.NEAREST), (t_ * 136, 0))
+    sheet.save(os.path.join('docs', 'essentia-tube-preview.png'))
     out = os.path.join(ROOT, 'items', 'aspect_prism.png')
     prism().save(out)
     prism().resize((128, 128), Image.NEAREST).save(os.path.join('docs', 'aspect-prism-preview.png'))

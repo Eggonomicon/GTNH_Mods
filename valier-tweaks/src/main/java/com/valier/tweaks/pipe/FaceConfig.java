@@ -146,6 +146,9 @@ public final class FaceConfig {
     /** What it holds back (see the class comment), handed on first next time; drops when the pipe breaks. */
     public final List<ItemStack> heldItems = new ArrayList<>();
     public FluidStack heldFluid;
+    /** 2.8.0, Essentia Tubes: essentia it holds back (an aspect tag and an amount), handed on first next time. */
+    public String heldAspect;
+    public int heldEssentia;
 
     /** Not saved: whose turn it is (round robin), and what it moved lately (WAILA). */
     int turn;
@@ -201,6 +204,19 @@ public final class FaceConfig {
         public int stockOf(FluidStack fluid) {
             return allow.stockOf(fluid);
         }
+
+        /** 2.8.0, essentia: an aspect tag, and the aspects the block holds. */
+        public boolean passesAspect(String a, java.util.Collection<String> own) {
+            return a != null && !deny.matchesAspect(a, own) && allow.allowsAspect(a, own);
+        }
+
+        public boolean voidsAspect(String a, java.util.Collection<String> own) {
+            return a != null && !deny.matchesAspect(a, own) && voids.matchesAspect(a, own);
+        }
+
+        public int stockOfAspect(String a) {
+            return allow.stockOfAspect(a);
+        }
     }
 
     // ---- items ------------------------------------------------------------------------------------------------------
@@ -237,6 +253,20 @@ public final class FaceConfig {
     /** mB of this fluid to keep in the tank (0: no amount), from the Allow list. */
     public int stockOf(FluidStack fluid) {
         return allow.stockOf(fluid);
+    }
+
+    // ---- essentia (2.8.0) ------------------------------------------------------------------------------------------
+
+    public boolean passesAspect(String a, java.util.Collection<String> own) {
+        return out.passesAspect(a, own);
+    }
+
+    public boolean voidsAspect(String a, java.util.Collection<String> own) {
+        return out.voidsAspect(a, own);
+    }
+
+    public int stockOfAspect(String a) {
+        return allow.stockOfAspect(a);
     }
 
     // ---- other ----------------------------------------------------------------------------------------------------
@@ -321,6 +351,10 @@ public final class FaceConfig {
         for (ItemStack s : heldItems) if (s != null) list.appendTag(s.writeToNBT(new NBTTagCompound()));
         if (list.tagCount() > 0) t.setTag("Held", list);
         if (heldFluid != null && heldFluid.amount > 0) t.setTag("HeldFluid", heldFluid.writeToNBT(new NBTTagCompound()));
+        if (heldAspect != null && heldEssentia > 0) {
+            t.setString("HeldAspect", heldAspect);
+            t.setInteger("HeldEssentia", heldEssentia);
+        }
         return t;
     }
 
@@ -359,6 +393,10 @@ public final class FaceConfig {
             if (s != null) f.heldItems.add(s);
         }
         f.heldFluid = t.hasKey("HeldFluid", 10) ? FluidStack.loadFluidStackFromNBT(t.getCompoundTag("HeldFluid")) : null;
+        if (t.hasKey("HeldAspect")) {
+            f.heldAspect = t.getString("HeldAspect");
+            f.heldEssentia = Math.max(0, t.getInteger("HeldEssentia"));
+        }
         return f;
     }
 
@@ -367,6 +405,8 @@ public final class FaceConfig {
         NBTTagCompound t = write();
         t.removeTag("Held");
         t.removeTag("HeldFluid");
+        t.removeTag("HeldAspect");
+        t.removeTag("HeldEssentia");
         return t;
     }
 

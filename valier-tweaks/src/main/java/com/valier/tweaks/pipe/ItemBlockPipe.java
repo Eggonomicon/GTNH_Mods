@@ -37,16 +37,20 @@ public class ItemBlockPipe extends ItemBlock {
         PipeKind kind = ((BlockPipe) field_150939_a).kind;
         int tier = PipeTier.clamp(stack.getItemDamage());
         String grey = EnumChatFormatting.GRAY.toString();
-        lines.add(grey + "Up to " + PipeTier.max(kind, tier) + (kind == PipeKind.FLUID ? " mB" : " items") + " every "
+        lines.add(grey + "Up to " + PipeTier.max(kind, tier) + (kind == PipeKind.FLUID ? " mB" : kind == PipeKind.ESSENTIA ? " essentia" : " items") + " every "
             + PipeTier.interval(tier) + " ticks per Extract/Request face");
         lines.add(grey + "Instant: nothing travels along the pipe");
+        if (kind == PipeKind.ESSENTIA) { // 2.8.0
+            lines.add(grey + "Joins jars (labelled and void too), alembics, the centrifuge, the Thaumatorium, TC tubes...");
+            lines.add(grey + "TC blocks and the infusion matrix can draw from it (its Provide faces)");
+        }
         if (PipeTier.wireless(tier)) {
             lines.add(grey + "Tagged faces link to your team's Wireless pipes with the same tag");
             lines.add(grey + "So do tagged faces on any pipe joined to it");
         }
         if (tier == PipeTier.CREATIVE) {
             String pink = EnumChatFormatting.LIGHT_PURPLE.toString();
-            lines.add(pink + "Makes endless " + (kind == PipeKind.FLUID ? "fluid" : "items") + ": right-click its centre");
+            lines.add(pink + "Makes endless " + (kind == PipeKind.FLUID ? "fluid" : kind == PipeKind.ESSENTIA ? "essentia" : "items") + ": right-click its centre");
             lines.add(pink + "Only ops and creative players can place, change or break it");
         }
         lines.add(grey + "Right-click where it touches a block: its menu");

@@ -138,6 +138,8 @@ public class ValierTweaks {
             .bus()
             .register(restock); // hotbar restock and refill, on player ticks
         MinecraftForge.EVENT_BUS.register(new com.valier.tweaks.grid.GridEvents()); // sneak + wrench on grid blocks
+        if (cpw.mods.fml.common.Loader.isModLoaded("GalacticraftCore"))
+            MinecraftForge.EVENT_BUS.register(new com.valier.tweaks.moon.AlienTrades.Events()); // 2.8.0: alien villagers trade
         com.valier.tweaks.grid.GridNets grid = new com.valier.tweaks.grid.GridNets();
         MinecraftForge.EVENT_BUS.register(grid); // the overworld unloading
         FMLCommonHandler.instance()

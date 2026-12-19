@@ -31,6 +31,8 @@ side. The one exception is the Sci-fi barrel skin (2.4.4, below): Codex drew it,
 | `blocks/xp_crafter_bottom.png` | Plain bevelled casing with corner rivets |
 | `blocks/item_pipe_0..6.png` | Banded pipe metal in each tier's colour (bronze, steel, blue aluminium, ender violet, emerald, crimson; creative in diagonal pink, cyan and gold bands) with a dark middle seam |
 | `blocks/fluid_pipe_0..6.png` | The same metals with a glass stripe showing water |
+| `blocks/essentia_pipe_0..6.png` (2.8.0) | Our own fluid pipe tiers redrawn by `tools/gen_thaum_textures.py`: the stripe glowing violet to magenta with pale motes, the rim darkened like thaumium |
+| `items/aspect_prism.png` (2.8.0) | A faceted gem in rainbow bands with a white glint, drawn by `tools/gen_thaum_textures.py` |
 | `items/pipe_configurator.png` | A wooden clipboard with a steel clip; on its paper, a short blue pipe and two lines of notes |
 | `blocks/pipe_plate.png` | A light grey bevelled plate with a dark centre, tinted at run time by the face's mode |
 | `blocks/barrel_side_7.png`, `barrel_front_7.png`, `barrel_top_7.png` (2.3.1) | The Creative barrel: the same staves, rim and lid, with the metal in the diagonal magenta, cyan and gold bands of the Creative Satchel and Flask |

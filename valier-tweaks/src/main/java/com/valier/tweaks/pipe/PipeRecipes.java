@@ -17,7 +17,8 @@ import gregtech.api.enums.ItemList;
  * Pipe recipes (registered on both sides, so NEI shows them):
  *
  * <pre>
- * Basic (8):    bronze plates around a hopper (items) or bucket (fluid), glass panes left and right
+ * Basic (8):    bronze plates around a hopper (items) or bucket (fluid), glass panes left and right; Essentia Tubes
+ *               (2.8.0): thaumium plates around a Thaumcraft essentia tube; their next tiers take the pumps
  * Advanced (8): 8 Basic around an LV conveyor (items) or LV pump (fluid)
  * Elite (8):    8 Advanced around an MV conveyor or MV pump
  * Superior (8): 8 Elite around an HV conveyor or HV pump
@@ -40,14 +41,17 @@ public final class PipeRecipes {
     public static void register() {
         boolean gt = Loader.isModLoaded("gregtech");
         for (PipeKind kind : PipeKind.values()) {
-            BlockPipe block = kind == PipeKind.ITEM ? ModBlocks.itemPipe : ModBlocks.fluidPipe;
-            Object core = kind == PipeKind.ITEM ? new ItemStack(Blocks.hopper) : new ItemStack(Items.bucket);
+            BlockPipe block = kind == PipeKind.ITEM ? ModBlocks.itemPipe : kind == PipeKind.FLUID ? ModBlocks.fluidPipe : ModBlocks.essentiaPipe;
+            ItemStack tcTube = kind == PipeKind.ESSENTIA ? GameRegistry.findItemStack("Thaumcraft", "blockTube", 1) : null;
+            if (kind == PipeKind.ESSENTIA && tcTube == null) continue; // 2.8.0: Essentia Tubes need Thaumcraft's tube
+            Object core = kind == PipeKind.ITEM ? new ItemStack(Blocks.hopper) : kind == PipeKind.FLUID ? new ItemStack(Items.bucket) : tcTube;
+            String plate = kind == PipeKind.ESSENTIA ? "plateThaumium" : "plateBronze";
             Object lv = gt ? (kind == PipeKind.ITEM ? Gt.conveyorLV() : Gt.pumpLV()) : core;
             Object mv = gt ? (kind == PipeKind.ITEM ? Gt.conveyorMV() : Gt.pumpMV()) : core;
             Object hv = gt ? (kind == PipeKind.ITEM ? Gt.conveyorHV() : Gt.pumpHV()) : core;
             Object ev = gt ? (kind == PipeKind.ITEM ? Gt.conveyorEV() : Gt.pumpEV()) : core;
             GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(block, 8, PipeTier.BASIC), "PPP", "GCG", "PPP", 'P',
-                gt ? "plateBronze" : "ingotIron", 'G', "paneGlass", 'C', core));
+                gt ? plate : "ingotIron", 'G', "paneGlass", 'C', core));
             GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(block, 8, PipeTier.ADVANCED), "BBB", "BCB", "BBB", 'B',
                 new ItemStack(block, 1, PipeTier.BASIC), 'C', lv));
             GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(block, 8, PipeTier.ELITE), "BBB", "BCB", "BBB", 'B',
@@ -60,7 +64,7 @@ public final class PipeRecipes {
                 new ItemStack(block, 1, PipeTier.ELITE), new ItemStack(Items.ender_pearl), gt ? Gt.emitterMV() : Items.ender_eye,
                 gt ? Gt.sensorMV() : Items.ender_eye));
             if (!gt) continue;
-            ValierRecipes.assembler(new ItemStack(block, 8, PipeTier.BASIC), 5, ValierRecipes.STEAM, ValierRecipes.ore("plateBronze", 3),
+            ValierRecipes.assembler(new ItemStack(block, 8, PipeTier.BASIC), 5, kind == PipeKind.ESSENTIA ? ValierRecipes.LV : ValierRecipes.STEAM, ValierRecipes.ore(plate, 3),
                 ValierRecipes.ore("paneGlass", 1), core);
             ValierRecipes.assembler(new ItemStack(block, 8, PipeTier.ADVANCED), 10, ValierRecipes.LV,
                 new ItemStack(block, 6, PipeTier.BASIC), lv);

@@ -312,6 +312,83 @@ public final class FilterList {
         return filled == 0 ? java.util.Collections.<Fluid>emptyList() : fluids().list;
     }
 
+    // ---- aspects (2.8.0, Essentia Tubes) -----------------------------------------------------------------------------
+
+    /** Whether the list names this aspect: an entry holding it, or (EXISTING) the block already holds it. */
+    public boolean matchesAspect(String aspect, java.util.Collection<String> own) {
+        if (aspect == null) return false;
+        if (kind == FaceConfig.Kind.EXISTING) return own != null && own.contains(aspect);
+        return filled > 0 && aspects().first.containsKey(aspect);
+    }
+
+    /** As {@link #matchesAspect}, but a list naming no aspect lets all through. */
+    public boolean allowsAspect(String aspect, java.util.Collection<String> own) {
+        if (aspect == null) return false;
+        if (kind != FaceConfig.Kind.EXISTING && !namesAspects()) return true;
+        return matchesAspect(aspect, own);
+    }
+
+    public boolean namesAspects() {
+        return filled > 0 && !aspects().first.isEmpty();
+    }
+
+    /** Essentia of this aspect to keep in the block (0: no amount): the first entry naming it. */
+    public int stockOfAspect(String aspect) {
+        if (aspect == null || filled == 0) return 0;
+        Integer i = aspects().first.get(aspect);
+        return i == null ? 0 : count(i);
+    }
+
+    /** A Request face: essentia of this aspect to keep (the most its entries ask; 64 when not set), 0: not named. */
+    public int requestOfAspect(String aspect) {
+        if (aspect == null || filled == 0) return 0;
+        Integer k = aspects().keep.get(aspect);
+        return k == null ? 0 : k;
+    }
+
+    /** The aspect tag entry i names, or null. */
+    public String aspectAt(int i) {
+        if (filled == 0) return null;
+        String[] at = aspects().at;
+        return i >= 0 && i < at.length ? at[i] : null;
+    }
+
+    /** The aspects its entries name, each once, in order. */
+    public List<String> aspectList() {
+        return filled == 0 ? java.util.Collections.<String>emptyList() : aspects().list;
+    }
+
+    private AspectIndex aspects() {
+        Index x = index();
+        AspectIndex a = x.aspects;
+        if (a == null) x.aspects = a = new AspectIndex(this);
+        return a;
+    }
+
+    /** What the entries name as aspects (phials, crystals, jars...), looked up once per change. */
+    static final class AspectIndex {
+
+        final String[] at;
+        final java.util.HashMap<String, Integer> first = new java.util.HashMap<>(), keep = new java.util.HashMap<>();
+        final List<String> list = new ArrayList<>();
+
+        AspectIndex(FilterList l) {
+            at = new String[l.filter.length];
+            for (int i = 0; i < l.filter.length; i++) {
+                String a = com.valier.tweaks.storage.Essence.tag(l.filter[i]);
+                if (a == null) continue;
+                at[i] = a;
+                if (!first.containsKey(a)) {
+                    first.put(a, i);
+                    list.add(a);
+                }
+                int k = l.count(i) > 0 ? l.count(i) : 64;
+                Integer was = keep.get(a);
+                keep.put(a, was == null ? k : Math.max(was, k));
+            }
+        }
+    }
+
     // ---- the index --------------------------------------------------------------------------------------------------
 
     private Index index() {
@@ -352,6 +429,7 @@ public final class FilterList {
         /** Mod to its first entry (mod lists). */
         java.util.HashMap<String, Integer> mods;
         volatile FluidIndex fluids;
+        volatile AspectIndex aspects; // 2.8.0
 
         Index(FilterList l) {
             version = l.version;

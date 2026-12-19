@@ -62,6 +62,11 @@ public class ContainerPipeFace extends Container implements ValierMenu {
         return pipe.kind() == PipeKind.FLUID;
     }
 
+    /** 2.8.0: an Essentia Tube's face (amounts are essentia; entries name aspects). */
+    public boolean essentia() {
+        return pipe.kind() == PipeKind.ESSENTIA;
+    }
+
     /** The list the filter slots show. */
     public FilterList fl() {
         return cfg.list(list);
@@ -285,7 +290,12 @@ public class ContainerPipeFace extends Container implements ValierMenu {
         List<ItemStack> found = new ArrayList<>();
         ForgeDirection d = ForgeDirection.getOrientation(side);
         int x = pipe.xCoord + d.offsetX, y = pipe.yCoord + d.offsetY, z = pipe.zCoord + d.offsetZ;
-        if (fluid()) {
+        if (essentia()) { // 2.8.0: a crystal of each aspect the block holds
+            if (EssentiaMover.TC) {
+                EssentiaMover.Tank t = EssentiaMover.tank(pipe.getWorldObj(), x, y, z, d.getOpposite());
+                if (t != null) for (String a : t.contents().keySet()) if (found.size() < room) found.add(EssentiaMover.sample(a).copy());
+            }
+        } else if (fluid()) {
             net.minecraftforge.fluids.IFluidHandler t = FluidMover.tank(pipe.getWorldObj(), x, y, z);
             if (t != null) for (FluidStack f : FluidMover.contents(t, d.getOpposite())) {
                 ItemStack filled = net.minecraftforge.fluids.FluidContainerRegistry.fillFluidContainer(f.copy(),

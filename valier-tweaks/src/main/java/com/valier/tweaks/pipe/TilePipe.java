@@ -26,8 +26,11 @@ import cpw.mods.fml.common.Optional;
  * Players' computers get one number per pipe: its joins and the face modes ({@link #renderState}), all the renderer
  * reads.
  */
-@Optional.Interface(iface = "cofh.api.transport.IItemDuct", modid = "CoFHAPI|transport")
-public class TilePipe extends TileEntity implements cofh.api.transport.IItemDuct {
+@Optional.InterfaceList({ @Optional.Interface(iface = "cofh.api.transport.IItemDuct", modid = "CoFHAPI|transport"),
+    @Optional.Interface(iface = "thaumcraft.api.aspects.IEssentiaTransport", modid = "Thaumcraft"),
+    @Optional.Interface(iface = "thaumcraft.api.aspects.IAspectSource", modid = "Thaumcraft") })
+public class TilePipe extends TileEntity
+    implements cofh.api.transport.IItemDuct, thaumcraft.api.aspects.IEssentiaTransport, thaumcraft.api.aspects.IAspectSource {
 
     /** Sides shut with a wrench (bit per ForgeDirection ordinal). */
     int blocked;
@@ -40,6 +43,10 @@ public class TilePipe extends TileEntity implements cofh.api.transport.IItemDuct
     public static final int SOURCE = 6;
     UUID owner;
     String ownerName = "";
+    /** 2.8.0, Essentia Tubes: what its network offers Thaumcraft through it, worked out at most once a tick. */
+    long offerTick = -1;
+    int offerSide;
+    Object offer;
     /** Players' computers: {@link #conn} plus three bits per side for the face modes, from bit 12. */
     public volatile int renderState;
 
@@ -119,6 +126,147 @@ public class TilePipe extends TileEntity implements cofh.api.transport.IItemDuct
         return PipeNetworks.pushInto(worldObj, xCoord, yCoord, zCoord, from.ordinal(), item);
     }
 
+    // ---- 2.8.0: Thaumcraft blocks pulling from an Essentia Tube ------------------------------------------------------
+
+    private boolean essentia() {
+        return kind() == PipeKind.ESSENTIA && worldObj != null && !worldObj.isRemote;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public boolean isConnectable(ForgeDirection face) {
+        return kind() == PipeKind.ESSENTIA && face != null && face != ForgeDirection.UNKNOWN && blockOn(face.ordinal())
+            && (faces[face.ordinal()] == null || faces[face.ordinal()].mode != FaceMode.OFF);
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public boolean canInputFrom(ForgeDirection face) {
+        return false; // essentia comes in through Pull faces, on their timer
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public boolean canOutputTo(ForgeDirection face) {
+        return essentia() && face != null && face != ForgeDirection.UNKNOWN && EssentiaMover.letsPull(this, face.ordinal());
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public void setSuction(thaumcraft.api.aspects.Aspect aspect, int amount) {}
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public thaumcraft.api.aspects.Aspect getSuctionType(ForgeDirection face) {
+        return null;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public int getSuctionAmount(ForgeDirection face) {
+        return 0;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public int takeEssentia(thaumcraft.api.aspects.Aspect aspect, int amount, ForgeDirection face) {
+        if (!essentia() || face == null || face == ForgeDirection.UNKNOWN) return 0;
+        return EssentiaMover.takeFor(this, face.ordinal(), aspect, amount);
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public int addEssentia(thaumcraft.api.aspects.Aspect aspect, int amount, ForgeDirection face) {
+        return 0;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public thaumcraft.api.aspects.Aspect getEssentiaType(ForgeDirection face) {
+        if (!essentia() || face == null || face == ForgeDirection.UNKNOWN) return null;
+        return EssentiaMover.typeFor(this, face.ordinal());
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public int getEssentiaAmount(ForgeDirection face) {
+        if (!essentia() || face == null || face == ForgeDirection.UNKNOWN) return 0;
+        return EssentiaMover.amountFor(this, face.ordinal());
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public int getMinimumSuction() {
+        return 0;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public boolean renderExtendedTube() {
+        return false;
+    }
+
+    // As an IAspectSource (the infusion matrix and other users of TC's EssentiaHandler): the network's Provide faces.
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public thaumcraft.api.aspects.AspectList getAspects() {
+        return essentia() ? EssentiaMover.offer(this, -1).copy() : new thaumcraft.api.aspects.AspectList();
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public void setAspects(thaumcraft.api.aspects.AspectList aspects) {}
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public boolean doesContainerAccept(thaumcraft.api.aspects.Aspect tag) {
+        return false;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public int addToContainer(thaumcraft.api.aspects.Aspect tag, int amount) {
+        return amount;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public boolean takeFromContainer(thaumcraft.api.aspects.Aspect tag, int amount) {
+        if (!essentia() || tag == null || amount <= 0 || EssentiaMover.offer(this, -1).getAmount(tag) < amount) return false;
+        return EssentiaMover.takeFor(this, -1, tag, amount) >= amount;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public boolean takeFromContainer(thaumcraft.api.aspects.AspectList ot) {
+        if (!essentia() || ot == null || !doesContainerContain(ot)) return false;
+        boolean all = true;
+        for (thaumcraft.api.aspects.Aspect a : ot.getAspects()) all &= EssentiaMover.takeFor(this, -1, a, ot.getAmount(a)) >= ot.getAmount(a);
+        return all;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public boolean doesContainerContainAmount(thaumcraft.api.aspects.Aspect tag, int amount) {
+        return essentia() && tag != null && EssentiaMover.offer(this, -1).getAmount(tag) >= amount;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public boolean doesContainerContain(thaumcraft.api.aspects.AspectList ot) {
+        if (!essentia() || ot == null) return false;
+        thaumcraft.api.aspects.AspectList have = EssentiaMover.offer(this, -1);
+        for (thaumcraft.api.aspects.Aspect a : ot.getAspects()) if (have.getAmount(a) < ot.getAmount(a)) return false;
+        return true;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public int containerContains(thaumcraft.api.aspects.Aspect tag) {
+        return essentia() && tag != null ? EssentiaMover.offer(this, -1).getAmount(tag) : 0;
+    }
+
     public UUID owner() {
         return owner;
     }
@@ -147,7 +295,8 @@ public class TilePipe extends TileEntity implements cofh.api.transport.IItemDuct
         }
         if (c != conn) {
             conn = c;
-            for (int s = 0; s < 6; s++) if (!blockOn(s) && faces[s] != null && faces[s].heldItems.isEmpty() && faces[s].heldFluid == null)
+            for (int s = 0; s < 6; s++) if (!blockOn(s) && faces[s] != null && faces[s].heldItems.isEmpty() && faces[s].heldFluid == null
+                && faces[s].heldEssentia <= 0)
                 faces[s] = null; // forget the settings of a side that no longer touches anything (unless it holds something)
             markDirty();
             worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
@@ -159,6 +308,7 @@ public class TilePipe extends TileEntity implements cofh.api.transport.IItemDuct
     public static boolean isTarget(PipeKind kind, TileEntity te, ForgeDirection from) {
         if (te == null || te.isInvalid() || te instanceof TilePipe) return false;
         if (kind == PipeKind.ITEM) return te instanceof IInventory && ((IInventory) te).getSizeInventory() > 0;
+        if (kind == PipeKind.ESSENTIA) return EssentiaMover.isTarget(te, from); // 2.8.0
         if (!(te instanceof IFluidHandler)) return false;
         try {
             FluidTankInfo[] info = ((IFluidHandler) te).getTankInfo(from);

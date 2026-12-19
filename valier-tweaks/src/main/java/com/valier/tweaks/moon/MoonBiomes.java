@@ -36,7 +36,9 @@ public final class MoonBiomes {
 
     /** At init: make the ten biomes, if Galacticraft is loaded and every ID is free. */
     public static void make() {
-        if (!Loader.isModLoaded("GalacticraftCore")) return;
+        boolean gc = Loader.isModLoaded("GalacticraftCore");
+        // 2.8.0: the dev client's biome-colour scene makes them without Galacticraft (only to show their colours)
+        if (!gc && !"biomes".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"))) return;
         int[] ids = TweaksConfig.moonBiomeIds;
         BiomeGenBase[] list = BiomeGenBase.getBiomeGenArray();
         List<String> taken = new ArrayList<>();
@@ -68,7 +70,18 @@ public final class MoonBiomes {
         peaks = new MoonBiome(ids[8], NAMES[8], 0xE0E0E0, 9, MoonBiome.Life.PEAKS, grass, 72, 10, 78, 0, 0, 0.5, 0.8, 1.0, 1.0, false);
         barren = new MoonBiome(ids[9], NAMES[9], 0xB8B8B8, 4, MoonBiome.Life.BARREN, turf, 64, 7, 0, 0, 0, 1.6, 0.7, 1.0, 1.0, false);
         all = new MoonBiome[] { forest, glowcap, meadows, crystal, lakes, mossCraters, rilleGardens, frost, peaks, barren };
-        Gc.link(all);
+        // 2.8.0: grass, foliage and water colours (client side; blended across edges, see BiomeTints)
+        forest.colours(0xD8E4FF, 0xE0E8FF, 0x90B8F0); // silver-blue Silverwood
+        glowcap.colours(0xF098FF, 0xE888FF, 0xB060E0); // violet
+        meadows.colours(0xFFF070, 0xFFE878, 0x60D090); // gold-green Starbloom Meadows
+        crystal.colours(0x98FFFF, 0x90F8FF, 0x40E0F0); // cyan
+        lakes.colours(0x8C9C9C, 0x90A8A0, 0x1A2440); // ink-dark Mare Lakes water
+        mossCraters.colours(0xA8FFD0, 0xA0F0C0, 0x40A080); // teal moss
+        rilleGardens.colours(0xFFFFFF, 0xF0FFF0, 0x3F76E4); // the art's own lush green
+        frost.colours(0xE8FAFF, 0xE0F8FF, 0xC0F0FF); // pale cyan Frost Hollows
+        peaks.colours(0xD0D8E8, 0xD0D8E8, 0x7090C0);
+        barren.colours(0xC8B898, 0xC8B890, 0x808070);
+        if (gc) Gc.link(all);
         BiomeDictionary.Type cold = BiomeDictionary.Type.COLD, magic = BiomeDictionary.Type.MAGICAL;
         BiomeDictionary.registerBiomeType(forest, cold, magic, BiomeDictionary.Type.FOREST, BiomeDictionary.Type.LUSH);
         BiomeDictionary.registerBiomeType(glowcap, cold, magic, BiomeDictionary.Type.MUSHROOM, BiomeDictionary.Type.JUNGLE, BiomeDictionary.Type.LUSH);

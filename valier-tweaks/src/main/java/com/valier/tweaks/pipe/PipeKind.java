@@ -4,7 +4,9 @@ package com.valier.tweaks.pipe;
 public enum PipeKind {
 
     ITEM("item"),
-    FLUID("fluid");
+    FLUID("fluid"),
+    /** 2.8.0: Essentia Tubes (Thaumcraft essentia, by aspect). */
+    ESSENTIA("essentia");
 
     public final String word;
 

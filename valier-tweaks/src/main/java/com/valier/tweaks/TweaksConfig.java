@@ -41,6 +41,7 @@ public final class TweaksConfig {
     public static boolean lootSpawnerSpawnEggs = false;
     public static int[] pipeItems = com.valier.tweaks.pipe.PipeTier.ITEMS.clone();
     public static int[] pipeFluids = com.valier.tweaks.pipe.PipeTier.FLUIDS.clone();
+    public static int[] pipeEssentia = com.valier.tweaks.pipe.PipeTier.ESSENTIA.clone(); // 2.8.0: Essentia Tubes
     public static int[] pipeTicks = com.valier.tweaks.pipe.PipeTier.TICKS.clone();
     public static int pipeMaxSleepTicks = 100;
     public static int pipeBudgetMicros = 2000;
@@ -76,6 +77,8 @@ public final class TweaksConfig {
     public static boolean worldEditRanks = true;
     public static boolean endlessWands = true;
     public static boolean moonBiomes = false;
+    public static boolean moonTradesOn = true; // 2.8.0: alien villagers trade
+    public static String[] moonTrades = com.valier.tweaks.moon.AlienTradeDefaults.LINES;
     public static int[] moonBiomeIds = { 145, 146, 147, 148, 150, 152, 153, 154, 159, 139 };
     public static int moonBiomeSize = 7;
     public static boolean spaceInfusions = true;
@@ -311,6 +314,8 @@ public final class TweaksConfig {
             + "moves per transfer, at most (a face's own amount can be lower)." + order), com.valier.tweaks.pipe.PipeTier.ITEMS);
         pipeFluids = tiers(c.get(cat, "pipeFluids", com.valier.tweaks.pipe.PipeTier.FLUIDS, "Fluid (mB) one Extract or "
             + "Request face moves per transfer, at most." + order), com.valier.tweaks.pipe.PipeTier.FLUIDS);
+        pipeEssentia = tiers(c.get(cat, "pipeEssentia", com.valier.tweaks.pipe.PipeTier.ESSENTIA, "2.8.0: essentia one Essentia "
+            + "Tube Extract or Request face moves per transfer, at most." + order), com.valier.tweaks.pipe.PipeTier.ESSENTIA);
         pipeTicks = tiers(c.get(cat, "pipeTicks", com.valier.tweaks.pipe.PipeTier.TICKS, "Ticks between an Extract or "
             + "Request face's transfers (20 = once a second)." + order), com.valier.tweaks.pipe.PipeTier.TICKS);
         pipeMaxSleepTicks = c.getInt("pipeMaxSleepTicks", cat, 100, 20, 1200, "A face that finds nothing to do waits twice as "
@@ -384,6 +389,13 @@ public final class TweaksConfig {
             + "server's (only F3's biome name uses them).").getIntList();
         moonBiomeSize = c.getInt("moonBiomeSize", cat, 7, 4, 10, "Biome size: each first cell is 4 x 2^size blocks across "
             + "(7: 512); neighbouring cells of the same biome join.");
+        moonTradesOn = c.getBoolean("moonTradesOn", cat, true, "2.8.0: Galacticraft's alien villagers trade: right-click one for "
+            + "the vanilla trade menu. Each is an Outfitter (space gear), Prospector (Moon resources) or Gardener (living-Moon "
+            + "flora), paid in raw meteoric iron or meteoric iron ingots. Server side.");
+        moonTrades = c.getStringList("moonTrades", cat, com.valier.tweaks.moon.AlienTradeDefaults.LINES, "What they sell: "
+            + "\"kind|item|count|price|currency\". kind: outfitter, prospector or gardener; item: modid:name, modid:name:meta or "
+            + "ore:oreDictName (its first item); price 1 to 128; currency raw (raw meteoric iron, the default) or ingot. Lines "
+            + "naming nothing in the pack are left out (the log lists them). No schematics or anything above the Moon's tier.");
         cat = "space";
         c.setCategoryComment(cat, "Space infusions (2.7.0): Thaumic Horizons self-infusions that protect on planets, alongside suits.");
         spaceInfusions = c.getBoolean("spaceInfusions", cat, true, "Self: Void Lungs (breathe without air), Self: Thermal Hide (heat "

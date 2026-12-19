@@ -20,6 +20,8 @@ public final class PipeTier {
      */
     public static final int[] ITEMS = { 8, 32, 64, 64, 160, 320, 4096 };
     public static final int[] FLUIDS = { 1000, 4000, 16000, 16000, 40000, 160000, 1000000 };
+    /** 2.8.0: essentia one Essentia Tube transfer moves. */
+    public static final int[] ESSENTIA = { 8, 32, 64, 64, 160, 320, 4096 };
     public static final int[] TICKS = { 20, 10, 5, 5, 5, 5, 5 };
 
     private PipeTier() {}
@@ -48,8 +50,13 @@ public final class PipeTier {
         return Math.max(1, pick(TweaksConfig.pipeTicks, tier, TICKS));
     }
 
+    /** Essentia one Essentia Tube transfer may move. */
+    public static int maxEssentia(int tier) {
+        return pick(TweaksConfig.pipeEssentia, tier, ESSENTIA);
+    }
+
     public static int max(PipeKind kind, int tier) {
-        return kind == PipeKind.ITEM ? maxItems(tier) : maxFluid(tier);
+        return kind == PipeKind.ITEM ? maxItems(tier) : kind == PipeKind.ESSENTIA ? maxEssentia(tier) : maxFluid(tier);
     }
 
     private static int pick(int[] values, int tier, int[] defaults) {
