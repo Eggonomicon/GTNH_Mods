@@ -82,7 +82,7 @@ The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/release
     ticks but the sapling; evolved mobs spawn in every biome; the ground never below y 44; making and filling in the
     chunks 1.03x the old run's time.
   - Chunk generation, 1,024 chunks out of the world: Galacticraft 1,080 ms, Valier 873 ms (0.82x).
-- `tools/moon_prune.py`: offline, server stopped: records every chunk holding an oxygen machine into
+- `tools/moon_prune.py`: offline, server stopped: records every chunk holding an oxygen machine (and any `--merge x,z`) into
   `DIM28/valier-moon-merge/`, then drops the whole Moon (backup first), so it generates again with the biomes; dry run
   unless `--apply --backup <folder>`. On the next start Valier Tweaks puts the player-built parts of the recorded
   chunks back on the new terrain (`MoonMerge`: blocks, tile entities with their data, moon rock filled under the builds),

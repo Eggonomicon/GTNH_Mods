@@ -9,7 +9,8 @@ Run only with the server STOPPED, after a backup, with Python 3:
 Every chunk holding an oxygen machine is recorded whole into DIM28/valier-moon-merge/ (c.<x>.<z>.nbt). Then every
 Moon chunk is dropped: region files are moved to the backup. On its next start with moonBiomes=true, Valier Tweaks
 2.6.0 makes those chunks with the new terrain and puts their player-placed blocks, tile entities and entities back
-(MoonMerge), once, and writes DIM28/valier-moon-merge-report.txt. --keep x,z (repeatable) keeps a chunk whole
+(MoonMerge), once, and writes DIM28/valier-moon-merge-report.txt. --merge x,z (repeatable) records a chunk without an
+oxygen machine the same way (for a build that crosses into it). --keep x,z (repeatable) keeps a chunk whole
 instead. The Moon's village starts (data/MoonVillage.dat) and village records (data/villages.dat) go to the backup
 too: they hold the old ground heights and would rebuild villages at them. Copying the backup's DIM28 back over the
 world (and deleting valier-moon-merge) undoes it all.
@@ -125,6 +126,7 @@ def main():
     ap.add_argument('--world', required=True)
     ap.add_argument('--dim', default='DIM28')
     ap.add_argument('--keep', action='append', default=[], help='x,z: a chunk to keep whole (not regenerated)')
+    ap.add_argument('--merge', action='append', default=[], help='x,z: a chunk to record for the merge as well (repeatable)')
     ap.add_argument('--apply', action='store_true', help='change the world (default: dry run)')
     ap.add_argument('--backup', help='folder for everything changed or removed (needed with --apply)')
     a = ap.parse_args()
@@ -152,10 +154,15 @@ def main():
                 if tid in OXYGEN_IDS or 'oxygen' in tid.lower():
                     oxygen.setdefault((cx, cz), []).append((tid, t.get('x'), t.get('y'), t.get('z')))
     oxygen = {k: v for k, v in oxygen.items() if k not in keep}
+    for k in a.merge:
+        c = tuple(int(v) for v in k.split(','))
+        if c in keep: sys.exit('%d,%d is both --keep and --merge' % c)
+        if c not in payloads: sys.exit('--merge %d,%d: that chunk was never generated' % c)
+        oxygen.setdefault(c, [('asked for with --merge', '', '', '')])
     print('%s: %d region files, %d chunks' % (dim, len(files), total))
     for (cx, cz), ms in sorted(oxygen.items()):
-        print('  oxygen chunk %d,%d (blocks x %d..%d, z %d..%d): %s' % (cx, cz, cx * 16, cx * 16 + 15, cz * 16, cz * 16 + 15,
-              ', '.join('%s at %s %s %s' % m for m in ms)))
+        print('  merge chunk %d,%d (blocks x %d..%d, z %d..%d): %s' % (cx, cz, cx * 16, cx * 16 + 15, cz * 16, cz * 16 + 15,
+              ', '.join(m[0] if m[1] == '' else '%s at %s %s %s' % m for m in ms)))
         # builds that cross the chunk's edge: non-natural blocks in the 8 chunks round it, within 4 blocks of it
         for dx in (-1, 0, 1):
             for dz in (-1, 0, 1):
@@ -172,7 +179,7 @@ def main():
     for k in sorted(keep): print('  keep chunk %d,%d whole%s' % (k[0], k[1], '' if k in payloads else ' (not generated: nothing to keep)'))
     kept = {k for k in keep if k in payloads}
     extra = [os.path.join(dim, 'data', n) for n in ('MoonVillage.dat', 'villages.dat') if os.path.exists(os.path.join(dim, 'data', n))]
-    print('would record %d oxygen chunks for the merge, keep %d whole, drop %d; move %s' % (
+    print('would record %d chunks for the merge, keep %d whole, drop %d; move %s' % (
         len(oxygen), len(kept), total - len(kept), [os.path.basename(p) for p in extra]))
     if not oxygen: print('  NOTE: no oxygen machine found: nothing will be merged')
     if not a.apply:
@@ -223,7 +230,7 @@ def main():
     with open(os.path.join(a.backup, 'pruned.txt'), 'w') as f:
         for k, h in sorted(recorded.items()): f.write('recorded %d %d %s\n' % (k[0], k[1], h))
         for k, h in sorted(kept_hashes.items()): f.write('kept %d %d %s\n' % (k[0], k[1], h))
-    print('applied: %d oxygen chunks recorded in %s, %d chunks left (kept whole), %d wrong %s; backup in %s' % (
+    print('applied: %d chunks recorded in %s, %d chunks left (kept whole), %d wrong %s; backup in %s' % (
         len(recorded), merge_dir, left, len(bad), bad, a.backup))
     if bad or left != len(kept_hashes): sys.exit('CHECK FAILED')
 

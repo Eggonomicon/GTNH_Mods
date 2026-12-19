@@ -238,12 +238,18 @@ public final class MoonMerge {
             r.append("  build: blocks x ").append(bx + box.x0).append("..").append(bx + box.x1).append(", y ").append(box.y0).append("..")
                 .append(box.y1).append(", z ").append(bz + box.z0).append("..").append(bz + box.z1).append(" (").append(box.blocks)
                 .append(" player blocks)\n");
-            List<String> edges = new ArrayList<>();
-            if (box.x0 == 0) edges.add("west (chunk " + (cx - 1) + "," + cz + ")");
-            if (box.x1 == 15) edges.add("east (chunk " + (cx + 1) + "," + cz + ")");
-            if (box.z0 == 0) edges.add("north (chunk " + cx + "," + (cz - 1) + ")");
-            if (box.z1 == 15) edges.add("south (chunk " + cx + "," + (cz + 1) + ")");
-            if (!edges.isEmpty()) r.append("    NOTE: it reaches the chunk's ").append(String.join(", ", edges))
+            List<String> regenerated = new ArrayList<>(), merged = new ArrayList<>();
+            int[][] side = { { box.x0 == 0 ? -1 : 0, 0 }, { box.x1 == 15 ? 1 : 0, 0 }, { 0, box.z0 == 0 ? -1 : 0 }, { 0, box.z1 == 15 ? 1 : 0 } };
+            String[] names = { "west", "east", "north", "south" };
+            for (int s = 0; s < 4; s++) {
+                if (side[s][0] == 0 && side[s][1] == 0) continue;
+                int nx = cx + side[s][0], nz = cz + side[s][1];
+                String e = names[s] + " (chunk " + nx + "," + nz + ")";
+                if (new File(file.getParentFile(), "c." + nx + "." + nz + ".nbt").isFile()) merged.add(e);
+                else regenerated.add(e);
+            }
+            if (!merged.isEmpty()) r.append("    it reaches the chunk's ").append(String.join(", ", merged)).append(" edge; that chunk is merged too\n");
+            if (!regenerated.isEmpty()) r.append("    NOTE: it reaches the chunk's ").append(String.join(", ", regenerated))
                 .append(" edge; what is past the edge was regenerated, not merged\n");
         }
 
