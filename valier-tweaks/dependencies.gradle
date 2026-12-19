@@ -38,6 +38,9 @@ dependencies {
         // 2.3.7: real terrain for personal dimensions (only used when RWG2 is loaded too).
         "${gtnh}/mods/rwg2-2.0.9.jar",
         "${gtnh}/mods/BetterQuesting-3.8.94-GTNH.jar"))
+    // 2.6.0: Moon biomes extend Galacticraft's Moon generator (only used when Galacticraft is loaded). Deobfuscated,
+    // because its chunk provider extends Minecraft's and overrides its methods.
+    compileOnly(rfg.deobf(files("${gtnh}/mods/Galacticraft-3.4.39-GTNH.jar")))
 }
 
 // -PvalierDevClient=essence (2.5.1): the dev client runs with Thaumcraft (and the Baubles it needs), deobfuscated.

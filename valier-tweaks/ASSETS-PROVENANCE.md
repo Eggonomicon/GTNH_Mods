@@ -1,6 +1,6 @@
 # Where Valier Tweaks' art comes from
 
-Every texture in `src/main/resources/assets/valiertweaks/textures/` is drawn by `tools/gen_textures.py`, from code: no
+Every texture in `src/main/resources/assets/valiertweaks/textures/` is drawn by `tools/gen_textures.py` (the Moon blocks', 2.6.0, by `tools/gen_moon_textures.py`), from code: no
 image is used as input, and nothing is copied or traced from vanilla Minecraft, GregTech, EnderIO, Create or any other
 mod. Run `python tools/gen_textures.py --preview` to draw them again; `docs/textures-preview.png` shows them side by
 side. The one exception is the Sci-fi barrel skin (2.4.4, below): Codex drew it, also from code, and
@@ -8,6 +8,12 @@ side. The one exception is the Sci-fi barrel skin (2.4.4, below): Codex drew it,
 
 | Texture | What it is |
 |---|---|
+| `blocks/moon/mare_regolith.png` (2.6.0) | Dark charcoal regolith with soft mottling and small lit-edged pits: the Mare's top layer. Drawn by `tools/gen_moon_textures.py` (as every Moon texture below), from code |
+| `blocks/moon/mare_regolith_light.png` (2.6.0) | The same regolith in light grey: the underside of Lunar Moss |
+| `blocks/moon/lunar_moss_top.png`, `lunar_moss_side.png` (2.6.0) | Pale sage-teal moss clumps over grey regolith; the side is regolith with a ragged moss fringe along the top |
+| `blocks/moon/impact_glass.png` (2.6.0) | Dark green-black glass, partly see-through, with lighter flow lines, a few bubbles and a lit top-left edge |
+| `blocks/moon/starglass.png` (2.6.0) | Pale cyan see-through crystal in diagonal facets with white sparkles and a bright rim |
+| `blocks/moon/moonbloom.png` (2.6.0) | Three pale lavender mushroom caps on thin stalks with glowing white and mint spots, small buttons at the base, on a clear background |
 | `blocks/loot_spawner.png` | A dark steel cage frame with a gold inner frame, gold bar tips and corner rivets; open between the bars |
 | `blocks/xp_crafter_side.png` | Machine casing with a round gold-rimmed window onto glowing green liquid XP |
 | `blocks/xp_crafter_top.png` | Casing with a funnel grate, green glowing through its slots |

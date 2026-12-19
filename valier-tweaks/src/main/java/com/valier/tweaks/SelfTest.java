@@ -162,8 +162,8 @@ public final class SelfTest {
             && !"barrels".equals(step) && !"barrelperf".equals(step) && !"barrelcontroller".equals(step) && !"barrelskins".equals(step) && !"satchels".equals(step)
             && !"grid".equals(step) && !"gridperf".equals(step) && !"gridbalance".equals(step) && !"gtpipes".equals(step) && !"cost".equals(step) && !"pipebench".equals(step)
             && !"oplock".equals(step) && !"quests".equals(step) && !"wand".equals(step) && !"pdimreset".equals(step) && !"pdimterrain".equals(step) && !"spectate".equals(step)
-            && !"filterpages".equals(step) && !"filterperf".equals(step)) {
-            sender.addChatMessage(new ChatComponentText("Steps: trees, peaceful, boilers, lootspawner, xpcrafter, railboiler, mod, pipes, filterpages, pipeperf, filterperf, barrels, barrelperf, barrelcontroller, barrelskins, satchels, grid, gridperf, gridbalance, gtpipes, cost, pipebench, oplock, quests, wand, pdimreset, pdimterrain, spectate"));
+            && !"filterpages".equals(step) && !"filterperf".equals(step) && !"moon".equals(step)) {
+            sender.addChatMessage(new ChatComponentText("Steps: trees, peaceful, boilers, lootspawner, xpcrafter, railboiler, mod, pipes, filterpages, pipeperf, filterperf, barrels, barrelperf, barrelcontroller, barrelskins, satchels, grid, gridperf, gridbalance, gtpipes, cost, pipebench, oplock, quests, wand, pdimreset, pdimterrain, spectate, moon"));
             return;
         }
         passed = failed = 0;
@@ -193,6 +193,10 @@ public final class SelfTest {
             else if ("pdimreset".equals(step)) new PdimResetSelfTest().start();
             else if ("pdimterrain".equals(step)) new PdimTerrainSelfTest().start();
             else if ("spectate".equals(step)) new SpectateSelfTest().start();
+            else if ("moon".equals(step)) { // 2.6.0, with Galacticraft (not in "all": three runs, see MoonSelfTest)
+                if (cpw.mods.fml.common.Loader.isModLoaded("GalacticraftCore")) new com.valier.tweaks.moon.MoonSelfTest().start();
+                else summary();
+            }
             else if ("oplock".equals(step)) {
                 OpLockSelfTest.run();
                 summary();

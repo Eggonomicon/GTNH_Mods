@@ -6,6 +6,40 @@ Gameplay additions for the Valier server. **Since 2.0.0 it is needed on the serv
 The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar
 (the same jar, named `valiertweaks.jar`; keep only one Valier Tweaks jar in `mods`).
 
+## 2.6.0: Moon biomes (every player needs 2.6.0: five new blocks)
+
+- With `moonBiomes=true` (section `moon` of `valiertweaks.cfg`, **off by default**), Galacticraft's Moon makes new
+  chunks with eight biomes instead of one flat one: **Lunar Highlands** (rolling hills, many small craters), **Mare**
+  (wide flat dark plains), **Crater Fields** (big overlapping craters with raised rims), **Rilles** (winding trenches 12
+  to 28 deep), **Highland Peaks** (mountains to about y 160), the rare **Shadowed Basins** (low ground filled with packed
+  ice) and two rare fantasy biomes, **Starglass Fields** (glowing crystal spires, impact glass) and **Moonbloom
+  Hollows** (sunken ground of lunar moss lit by moonbloom fungus). Biomes are about 500 to 1,500 blocks across
+  (`moonBiomeSize`); their IDs are `moonBiomeIds` (145 to 148, 150, 152 to 154, free in GTNH 2.9.2; a taken one turns
+  the biomes off and the log lists free ones).
+- Only the terrain changes. Galacticraft still makes each chunk in its own order, so its caves, moon dungeons (with
+  bosses and treasure), moon villages and its own decoration run as before; gravity, air, sky, rockets and meteors are
+  its world provider's, untouched. The top block and three blocks of moon dirt sit on moon rock everywhere, so
+  GregTech's Moon ores (which only replace moon rock) form as before. The ground never goes below y 44, so dungeons
+  (y 25 to about 36) stay buried. Every biome has the Moon's evolved mobs; Highlands and Mare can hold villages.
+- Chunks already made are not changed. Chunks are sent to players with their real biomes (F3 shows them).
+- New blocks (original art, `tools/gen_moon_textures.py`): Mare Regolith, Lunar Moss, Impact Glass, Starglass Crystal
+  (light 11) and Moonbloom (light 9), all dropping themselves.
+- Hook: a mixin on Galacticraft's `WorldProviderMoon` returns `ValierMoonChunkProvider` (a `ChunkProviderMoon`
+  subclass) and `ValierMoonChunkManager`. Cost only when a chunk is made; no tick cost, no new tile entities.
+- Self-test `valiertweaks selftest moon` (`MoonSelfTest`), three runs on seed 8675309, 19 Dec 2026, all passed:
+  - Old Galacticraft terrain, fresh world (8 checks): 1,664 chunks (64 spread patches of 4x4, 24x24 round a dungeon,
+    8x8 round a village): GregTech ores 600,415 (vein 462,026, small 138,389); 1 boss spawner, 1 treasure chest, 18
+    spawners; 20 villagers; 74 of 74 meteors left meteoric iron.
+  - The same world with `moonBiomes=true` (4 checks): all 1,664 old chunks load, none made again (16 have a local
+    change in one or two sections: meteor fire and dungeon lava since the first run).
+  - New terrain, fresh world, same chunks (49 checks): ores 611,872 (+1.9%; vein +0.9%, small +5.2%); the same
+    dungeon (boss, treasure, 18 spawners, 10,706 bricks, as many by the surface as before) and village (20 villagers);
+    74 of 74 meteors; every column's biome stored in its chunk and the same as the biome map; all eight biomes on the
+    map (Highlands 31%, Mare 20%, Crater Fields 14%, Rilles 12%, Peaks 12%, Basins 4.8%, Moonbloom 3.2%, Starglass
+    2.6%); each biome's features (mare regolith, peaks to y 136, rilles to y 44, packed ice, lit starglass, moss and
+    moonbloom); evolved mobs spawn in every biome; the ground never below y 44.
+  - Chunk generation, 1,024 chunks out of the world: Galacticraft 1,086 ms, Valier 911 ms (0.84x).
+
 ## 2.5.1: Essence barrels show their aspect (2.5.0 players can still join; update to see it)
 
 - A barrel holding Thaumcraft **Ethereal Essence, Crystallized Essence** or any other item that holds aspects now shows

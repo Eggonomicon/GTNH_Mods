@@ -212,6 +212,7 @@ public class ValierTweaks {
     /** After WAILA's and NEI's own postInit. */
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
+        com.valier.tweaks.moon.MoonBiomes.make(); // 2.6.0: after Galacticraft made its own Moon biome
         proxy.postInit(event);
     }
 
@@ -231,6 +232,7 @@ public class ValierTweaks {
 
     @Mod.EventHandler
     public void serverStarting(FMLServerStartingEvent event) {
+        com.valier.tweaks.moon.MoonBiomes.checkIds();
         event.registerServerCommand(new PdimCommand());
         event.registerServerCommand(new Spectators.Command());
         if (Loader.isModLoaded("serverutilities")) Spectators.Su.register(); // valiertweaks.spectate

@@ -103,3 +103,9 @@ tile.valiertweaks.grid_cell.5.name=Valier Grid Cell (LuV)
 tile.valiertweaks.grid_cell.6.name=Valier Grid Cell (ZPM)
 tile.valiertweaks.grid_cell.7.name=Valier Grid Cell (UV)
 tile.valiertweaks.grid_controller.name=Valier Grid Controller
+
+tile.valiertweaks.mare_regolith.name=Mare Regolith
+tile.valiertweaks.lunar_moss.name=Lunar Moss
+tile.valiertweaks.impact_glass.name=Impact Glass
+tile.valiertweaks.starglass.name=Starglass Crystal
+tile.valiertweaks.moonbloom.name=Moonbloom

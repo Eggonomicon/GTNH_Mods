@@ -75,6 +75,9 @@ public final class TweaksConfig {
     public static boolean opQuiet = false;
     public static boolean worldEditRanks = true;
     public static boolean endlessWands = true;
+    public static boolean moonBiomes = false;
+    public static int[] moonBiomeIds = { 145, 146, 147, 148, 150, 152, 153, 154 };
+    public static int moonBiomeSize = 7;
 
     private TweaksConfig() {}
 
@@ -367,6 +370,17 @@ public final class TweaksConfig {
             + "online, the newly opped player too, a grey \"[Server: Opped X]\" line). Only the console sees it.");
         worldEditRanks = c.getBoolean("worldEditRanks", cat, true, "WorldEdit also asks the player's ServerUtilities rank, so a "
             + "rank with worldedit: true (or single worldedit.* nodes) gets WorldEdit without op. Ops keep it either way.");
+        cat = "moon";
+        c.setCategoryComment(cat, "Moon biomes (2.6.0): Galacticraft's Moon gets real biome terrain.");
+        moonBiomes = c.getBoolean("moonBiomes", cat, false, "New Moon chunks are made with eight biomes (Lunar Highlands, Mare, "
+            + "Crater Fields, Rilles, Highland Peaks, Shadowed Basins, Starglass Fields, Moonbloom Hollows) instead of one flat "
+            + "biome. Chunks already made stay as they are. Ores, dungeons, villages, meteors and mobs are Galacticraft's and "
+            + "GregTech's as before. Server only (players still need Valier Tweaks 2.6 for the new blocks).");
+        moonBiomeIds = c.get(cat, "moonBiomeIds", moonBiomeIds, "The eight biomes' IDs, in the order above. Each must be free; "
+            + "if one isn't, the log says so and lists free ones, and the biomes are off. Players' configs should match the "
+            + "server's (only F3's biome name uses them).").getIntList();
+        moonBiomeSize = c.getInt("moonBiomeSize", cat, 7, 4, 10, "Biome size: each first cell is 4 x 2^size blocks across "
+            + "(7: 512); neighbouring cells of the same biome join.");
         cat = "thaumcraft";
         c.setCategoryComment(cat, "Endless wands (2.3.5).");
         endlessWands = c.getBoolean("endlessWands", cat, true, "Wands made with the server console's /valier wand <player> "

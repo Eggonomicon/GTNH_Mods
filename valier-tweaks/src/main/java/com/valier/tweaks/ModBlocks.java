@@ -20,6 +20,7 @@ public final class ModBlocks {
     public static com.valier.tweaks.storage.ItemSatchelUpgrade satchelUpgrade;
     public static com.valier.tweaks.storage.BlockSatchelDock satchelDock;
     public static com.valier.tweaks.grid.BlockGrid gridPlug, gridPoint, gridCell, gridController;
+    public static com.valier.tweaks.moon.BlockMoonDeco mareRegolith, lunarMoss, impactGlass, starglass, moonbloom;
 
     private ModBlocks() {}
 
@@ -27,6 +28,13 @@ public final class ModBlocks {
         com.valier.tweaks.grid.BlockGrid b = new com.valier.tweaks.grid.BlockGrid(kind);
         b.setCreativeTab(tab);
         GameRegistry.registerBlock(b, com.valier.tweaks.grid.ItemBlockGrid.class, name);
+        return b;
+    }
+
+    private static com.valier.tweaks.moon.BlockMoonDeco moon(int kind) {
+        com.valier.tweaks.moon.BlockMoonDeco b = new com.valier.tweaks.moon.BlockMoonDeco(kind);
+        b.setCreativeTab(tab);
+        GameRegistry.registerBlock(b, com.valier.tweaks.moon.BlockMoonDeco.NAMES[kind]);
         return b;
     }
 
@@ -84,5 +92,10 @@ public final class ModBlocks {
         GameRegistry.registerTileEntity(com.valier.tweaks.grid.TileGridPoint.class, ValierTweaks.MODID + ".GridPoint");
         GameRegistry.registerTileEntity(com.valier.tweaks.grid.TileGridCell.class, ValierTweaks.MODID + ".GridCell");
         GameRegistry.registerTileEntity(com.valier.tweaks.grid.TileGridController.class, ValierTweaks.MODID + ".GridController");
+        mareRegolith = moon(com.valier.tweaks.moon.BlockMoonDeco.MARE); // 2.6.0: the Moon biomes' blocks
+        lunarMoss = moon(com.valier.tweaks.moon.BlockMoonDeco.MOSS);
+        impactGlass = moon(com.valier.tweaks.moon.BlockMoonDeco.IMPACT_GLASS);
+        starglass = moon(com.valier.tweaks.moon.BlockMoonDeco.STARGLASS);
+        moonbloom = moon(com.valier.tweaks.moon.BlockMoonDeco.MOONBLOOM);
     }
 }

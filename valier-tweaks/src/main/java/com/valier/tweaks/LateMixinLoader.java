@@ -24,6 +24,7 @@ public class LateMixinLoader implements ILateMixinLoader {
         List<String> mixins = new java.util.ArrayList<>();
         if (loadedMods.contains("gregtech")) mixins.addAll(Arrays.asList("MixinBoilerBronze", "MixinAdvancedBoiler", "MixinBasicTank"));
         if (loadedMods.contains("personalspace") && loadedMods.contains("rwg2")) mixins.add("MixinPersonalWorldProvider");
+        if (loadedMods.contains("GalacticraftCore")) mixins.add("MixinWorldProviderMoon"); // 2.6.0: Moon biomes
         return mixins;
     }
 }
