@@ -1,6 +1,6 @@
 # Where Valier Tweaks' art comes from
 
-Every texture in `src/main/resources/assets/valiertweaks/textures/` is drawn by `tools/gen_textures.py` (the Moon blocks', 2.6.0, by `tools/gen_moon_textures.py`), from code: no
+Every texture in `src/main/resources/assets/valiertweaks/textures/` is drawn by `tools/gen_textures.py` (the Moon blocks', 2.6.0, by `tools/gen_moon_textures.py`; the space infusions', 2.7.0, by `tools/gen_space_textures.py`), from code: no
 image is used as input, and nothing is copied or traced from vanilla Minecraft, GregTech, EnderIO, Create or any other
 mod. Run `python tools/gen_textures.py --preview` to draw them again; `docs/textures-preview.png` shows them side by
 side. The one exception is the Sci-fi barrel skin (2.4.4, below): Codex drew it, also from code, and
@@ -51,5 +51,9 @@ side. The one exception is the Sci-fi barrel skin (2.4.4, below): Codex drew it,
 | `blocks/grid_light.png` (2.3.0) | A one-pixel ring just inside a Grid block's rim, white and brighter on the top and left; the game tints it in the network's colour |
 | `blocks/grid_arm_0..7.png` (2.3.1) | A Grid Plug's or Point's arm and plate: dark casing with a cross of the tier's colour through the middle and dark edges beside it |
 | `gui/pipe_icons.png` | The pipe menu's icons, from `tools/gui_icons.py` (also code only): mode arrows, sheets, crates, a book, an eye, a camera, a tag, a black hole (void) and three bins (the spread settings); `docs/pipe-icons-preview.png` |
+| `research/voidLungs.png` (2.7.0) | Two violet lungs with a windpipe on a dark round backdrop, white star points inside: Self: Void Lungs. Drawn by `tools/gen_space_textures.py` (as every space infusion texture below), from code |
+| `research/thermalHide.png` (2.7.0) | Rows of round scales shading from fire orange to ice blue: Self: Thermal Hide |
+| `research/starSkin.png` (2.7.0) | An eight-point golden star over a lead-grey plate: Self: Star Skin |
+| `gui/space_infusions.png` (2.7.0) | The three icons at 16x16 with one to three tier dots, for Thaumic Horizons' Vat menu |
 
 Rule: a new texture goes into the script. A hand-drawn one must be logged here, with who drew it.

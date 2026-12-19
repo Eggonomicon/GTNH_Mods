@@ -25,6 +25,11 @@ public class LateMixinLoader implements ILateMixinLoader {
         if (loadedMods.contains("gregtech")) mixins.addAll(Arrays.asList("MixinBoilerBronze", "MixinAdvancedBoiler", "MixinBasicTank"));
         if (loadedMods.contains("personalspace") && loadedMods.contains("rwg2")) mixins.add("MixinPersonalWorldProvider");
         if (loadedMods.contains("GalacticraftCore")) mixins.add("MixinWorldProviderMoon"); // 2.6.0: Moon biomes
+        if (loadedMods.contains("ThaumicHorizons") && loadedMods.contains("GalacticraftCore")) { // 2.7.0: space infusions
+            mixins.add("MixinGCPlayerHandlerThermal");
+            if (loadedMods.contains("GalaxySpace")) mixins.add("MixinGSEventHandler");
+            if (cpw.mods.fml.relauncher.FMLLaunchHandler.side().isClient()) mixins.add("MixinGuiVat");
+        }
         return mixins;
     }
 }

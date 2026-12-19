@@ -41,6 +41,8 @@ dependencies {
     // 2.6.0: Moon biomes extend Galacticraft's Moon generator (only used when Galacticraft is loaded). Deobfuscated,
     // because its chunk provider extends Minecraft's and overrides its methods.
     compileOnly(rfg.deobf(files("${gtnh}/mods/Galacticraft-3.4.39-GTNH.jar")))
+    compileOnly(rfg.deobf(files("${gtnh}/mods/ThaumicHorizons-1.8.28.jar"))) // 2.7.0: space infusions
+    compileOnly(rfg.deobf(files("${gtnh}/mods/GalaxySpace-1.1.144.4-GTNH.jar")))
 }
 
 // -PvalierDevClient=essence (2.5.1): the dev client runs with Thaumcraft (and the Baubles it needs), deobfuscated.

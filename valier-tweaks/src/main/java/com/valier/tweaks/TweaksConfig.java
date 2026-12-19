@@ -78,6 +78,9 @@ public final class TweaksConfig {
     public static boolean moonBiomes = false;
     public static int[] moonBiomeIds = { 145, 146, 147, 148, 150, 152, 153, 154, 159, 139 };
     public static int moonBiomeSize = 7;
+    public static boolean spaceInfusions = true;
+    public static int spaceInfusionIdBase = 9100;
+    public static String[] spaceBands = {};
 
     private TweaksConfig() {}
 
@@ -381,6 +384,17 @@ public final class TweaksConfig {
             + "server's (only F3's biome name uses them).").getIntList();
         moonBiomeSize = c.getInt("moonBiomeSize", cat, 7, 4, 10, "Biome size: each first cell is 4 x 2^size blocks across "
             + "(7: 512); neighbouring cells of the same biome join.");
+        cat = "space";
+        c.setCategoryComment(cat, "Space infusions (2.7.0): Thaumic Horizons self-infusions that protect on planets, alongside suits.");
+        spaceInfusions = c.getBoolean("spaceInfusions", cat, true, "Self: Void Lungs (breathe without air), Self: Thermal Hide (heat "
+            + "and cold) and Self: Star Skin (pressure, radiation), tiers I to III, made in Thaumic Horizons' Vat. Each tier protects on "
+            + "planets of its band and below. Lost on death like Thaumic Horizons' own self-infusions. Needs Thaumic Horizons and "
+            + "Galacticraft; players need Valier Tweaks 2.7 for the research.");
+        spaceInfusionIdBase = c.getInt("spaceInfusionIdBase", cat, 9100, 100, 1000000, "Thaumic Horizons self-infusion IDs used: "
+            + "base+1 to base+9. Change only if another mod uses these; players who have them keep the old numbers.");
+        spaceBands = c.getStringList("spaceBands", cat, new String[0], "Planet bands by hand, \"dimension=band\" (1 to 3), e.g. "
+            + "\"29=2\". Unlisted planets: rocket tier 1-3 is band I, 4-6 band II, 7 and up band III; a dimension without a rocket "
+            + "tier (space stations) is band I.");
         cat = "thaumcraft";
         c.setCategoryComment(cat, "Endless wands (2.3.5).");
         endlessWands = c.getBoolean("endlessWands", cat, true, "Wands made with the server console's /valier wand <player> "

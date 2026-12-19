@@ -38,7 +38,8 @@ import cpw.mods.fml.relauncher.Side;
     modid = ValierTweaks.MODID,
     version = Tags.VERSION,
     name = "Valier Tweaks",
-    acceptedMinecraftVersions = "[1.7.10]")
+    acceptedMinecraftVersions = "[1.7.10]",
+    dependencies = "after:GalacticraftCore;after:ThaumicHorizons;after:GalaxySpace")
 public class ValierTweaks {
 
     public static final String MODID = "valiertweaks";
@@ -216,6 +217,10 @@ public class ValierTweaks {
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
         com.valier.tweaks.moon.MoonBiomes.make(); // 2.6.0: after Galacticraft made its own Moon biome
+        if (Loader.isModLoaded("ThaumicHorizons") && Loader.isModLoaded("GalacticraftCore")) { // 2.7.0: after Thaumic Horizons' recipes
+            com.valier.tweaks.space.SpaceInfusions.postInit();
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.valier.tweaks.space.SpaceEvents());
+        }
         proxy.postInit(event);
     }
 

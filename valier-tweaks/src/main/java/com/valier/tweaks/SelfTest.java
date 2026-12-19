@@ -86,7 +86,7 @@ public final class SelfTest {
      */
     static final String[] ALL = { "grid", "lootspawner", "gtpipes", "pipes", "filterpages", "pipeperf", "filterperf", "mod", "barrels", "barrelperf",
         "barrelcontroller", "barrelskins", "satchels", "quests", "xpcrafter", "gridperf", "gridbalance", "cost", "railboiler", "boilers",
-        "trees", "peaceful", "oplock", "wand", "pdimreset", "pdimterrain", "spectate" }; // the order of the 2.4.4 run (2.5.0: filter pages after pipes)
+        "trees", "peaceful", "oplock", "wand", "pdimreset", "pdimterrain", "spectate", "space" }; // the order of the 2.4.4 run (2.5.0: filter pages after pipes)
 
     /** {@code selftest all}: the steps still to run, the totals so far, and a watchdog per step. */
     private static final java.util.ArrayDeque<String> queue = new java.util.ArrayDeque<>();
@@ -162,8 +162,8 @@ public final class SelfTest {
             && !"barrels".equals(step) && !"barrelperf".equals(step) && !"barrelcontroller".equals(step) && !"barrelskins".equals(step) && !"satchels".equals(step)
             && !"grid".equals(step) && !"gridperf".equals(step) && !"gridbalance".equals(step) && !"gtpipes".equals(step) && !"cost".equals(step) && !"pipebench".equals(step)
             && !"oplock".equals(step) && !"quests".equals(step) && !"wand".equals(step) && !"pdimreset".equals(step) && !"pdimterrain".equals(step) && !"spectate".equals(step)
-            && !"filterpages".equals(step) && !"filterperf".equals(step) && !"moon".equals(step)) {
-            sender.addChatMessage(new ChatComponentText("Steps: trees, peaceful, boilers, lootspawner, xpcrafter, railboiler, mod, pipes, filterpages, pipeperf, filterperf, barrels, barrelperf, barrelcontroller, barrelskins, satchels, grid, gridperf, gridbalance, gtpipes, cost, pipebench, oplock, quests, wand, pdimreset, pdimterrain, spectate, moon"));
+            && !"filterpages".equals(step) && !"filterperf".equals(step) && !"moon".equals(step) && !"space".equals(step)) {
+            sender.addChatMessage(new ChatComponentText("Steps: trees, peaceful, boilers, lootspawner, xpcrafter, railboiler, mod, pipes, filterpages, pipeperf, filterperf, barrels, barrelperf, barrelcontroller, barrelskins, satchels, grid, gridperf, gridbalance, gtpipes, cost, pipebench, oplock, quests, wand, pdimreset, pdimterrain, spectate, moon, space"));
             return;
         }
         passed = failed = 0;
@@ -195,6 +195,11 @@ public final class SelfTest {
             else if ("spectate".equals(step)) new SpectateSelfTest().start();
             else if ("moon".equals(step)) { // 2.6.0, with Galacticraft (not in "all": three runs, see MoonSelfTest)
                 if (cpw.mods.fml.common.Loader.isModLoaded("GalacticraftCore")) new com.valier.tweaks.moon.MoonSelfTest().start();
+                else summary();
+            }
+            else if ("space".equals(step)) { // 2.7.0, with Thaumic Horizons and Galacticraft
+                if (cpw.mods.fml.common.Loader.isModLoaded("ThaumicHorizons") && cpw.mods.fml.common.Loader.isModLoaded("GalacticraftCore"))
+                    new com.valier.tweaks.space.SpaceSelfTest().run();
                 else summary();
             }
             else if ("oplock".equals(step)) {

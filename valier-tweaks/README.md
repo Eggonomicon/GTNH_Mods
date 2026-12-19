@@ -6,6 +6,42 @@ Gameplay additions for the Valier server. **Since 2.0.0 it is needed on the serv
 The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar
 (the same jar, named `valiertweaks.jar`; keep only one Valier Tweaks jar in `mods`).
 
+## 2.7.0: Space infusions (every player needs 2.7.0: new research)
+
+- Three Thaumic Horizons self-infusions, made in its Vat, protect a player on planets **alongside** suits (masks, tanks,
+  padding and space suits still work, and combine with them):
+  - **Self: Void Lungs I to III**: breathing with no air (Galacticraft's suffocation is called off).
+  - **Self: Thermal Hide I to III**: heat and cold, as Galacticraft's thermal padding; from II it also counts as
+    GalaxySpace's tier-2 padding.
+  - **Self: Star Skin II and III**: GalaxySpace's crushing atmospheric pressure, as a full space suit; III also stops
+    solar radiation.
+- **Tiers follow the planets.** A tier protects on planets of its band and below. Band I is rocket tier 1 to 3 (Moon,
+  Mars, asteroids, Phobos, Deimos, Ceres, Europa, Ganymede, Callisto), band II is 4 to 6 (Mercury, Venus, Io, Saturn's,
+  Uranus' and Neptune's moons), band III is 7 and up (Pluto, Kuiper Belt, Makemake, Haumea, the far stars). The full
+  list, from each planet's own rocket tier and hazards, is in `docs/space-bands.md`. Star Skin has no tier I; a pressure
+  world needs at least Star Skin II. `spaceBands` (section `space`) can set a dimension's band by hand.
+- **Getting them:** research in Thaumic Horizons' tab, right of its self-infusions. Void Lungs I and Thermal Hide I
+  need Amphibious Breath and the Vat; Star Skin II needs Thermal Hide I; each higher tier needs the one below (concealed,
+  warp 2 or 4). Vat recipes use GregTech parts of the matching tier: oxygen tanks, thermal padding and cloth, HV, IV
+  and ZPM circuits, titanium, tungstensteel, naquadah alloy, iridium and dense lead plates (instability 6, 9 or 12). A
+  higher tier takes the lower one's slot.
+- **Death:** they are lost on death, the same as Thaumic Horizons' own self-infusions (checked: its death handler
+  clears them all; a Soul Beacon keeps them as it keeps its own).
+- Hooks: Galacticraft's cancelable `GCCoreOxygenSuffocationEvent.Pre`; mixins on Galacticraft's
+  `GCPlayerHandler.checkThermalStatus`, GalaxySpace's `GSEventHandler` (pressure suit count, tier-2 padding at the
+  radiation and Mercury checks) and, on players' computers, Thaumic Horizons' Vat menu (the icons). Infusion IDs are
+  Thaumic Horizons' own player data (`spaceInfusionIdBase` + 1 to 9, 9101 to 9109). No new ticks: a check costs about
+  40 ns, inside checks Galacticraft and GalaxySpace already make.
+- Original art (`tools/gen_space_textures.py`, `docs/space-infusions-preview.png`).
+- Self-test `valiertweaks selftest space` (`SpaceSelfTest`), 19 Dec 2026, 43 of 43 passed (full suite: 28 of 28 steps, 789 checks): the 8 recipes with all their
+  parts found, research in free spots with real parents; planets in all three bands; with a player on real planets:
+  suffocation goes ahead without Void Lungs and stops with it on the Moon (I), Mercury (II) and Haumea (III), a lower
+  tier does not help on a higher band, a higher tier takes the lower one's slot; Mars' cold moves the thermal level
+  without padding and not with Thermal Hide I; Venus' pressure blinds without a suit or Star Skin, not with a GalaxySpace
+  space suit alone nor with Star Skin II; Ceres' radiation reaches the player without Star Skin III, also with II, not
+  with III; the Vat refuses a recipe without its research, without the tier below or twice; on death they are lost as
+  Thaumic Horizons' own are; a check costs 36 ns.
+
 ## 2.6.0: Moon biomes, a living alien Moon (every player needs 2.6.0: seventeen new blocks)
 
 - With `moonBiomes=true` (section `moon` of `valiertweaks.cfg`, **off by default**), Galacticraft's Moon makes new
