@@ -224,6 +224,12 @@ public class ValierTweaks {
         proxy.postInit(event);
     }
 
+    /** 2.8.0: every mod's aspects exist by now (the Aspect Prism holds 1 of each). */
+    @Mod.EventHandler
+    public void loadComplete(cpw.mods.fml.common.event.FMLLoadCompleteEvent event) {
+        if (Loader.isModLoaded("Thaumcraft")) com.valier.tweaks.thaum.AspectPrism.registerTags();
+    }
+
     /** Every mod's recipes are in by now. */
     @Mod.EventHandler
     public void serverAboutToStart(FMLServerAboutToStartEvent event) {

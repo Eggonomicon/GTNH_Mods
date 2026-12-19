@@ -24,6 +24,7 @@ public class LateMixinLoader implements ILateMixinLoader {
         List<String> mixins = new java.util.ArrayList<>();
         if (loadedMods.contains("gregtech")) mixins.addAll(Arrays.asList("MixinBoilerBronze", "MixinAdvancedBoiler", "MixinBasicTank"));
         if (loadedMods.contains("personalspace") && loadedMods.contains("rwg2")) mixins.add("MixinPersonalWorldProvider");
+        if (loadedMods.contains("Thaumcraft")) mixins.addAll(Arrays.asList("MixinTileAlchemyFurnace", "MixinThaumcraftCraftingManager")); // 2.8.0: the Aspect Prism
         if (loadedMods.contains("GalacticraftCore")) mixins.add("MixinWorldProviderMoon"); // 2.6.0: Moon biomes
         if (loadedMods.contains("ThaumicHorizons") && loadedMods.contains("GalacticraftCore")) { // 2.7.0: space infusions
             mixins.add("MixinGCPlayerHandlerThermal");

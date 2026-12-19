@@ -25,6 +25,7 @@ public final class ModBlocks {
         silverLeaves, glowcapStem, glowcapCap, starbloom, alienFern, frostFern, moonReeds, glowVine, silverSapling;
     public static com.valier.tweaks.moon.BlockSilverwoodLog silverLog;
     public static com.valier.tweaks.moon.BlockFloatingPad floatingPad;
+    public static com.valier.tweaks.thaum.ItemAspectPrism aspectPrism; // 2.8.0
 
     private ModBlocks() {}
 
@@ -117,6 +118,9 @@ public final class ModBlocks {
         floatingPad = new com.valier.tweaks.moon.BlockFloatingPad();
         floatingPad.setCreativeTab(tab);
         GameRegistry.registerBlock(floatingPad, net.minecraft.item.ItemLilyPad.class, "floating_pad");
+        aspectPrism = new com.valier.tweaks.thaum.ItemAspectPrism(); // 2.8.0: admin only, no recipe
+        aspectPrism.setCreativeTab(tab);
+        GameRegistry.registerItem(aspectPrism, "aspect_prism");
         net.minecraftforge.oredict.OreDictionary.registerOre("logWood", new net.minecraft.item.ItemStack(silverLog, 1, net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE));
         net.minecraftforge.oredict.OreDictionary.registerOre("plankWood", silverPlanks);
         net.minecraftforge.oredict.OreDictionary.registerOre("treeLeaves", silverLeaves);

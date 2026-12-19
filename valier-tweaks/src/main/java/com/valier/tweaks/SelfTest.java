@@ -86,7 +86,7 @@ public final class SelfTest {
      */
     static final String[] ALL = { "grid", "lootspawner", "gtpipes", "pipes", "filterpages", "pipeperf", "filterperf", "mod", "barrels", "barrelperf",
         "barrelcontroller", "barrelskins", "satchels", "quests", "xpcrafter", "gridperf", "gridbalance", "cost", "railboiler", "boilers",
-        "trees", "peaceful", "oplock", "wand", "pdimreset", "pdimterrain", "spectate", "space" }; // the order of the 2.4.4 run (2.5.0: filter pages after pipes)
+        "trees", "peaceful", "oplock", "wand", "pdimreset", "pdimterrain", "spectate", "space", "prism" }; // the order of the 2.4.4 run (2.5.0: filter pages after pipes)
 
     /** {@code selftest all}: the steps still to run, the totals so far, and a watchdog per step. */
     private static final java.util.ArrayDeque<String> queue = new java.util.ArrayDeque<>();
@@ -162,8 +162,9 @@ public final class SelfTest {
             && !"barrels".equals(step) && !"barrelperf".equals(step) && !"barrelcontroller".equals(step) && !"barrelskins".equals(step) && !"satchels".equals(step)
             && !"grid".equals(step) && !"gridperf".equals(step) && !"gridbalance".equals(step) && !"gtpipes".equals(step) && !"cost".equals(step) && !"pipebench".equals(step)
             && !"oplock".equals(step) && !"quests".equals(step) && !"wand".equals(step) && !"pdimreset".equals(step) && !"pdimterrain".equals(step) && !"spectate".equals(step)
-            && !"filterpages".equals(step) && !"filterperf".equals(step) && !"moon".equals(step) && !"space".equals(step)) {
-            sender.addChatMessage(new ChatComponentText("Steps: trees, peaceful, boilers, lootspawner, xpcrafter, railboiler, mod, pipes, filterpages, pipeperf, filterperf, barrels, barrelperf, barrelcontroller, barrelskins, satchels, grid, gridperf, gridbalance, gtpipes, cost, pipebench, oplock, quests, wand, pdimreset, pdimterrain, spectate, moon, space"));
+            && !"filterpages".equals(step) && !"filterperf".equals(step) && !"moon".equals(step) && !"space".equals(step)
+            && !"prism".equals(step) && !"essentia".equals(step) && !"essentiaperf".equals(step)) {
+            sender.addChatMessage(new ChatComponentText("Steps: trees, peaceful, boilers, lootspawner, xpcrafter, railboiler, mod, pipes, filterpages, pipeperf, filterperf, barrels, barrelperf, barrelcontroller, barrelskins, satchels, grid, gridperf, gridbalance, gtpipes, cost, pipebench, oplock, quests, wand, pdimreset, pdimterrain, spectate, moon, space, prism, essentia, essentiaperf"));
             return;
         }
         passed = failed = 0;
@@ -202,6 +203,7 @@ public final class SelfTest {
                     new com.valier.tweaks.space.SpaceSelfTest().run();
                 else summary();
             }
+            else if ("prism".equals(step)) new com.valier.tweaks.thaum.AspectPrismSelfTest().run(); // 2.8.0
             else if ("oplock".equals(step)) {
                 OpLockSelfTest.run();
                 summary();
