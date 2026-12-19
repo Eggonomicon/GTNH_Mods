@@ -39,6 +39,8 @@ The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/release
     2.6%); each biome's features (mare regolith, peaks to y 136, rilles to y 44, packed ice, lit starglass, moss and
     moonbloom); evolved mobs spawn in every biome; the ground never below y 44.
   - Chunk generation, 1,024 chunks out of the world: Galacticraft 1,086 ms, Valier 911 ms (0.84x).
+- `tools/moon_prune.py`: offline, server stopped: drops every Moon chunk but those with oxygen machines (and any
+  `--keep x,z`), so they generate again with the biomes; dry run unless `--apply --backup <folder>`.
 
 ## 2.5.1: Essence barrels show their aspect (2.5.0 players can still join; update to see it)
 
