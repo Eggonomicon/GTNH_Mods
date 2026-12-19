@@ -22,16 +22,19 @@ import micdoodle8.mods.galacticraft.core.world.gen.ChunkProviderMoon;
  * biomes, with the biome's hills, mountains, rilles, basins and craters (with raised rims). The ground never goes below
  * y {@value #FLOOR}, so moon dungeons (y 25 to about 36) stay buried and whole.</li>
  * <li>{@link #createCraters}: nothing (the craters are in the height map).</li>
- * <li>{@link #replaceBlocksForBiome}: bedrock, then the biome's top block over three blocks of moon dirt, as
- * Galacticraft's. Everything under that is moon rock, the only rock GregTech's Moon ores replace. Shadowed Basins
- * fill their low ground with packed ice up to y {@value #ICE_TOP}; Starglass Fields get patches of impact glass.</li>
+ * <li>{@link #replaceBlocksForBiome}: bedrock, then the biome's top block (alien grass, lunar moss, mare soil or moon
+ * turf) over three blocks of moon dirt, as Galacticraft's. Everything under that is moon rock, the only rock
+ * GregTech's Moon ores replace. Frost Hollows fill their low ground with packed ice up to y {@value #ICE_TOP}, Mare
+ * Lakes (and any low ground) with still water up to y {@value #WATER_TOP}; Crystal Grove gets patches of impact glass.</li>
  * </ul>
  * {@link #provideChunk} also writes the chunk's biomes, so clients (whose worlds have no seed) are sent the real ones,
- * and {@link #populate} adds the two rare biomes' starglass spires and moonbloom fungus.
+ * and {@link #populate} adds what grows in each biome ({@link MoonFeatures}) after Galacticraft's own decoration.
  */
 public class ValierMoonChunkProvider extends ChunkProviderMoon {
 
-    public static final int FLOOR = 44, ICE_TOP = 50;
+    /** The ground never goes below FLOOR; low ground fills with still water up to WATER_TOP (the Moon's one water table, as
+     * the Overworld's sea level, so no lake ends in a wall of water), or with packed ice in Frost Hollows. */
+    public static final int FLOOR = 44, WATER_TOP = 56, ICE_TOP = WATER_TOP;
     private static final byte TURF = 5, DIRT = 3, ROCK = 4;
 
     private final World world;
@@ -90,17 +93,20 @@ public class ValierMoonChunkProvider extends ChunkProviderMoon {
         int x0 = cx << 4, z0 = cz << 4;
         for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
             int c = x * 16 + z, top = height[c];
-            MoonBiome b = columns[z * 16 + x] instanceof MoonBiome ? (MoonBiome) columns[z * 16 + x] : MoonBiomes.highlands;
+            MoonBiome b = columns[z * 16 + x] instanceof MoonBiome ? (MoonBiome) columns[z * 16 + x] : MoonBiomes.meadows;
             Block topBlock = GCBlocks.blockMoon;
             byte topMeta = TURF;
             if (b.surface == MoonBiome.Surface.MARE) {
-                topBlock = ModBlocks.mareRegolith;
+                topBlock = ModBlocks.mareSoil;
                 topMeta = 0;
             } else if (b.surface == MoonBiome.Surface.MOSS) {
                 topBlock = ModBlocks.lunarMoss;
                 topMeta = 0;
+            } else if (b.surface == MoonBiome.Surface.GRASS && (b.life != MoonBiome.Life.PEAKS || top <= 100)) {
+                topBlock = ModBlocks.alienGrass; // bare turf on the high peaks
+                topMeta = 0;
             }
-            if (b.starglass && (craterDelta[c] < -3 || patches.fbm((x0 + x) / 24.0, (z0 + z) / 24.0, 2) > 0.42)) {
+            if (b.life == MoonBiome.Life.CRYSTAL && (craterDelta[c] < -3 || patches.fbm((x0 + x) / 24.0, (z0 + z) / 24.0, 2) > 0.42)) {
                 topBlock = ModBlocks.impactGlass;
                 topMeta = 0;
             }
@@ -113,6 +119,10 @@ public class ValierMoonChunkProvider extends ChunkProviderMoon {
                 meta[index(x, y, z)] = 0;
             }
             if (b.ice) for (int y = top + 1; y <= ICE_TOP; y++) ids[index(x, y, z)] = Blocks.packed_ice;
+            else for (int y = top + 1; y <= WATER_TOP; y++) {
+                ids[index(x, y, z)] = Blocks.water;
+                meta[index(x, y, z)] = 0;
+            }
         }
     }
 
@@ -128,20 +138,62 @@ public class ValierMoonChunkProvider extends ChunkProviderMoon {
     public void populate(IChunkProvider provider, int cx, int cz) {
         super.populate(provider, cx, cz);
         int x0 = (cx << 4) + 8, z0 = (cz << 4) + 8;
-        BiomeGenBase b = manager.getBiomeGenAt(x0 + 8, z0 + 8);
-        if (b != MoonBiomes.starglass && b != MoonBiomes.moonbloom) return;
+        BiomeGenBase g = manager.getBiomeGenAt(x0 + 8, z0 + 8);
+        if (!(g instanceof MoonBiome)) return;
         rand.setSeed(seed ^ (cx * 0x9E3779B97F4A7C15L + cz * 0xC2B2AE3D27D4EB4FL));
-        if (b == MoonBiomes.starglass) {
-            for (int n = rand.nextInt(3), i = 0; i < n; i++) spire(x0 + rand.nextInt(16), z0 + rand.nextInt(16), 4 + rand.nextInt(6), true);
-            for (int n = 3 + rand.nextInt(4), i = 0; i < n; i++) spire(x0 + rand.nextInt(16), z0 + rand.nextInt(16), 1 + rand.nextInt(2), false);
-        } else {
-            for (int i = 0; i < 28; i++) {
-                int x = x0 + rand.nextInt(16), z = z0 + rand.nextInt(16), y = world.getHeightValue(x, z);
-                if (y > 0 && y < 255 && world.getBlock(x, y - 1, z) == ModBlocks.lunarMoss && world.isAirBlock(x, y, z)) {
-                    world.setBlock(x, y, z, ModBlocks.moonbloom, 0, 2);
+        switch (((MoonBiome) g).life) {
+            case FOREST:
+                for (int i = 0, n = 3 + rand.nextInt(4); i < n; i++) tree(x0, z0, false);
+                MoonFeatures.plants(world, rand, x0, z0, 10, ModBlocks.alienFern);
+                MoonFeatures.plants(world, rand, x0, z0, 2, ModBlocks.starbloom);
+                break;
+            case GLOWCAP:
+                for (int i = 0, n = 1 + rand.nextInt(2); i < n; i++) for (int t = 0; t < 3; t++) {
+                    int x = x0 + rand.nextInt(16), z = z0 + rand.nextInt(16);
+                    if (MoonFeatures.glowcap(world, rand, x, world.getHeightValue(x, z), z)) break;
                 }
-            }
+                MoonFeatures.plants(world, rand, x0, z0, 6, ModBlocks.alienFern);
+                MoonFeatures.plants(world, rand, x0, z0, 2, ModBlocks.starbloom);
+                break;
+            case MEADOW:
+                MoonFeatures.plants(world, rand, x0, z0, 18, ModBlocks.starbloom);
+                MoonFeatures.plants(world, rand, x0, z0, 8, ModBlocks.alienFern);
+                if (rand.nextInt(8) == 0) tree(x0, z0, false);
+                break;
+            case CRYSTAL:
+                for (int n = rand.nextInt(3), i = 0; i < n; i++) spire(x0 + rand.nextInt(16), z0 + rand.nextInt(16), 4 + rand.nextInt(6), true);
+                for (int n = 3 + rand.nextInt(4), i = 0; i < n; i++) spire(x0 + rand.nextInt(16), z0 + rand.nextInt(16), 1 + rand.nextInt(2), false);
+                MoonFeatures.plants(world, rand, x0, z0, 4, ModBlocks.starbloom);
+                MoonFeatures.plants(world, rand, x0, z0, 3, ModBlocks.alienFern);
+                break;
+            case LAKES:
+                MoonFeatures.reeds(world, rand, x0, z0, 24);
+                MoonFeatures.pads(world, rand, x0, z0, 12);
+                MoonFeatures.plants(world, rand, x0, z0, 2, ModBlocks.alienFern);
+                break;
+            case MOSS_CRATERS:
+                MoonFeatures.wallVines(world, rand, x0, z0, 24);
+                MoonFeatures.plants(world, rand, x0, z0, 3, ModBlocks.alienFern);
+                break;
+            case RILLE_GARDEN:
+                MoonFeatures.wallVines(world, rand, x0, z0, 36);
+                MoonFeatures.plants(world, rand, x0, z0, 8, ModBlocks.alienFern);
+                MoonFeatures.plants(world, rand, x0, z0, 3, ModBlocks.starbloom);
+                break;
+            case FROST:
+                MoonFeatures.plants(world, rand, x0, z0, 10, ModBlocks.frostFern);
+                break;
+            case PEAKS:
+                if (rand.nextBoolean()) tree(x0, z0, true);
+                MoonFeatures.plants(world, rand, x0, z0, 2, ModBlocks.alienFern);
+                break;
+            default: // Barren Regolith: Galacticraft's bare Moon
         }
+    }
+
+    private void tree(int x0, int z0, boolean twisted) {
+        int x = x0 + rand.nextInt(16), z = z0 + rand.nextInt(16);
+        MoonFeatures.silverwood(world, rand, x, world.getHeightValue(x, z), z, twisted);
     }
 
     /** A starglass spire (with a shorter crystal or two beside it) or a small shard, on solid ground. */
@@ -181,7 +233,7 @@ public class ValierMoonChunkProvider extends ChunkProviderMoon {
             double wsum = 0, base = 0, hills = 0, peaks = 0, rille = 0, basin = 0;
             for (int di = -2; di <= 2; di++) for (int dj = -2; dj <= 2; dj++) {
                 BiomeGenBase g = coarse[(i + 2 + di) + (j + 2 + dj) * 9];
-                MoonBiome b = g instanceof MoonBiome ? (MoonBiome) g : MoonBiomes.highlands;
+                MoonBiome b = g instanceof MoonBiome ? (MoonBiome) g : MoonBiomes.meadows;
                 double w = 10 / Math.sqrt(di * di + dj * dj + 0.2);
                 wsum += w;
                 base += b.base * w;
@@ -215,7 +267,7 @@ public class ValierMoonChunkProvider extends ChunkProviderMoon {
                 if (a < width) {
                     double t = Math.min(1, (1 - a / width) * 1.8);
                     t = t * t * (3 - 2 * t);
-                    h -= rille * (12 + 16 * (0.5 + 0.5 * rilleDepth.noise(X / 600, Z / 600))) * t;
+                    h -= rille * (8 + 5 * (0.5 + 0.5 * rilleDepth.noise(X / 600, Z / 600))) * t; // floors stay over the water
                 }
             }
             if (basin > 0.02) {
@@ -246,7 +298,7 @@ public class ValierMoonChunkProvider extends ChunkProviderMoon {
         for (int gx = cx - 3; gx <= cx + 3; gx++) for (int gz = cz - 3; gz <= cz + 3; gz++) {
             r.setSeed(gx * 341873128712L + gz * 132897987541L ^ seed ^ 0x6372617465724CL);
             BiomeGenBase g = manager.getBiomeGenAt((gx << 4) + 8, (gz << 4) + 8);
-            MoonBiome b = g instanceof MoonBiome ? (MoonBiome) g : MoonBiomes.highlands;
+            MoonBiome b = g instanceof MoonBiome ? (MoonBiome) g : MoonBiomes.meadows;
             double expect = 0.35 * b.craters;
             int count = (int) expect + (r.nextDouble() < expect - (int) expect ? 1 : 0);
             for (int k = 0; k < count; k++) {

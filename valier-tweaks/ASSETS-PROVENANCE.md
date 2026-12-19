@@ -8,12 +8,23 @@ side. The one exception is the Sci-fi barrel skin (2.4.4, below): Codex drew it,
 
 | Texture | What it is |
 |---|---|
-| `blocks/moon/mare_regolith.png` (2.6.0) | Dark charcoal regolith with soft mottling and small lit-edged pits: the Mare's top layer. Drawn by `tools/gen_moon_textures.py` (as every Moon texture below), from code |
-| `blocks/moon/mare_regolith_light.png` (2.6.0) | The same regolith in light grey: the underside of Lunar Moss |
+| `blocks/moon/mare_soil.png` (2.6.0) | Dark charcoal soil with soft mottling and small lit-edged pits: the Mare Lakes' ground. Drawn by `tools/gen_moon_textures.py` (as every Moon texture below), from code |
+| `blocks/moon/moon_dirt.png` (2.6.0) | The same in light grey: the underside of Lunar Moss and Alien Grass |
 | `blocks/moon/lunar_moss_top.png`, `lunar_moss_side.png` (2.6.0) | Pale sage-teal moss clumps over grey regolith; the side is regolith with a ragged moss fringe along the top |
+| `blocks/moon/alien_grass_top.png`, `alien_grass_side.png` (2.6.0) | Blue-teal grass with lighter blade tips and a few cyan glints; the side is grey moon dirt with a ragged grass fringe |
 | `blocks/moon/impact_glass.png` (2.6.0) | Dark green-black glass, partly see-through, with lighter flow lines, a few bubbles and a lit top-left edge |
 | `blocks/moon/starglass.png` (2.6.0) | Pale cyan see-through crystal in diagonal facets with white sparkles and a bright rim |
-| `blocks/moon/moonbloom.png` (2.6.0) | Three pale lavender mushroom caps on thin stalks with glowing white and mint spots, small buttons at the base, on a clear background |
+| `blocks/moon/silverwood_log.png`, `silverwood_log_top.png` (2.6.0) | Pale silver bark in vertical streaks with a few dark marks; the end grain is pale rings inside a bark rim |
+| `blocks/moon/silverwood_planks.png` (2.6.0) | Pale silver-blue boards, four to a block, with dark seams and board ends |
+| `blocks/moon/silverwood_leaves.png` (2.6.0) | Glowing blue leaves with see-through gaps and white-blue points |
+| `blocks/moon/silverwood_sapling.png` (2.6.0) | A pale stem with three round blue leaf clusters, on a clear background |
+| `blocks/moon/glowcap_stem.png`, `glowcap_stem_top.png` (2.6.0) | Lilac-white fibrous stem; the top is pale rings |
+| `blocks/moon/glowcap_cap.png`, `glowcap_cap_top.png`, `glowcap_cap_gills.png` (2.6.0) | Violet cap with pale spots; the underside is dark purple with glowing mint gills in a star |
+| `blocks/moon/starbloom.png` (2.6.0) | Three pale gold star flowers with cyan centres on teal stalks, on a clear background |
+| `blocks/moon/alien_fern.png`, `frost_fern.png` (2.6.0) | Four arching fronds with leaflets, teal (alien) or white-blue (frost), on a clear background |
+| `blocks/moon/moon_reeds.png` (2.6.0) | Five grey-green reed stalks with pale tips, on a clear background |
+| `blocks/moon/glow_vine.png` (2.6.0) | Three hanging teal vine strands with glowing mint bulbs, on a clear background |
+| `blocks/moon/floating_pad.png` (2.6.0) | A round pale teal pad with a notch and lighter veins, seen from above, on a clear background |
 | `blocks/loot_spawner.png` | A dark steel cage frame with a gold inner frame, gold bar tips and corner rivets; open between the bars |
 | `blocks/xp_crafter_side.png` | Machine casing with a round gold-rimmed window onto glowing green liquid XP |
 | `blocks/xp_crafter_top.png` | Casing with a funnel grate, green glowing through its slots |

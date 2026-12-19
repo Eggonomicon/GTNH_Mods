@@ -42,13 +42,13 @@ public class ValierMoonChunkManager extends WorldChunkManager {
         index.initWorldGenSeed(seed);
         genBiomes = l;
         biomeIndex = index;
-        spawnBiomes.add(MoonBiomes.highlands);
-        spawnBiomes.add(MoonBiomes.mare);
+        spawnBiomes.add(MoonBiomes.meadows);
+        spawnBiomes.add(MoonBiomes.barren);
     }
 
     static BiomeGenBase biome(int id) {
         BiomeGenBase b = id >= 0 && id < BiomeGenBase.getBiomeGenArray().length ? BiomeGenBase.getBiomeGenArray()[id] : null;
-        return b != null ? b : MoonBiomes.highlands;
+        return b != null ? b : MoonBiomes.meadows;
     }
 
     @Override
@@ -148,7 +148,7 @@ public class ValierMoonChunkManager extends WorldChunkManager {
             for (MoonBiome b : MoonBiomes.all) total += b.weight;
             for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) {
                 initChunkSeed(x + i, z + j);
-                int roll = nextInt(total), id = MoonBiomes.highlands.biomeID;
+                int roll = nextInt(total), id = MoonBiomes.meadows.biomeID;
                 for (MoonBiome b : MoonBiomes.all) {
                     if (roll < b.weight) {
                         id = b.biomeID;

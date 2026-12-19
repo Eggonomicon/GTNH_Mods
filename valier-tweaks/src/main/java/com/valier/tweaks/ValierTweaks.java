@@ -188,6 +188,9 @@ public class ValierTweaks {
         com.valier.tweaks.pipe.PipeRecipes.register();
         com.valier.tweaks.storage.StorageRecipes.register();
         com.valier.tweaks.grid.GridRecipes.register();
+        // 2.6.0: a Silverwood log makes two planks by hand, as GTNH's own logs do (saws give more)
+        cpw.mods.fml.common.registry.GameRegistry.addShapelessRecipe(new net.minecraft.item.ItemStack(ModBlocks.silverPlanks, 2),
+            new net.minecraft.item.ItemStack(ModBlocks.silverLog, 1, net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE));
         net.minecraftforge.oredict.RecipeSorter.register(MODID + ":satchel_upgrade", com.valier.tweaks.storage.ItemSatchelUpgrade.Recipe.class,
             net.minecraftforge.oredict.RecipeSorter.Category.SHAPELESS, "after:minecraft:shapeless");
         cpw.mods.fml.common.registry.GameRegistry.addRecipe(new com.valier.tweaks.storage.ItemSatchelUpgrade.Recipe());
@@ -233,6 +236,7 @@ public class ValierTweaks {
     @Mod.EventHandler
     public void serverStarting(FMLServerStartingEvent event) {
         com.valier.tweaks.moon.MoonBiomes.checkIds();
+        if (Loader.isModLoaded("GalacticraftCore")) com.valier.tweaks.moon.MoonMerge.serverStarting(); // 2.6.0: oxygen chunks recorded by tools/moon_prune.py
         event.registerServerCommand(new PdimCommand());
         event.registerServerCommand(new Spectators.Command());
         if (Loader.isModLoaded("serverutilities")) Spectators.Su.register(); // valiertweaks.spectate

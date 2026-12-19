@@ -20,7 +20,11 @@ public final class ModBlocks {
     public static com.valier.tweaks.storage.ItemSatchelUpgrade satchelUpgrade;
     public static com.valier.tweaks.storage.BlockSatchelDock satchelDock;
     public static com.valier.tweaks.grid.BlockGrid gridPlug, gridPoint, gridCell, gridController;
-    public static com.valier.tweaks.moon.BlockMoonDeco mareRegolith, lunarMoss, impactGlass, starglass, moonbloom;
+    // 2.6.0: the Moon biomes' blocks
+    public static com.valier.tweaks.moon.BlockMoonDeco mareSoil, lunarMoss, impactGlass, starglass, alienGrass, silverPlanks,
+        silverLeaves, glowcapStem, glowcapCap, starbloom, alienFern, frostFern, moonReeds, glowVine, silverSapling;
+    public static com.valier.tweaks.moon.BlockSilverwoodLog silverLog;
+    public static com.valier.tweaks.moon.BlockFloatingPad floatingPad;
 
     private ModBlocks() {}
 
@@ -92,10 +96,30 @@ public final class ModBlocks {
         GameRegistry.registerTileEntity(com.valier.tweaks.grid.TileGridPoint.class, ValierTweaks.MODID + ".GridPoint");
         GameRegistry.registerTileEntity(com.valier.tweaks.grid.TileGridCell.class, ValierTweaks.MODID + ".GridCell");
         GameRegistry.registerTileEntity(com.valier.tweaks.grid.TileGridController.class, ValierTweaks.MODID + ".GridController");
-        mareRegolith = moon(com.valier.tweaks.moon.BlockMoonDeco.MARE); // 2.6.0: the Moon biomes' blocks
+        mareSoil = moon(com.valier.tweaks.moon.BlockMoonDeco.MARE); // 2.6.0: the Moon biomes' blocks
         lunarMoss = moon(com.valier.tweaks.moon.BlockMoonDeco.MOSS);
         impactGlass = moon(com.valier.tweaks.moon.BlockMoonDeco.IMPACT_GLASS);
         starglass = moon(com.valier.tweaks.moon.BlockMoonDeco.STARGLASS);
-        moonbloom = moon(com.valier.tweaks.moon.BlockMoonDeco.MOONBLOOM);
+        alienGrass = moon(com.valier.tweaks.moon.BlockMoonDeco.GRASS);
+        silverLog = new com.valier.tweaks.moon.BlockSilverwoodLog();
+        silverLog.setCreativeTab(tab);
+        GameRegistry.registerBlock(silverLog, "silverwood_log");
+        silverPlanks = moon(com.valier.tweaks.moon.BlockMoonDeco.PLANKS);
+        silverLeaves = moon(com.valier.tweaks.moon.BlockMoonDeco.LEAVES);
+        silverSapling = moon(com.valier.tweaks.moon.BlockMoonDeco.SAPLING);
+        glowcapStem = moon(com.valier.tweaks.moon.BlockMoonDeco.STEM);
+        glowcapCap = moon(com.valier.tweaks.moon.BlockMoonDeco.CAP);
+        glowVine = moon(com.valier.tweaks.moon.BlockMoonDeco.GLOWVINE);
+        starbloom = moon(com.valier.tweaks.moon.BlockMoonDeco.STARBLOOM);
+        alienFern = moon(com.valier.tweaks.moon.BlockMoonDeco.FERN);
+        frostFern = moon(com.valier.tweaks.moon.BlockMoonDeco.FROST_FERN);
+        moonReeds = moon(com.valier.tweaks.moon.BlockMoonDeco.REEDS);
+        floatingPad = new com.valier.tweaks.moon.BlockFloatingPad();
+        floatingPad.setCreativeTab(tab);
+        GameRegistry.registerBlock(floatingPad, net.minecraft.item.ItemLilyPad.class, "floating_pad");
+        net.minecraftforge.oredict.OreDictionary.registerOre("logWood", new net.minecraft.item.ItemStack(silverLog, 1, net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE));
+        net.minecraftforge.oredict.OreDictionary.registerOre("plankWood", silverPlanks);
+        net.minecraftforge.oredict.OreDictionary.registerOre("treeLeaves", silverLeaves);
+        net.minecraftforge.oredict.OreDictionary.registerOre("treeSapling", silverSapling);
     }
 }

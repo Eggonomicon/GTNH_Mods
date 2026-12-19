@@ -1,22 +1,23 @@
-"""Offline Moon pruner (Valier Tweaks 2.6.0): drop every Moon chunk except the kept ones, so they generate again,
-with the Moon biomes, when players reach them.
+"""Offline Moon pruner (Valier Tweaks 2.6.0): the whole Moon generates again, with the Moon biomes, when players
+reach it; the player-built parts of the oxygen-machine chunks are put back on the new terrain.
 
 Run only with the server STOPPED, after a backup, with Python 3:
 
     python -I moon_prune.py --world C:/path/World                 # dry run: says what it would do
     python -I moon_prune.py --world C:/path/World --apply --backup C:/path/moon-backup
 
-Kept chunks: every chunk holding an oxygen machine (--keep-oxygen, the default), plus any given with --keep x,z
-(chunk coordinates, repeatable). The kept chunks' bytes in the region files are not touched: the other chunks'
-entries in each region header are cleared (Minecraft reuses their space), and region files with nothing kept are
-moved to the backup. The Moon's village starts (data/MoonVillage.dat) and village records (data/villages.dat) are
-moved to the backup too: they hold the old ground heights and would rebuild villages at them. Everything this script
-changes or removes is copied to --backup first; copying that folder back over DIM28 undoes it.
+Every chunk holding an oxygen machine is recorded whole into DIM28/valier-moon-merge/ (c.<x>.<z>.nbt). Then every
+Moon chunk is dropped: region files are moved to the backup. On its next start with moonBiomes=true, Valier Tweaks
+2.6.0 makes those chunks with the new terrain and puts their player-placed blocks, tile entities and entities back
+(MoonMerge), once, and writes DIM28/valier-moon-merge-report.txt. --keep x,z (repeatable) keeps a chunk whole
+instead. The Moon's village starts (data/MoonVillage.dat) and village records (data/villages.dat) go to the backup
+too: they hold the old ground heights and would rebuild villages at them. Copying the backup's DIM28 back over the
+world (and deleting valier-moon-merge) undoes it all.
 """
 import argparse, gzip, hashlib, io, os, shutil, struct, sys, zlib
 
-# Tile entity ids of oxygen machines: Galacticraft (core and Mars), GalaxySpace, Amun-Ra, GTNH. Others whose id has
-# "oxygen" in it are kept too and listed apart.
+# Tile entity ids of oxygen machines: Galacticraft (core and Mars), GalaxySpace, Amun-Ra, GTNH; and any whose id has
+# "oxygen" in it.
 OXYGEN_IDS = {
     'Air Collector', 'Air Distributor', 'Air Compressor', 'Air Decompressor', 'Air Sealer', 'Oxygen Storage Module',
     'Oxygen Detector', 'Oxygen Pipe', 'Air Lock Controller',
@@ -91,82 +92,139 @@ def server_running(world):
         return True
 
 
+NATURAL = ('GalacticraftCore:tile.moonBlock', 'minecraft:bedrock', 'GalacticraftCore:tile.fallenMeteor', 'minecraft:mob_spawner',
+           'minecraft:web', 'minecraft:lava', 'minecraft:flowing_lava', 'Thaumcraft:blockAiry')
+
+
+def block_names(world):
+    with open(os.path.join(world, 'level.dat'), 'rb') as f: raw = gzip.decompress(f.read())
+    f = io.BytesIO(raw); f.read(1); n = struct.unpack('>H', f.read(2))[0]; f.read(n)
+    ld = rd(f, 10)
+    return {e['V']: e['K'][1:] for e in ld['FML']['ItemData'] if e['K'].startswith('\x01')}
+
+
+def player_looking(lvl, names):
+    """(x, y, z) world positions of blocks that are not natural Moon blocks (for the edge report)."""
+    out = []
+    cx, cz = lvl['xPos'], lvl['zPos']
+    for s in lvl.get('Sections') or []:
+        b, add, add2 = s['Blocks'], s.get('Add'), s.get('Add2', s.get('BlocksB2Hi'))
+        for j in range(4096):
+            v = b[j]
+            if add: v |= ((add[j >> 1] >> ((j & 1) * 4)) & 15) << 8
+            if add2: v |= ((add2[j >> 1] >> ((j & 1) * 4)) & 15) << 12
+            if not v: continue
+            n = names.get(v, '?')
+            if n in NATURAL or n.startswith('gregtech:gt.blockores'): continue
+            out.append((cx * 16 + (j & 15), s['Y'] * 16 + (j >> 8), cz * 16 + ((j >> 4) & 15), n))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--world', required=True)
     ap.add_argument('--dim', default='DIM28')
-    ap.add_argument('--keep', action='append', default=[], help='x,z chunk coordinates to keep as well')
-    ap.add_argument('--no-keep-oxygen', action='store_true', help='keep only the --keep chunks')
+    ap.add_argument('--keep', action='append', default=[], help='x,z: a chunk to keep whole (not regenerated)')
     ap.add_argument('--apply', action='store_true', help='change the world (default: dry run)')
-    ap.add_argument('--backup', help='folder for copies of everything changed or removed (needed with --apply)')
+    ap.add_argument('--backup', help='folder for everything changed or removed (needed with --apply)')
     a = ap.parse_args()
     dim = os.path.join(a.world, a.dim)
+    merge_dir = os.path.join(dim, 'valier-moon-merge')
     if not os.path.isdir(os.path.join(dim, 'region')): sys.exit('no region folder in ' + dim)
     if a.apply and not a.backup: sys.exit('--apply needs --backup')
     if a.apply and server_running(a.world): sys.exit('the world is locked: stop the server first')
+    if os.path.isdir(merge_dir): sys.exit(merge_dir + ' is still waiting from an earlier run: start the server once first')
+    names = block_names(a.world)
 
     keep = {tuple(int(v) for v in k.split(',')) for k in a.keep}
-    found = []  # (cx, cz, id, x, y, z)
-    files = []  # (path, rx, rz, bytes, [(i, cx, cz, payload)])
-    total = 0
+    oxygen = {}  # (cx, cz) -> [(id, x, y, z)]
+    payloads, total = {}, 0
+    files = []
     for path, rx, rz in regions(dim):
         data = open(path, 'rb').read()
         cs = list(chunks_of(data, rx, rz))
         total += len(cs)
-        files.append((path, rx, rz, data, cs))
-        if a.no_keep_oxygen: continue
+        files.append((path, data, cs))
         for i, cx, cz, payload in cs:
+            payloads[(cx, cz)] = payload
             for t in chunk_nbt(payload)['Level'].get('TileEntities') or []:
                 tid = t.get('id', '')
                 if tid in OXYGEN_IDS or 'oxygen' in tid.lower():
-                    found.append((cx, cz, tid, t.get('x'), t.get('y'), t.get('z')))
-                    keep.add((cx, cz))
-    present = {(cx, cz) for _, _, _, _, cs in files for _, cx, cz, _ in cs}
+                    oxygen.setdefault((cx, cz), []).append((tid, t.get('x'), t.get('y'), t.get('z')))
+    oxygen = {k: v for k, v in oxygen.items() if k not in keep}
     print('%s: %d region files, %d chunks' % (dim, len(files), total))
-    for r in found: print('  oxygen: chunk %d,%d  %s at %s %s %s' % r)
-    for k in sorted(keep): print('  keep chunk %d,%d%s' % (k[0], k[1], '' if k in present else ' (not generated: nothing to keep)'))
-    kept_hashes = {}
-    drop_files, edit_files, dropped = [], [], 0
-    for path, rx, rz, data, cs in files:
-        mine = [c for c in cs if (c[1], c[2]) in keep]
-        for _, cx, cz, payload in mine: kept_hashes[(cx, cz)] = hashlib.sha256(payload).hexdigest()
-        dropped += len(cs) - len(mine)
-        if not mine: drop_files.append(path)
-        elif len(mine) < len(cs): edit_files.append((path, data, cs, mine))
+    for (cx, cz), ms in sorted(oxygen.items()):
+        print('  oxygen chunk %d,%d (blocks x %d..%d, z %d..%d): %s' % (cx, cz, cx * 16, cx * 16 + 15, cz * 16, cz * 16 + 15,
+              ', '.join('%s at %s %s %s' % m for m in ms)))
+        # builds that cross the chunk's edge: non-natural blocks in the 8 chunks round it, within 4 blocks of it
+        for dx in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                n = (cx + dx, cz + dz)
+                if n == (cx, cz) or n not in payloads or n in oxygen or n in keep: continue
+                near = [p for p in player_looking(chunk_nbt(payloads[n])['Level'], names)
+                        if cx * 16 - 4 <= p[0] <= cx * 16 + 19 and cz * 16 - 4 <= p[2] <= cz * 16 + 19]
+                if not near: continue
+                kinds = {}
+                for p in near: kinds[p[3]] = kinds.get(p[3], 0) + 1
+                print('    NOTE: %d non-natural blocks next to it in chunk %d,%d (x %d..%d, y %d..%d, z %d..%d): %s; they regenerate'
+                      % (len(near), n[0], n[1], min(p[0] for p in near), max(p[0] for p in near), min(p[1] for p in near),
+                         max(p[1] for p in near), min(p[2] for p in near), max(p[2] for p in near), kinds))
+    for k in sorted(keep): print('  keep chunk %d,%d whole%s' % (k[0], k[1], '' if k in payloads else ' (not generated: nothing to keep)'))
+    kept = {k for k in keep if k in payloads}
     extra = [os.path.join(dim, 'data', n) for n in ('MoonVillage.dat', 'villages.dat') if os.path.exists(os.path.join(dim, 'data', n))]
-    print('would drop %d chunks, keep %d; remove %d region files, edit %d; move %s' % (
-        dropped, len(kept_hashes), len(drop_files), len(edit_files), [os.path.basename(p) for p in extra]))
+    print('would record %d oxygen chunks for the merge, keep %d whole, drop %d; move %s' % (
+        len(oxygen), len(kept), total - len(kept), [os.path.basename(p) for p in extra]))
+    if not oxygen: print('  NOTE: no oxygen machine found: nothing will be merged')
     if not a.apply:
         print('dry run: nothing changed (add --apply --backup <folder>)')
         return
-    if len(keep) == 0 and not a.no_keep_oxygen: sys.exit('no oxygen machine found: refusing to drop the whole Moon')
 
     bdir = os.path.join(a.backup, a.dim)
     os.makedirs(os.path.join(bdir, 'region'), exist_ok=True)
     os.makedirs(os.path.join(bdir, 'data'), exist_ok=True)
-    for path, _, _, _ in edit_files: shutil.copy2(path, os.path.join(bdir, 'region'))
-    for path in drop_files: shutil.move(path, os.path.join(bdir, 'region'))
-    for path in extra: shutil.move(path, os.path.join(bdir, 'data'))
-    for path, data, cs, mine in edit_files:
+    os.makedirs(merge_dir)
+    recorded = {}
+    for (cx, cz) in oxygen:
+        payload = payloads[(cx, cz)]
+        ln, kind = struct.unpack('>IB', payload[:5])
+        raw = zlib.decompress(payload[5:4 + ln]) if kind == 2 else gzip.decompress(payload[5:4 + ln])
+        out = os.path.join(merge_dir, 'c.%d.%d.nbt' % (cx, cz))
+        with open(out, 'wb') as f: f.write(gzip.compress(raw))
+        recorded[(cx, cz)] = hashlib.sha256(raw).hexdigest()
+    kept_hashes = {}
+    for path, data, cs in files:
+        mine = [c for c in cs if (c[1], c[2]) in kept]
+        if not mine:
+            shutil.move(path, os.path.join(bdir, 'region'))
+            continue
+        shutil.copy2(path, os.path.join(bdir, 'region'))
         b = bytearray(data)
         keep_i = {i for i, _, _, _ in mine}
-        for i, _, _, _ in cs:
-            if i in keep_i: continue
+        for i, cx, cz, payload in cs:
+            if i in keep_i:
+                kept_hashes[(cx, cz)] = hashlib.sha256(payload).hexdigest()
+                continue
             b[i * 4:i * 4 + 4] = b'\0\0\0\0'          # location
             b[4096 + i * 4:4096 + i * 4 + 4] = b'\0\0\0\0'  # timestamp
         tmp = path + '.prune'
         with open(tmp, 'wb') as f: f.write(b)
         os.replace(tmp, path)
-    # Check: the kept chunks read back byte for byte, nothing else is left.
-    left, bad = 0, []
+    for path in extra: shutil.move(path, os.path.join(bdir, 'data'))
+    # Check: the recordings read back, the kept chunks are byte for byte, nothing else is left.
+    bad = []
+    for (cx, cz), h in recorded.items():
+        with open(os.path.join(merge_dir, 'c.%d.%d.nbt' % (cx, cz)), 'rb') as f:
+            if hashlib.sha256(gzip.decompress(f.read())).hexdigest() != h: bad.append(('recording', cx, cz))
+    left = 0
     for path, rx, rz in regions(dim):
         for _, cx, cz, payload in chunks_of(open(path, 'rb').read(), rx, rz):
             left += 1
-            if kept_hashes.get((cx, cz)) != hashlib.sha256(payload).hexdigest(): bad.append((cx, cz))
-    print('applied: %d chunks left, %d kept unchanged, %d wrong %s; backup in %s' % (
-        left, len(kept_hashes) - len([b for b in bad if b in kept_hashes]), len(bad), bad, a.backup))
-    with open(os.path.join(a.backup, 'kept-chunks.txt'), 'w') as f:
-        for k, h in sorted(kept_hashes.items()): f.write('%d %d %s\n' % (k[0], k[1], h))
+            if kept_hashes.get((cx, cz)) != hashlib.sha256(payload).hexdigest(): bad.append(('chunk', cx, cz))
+    with open(os.path.join(a.backup, 'pruned.txt'), 'w') as f:
+        for k, h in sorted(recorded.items()): f.write('recorded %d %d %s\n' % (k[0], k[1], h))
+        for k, h in sorted(kept_hashes.items()): f.write('kept %d %d %s\n' % (k[0], k[1], h))
+    print('applied: %d oxygen chunks recorded in %s, %d chunks left (kept whole), %d wrong %s; backup in %s' % (
+        len(recorded), merge_dir, left, len(bad), bad, a.backup))
     if bad or left != len(kept_hashes): sys.exit('CHECK FAILED')
 
 

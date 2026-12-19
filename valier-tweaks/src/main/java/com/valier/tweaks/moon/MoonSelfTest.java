@@ -149,6 +149,7 @@ public final class MoonSelfTest {
             if (next >= toLoad.size()) {
                 log("moon: " + toLoad.size() + " chunks loaded/made in " + genNanos / 1_000_000 + " ms of tick time, "
                     + (System.nanoTime() - wallStart) / 1_000_000 + " ms wall");
+                genTime();
                 stage = 1;
                 ticks = 0;
             }
@@ -232,6 +233,23 @@ public final class MoonSelfTest {
                 b.biomeName + ": evolved mobs spawn (" + biomeMobs.getOrDefault(b.biomeName, 0) + ")");
             bench();
             finish();
+        }
+    }
+
+    /** Making and filling in the same chunks, old run against new run (the old run leaves its time beside the worlds). */
+    private void genTime() {
+        if (switchRun) return;
+        File f = new File(DimensionManager.getCurrentSaveRootDirectory().getAbsoluteFile().getParentFile(), "valier-moon-oldgen.txt");
+        try {
+            if (!on) {
+                Files.write(f.toPath(), Long.toString(genNanos).getBytes(StandardCharsets.UTF_8));
+                return;
+            }
+            if (!f.exists()) return;
+            double ratio = (double) genNanos / Long.parseLong(new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8).trim());
+            check(ratio <= 1.5, String.format("making and filling in the chunks takes at most 1.5x the old run's time (%.2fx)", ratio));
+        } catch (Exception ex) {
+            check(false, "the old run's generation time can be read: " + ex);
         }
     }
 
@@ -404,9 +422,9 @@ public final class MoonSelfTest {
             + moon[0] + ", tin " + moon[1] + ", cheese " + moon[2] + "), dungeon bricks " + moon[14] + " (by the surface " + exposedBricks
             + "), boss spawners " + boss + ", treasure chests " + treasure + ", spawners " + spawners + ", villagers " + villagers
             + ", packed ice " + total(blocks, Blocks.packed_ice) + ", meteoric iron " + total(blocks, GCBlocks.fallenMeteor));
-        log("MOON " + mode + " Valier blocks: mare " + total(blocks, ModBlocks.mareRegolith) + ", moss " + total(blocks, ModBlocks.lunarMoss)
-            + ", impact glass " + total(blocks, ModBlocks.impactGlass) + ", starglass " + total(blocks, ModBlocks.starglass)
-            + ", moonbloom " + total(blocks, ModBlocks.moonbloom) + "; surface y " + minTop + " to " + maxTop);
+        StringBuilder valier = new StringBuilder();
+        for (Block vb : valierBlocks()) valier.append(name(vb).replace("valiertweaks:", "")).append(' ').append(total(blocks, vb)).append(", ");
+        log("MOON " + mode + " Valier blocks: " + valier + "surface y " + minTop + " to " + maxTop);
         log("MOON " + mode + " biomes (columns): " + biomes + "; tiles: " + tiles);
         log("MOON " + mode + " mobs: " + mobs);
         check(village == null || villagers > 0, "moon villages are made (" + villagers + " villagers round chunk " + java.util.Arrays.toString(village) + ")");
@@ -423,6 +441,12 @@ public final class MoonSelfTest {
                 check(false, "the chunk hashes are written: " + ex);
             }
         }
+    }
+
+    static Block[] valierBlocks() {
+        return new Block[] { ModBlocks.alienGrass, ModBlocks.lunarMoss, ModBlocks.mareSoil, ModBlocks.impactGlass, ModBlocks.starglass,
+            ModBlocks.silverLog, ModBlocks.silverLeaves, ModBlocks.glowcapStem, ModBlocks.glowcapCap, ModBlocks.glowVine, ModBlocks.starbloom,
+            ModBlocks.alienFern, ModBlocks.frostFern, ModBlocks.moonReeds, ModBlocks.floatingPad };
     }
 
     private boolean inPatch(double x, double z) {
@@ -547,9 +571,12 @@ public final class MoonSelfTest {
         boolean same = true;
         for (MoonBiome b : MoonBiomes.all) same &= b.getSpawnableList(EnumCreatureType.monster).equals(flat.getSpawnableList(EnumCreatureType.monster));
         check(same, "every Moon biome has Galacticraft's Moon mob list (" + flat.getSpawnableList(EnumCreatureType.monster).size() + " mobs)");
-        check(micdoodle8.mods.galacticraft.core.world.gen.MapGenVillageMoon.villageSpawnBiomes.contains(MoonBiomes.highlands)
-            && micdoodle8.mods.galacticraft.core.world.gen.MapGenVillageMoon.villageSpawnBiomes.contains(MoonBiomes.mare),
-            "Lunar Highlands and Mare are moon village biomes");
+        check(micdoodle8.mods.galacticraft.core.world.gen.MapGenVillageMoon.villageSpawnBiomes.contains(MoonBiomes.meadows)
+            && micdoodle8.mods.galacticraft.core.world.gen.MapGenVillageMoon.villageSpawnBiomes.contains(MoonBiomes.barren),
+            "Starbloom Meadows and Barren Regolith are moon village biomes");
+        List<String> ticking = new ArrayList<>();
+        for (Block vb : valierBlocks()) if (vb.getTickRandomly() && vb != ModBlocks.floatingPad) ticking.add(name(vb));
+        check(ticking.isEmpty(), "no Moon block ticks (grass doesn't spread, leaves don't decay; only the sapling grows): " + ticking);
     }
 
     /**
@@ -561,6 +588,7 @@ public final class MoonSelfTest {
         ValierMoonChunkProvider gen = (ValierMoonChunkProvider) world.theChunkProviderServer.currentChunkProvider;
         WorldChunkManager map = world.getWorldChunkManager();
         int lo = 999, hi = 0, bestX = cx, bestZ = cz, best = b == MoonBiomes.peaks ? -1 : 999;
+        MoonBiome.Life life = b.life;
         int[] here = gen.groundHeights(cx, cz);
         int range = 0;
         for (int h : here) {
@@ -570,7 +598,7 @@ public final class MoonSelfTest {
         range = hi - lo;
         lo = 999;
         hi = 0;
-        boolean scan = b == MoonBiomes.peaks || b == MoonBiomes.rilles || b == MoonBiomes.basins;
+        boolean scan = b == MoonBiomes.peaks || b == MoonBiomes.rilleGardens || b == MoonBiomes.frost;
         for (int i = -12; scan && i <= 12; i++) for (int k = -12; k <= 12; k++) {
             int[] h = gen.groundHeights(cx + i, cz + k);
             for (int c = 0; c < 256; c++) {
@@ -587,9 +615,9 @@ public final class MoonSelfTest {
         }
         if (scan) log("moon: " + b.biomeName + " height map near " + (cx << 4) + "," + (cz << 4) + ": y " + lo + " to " + hi);
         if (b == MoonBiomes.peaks) check(hi >= 130, "Highland Peaks: mountains to y 130 and more (" + hi + ")");
-        if (b == MoonBiomes.rilles) check(lo <= 58, "Rilles: trenches 12 or more deep (lowest " + lo + ")");
-        if (b == MoonBiomes.mare) check(range <= 20, "Mare: flat (heights in one chunk span " + range + ")");
-        if (b == MoonBiomes.craterFields) check(range >= 10, "Crater Fields: rough with craters (one chunk spans " + range + ")");
+        if (b == MoonBiomes.rilleGardens) check(lo <= 60, "Rille Gardens: trenches 10 or more deep (lowest " + lo + ")");
+        if (b == MoonBiomes.lakes) check(range <= 20, "Mare Lakes: flat (heights in one chunk span " + range + ")");
+        if (b == MoonBiomes.mossCraters) check(range >= 10, "Moss Craters: rough with craters (one chunk spans " + range + ")");
         check(lo == 999 || lo >= ValierMoonChunkProvider.FLOOR, b.biomeName + ": the ground stays at y " + ValierMoonChunkProvider.FLOOR + " or above");
         cx = bestX;
         cz = bestZ;
@@ -611,23 +639,50 @@ public final class MoonSelfTest {
                 }
             }
         }
-        int ice = n.getOrDefault(Blocks.packed_ice, 0);
-        String what = b.biomeName + " at " + (cx << 4) + "," + (cz << 4) + ": ground y " + min + " to " + max + ", ice " + ice
-            + ", mare " + n.getOrDefault(ModBlocks.mareRegolith, 0) + ", moss " + n.getOrDefault(ModBlocks.lunarMoss, 0)
-            + ", impact glass " + n.getOrDefault(ModBlocks.impactGlass, 0) + ", starglass " + n.getOrDefault(ModBlocks.starglass, 0)
-            + " (lit " + lit + "), moonbloom " + n.getOrDefault(ModBlocks.moonbloom, 0);
+        int ice = n.getOrDefault(Blocks.packed_ice, 0), water = n.getOrDefault(Blocks.water, 0);
+        StringBuilder sb = new StringBuilder();
+        for (Block vb : valierBlocks()) if (n.getOrDefault(vb, 0) > 0) sb.append(name(vb).replace("valiertweaks:", "")).append(' ').append(n.get(vb)).append(", ");
+        String what = b.biomeName + " at " + (cx << 4) + "," + (cz << 4) + ": ground y " + min + " to " + max + ", ice " + ice + ", water " + water
+            + ", moon blocks " + n.getOrDefault(GCBlocks.blockMoon, 0) + ", " + sb + "starglass lit " + lit;
         log("moon: " + what);
-        if (b == MoonBiomes.mare) check(n.getOrDefault(ModBlocks.mareRegolith, 0) > 300, "Mare: dark regolith on top (" + what + ")");
-        else if (b == MoonBiomes.peaks) check(max >= 120, "Highland Peaks: tall mountains in the real chunks (" + max + ")");
-        else if (b == MoonBiomes.basins) {
-            check(ice > 0, "Shadowed Basins: packed ice in the low ground (" + ice + ")");
-            check(ice == 0 || Blocks.packed_ice.getTickRandomly() == false, "packed ice never melts (no random ticks)");
-        } else if (b == MoonBiomes.starglass) check(n.getOrDefault(ModBlocks.starglass, 0) > 0 && n.getOrDefault(ModBlocks.impactGlass, 0) > 0 && lit > 0,
-            "Starglass Fields: glowing crystal and impact glass (" + what + ")");
-        else if (b == MoonBiomes.moonbloom) check(n.getOrDefault(ModBlocks.lunarMoss, 0) > 300 && n.getOrDefault(ModBlocks.moonbloom, 0) > 0,
-            "Moonbloom Hollows: moss and moonbloom (" + what + ")");
-        else if (b == MoonBiomes.rilles) check(min <= 60, "Rilles: a trench in the real chunks (" + min + ")");
-        else check(n.getOrDefault(GCBlocks.blockMoon, 0) > 0, b.biomeName + ": moon turf and rock (" + what + ")");
+        int grass = n.getOrDefault(ModBlocks.alienGrass, 0), moss = n.getOrDefault(ModBlocks.lunarMoss, 0), mare = n.getOrDefault(ModBlocks.mareSoil, 0);
+        int logs = n.getOrDefault(ModBlocks.silverLog, 0), leaves = n.getOrDefault(ModBlocks.silverLeaves, 0), vines = n.getOrDefault(ModBlocks.glowVine, 0);
+        int fern = n.getOrDefault(ModBlocks.alienFern, 0), bloom = n.getOrDefault(ModBlocks.starbloom, 0);
+        switch (life) {
+            case FOREST:
+                check(grass > 300 && logs > 20 && leaves > 60 && fern > 0, "Silverwood Forest: trees, grass and ferns (" + what + ")");
+                break;
+            case GLOWCAP:
+                check(moss > 300 && n.getOrDefault(ModBlocks.glowcapCap, 0) > 20 && n.getOrDefault(ModBlocks.glowcapStem, 0) > 4 && vines > 0,
+                    "Glowcap Jungle: giant glowcaps with vines, on moss (" + what + ")");
+                break;
+            case MEADOW:
+                check(grass > 300 && bloom > 10 && fern > 0, "Starbloom Meadows: grass full of starblooms (" + what + ")");
+                break;
+            case CRYSTAL:
+                check(n.getOrDefault(ModBlocks.starglass, 0) > 0 && n.getOrDefault(ModBlocks.impactGlass, 0) > 0 && lit > 0 && grass > 100,
+                    "Crystal Grove: glowing crystal and impact glass among grass (" + what + ")");
+                break;
+            case LAKES:
+                check(water > 100 && mare > 100 && n.getOrDefault(ModBlocks.moonReeds, 0) + n.getOrDefault(ModBlocks.floatingPad, 0) > 0,
+                    "Mare Lakes: still lakes on mare soil, with reeds or pads (" + what + ")");
+                break;
+            case MOSS_CRATERS:
+                check(moss > 300 && vines > 0, "Moss Craters: moss and vines down the crater walls (" + what + ")");
+                break;
+            case RILLE_GARDEN:
+                check(min <= 62 && vines > 0 && grass > 100, "Rille Gardens: a trench with vines on its walls (" + what + ")");
+                break;
+            case FROST:
+                check(ice > 0 && n.getOrDefault(ModBlocks.frostFern, 0) > 0, "Frost Hollows: packed ice and frost ferns (" + what + ")");
+                check(Blocks.packed_ice.getTickRandomly() == false, "packed ice never melts (no random ticks)");
+                break;
+            case PEAKS:
+                check(max >= 120, "Highland Peaks: tall mountains in the real chunks (" + max + ")");
+                break;
+            default:
+                check(n.getOrDefault(GCBlocks.blockMoon, 0) > 0 && grass + moss + logs == 0, "Barren Regolith: bare moon turf and rock (" + what + ")");
+        }
     }
 
     // ---- timing ----

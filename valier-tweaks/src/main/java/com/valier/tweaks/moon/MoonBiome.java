@@ -4,37 +4,54 @@ import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.world.biome.BiomeGenBase;
 
 /**
- * One of the Moon's biomes (2.6.0). It carries the terrain numbers {@link ValierMoonChunkProvider} blends, and the
- * same mob lists as Galacticraft's one Moon biome, so evolved mobs spawn as before.
+ * One of the Moon's biomes (2.6.0). It carries the terrain numbers {@link ValierMoonChunkProvider} blends, what grows
+ * there ({@link Life}, see {@link MoonFeatures}), and the same mob lists as Galacticraft's one Moon biome, so evolved
+ * mobs spawn as before.
  */
 public final class MoonBiome extends BiomeGenBase {
 
-    /** Top block: moon turf, dark mare regolith, or lunar moss. */
+    /** Top block: alien grass, lunar moss, dark mare soil, or bare moon turf. */
     public enum Surface {
-        TURF,
+        GRASS,
+        MOSS,
         MARE,
-        MOSS
+        TURF
     }
 
-    /** Ground height, rolling hills, mountain height, rilles (0 or 1) and basins (0 or 1). */
+    /** What grows and stands on the ground, one per biome. */
+    public enum Life {
+        FOREST,
+        GLOWCAP,
+        MEADOW,
+        CRYSTAL,
+        LAKES,
+        MOSS_CRATERS,
+        RILLE_GARDEN,
+        FROST,
+        PEAKS,
+        BARREN
+    }
+
+    /** Ground height, rolling hills, mountain height, rilles (0 or 1) and basins (0 to 1). */
     public final double base, hills, peaks, rille, basin;
     /** Craters: how many, how big, how deep, how high the rim. */
     public final double craters, craterSize, craterDepth, rim;
     public final Surface surface;
-    /** Shadowed Basins: packed ice fills the low ground up to {@link ValierMoonChunkProvider#ICE_TOP}. */
+    public final Life life;
+    /** Frost Hollows: packed ice fills the low ground up to {@link ValierMoonChunkProvider#ICE_TOP}, not water. */
     public final boolean ice;
-    /** Starglass Fields and Moonbloom Hollows: the two rare fantasy biomes. */
-    public final boolean starglass, moonbloom;
     public final int weight;
 
-    MoonBiome(int id, String name, int color, int weight, double base, double hills, double peaks, double rille,
-        double basin, double craters, double craterSize, double craterDepth, double rim, Surface surface, boolean ice,
-        boolean starglass, boolean moonbloom) {
+    MoonBiome(int id, String name, int color, int weight, Life life, Surface surface, double base, double hills,
+        double peaks, double rille, double basin, double craters, double craterSize, double craterDepth, double rim,
+        boolean ice) {
         super(id);
         setBiomeName(name);
         setColor(color);
         setDisableRain();
         this.weight = weight;
+        this.life = life;
+        this.surface = surface;
         this.base = base;
         this.hills = hills;
         this.peaks = peaks;
@@ -44,10 +61,7 @@ public final class MoonBiome extends BiomeGenBase {
         this.craterSize = craterSize;
         this.craterDepth = craterDepth;
         this.rim = rim;
-        this.surface = surface;
         this.ice = ice;
-        this.starglass = starglass;
-        this.moonbloom = moonbloom;
         this.rainfall = 0F;
     }
 

@@ -76,7 +76,7 @@ public final class TweaksConfig {
     public static boolean worldEditRanks = true;
     public static boolean endlessWands = true;
     public static boolean moonBiomes = false;
-    public static int[] moonBiomeIds = { 145, 146, 147, 148, 150, 152, 153, 154 };
+    public static int[] moonBiomeIds = { 145, 146, 147, 148, 150, 152, 153, 154, 159, 139 };
     public static int moonBiomeSize = 7;
 
     private TweaksConfig() {}
@@ -372,11 +372,11 @@ public final class TweaksConfig {
             + "rank with worldedit: true (or single worldedit.* nodes) gets WorldEdit without op. Ops keep it either way.");
         cat = "moon";
         c.setCategoryComment(cat, "Moon biomes (2.6.0): Galacticraft's Moon gets real biome terrain.");
-        moonBiomes = c.getBoolean("moonBiomes", cat, false, "New Moon chunks are made with eight biomes (Lunar Highlands, Mare, "
-            + "Crater Fields, Rilles, Highland Peaks, Shadowed Basins, Starglass Fields, Moonbloom Hollows) instead of one flat "
-            + "biome. Chunks already made stay as they are. Ores, dungeons, villages, meteors and mobs are Galacticraft's and "
+        moonBiomes = c.getBoolean("moonBiomes", cat, false, "New Moon chunks are made with ten living, alien biomes (Silverwood "
+            + "Forest, Glowcap Jungle, Starbloom Meadows, Crystal Grove, Mare Lakes, Moss Craters, Rille Gardens, Frost Hollows, "
+            + "Highland Peaks, Barren Regolith) instead of one flat biome; still no air. Chunks already made stay as they are. Ores, dungeons, villages, meteors and mobs are Galacticraft's and "
             + "GregTech's as before. Server only (players still need Valier Tweaks 2.6 for the new blocks).");
-        moonBiomeIds = c.get(cat, "moonBiomeIds", moonBiomeIds, "The eight biomes' IDs, in the order above. Each must be free; "
+        moonBiomeIds = c.get(cat, "moonBiomeIds", moonBiomeIds, "The ten biomes' IDs, in the order above. Each must be free; "
             + "if one isn't, the log says so and lists free ones, and the biomes are off. Players' configs should match the "
             + "server's (only F3's biome name uses them).").getIntList();
         moonBiomeSize = c.getInt("moonBiomeSize", cat, 7, 4, 10, "Biome size: each first cell is 4 x 2^size blocks across "
