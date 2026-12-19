@@ -140,6 +140,7 @@ public class ValierTweaks {
         MinecraftForge.EVENT_BUS.register(new com.valier.tweaks.grid.GridEvents()); // sneak + wrench on grid blocks
         if (cpw.mods.fml.common.Loader.isModLoaded("GalacticraftCore"))
             MinecraftForge.EVENT_BUS.register(new com.valier.tweaks.moon.AlienTrades.Events()); // 2.8.0: alien villagers trade
+        if (cpw.mods.fml.common.Loader.isModLoaded("GalacticraftMars")) com.valier.tweaks.planet.PlanetPeoples.register(this); // 2.9.0
         com.valier.tweaks.grid.GridNets grid = new com.valier.tweaks.grid.GridNets();
         MinecraftForge.EVENT_BUS.register(grid); // the overworld unloading
         FMLCommonHandler.instance()
@@ -219,6 +220,7 @@ public class ValierTweaks {
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
         com.valier.tweaks.moon.MoonBiomes.make(); // 2.6.0: after Galacticraft made its own Moon biome
+        com.valier.tweaks.planet.PlanetBiomes.make(); // 2.9.0: Mars, Phobos and Deimos (after the Moon's, which set the village list)
         if (Loader.isModLoaded("ThaumicHorizons") && Loader.isModLoaded("GalacticraftCore")) { // 2.7.0: after Thaumic Horizons' recipes
             com.valier.tweaks.space.SpaceInfusions.postInit();
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.valier.tweaks.space.SpaceEvents());
@@ -249,6 +251,7 @@ public class ValierTweaks {
     @Mod.EventHandler
     public void serverStarting(FMLServerStartingEvent event) {
         com.valier.tweaks.moon.MoonBiomes.checkIds();
+        com.valier.tweaks.planet.PlanetBiomes.checkIds();
         if (Loader.isModLoaded("GalacticraftCore")) com.valier.tweaks.moon.MoonMerge.serverStarting(); // 2.6.0: oxygen chunks recorded by tools/moon_prune.py
         event.registerServerCommand(new PdimCommand());
         event.registerServerCommand(new Spectators.Command());

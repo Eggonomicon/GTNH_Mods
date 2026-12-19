@@ -29,6 +29,7 @@ public class ClientProxy extends CommonProxy {
         cpw.mods.fml.common.FMLCommonHandler.instance()
             .bus()
             .register(new ClientSpectator.Ticks()); // spectator: through blocks
+        if (cpw.mods.fml.common.Loader.isModLoaded("GalacticraftMars")) RenderPeople.register(); // 2.9.0: the planets' peoples
         if (DevClient.ENABLED) DevClient.register();
         else if (DevClient.JOIN) DevClient.registerJoin();
         else if (DevSkins.ENABLED) DevSkins.register(); // 2.4.4: -PvalierDevClient=skins

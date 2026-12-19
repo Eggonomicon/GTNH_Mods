@@ -81,6 +81,14 @@ public final class TweaksConfig {
     public static String[] moonTrades = com.valier.tweaks.moon.AlienTradeDefaults.LINES;
     public static int[] moonBiomeIds = { 145, 146, 147, 148, 150, 152, 153, 154, 159, 139 };
     public static int moonBiomeSize = 7;
+    // 2.9.0: Mars, Phobos and Deimos
+    public static boolean marsBiomes = false, phobosBiomes = false, deimosBiomes = false, planetTradesOn = true;
+    public static int[] marsBiomeIds = { 2900, 2901, 2902, 2903, 2904, 2905, 2906, 2907, 2908, 2909, 2910, 2911, 2912, 2913 };
+    public static int[] phobosBiomeIds = { 2920, 2921, 2922, 2923, 2924, 2925 };
+    public static int[] deimosBiomeIds = { 2930, 2931, 2932, 2933, 2934, 2935 };
+    public static int planetBiomeSize = 7;
+    public static String[] planetTrades = com.valier.tweaks.planet.PlanetTradeDefaults.LINES;
+    public static String[] planetLoot = com.valier.tweaks.planet.PlanetTradeDefaults.LOOT;
     public static boolean spaceInfusions = true;
     public static int spaceInfusionIdBase = 9100;
     public static String[] spaceBands = {};
@@ -396,6 +404,24 @@ public final class TweaksConfig {
             + "\"kind|item|count|price|currency\". kind: outfitter, prospector or gardener; item: modid:name, modid:name:meta or "
             + "ore:oreDictName (its first item); price 1 to 128; currency raw (raw meteoric iron, the default) or ingot. Lines "
             + "naming nothing in the pack are left out (the log lists them). No schematics or anything above the Moon's tier.");
+        cat = "planets";
+        c.setCategoryComment(cat, "Mars, Phobos and Deimos biomes (2.9.0), as the Moon's: living biome terrain, villages of their own peoples, trades and loot.");
+        marsBiomes = c.getBoolean("marsBiomes", cat, false, "New Mars chunks are made with fourteen biomes (six common, four uncommon "
+            + "and four rare: Bloodglass Wastes, Sporeheart Jungle, Skyrock Spires, Ruins of the First Ones), and Verdani villages. Chunks "
+            + "already made stay as they are. Its dungeon and boss, caverns, Slimeling eggs, Desh, GregTech ores, meteors and mobs are kept.");
+        phobosBiomes = c.getBoolean("phobosBiomes", cat, false, "New Phobos chunks get six biomes (rare: Shattered Halo, Dreaming Hollow) and kobold warrens.");
+        deimosBiomes = c.getBoolean("deimosBiomes", cat, false, "New Deimos chunks get six biomes (rare: Mirror Pools, Whispering Monoliths) and goblin huts.");
+        marsBiomeIds = c.get(cat, "marsBiomeIds", marsBiomeIds, "Mars' fourteen biome IDs. Each must be free (the log lists free ones if not). IDs over 255 need EndlessIDs (in GTNH); they keep the overworld's biome mutations (ID + 128) away from them.").getIntList();
+        phobosBiomeIds = c.get(cat, "phobosBiomeIds", phobosBiomeIds, "Phobos' six biome IDs.").getIntList();
+        deimosBiomeIds = c.get(cat, "deimosBiomeIds", deimosBiomeIds, "Deimos' six biome IDs.").getIntList();
+        planetBiomeSize = c.getInt("planetBiomeSize", cat, 7, 4, 10, "Biome size on all three: each first cell is 4 x 2^size blocks across (7: 512).");
+        planetTradesOn = c.getBoolean("planetTradesOn", cat, true, "Mars', Phobos' and Deimos' peoples trade (needs moonTradesOn too).");
+        planetTrades = c.getStringList("planetTrades", cat, com.valier.tweaks.planet.PlanetTradeDefaults.LINES, "What they sell: "
+            + "\"planet:kind|item|count|price|currency\". planet: mars, phobos, deimos or moons (both moons); kind: outfitter, prospector, "
+            + "gardener or mystic (moons only); currency raw, ingot or compressed (compressed meteoric iron). Nothing above the planet's tier.");
+        planetLoot = c.getStringList("planetLoot", cat, com.valier.tweaks.planet.PlanetTradeDefaults.LOOT, "Chest loot: "
+            + "\"table|item|min|max|weight\". table: ruins (Mars' ruins, low tier), cache:phobos (Shattered Halo) or cache:deimos "
+            + "(Whispering Monoliths). An item may end in {nbt}.");
         cat = "space";
         c.setCategoryComment(cat, "Space infusions (2.7.0): Thaumic Horizons self-infusions that protect on planets, alongside suits.");
         spaceInfusions = c.getBoolean("spaceInfusions", cat, true, "Self: Void Lungs (breathe without air), Self: Thermal Hide (heat "

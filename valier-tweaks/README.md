@@ -6,6 +6,28 @@ Gameplay additions for the Valier server. **Since 2.0.0 it is needed on the serv
 The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar
 (the same jar, named `valiertweaks.jar`; keep only one Valier Tweaks jar in `mods`).
 
+## 2.9.0: Mars, Phobos and Deimos come alive (every player needs 2.9.0: forty new blocks and three new peoples)
+
+- **Mars biomes** (config `planets/marsBiomes`, off until the server turns it on): fourteen, as on the Moon. Common:
+  Rust Dunes, Ochre Mesas (banded clay), Crimson Scrublands, Valles Canyons, Dust Basins, Frost Caps. Uncommon:
+  Emberwood Forest, Olympus Highlands (shield volcanoes), Lichen Hollows, Ancient Riverbeds (fossils in the banks).
+  Rare: **Bloodglass Wastes** (glowing red glass shards), **Sporeheart Jungle** (giant glowing sporecaps),
+  **Skyrock Spires** (floating islands, levitation crystals) and the **Ruins of the First Ones** (glyph-stone ruins with
+  low-tier chests, `planets/planetLoot`).
+- **Phobos** (`phobosBiomes`): Groove Plains, Stickney Basin, Rubble Fields, Marsglow Thicket and, rare, the
+  **Shattered Halo** (rock rings in the sky) and the **Dreaming Hollow** (violet fungus, mist-flowers). **Deimos**
+  (`deimosBiomes`): Dust Mantle, Shallow Bowls, Pale Fernlands, Duskwillow Glades and, rare, **Mirror Pools** and the
+  **Whispering Monoliths**. Each patch of Shattered Halo or Whispering Monoliths holds one guarded cache of magic items.
+- **Kept:** under the top 4 blocks it is still each world's own rock, with the same GregTech and Galacticraft ores,
+  Desh, meteors, caverns, Slimeling eggs, Mars' dungeon and the Creeper Boss. Biomes are coloured as the Moon's.
+- **Peoples:** villages on Mars are **Verdani** (tall, green, in red-ochre robes), on Phobos **kobolds** and on
+  Deimos **goblins**, each in a village built of its world's own blocks. Peaceful, as alien villagers are.
+- **They trade** (`planets/planetTrades`): Mars has outfitters, prospectors and gardeners; kobolds lean to
+  prospecting and goblins to magic. The moons have **Mystics** too, selling Thaumcraft, Botania, Blood Magic,
+  Witchery and Magic Bees items no higher than the tier 3 rocket stage: no research shortcuts, nothing from Avaritia
+  or Draconic Evolution. Their dearest offers cost compressed meteoric iron.
+- **Biome IDs** 2900 to 2935 (EndlessIDs), in config.
+
 ## 2.8.0: Essentia Tubes, the Aspect Prism, Moon trades and Moon colours (every player needs 2.8.0: new blocks and an item)
 
 - **Valier Essentia Tubes** move Thaumcraft essentia the way Valier pipes move items and fluids: instantly, by aspect,

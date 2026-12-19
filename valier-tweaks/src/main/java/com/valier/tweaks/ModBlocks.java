@@ -128,5 +128,6 @@ public final class ModBlocks {
         net.minecraftforge.oredict.OreDictionary.registerOre("plankWood", silverPlanks);
         net.minecraftforge.oredict.OreDictionary.registerOre("treeLeaves", silverLeaves);
         net.minecraftforge.oredict.OreDictionary.registerOre("treeSapling", silverSapling);
+        com.valier.tweaks.planet.PlanetBlocks.register(tab); // 2.9.0: Mars, Phobos and Deimos
     }
 }

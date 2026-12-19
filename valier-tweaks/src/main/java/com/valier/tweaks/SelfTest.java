@@ -86,7 +86,7 @@ public final class SelfTest {
      */
     static final String[] ALL = { "grid", "lootspawner", "gtpipes", "pipes", "filterpages", "pipeperf", "filterperf", "mod", "barrels", "barrelperf",
         "barrelcontroller", "barrelskins", "satchels", "quests", "xpcrafter", "gridperf", "gridbalance", "cost", "railboiler", "boilers",
-        "trees", "peaceful", "oplock", "wand", "pdimreset", "pdimterrain", "spectate", "space", "prism", "essentia", "essentiaperf", "trades" }; // the order of the 2.4.4 run (2.5.0: filter pages after pipes)
+        "trees", "peaceful", "oplock", "wand", "pdimreset", "pdimterrain", "spectate", "space", "prism", "essentia", "essentiaperf", "trades", "planettrades" }; // the order of the 2.4.4 run (2.5.0: filter pages after pipes)
 
     /** {@code selftest all}: the steps still to run, the totals so far, and a watchdog per step. */
     private static final java.util.ArrayDeque<String> queue = new java.util.ArrayDeque<>();
@@ -163,8 +163,9 @@ public final class SelfTest {
             && !"grid".equals(step) && !"gridperf".equals(step) && !"gridbalance".equals(step) && !"gtpipes".equals(step) && !"cost".equals(step) && !"pipebench".equals(step)
             && !"oplock".equals(step) && !"quests".equals(step) && !"wand".equals(step) && !"pdimreset".equals(step) && !"pdimterrain".equals(step) && !"spectate".equals(step)
             && !"filterpages".equals(step) && !"filterperf".equals(step) && !"moon".equals(step) && !"space".equals(step)
-            && !"prism".equals(step) && !"essentia".equals(step) && !"essentiaperf".equals(step) && !"trades".equals(step)) {
-            sender.addChatMessage(new ChatComponentText("Steps: trees, peaceful, boilers, lootspawner, xpcrafter, railboiler, mod, pipes, filterpages, pipeperf, filterperf, barrels, barrelperf, barrelcontroller, barrelskins, satchels, grid, gridperf, gridbalance, gtpipes, cost, pipebench, oplock, quests, wand, pdimreset, pdimterrain, spectate, moon, space, prism, essentia, essentiaperf, trades"));
+            && !"prism".equals(step) && !"essentia".equals(step) && !"essentiaperf".equals(step) && !"trades".equals(step)
+            && !"planets".equals(step) && !"planettrades".equals(step)) {
+            sender.addChatMessage(new ChatComponentText("Steps: trees, peaceful, boilers, lootspawner, xpcrafter, railboiler, mod, pipes, filterpages, pipeperf, filterperf, barrels, barrelperf, barrelcontroller, barrelskins, satchels, grid, gridperf, gridbalance, gtpipes, cost, pipebench, oplock, quests, wand, pdimreset, pdimterrain, spectate, moon, space, prism, essentia, essentiaperf, trades, planets, planettrades"));
             return;
         }
         passed = failed = 0;
@@ -204,6 +205,13 @@ public final class SelfTest {
                 else summary();
             }
             else if ("prism".equals(step)) new com.valier.tweaks.thaum.AspectPrismSelfTest().run(); // 2.8.0
+            else if ("planets".equals(step) || "planettrades".equals(step)) { // 2.9.0 ("planets" not in "all": two runs, see PlanetSelfTest)
+                if (!cpw.mods.fml.common.Loader.isModLoaded("GalacticraftMars") || !cpw.mods.fml.common.Loader.isModLoaded("GalaxySpace")) {
+                    log(step + ": Galacticraft Mars or GalaxySpace isn't loaded; nothing to test");
+                    summary();
+                } else if ("planets".equals(step)) new com.valier.tweaks.planet.PlanetSelfTest().start();
+                else new com.valier.tweaks.planet.PlanetTradeSelfTest().run();
+            }
             else if ("trades".equals(step)) { // 2.8.0: alien villagers trade
                 if (!cpw.mods.fml.common.Loader.isModLoaded("GalacticraftCore")) {
                     log("trades: Galacticraft isn't loaded; nothing to test");

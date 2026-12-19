@@ -50,8 +50,8 @@ public final class AlienTradeSelfTest {
         };
         p.setPosition(x + 0.5, y, z + 1.5);
         List<AlienTrades.Entry> pool = AlienTrades.pool();
-        int[] per = new int[3];
-        for (AlienTrades.Entry e : pool) per[e.kind]++;
+        int[] per = new int[4];
+        for (AlienTrades.Entry e : pool) if ((e.worlds & AlienTrades.MOON) != 0) per[e.kind]++; // 2.9.0: the planets' lines and Mystics are apart
         SelfTest.log("trades: pool " + pool.size() + " offers (outfitter " + per[0] + ", prospector " + per[1] + ", gardener " + per[2]
             + "); left out: " + AlienTrades.MISSING);
         SelfTest.check(per[0] >= 6 && per[1] >= 6 && per[2] >= 6, "each kind's pool resolves in this pack (" + per[0] + " / " + per[1] + " / "
@@ -116,7 +116,7 @@ public final class AlienTradeSelfTest {
             for (Object o : AlienTrades.offers(w)) {
                 ItemStack s = ((MerchantRecipe) o).getItemToSell();
                 boolean in_ = false;
-                for (AlienTrades.Entry e : pool) in_ |= e.kind == k && ItemStack.areItemStacksEqual(e.sell, s);
+                for (AlienTrades.Entry e : pool) in_ |= e.kind == k && (e.worlds & AlienTrades.MOON) != 0 && ItemStack.areItemStacksEqual(e.sell, s);
                 fromPool &= in_;
             }
         }

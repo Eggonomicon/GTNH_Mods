@@ -57,5 +57,7 @@ side. The one exception is the Sci-fi barrel skin (2.4.4, below): Codex drew it,
 | `research/thermalHide.png` (2.7.0) | Rows of round scales shading from fire orange to ice blue: Self: Thermal Hide |
 | `research/starSkin.png` (2.7.0) | An eight-point golden star over a lead-grey plate: Self: Star Skin |
 | `gui/space_infusions.png` (2.7.0) | The three icons at 16x16 with one to three tier dots, for Thaumic Horizons' Vat menu |
+| `blocks/planet/*.png` (2.9.0) | Mars', Phobos' and Deimos' 53 block textures: turf, soils, crust, frost, bark, rings, planks, leaves, saplings, plants, fungi, glass, bricks, glyph stones, fossils and thatch. Drawn by `tools/gen_planet_textures.py` from code, reusing `gen_moon_textures.py`'s helpers; tinted ones in light neutral tones. Preview: `docs/planet-textures-preview.png` |
+| `entity/verdani.png`, `entity/kobold.png`, `entity/goblin.png` (2.9.0) | The three peoples' 64x64 skins, our own designs (the Verdani are not any franchise's aliens), drawn pixel by pixel from code by `tools/gen_people_skins.py`. Preview: `docs/people-skins-preview.png` |
 
 Rule: a new texture goes into the script. A hand-drawn one must be logged here, with who drew it.

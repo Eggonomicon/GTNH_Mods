@@ -1,0 +1,425 @@
+"""Draws Mars', Phobos' and Deimos' block textures (2.9.0) from code: no image goes in (see ASSETS-PROVENANCE.md).
+
+Blocks that take their biome's tint (turf, leaves, most plants) are drawn in light, near-neutral tones: Minecraft
+multiplies them by the biome colour, so the colour comes from the biome and the art gives only light and shade.
+
+    python tools/gen_planet_textures.py            # writes .../textures/blocks/planet/*.png
+    python tools/gen_planet_textures.py --preview  # also docs/planet-textures-preview.png (8x, in rows of 8)
+"""
+import math
+import os
+import random
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gen_moon_textures import N, blank, clamp, grid, image, mix, put, regolith, smooth  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'valiertweaks', 'textures', 'blocks', 'planet')
+
+
+def solid(seed, dark, light, pits=3):
+    return regolith(seed, dark, light, pits)
+
+
+def turf_top(seed, dark, light, tips):
+    soft, fine, rnd = smooth(grid(seed)), grid(seed + 1), random.Random(seed + 2)
+    px = [[mix(dark, light, 0.6 * soft[y][x] + 0.4 * fine[y][x]) + (255,) for x in range(N)] for y in range(N)]
+    for _ in range(14):
+        x, y = rnd.randrange(N), rnd.randrange(N)
+        px[y][x] = mix(px[y][x][:3], tips, 0.6) + (255,)
+    return px
+
+
+def turf_side(seed, soil_dark, soil_light, dark, light):
+    px = regolith(seed, soil_dark, soil_light, 4)
+    rnd = random.Random(seed + 1)
+    for x in range(N):
+        depth = 2 + rnd.randrange(3) + (1 if rnd.random() < 0.3 else 0)
+        for y in range(depth):
+            px[y][x] = mix(dark, light, rnd.random() * (1 - y / (depth + 1))) + (255,)
+    return px
+
+
+def bricks(seed, mortar, dark, light, rows=4):
+    rnd, soft = random.Random(seed), smooth(grid(seed + 1))
+    px = [[None] * N for _ in range(N)]
+    h = N // rows
+    for y in range(N):
+        row = y // h
+        for x in range(N):
+            off = (h if row % 2 else 0)
+            seam = y % h == h - 1 or (x + off) % 8 == 7
+            c = mortar if seam else mix(dark, light, 0.6 * soft[y][x] + 0.4 * rnd.random())
+            px[y][x] = c + (255,)
+    return px
+
+
+def glyphs(px, seed, glow, n=4):
+    rnd = random.Random(seed)
+    shapes = (((0, 0), (1, 0), (2, 0), (1, 1), (1, 2)), ((0, 0), (0, 1), (0, 2), (1, 2), (2, 2)),
+              ((0, 0), (2, 0), (1, 1), (0, 2), (2, 2)), ((1, 0), (0, 1), (2, 1), (1, 2)))
+    for _ in range(n):
+        x, y = rnd.randrange(2, N - 4), rnd.randrange(2, N - 4)
+        for dx, dy in rnd.choice(shapes):
+            put(px, x + dx, y + dy, glow + (255,))
+    return px
+
+
+def glass(seed, body, streak, edge, alpha, glow_points=0, glow=(255, 255, 255)):
+    rnd, soft = random.Random(seed), smooth(grid(seed + 1))
+    px = [[None] * N for _ in range(N)]
+    for y in range(N):
+        for x in range(N):
+            c = mix(body, streak, 0.4 * soft[y][x])
+            if (x + y * 2) % 9 in (0, 1) and soft[y][x] > 0.45:
+                c = mix(c, streak, 0.6)
+            a = alpha
+            if x in (0, N - 1) or y in (0, N - 1):
+                c, a = edge, 255
+            px[y][x] = c + (a,)
+    for _ in range(glow_points):
+        x, y = rnd.randrange(1, N - 1), rnd.randrange(1, N - 1)
+        px[y][x] = glow + (255,)
+    return px
+
+
+def bark(seed, dark, light, marks):
+    rnd, soft = random.Random(seed), smooth(grid(seed + 1))
+    cols = [rnd.random() for _ in range(N)]
+    px = [[mix(dark, light, 0.5 * cols[x] + 0.3 * soft[y][x] + 0.2 * rnd.random()) + (255,) for x in range(N)] for y in range(N)]
+    for _ in range(5):
+        x, y, w = rnd.randrange(N), rnd.randrange(N), 2 + rnd.randrange(3)
+        for i in range(w):
+            put(px, (x + i) % N, y, mix(px[y][(x + i) % N][:3], marks, 0.55) + (255,))
+    return px
+
+
+def rings(seed, core, ring, rim):
+    rnd = random.Random(seed)
+    px = [[None] * N for _ in range(N)]
+    for y in range(N):
+        for x in range(N):
+            d = math.hypot(x - 7.5, y - 7.5)
+            if x in (0, N - 1) or y in (0, N - 1):
+                c = mix(rim, (0, 0, 0), 0.15 * rnd.random())
+            else:
+                c = mix(core, ring, 0.5 + 0.5 * math.cos(d * 1.9)) if d > 1.2 else mix(core, (255, 255, 255), 0.2)
+            px[y][x] = c + (255,)
+    return px
+
+
+def planks(seed, dark, light, seam):
+    rnd = random.Random(seed)
+    px = [[None] * N for _ in range(N)]
+    for y in range(N):
+        row = y // 4
+        for x in range(N):
+            t = 0.45 + 0.18 * math.sin((x + row * 5) * 0.9 + rnd.random() * 0.6) + 0.2 * rnd.random()
+            c = mix(dark, light, t)
+            if y % 4 == 3:
+                c = mix(c, seam, 0.55)
+            if x == (row * 7 + 3) % N and y % 4 != 3:
+                c = mix(c, seam, 0.45)
+            px[y][x] = c + (255,)
+    return px
+
+
+def thatch():
+    rnd = random.Random(271)
+    px = [[None] * N for _ in range(N)]
+    for y in range(N):
+        for x in range(N):
+            t = 0.5 + 0.35 * math.sin(x * 1.7 + y * 0.35 + rnd.random()) + 0.15 * rnd.random()
+            c = mix((150, 158, 168), (226, 232, 238), t)
+            if y % 5 == 4:
+                c = mix(c, (90, 96, 110), 0.5)
+            px[y][x] = c + (255,)
+    return px
+
+
+def leaves(seed, dark, light, holes=0.16, glow=0):
+    rnd, soft = random.Random(seed), smooth(grid(seed + 1))
+    px = blank()
+    for y in range(N):
+        for x in range(N):
+            if rnd.random() < holes:
+                continue
+            put(px, x, y, mix(dark, light, 0.6 * soft[y][x] + 0.4 * rnd.random()) + (255,))
+    for _ in range(glow):
+        put(px, rnd.randrange(N), rnd.randrange(N), (255, 255, 255, 255))
+    return px
+
+
+def sapling(stem, dark, light):
+    px = blank()
+    for y in range(8, 16):
+        put(px, 8, y, stem + (255,))
+    put(px, 7, 12, stem + (255,))
+    for cx, cy, r in ((8, 5, 3), (5, 9, 2), (11, 8, 2)):
+        for y in range(cy - r, cy + r + 1):
+            for x in range(cx - r, cx + r + 1):
+                if (x - cx) ** 2 + (y - cy) ** 2 <= r * r:
+                    put(px, x, y, mix(dark, light, (y - cy + r) / (2 * r + 1)) + (255,))
+    return px
+
+
+def brush(seed, dark, light, berries=None):
+    """A spiky shrub of thin crossing twigs."""
+    rnd = random.Random(seed)
+    px = blank()
+    for _ in range(9):
+        a = rnd.uniform(-1.2, 1.2)
+        length = 7 + rnd.randrange(7)
+        for i in range(length):
+            x, y = 7.5 + math.sin(a) * i, 15 - math.cos(a) * i * 0.95
+            put(px, int(round(x)), int(round(y)), mix(dark, light, i / length) + (255,))
+            if i > 3 and rnd.random() < 0.25:
+                put(px, int(round(x)) + rnd.choice((-1, 1)), int(round(y)), mix(dark, light, 1) + (255,))
+    if berries:
+        for _ in range(5):
+            put(px, rnd.randrange(3, 13), rnd.randrange(2, 10), berries + (255,))
+    return px
+
+
+def tufts(seed, dark, light, n=7):
+    rnd = random.Random(seed)
+    px = blank()
+    for _ in range(n):
+        x0, h = rnd.randrange(1, 15), 4 + rnd.randrange(8)
+        lean = rnd.uniform(-0.4, 0.4)
+        for i in range(h):
+            put(px, int(round(x0 + lean * i)), 15 - i, mix(dark, light, i / h) + (255,))
+    return px
+
+
+def fern(dark, light, seed):
+    rnd = random.Random(seed)
+    px = blank()
+    for angle in (-1.15, -0.45, 0.4, 1.1):
+        length = 10 + rnd.randrange(3)
+        for i in range(length):
+            t = i / length
+            a = angle * (0.35 + 0.9 * t)
+            x, y = 7.5 + math.sin(a) * i * 0.75, 15 - math.cos(a) * i * 0.95
+            put(px, int(round(x)), int(round(y)), mix(dark, light, t) + (255,))
+            if i % 2 == 1 and i < length - 1:
+                for side in (-1, 1):
+                    lx, ly = x + side * math.cos(a) * 1.3, y + side * math.sin(a) * 1.3
+                    put(px, int(round(lx)), int(round(ly)), mix(dark, light, min(1, t + 0.15)) + (255,))
+    return px
+
+
+def lichen():
+    """Flat, frilly lichen rosettes close to the ground, glowing at their rims."""
+    rnd = random.Random(281)
+    px = blank()
+    for cx, cy, r in ((4, 12, 3), (11, 13, 2.5), (8, 9, 2.2), (12, 8, 1.6)):
+        for y in range(N):
+            for x in range(N):
+                d = math.hypot(x - cx, (y - cy) * 1.4)
+                if d <= r:
+                    put(px, x, y, (mix((170, 176, 172), (236, 240, 236), d / r) if d < r - 0.8 else (255, 255, 255)) + (255,))
+    for _ in range(4):
+        put(px, rnd.randrange(N), rnd.randrange(8, N), (255, 255, 255, 255))
+    return px
+
+
+def shelf():
+    """Fungal shelves: half-discs stacked up a wall, amber with glowing gills."""
+    px = blank()
+    for cx, cy, r in ((5, 4, 4), (11, 9, 3.5), (6, 13, 3)):
+        for y in range(N):
+            for x in range(N):
+                dx, dy = x - cx, y - cy
+                d = math.hypot(dx, dy * 2.2)
+                if d <= r and dy >= -1:
+                    c = (250, 220, 120) if dy >= 1 and d > r - 1.2 else mix((170, 110, 60), (226, 160, 80), d / r)
+                    put(px, x, y, c + (255,))
+    return px
+
+
+def tendril():
+    rnd = random.Random(291)
+    px = blank()
+    for x in (2, 6, 9, 13):
+        off = 0
+        for y in range(N):
+            if rnd.random() < 0.25:
+                off = max(-1, min(1, off + rnd.choice((-1, 1))))
+            put(px, x + off, y, mix((176, 168, 184), (232, 226, 240), rnd.random()) + (255,))
+            if rnd.random() < 0.12:
+                put(px, x + off + 1, y, (255, 255, 255, 255))
+    return px
+
+
+def stem_tex(seed, dark, light):
+    rnd = random.Random(seed)
+    cols = [rnd.random() for _ in range(N)]
+    return [[mix(dark, light, 0.6 * cols[x] + 0.4 * rnd.random()) + (255,) for x in range(N)] for y in range(N)]
+
+
+def cap(seed, base, light, spot, spots):
+    rnd, soft = random.Random(seed), smooth(grid(seed + 1))
+    px = [[mix(base, light, soft[y][x]) + (255,) for x in range(N)] for y in range(N)]
+    for _ in range(spots):
+        x, y = rnd.randrange(1, N - 1), rnd.randrange(1, N - 1)
+        for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)):
+            put(px, x + dx, y + dy, spot + (255,))
+    return px
+
+
+def fungus(seed, stalk, capc, glow):
+    rnd = random.Random(seed)
+    px = blank()
+    for x0, h, r in ((4, 7, 2), (10, 10, 3), (7, 4, 1)):
+        for i in range(h):
+            put(px, x0, 15 - i, stalk + (255,))
+        top = 15 - h
+        for dx in range(-r, r + 1):
+            for dy in (0, -1):
+                if abs(dx) + abs(dy) <= r:
+                    put(px, x0 + dx, top + dy, (glow if dy == 0 and abs(dx) == r else capc) + (255,))
+    return px
+
+
+def flower(seed, stem, petal, centre):
+    rnd = random.Random(seed)
+    px = blank()
+    for sx, top in ((5, 5), (10, 3), (8, 9)):
+        for y in range(top + 2, 16):
+            put(px, sx, y, stem + (255,))
+        for dx, dy in ((0, -2), (-2, 0), (2, 0), (0, 2), (-1, -1), (1, -1), (-1, 1), (1, 1)):
+            put(px, sx + dx, top + dy, petal + (200,))
+        put(px, sx, top, centre + (255,))
+    return px
+
+
+def crystal_reed():
+    rnd = random.Random(301)
+    px = blank()
+    for x in (2, 5, 8, 11, 14):
+        top = 1 + rnd.randrange(6)
+        for y in range(top, 16):
+            put(px, x, y, mix((150, 180, 210), (210, 236, 255), rnd.random()) + (230,))
+        put(px, x, top, (250, 255, 255, 255))
+    return px
+
+
+def frost():
+    soft, fine, rnd = smooth(grid(311)), grid(312), random.Random(313)
+    px = [[mix((196, 214, 230), (246, 250, 255), 0.6 * soft[y][x] + 0.4 * fine[y][x]) + (255,) for x in range(N)] for y in range(N)]
+    for _ in range(4):  # cracks
+        x, y = rnd.randrange(N), rnd.randrange(N)
+        for i in range(5):
+            put(px, (x + i) % N, (y + (i // 2)) % N, (160, 186, 214, 255))
+    return px
+
+
+def pillar_side():
+    px = solid(321, (170, 140, 108), (212, 186, 150), 2)
+    for y in range(N):
+        for x in (3, 7, 11):  # flutes
+            px[y][x] = mix(px[y][x][:3], (110, 88, 66), 0.45) + (255,)
+    for x in range(N):
+        for y in (0, N - 1):
+            px[y][x] = (130, 104, 80, 255)
+    return px
+
+
+def fossil():
+    px = solid(331, (150, 120, 92), (196, 168, 132), 3)
+    rnd = random.Random(332)
+    for cx, cy in ((5, 6), (11, 11)):  # spiral shells and a bone
+        for t in range(26):
+            a, r = t * 0.5, 0.25 * t * 0.55
+            put(px, int(round(cx + math.cos(a) * r)), int(round(cy + math.sin(a) * r)), (230, 220, 196, 255))
+    for i in range(6):
+        put(px, 2 + i, 13 - i // 3, (236, 228, 206, 255))
+    return px
+
+
+def monolith():
+    px = solid(341, (36, 40, 54), (64, 70, 90), 2)
+    return glyphs(px, 342, (140, 220, 255), 5)
+
+
+TEXTURES = {
+    # Mars
+    'mars_soil': lambda: solid(401, (128, 62, 40), (176, 92, 58), 5),
+    'rust_grass_top': lambda: turf_top(411, (176, 172, 168), (236, 232, 226), (255, 250, 240)),
+    'rust_grass_side': lambda: turf_side(412, (150, 120, 110), (196, 164, 150), (176, 172, 168), (236, 232, 226)),
+    'red_moss_top': lambda: turf_top(421, (150, 146, 146), (214, 208, 208), (250, 244, 244)),
+    'red_moss_side': lambda: turf_side(422, (150, 120, 110), (196, 164, 150), (150, 146, 146), (214, 208, 208)),
+    'volcanic_crust': lambda: solid(431, (30, 26, 28), (66, 56, 56), 8),
+    'mars_frost': frost,
+    'rustbrush': lambda: brush(441, (150, 140, 132), (238, 232, 226), (250, 250, 250)),
+    'teal_lichen': lichen,
+    'fungal_shelf': shelf,
+    'tendril_vine': tendril,
+    'emberwood_log': lambda: bark(451, (96, 44, 24), (156, 78, 42), (40, 18, 10)),
+    'emberwood_log_top': lambda: rings(452, (214, 136, 80), (176, 96, 52), (112, 52, 28)),
+    'emberwood_planks': lambda: planks(453, (150, 76, 40), (204, 118, 66), (70, 34, 18)),
+    'emberwood_leaves': lambda: leaves(454, (160, 150, 140), (240, 232, 222), 0.16, 2),
+    'emberwood_sapling': lambda: sapling((120, 60, 32), (170, 160, 150), (240, 232, 222)),
+    'sporecap_stem': lambda: stem_tex(461, (200, 190, 206), (240, 236, 246)),
+    'sporecap_stem_top': lambda: rings(462, (238, 232, 246), (206, 196, 220), (190, 180, 206)),
+    'sporecap': lambda: cap(463, (150, 60, 180), (210, 110, 230), (120, 255, 220), 4),
+    'sporecap_top': lambda: cap(464, (150, 60, 180), (210, 110, 230), (120, 255, 220), 7),
+    'bloodglass': lambda: glass(471, (150, 10, 24), (230, 60, 70), (100, 0, 12), 200, 4, (255, 150, 150)),
+    'levitation_crystal': lambda: glass(472, (110, 170, 240), (200, 240, 255), (70, 110, 200), 190, 5, (255, 255, 255)),
+    'rust_glass': lambda: glass(473, (170, 96, 60), (220, 150, 110), (110, 56, 30), 150),
+    'fossil_stone': fossil,
+    'ancient_brick': lambda: bricks(481, (120, 96, 72), (176, 146, 110), (214, 186, 146)),
+    'glyph_stone': lambda: glyphs(bricks(482, (120, 96, 72), (176, 146, 110), (214, 186, 146), 2), 483, (120, 240, 255), 3),
+    'ancient_pillar': pillar_side,
+    'ancient_pillar_top': lambda: rings(491, (212, 186, 150), (180, 150, 116), (130, 104, 80)),
+    'ochre_brick': lambda: bricks(492, (130, 70, 40), (196, 110, 56), (230, 150, 80)),
+    # Phobos
+    'phobos_soil': lambda: solid(501, (78, 62, 58), (118, 98, 90), 6),
+    'phobos_grass_top': lambda: turf_top(511, (170, 164, 160), (232, 226, 222), (255, 250, 246)),
+    'phobos_grass_side': lambda: turf_side(512, (96, 80, 76), (136, 118, 110), (170, 164, 160), (232, 226, 222)),
+    'phobos_tuft': lambda: tufts(521, (150, 140, 136), (240, 234, 230)),
+    'marsglow_log': lambda: bark(531, (64, 30, 30), (110, 56, 52), (30, 10, 10)),
+    'marsglow_log_top': lambda: rings(532, (176, 96, 86), (136, 64, 56), (80, 36, 34)),
+    'marsglow_planks': lambda: planks(533, (110, 54, 50), (160, 90, 80), (50, 20, 20)),
+    'marsglow_leaves': lambda: leaves(534, (170, 160, 156), (250, 244, 240), 0.2, 6),
+    'marsglow_sapling': lambda: sapling((90, 44, 40), (170, 160, 156), (250, 244, 240)),
+    'violet_fungus': lambda: fungus(541, (210, 200, 230), (140, 70, 210), (230, 180, 255)),
+    'mist_flower': lambda: flower(551, (120, 150, 170), (220, 230, 255), (255, 255, 255)),
+    'halo_stone': lambda: solid(561, (150, 130, 120), (204, 186, 172), 2),
+    # Deimos
+    'deimos_soil': lambda: solid(601, (128, 124, 124), (170, 166, 164), 5),
+    'deimos_grass_top': lambda: turf_top(611, (186, 186, 190), (244, 244, 248), (255, 255, 255)),
+    'deimos_grass_side': lambda: turf_side(612, (128, 124, 124), (170, 166, 164), (186, 186, 190), (244, 244, 248)),
+    'silver_fern': lambda: fern((168, 172, 176), (250, 252, 255), 621),
+    'duskwillow_log': lambda: bark(631, (70, 74, 88), (120, 126, 142), (34, 36, 46)),
+    'duskwillow_log_top': lambda: rings(632, (180, 184, 196), (140, 146, 160), (90, 94, 110)),
+    'duskwillow_planks': lambda: planks(633, (120, 124, 140), (172, 178, 192), (60, 62, 76)),
+    'duskwillow_leaves': lambda: leaves(634, (180, 184, 190), (246, 248, 252), 0.24),
+    'duskwillow_sapling': lambda: sapling((80, 84, 98), (180, 184, 190), (246, 248, 252)),
+    'crystal_reed': crystal_reed,
+    'glyph_monolith': monolith,
+    'fern_thatch': thatch,
+}
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    images = {name: image(f()) for name, f in TEXTURES.items()}
+    for name, img in images.items():
+        img.save(os.path.join(OUT, name + '.png'))
+    print('wrote', len(images), 'textures to', OUT)
+    if '--preview' in sys.argv:
+        from PIL import Image
+        names = sorted(images)
+        cols, scale = 8, 8
+        rows = (len(names) + cols - 1) // cols
+        sheet = Image.new('RGBA', (cols * N * scale, rows * N * scale), (40, 40, 48, 255))
+        for i, name in enumerate(names):
+            sheet.paste(images[name].resize((N * scale, N * scale), Image.NEAREST), ((i % cols) * N * scale, (i // cols) * N * scale), images[name].resize((N * scale, N * scale), Image.NEAREST))
+        sheet.save(os.path.join(ROOT, 'docs', 'planet-textures-preview.png'))
+
+
+if __name__ == '__main__':
+    main()

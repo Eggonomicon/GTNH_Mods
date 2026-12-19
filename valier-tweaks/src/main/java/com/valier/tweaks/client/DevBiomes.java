@@ -16,6 +16,7 @@ import net.minecraftforge.common.DimensionManager;
 import com.valier.tweaks.ModBlocks;
 import com.valier.tweaks.ValierTweaks;
 import com.valier.tweaks.moon.MoonBiomes;
+import com.valier.tweaks.planet.PlanetBlocks;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -44,11 +45,30 @@ public final class DevBiomes {
             .register(new Server());
     }
 
-    /** The strips: {left biome, right biome}, Moon first (Mars, Phobos and Deimos join in 2.9.0). */
+    /** The strips: {left biome, right biome}, Moon first, then (2.9.0) Mars, Phobos and Deimos. */
     static BiomeGenBase[][] pairs() {
+        com.valier.tweaks.planet.Planet m = com.valier.tweaks.planet.Planet.MARS, ph = com.valier.tweaks.planet.Planet.PHOBOS,
+            d = com.valier.tweaks.planet.Planet.DEIMOS;
         return new BiomeGenBase[][] { { MoonBiomes.forest, MoonBiomes.glowcap }, { MoonBiomes.meadows, MoonBiomes.lakes },
-            { MoonBiomes.frost, MoonBiomes.mossCraters } };
+            { MoonBiomes.frost, MoonBiomes.mossCraters }, { m.biome("Crimson Scrublands"), m.biome("Emberwood Forest") },
+            { m.biome("Lichen Hollows"), m.biome("Sporeheart Jungle") }, { ph.biome("Groove Plains"), ph.biome("Marsglow Thicket") },
+            { d.biome("Pale Fernlands"), d.biome("Duskwillow Glades") } };
     }
+
+    /** Each strip's blocks: turf, second turf, leaves, four plants. */
+    static Block[][] blocks(int s) {
+        if (s < 3) return new Block[][] { { ModBlocks.alienGrass, ModBlocks.lunarMoss, ModBlocks.silverLeaves },
+            { ModBlocks.alienFern, ModBlocks.moonReeds, ModBlocks.frostFern, ModBlocks.glowVine } };
+        if (s < 5) return new Block[][] { { PlanetBlocks.rustGrass, PlanetBlocks.redMoss, PlanetBlocks.emberLeaves },
+            { PlanetBlocks.rustbrush, PlanetBlocks.tealLichen, PlanetBlocks.emberSapling, PlanetBlocks.tendrilVine } };
+        if (s == 5) return new Block[][] { { PlanetBlocks.phobosGrass, PlanetBlocks.phobosGrass, PlanetBlocks.marsglowLeaves },
+            { PlanetBlocks.phobosTuft, PlanetBlocks.violetFungus, PlanetBlocks.mistFlower, PlanetBlocks.marsglowSapling } };
+        return new Block[][] { { PlanetBlocks.deimosGrass, PlanetBlocks.deimosGrass, PlanetBlocks.duskLeaves },
+            { PlanetBlocks.silverFern, PlanetBlocks.crystalReed, PlanetBlocks.duskSapling, PlanetBlocks.silverFern } };
+    }
+
+    static final String[] SHOTS = { "moon-2-silverwood-glowcap", "moon-3-meadows-lakes", "moon-4-frost-moss", "mars-1-scrub-emberwood",
+        "mars-2-lichen-sporeheart", "phobos-1-grooves-marsglow", "deimos-1-ferns-duskwillow" };
 
     static final int STRIP = 14, WIDTH = 32;
 
@@ -78,12 +98,12 @@ public final class DevBiomes {
             if (event.phase != TickEvent.Phase.END || built) return;
             WorldServer w = DimensionManager.getWorld(0);
             if (w == null || w.playerEntities.isEmpty() || ++wait < 40) return;
-            if (!MoonBiomes.made()) {
-                ValierTweaks.LOG.error("[DevBiomes] the Moon biomes weren't made");
+            if (!MoonBiomes.made() || !com.valier.tweaks.planet.Planet.MARS.made() || !com.valier.tweaks.planet.Planet.DEIMOS.made()) {
+                ValierTweaks.LOG.error("[DevBiomes] the Moon or planet biomes weren't made");
                 built = true;
                 return;
             }
-            for (int cx = -1; cx <= 3; cx++) for (int cz = -1; cz <= 3; cz++) w.theChunkProviderServer.loadChunk(cx, cz);
+            for (int cx = -1; cx <= 3; cx++) for (int cz = -1; cz <= 7; cz++) w.theChunkProviderServer.loadChunk(cx, cz);
             w.getGameRules()
                 .setOrCreateGameRule("doDaylightCycle", "false");
             w.getGameRules()
@@ -94,13 +114,13 @@ public final class DevBiomes {
             biomes(w);
             for (int s = 0; s < pairs().length; s++) {
                 int z0 = s * STRIP;
+                Block[][] k = blocks(s);
                 for (int x = 0; x < WIDTH; x++) {
-                    for (int dz = 0; dz < 3; dz++) put(w, x, g, z0 + dz, ModBlocks.alienGrass); // alien grass
-                    for (int dz = 3; dz < 6; dz++) put(w, x, g, z0 + dz, ModBlocks.lunarMoss); // lunar moss
-                    put(w, x, baseY, z0 + 4, ModBlocks.silverLeaves); // a hedge of Silverwood leaves
-                    for (int dz = 6; dz < 9; dz++) put(w, x, g, z0 + dz, ModBlocks.alienGrass);
-                    Block plant = x % 4 == 0 ? ModBlocks.alienFern : x % 4 == 1 ? ModBlocks.moonReeds : x % 4 == 2 ? ModBlocks.frostFern : ModBlocks.glowVine;
-                    put(w, x, baseY, z0 + 7, plant); // plants on grass
+                    for (int dz = 0; dz < 3; dz++) put(w, x, g, z0 + dz, k[0][0]); // turf
+                    for (int dz = 3; dz < 6; dz++) put(w, x, g, z0 + dz, k[0][1]); // moss
+                    put(w, x, baseY, z0 + 4, k[0][2]); // a hedge of leaves
+                    for (int dz = 6; dz < 9; dz++) put(w, x, g, z0 + dz, k[0][0]);
+                    put(w, x, baseY, z0 + 7, k[1][x % 4]); // plants on turf
                     if (s == 0 && x % 8 == 4) w.setBlock(x, baseY, z0 + 8, Blocks.tallgrass, 1, 2); // vanilla, to compare
                     for (int dz = 9; dz < 12; dz++) put(w, x, g, z0 + dz, Blocks.water); // a pool across the edge
                     put(w, x, g - 1, z0 + 10, Blocks.stone);
@@ -154,7 +174,7 @@ public final class DevBiomes {
             t++;
             if (!tinted && t > 20) { // the client's chunks get the same biomes, then redraw
                 biomes(mc.theWorld);
-                mc.renderGlobal.markBlockRangeForRenderUpdate(-2, 0, -2, WIDTH + 2, 16, pairs().length * STRIP + 2);
+                mc.renderGlobal.markBlockRangeForRenderUpdate(-2, 0, -2, WIDTH + 2, 256, pairs().length * STRIP + 2);
                 tinted = true;
                 for (int x = 0; x < 4; x++) ValierTweaks.LOG.info("[DevBiomes] client at {} {} {}: {} tint {} light {} sky {} brightness {}", x, baseY, 7,
                     mc.theWorld.getBlock(x, baseY, 7).getUnlocalizedName(), Integer.toHexString(mc.theWorld.getBlock(x, baseY, 7)
@@ -166,15 +186,12 @@ public final class DevBiomes {
             mc.gameSettings.hideGUI = true;
             if (mc.currentScreen != null) mc.displayGuiScreen(null);
             double y = baseY;
-            if (t < 80) DevClient.camera(mc, WIDTH / 2.0, y + 34, pairs().length * STRIP / 2.0, 0F, 90F); // from above
-            else if (t < 110) DevClient.camera(mc, WIDTH / 2.0, y + 7, -5, 0F, 38F); // Silverwood | Glowcap
-            else if (t < 140) DevClient.camera(mc, WIDTH / 2.0, y + 7, STRIP - 5, 0F, 38F); // Starbloom | Mare Lakes
-            else DevClient.camera(mc, WIDTH / 2.0, y + 7, 2 * STRIP - 5, 0F, 38F); // Frost Hollows | Moss Craters
+            int n = pairs().length, i = (t - 80) / 30;
+            if (t < 80) DevClient.camera(mc, WIDTH / 2.0, y + 34, 3 * STRIP / 2.0, 0F, 90F); // the Moon from above
+            else if (i < n) DevClient.camera(mc, WIDTH / 2.0, y + 7, i * STRIP - 5, 0F, 38F); // strip i, left biome | right biome
             if (shots == 0 && t >= 78) shot(mc, PREFIX + "moon-1-above.png");
-            if (shots == 1 && t >= 108) shot(mc, PREFIX + "moon-2-silverwood-glowcap.png");
-            if (shots == 2 && t >= 138) shot(mc, PREFIX + "moon-3-meadows-lakes.png");
-            if (shots == 3 && t >= 168) shot(mc, PREFIX + "moon-4-frost-moss.png");
-            if (shots == 4 || t > 220) {
+            if (shots >= 1 && shots <= n && t >= 78 + shots * 30) shot(mc, PREFIX + SHOTS[shots - 1] + ".png");
+            if (shots == n + 1 || t > 80 + n * 30 + 60) {
                 mc.theWorld.sendQuittingDisconnectingPacket();
                 mc.loadWorld((WorldClient) null);
                 mc.displayGuiScreen(new GuiMainMenu());

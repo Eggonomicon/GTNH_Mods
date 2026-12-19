@@ -3,12 +3,12 @@ package com.valier.tweaks.moon;
 import java.util.Random;
 
 /** Seeded 2D gradient noise (classic Perlin), about -1 to 1, for the Moon's terrain (2.6.0). */
-final class MoonNoise {
+public final class MoonNoise {
 
     private final int[] perm = new int[512];
     private final double[] gx = new double[256], gz = new double[256];
 
-    MoonNoise(long seed) {
+    public MoonNoise(long seed) {
         Random r = new Random(seed);
         int[] p = new int[256];
         for (int i = 0; i < 256; i++) p[i] = i;
@@ -25,7 +25,7 @@ final class MoonNoise {
         }
     }
 
-    double noise(double x, double z) {
+    public double noise(double x, double z) {
         int x0 = floor(x), z0 = floor(z);
         double fx = x - x0, fz = z - z0;
         int xi = x0 & 255, zi = z0 & 255;
@@ -39,7 +39,7 @@ final class MoonNoise {
     }
 
     /** Octaves of noise, each twice as fine and half as strong, scaled back to about -1 to 1. */
-    double fbm(double x, double z, int octaves) {
+    public double fbm(double x, double z, int octaves) {
         double sum = 0, amp = 1, norm = 0;
         for (int i = 0; i < octaves; i++) {
             sum += noise(x, z) * amp;
@@ -52,7 +52,7 @@ final class MoonNoise {
     }
 
     /** Ridged octaves, 0 to 1: sharp crests where the noise crosses zero. */
-    double ridged(double x, double z, int octaves) {
+    public double ridged(double x, double z, int octaves) {
         double sum = 0, amp = 1, norm = 0;
         for (int i = 0; i < octaves; i++) {
             double n = 1 - Math.abs(noise(x, z));

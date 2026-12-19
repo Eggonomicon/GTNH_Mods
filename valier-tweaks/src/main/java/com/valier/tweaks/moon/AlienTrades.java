@@ -36,8 +36,13 @@ import cpw.mods.fml.common.registry.GameRegistry;
 public final class AlienTrades {
 
     public static final String KIND = "ValierTradeKind", OFFERS = "ValierOffers", REFRESH = "ValierRefreshAt";
-    public static final String[] KINDS = { "outfitter", "prospector", "gardener" };
-    public static final String[] TITLES = { "Alien Outfitter", "Alien Prospector", "Alien Gardener" };
+    public static final String[] KINDS = { "outfitter", "prospector", "gardener", "mystic" }; // mystic: 2.9.0, Phobos and Deimos
+    public static final String[] TITLES = { "Outfitter", "Prospector", "Gardener", "Mystic" };
+    /** 2.9.0: which worlds an entry is sold on (a bit each), and the people who sell there. */
+    public static final int MOON = 1, MARS = 2, PHOBOS = 4, DEIMOS = 8;
+    static final String[] PEOPLES = { "Alien", "Verdani", "Kobold", "Goblin" };
+    /** Kind weights per world (outfitter, prospector, gardener, mystic): kobolds lean to prospecting, goblins to magic. */
+    static final int[][] LEAN = { { 1, 1, 1, 0 }, { 2, 1, 2, 0 }, { 1, 3, 1, 1 }, { 1, 1, 1, 3 } };
     /** Offers a new villager starts with. */
     static final int START = 3;
 
@@ -47,20 +52,24 @@ public final class AlienTrades {
         public final int kind;
         public final ItemStack sell;
         public final int price;
-        public final boolean ingots;
+        /** 0 raw meteoric iron, 1 meteoric iron ingots, 2 compressed meteoric iron (2.9.0). */
+        public final int currency;
         public final String spec;
+        /** The worlds it is sold on (MOON, MARS, PHOBOS, DEIMOS bits). */
+        public final int worlds;
 
-        Entry(int kind, ItemStack sell, int price, boolean ingots, String spec) {
+        Entry(int kind, ItemStack sell, int price, int currency, String spec, int worlds) {
             this.kind = kind;
             this.sell = sell;
             this.price = price;
-            this.ingots = ingots;
+            this.currency = currency;
             this.spec = spec;
+            this.worlds = worlds;
         }
     }
 
     private static List<Entry> pool;
-    private static ItemStack raw, ingot;
+    private static ItemStack raw, ingot, compressed;
     public static final List<String> MISSING = new ArrayList<>();
 
     private AlienTrades() {}
@@ -82,12 +91,24 @@ public final class AlienTrades {
         if (ingot != null) ingot = ingot.copy();
         else ingot = stack("ore:ingotMeteoricIron", 1);
         if (ingot != null) ingot.stackSize = 1;
-        for (String line : TweaksConfig.moonTrades) {
+        compressed = stack("GalacticraftCore:item.meteoricIronIngot:1", 1);
+        List<String> lines = new ArrayList<>(java.util.Arrays.asList(TweaksConfig.moonTrades));
+        if (TweaksConfig.planetTradesOn && cpw.mods.fml.common.Loader.isModLoaded("GalacticraftMars"))
+            lines.addAll(java.util.Arrays.asList(TweaksConfig.planetTrades));
+        for (String line : lines) {
             String[] p = line.trim()
                 .split("\\|");
             if (p.length < 4) continue;
-            int kind = java.util.Arrays.asList(KINDS)
-                .indexOf(p[0].trim());
+            String k = p[0].trim();
+            int worlds = MOON, colon = k.indexOf(':');
+            if (colon > 0) {
+                String w = k.substring(0, colon);
+                k = k.substring(colon + 1);
+                worlds = "mars".equals(w) ? MARS : "phobos".equals(w) ? PHOBOS : "deimos".equals(w) ? DEIMOS
+                    : "moons".equals(w) ? PHOBOS | DEIMOS : "moon".equals(w) ? MOON : 0;
+            }
+            int kind = worlds == 0 ? -1 : java.util.Arrays.asList(KINDS)
+                .indexOf(k);
             ItemStack s;
             int count, price;
             try {
@@ -102,8 +123,9 @@ public final class AlienTrades {
                 MISSING.add(line);
                 continue;
             }
-            boolean ingots = p.length > 4 && "ingot".equalsIgnoreCase(p[4].trim());
-            out.add(new Entry(kind, s, Math.min(128, price), ingots, p[1].trim()));
+            String cur = p.length > 4 ? p[4].trim().toLowerCase() : "raw";
+            int currency = "ingot".equals(cur) ? 1 : "compressed".equals(cur) ? 2 : 0;
+            out.add(new Entry(kind, s, Math.min(128, price), currency, p[1].trim(), worlds));
         }
         if (!MISSING.isEmpty()) ValierTweaks.LOG.warn("Alien villager trades: these moonTrades lines name nothing in this pack and are left out: " + MISSING);
         if (raw == null || ingot == null) ValierTweaks.LOG.warn("Alien villager trades: no meteoric iron found; aliens won't trade");
@@ -111,7 +133,7 @@ public final class AlienTrades {
     }
 
     /** "modid:name", "modid:name:meta" or "ore:name" (its first entry). */
-    static ItemStack stack(String spec, int n) {
+    public static ItemStack stack(String spec, int n) {
         if (spec.startsWith("ore:")) {
             List<ItemStack> l = OreDictionary.getOres(spec.substring(4));
             if (l.isEmpty()) return null;
@@ -137,14 +159,29 @@ public final class AlienTrades {
         return it == null ? null : new ItemStack(it, n, meta);
     }
 
-    static List<Entry> of(int kind) {
+    public static List<Entry> of(int kind, int world) {
         List<Entry> out = new ArrayList<>();
-        for (Entry e : pool()) if (e.kind == kind) out.add(e);
+        for (Entry e : pool()) if (e.kind == kind && (e.worlds & world) != 0) out.add(e);
         return out;
     }
 
+    /** 2.9.0: the world bit of where a villager lives (anywhere but Mars and its moons trades as the Moon). */
+    public static int world(Entity v) {
+        int dim = v.worldObj.provider.dimensionId;
+        return dim == 29 ? MARS : dim == 38 ? PHOBOS : dim == 40 ? DEIMOS : MOON;
+    }
+
+    static int people(Entity v) {
+        int w = world(v);
+        return w == MARS ? 1 : w == PHOBOS ? 2 : w == DEIMOS ? 3 : 0;
+    }
+
+    public static String title(Entity v) {
+        return PEOPLES[people(v)] + " " + TITLES[kind(v)];
+    }
+
     static MerchantRecipe recipe(Entry e) {
-        ItemStack pay = (e.ingots ? ingot : raw).copy();
+        ItemStack pay = (e.currency == 2 && compressed != null ? compressed : e.currency >= 1 ? ingot : raw).copy();
         pay.stackSize = Math.min(64, e.price);
         ItemStack pay2 = null;
         if (e.price > 64) {
@@ -156,11 +193,18 @@ public final class AlienTrades {
 
     // ---- one villager -------------------------------------------------------------------------------------------
 
-    /** The villager's kind (0-2), picked now if it has none. */
+    /** The villager's kind, picked now if it has none (by its people's leaning; 2.9.0). */
     public static int kind(Entity v) {
         NBTTagCompound d = v.getEntityData();
-        if (!d.hasKey(KIND)) d.setInteger(KIND, new Random(v.getUniqueID()
-            .getLeastSignificantBits() ^ v.worldObj.getTotalWorldTime()).nextInt(KINDS.length));
+        if (!d.hasKey(KIND)) {
+            int[] lean = LEAN[people(v)];
+            int total = 0;
+            for (int x : lean) total += x;
+            int roll = new Random(v.getUniqueID()
+                .getLeastSignificantBits() ^ v.worldObj.getTotalWorldTime()).nextInt(total), k = 0;
+            while (roll >= lean[k]) roll -= lean[k++];
+            d.setInteger(KIND, k);
+        }
         return Math.floorMod(d.getInteger(KIND), KINDS.length);
     }
 
@@ -192,7 +236,7 @@ public final class AlienTrades {
 
     /** Adds one offer from its kind's pool it doesn't have yet; false when it has them all. */
     static boolean addNew(Entity v, MerchantRecipeList list, int kind) {
-        List<Entry> pool = of(kind);
+        List<Entry> pool = of(kind, world(v));
         List<Entry> left = new ArrayList<>();
         for (Entry e : pool) {
             boolean have = false;
@@ -266,7 +310,7 @@ public final class AlienTrades {
         Merchant m = new Merchant(v);
         if (m.getRecipes(p).isEmpty()) return false;
         m.setCustomer(p);
-        p.displayGUIMerchant(m, TITLES[kind(v)]);
+        p.displayGUIMerchant(m, title(v));
         return true;
     }
 
@@ -275,6 +319,7 @@ public final class AlienTrades {
         @SubscribeEvent(priority = EventPriority.HIGH)
         public void onInteract(EntityInteractEvent e) {
             if (!TweaksConfig.moonTradesOn || !isAlien(e.target) || e.entityPlayer == null) return;
+            if (world(e.target) != MOON && !TweaksConfig.planetTradesOn) return;
             ItemStack held = e.entityPlayer.getHeldItem();
             if (held != null && held.getItem() == net.minecraft.init.Items.name_tag) return;
             if (open(e.entityPlayer, e.target)) e.setCanceled(true);
