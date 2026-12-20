@@ -31,7 +31,15 @@ public final class DevBosses {
 
     public static final boolean ENABLED = "bosses".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
     private static final String WORLD = "valier-devbosses", PREFIX = "valier-boss-";
-    static final int GAP = 12, Z = 12;
+    static final int GAP = Integer.getInteger("valiertweaks.devbosses.gap", 12), Z = 12; // 2.11.0: -Dvaliertweaks.devbosses.gap=40 frames one boss at a time
+    /** 2.11.0: -Dvaliertweaks.devbosses.band=2 shoots only band II's bosses (all of them without it). */
+    static final BossSpec[] SPECS = specs();
+    static BossSpec[] specs() {
+        String band = System.getProperty("valiertweaks.devbosses.band", "");
+        List<BossSpec> l = new ArrayList<>();
+        for (BossSpec s : BossSpec.values()) if (band.isEmpty() || String.valueOf(s.band()).equals(band)) l.add(s);
+        return l.toArray(new BossSpec[0]);
+    }
     static volatile boolean built;
     static volatile int baseY;
 
@@ -73,13 +81,14 @@ public final class DevBosses {
             w.getGameRules()
                 .setOrCreateGameRule("doMobSpawning", "false");
             w.setWorldTime(6000);
-            int n = BossSpec.values().length;
+            int n = SPECS.length;
             for (int cx = -1; cx <= n * GAP / 16 + 1; cx++) for (int cz = -1; cz <= 2; cz++) w.theChunkProviderServer.loadChunk(cx, cz);
             baseY = w.getHeightValue(0, Z);
             for (int x = -4; x < n * GAP; x++) for (int z = Z - 6; z <= Z + 4; z++) w.setBlock(x, baseY - 1, z, Blocks.grass, 0, 2);
-            for (BossSpec s : BossSpec.values()) {
+            for (int k = 0; k < SPECS.length; k++) {
+                BossSpec s = SPECS[k];
                 EntityValierBoss b = EntityValierBoss.make(s, w);
-                b.setLocationAndAngles(s.ordinal() * GAP + 0.5, baseY, Z + 0.5, 180F, 0F);
+                b.setLocationAndAngles(k * GAP + 0.5, baseY, Z + 0.5, 180F, 0F);
                 b.func_110163_bv(); // persistent
                 w.spawnEntityInWorld(b);
                 held.add(b);
@@ -128,17 +137,17 @@ public final class DevBosses {
             t++;
             mc.thePlayer.capabilities.isFlying = true;
             if (mc.currentScreen != null) mc.displayGuiScreen(null);
-            int n = BossSpec.values().length, i = (t - 60) / 30;
+            int n = SPECS.length, i = (t - 60) / 30;
             double y = baseY;
             if (t < 60) DevClient.camera(mc, (n - 1) * GAP / 2.0, y + 30, Z - 30, 0F, 35F); // the row
             else if (i < n) {
-                BossSpec s = BossSpec.values()[i];
-                double back = 5 + s.width * s.scale * 2.2;
+                BossSpec s = SPECS[i];
+                double back = (GAP > 12 ? 3 : 5) + s.width * s.scale * (GAP > 12 ? 1.6 : 2.2);
                 DevClient.camera(mc, i * GAP + 0.5, y + 1.6 + s.height * s.scale * 0.5, Z + 0.5 - back, 0F, 8F);
             }
             mc.gameSettings.hideGUI = !(t >= 60 && i == 0); // the first close-up shows the boss bar
             if (shots == 0 && t >= 58) shot(mc, PREFIX + "0-row.png");
-            if (shots >= 1 && shots <= n && t >= 58 + shots * 30) shot(mc, PREFIX + shots + "-" + BossSpec.values()[shots - 1].key + ".png");
+            if (shots >= 1 && shots <= n && t >= 58 + shots * 30) shot(mc, PREFIX + (SPECS[shots - 1].ordinal() + 1) + "-" + SPECS[shots - 1].key + ".png");
             if (shots == n + 1 || t > 60 + n * 30 + 60) {
                 mc.theWorld.sendQuittingDisconnectingPacket();
                 mc.loadWorld((WorldClient) null);
