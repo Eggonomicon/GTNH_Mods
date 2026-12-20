@@ -58,17 +58,30 @@ public final class BossSelfTest {
     public void start() {
         log("bosses: band I " + (Planet.EUROPA.active() && Planet.GANYMEDE.active() && Planet.CALLISTO.active() && Planet.CERES.active()
             && Planet.ROSS128B.active() ? "on" : "NOT all on") + ", asteroidKinds " + TweaksConfig.asteroidKinds);
-        for (BossSpec s : BossSpec.values()) if (DimensionManager.isDimensionRegistered(s.dim())) steps.add(() -> fight(s));
-        for (int i = 0; i < 4; i++) {
+        log("bosses: band II " + (java.util.Arrays.stream(Planet.BAND2).allMatch(Planet::active) ? "on" : "NOT all on"));
+        for (BossSpec s : BossSpec.values()) if (picked(s) && DimensionManager.isDimensionRegistered(s.dim())) steps.add(() -> fight(s));
+        for (int i = 0; i < VaultDungeon.WORLDS.length; i++) {
             final int d = i;
-            steps.add(() -> dungeon(d));
+            if (i != 4 && picked(d) && DimensionManager.isDimensionRegistered(DUNGEON_DIMS[i])) steps.add(() -> dungeon(d));
         }
-        if (TweaksConfig.asteroidKinds) steps.add(this::hollow);
-        for (BossSpec s : BossSpec.values()) if (s.kind == BossSpec.Kind.LAIR) steps.add(() -> lair(s));
-        for (BossSpec s : BossSpec.values()) if (s.kind == BossSpec.Kind.ROAM && DimensionManager.isDimensionRegistered(s.dim())) steps.add(() -> roam(s));
-        steps.add(this::items);
+        if (TweaksConfig.asteroidKinds && picked(4)) steps.add(this::hollow);
+        for (BossSpec s : BossSpec.values()) if (picked(s) && s.kind == BossSpec.Kind.LAIR && DimensionManager.isDimensionRegistered(s.dim())) steps.add(() -> lair(s));
+        for (BossSpec s : BossSpec.values()) if (picked(s) && s.kind == BossSpec.Kind.ROAM && DimensionManager.isDimensionRegistered(s.dim())) steps.add(() -> roam(s));
+        if (picked(0)) steps.add(this::items);
+        if (picked(5)) steps.add(this::itemsTwo);
         steps.add(this::finish);
         FMLCommonHandler.instance().bus().register(this);
+    }
+
+    /** 2.11.0: -Dvaliertweaks.planetsOnly=band2 tests band II's bosses only (a dungeon index: band I below 5). */
+    static boolean picked(BossSpec s) {
+        String only = System.getProperty("valiertweaks.planetsOnly", "");
+        return only.isEmpty() || (only.equals("band2") ? s.band() == 2 : ("," + only + ",").contains("," + s.planetKey + ","));
+    }
+
+    static boolean picked(int dungeon) {
+        String only = System.getProperty("valiertweaks.planetsOnly", "");
+        return only.isEmpty() || (only.equals("band2") ? dungeon >= 5 : ("," + only + ",").contains("," + VaultDungeon.WORLDS[dungeon] + ","));
     }
 
     @SubscribeEvent
@@ -170,9 +183,11 @@ public final class BossSelfTest {
         check(!b.isDead && b.getHealth() > 0, s.reg() + ": lives through the timed fight (" + b.getHealth()
             + (b.getHealth() > 0 ? "" : ", " + b.func_110142_aN().func_151521_b().getUnformattedText() + " at " + (int) b.posX + "," + (int) b.posY + "," + (int) b.posZ) + ")");
         b.setHealth(b.getMaxHealth());
-        check(b.getMaxHealth() >= (s.kind == BossSpec.Kind.GUARD ? 300 : 150) * TweaksConfig.bossHealthScale
-            && b.getMaxHealth() <= (s.kind == BossSpec.Kind.GUARD ? 400 : 250) * TweaksConfig.bossHealthScale, s.reg() + ": band I health ("
-                + b.getMaxHealth() + ")");
+        boolean two = s.band() == 2, guard = s.kind == BossSpec.Kind.GUARD;
+        check(b.getMaxHealth() >= (two ? guard ? 450 : 300 : guard ? 300 : 150) * TweaksConfig.bossHealthScale
+            && b.getMaxHealth() <= (two ? guard ? 750 : 500 : guard ? 400 : 250) * TweaksConfig.bossHealthScale, s.reg() + ": band " + (two ? "II" : "I")
+                + " health (" + b.getMaxHealth() + ")");
+        if (two) check(s.damage >= 10 && s.damage <= (guard ? 20 : 16), s.reg() + ": band II damage (" + s.damage + ")");
         // drops
         List<ItemStack> d = PlanetBosses.drops(s, new Random(s.ordinal()));
         StringBuilder sb = new StringBuilder();
@@ -222,7 +237,8 @@ public final class BossSelfTest {
 
     // ---- dungeons --------------------------------------------------------------------------------------------------
 
-    static final int[] DUNGEON_DIMS = { 35, 43, 45, 64 };
+    /** By VaultDungeon.WORLDS (the Asteroids' 30 is the Hollow Vault's). */
+    static final int[] DUNGEON_DIMS = { 35, 43, 45, 64, 30, 37, 39, 44, 46, 86, 63, 48 };
 
     private int[] at;
 
@@ -289,7 +305,7 @@ public final class BossSelfTest {
         }
         if (tre != null) {
             FakePlayer fp = player(w);
-            fp.inventory.mainInventory[0] = new ItemStack(BossItems.key, 1, (i + 1) % 5);
+            fp.inventory.mainInventory[0] = new ItemStack(BossItems.key, 1, (i + 1) % VaultDungeon.WORLDS.length);
             fp.inventory.currentItem = 0;
             VaultBlocks.treasure.onBlockActivated(w, tre[0], tre[1], tre[2], fp, 1, 0, 0, 0);
             boolean locked = w.getBlock(tre[0], tre[1], tre[2]) == VaultBlocks.treasure;
@@ -362,6 +378,11 @@ public final class BossSelfTest {
                 w.setWorldTime(time + k * 600L);
                 w.calculateInitialSkylight();
             }
+        if (s.is(BossSpec.F.DAY)) // 2.11.0: a day by the world's own clock
+            for (int k = 1; k <= 400 && !w.isDaytime(); k++) {
+                w.setWorldTime(time + k * 600L);
+                w.calculateInitialSkylight();
+            }
         for (Object o : w.loadedEntityList) if (o instanceof EntityValierBoss && ((EntityValierBoss) o).spec == s) ((Entity) o).setDead(); // spawned naturally meanwhile
         PlanetBosses.data(w).roam.clear();
         PlanetBosses.forget(w, s); // the fight step's boss may linger in its list until its chunk unloads
@@ -391,7 +412,7 @@ public final class BossSelfTest {
         a.setDead();
         boolean third = PlanetBosses.mayRoam(b);
         check(first && !second && !third, s.reg() + ": one at a time per world, then its region rests (" + first + ", " + second + ", " + third + ")");
-        if (s.is(BossSpec.F.NIGHT)) {
+        if (s.is(BossSpec.F.NIGHT) || s.is(BossSpec.F.DAY)) {
             w.setWorldTime(time);
             w.calculateInitialSkylight();
         }
@@ -487,6 +508,161 @@ public final class BossSelfTest {
             lamp |= out != null && out.getItem() == net.minecraft.item.Item.getItemFromBlock(BossItems.saltdelverLamp);
         }
         ok.put("Brine Heart: makes the Saltdelver Lamp", lamp);
+        for (Map.Entry<String, Boolean> e : ok.entrySet()) check(e.getValue(), e.getKey());
+        fp.inventory.clearInventory(null, -1);
+    }
+
+    /** 2.11.0: band II's unique items, each effect on its own event. */
+    private void itemsTwo() {
+        WorldServer w = world(0);
+        int[] p = spot(w, 31200, 31000);
+        FakePlayer fp = player(w);
+        fp.setPosition(p[0] + 0.5, p[1], p[2] + 0.5);
+        BossItems.Events ev = new BossItems.Events();
+        Map<String, Boolean> ok = new TreeMap<>();
+        EntityZombie z = new EntityZombie(w);
+        z.setLocationAndAngles(p[0] + 2.5, p[1], p[2] + 0.5, 0, 0);
+        w.spawnEntityInWorld(z);
+        // the swords
+        z.extinguish();
+        BossItems.brimstoneMaul.hitEntity(new ItemStack(BossItems.brimstoneMaul), z, fp);
+        ok.put("Brimstone Maul: sets what it hits alight", z.isBurning());
+        z.extinguish();
+        BossItems.basiliskDagger.hitEntity(new ItemStack(BossItems.basiliskDagger), z, fp);
+        ok.put("Basilisk Fang Dagger: slows what it hits", z.isPotionActive(Potion.moveSlowdown));
+        z.clearActivePotions();
+        BossItems.plumeSpear.hitEntity(new ItemStack(BossItems.plumeSpear), z, fp);
+        ok.put("Plume Fang Spear: slows what it hits", z.isPotionActive(Potion.moveSlowdown));
+        z.clearActivePotions();
+        z.setCurrentItemOrArmor(3, new ItemStack(net.minecraft.init.Items.iron_chestplate)); // 6 armour
+        fp.inventory.mainInventory[0] = new ItemStack(BossItems.acidFang);
+        fp.inventory.currentItem = 0;
+        LivingHurtEvent acid = new LivingHurtEvent(z, DamageSource.causePlayerDamage(fp), 10);
+        ev.hurt(acid);
+        ok.put("Acid Fang: ignores 2 points of armour (10 -> " + acid.ammount + ")", acid.ammount > 10.5 && acid.ammount < 11.5);
+        fp.inventory.mainInventory[0] = null;
+        ok.put("band II's swords and armour are diamond-tier", ((net.minecraft.item.ItemSword) BossItems.acidFang).func_150931_i() == net.minecraft.item.Item.ToolMaterial.EMERALD.getDamageVsEntity()
+            && ((net.minecraft.item.ItemArmor) BossItems.domePlate).getArmorMaterial() == net.minecraft.item.ItemArmor.ArmorMaterial.DIAMOND);
+        // the armour
+        fp.inventory.armorInventory[2] = new ItemStack(BossItems.domePlate);
+        fp.setSneaking(true);
+        LivingHurtEvent dome = new LivingHurtEvent(fp, DamageSource.causeMobDamage(z), 10);
+        ev.hurt(dome);
+        fp.setSneaking(false);
+        LivingHurtEvent dome2 = new LivingHurtEvent(fp, DamageSource.causeMobDamage(z), 10);
+        ev.hurt(dome2);
+        ok.put("Dome Scute Plate: 30% less while sneaking (" + dome.ammount + ", " + dome2.ammount + ")", Math.abs(dome.ammount - 7) < 0.01 && dome2.ammount == 10);
+        fp.inventory.armorInventory[2] = null;
+        fp.inventory.armorInventory[3] = new ItemStack(BossItems.crownHelm);
+        float before = z.getHealth();
+        z.hurtResistantTime = 0;
+        ev.hurt(new LivingHurtEvent(fp, DamageSource.causeMobDamage(z), 10));
+        ok.put("Crown Shard Helm: turns back 10% of melee", z.getHealth() < before);
+        fp.inventory.armorInventory[3] = null;
+        fp.inventory.armorInventory[0] = new ItemStack(BossItems.geyserBoots);
+        fp.setSneaking(true);
+        fp.motionY = 0.42;
+        ev.jump(new net.minecraftforge.event.entity.living.LivingEvent.LivingJumpEvent(fp));
+        double high = fp.motionY;
+        fp.motionY = 0.42;
+        ev.jump(new net.minecraftforge.event.entity.living.LivingEvent.LivingJumpEvent(fp));
+        ok.put("Geyser Boots: a sneak-jump is a high jump, then a 10 s rest (" + high + ", " + fp.motionY + ")", high > 0.9 && fp.motionY < 0.5);
+        fp.setSneaking(false);
+        fp.inventory.armorInventory[0] = null;
+        // the Nightroot Bow
+        fp.inventory.mainInventory[0] = new ItemStack(BossItems.nightrootBow);
+        EntityArrow arrow = new EntityArrow(w, fp, 1F);
+        double dmg0 = arrow.getDamage();
+        w.spawnEntityInWorld(arrow);
+        ev.hurt(new LivingHurtEvent(z, DamageSource.causeArrowDamage(arrow, fp), 2));
+        PotionEffect root = z.getActivePotionEffect(Potion.moveSlowdown);
+        ok.put("Nightroot Bow: a little more damage, and its arrows root (1 s)", arrow.getDamage() > dmg0 && root != null && root.getAmplifier() >= 4);
+        arrow.setDead();
+        fp.inventory.mainInventory[0] = null;
+        z.clearActivePotions();
+        // the charms
+        net.minecraft.inventory.IInventory inv = BossItems.BAUBLES ? baubles.api.BaublesApi.getBaubles(fp) : null;
+        if (inv == null) check(false, "band II's charms can be worn (Baubles)");
+        else {
+            BossItems.ItemCharm c = (BossItems.ItemCharm) BossItems.charm;
+            inv.setInventorySlotContents(0, new ItemStack(BossItems.charm, 1, BossItems.ASH_VEIL));
+            int cancelled = 0;
+            for (int i = 0; i < 200; i++) {
+                LivingAttackEvent f = new LivingAttackEvent(fp, DamageSource.inFire, 1);
+                ev.attack(f);
+                if (f.isCanceled()) cancelled++;
+            }
+            ok.put("Ash Veil: cancels about a quarter of fire's hits (" + cancelled + "/200)", cancelled > 25 && cancelled < 80);
+            inv.setInventorySlotContents(0, new ItemStack(BossItems.charm, 1, BossItems.MIRROR_AMULET));
+            EntityArrow in = new EntityArrow(w, z, 1F);
+            in.motionX = 1;
+            int back = 0;
+            for (int i = 0; i < 200; i++) {
+                LivingAttackEvent a = new LivingAttackEvent(fp, DamageSource.causeArrowDamage(in, z), 2);
+                ev.attack(a);
+                if (a.isCanceled()) back++;
+            }
+            ok.put("Mirror Amulet: turns back some projectiles (" + back + "/200)", back > 10 && back < 60);
+            inv.setInventorySlotContents(0, new ItemStack(BossItems.charm, 1, BossItems.CLIFF_GAUNTLETS));
+            LivingFallEvent f7 = new LivingFallEvent(fp, 7), f12 = new LivingFallEvent(fp, 12);
+            ev.fall(f7);
+            ev.fall(f12);
+            ok.put("Cliff Claw Gauntlets: no fall damage under 8 blocks", f7.distance == 0 && f12.distance == 12);
+            inv.setInventorySlotContents(0, new ItemStack(BossItems.charm, 1, BossItems.SHAMBLERS_CENSER));
+            fp.addPotionEffect(new PotionEffect(Potion.confusion.id, 200, 0));
+            fp.ticksExisted = 40;
+            c.onWornTick(inv.getStackInSlot(0), fp);
+            ok.put("Shambler's Censer: nausea cannot stay", !fp.isPotionActive(Potion.confusion));
+            inv.setInventorySlotContents(0, new ItemStack(BossItems.charm, 1, BossItems.FROSTHEART_CHARM));
+            fp.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 200, 1));
+            c.onWornTick(inv.getStackInSlot(0), fp);
+            PotionEffect sl = fp.getActivePotionEffect(Potion.moveSlowdown);
+            ok.put("Frostheart Shield-Charm: halves slowness", sl != null && sl.getDuration() <= 100);
+            fp.clearActivePotions();
+            inv.setInventorySlotContents(0, new ItemStack(BossItems.charm, 1, BossItems.DEEP_PEARL));
+            for (int dy = 0; dy < 3; dy++) w.setBlock(p[0], p[1] + dy, p[2], Blocks.water);
+            fp.setPosition(p[0] + 0.5, p[1], p[2] + 0.5);
+            fp.setAir(20);
+            c.onWornTick(inv.getStackInSlot(0), fp);
+            ok.put("Deep Pearl: breath under water", fp.getAir() == 300);
+            inv.setInventorySlotContents(0, new ItemStack(BossItems.charm, 1, BossItems.KRAKENS_GRIP));
+            fp.handleWaterMovement();
+            fp.motionX = 0.1;
+            c.onWornTick(inv.getStackInSlot(0), fp);
+            ok.put("Kraken's Grip: faster in water (" + fp.motionX + ")", fp.motionX > 0.105);
+            for (int dy = 0; dy < 3; dy++) w.setBlock(p[0], p[1] + dy, p[2], Blocks.air);
+            inv.setInventorySlotContents(0, new ItemStack(BossItems.charm, 1, BossItems.STALKERS_EYE));
+            long time = w.getWorldTime();
+            w.setWorldTime(18000);
+            w.calculateInitialSkylight();
+            fp.setSneaking(true);
+            z.setPosition(p[0] + 12.5, p[1], p[2] + 0.5);
+            z.setAttackTarget(fp);
+            boolean lost = z.getAttackTarget() == null;
+            fp.setSneaking(false);
+            z.setAttackTarget(fp);
+            ok.put("Stalker's Eye: sneaking at night, far mobs lose you", lost && z.getAttackTarget() == fp);
+            w.setWorldTime(time);
+            w.calculateInitialSkylight();
+            inv.setInventorySlotContents(0, null);
+        }
+        z.setDead();
+        // the craft materials' recipes
+        java.util.Set<Object> made = new java.util.HashSet<>();
+        for (Object r : net.minecraft.item.crafting.CraftingManager.getInstance().getRecipeList()) {
+            ItemStack out = ((net.minecraft.item.crafting.IRecipe) r).getRecipeOutput();
+            if (out != null) made.add(out.getItem());
+        }
+        ok.put("band II's craft materials make their lamps, statue, bow and compass", made.contains(net.minecraft.item.Item.getItemFromBlock(BossItems.cinderbloomLantern))
+            && made.contains(net.minecraft.item.Item.getItemFromBlock(BossItems.amberLamp)) && made.contains(net.minecraft.item.Item.getItemFromBlock(BossItems.sleeperStatue))
+            && made.contains(net.minecraft.item.Item.getItemFromBlock(BossItems.nightrootLantern)) && made.contains(net.minecraft.item.Item.getItemFromBlock(BossItems.starLantern))
+            && made.contains(BossItems.nightrootBow) && made.contains(BossItems.starCompass));
+        // the Star Compass, on Triton
+        if (DimensionManager.isDimensionRegistered(Planet.TRITON.dim) && Planet.TRITON.active()) {
+            WorldServer tw = world(Planet.TRITON.dim);
+            int[] v = BossItems.nearestVillage(tw, 4400, 3200, 48);
+            ok.put("Star Compass: finds a Nixie village on Triton (" + (v == null ? "none" : v[0] + "," + v[1]) + ")", v != null);
+        }
         for (Map.Entry<String, Boolean> e : ok.entrySet()) check(e.getValue(), e.getKey());
         fp.inventory.clearInventory(null, -1);
     }

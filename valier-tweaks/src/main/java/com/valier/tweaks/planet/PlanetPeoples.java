@@ -18,6 +18,13 @@ public final class PlanetPeoples {
         EntityRegistry.registerModEntity(EntityMerrow.class, "Merrow", 4, mod, 80, 3, true);
         EntityRegistry.registerModEntity(EntityLodekin.class, "Lodekin", 5, mod, 80, 3, true);
         EntityRegistry.registerModEntity(EntityHearthkin.class, "Hearthkin", 6, mod, 80, 3, true);
+        // 2.11.0: band II (7 to 22 are the bosses', their minion and bolt)
+        EntityRegistry.registerModEntity(EntitySlagborn.class, "Slagborn", 23, mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntityDuskling.class, "Duskling", 24, mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntityEmberkin.class, "Emberkin", 25, mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntityLanternfolk.class, "Lanternfolk", 26, mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntityGloamfolk.class, "Gloamfolk", 27, mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntityNixie.class, "Nixie", 28, mod, 80, 3, true);
         MinecraftForge.EVENT_BUS.register(new PlanetVillages.Events());
     }
 }

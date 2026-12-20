@@ -33,7 +33,9 @@ import cpw.mods.fml.relauncher.SideOnly;
  */
 public final class VaultBlocks {
 
-    static final String[] NAMES = { "reliquary", "lodestone_vault", "barrow", "flare_bunker", "hollow_vault" };
+    static final String[] NAMES = { "reliquary", "lodestone_vault", "barrow", "flare_bunker", "hollow_vault",
+        // 2.11.0: band II's
+        "sunken_observatory", "storm_temple", "lantern_temple", "starless_crypt", "seam_vault", "ember_forge", "backward_spire" };
     public static Block brick, spawner, treasure;
 
     private VaultBlocks() {}
@@ -62,7 +64,7 @@ public final class VaultBlocks {
 
         @Override
         public String getUnlocalizedName(ItemStack s) {
-            return super.getUnlocalizedName() + "." + NAMES[Math.max(0, Math.min(4, s.getItemDamage()))];
+            return super.getUnlocalizedName() + "." + NAMES[Math.max(0, Math.min(NAMES.length - 1, s.getItemDamage()))];
         }
     }
 
@@ -89,13 +91,13 @@ public final class VaultBlocks {
         @Override
         @SideOnly(Side.CLIENT)
         public void registerBlockIcons(IIconRegister reg) {
-            icons = new IIcon[5];
-            for (int i = 0; i < 5; i++) icons[i] = reg.registerIcon(ValierTweaks.MODID + ":vault/" + base + "_" + NAMES[i]);
+            icons = new IIcon[NAMES.length];
+            for (int i = 0; i < NAMES.length; i++) icons[i] = reg.registerIcon(ValierTweaks.MODID + ":vault/" + base + "_" + NAMES[i]);
         }
 
         @Override
         public IIcon getIcon(int side, int meta) {
-            return icons[Math.max(0, Math.min(4, meta))];
+            return icons[Math.max(0, Math.min(icons.length - 1, meta))];
         }
 
         @Override
@@ -106,7 +108,7 @@ public final class VaultBlocks {
         @Override
         @SuppressWarnings({ "unchecked", "rawtypes" })
         public void getSubBlocks(Item item, CreativeTabs tab, List list) {
-            for (int i = 0; i < 5; i++) list.add(new ItemStack(item, 1, i));
+            for (int i = 0; i < NAMES.length; i++) list.add(new ItemStack(item, 1, i));
         }
     }
 
@@ -190,7 +192,7 @@ public final class VaultBlocks {
             w.setBlock(x, y, z, Blocks.chest, 0, 3);
             TileEntity te = w.getTileEntity(x, y, z);
             if (!(te instanceof TileEntityChest)) return;
-            String table = "treasure:" + VaultDungeon.WORLDS[Math.max(0, Math.min(4, meta))];
+            String table = "treasure:" + VaultDungeon.WORLDS[Math.max(0, Math.min(VaultDungeon.WORLDS.length - 1, meta))];
             for (int i = 0; i < 3; i++) PlanetLoot.fill((TileEntityChest) te, table, null, r);
         }
 

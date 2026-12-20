@@ -40,28 +40,46 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * 2.10.0: band I's boss items. Each rare boss drops one unique item only it drops (iron-tier armour and weapons, or a
+ * 2.10.0: band I's boss items (2.11.0: and band II's: diamond-tier gear). Each rare boss drops one unique item only it drops (iron-tier armour and weapons, or a
  * bauble with one small effect, never better than the GT or magic gear of its tier), a trophy that is also a craft
  * material, and band loot; each dungeon guardian drops the key of its own treasure. Every effect runs on an event
  * (hurt, attack, fall, place, harvest, an arrow joining the world) or checks only the wearer's own state, never an area.
  */
 public final class BossItems {
 
-    // the charms (boss_charm metas)
-    public static final int SALT_WARD = 0, LANTERN = 1, PENDANT = 2, HEARTWOOD_CHARM = 3, DRIFT_BELT = 4;
-    // the gear (BossSpec.unique codes from 10)
-    public static final int RIME_BOW = 10, AURORA_CLOAK = 11, WIGHT_HOOD = 12, FLARE_BOOTS = 13;
+    // the charms (boss_charm metas; BossSpec.unique codes 0 to 99)
+    public static final int SALT_WARD = 0, LANTERN = 1, PENDANT = 2, HEARTWOOD_CHARM = 3, DRIFT_BELT = 4,
+        // 2.11.0: band II's
+        ASH_VEIL = 5, MIRROR_AMULET = 6, DEEP_PEARL = 7, KRAKENS_GRIP = 8, FROSTHEART_CHARM = 9, SHAMBLERS_CENSER = 10, CLIFF_GAUNTLETS = 11,
+        STALKERS_EYE = 12;
+    // the gear (BossSpec.unique codes from 100; 2.11.0: were 10 to 13)
+    public static final int RIME_BOW = 100, AURORA_CLOAK = 101, WIGHT_HOOD = 102, FLARE_BOOTS = 103,
+        BRIMSTONE_MAUL = 104, BASILISK_DAGGER = 105, ACID_FANG = 106, PLUME_SPEAR = 107, DOME_PLATE = 108, CROWN_HELM = 109, GEYSER_BOOTS = 110;
+    /** 2.11.0: a unique that is a trophy (a craft material only that boss drops): T + its meta. */
+    public static final int T = 200;
     // the trophies (boss_trophy metas)
     public static final int BRINE_HEART = 0, BALEEN = 1, RIME_ANTLER = 2, AURORA_SCALE = 3, CARAPACE = 4, RUNE_CLOTH = 5, ELDER_HEARTWOOD = 6,
-        FLARE_PELT = 7, DRIFT_SCALE = 8;
+        FLARE_PELT = 7, DRIFT_SCALE = 8,
+        // 2.11.0: band II's
+        BRIMSTONE_HEART = 9, WRAITH_ASH = 10, BASILISK_EYE = 11, MIRROR_SHARD = 12, DOME_SCUTE = 13, ACID_TOOTH = 14, QUEENS_SEED = 15, PLUME_COIL = 16,
+        GLOW_TENDRIL = 17, KRAKEN_BEAK = 18, SLEEPERS_AMBER = 19, DRAKE_FROSTHEART = 20, SHAMBLER_CAP = 21, CROWN_SHARD = 22, CLIFF_CLAW = 23,
+        STALKER_EYE = 24, NIGHTROOT_CORE = 25, TITANS_FROST = 26, FALLEN_STAR = 27;
 
-    static final String[] CHARMS = { "salt_ward", "leviathans_lantern", "lodestone_pendant", "heartwood_charm", "drift_scale_belt" };
+    static final String[] CHARMS = { "salt_ward", "leviathans_lantern", "lodestone_pendant", "heartwood_charm", "drift_scale_belt",
+        "ash_veil", "mirror_amulet", "deep_pearl", "krakens_grip", "frostheart_charm", "shamblers_censer", "cliff_claw_gauntlets", "stalkers_eye" };
     static final String[] TROPHIES = { "brine_heart", "leviathan_baleen", "rime_antler", "aurora_scale", "lodestone_carapace", "rune_cloth",
-        "elder_heartwood", "flare_pelt", "drift_scale" };
-    static final String[] KEYS = { "reliquary_key", "lodestone_vault_key", "barrow_key", "bunker_key", "hollow_vault_key" };
+        "elder_heartwood", "flare_pelt", "drift_scale",
+        "brimstone_heart", "wraith_ash", "basilisk_eye", "mirror_shard", "dome_scute", "acid_wyrm_tooth", "queens_seed", "plume_coil", "glow_tendril",
+        "kraken_beak", "sleepers_amber", "drake_frostheart", "shambler_cap", "crown_shard", "cliff_claw", "stalker_eye", "nightroot_core",
+        "titans_frost", "fallen_star" };
+    static final String[] KEYS = { "reliquary_key", "lodestone_vault_key", "barrow_key", "bunker_key", "hollow_vault_key",
+        "observatory_key", "storm_temple_key", "lantern_temple_key", "starless_crypt_key", "seam_vault_key", "ember_forge_key", "backward_spire_key" };
 
     public static Item charm, trophy, key, rimeBow, auroraCloak, wightHood, flareBoots;
     public static Block saltdelverLamp;
+    // 2.11.0: band II's gear and what its craft materials make
+    public static Item brimstoneMaul, basiliskDagger, acidFang, plumeSpear, domePlate, crownHelm, geyserBoots, nightrootBow, starCompass;
+    public static Block cinderbloomLantern, amberLamp, sleeperStatue, nightrootLantern, starLantern;
     static final boolean BAUBLES = Loader.isModLoaded("Baubles") || Loader.isModLoaded("Baubles|Expanded");
 
     private BossItems() {}
@@ -87,16 +105,73 @@ public final class BossItems {
         // the Brine Heart makes the Saltdelver Lamp, a light that never ticks
         GameRegistry.addShapedRecipe(new ItemStack(saltdelverLamp, 4), "GSG", "SHS", "GSG", 'G', PlanetBlocks.glowSalt, 'S', PlanetBlocks.saltBrick, 'H',
             new ItemStack(trophy, 1, BRINE_HEART));
+        registerBandTwo(tab);
         VaultBlocks.register(tab);
+    }
+
+    /** 2.11.0: band II's gear (diamond-tier, one small effect each) and the blocks its craft materials make. */
+    static void registerBandTwo(CreativeTabs tab) {
+        brimstoneMaul = sword("brimstone_maul", tab);
+        basiliskDagger = sword("basilisk_fang_dagger", tab);
+        acidFang = sword("acid_fang", tab);
+        plumeSpear = sword("plume_fang_spear", tab);
+        domePlate = new ItemBossArmor("dome_scute_plate", 1, ItemArmor.ArmorMaterial.DIAMOND).setCreativeTab(tab);
+        GameRegistry.registerItem(domePlate, "dome_scute_plate");
+        crownHelm = new ItemBossArmor("crown_shard_helm", 0, ItemArmor.ArmorMaterial.DIAMOND).setCreativeTab(tab);
+        GameRegistry.registerItem(crownHelm, "crown_shard_helm");
+        geyserBoots = new ItemBossArmor("geyser_boots", 3, ItemArmor.ArmorMaterial.DIAMOND).setCreativeTab(tab);
+        GameRegistry.registerItem(geyserBoots, "geyser_boots");
+        nightrootBow = new ItemRimeBow("nightroot_bow", 600).setCreativeTab(tab);
+        GameRegistry.registerItem(nightrootBow, "nightroot_bow");
+        starCompass = new ItemStarCompass().setCreativeTab(tab);
+        GameRegistry.registerItem(starCompass, "star_compass");
+        cinderbloomLantern = lamp("cinderbloom_lantern", tab, Material.glass, Block.soundTypeGlass);
+        amberLamp = lamp("amber_lamp", tab, Material.glass, Block.soundTypeGlass);
+        nightrootLantern = lamp("nightroot_lantern", tab, Material.wood, Block.soundTypeWood);
+        starLantern = lamp("star_lantern", tab, Material.glass, Block.soundTypeGlass);
+        sleeperStatue = new Block(Material.rock) {}.setHardness(1.5F).setResistance(10F).setStepSound(Block.soundTypeStone)
+            .setBlockName(ValierTweaks.MODID + ".sleeper_statue").setBlockTextureName(ValierTweaks.MODID + ":planet/sleeper_statue").setCreativeTab(tab);
+        GameRegistry.registerBlock(sleeperStatue, "sleeper_statue");
+        ItemStack seed = new ItemStack(trophy, 1, QUEENS_SEED), amber = new ItemStack(trophy, 1, SLEEPERS_AMBER), core = new ItemStack(trophy, 1, NIGHTROOT_CORE),
+            star = new ItemStack(trophy, 1, FALLEN_STAR);
+        // each craft material makes its lights (none of them tick)
+        GameRegistry.addShapedRecipe(new ItemStack(cinderbloomLantern, 4), "GCG", "CQC", "GCG", 'G', BandTwoBlocks.fulguriteGlass, 'C', BandTwoBlocks.cinderbloom, 'Q', seed);
+        GameRegistry.addShapedRecipe(new ItemStack(amberLamp, 4), "AGA", "GSG", "AGA", 'A', BandTwoBlocks.amberSpire, 'G', net.minecraft.init.Blocks.glass, 'S', amber);
+        GameRegistry.addShapedRecipe(new ItemStack(sleeperStatue, 2), " A ", "ASA", "AAA", 'A', BandTwoBlocks.amberSpire, 'S', amber);
+        GameRegistry.addShapedRecipe(new ItemStack(nightrootLantern, 4), "NLN", "LCL", "NLN", 'N', BandTwoBlocks.nightroot, 'L', BandTwoBlocks.sapLamp, 'C', core);
+        GameRegistry.addShapedRecipe(new ItemStack(nightrootBow), " NS", "C S", " NS", 'N', BandTwoBlocks.nightroot, 'S', net.minecraft.init.Items.string, 'C', core);
+        GameRegistry.addShapedRecipe(new ItemStack(starLantern, 4), "GSG", "SFS", "GSG", 'G', net.minecraft.init.Blocks.glass, 'S', BandTwoBlocks.starStone, 'F', star);
+        GameRegistry.addShapedRecipe(new ItemStack(starCompass), " S ", "SCS", " F ", 'S', BandTwoBlocks.starStone, 'C', net.minecraft.init.Items.compass, 'F', star);
+    }
+
+    static Item sword(String name, CreativeTabs tab) {
+        Item i = new ItemBossSword(name).setCreativeTab(tab);
+        GameRegistry.registerItem(i, name);
+        return i;
+    }
+
+    static Block lamp(String name, CreativeTabs tab, Material m, Block.SoundType sound) {
+        Block b = new Block(m) {}.setHardness(0.4F).setLightLevel(1.0F).setStepSound(sound).setBlockName(ValierTweaks.MODID + "." + name)
+            .setBlockTextureName(ValierTweaks.MODID + ":planet/" + name).setCreativeTab(tab);
+        GameRegistry.registerBlock(b, name);
+        return b;
     }
 
     public static ItemStack unique(int code) {
         if (code < 0) return null;
-        if (code < 10) return new ItemStack(charm, 1, code);
+        if (code < 100) return new ItemStack(charm, 1, code);
+        if (code >= T) return new ItemStack(trophy, 1, code - T);
         switch (code) {
             case RIME_BOW: return new ItemStack(rimeBow);
             case AURORA_CLOAK: return new ItemStack(auroraCloak);
             case WIGHT_HOOD: return new ItemStack(wightHood);
+            case BRIMSTONE_MAUL: return new ItemStack(brimstoneMaul);
+            case BASILISK_DAGGER: return new ItemStack(basiliskDagger);
+            case ACID_FANG: return new ItemStack(acidFang);
+            case PLUME_SPEAR: return new ItemStack(plumeSpear);
+            case DOME_PLATE: return new ItemStack(domePlate);
+            case CROWN_HELM: return new ItemStack(crownHelm);
+            case GEYSER_BOOTS: return new ItemStack(geyserBoots);
             default: return new ItemStack(flareBoots);
         }
     }
@@ -111,6 +186,10 @@ public final class BossItems {
             if (s != null && s.getItem() == charm && s.getItemDamage() == meta) return true;
         }
         return false;
+    }
+
+    static boolean holds(Entity e, Item item) {
+        return e instanceof EntityLivingBase && ((EntityLivingBase) e).getHeldItem() != null && ((EntityLivingBase) e).getHeldItem().getItem() == item;
     }
 
     static boolean wearsArmour(EntityLivingBase e, Item item) {
@@ -190,7 +269,7 @@ public final class BossItems {
     @Optional.Interface(iface = "baubles.api.expanded.IBaubleExpanded", modid = "Baubles|Expanded", striprefs = true)
     public static class ItemCharm extends ItemMeta implements baubles.api.expanded.IBaubleExpanded {
 
-        static final String[] TYPES = { "ring", "charm", "amulet", "charm", "belt" };
+        static final String[] TYPES = { "ring", "charm", "amulet", "charm", "belt", "charm", "amulet", "amulet", "gloves", "charm", "charm", "gloves", "charm" };
 
         ItemCharm() {
             super("boss_charm", CHARMS);
@@ -199,14 +278,15 @@ public final class BossItems {
 
         @Override
         public String[] getBaubleTypes(ItemStack s) {
-            return new String[] { TYPES[Math.max(0, Math.min(4, s.getItemDamage()))] };
+            return new String[] { TYPES[Math.max(0, Math.min(TYPES.length - 1, s.getItemDamage()))] };
         }
 
         @Override
         @Optional.Method(modid = "Baubles|Expanded")
         public baubles.api.BaubleType getBaubleType(ItemStack s) {
             int m = s.getItemDamage();
-            return m == SALT_WARD ? baubles.api.BaubleType.RING : m == DRIFT_BELT ? baubles.api.BaubleType.BELT : baubles.api.BaubleType.AMULET;
+            return m == SALT_WARD || m == KRAKENS_GRIP || m == CLIFF_GAUNTLETS ? baubles.api.BaubleType.RING
+                : m == DRIFT_BELT ? baubles.api.BaubleType.BELT : baubles.api.BaubleType.AMULET;
         }
 
         /** The Lantern (every 2 s) and the Belt (every 1 s) look at the wearer's own state, nothing round it. */
@@ -214,6 +294,29 @@ public final class BossItems {
         public void onWornTick(ItemStack s, EntityLivingBase e) {
             if (s.getItemDamage() == LANTERN && e.ticksExisted % 40 == 0 && !e.worldObj.isRemote && e.isInsideOfMaterial(Material.water))
                 e.addPotionEffect(new PotionEffect(Potion.nightVision.id, 300, 0, true));
+            if (!e.worldObj.isRemote) switch (s.getItemDamage()) { // 2.11.0: band II's, each on its wearer's own state
+                case DEEP_PEARL: // water breathing (its own air; no oxygen in space)
+                    if (e.ticksExisted % 40 == 0 && e.isInsideOfMaterial(Material.water)) e.setAir(300);
+                    break;
+                case SHAMBLERS_CENSER:
+                    if (e.ticksExisted % 20 == 0 && e.isPotionActive(Potion.confusion)) e.removePotionEffect(Potion.confusion.id);
+                    break;
+                case FROSTHEART_CHARM: // slowness from mobs halved (a long one cut in half, once)
+                    if (e.ticksExisted % 40 == 0 && e.isPotionActive(Potion.moveSlowdown)) {
+                        PotionEffect pe = e.getActivePotionEffect(Potion.moveSlowdown);
+                        if (pe.getDuration() > 40 && !e.getEntityData().getBoolean("vtFrostHalved")) {
+                            e.removePotionEffect(Potion.moveSlowdown.id);
+                            e.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, pe.getDuration() / 2, pe.getAmplifier()));
+                            e.getEntityData().setBoolean("vtFrostHalved", true);
+                        }
+                    } else if (e.ticksExisted % 40 == 0) e.getEntityData().removeTag("vtFrostHalved");
+                    break;
+                default:
+            }
+            if (s.getItemDamage() == KRAKENS_GRIP && e.isInWater() && (e.motionX * e.motionX + e.motionZ * e.motionZ) < 0.09) { // faster swimming
+                e.motionX *= 1.12;
+                e.motionZ *= 1.12;
+            }
             if (s.getItemDamage() == DRIFT_BELT) {
                 net.minecraft.nbt.NBTTagCompound d = e.getEntityData();
                 int t = d.getInteger("vtDrift");
@@ -249,7 +352,11 @@ public final class BossItems {
         final String name;
 
         ItemBossArmor(String name, int slot) {
-            super(ArmorMaterial.IRON, 0, slot);
+            this(name, slot, ArmorMaterial.IRON);
+        }
+
+        ItemBossArmor(String name, int slot, ArmorMaterial m) {
+            super(m, 0, slot);
             this.name = name;
             setUnlocalizedName(ValierTweaks.MODID + "." + name);
             setTextureName(ValierTweaks.MODID + ":boss/" + name);
@@ -277,18 +384,25 @@ public final class BossItems {
     static class ItemRimeBow extends ItemBow {
 
         IIcon[] pull;
+        final String name;
 
         ItemRimeBow() {
-            setMaxDamage(300);
-            setUnlocalizedName(ValierTweaks.MODID + ".rime_antler_bow");
+            this("rime_antler_bow", 300);
+        }
+
+        /** 2.11.0: the Nightroot Bow too (diamond-tier: a little more damage; its arrows root what they hit for 1 s). */
+        ItemRimeBow(String name, int uses) {
+            this.name = name;
+            setMaxDamage(uses);
+            setUnlocalizedName(ValierTweaks.MODID + "." + name);
         }
 
         @Override
         @SideOnly(Side.CLIENT)
         public void registerIcons(IIconRegister reg) {
-            itemIcon = reg.registerIcon(ValierTweaks.MODID + ":boss/rime_antler_bow");
+            itemIcon = reg.registerIcon(ValierTweaks.MODID + ":boss/" + name);
             pull = new IIcon[3];
-            for (int i = 0; i < 3; i++) pull[i] = reg.registerIcon(ValierTweaks.MODID + ":boss/rime_antler_bow_pull_" + i);
+            for (int i = 0; i < 3; i++) pull[i] = reg.registerIcon(ValierTweaks.MODID + ":boss/" + name + "_pull_" + i);
         }
 
         @Override
@@ -301,8 +415,86 @@ public final class BossItems {
         @Override
         @SuppressWarnings({ "unchecked", "rawtypes" })
         public void addInformation(ItemStack s, EntityPlayer p, List tip, boolean adv) {
-            lore(s, tip, "rime_antler_bow");
+            lore(s, tip, name);
         }
+    }
+
+    /** 2.11.0: a diamond-tier sword with one effect on a hit (set alight, slowed, or 2 points of armour ignored). */
+    static class ItemBossSword extends net.minecraft.item.ItemSword {
+
+        final String name;
+
+        ItemBossSword(String name) {
+            super(ToolMaterial.EMERALD);
+            this.name = name;
+            setUnlocalizedName(ValierTweaks.MODID + "." + name);
+            setTextureName(ValierTweaks.MODID + ":boss/" + name);
+        }
+
+        @Override
+        public boolean hitEntity(ItemStack s, EntityLivingBase target, EntityLivingBase by) {
+            if (this == brimstoneMaul) target.setFire(4);
+            if (this == basiliskDagger || this == plumeSpear) target.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 60, 1));
+            return super.hitEntity(s, target, by);
+        }
+
+        @Override
+        @SuppressWarnings({ "unchecked", "rawtypes" })
+        public void addInformation(ItemStack s, EntityPlayer p, List tip, boolean adv) {
+            lore(s, tip, name);
+        }
+    }
+
+    /** 2.11.0: the Star Compass: used, it works out once where the nearest Nixie village is (Triton and Proteus) and says so. */
+    static class ItemStarCompass extends Item {
+
+        ItemStarCompass() {
+            setMaxStackSize(1);
+            setUnlocalizedName(ValierTweaks.MODID + ".star_compass");
+            setTextureName(ValierTweaks.MODID + ":boss/star_compass");
+        }
+
+        @Override
+        public ItemStack onItemRightClick(ItemStack s, World w, EntityPlayer p) {
+            if (w.isRemote) return s;
+            int[] v = nearestVillage(w, (int) Math.floor(p.posX) >> 4, (int) Math.floor(p.posZ) >> 4, 48);
+            String msg;
+            if (v == null) msg = StatCollector.translateToLocal(w.provider.dimensionId == Planet.TRITON.dim || w.provider.dimensionId == Planet.PROTEUS.dim
+                ? "item.valiertweaks.star_compass.none" : "item.valiertweaks.star_compass.sky");
+            else {
+                double dx = (v[0] << 4) + 8 - p.posX, dz = (v[1] << 4) + 8 - p.posZ;
+                String[] dirs = { "south", "south-west", "west", "north-west", "north", "north-east", "east", "south-east" };
+                int dir = (int) Math.floor((Math.toDegrees(Math.atan2(-dx, dz)) + 360 + 22.5) % 360 / 45) % 8;
+                msg = StatCollector.translateToLocalFormatted("item.valiertweaks.star_compass.found", (int) Math.sqrt(dx * dx + dz * dz), dirs[dir]);
+            }
+            p.addChatMessage(new net.minecraft.util.ChatComponentText(msg));
+            return s;
+        }
+
+        @Override
+        @SuppressWarnings({ "unchecked", "rawtypes" })
+        public void addInformation(ItemStack s, EntityPlayer p, List tip, boolean adv) {
+            lore(s, tip, "star_compass");
+        }
+    }
+
+    /** The nearest village chunk within r chunks on a Nixie world (by its generator's own rule), or null. */
+    static int[] nearestVillage(World w, int cx, int cz, int r) {
+        if (w.provider.dimensionId != Planet.TRITON.dim && w.provider.dimensionId != Planet.PROTEUS.dim || !(w instanceof net.minecraft.world.WorldServer))
+            return null;
+        Object g = ((net.minecraft.world.WorldServer) w).theChunkProviderServer.currentChunkProvider;
+        PlanetVillages.Gen gen;
+        try {
+            java.lang.reflect.Field f = g.getClass().getDeclaredField("villages");
+            f.setAccessible(true);
+            gen = (PlanetVillages.Gen) f.get(g);
+        } catch (Exception e) {
+            return null;
+        }
+        if (gen == null) return null;
+        for (int d = 0; d <= r; d++) for (int i = -d; i <= d; i++) for (int k = -d; k <= d; k++)
+            if (Math.max(Math.abs(i), Math.abs(k)) == d && gen.villageAt(cx + i, cz + k)) return new int[] { cx + i, cz + k };
+        return null;
     }
 
     // ---- the effects ------------------------------------------------------------------------------------------------
@@ -320,6 +512,19 @@ public final class BossItems {
                 && rand.nextInt(10) == 0) ((EntityLivingBase) by).addPotionEffect(new PotionEffect(Potion.blindness.id, 40, 0));
             if (e.source.getSourceOfDamage() instanceof EntityArrow && e.source.getSourceOfDamage().getEntityData().getBoolean("vtRime"))
                 e.entityLiving.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 40, 1));
+            // 2.11.0: band II's
+            if (e.source.getSourceOfDamage() instanceof EntityArrow && e.source.getSourceOfDamage().getEntityData().getBoolean("vtRoot"))
+                e.entityLiving.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 20, 5)); // rooted, 1 s
+            if (by != null && e.source.getSourceOfDamage() == by && holds(by, acidFang)) { // 2 points of the target's armour ignored
+                int armour = Math.min(24, e.entityLiving.getTotalArmorValue());
+                if (armour > 0) e.ammount *= (25F - Math.max(0, armour - 2)) / (25F - armour);
+            }
+            if (wearsArmour(e.entityLiving, domePlate) && e.entityLiving.isSneaking()) e.ammount *= 0.7F;
+            if (by instanceof EntityLivingBase && by != e.entityLiving && e.source.getSourceOfDamage() == by && wearsArmour(e.entityLiving, crownHelm))
+                by.attackEntityFrom(DamageSource.causeThornsDamage(e.entityLiving), e.ammount * 0.1F);
+            String type = e.source.getDamageType().toLowerCase(java.util.Locale.ROOT);
+            if ((type.contains("frost") || type.contains("cold") || type.contains("freez")) && wears(e.entityLiving, FROSTHEART_CHARM) && rand.nextInt(5) == 0)
+                e.setCanceled(true);
         }
 
         /** Flare Pelt Boots: fire blocks walked through do not set the wearer alight. */
@@ -329,6 +534,36 @@ public final class BossItems {
                 e.setCanceled(true);
                 e.entityLiving.extinguish();
             }
+            if (e.entityLiving.worldObj.isRemote || e.isCanceled()) return;
+            // 2.11.0: the Ash Veil (a quarter of fire's hits) and the Mirror Amulet (15% of projectiles, turned back)
+            if (e.source.isFireDamage() && wears(e.entityLiving, ASH_VEIL) && rand.nextInt(4) == 0) e.setCanceled(true);
+            else if (e.source.isProjectile() && e.source.getSourceOfDamage() != null && wears(e.entityLiving, MIRROR_AMULET) && rand.nextInt(100) < 15) {
+                Entity pr = e.source.getSourceOfDamage();
+                pr.motionX = -pr.motionX;
+                pr.motionY = -pr.motionY;
+                pr.motionZ = -pr.motionZ;
+                if (pr instanceof EntityArrow) ((EntityArrow) pr).shootingEntity = e.entityLiving;
+                e.setCanceled(true);
+            }
+        }
+
+        /** 2.11.0: Geyser Boots: a sneak-jump is one high jump, every 10 s. */
+        @SubscribeEvent
+        public void jump(net.minecraftforge.event.entity.living.LivingEvent.LivingJumpEvent e) {
+            if (!e.entityLiving.isSneaking() || !wearsArmour(e.entityLiving, geyserBoots)) return;
+            long now = e.entityLiving.worldObj.getTotalWorldTime(), last = e.entityLiving.getEntityData().getLong("vtGeyser");
+            if (last != 0 && now - last < 200 && now >= last) return;
+            e.entityLiving.getEntityData().setLong("vtGeyser", now);
+            e.entityLiving.motionY += 0.6;
+        }
+
+        /** 2.11.0: Stalker's Eye: sneaking at night, mobs more than 8 blocks off lose track of you. */
+        @SubscribeEvent
+        public void target(net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent e) {
+            EntityLivingBase t = e.target;
+            if (t == null || !(e.entityLiving instanceof net.minecraft.entity.EntityLiving) || !t.isSneaking() || t.worldObj.isDaytime()
+                || e.entityLiving.getDistanceSqToEntity(t) <= 64 || !wears(t, STALKERS_EYE)) return;
+            ((net.minecraft.entity.EntityLiving) e.entityLiving).setAttackTarget(null);
         }
 
         /** The Aurora Scale Cloak and the Drift-Scale Belt each halve fall damage. */
@@ -337,6 +572,7 @@ public final class BossItems {
             if (e.distance <= 3) return;
             if (wearsArmour(e.entityLiving, auroraCloak)) e.distance = 3 + (e.distance - 3) / 2;
             if (wears(e.entityLiving, DRIFT_BELT)) e.distance = 3 + (e.distance - 3) / 2;
+            if (e.distance < 8 && wears(e.entityLiving, CLIFF_GAUNTLETS)) e.distance = 0; // 2.11.0
         }
 
         /** Arrows from the Rime Antler Bow are marked as they leave it. */
@@ -346,6 +582,10 @@ public final class BossItems {
             Entity s = ((EntityArrow) e.entity).shootingEntity;
             if (s instanceof EntityLivingBase && ((EntityLivingBase) s).getHeldItem() != null && ((EntityLivingBase) s).getHeldItem().getItem() == rimeBow)
                 e.entity.getEntityData().setBoolean("vtRime", true);
+            if (holds(s, nightrootBow)) { // 2.11.0
+                e.entity.getEntityData().setBoolean("vtRoot", true);
+                ((EntityArrow) e.entity).setDamage(((EntityArrow) e.entity).getDamage() + 0.5);
+            }
         }
 
         /** The Heartwood Charm: a sapling its wearer plants grows one stage at once. */

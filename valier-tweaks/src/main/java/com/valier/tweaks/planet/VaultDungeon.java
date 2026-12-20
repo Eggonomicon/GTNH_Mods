@@ -32,7 +32,9 @@ import micdoodle8.mods.galacticraft.core.world.gen.dungeon.MapGenDungeon;
  */
 public class VaultDungeon extends MapGenDungeon {
 
-    static final String[] WORLDS = { "europa", "ganymede", "callisto", "ross128b", "asteroids" };
+    static final String[] WORLDS = { "europa", "ganymede", "callisto", "ross128b", "asteroids",
+        // 2.11.0: band II's (Io, Enceladus and Proteus keep GalaxySpace's dungeons)
+        "mercury", "venus", "titan", "oberon", "miranda", "ross128ba", "triton" };
     final int index, y;
 
     public VaultDungeon(int index, int y) {
@@ -44,6 +46,13 @@ public class VaultDungeon extends MapGenDungeon {
         for (int i = 0; i < 3; i++) otherRooms.add(new Room(null, 0, 0, 0, ForgeDirection.UNKNOWN, Room.CHESTS));
         bossRooms.add(new Room(null, 0, 0, 0, ForgeDirection.UNKNOWN, Room.BOSS));
         treasureRooms.add(new Room(null, 0, 0, 0, ForgeDirection.UNKNOWN, Room.TREASURE));
+    }
+
+    /** 2.11.0: the dungeon of a world, or null if it has none of ours. */
+    public static VaultDungeon of(String world) {
+        for (int i = 0; i < WORLDS.length; i++) if (WORLDS[i].equals(world) && !world.equals("asteroids"))
+            return new VaultDungeon(i, world.equals("titan") ? 10 : 25); // Titan's seas lie low: its vault goes deeper
+        return null;
     }
 
     /** One per 32 x 32 chunks (Galacticraft's Moon: 44), by the seed and this dungeon. */

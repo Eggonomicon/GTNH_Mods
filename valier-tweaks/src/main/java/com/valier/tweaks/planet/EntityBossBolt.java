@@ -59,6 +59,12 @@ public class EntityBossBolt extends EntityThrowable {
                 case SHOCK: t.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 40, 1)); break;
                 case RUNE: t.addPotionEffect(new PotionEffect(Potion.wither.id, 60, 0)); break;
                 case FIRE: t.setFire(3); break;
+                // 2.11.0: band II's
+                case ASH: case DARK: t.addPotionEffect(new PotionEffect(Potion.blindness.id, 50, 0)); break;
+                case ACID: t.addPotionEffect(new PotionEffect(Potion.poison.id, 60, 0)); break;
+                case FROST: case CRYSTAL: case SAP: t.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 50, 1)); break;
+                case RESIN: case NEEDLE: t.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 60, 2)); break;
+                case STAR: t.addPotionEffect(new PotionEffect(Potion.weakness.id, 60, 0)); break;
                 default:
             }
         }

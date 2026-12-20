@@ -41,6 +41,13 @@ public class RenderPeople extends RenderLiving {
         RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityMerrow.class, new RenderPeople(new Merrow(), "merrow", 0.98F));
         RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityLodekin.class, new RenderPeople(new Lodekin(), "lodekin", 1.1F));
         RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityHearthkin.class, new RenderPeople(new Hearthkin(), "hearthkin", 0.68F));
+        // 2.11.0: band II
+        RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntitySlagborn.class, new RenderPeople(new Slagborn(), "slagborn", 0.75F));
+        RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityDuskling.class, new RenderPeople(new Duskling(), "duskling", 0.58F));
+        RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityEmberkin.class, new RenderPeople(new Emberkin(), "emberkin", 1.0F));
+        RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityLanternfolk.class, new RenderPeople(new Lanternfolk(), "lanternfolk", 1.02F));
+        RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityGloamfolk.class, new RenderPeople(new Gloamfolk(), "gloamfolk", 1.12F));
+        RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityNixie.class, new RenderPeople(new Nixie(), "nixie", 0.56F));
     }
 
     @Override
@@ -141,6 +148,73 @@ public class RenderPeople extends RenderLiving {
         Hearthkin() {
             part(this, bipedHead, 0, 32, -6F, -8.5F, -6F, 12, 1, 12);
             part(this, bipedHead, 0, 48, -3F, -11F, -3F, 6, 3, 6);
+        }
+    }
+
+    /** 2.11.0: a heavy brow ridge, a brass apron and broad shoulders of rock. */
+    static final class Slagborn extends People {
+
+        Slagborn() {
+            part(this, bipedHead, 0, 32, -4.5F, -8.5F, -4.5F, 9, 2, 1); // brow
+            part(this, bipedBody, 20, 32, -4F, 4F, -3F, 8, 8, 1); // apron
+            part(this, bipedRightArm, 40, 32, -3.5F, -2.5F, -2.5F, 5, 3, 5); // rock shoulders
+            part(this, bipedLeftArm, 40, 32, -1.5F, -2.5F, -2.5F, 5, 3, 5);
+        }
+    }
+
+    /** Folded moth-wing cloaks down the back and two feathery antennae. */
+    static final class Duskling extends People {
+
+        Duskling() {
+            ModelRenderer l = part(this, bipedBody, 0, 32, -6F, 0F, 2F, 6, 12, 1);
+            l.rotateAngleZ = 0.12F;
+            ModelRenderer r = part(this, bipedBody, 14, 32, 0F, 0F, 2F, 6, 12, 1);
+            r.rotateAngleZ = -0.12F;
+            ModelRenderer a = part(this, bipedHead, 28, 32, -3F, -12F, -2F, 1, 4, 1);
+            a.rotateAngleZ = -0.3F;
+            ModelRenderer b = part(this, bipedHead, 28, 32, 2F, -12F, -2F, 1, 4, 1);
+            b.rotateAngleZ = 0.3F;
+        }
+    }
+
+    /** A frill round the head and a long tail. */
+    static final class Emberkin extends People {
+
+        Emberkin() {
+            part(this, bipedHead, 0, 32, -6F, -9F, 1F, 12, 6, 1); // frill
+            ModelRenderer tail = part(this, bipedBody, 26, 32, -1F, 0F, 0F, 2, 2, 12);
+            tail.setRotationPoint(0F, 11F, 1.5F);
+            tail.rotateAngleX = -0.4F;
+        }
+    }
+
+    /** A round belly, a glowing throat sac and wrap ends. */
+    static final class Lanternfolk extends People {
+
+        Lanternfolk() {
+            part(this, bipedBody, 0, 32, -5F, 2F, -3.5F, 10, 9, 7); // round body
+            part(this, bipedHead, 34, 32, -2F, 0F, -5F, 4, 3, 2); // throat sac
+        }
+    }
+
+    /** A tall hood and a long robe. */
+    static final class Gloamfolk extends People {
+
+        Gloamfolk() {
+            part(this, bipedHead, 0, 32, -4.5F, -10F, -4.5F, 9, 3, 9); // hood peak
+            part(this, bipedBody, 0, 44, -4.5F, 10F, -2.5F, 9, 12, 5); // robe
+        }
+    }
+
+    /** Icicle hair spikes. */
+    static final class Nixie extends People {
+
+        Nixie() {
+            part(this, bipedHead, 0, 32, -3F, -11F, -2F, 1, 3, 1);
+            part(this, bipedHead, 0, 32, -1F, -12F, 0F, 1, 4, 1);
+            part(this, bipedHead, 0, 32, 1F, -11F, -1F, 1, 3, 1);
+            part(this, bipedHead, 0, 32, 2.5F, -10F, 1F, 1, 2, 1);
+            part(this, bipedHead, 4, 32, -4F, -4F, 3.5F, 8, 6, 1); // hair down the back
         }
     }
 }

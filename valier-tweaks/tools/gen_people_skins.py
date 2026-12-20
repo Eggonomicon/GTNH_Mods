@@ -1,4 +1,4 @@
-"""Draws the skins of Mars', Phobos' and Deimos' peoples (2.9.0), and band I's (2.10.0: Saltdelvers, Merrow, Lodekin, Hearthkin), from code, all original: the Verdani (tall, green,
+"""Draws the skins of Mars', Phobos' and Deimos' peoples (2.9.0), and band I's (2.10.0: Saltdelvers, Merrow, Lodekin, Hearthkin) and band II's (2.11.0: Slagborn, Dusklings, Emberkin, Lanternfolk, Gloamfolk, Nixies), from code, all original: the Verdani (tall, green,
 dark-haired, in red-ochre robes with gold and copper), kobolds (rust and ember scales, a tool belt and a mining lamp)
 and goblins (green-grey, big ears, a patched leather coat full of trinkets). 64x64, laid out for
 client/RenderPeople.java's models (a biped, then each people's own parts from row 32).
@@ -271,10 +271,102 @@ def hearthkin():
     return img
 
 
+# ---- 2.11.0: band II ----
+
+def biped(seed, skin, top, legs, eyes, head_extra=None, body_extra=None):
+    """A plain biped on rows 0-31: head, body, arm, leg; returns (img, rnd)."""
+    img, rnd = Image.new('RGBA', (64, 64), (0, 0, 0, 0)), random.Random(seed)
+
+    def head(face, x, y, w, h):
+        if head_extra:
+            c = head_extra(face, x, y, rnd)
+            if c is not None:
+                return c
+        if face == 'front':
+            if y == 3 and x in (1, 2, 5, 6):
+                return eyes[0] if x in (2, 5) else eyes[1]
+            if y == 6 and 3 <= x <= 4:
+                return shade(skin, 0.7)
+        return noisy(skin, rnd, 0.06)
+    box(img, 0, 0, 8, 8, 8, head)
+
+    def body(face, x, y, w, h):
+        if body_extra:
+            c = body_extra(face, x, y, rnd)
+            if c is not None:
+                return c
+        return noisy(top, rnd, 0.1)
+    box(img, 16, 16, 8, 12, 4, body)
+    box(img, 40, 16, 4, 12, 4, lambda f, x, y, w, h: noisy(skin, rnd, 0.06) if y >= 8 else noisy(top, rnd, 0.1))
+    box(img, 0, 16, 4, 12, 4, lambda f, x, y, w, h: noisy(legs, rnd, 0.1))
+    return img, rnd
+
+
+def slagborn():
+    skin, crack, brass = (52, 48, 50), (255, 140, 40), (200, 150, 60)
+    img, rnd = biped(7011, skin, (70, 60, 56), (46, 42, 44), ((255, 200, 80), (255, 120, 30)),
+                     lambda f, x, y, r: crack if (x * 3 + y * 5) % 11 == 0 else None,
+                     lambda f, x, y, r: crack if (x + y * 3) % 9 == 0 else None)
+    box(img, 0, 32, 9, 2, 1, lambda f, x, y, w, h: noisy(shade(skin, 0.8), rnd, 0.1))  # brow
+    box(img, 20, 32, 8, 8, 1, lambda f, x, y, w, h: shade(brass, 0.8) if y == 0 or x in (0, 7) else noisy(brass, rnd, 0.08))  # apron
+    box(img, 40, 32, 5, 3, 5, lambda f, x, y, w, h: crack if (x + y) % 5 == 0 else noisy(skin, rnd, 0.1))  # rock shoulders
+    return img
+
+
+def duskling():
+    fur, wing, eye = (120, 104, 90), (150, 130, 110), ((10, 10, 16), (40, 36, 40))
+    img, rnd = biped(7012, fur, shade(fur, 0.85), shade(fur, 0.75), eye,
+                     lambda f, x, y, r: eye[0] if f == 'front' and y in (2, 3, 4) and x in (1, 2, 5, 6) else None)
+    patt = lambda f, x, y, w, h: (220, 200, 150) if (x - 3) ** 2 + (y - 5) ** 2 <= 2 else shade(wing, 0.7) if y in (0, h - 1) else noisy(wing, rnd, 0.1)
+    box(img, 0, 32, 6, 12, 1, patt)  # wing-cloaks
+    box(img, 14, 32, 6, 12, 1, patt)
+    box(img, 28, 32, 1, 4, 1, lambda f, x, y, w, h: (210, 190, 150) if y == 0 else noisy(shade(fur, 1.2), rnd, 0.1))  # antennae
+    return img
+
+
+def emberkin():
+    red, black, brass = (190, 50, 36), (30, 20, 22), (210, 160, 70)
+    img, rnd = biped(7013, red, black, shade(red, 0.8), ((255, 220, 60), (30, 10, 10)),
+                     lambda f, x, y, r: black if (x + y * 2) % 7 == 0 else None,
+                     lambda f, x, y, r: brass if (x + y) % 4 == 0 else None)
+    box(img, 0, 32, 12, 6, 1, lambda f, x, y, w, h: (255, 150, 60) if y == 0 else noisy(red, rnd, 0.12) if x % 3 else black)  # frill
+    box(img, 26, 32, 2, 2, 12, lambda f, x, y, w, h: black if y % 3 == 0 else noisy(red, rnd, 0.1))  # tail
+    return img
+
+
+def lanternfolk():
+    skin, wrap, glow = (176, 160, 140), (150, 96, 40), (255, 210, 90)
+    img, rnd = biped(7014, skin, wrap, shade(skin, 0.8), ((40, 30, 20), (230, 220, 200)))
+    box(img, 0, 32, 10, 9, 7, lambda f, x, y, w, h: shade(wrap, 0.8) if y % 3 == 0 else noisy(wrap, rnd, 0.1) if y > 2 else noisy(skin, rnd, 0.05))  # body
+    box(img, 34, 32, 4, 3, 2, lambda f, x, y, w, h: noisy(glow, rnd, 0.06))  # throat sac
+    return img
+
+
+def gloamfolk():
+    skin, robe, silver = (120, 96, 150), (70, 64, 80), (200, 200, 216)
+    img, rnd = biped(7015, skin, robe, robe, ((10, 6, 16), (20, 14, 30)),
+                     lambda f, x, y, r: (10, 6, 16) if f == 'front' and y in (3, 4) and x in (1, 2, 5, 6) else None,
+                     lambda f, x, y, r: silver if f == 'front' and x == 4 else None)
+    box(img, 0, 32, 9, 3, 9, lambda f, x, y, w, h: shade((110, 60, 110), 0.8) if y == h - 1 else noisy((110, 60, 110), rnd, 0.1))  # hood
+    box(img, 0, 44, 9, 12, 5, lambda f, x, y, w, h: silver if y == h - 2 else noisy(robe, rnd, 0.1) if x % 3 else noisy((110, 60, 110), rnd, 0.1))  # robe
+    return img
+
+
+def nixie():
+    skin, robe, ice = (200, 200, 230), (230, 236, 250), (170, 220, 255)
+    img, rnd = biped(7016, skin, robe, robe, ((60, 120, 220), (240, 250, 255)),
+                     lambda f, x, y, r: noisy(ice, r, 0.08) if f == 'top' or (f in ('back', 'left', 'right') and y < 3) else None,
+                     lambda f, x, y, r: (240, 190, 220) if (x + y) % 5 == 0 else None)
+    box(img, 0, 32, 1, 4, 1, lambda f, x, y, w, h: shade(ice, 1.1 - y * 0.05))  # icicles
+    box(img, 4, 32, 8, 6, 1, lambda f, x, y, w, h: noisy(ice, rnd, 0.08))  # hair down the back
+    return img
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     skins = {'verdani': verdani(), 'kobold': kobold(), 'goblin': goblin(), 'saltdelver': saltdelver(), 'merrow': merrow(),
-             'lodekin': lodekin(), 'hearthkin': hearthkin()}
+             'lodekin': lodekin(), 'hearthkin': hearthkin(), 'slagborn': slagborn(), 'duskling': duskling(), 'emberkin': emberkin(),
+             'lanternfolk': lanternfolk(), 'gloamfolk': gloamfolk(), 'nixie': nixie()}
     for name, img in skins.items():
         img.save(os.path.join(OUT, name + '.png'))
     print('wrote', ', '.join(skins), 'to', OUT)

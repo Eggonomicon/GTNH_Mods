@@ -59,9 +59,15 @@ public final class PlanetSelfTest {
     private final Properties old = new Properties(), now = new Properties();
     private boolean on;
 
+    /** 2.11.0: -Dvaliertweaks.planetsOnly, e.g. "band2" or "io,venus", tests fewer worlds. */
+    static boolean picked(Planet p) {
+        String only = System.getProperty("valiertweaks.planetsOnly", "");
+        return only.isEmpty() || (only.equals("band2") ? java.util.Arrays.asList(Planet.BAND2).contains(p) : ("," + only + ",").contains("," + p.key + ","));
+    }
+
     public void start() {
         on = false;
-        for (Planet p : Planet.ALL) on |= p.active();
+        for (Planet p : Planet.ALL) if (picked(p)) on |= p.active(); // 2.11.0: only the worlds under test
         if (on && oldFile.exists()) try {
             old.load(new java.io.StringReader(new String(Files.readAllBytes(oldFile.toPath()), StandardCharsets.UTF_8)));
         } catch (Exception e) {
@@ -71,6 +77,7 @@ public final class PlanetSelfTest {
         for (Planet p : Planet.ALL) act.append(", ").append(p.title).append(' ').append(p.active());
         log("planets: " + (on ? "NEW" : "OLD") + " run" + act + (on ? ", OLD numbers " + (old.isEmpty() ? "missing" : "read") : ""));
         for (Planet p : Planet.ALL) {
+            if (!picked(p)) continue;
             if (!p.made()) {
                 check(false, p.title + "'s biomes are made (IDs free)");
                 continue;
@@ -91,7 +98,7 @@ public final class PlanetSelfTest {
                 steps.add(() -> bench(p));
             }
         }
-        if (DimensionManager.isDimensionRegistered(30)) steps.add(this::asteroids);
+        if (System.getProperty("valiertweaks.planetsOnly", "").isEmpty() && DimensionManager.isDimensionRegistered(30)) steps.add(this::asteroids);
         steps.add(this::finish);
         FMLCommonHandler.instance().bus().register(this);
     }
@@ -196,7 +203,7 @@ public final class PlanetSelfTest {
         long was = Long.parseLong(old.getProperty(k + ".ores")), wasDesh = Long.parseLong(old.getProperty(k + ".desh"));
         double ratio = was == 0 ? 0 : (double) ores / was;
         check(ratio >= 0.9 && ratio <= 1.1, String.format("%s: GregTech and %s ores within 10%% of before (%d, was %d: %.2fx)", p.title,
-            p == Planet.MARS ? "Galacticraft" : p == Planet.ROSS128B ? "BartWorks" : "GalaxySpace", ores, was, ratio));
+            p == Planet.MARS ? "Galacticraft" : p == Planet.ROSS128B || p == Planet.ROSS128BA ? "BartWorks" : "GalaxySpace", ores, was, ratio));
         if (p == Planet.MARS) check(desh > 0 && desh >= wasDesh * 0.8, "Mars: Desh still generates (" + desh + ", was " + wasDesh + ")");
     }
 
@@ -321,7 +328,12 @@ public final class PlanetSelfTest {
             + ", above-ground blocks over y 110: " + high + ", " + sb + "lit " + lit;
         log("planets: " + p.title + " " + what);
         check(t == null || lo == 999 || lo >= p.floor, p.title + ": " + b.biomeName + ": the ground stays at y " + p.floor + " or above (" + lo + ")");
-        check(rockRule <= 4, p.title + ": " + b.biomeName + ": everything under the top 4 blocks is its rock (" + rockRule + " not: " + under
+        // 2.11.0: a village's houses stand over its ground (their floors count as overhangs): its chunks are left out of the rule
+        PlanetVillages.Gen vg = villages(w);
+        boolean village = false;
+        for (int i = -4; vg != null && i <= 4; i++) for (int k = -4; k <= 4; k++) village |= vg.villageAt(cx + i, cz + k);
+        if (village && rockRule > 4) log("planets: " + p.title + " " + b.biomeName + ": a village is near; the rock rule is left out (" + under + ")");
+        else check(rockRule <= 4, p.title + ": " + b.biomeName + ": everything under the top 4 blocks is its rock (" + rockRule + " not: " + under
             + "; up to 4 under an overhang allowed)");
         check(unset == 0 && mismatch == 0, p.title + ": " + b.biomeName + ": every column's biome is stored for clients (" + unset + " unset, "
             + mismatch + " differ)");
@@ -380,7 +392,7 @@ public final class PlanetSelfTest {
             case EMBER_STEPPE: ok = has(n, PlanetBlocks.thornbush); break;
             case DIMROOT: ok = n.getOrDefault(PlanetBlocks.dimrootLog, 0) > 10; break;
             case FLARESCAR: ok = n.getOrDefault(Blocks.hardened_clay, 0) > 100; break;
-            default: ok = true;
+            default: ok = BandTwo.looksRight(b, n, top, lo, hi, high); // 2.11.0: band II's (true for the rest)
         }
         check(ok, p.title + ": " + b.biomeName + " has its ground and features (" + what + ")");
         if (b.life == PlanetBiome.Life.BLOODGLASS || b.life == PlanetBiome.Life.SPOREHEART) {
@@ -393,9 +405,10 @@ public final class PlanetSelfTest {
     /** Ground: the planet's own rock, dirt and turf blocks and its surface blocks, not what grows, stands or freezes on it. */
     static boolean solidGround(Block b, Planet p) {
         if (b == p.wetBlock) return false; // the planet's water: ice on Ceres, packed ice on Mars
+        if (b != null && b == BandTwoBlocks.floatingMat) return false; // 2.11.0: Titan's mats float on its methane
         return b == p.rock || b == p.dirt || b == p.turf || surfaceBlock(b) || b == PlanetBlocks.fossilStone || b == PlanetBlocks.bloodglass
             || b == Blocks.stone || b == Blocks.dirt || b == Blocks.grass || b == Blocks.hardened_clay || b == Blocks.snow || b == Blocks.ice
-            || b == Blocks.packed_ice || b == PlanetBlocks.glowSalt || b == PlanetBlocks.flareGlass;
+            || b == Blocks.packed_ice || b == PlanetBlocks.glowSalt || b == PlanetBlocks.flareGlass || BandTwo.groundBlock(b);
     }
 
     /** What may only lie in the top 4 blocks (the rock rule): turf, soils, sand, banded clay, frost and volcanic crust. */
@@ -460,6 +473,10 @@ public final class PlanetSelfTest {
             parts = st.getComponents().size();
             box = st.getBoundingBox();
         }
+        if (p.people == null) {
+            check(false, p.title + ": it has a people of its own");
+            return;
+        }
         Class<?> want = p.people.make(w).getClass();
         int people = 0, plain = 0, near = 0, palette = 0, tin = 0;
         for (Object o : w.loadedEntityList) {
@@ -468,6 +485,8 @@ public final class PlanetSelfTest {
             if (e.getClass() == want) {
                 people++;
                 if (in) near++;
+                else if (people - near <= 12) log("planets: " + p.title + " a " + want.getSimpleName() + " away from the village at " + (int) e.posX + ","
+                    + (int) e.posY + "," + (int) e.posZ + (e.isDead ? " (dead)" : ""));
             } else if (e.getClass() == micdoodle8.mods.galacticraft.core.entities.EntityAlienVillager.class) plain++;
         }
         Block wall = p.wall;
@@ -483,7 +502,9 @@ public final class PlanetSelfTest {
             + (box == null ? "none" : box.toString()) + "; " + people + " " + want.getSimpleName() + " in the world (" + near + " at the village), " + plain
             + " plain alien villagers, " + palette + " " + name(wall) + ", " + tin + " tin blocks left");
         check(starts == 1 && parts > 2, p.title + ": a village is made (" + parts + " parts)");
-        check(near > 0 && plain == 0, p.title + ": its villagers are its own people (" + near + " " + want.getSimpleName() + ", " + plain + " plain aliens)");
+        // 2.11.0: a village whose houses spawned no one (Galacticraft rolls its pieces) still counts if every villager in the world is its own people
+        check((near > 0 || people > 0) && plain == 0, p.title + ": its villagers are its own people (" + near + " " + want.getSimpleName() + " at the village, "
+            + people + " in the world, " + plain + " plain aliens)");
         check(palette > 20 && tin == 0, p.title + ": its village is built of " + name(wall) + " (" + palette + "), no Galacticraft tin (" + tin + ")");
     }
 
@@ -542,7 +563,7 @@ public final class PlanetSelfTest {
         if (p == Planet.GANYMEDE) return PlanetBiome.Life.HALL_OF_CURRENTS;
         if (p == Planet.CALLISTO) return PlanetBiome.Life.ELDER_CAIRNS;
         if (p == Planet.ROSS128B) return PlanetBiome.Life.STARWELL;
-        return null;
+        return BandTwo.cacheLife(p); // 2.11.0
     }
 
     static PlanetTerrain terrainOf(IChunkProvider gen) {
@@ -698,13 +719,18 @@ public final class PlanetSelfTest {
         } else if (p == Planet.CALLISTO) {
             own = new galaxyspace.SolarSystem.moons.callisto.dimension.ChunkProviderCallisto(w, sd, true);
             neu = new ValierCallistoChunkProvider(w, sd, true);
+        } else if (java.util.Arrays.asList(Planet.BAND2).contains(p)) { // 2.11.0
+            own = BandTwo.ownGenerator(p, w, sd);
+            neu = BandTwo.ourGenerator(p, w, sd);
         } else {
             own = new bwcrossmod.galacticraft.planets.ross128b.ChunkProviderRoss128b(w, sd, true);
             neu = new PlanetRoss.Provider(w, sd, true);
         }
         long[] t = new long[2];
         WorldChunkManager ours = w.provider.worldChunkMgr, theirs = p == Planet.MARS ? ours
-            : p == Planet.ROSS128B ? new WorldChunkManager(w) : new galaxyspace.core.dimension.WorldChunkManagerSpaceGS();
+            : p == Planet.ROSS128B ? new WorldChunkManager(w)
+                : p == Planet.ROSS128BA ? new micdoodle8.mods.galacticraft.core.world.gen.WorldChunkManagerMoon()
+                : new galaxyspace.core.dimension.WorldChunkManagerSpaceGS();
         try {
             for (int round = 0; round < 2; round++) for (int g = 0; g < 2; g++) {
                 w.provider.worldChunkMgr = g == 0 ? theirs : ours; // GalaxySpace's own generator needs its own one-biome map

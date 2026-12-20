@@ -43,16 +43,24 @@ public final class AlienTrades {
     /** 2.10.0: band I's worlds. */
     public static final int CERES = 16, EUROPA = 32, GANYMEDE = 64, CALLISTO = 128, ROSS128B = 256, ASTEROIDS = 512,
         BAND1 = CERES | EUROPA | GANYMEDE | CALLISTO | ROSS128B | ASTEROIDS;
+    /** 2.11.0: band II's worlds. */
+    public static final int IO = 1 << 10, MERCURY = 1 << 11, VENUS = 1 << 12, ENCELADUS = 1 << 13, TITAN = 1 << 14, OBERON = 1 << 15,
+        MIRANDA = 1 << 16, ROSS128BA = 1 << 17, PROTEUS = 1 << 18, TRITON = 1 << 19,
+        BAND2 = IO | MERCURY | VENUS | ENCELADUS | TITAN | OBERON | MIRANDA | ROSS128BA | PROTEUS | TRITON;
     static final String[] PEOPLES = { "Alien", "Verdani", "Kobold", "Goblin", "Saltdelver", "Merrow", "Lodekin", "Lodekin Elder", "Hearthkin",
-        "Kobold" };
+        "Kobold", "Slagborn", "Duskling", "Emberkin", "Lanternfolk", "Lanternfolk", "Gloamfolk", "Gloamfolk", "Hearthkin", "Nixie", "Nixie" };
     /**
      * Kind weights per world (outfitter, prospector, gardener, mystic): kobolds lean to prospecting, goblins to magic;
      * Saltdelvers and Lodekin to prospecting, Merrow and Hearthkin to gardening, Callisto's elders to magic.
      */
     static final int[][] LEAN = { { 1, 1, 1, 0 }, { 2, 1, 2, 0 }, { 1, 3, 1, 1 }, { 1, 1, 1, 3 }, { 2, 3, 1, 0 }, { 1, 2, 3, 0 }, { 2, 3, 1, 0 },
-        { 1, 1, 1, 3 }, { 3, 1, 3, 0 }, { 1, 3, 1, 0 } };
+        { 1, 1, 1, 3 }, { 3, 1, 3, 0 }, { 1, 3, 1, 0 },
+        // 2.11.0: Slagborn and Emberkin outfit and prospect, Dusklings and Nixies garden and prospect, Lanternfolk and Gloamfolk garden and do magic
+        { 3, 3, 1, 0 }, { 1, 2, 3, 0 }, { 3, 3, 1, 0 }, { 1, 1, 3, 2 }, { 1, 1, 3, 2 }, { 1, 1, 2, 3 }, { 1, 1, 2, 3 }, { 2, 3, 1, 0 }, { 1, 2, 3, 0 },
+        { 1, 2, 3, 0 } };
     /** The world bits in PEOPLES' order (the Moon's aliens first). */
-    static final int[] WORLD_OF = { MOON, MARS, PHOBOS, DEIMOS, CERES, EUROPA, GANYMEDE, CALLISTO, ROSS128B, ASTEROIDS };
+    static final int[] WORLD_OF = { MOON, MARS, PHOBOS, DEIMOS, CERES, EUROPA, GANYMEDE, CALLISTO, ROSS128B, ASTEROIDS, IO, MERCURY, VENUS, ENCELADUS,
+        TITAN, OBERON, MIRANDA, ROSS128BA, PROTEUS, TRITON };
     /** Offers a new villager starts with. */
     static final int START = 3;
 
@@ -62,7 +70,7 @@ public final class AlienTrades {
         public final int kind;
         public final ItemStack sell;
         public final int price;
-        /** 0 raw meteoric iron, 1 meteoric iron ingots, 2 compressed meteoric iron (2.9.0). */
+        /** 0 raw meteoric iron, 1 meteoric iron ingots, 2 compressed meteoric iron (2.9.0), 3 meteoric steel ingots, 4 meteoric steel blocks (2.11.0). */
         public final int currency;
         public final String spec;
         /** The worlds it is sold on (MOON, MARS, PHOBOS, DEIMOS bits). */
@@ -79,7 +87,7 @@ public final class AlienTrades {
     }
 
     private static List<Entry> pool;
-    private static ItemStack raw, ingot, compressed;
+    private static ItemStack raw, ingot, compressed, steel, steelBlock;
     public static final List<String> MISSING = new ArrayList<>();
 
     private AlienTrades() {}
@@ -102,10 +110,13 @@ public final class AlienTrades {
         else ingot = stack("ore:ingotMeteoricIron", 1);
         if (ingot != null) ingot.stackSize = 1;
         compressed = stack("GalacticraftCore:item.meteoricIronIngot:1", 1);
+        steel = stack("ore:ingotMeteoricSteel", 1); // 2.11.0: band II pays in meteoric steel
+        steelBlock = stack("ore:blockMeteoricSteel", 1);
         List<String> lines = new ArrayList<>(java.util.Arrays.asList(TweaksConfig.moonTrades));
         if (TweaksConfig.planetTradesOn && cpw.mods.fml.common.Loader.isModLoaded("GalacticraftMars")) {
             lines.addAll(java.util.Arrays.asList(TweaksConfig.planetTrades));
             lines.addAll(java.util.Arrays.asList(TweaksConfig.band1Trades)); // 2.10.0
+            lines.addAll(java.util.Arrays.asList(TweaksConfig.band2Trades)); // 2.11.0
         }
         for (String line : lines) {
             String[] p = line.trim()
@@ -136,7 +147,11 @@ public final class AlienTrades {
                 continue;
             }
             String cur = p.length > 4 ? p[4].trim().toLowerCase() : "raw";
-            int currency = "ingot".equals(cur) ? 1 : "compressed".equals(cur) ? 2 : 0;
+            int currency = "ingot".equals(cur) ? 1 : "compressed".equals(cur) ? 2 : "steel".equals(cur) ? 3 : "steelblock".equals(cur) ? 4 : 0;
+            if (currency == 3 && steel == null || currency == 4 && steelBlock == null) {
+                MISSING.add(line + " (no meteoric steel)");
+                continue;
+            }
             out.add(new Entry(kind, s, Math.min(128, price), currency, p[1].trim(), worlds));
         }
         if (!MISSING.isEmpty()) ValierTweaks.LOG.warn("Alien villager trades: these moonTrades lines name nothing in this pack and are left out: " + MISSING);
@@ -171,6 +186,28 @@ public final class AlienTrades {
                 return ASTEROIDS;
             case "band1":
                 return BAND1;
+            case "io":
+                return IO;
+            case "mercury":
+                return MERCURY;
+            case "venus":
+                return VENUS;
+            case "enceladus":
+                return ENCELADUS;
+            case "titan":
+                return TITAN;
+            case "oberon":
+                return OBERON;
+            case "miranda":
+                return MIRANDA;
+            case "ross128ba":
+                return ROSS128BA;
+            case "proteus":
+                return PROTEUS;
+            case "triton":
+                return TRITON;
+            case "band2":
+                return BAND2;
             default:
                 return 0;
         }
@@ -234,6 +271,26 @@ public final class AlienTrades {
                 return ROSS128B;
             case 30:
                 return ASTEROIDS;
+            case 36:
+                return IO;
+            case 37:
+                return MERCURY;
+            case 39:
+                return VENUS;
+            case 41:
+                return ENCELADUS;
+            case 44:
+                return TITAN;
+            case 46:
+                return OBERON;
+            case 86:
+                return MIRANDA;
+            case 63:
+                return ROSS128BA;
+            case 47:
+                return PROTEUS;
+            case 48:
+                return TRITON;
             default:
                 return MOON;
         }
@@ -250,7 +307,8 @@ public final class AlienTrades {
     }
 
     static MerchantRecipe recipe(Entry e) {
-        ItemStack pay = (e.currency == 2 && compressed != null ? compressed : e.currency >= 1 ? ingot : raw).copy();
+        ItemStack pay = (e.currency == 4 ? steelBlock : e.currency == 3 ? steel : e.currency == 2 && compressed != null ? compressed : e.currency >= 1 ? ingot : raw)
+            .copy();
         pay.stackSize = Math.min(64, e.price);
         ItemStack pay2 = null;
         if (e.price > 64) {

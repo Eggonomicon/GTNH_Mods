@@ -55,6 +55,8 @@ public final class PlanetLoot {
         List<String> lines = new ArrayList<>(java.util.Arrays.asList(TweaksConfig.planetLoot));
         lines.addAll(java.util.Arrays.asList(TweaksConfig.band1Loot)); // 2.10.0
         lines.addAll(java.util.Arrays.asList(TweaksConfig.band1BossLoot));
+        lines.addAll(java.util.Arrays.asList(TweaksConfig.band2Loot)); // 2.11.0
+        lines.addAll(java.util.Arrays.asList(TweaksConfig.band2BossLoot));
         for (String line : lines) {
             String[] p = line.trim().split("\\|");
             if (p.length < 5) continue;

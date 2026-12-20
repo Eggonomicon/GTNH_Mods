@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.Random;
 import java.util.WeakHashMap;
 
+import net.minecraft.block.Block;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
@@ -50,7 +51,7 @@ public final class PlanetBosses {
         for (int i = 0; i < all.length; i++) {
             @SuppressWarnings("unchecked")
             Class<? extends net.minecraft.entity.Entity> c = (Class<? extends net.minecraft.entity.Entity>) EntityValierBoss.CLASSES[i];
-            EntityRegistry.registerModEntity(c, all[i].reg(), 7 + i, mod, 96, 3, true);
+            EntityRegistry.registerModEntity(c, all[i].reg(), i < 14 ? 7 + i : 40 + i - 14, mod, 96, 3, true); // 2.11.0: band II's from 40
         }
         EntityRegistry.registerModEntity(EntityBossMinion.class, "BossMinion", 21, mod, 64, 3, true);
         EntityRegistry.registerModEntity(EntityBossBolt.class, "BossBolt", 22, mod, 64, 10, true);
@@ -69,7 +70,9 @@ public final class PlanetBosses {
             for (PlanetBiome b : s.planet().all) if (s.roamsIn(b.life)) {
                 @SuppressWarnings("unchecked")
                 List<BiomeGenBase.SpawnListEntry> l = b.getSpawnableList(EnumCreatureType.monster);
-                l.add(new BiomeGenBase.SpawnListEntry(c, 1, 1, 1));
+                boolean in = false; // 2.11.0: linked again after band II's lists are copied
+                for (BiomeGenBase.SpawnListEntry e : l) in |= e.entityClass == c;
+                if (!in) l.add(new BiomeGenBase.SpawnListEntry(c, 1, 1, 1));
             }
         }
     }
@@ -236,7 +239,89 @@ public final class PlanetBosses {
                 }
                 for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) w.setBlock(x + dx, y + 6, z + dz, PlanetBlocks.dimrootLeaves, 0, 2);
                 break;
+            // 2.11.0: band II's lairs
+            case BRIMSTONE_BEHEMOTH: // a sulphur-crusted den
+                hollow(w, x, y, z, 6, BandTwoBlocks.sulphurCrust, BandTwoBlocks.sulphurCrystal, r);
+                break;
+            case SCARP_BASILISK: // a cave mouth of scorched rock
+                hollow(w, x, y, z, 6, BandTwoBlocks.basaltCrust, BandTwoBlocks.slagGlass, r);
+                break;
+            case DOME_TORTOISE: // a half-sunk basalt dome, open at the front
+                for (int dx = -7; dx <= 7; dx++) for (int dz = -7; dz <= 7; dz++) for (int dy = -1; dy <= 6; dy++) {
+                    double d = Math.sqrt(dx * dx + dz * dz + dy * dy * 1.4);
+                    if (dy == -1 && d < 7) w.setBlock(x + dx, y + dy, z + dz, BandTwoBlocks.basaltCrust, 0, 2);
+                    else if (d < 6) w.setBlock(x + dx, y + dy, z + dz, Blocks.air, 0, 2);
+                    else if (d < 7 && !(dx > 3 && Math.abs(dz) < 3 && dy < 4)) w.setBlock(x + dx, y + dy, z + dz, BandTwoBlocks.basaltBrick, 0, 2);
+                }
+                break;
+            case CINDERBLOOM_QUEEN: // a bed of cinderblooms round her
+                ring(w, x, y, z, 6, BandTwoBlocks.basaltCrust, BandTwoBlocks.cinderbloom, r);
+                break;
+            case DEEP_MOTHER: // a glowing bed on the deep floor
+                ring(w, x, y, z, 6, BandTwoBlocks.plumeIce, BandTwoBlocks.deepbloom, r);
+                break;
+            case AMBER_SLEEPER: // amber spires round the place it sleeps
+                ring(w, x, y, z, 6, BandTwoBlocks.hazeSand, null, r);
+                pillars(w, x, y, z, 7, 8, BandTwoBlocks.amberSpire, r);
+                break;
+            case CRYOVOLCANO_DRAKE: // an ice-mud crater
+                hollow(w, x, y, z, 6, BandTwoBlocks.plumeIce, Blocks.packed_ice, r);
+                break;
+            case DUSKCAP_SHAMBLER: // a ring of duskcaps
+                ring(w, x, y, z, 6, BandTwoBlocks.russetTurf, null, r);
+                pillars(w, x, y, z, 7, 6, BandTwoBlocks.duskcapStem, r);
+                break;
+            case CROWN_WARDEN: // a crown of purple crystal; it wakes when someone comes in
+                ring(w, x, y, z, 5, BandTwoBlocks.gloamFrost, null, r);
+                pillars(w, x, y, z, 6, 10, BandTwoBlocks.crownCrystal, r);
+                break;
+            case CLIFF_HUNTER: // a ledge-nest
+                ring(w, x, y, z, 5, BandTwoBlocks.seamstone, BandTwoBlocks.shardgrass, r);
+                break;
+            case NIGHTROOT_HEART: // an arch of black roots
+                for (int a = 0; a < 6; a++) {
+                    double ang = a * Math.PI / 3;
+                    for (int t = 0; t <= 10; t++) {
+                        double f = t / 10.0;
+                        int px = x + (int) Math.round(Math.cos(ang) * 7 * (1 - f * 0.7)), pz = z + (int) Math.round(Math.sin(ang) * 7 * (1 - f * 0.7));
+                        w.setBlock(px, y + (int) Math.round(Math.sin(f * Math.PI * 0.9) * 7), pz, BandTwoBlocks.nightroot, 0, 2);
+                    }
+                }
+                ring(w, x, y, z, 5, BandTwoBlocks.sootTurf, BandTwoBlocks.sapLamp, r);
+                break;
+            case GEYSER_TITAN: // the biggest vent: a frost bowl round a pit
+                hollow(w, x, y, z, 6, BandTwoBlocks.nitrogenFrost, BandTwoBlocks.pinkIce, r);
+                break;
             default:
+        }
+    }
+
+    /** 2.11.0: a hollow open to the sky, floored and walled with a block, flecked with another. */
+    static void hollow(World w, int x, int y, int z, int rad, Block wall, Block fleck, Random r) {
+        for (int dx = -rad; dx <= rad; dx++) for (int dz = -rad; dz <= rad; dz++) for (int dy = -3; dy <= 4; dy++) {
+            double d = Math.sqrt(dx * dx + dz * dz + dy * dy * 2.0);
+            if (d < rad - 1) w.setBlock(x + dx, y + dy, z + dz, dy < -1 ? wall : Blocks.air, 0, 2);
+            else if (d < rad + 0.2 && dy <= 0) w.setBlock(x + dx, y + dy, z + dz, fleck != null && r.nextInt(5) == 0 ? fleck : wall, 0, 2);
+        }
+    }
+
+    /** 2.11.0: a cleared round floor of a block, with plants (or nothing) round its edge. */
+    static void ring(World w, int x, int y, int z, int rad, Block floor, Block plant, Random r) {
+        for (int dx = -rad; dx <= rad; dx++) for (int dz = -rad; dz <= rad; dz++) {
+            int dd = dx * dx + dz * dz;
+            if (dd > rad * rad) continue;
+            w.setBlock(x + dx, y - 1, z + dz, floor, 0, 2);
+            for (int k = 0; k < 4; k++) w.setBlock(x + dx, y + k, z + dz, Blocks.air, 0, 2);
+            if (plant != null && dd > (rad - 2) * (rad - 2) && r.nextInt(2) == 0) w.setBlock(x + dx, y, z + dz, plant, 0, 2);
+        }
+    }
+
+    /** 2.11.0: pillars of a block in a ring. */
+    static void pillars(World w, int x, int y, int z, int rad, int n, Block b, Random r) {
+        for (int a = 0; a < n; a++) {
+            int px = x + (int) Math.round(Math.cos(a * 2 * Math.PI / n) * rad), pz = z + (int) Math.round(Math.sin(a * 2 * Math.PI / n) * rad);
+            int h = 3 + r.nextInt(3);
+            for (int k = 0; k < h; k++) w.setBlock(px, y + k, pz, b, 0, 2);
         }
     }
 
@@ -274,8 +359,11 @@ public final class PlanetBosses {
         World w = b.worldObj;
         if (!b.spec.live()) return false;
         if (b.spec.is(BossSpec.F.NIGHT) && w.isDaytime()) return false;
+        if (b.spec.is(BossSpec.F.DAY) && !w.isDaytime()) return false; // 2.11.0: the Mirror Wraith, at midday
         if (b.spec.is(BossSpec.F.SWIM) && w.getBlock(net.minecraft.util.MathHelper.floor_double(b.posX), net.minecraft.util.MathHelper.floor_double(b.posY),
-            net.minecraft.util.MathHelper.floor_double(b.posZ)).getMaterial() != net.minecraft.block.material.Material.water) return false; // not yet ticked at a spawn check
+            net.minecraft.util.MathHelper.floor_double(b.posZ)).getMaterial() != net.minecraft.block.material.Material.water
+            && !(b.worldObj.getBlock(net.minecraft.util.MathHelper.floor_double(b.posX), net.minecraft.util.MathHelper.floor_double(b.posY),
+                net.minecraft.util.MathHelper.floor_double(b.posZ)) instanceof net.minecraftforge.fluids.BlockFluidBase)) return false; // (2.11.0: or Titan's methane) // not yet ticked at a spawn check
         List<EntityValierBoss> l = LOADED.get(w);
         if (l != null) for (Iterator<EntityValierBoss> it = l.iterator(); it.hasNext();) {
             EntityValierBoss o = it.next();
@@ -369,7 +457,9 @@ public final class PlanetBosses {
     static boolean bandOneWorld(World w) {
         if (w.isRemote) return false;
         int d = w.provider.dimensionId;
-        return d == 30 || d == 35 || d == 42 || d == 43 || d == 45 || d == 64;
+        if (d == 30 || d == 35 || d == 42 || d == 43 || d == 45 || d == 64) return true;
+        for (Planet p : Planet.BAND2) if (p.dim == d) return true; // 2.11.0
+        return false;
     }
 
     public static final class Events {

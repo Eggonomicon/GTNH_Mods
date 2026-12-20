@@ -31,7 +31,20 @@ public final class Planet {
     public static final Planet CALLISTO = new Planet("callisto", "Callisto", 45, 40, 66, 0x43414C4CL);
     /** Ross 128 b keeps vanilla's terrain and biome map; its six biomes go into that map ({@link PlanetRoss}). */
     public static final Planet ROSS128B = new Planet("ross128b", "Ross 128 b", 64, 0, 63, 0x524F5353L);
-    public static final Planet[] ALL = { MARS, PHOBOS, DEIMOS, CERES, EUROPA, GANYMEDE, CALLISTO, ROSS128B };
+    // 2.11.0: band II. Io, Enceladus and Proteus keep GalaxySpace's dungeons (deep, as Ceres'), so their ground stays above 52.
+    public static final Planet IO = new Planet("io", "Io", 36, 52, 66, 0x494F2020L);
+    public static final Planet MERCURY = new Planet("mercury", "Mercury", 37, 40, 66, 0x4D455243L);
+    public static final Planet VENUS = new Planet("venus", "Venus", 39, 40, 66, 0x56454E55L);
+    public static final Planet ENCELADUS = new Planet("enceladus", "Enceladus", 41, 52, 68, 0x454E4345L);
+    public static final Planet TITAN = new Planet("titan", "Titan", 44, 0, 64, 0x54495441L);
+    public static final Planet OBERON = new Planet("oberon", "Oberon", 46, 40, 66, 0x4F424552L);
+    public static final Planet MIRANDA = new Planet("miranda", "Miranda", 86, 40, 66, 0x4D495241L);
+    public static final Planet ROSS128BA = new Planet("ross128ba", "Ross 128 ba", 63, 40, 66, 0x524F5342L);
+    public static final Planet PROTEUS = new Planet("proteus", "Proteus", 47, 52, 66, 0x50524F54L);
+    public static final Planet TRITON = new Planet("triton", "Triton", 48, 40, 66, 0x54524954L);
+    public static final Planet[] BAND2 = { IO, MERCURY, VENUS, ENCELADUS, TITAN, OBERON, MIRANDA, ROSS128BA, PROTEUS, TRITON };
+    public static final Planet[] ALL = { MARS, PHOBOS, DEIMOS, CERES, EUROPA, GANYMEDE, CALLISTO, ROSS128B, IO, MERCURY, VENUS, ENCELADUS, TITAN,
+        OBERON, MIRANDA, ROSS128BA, PROTEUS, TRITON };
 
     public final String key, title;
     public final int dim;

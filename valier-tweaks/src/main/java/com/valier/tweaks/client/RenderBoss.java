@@ -120,6 +120,15 @@ public class RenderBoss extends RenderLiving {
                 case SHOCK: item = Items.glowstone_dust; break;
                 case RUNE: item = Items.ender_pearl; break;
                 case FIRE: item = Items.fire_charge; break;
+                case ASH: item = Items.gunpowder; break; // 2.11.0: band II's
+                case ACID: item = Items.slime_ball; break;
+                case FROST: item = Items.snowball; break;
+                case CRYSTAL: item = Items.diamond; break;
+                case RESIN: item = Items.gold_nugget; break;
+                case SAP: item = Items.clay_ball; break;
+                case STAR: item = Items.nether_star; break;
+                case DARK: item = Items.coal; break;
+                case NEEDLE: item = Items.arrow; break;
                 default: item = Items.flint;
             }
             IIcon icon = item.getIconFromDamage(0);

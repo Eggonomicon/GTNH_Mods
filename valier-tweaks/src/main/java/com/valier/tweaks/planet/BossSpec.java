@@ -1,7 +1,7 @@
 package com.valier.tweaks.planet;
 
 /**
- * 2.10.0: band I's bosses, as data: nine rare bosses (lair or roaming) and five dungeon guardians. Health and damage
+ * 2.10.0: band I's bosses (2.11.0: and band II's), as data: nine rare bosses (lair or roaming) and five dungeon guardians. Health and damage
  * are band I's (150 to 250 health, 6 to 10 melee; guardians about 1.5x), scaled by bossHealthScale and
  * bossDamageScale. Every attack is vanilla-style: melee with one effect, a bolt, a slam, a pull, a charge, a blink, a
  * howl or a small capped call of minions. See docs/planets (the per-body docs) for the looks and the drops.
@@ -37,32 +37,90 @@ public enum BossSpec {
     FLARE_WARDEN("flare_warden", "ross128b", Kind.GUARD, Shape.BIPED, 320, 10, 0.27, 0.8F, 2.6F, 1.3F, A.SHARDS | A.FIRE_FLOOR, Bolt.FIRE, Hit.NONE,
         Minion.NONE, null, null, F.FIREPROOF, -1, -1, 3),
     ROCK_EATER("rock_eater", "asteroids", Kind.GUARD, Shape.SERPENT, 330, 10, 0.30, 1.4F, 1.3F, 1.7F, A.SHARDS | A.CHARGE, Bolt.GRAVEL, Hit.NONE,
-        Minion.NONE, null, null, 0, -1, -1, 4);
+        Minion.NONE, null, null, 0, -1, -1, 4),
+    // 2.11.0: band II's nineteen rare bosses (300 to 500 health, 10 to 16 melee)
+    BRIMSTONE_BEHEMOTH("brimstone_behemoth", "io", Kind.LAIR, Shape.QUAD, 480, 15, 0.22, 2.0F, 2.0F, 1.9F, A.SLAM | A.SHARDS, Bolt.FIRE, Hit.FIRE,
+        Minion.NONE, "IO_LAVA_BASINS", null, F.FIREPROOF, BossItems.BRIMSTONE_MAUL, BossItems.BRIMSTONE_HEART, -1),
+    PLUME_WRAITH("plume_wraith", "io", Kind.ROAM, Shape.BIPED, 340, 11, 0.40, 0.8F, 2.4F, 1.4F, A.FLASH | A.SHARDS | A.DIVE, Bolt.ASH, Hit.NONE,
+        Minion.NONE, null, "IO_PLUMES", F.FLY | F.FIREPROOF, BossItems.ASH_VEIL, BossItems.WRAITH_ASH, -1),
+    SCARP_BASILISK("scarp_basilisk", "mercury", Kind.LAIR, Shape.QUAD, 420, 13, 0.30, 1.6F, 1.2F, 1.7F, A.GAZE | A.SLAM, Bolt.NONE, Hit.NONE,
+        Minion.NONE, "MER_SCARPS", null, F.FIREPROOF, BossItems.BASILISK_DAGGER, BossItems.BASILISK_EYE, -1),
+    MIRROR_WRAITH("mirror_wraith", "mercury", Kind.ROAM, Shape.BIPED, 320, 11, 0.36, 0.7F, 2.4F, 1.3F, A.FLASH | A.MINIONS | A.SHARDS, Bolt.FIRE,
+        Hit.NONE, Minion.DECOY, null, "MER_SOLAR_FORGE,MER_IRON_GLASS", F.DAY | F.FIREPROOF, BossItems.MIRROR_AMULET, BossItems.MIRROR_SHARD, -1),
+    DOME_TORTOISE("dome_tortoise", "venus", Kind.LAIR, Shape.BEETLE, 500, 12, 0.18, 2.2F, 1.8F, 2.0F, A.SHARDS | A.SLAM, Bolt.FIRE, Hit.NONE,
+        Minion.NONE, "VEN_DOMES", null, F.FIREPROOF | F.SHELL, BossItems.DOME_PLATE, BossItems.DOME_SCUTE, -1),
+    ACID_WYRM("acid_wyrm", "venus", Kind.ROAM, Shape.SERPENT, 380, 13, 0.34, 1.6F, 1.2F, 1.7F, A.CHARGE | A.SHARDS, Bolt.ACID, Hit.POISON,
+        Minion.NONE, null, "VEN_ACID", F.FIREPROOF, BossItems.ACID_FANG, BossItems.ACID_TOOTH, -1),
+    CINDERBLOOM_QUEEN("cinderbloom_queen", "venus", Kind.LAIR, Shape.TREE, 420, 12, 0.0, 1.6F, 3.0F, 1.7F, A.SHARDS | A.MINIONS | A.SLAM, Bolt.FIRE,
+        Hit.NONE, Minion.SPROUT, "VEN_CINDERBLOOM", null, F.FIREPROOF | F.ROOTED, BossItems.T + BossItems.QUEENS_SEED, -1, -1),
+    PLUME_SERPENT("plume_serpent", "enceladus", Kind.ROAM, Shape.SERPENT, 380, 12, 0.42, 1.6F, 1.1F, 1.8F, A.DIVE | A.FROST | A.PULL, Bolt.NONE,
+        Hit.SLOW, Minion.NONE, null, "ENC_STRIPES", F.FLY, BossItems.PLUME_SPEAR, BossItems.PLUME_COIL, -1),
+    DEEP_MOTHER("deep_mother", "enceladus", Kind.LAIR, Shape.TREE, 460, 12, 0.0, 1.8F, 2.6F, 1.8F, A.PULL | A.FLASH | A.MINIONS, Bolt.NONE, Hit.NONE,
+        Minion.WISP, "ENC_BREATHING_DEEP", null, F.ROOTED, BossItems.DEEP_PEARL, BossItems.GLOW_TENDRIL, -1),
+    METHANE_KRAKEN("methane_kraken", "titan", Kind.ROAM, Shape.SERPENT, 440, 13, 0.32, 2.0F, 1.4F, 2.0F, A.PULL | A.FLASH, Bolt.NONE, Hit.SLOW,
+        Minion.NONE, null, "TIT_SEAS,TIT_STILL_SEA", F.SWIM, BossItems.KRAKENS_GRIP, BossItems.KRAKEN_BEAK, -1),
+    AMBER_SLEEPER("amber_sleeper", "titan", Kind.LAIR, Shape.BEETLE, 420, 14, 0.30, 1.8F, 1.6F, 1.8F, A.CHARGE | A.SHARDS | A.MINIONS, Bolt.RESIN,
+        Hit.NONE, Minion.MITE, "TIT_AMBER", null, F.DORMANT, BossItems.T + BossItems.SLEEPERS_AMBER, -1, -1),
+    CRYOVOLCANO_DRAKE("cryovolcano_drake", "titan", Kind.LAIR, Shape.QUAD, 460, 14, 0.28, 1.8F, 2.0F, 1.9F, A.SHARDS | A.SLAM | A.FROST, Bolt.FROST,
+        Hit.NONE, Minion.NONE, "TIT_CRYOVOLCANO", null, 0, BossItems.FROSTHEART_CHARM, BossItems.DRAKE_FROSTHEART, -1),
+    DUSKCAP_SHAMBLER("duskcap_shambler", "oberon", Kind.LAIR, Shape.TREE, 440, 13, 0.22, 1.5F, 3.0F, 1.6F, A.SPORES | A.SLAM | A.MINIONS, Bolt.NONE,
+        Hit.NONE, Minion.SPORELING, "OBE_DUSKCAP", null, 0, BossItems.SHAMBLERS_CENSER, BossItems.SHAMBLER_CAP, -1),
+    CROWN_WARDEN("crown_warden", "oberon", Kind.LAIR, Shape.GOLEM, 500, 15, 0.20, 1.4F, 3.0F, 1.6F, A.SLAM | A.SHARDS, Bolt.CRYSTAL, Hit.NONE,
+        Minion.NONE, "OBE_HOLLOW_CROWN", null, F.DORMANT | F.REFLECT, BossItems.CROWN_HELM, BossItems.CROWN_SHARD, -1),
+    CLIFF_HUNTER("cliff_hunter", "miranda", Kind.LAIR, Shape.QUAD, 400, 14, 0.36, 1.4F, 1.4F, 1.6F, A.CHARGE | A.HOWL, Bolt.NONE, Hit.KNOCK,
+        Minion.NONE, "MIR_RUPES", null, 0, BossItems.CLIFF_GAUNTLETS, BossItems.CLIFF_CLAW, -1),
+    RED_EYED_STALKER("red_eyed_stalker", "ross128ba", Kind.ROAM, Shape.QUAD, 360, 13, 0.40, 1.2F, 1.8F, 1.5F, A.CHARGE | A.VANISH, Bolt.NONE,
+        Hit.WITHER, Minion.NONE, null, "RBA_REGOLITH", F.NIGHT, BossItems.STALKERS_EYE, BossItems.STALKER_EYE, -1),
+    NIGHTROOT_HEART("nightroot_heart", "proteus", Kind.LAIR, Shape.TREE, 500, 13, 0.0, 1.8F, 3.0F, 1.8F, A.ROOTS | A.SHARDS | A.MINIONS, Bolt.SAP,
+        Hit.NONE, Minion.CRAWLER, "PRO_NIGHTROOT", null, F.ROOTED, BossItems.T + BossItems.NIGHTROOT_CORE, -1, -1),
+    GEYSER_TITAN("geyser_titan", "triton", Kind.LAIR, Shape.GOLEM, 500, 15, 0.22, 1.6F, 3.2F, 1.7F, A.ROOTS | A.FROST | A.SHARDS, Bolt.FROST,
+        Hit.NONE, Minion.NONE, "TRI_GEYSERS", null, 0, BossItems.GEYSER_BOOTS, BossItems.TITANS_FROST, -1),
+    STARFALLEN("starfallen", "triton", Kind.ROAM, Shape.BIPED, 360, 12, 0.32, 0.8F, 2.8F, 1.4F, A.SHARDS | A.BLINK | A.FLASH, Bolt.STAR, Hit.NONE,
+        Minion.NONE, null, "TRI_STARFALL", F.NIGHT, BossItems.T + BossItems.FALLEN_STAR, -1, -1),
+    // band II's seven dungeon guardians (dungeons 5 to 11)
+    SUNWARDEN("sunwarden", "mercury", Kind.GUARD, Shape.GOLEM, 620, 17, 0.22, 1.4F, 3.0F, 1.6F, A.SHARDS | A.CHARGE, Bolt.FIRE, Hit.NONE, Minion.NONE,
+        null, null, F.FIREPROOF, -1, -1, 5),
+    STORMCALLER("stormcaller", "venus", Kind.GUARD, Shape.SERPENT, 600, 16, 0.14, 1.6F, 1.4F, 1.9F, A.LIGHTNING | A.SHARDS, Bolt.ACID, Hit.NONE,
+        Minion.NONE, null, null, F.FIREPROOF, -1, -1, 6),
+    HAZE_COLOSSUS("haze_colossus", "titan", Kind.GUARD, Shape.GOLEM, 650, 17, 0.20, 1.8F, 3.4F, 1.8F, A.FLASH | A.SLAM | A.MINIONS, Bolt.NONE,
+        Hit.NONE, Minion.CLOUD, null, null, 0, -1, -1, 7),
+    GLOAM_LICH("gloam_lich", "oberon", Kind.GUARD, Shape.BIPED, 600, 16, 0.28, 0.8F, 2.8F, 1.4F, A.SHARDS | A.MINIONS, Bolt.DARK, Hit.NONE,
+        Minion.SKELETON, null, null, 0, -1, -1, 8),
+    SEAMSTRESS("seamstress", "miranda", Kind.GUARD, Shape.BIPED, 600, 16, 0.30, 0.8F, 3.0F, 1.5F, A.SNARE | A.SHARDS, Bolt.NEEDLE, Hit.NONE,
+        Minion.NONE, null, null, 0, -1, -1, 9),
+    CINDER_SMITH("cinder_smith", "ross128ba", Kind.GUARD, Shape.GOLEM, 640, 18, 0.22, 1.6F, 3.0F, 1.6F, A.SLAM | A.FIRE_FLOOR, Bolt.NONE, Hit.FIRE,
+        Minion.NONE, null, null, F.FIREPROOF, -1, -1, 10),
+    RETROGRADE("retrograde", "triton", Kind.GUARD, Shape.GOLEM, 620, 16, 0.30, 1.2F, 2.4F, 1.5F, A.SHARDS | A.BLINK, Bolt.FROST, Hit.NONE,
+        Minion.NONE, null, null, F.FLY, -1, -1, 11);
 
     public enum Kind { LAIR, ROAM, GUARD }
 
     public enum Shape { GOLEM, BIPED, QUAD, BEETLE, SERPENT, TREE }
 
     /** What a bolt does on a hit, besides its damage. */
-    public enum Bolt { NONE, SALT, SHOCK, RUNE, GRAVEL, FIRE }
+    public enum Bolt { NONE, SALT, SHOCK, RUNE, GRAVEL, FIRE, ASH, ACID, FROST, CRYSTAL, RESIN, SAP, STAR, DARK, NEEDLE }
 
     /** What a melee hit does, besides its damage. */
-    public enum Hit { NONE, SLOW, WITHER, FIRE, KNOCK }
+    public enum Hit { NONE, SLOW, WITHER, FIRE, KNOCK, POISON }
 
     /** Small helpers some bosses call, at most four alive at once. */
-    public enum Minion { NONE, WISP, BEETLE, SPRITE, PUP, STONE }
+    public enum Minion { NONE, WISP, BEETLE, SPRITE, PUP, STONE, DECOY, SPROUT, MITE, SPORELING, CRAWLER, CLOUD, SKELETON }
 
     /** Abilities, as bits. */
     public static final class A {
 
         public static final int SLAM = 1, FLASH = 2, SHARDS = 4, CHARGE = 8, FROST = 16, MINIONS = 32, BLINK = 64, PULL = 128, SNARE = 256,
-            HOWL = 512, DIVE = 1024, FIRE_FLOOR = 2048;
+            HOWL = 512, DIVE = 1024, FIRE_FLOOR = 2048,
+            // 2.11.0: a gaze (slowness and weakness), lightning at the target's spot, spores (nausea), a short invisibility, roots or a vent under the target
+            GAZE = 4096, LIGHTNING = 8192, SPORES = 16384, VANISH = 32768, ROOTS = 65536, LAST = ROOTS;
     }
 
     /** Flags. */
     public static final class F {
 
-        public static final int FLY = 1, SWIM = 2, NIGHT = 4, FIREPROOF = 8, DORMANT = 16, STILL = 32, PACK = 64;
+        public static final int FLY = 1, SWIM = 2, NIGHT = 4, FIREPROOF = 8, DORMANT = 16, STILL = 32, PACK = 64,
+            // 2.11.0: out only by day; hides in its shell (much less damage) for a while after a hard hit; turns back a fifth of melee; never moves
+            DAY = 128, SHELL = 256, REFLECT = 512, ROOTED = 1024;
     }
 
     public final String key, planetKey, lairLife, roamLives;
@@ -141,7 +199,12 @@ public enum BossSpec {
         return false;
     }
 
-    /** The guardian of a dungeon (0 Europa, 1 Ganymede, 2 Callisto, 3 Ross 128 b, 4 the Asteroids). */
+    /** 2.11.0: band I (the first 14) or band II. */
+    public int band() {
+        return ordinal() < 14 ? 1 : 2;
+    }
+
+    /** The guardian of a dungeon (0 Europa, 1 Ganymede, 2 Callisto, 3 Ross 128 b, 4 the Asteroids; 2.11.0: 5 to 11 band II's, as VaultDungeon.WORLDS). */
     public static BossSpec guardian(int dungeon) {
         for (BossSpec s : values()) if (s.guardianOf == dungeon) return s;
         return RIMEWARDEN;

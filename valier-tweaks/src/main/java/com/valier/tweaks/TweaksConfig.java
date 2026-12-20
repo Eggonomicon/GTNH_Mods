@@ -94,6 +94,20 @@ public final class TweaksConfig {
     public static boolean[] band1Biomes = new boolean[5];
     public static int[][] band1BiomeIds = { { 2940, 2941, 2942, 2943, 2944, 2945, 2946 }, { 2950, 2951, 2952, 2953, 2954, 2955, 2956, 2957, 2958 },
         { 2960, 2961, 2962, 2963, 2964, 2965, 2966, 2967 }, { 2970, 2971, 2972, 2973, 2974, 2975, 2976 }, { 2980, 2981, 2982, 2983, 2984, 2985 } };
+    // 2.11.0: band II, in Planet.BAND2's order
+    public static final String[] BAND2_KEYS = { "io", "mercury", "venus", "enceladus", "titan", "oberon", "miranda", "ross128ba", "proteus", "triton" };
+    public static final int[] BAND2_COUNTS = { 9, 8, 10, 8, 10, 7, 7, 7, 7, 8 };
+    public static boolean[] band2Biomes = new boolean[10];
+    public static int[][] band2BiomeIds = new int[10][];
+    static {
+        for (int i = 0; i < 10; i++) {
+            band2BiomeIds[i] = new int[BAND2_COUNTS[i]];
+            for (int k = 0; k < BAND2_COUNTS[i]; k++) band2BiomeIds[i][k] = 3000 + i * 10 + k;
+        }
+    }
+    public static String[] band2Trades = com.valier.tweaks.planet.BandTwoDefaults.LINES;
+    public static String[] band2Loot = com.valier.tweaks.planet.BandTwoDefaults.LOOT;
+    public static String[] band2BossLoot = com.valier.tweaks.planet.BandTwoDefaults.BOSS_LOOT;
     public static boolean asteroidKinds = false;
     public static String[] band1Trades = com.valier.tweaks.planet.BandOneDefaults.LINES;
     public static String[] band1Loot = com.valier.tweaks.planet.BandOneDefaults.LOOT;
@@ -462,6 +476,32 @@ public final class TweaksConfig {
         bossDamageScale = c.get(cat, "bossDamageScale", 1.0, "Band I bosses' melee damage, times their own (7 to 12).").getDouble();
         bossRearmDays = c.getInt("bossRearmDays", cat, 5, 1, 365, "In-game days after a lair's boss dies before it is back (on the next load of its chunk).");
         bossRoamCooldownDays = c.getInt("bossRoamCooldownDays", cat, 3, 1, 365, "In-game days a 32x32 chunk region waits between roaming bosses.");
+        cat = "band2"; // 2.11.0
+        c.setCategoryComment(cat, "Band II's worlds (2.11.0): Io, Mercury, Venus, Enceladus, Titan, Oberon, Miranda, Ross 128 ba, Proteus and "
+            + "Triton get living biomes, villages of their own peoples, trades, caches, dungeons and rare bosses. Each world's own dungeon and boss "
+            + "(Io, Enceladus, Proteus), ores, GregTech veins, meteors, hazards and mobs are kept. Chunks already made stay as they are.");
+        String[] what2 = { "nine biomes (rare: Ember Choir, Glassfire Sea) and Slagborn forge-villages; its dungeon and Ghast Boss are kept",
+            "eight biomes (rare: Shadowfrost Craters, Solar Forge), Duskling villages and the Sunken Observatory",
+            "ten biomes (rare: Thunderglass Spires, Cinderbloom Gorge, Veiled Caldera), Emberkin villages and the Storm Temple; its storms are kept",
+            "eight biomes (rare: Ringshadow Vale, The Breathing Deep) and Lanternfolk outposts; its dungeon, Crystal Boss and crystals are kept",
+            "ten biomes over its methane seas (rare: Lantern Mire, Amber Labyrinth, The Still Sea), Lanternfolk villages and the Drowned Lantern Temple",
+            "seven biomes (rare: Hollow Crown, Gloamwater Basin), Gloamfolk towns and the Starless Crypt",
+            "seven biomes (rare: Stitched Lands, Veil Falls), Gloamfolk cliff halls and the Seam Vault",
+            "seven biomes on its own terrain (rare: Red Glass Basin, Hanging Embers), Hearthkin miners and the Ember Forge",
+            "seven biomes (rare: Gel Cathedral, Nightroot Expanse) and Nixie outposts; its dungeon and Slime Boss are kept",
+            "eight biomes (rare: Glassheart Caldera, Starfall Fields), Nixie villages and the Backward Spire" };
+        for (int i = 0; i < 10; i++) {
+            String k = BAND2_KEYS[i];
+            band2Biomes[i] = c.getBoolean(k + "Biomes", cat, false, "New chunks get " + what2[i] + ".");
+            band2BiomeIds[i] = c.get(cat, k + "BiomeIds", band2BiomeIds[i], BAND2_COUNTS[i] + " biome IDs, each free (the log lists free ones if not).")
+                .getIntList();
+        }
+        band2Trades = c.getStringList("band2Trades", cat, com.valier.tweaks.planet.BandTwoDefaults.LINES, "What band II's peoples sell, as "
+            + "planetTrades: world io, mercury, venus, enceladus, titan, oberon, miranda, ross128ba, proteus, triton or band2 (all of them), or several "
+            + "with commas; currency steel (meteoric steel ingots) or steelblock (meteoric steel blocks). Nothing above band II's tier.");
+        band2Loot = c.getStringList("band2Loot", cat, com.valier.tweaks.planet.BandTwoDefaults.LOOT, "Cache loot, as planetLoot: table cache:<world>.");
+        band2BossLoot = c.getStringList("band2BossLoot", cat, com.valier.tweaks.planet.BandTwoDefaults.BOSS_LOOT, "Dungeon, guardian and rare "
+            + "boss loot, as band1BossLoot: tables dungeon:<world>, treasure:<world>, guardian:<world> and boss:<world>.");
         cat = "space";
         c.setCategoryComment(cat, "Space infusions (2.7.0): Thaumic Horizons self-infusions that protect on planets, alongside suits.");
         spaceInfusions = c.getBoolean("spaceInfusions", cat, true, "Self: Void Lungs (breathe without air), Self: Thermal Hide (heat "

@@ -66,6 +66,33 @@ BOSSES = {
     'unmoving_king': ('GOLEM', (150, 148, 140), (90, 88, 84), (212, 182, 92), (244, 224, 150)),
     'flare_warden': ('BIPED', (96, 74, 42), (40, 30, 20), (224, 184, 40), (255, 124, 42)),
     'rock_eater': ('SERPENT', (112, 106, 100), (60, 58, 55), (152, 142, 130), (255, 152, 82)),
+    # 2.11.0: band II
+    'brimstone_behemoth': ('QUAD', (200, 180, 60), (90, 60, 20), (255, 120, 30), (255, 200, 60)),
+    'plume_wraith': ('BIPED', (120, 116, 110), (60, 58, 56), (230, 220, 120), (255, 240, 150)),
+    'scarp_basilisk': ('QUAD', (128, 112, 96), (70, 60, 50), (210, 170, 60), (255, 210, 80)),
+    'mirror_wraith': ('BIPED', (210, 214, 220), (130, 134, 140), (255, 250, 220), (255, 255, 255)),
+    'dome_tortoise': ('BEETLE', (70, 66, 64), (36, 34, 32), (180, 80, 40), (255, 120, 40)),
+    'acid_wyrm': ('SERPENT', (170, 190, 60), (90, 110, 30), (220, 240, 90), (240, 255, 120)),
+    'cinderbloom_queen': ('TREE', (150, 40, 30), (70, 20, 15), (255, 140, 40), (255, 210, 90)),
+    'plume_serpent': ('SERPENT', (200, 230, 245), (110, 150, 180), (230, 250, 255), (180, 240, 255)),
+    'deep_mother': ('TREE', (60, 80, 140), (30, 40, 80), (120, 200, 230), (160, 255, 240)),
+    'methane_kraken': ('SERPENT', (60, 50, 40), (30, 24, 20), (150, 110, 50), (240, 170, 60)),
+    'amber_sleeper': ('BEETLE', (190, 130, 40), (110, 70, 20), (240, 190, 80), (255, 220, 120)),
+    'cryovolcano_drake': ('QUAD', (150, 150, 160), (80, 80, 96), (200, 230, 250), (220, 250, 255)),
+    'duskcap_shambler': ('TREE', (110, 60, 140), (50, 26, 70), (170, 110, 200), (220, 170, 255)),
+    'crown_warden': ('GOLEM', (130, 70, 170), (60, 30, 90), (200, 140, 240), (240, 200, 255)),
+    'cliff_hunter': ('QUAD', (120, 124, 136), (60, 62, 70), (170, 176, 190), (200, 160, 255)),
+    'red_eyed_stalker': ('QUAD', (34, 30, 32), (14, 12, 13), (80, 30, 30), (255, 40, 40)),
+    'nightroot_heart': ('TREE', (30, 30, 40), (12, 12, 18), (40, 60, 110), (90, 170, 255)),
+    'geyser_titan': ('GOLEM', (190, 200, 220), (60, 60, 80), (40, 40, 60), (200, 240, 255)),
+    'starfallen': ('BIPED', (220, 220, 190), (120, 120, 100), (255, 250, 200), (255, 255, 230)),
+    'sunwarden': ('GOLEM', (180, 130, 60), (100, 70, 30), (240, 190, 90), (255, 240, 160)),
+    'stormcaller': ('SERPENT', (190, 200, 70), (100, 110, 30), (230, 240, 140), (200, 220, 255)),
+    'haze_colossus': ('GOLEM', (200, 140, 50), (120, 80, 30), (230, 210, 160), (255, 180, 80)),
+    'gloam_lich': ('BIPED', (70, 50, 90), (30, 20, 40), (150, 120, 180), (200, 160, 255)),
+    'seamstress': ('BIPED', (140, 140, 150), (70, 70, 80), (180, 160, 220), (190, 130, 255)),
+    'cinder_smith': ('GOLEM', (70, 64, 60), (34, 30, 28), (160, 80, 40), (255, 130, 40)),
+    'retrograde': ('GOLEM', (240, 170, 200), (60, 30, 60), (250, 200, 220), (255, 220, 240)),
 }
 
 
@@ -220,6 +247,14 @@ VAULTS = {  # dungeon: brick base, mortar, glow
     'barrow': ((128, 128, 122), (78, 78, 74), (150, 200, 240)),
     'flare_bunker': ((150, 140, 128), (96, 88, 80), (255, 130, 50)),
     'hollow_vault': ((112, 104, 96), (62, 58, 54), (200, 220, 255)),
+    # 2.11.0: band II
+    'sunken_observatory': ((150, 120, 80), (90, 70, 46), (255, 220, 120)),
+    'storm_temple': ((70, 68, 66), (36, 34, 32), (220, 240, 120)),
+    'lantern_temple': ((170, 110, 50), (100, 60, 26), (255, 200, 90)),
+    'starless_crypt': ((52, 44, 62), (26, 22, 32), (170, 130, 230)),
+    'seam_vault': ((120, 122, 134), (70, 70, 80), (190, 140, 255)),
+    'ember_forge': ((130, 60, 50), (70, 30, 26), (255, 120, 50)),
+    'backward_spire': ((236, 186, 206), (170, 120, 150), (255, 240, 250)),
 }
 
 
@@ -272,6 +307,15 @@ def armour(kind):
     if kind == 'aurora_scale_cloak':
         base, edge, glow = (64, 42, 96), (30, 20, 50), (80, 236, 160)
         boxes = [(16, 16, 8, 12, 4), (40, 16, 4, 12, 4)]
+    elif kind == 'dome_scute_plate':  # 2.11.0
+        base, edge, glow = (70, 66, 64), (36, 34, 32), (255, 120, 40)
+        boxes = [(16, 16, 8, 12, 4), (40, 16, 4, 12, 4)]
+    elif kind == 'crown_shard_helm':
+        base, edge, glow = (130, 70, 170), (60, 30, 90), (240, 200, 255)
+        boxes = [(0, 0, 8, 8, 8)]
+    elif kind == 'geyser_boots':
+        base, edge, glow = (190, 200, 220), (60, 60, 80), (200, 240, 255)
+        boxes = [(0, 16, 4, 12, 4)]
     elif kind == 'wights_hood':
         base, edge, glow = (142, 142, 136), (64, 64, 68), (150, 210, 255)
         boxes = [(0, 0, 8, 8, 8)]
@@ -282,9 +326,9 @@ def armour(kind):
         for face, (fx, fy, fw, fh) in faces(u, v, w, h, d).items():
             for y in range(fh):
                 for x in range(fw):
-                    if kind == 'flare_pelt_boots' and face != 'top' and face != 'bottom' and y < fh - 5:
+                    if kind in ('flare_pelt_boots', 'geyser_boots') and face != 'top' and face != 'bottom' and y < fh - 5:
                         continue  # boots: the lower part only
-                    if kind == 'wights_hood' and face == 'front' and 1 <= x <= fw - 2 and 2 <= y <= fh - 1:
+                    if kind in ('wights_hood', 'crown_shard_helm') and face == 'front' and 1 <= x <= fw - 2 and 2 <= y <= fh - 1:
                         continue  # the face stays open
                     c = noisy(base, rnd, 0.08)
                     if (x in (0, fw - 1)) or y in (0, fh - 1):
@@ -294,6 +338,113 @@ def armour(kind):
                     elif kind == 'aurora_scale_cloak' and (x + y // 2) % 3 == 0:
                         c = mix(c, glow, 0.3)
                     img.putpixel((fx + x, fy + y), c + (255,))
+    return img
+
+
+# ---- 2.11.0: drawn masks (filled shapes, outlined automatically) ----------------------------------------------------
+
+
+def drawn(paint):
+    g = [['.'] * 16 for _ in range(16)]
+
+    def put(x, y, ch):
+        if 0 <= x < 16 and 0 <= y < 16:
+            g[y][x] = ch
+    paint(put)
+    out = [r[:] for r in g]
+    for y in range(16):
+        for x in range(16):
+            if g[y][x] == '.' and any(0 <= x + dx < 16 and 0 <= y + dy < 16 and g[y + dy][x + dx] not in '.o'
+                                      for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                out[y][x] = 'o'
+    return [''.join(r) for r in out]
+
+
+def m_sword(length, thick=True):
+    def p(put):
+        x0, y0 = 13, 2
+        for i in range(length):
+            put(x0 - i, y0 + i, 'l')
+            if thick:
+                put(x0 - i + 1, y0 + i, 'b')
+        ex, ey = x0 - length + 1, y0 + length - 1
+        for k in (1, 2):
+            put(ex - k, ey - k, 'a')
+            put(ex + k, ey + k, 'a')
+        put(ex - 1, ey + 1, 'b')
+        put(ex - 2, ey + 2, 'b')
+        put(ex - 3, ey + 3, 'g')
+    return drawn(p)
+
+
+def m_spear():
+    def p(put):
+        for i in range(10):
+            put(2 + i, 13 - i, 'b')
+        for (x, y) in ((12, 3), (13, 2), (12, 2), (13, 3), (14, 1), (11, 3), (12, 4), (13, 1), (14, 2)):
+            put(x, y, 'l')
+        put(10, 5, 'a')
+        put(9, 6, 'g')
+    return drawn(p)
+
+
+def m_circle(r, fill, cx=7.5, cy=7.5, extra=None):
+    def p(put):
+        for y in range(16):
+            for x in range(16):
+                d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+                if d <= r:
+                    put(x, y, fill(x, y, d))
+        if extra:
+            extra(put)
+    return drawn(p)
+
+
+MASKS2 = {
+    'gloves': drawn(lambda put: [put(x, y, 'b' if y < 10 else 'a') for y in range(2, 13) for x in range(4, 11)
+                                 if not (y < 5 and x % 2 == 1) and not (y >= 10 and x in (4, 10))] + [put(11, 6, 'b'), put(11, 7, 'b'), put(6, 7, 'l'),
+                                                                                                       put(7, 11, 'g')]),
+    'compass': m_circle(6.2, lambda x, y, d: 'a' if d > 5 else 'l', extra=lambda put: [put(7, y, 'g') for y in range(3, 8)] + [put(8, y, 'b') for y in range(8, 13)]),
+    'eye': m_circle(6.5, lambda x, y, d: 'o' if d < 1.2 else 'g' if d < 3 else 'l' if abs(y - 7.5) < 4 else '.'),
+    'seed': drawn(lambda put: [put(x, y, 'l' if (x - 6) ** 2 + (y - 6) ** 2 < 3 else 'g' if (x, y) == (9, 10) else 'b') for y in range(3, 14)
+                               for x in range(4, 12) if ((x - 7.5) / 3.6) ** 2 + ((y - 8) / 5.2) ** 2 <= 1]),
+    'star': drawn(lambda put: [put(x, y, 'g' if abs(x - 7.5) + abs(y - 7.5) < 3 else 'l') for y in range(16) for x in range(16)
+                               if abs(x - 7.5) + abs(y - 7.5) < 3.5 or (abs(x - 7.5) < 1 and abs(y - 7.5) < 7) or (abs(y - 7.5) < 1 and abs(x - 7.5) < 7)]),
+    'tooth': drawn(lambda put: [put(x, y, 'l' if x < 8 else 'b') for y in range(2, 15) for x in range(16) if abs(x - 7.5 - (y - 8) * 0.15) <= (14 - y) * 0.3]),
+    'shard': drawn(lambda put: [put(x, y, 'g' if abs(x - 7.5) < 1 and y > 4 else 'l' if x < 8 else 'b') for y in range(1, 15) for x in range(16)
+                                if abs(x - 7.5) <= 4 - abs(y - 8) * 0.55]),
+    'claw': drawn(lambda put: [put(x, y, 'l' if y < 6 else 'b') for k in range(3) for t in range(10) for (x, y) in
+                               [(3 + k * 4 + (1 if t > 6 else 0) + (1 if t > 8 else 0), 13 - t)]]),
+    'core': m_circle(5.5, lambda x, y, d: 'g' if d < 2.2 else 'b', extra=lambda put: [put(i, 15 - i if i < 3 else i, 'a') for i in range(3)]
+                     + [put(13 + i, 2 - i, 'a') for i in range(3)] + [put(2, 2, 'a'), put(13, 13, 'a')]),
+    'ash': drawn(lambda put: [put(x, y, 'l' if (x * 7 + y * 3) % 11 == 0 else 'b') for y in range(6, 14) for x in range(16) if abs(x - 7.5) <= (y - 5) * 0.9]),
+    'cap': drawn(lambda put: [put(x, y, 'l' if (x + y) % 5 == 0 else 'b') for y in range(3, 9) for x in range(16) if ((x - 7.5) / 6.5) ** 2 + ((y - 8.5) / 5.5) ** 2 <= 1]
+                 + [put(x, y, 'a') for y in range(9, 14) for x in (7, 8)]),
+}
+
+
+def lamp2(frame, light, seed):
+    rnd = random.Random(seed)
+    img = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            fr = x in (0, 15) or y in (0, 15) or (x in (7, 8) and y in (0, 1, 14, 15)) or (y in (7, 8) and x in (0, 1, 14, 15))
+            c = frame if fr else mix(light, (255, 255, 235), rnd.random() * 0.4)
+            img.putpixel((x, y), noisy(c, rnd, 0.05) + (255,))
+    return img
+
+
+def statue():
+    rnd = random.Random(4711)
+    img = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            c = noisy((190, 130, 40), rnd, 0.06)
+            if x in (0, 15) or y in (0, 15):
+                c = (110, 70, 20)
+            elif 5 <= x <= 10 and 3 <= y <= 12 and abs(x - 7.5) <= 2.5 - abs(y - 7.5) * 0.15:
+                c = mix(c, (255, 220, 120), 0.5)
+            img.putpixel((x, y), c + (255,))
     return img
 
 
@@ -339,7 +490,58 @@ def main():
     save_icon('aurora_scale_cloak', icon(MASKS['chest'], (64, 42, 96), (24, 16, 40), (120, 90, 170), (80, 236, 160), (204, 128, 255)))
     save_icon('wights_hood', icon(MASKS['helm'], (142, 142, 136), (54, 54, 58), (180, 180, 174), (150, 210, 255), (100, 100, 100)))
     save_icon('flare_pelt_boots', icon(MASKS['boots'], (182, 62, 30), (90, 26, 14), (220, 110, 50), (255, 228, 90), (255, 172, 64)))
-    for k in ('aurora_scale_cloak', 'wights_hood', 'flare_pelt_boots'):
+    # 2.11.0: band II's charms, trophies, keys, gear and blocks
+    M = dict(MASKS, **MASKS2)
+    for name, mask, base, dark, light, glow, accent in [
+        ('ash_veil', 'charm', (120, 116, 110), (50, 48, 46), (200, 196, 190), (255, 200, 90), (230, 220, 120)),
+        ('mirror_amulet', 'amulet', (210, 214, 220), (110, 114, 120), (255, 255, 255), (255, 250, 210), (230, 200, 120)),
+        ('deep_pearl', 'amulet', (120, 200, 230), (40, 60, 110), (220, 250, 255), (160, 255, 240), (200, 200, 210)),
+        ('krakens_grip', 'gloves', (60, 50, 40), (26, 20, 16), (120, 96, 70), (240, 170, 60), (150, 110, 50)),
+        ('frostheart_charm', 'charm', (150, 150, 160), (70, 70, 86), (220, 240, 255), (200, 240, 255), (200, 230, 250)),
+        ('shamblers_censer', 'lantern', (110, 60, 140), (40, 20, 56), (170, 110, 200), (220, 170, 255), (150, 140, 120)),
+        ('cliff_claw_gauntlets', 'gloves', (120, 124, 136), (50, 52, 60), (170, 176, 190), (200, 160, 255), (90, 94, 104)),
+        ('stalkers_eye', 'eye', (80, 30, 30), (14, 12, 13), (60, 54, 56), (255, 40, 40), (255, 40, 40)),
+        ('brimstone_heart', 'heart', (200, 180, 60), (90, 60, 20), (255, 230, 120), (255, 120, 30), (255, 200, 60)),
+        ('wraith_ash', 'ash', (120, 116, 110), (60, 58, 56), (200, 196, 190), (230, 220, 120), (90, 88, 86)),
+        ('basilisk_eye', 'eye', (128, 112, 96), (40, 30, 24), (220, 200, 160), (255, 210, 80), (210, 170, 60)),
+        ('mirror_shard', 'shard', (200, 206, 214), (110, 114, 120), (255, 255, 255), (255, 250, 220), (230, 230, 230)),
+        ('dome_scute', 'carapace', (70, 66, 64), (30, 28, 26), (120, 110, 100), (255, 120, 40), (180, 80, 40)),
+        ('acid_wyrm_tooth', 'tooth', (170, 190, 60), (70, 90, 20), (230, 245, 160), (240, 255, 120), (170, 190, 60)),
+        ('queens_seed', 'seed', (150, 40, 30), (60, 16, 12), (255, 140, 40), (255, 210, 90), (200, 80, 40)),
+        ('plume_coil', 'scale', (200, 230, 245), (90, 130, 160), (240, 250, 255), (180, 240, 255), (160, 200, 220)),
+        ('glow_tendril', 'baleen', (60, 80, 140), (24, 34, 70), (120, 200, 230), (160, 255, 240), (60, 80, 140)),
+        ('kraken_beak', 'tooth', (60, 50, 40), (20, 16, 12), (150, 110, 50), (240, 170, 60), (60, 50, 40)),
+        ('sleepers_amber', 'shard', (200, 140, 40), (110, 70, 20), (250, 200, 90), (255, 230, 140), (190, 130, 40)),
+        ('drake_frostheart', 'heart', (180, 210, 235), (70, 80, 100), (240, 250, 255), (200, 240, 255), (220, 250, 255)),
+        ('shambler_cap', 'cap', (110, 60, 140), (44, 22, 60), (220, 170, 255), (220, 170, 255), (170, 150, 120)),
+        ('crown_shard', 'shard', (130, 70, 170), (60, 30, 90), (200, 140, 240), (240, 200, 255), (130, 70, 170)),
+        ('cliff_claw', 'claw', (120, 124, 136), (50, 52, 60), (200, 200, 210), (200, 160, 255), (120, 124, 136)),
+        ('stalker_eye', 'eye', (40, 34, 36), (10, 8, 9), (90, 40, 40), (255, 40, 40), (255, 40, 40)),
+        ('nightroot_core', 'core', (30, 30, 40), (10, 10, 14), (60, 80, 130), (90, 170, 255), (40, 36, 34)),
+        ('titans_frost', 'scale', (190, 200, 220), (40, 40, 60), (240, 245, 255), (200, 240, 255), (60, 60, 80)),
+        ('fallen_star', 'star', (220, 220, 190), (110, 110, 90), (255, 250, 200), (255, 255, 230), (220, 220, 190)),
+        ('star_compass', 'compass', (220, 220, 190), (90, 80, 60), (250, 245, 220), (255, 80, 60), (180, 150, 90)),
+    ]:
+        save_icon(name, icon(M[mask], base, dark, light, glow, accent))
+    for name, (base, mortar, glow) in zip(['observatory_key', 'storm_temple_key', 'lantern_temple_key', 'starless_crypt_key', 'seam_vault_key',
+                                           'ember_forge_key', 'backward_spire_key'], list(VAULTS.values())[5:]):
+        save_icon(name, icon(MASKS['key'], shade(base, 1.2), shade(mortar, 0.6), base, glow, base))
+    save_icon('brimstone_maul', icon(m_sword(8), (90, 60, 20), (40, 26, 10), (200, 180, 60), (255, 120, 30), (255, 200, 60)))
+    save_icon('basilisk_fang_dagger', icon(m_sword(5, False), (128, 112, 96), (50, 40, 30), (230, 220, 190), (255, 210, 80), (210, 170, 60)))
+    save_icon('acid_fang', icon(m_sword(9), (110, 130, 40), (50, 60, 16), (220, 240, 90), (240, 255, 120), (90, 110, 30)))
+    save_icon('plume_fang_spear', icon(m_spear(), (110, 90, 70), (60, 80, 100), (230, 250, 255), (180, 240, 255), (200, 230, 245)))
+    save_icon('dome_scute_plate', icon(MASKS['chest'], (70, 66, 64), (30, 28, 26), (120, 110, 100), (255, 120, 40), (180, 80, 40)))
+    save_icon('crown_shard_helm', icon(MASKS['helm'], (130, 70, 170), (50, 24, 76), (200, 140, 240), (240, 200, 255), (130, 70, 170)))
+    save_icon('geyser_boots', icon(MASKS['boots'], (190, 200, 220), (60, 60, 80), (240, 245, 255), (200, 240, 255), (60, 60, 80)))
+    for i in range(4):
+        save_icon('nightroot_bow' + ('' if i == 0 else '_pull_%d' % (i - 1)),
+                  icon(bow_frame(i), (30, 30, 40), (60, 80, 130), (200, 200, 200), (90, 170, 255), (40, 60, 110)))
+    for name, im in [('cinderbloom_lantern', lamp2((150, 40, 30), (255, 170, 70), 91)), ('amber_lamp', lamp2((150, 100, 30), (255, 210, 110), 92)),
+                     ('nightroot_lantern', lamp2((30, 30, 40), (120, 190, 255), 93)), ('star_lantern', lamp2((200, 200, 170), (255, 255, 220), 94)),
+                     ('sleeper_statue', statue())]:
+        im.save(os.path.join(out['planet'], name + '.png'))
+        made.append(('blocks/planet/' + name, im))
+    for k in ('aurora_scale_cloak', 'wights_hood', 'flare_pelt_boots', 'dome_scute_plate', 'crown_shard_helm', 'geyser_boots'):
         im = armour(k)
         im.save(os.path.join(out['armor'], k + '.png'))
         made.append(('models/armor/' + k, im))

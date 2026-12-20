@@ -43,7 +43,7 @@ public final class PlanetBlocks {
 
     private PlanetBlocks() {}
 
-    private static BlockPlanetDeco b(String name, Shape shape, int tint, int colour, float light) {
+    static BlockPlanetDeco b(String name, Shape shape, int tint, int colour, float light) {
         BlockPlanetDeco b = new BlockPlanetDeco(name, shape, tint, colour, light);
         b.setCreativeTab(tab);
         GameRegistry.registerBlock(b, name);
@@ -51,11 +51,11 @@ public final class PlanetBlocks {
         return b;
     }
 
-    private static BlockPlanetDeco b(String name, Shape shape) {
+    static BlockPlanetDeco b(String name, Shape shape) {
         return b(name, shape, 0, 0xFFFFFF, 0);
     }
 
-    private static BlockPlanetLog log(String name) {
+    static BlockPlanetLog log(String name) {
         BlockPlanetLog b = new BlockPlanetLog(name);
         b.setCreativeTab(tab);
         GameRegistry.registerBlock(b, name);
@@ -64,7 +64,7 @@ public final class PlanetBlocks {
         return b;
     }
 
-    private static void wood(BlockPlanetDeco planks, BlockPlanetDeco leaves, BlockPlanetDeco sapling, BlockPlanetLog log,
+    static void wood(BlockPlanetDeco planks, BlockPlanetDeco leaves, BlockPlanetDeco sapling, BlockPlanetLog log,
         PlanetFeatures.Tree tree) {
         leaves.sapling = sapling;
         sapling.tree = tree;
@@ -181,6 +181,7 @@ public final class PlanetBlocks {
         wood(emberPlanks, emberLeaves, emberSapling, emberLog, PlanetFeatures.Tree.EMBERWOOD);
         wood(marsglowPlanks, marsglowLeaves, marsglowSapling, marsglowLog, PlanetFeatures.Tree.MARSGLOW);
         wood(duskPlanks, duskLeaves, duskSapling, duskLog, PlanetFeatures.Tree.DUSKWILLOW);
+        BandTwoBlocks.register(); // 2.11.0: band II
         all = list.toArray(new Block[0]);
     }
 }

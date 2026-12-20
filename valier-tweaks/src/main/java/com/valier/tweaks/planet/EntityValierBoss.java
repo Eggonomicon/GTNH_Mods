@@ -34,7 +34,7 @@ import micdoodle8.mods.galacticraft.core.entities.IBoss;
 import micdoodle8.mods.galacticraft.core.tile.TileEntityDungeonSpawner;
 
 /**
- * 2.10.0: a band I boss ({@link BossSpec}). A vanilla mob underneath: vanilla targeting and melee, with one ability every
+ * 2.10.0: a band I boss ({@link BossSpec}; 2.11.0: and band II's). A vanilla mob underneath: vanilla targeting and melee, with one ability every
  * 2 to 4 s while it has a target in sight (a slam, a bolt, a flash, a charge, a pull, a snare, a blink, a howl, a call of
  * at most four minions); fliers and swimmers steer like a ghast. It shows a boss bar, and with Galacticraft's
  * {@link IBoss} it can stand in a Galacticraft dungeon spawner's room. Lair bosses never despawn and tell their lair
@@ -43,7 +43,7 @@ import micdoodle8.mods.galacticraft.core.tile.TileEntityDungeonSpawner;
 public abstract class EntityValierBoss extends EntityMob implements IBossDisplayData, IBoss, micdoodle8.mods.galacticraft.api.entity.IEntityBreathable {
 
     public final BossSpec spec;
-    private int cool = 60, swing;
+    private int cool = 60, swing, shell;
     private boolean awake, packed;
     /** Where it last stood on the ground (not saved), for a fall out of the world. */
     private double[] safe;
@@ -74,7 +74,7 @@ public abstract class EntityValierBoss extends EntityMob implements IBossDisplay
         awake = !spec.is(BossSpec.F.STILL) && !spec.is(BossSpec.F.DORMANT);
         tasks.addTask(0, new EntityAISwimming(this));
         if (!flies()) tasks.addTask(2, new EntityAIAttackOnCollide(this, EntityPlayer.class, 1.0, false));
-        if (!flies()) tasks.addTask(5, new EntityAIWander(this, 0.8));
+        if (!flies() && !spec.is(BossSpec.F.ROOTED)) tasks.addTask(5, new EntityAIWander(this, 0.8));
         tasks.addTask(6, new EntityAIWatchClosest(this, EntityPlayer.class, 12F));
         tasks.addTask(7, new EntityAILookIdle(this));
         targetTasks.addTask(1, new EntityAIHurtByTarget(this, false));
@@ -98,7 +98,7 @@ public abstract class EntityValierBoss extends EntityMob implements IBossDisplay
         getEntityAttribute(SharedMonsterAttributes.attackDamage).setBaseValue(Math.max(1, s.damage * TweaksConfig.bossDamageScale));
         getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(s.speed);
         getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(32);
-        getEntityAttribute(SharedMonsterAttributes.knockbackResistance).setBaseValue(0.75);
+        getEntityAttribute(SharedMonsterAttributes.knockbackResistance).setBaseValue(s.is(BossSpec.F.ROOTED) ? 1.0 : 0.75);
     }
 
     /** The constructor's super() calls applyEntityAttributes before spec is set: the subclass names its own. */
@@ -126,8 +126,11 @@ public abstract class EntityValierBoss extends EntityMob implements IBossDisplay
 
     @Override
     public boolean getCanSpawnHere() {
-        if (spec.is(BossSpec.F.SWIM)) return worldObj.getBlock(MathHelper.floor_double(posX), MathHelper.floor_double(posY), MathHelper.floor_double(posZ))
-            .getMaterial() == net.minecraft.block.material.Material.water && worldObj.checkNoEntityCollision(boundingBox);
+        if (spec.is(BossSpec.F.SWIM)) {
+            Block in = worldObj.getBlock(MathHelper.floor_double(posX), MathHelper.floor_double(posY), MathHelper.floor_double(posZ));
+            return (in.getMaterial() == net.minecraft.block.material.Material.water || in instanceof net.minecraftforge.fluids.BlockFluidBase) // (2.11.0: or methane)
+                && worldObj.checkNoEntityCollision(boundingBox);
+        }
         return worldObj.checkNoEntityCollision(boundingBox) && worldObj.getCollidingBoundingBoxes(this, boundingBox).isEmpty() && !worldObj.isAnyLiquid(boundingBox);
     }
 
@@ -198,6 +201,7 @@ public abstract class EntityValierBoss extends EntityMob implements IBossDisplay
         super.onLivingUpdate();
         if (worldObj.isRemote) return;
         if (swing > 0) swing--;
+        if (shell > 0 && --shell % 20 == 0 && shell > 0) motionX = motionZ = 0; // hiding
         if (onGround && ticksExisted % 20 == 0) safe = new double[] { posX, posY, posZ };
         if (posY < 1) { // fell out of the world (off an asteroid, through a hole): back to its lair or its last ground
             double[] to = lair != null ? new double[] { lair[0] + 0.5, lair[1] + 1, lair[2] + 0.5 } : safe;
@@ -241,12 +245,20 @@ public abstract class EntityValierBoss extends EntityMob implements IBossDisplay
     public boolean attackEntityFrom(DamageSource src, float amount) {
         if (src.getEntity() instanceof EntityPlayer) wake();
         if (src == DamageSource.inWall && flies()) return false;
+        if (worldObj.isRemote) return super.attackEntityFrom(src, amount);
+        // 2.11.0: a shell (after a hard hit it hides for 5 s, taking a quarter) and a crystal hide that turns back a fifth of melee
+        if (spec.is(BossSpec.F.SHELL)) {
+            if (shell > 0) amount *= 0.25F;
+            else if (amount >= 8) shell = 100;
+        }
+        if (spec.is(BossSpec.F.REFLECT) && src.getEntity() instanceof EntityLivingBase && src.getSourceOfDamage() == src.getEntity() && src.getEntity() != this)
+            src.getEntity().attackEntityFrom(DamageSource.causeThornsDamage(this), amount * 0.2F);
         return super.attackEntityFrom(src, amount);
     }
 
     private void ability(EntityLivingBase t) {
         List<Integer> can = new ArrayList<>();
-        for (int bit = 1; bit <= BossSpec.A.FIRE_FLOOR; bit <<= 1) if (spec.has(bit)) can.add(bit);
+        for (int bit = 1; bit <= BossSpec.A.LAST; bit <<= 1) if (spec.has(bit)) can.add(bit);
         if (can.isEmpty()) return;
         int a = can.get(rand.nextInt(can.size()));
         double dx = t.posX - posX, dz = t.posZ - posZ, d = Math.max(0.1, Math.sqrt(dx * dx + dz * dz));
@@ -314,6 +326,33 @@ public abstract class EntityValierBoss extends EntityMob implements IBossDisplay
                     ((EntityPlayer) o).addPotionEffect(new PotionEffect(Potion.weakness.id, 120, 0));
                 playSound("mob.wolf.howl", 1.5F, 0.6F);
                 break;
+            case BossSpec.A.GAZE: // 2.11.0: the Basilisk's gaze
+                if (d < 14) {
+                    t.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 80, 1));
+                    t.addPotionEffect(new PotionEffect(Potion.weakness.id, 80, 0));
+                }
+                playSound("mob.endermen.stare", 0.8F, 1.4F);
+                break;
+            case BossSpec.A.LIGHTNING: // a vanilla bolt where the target stands (it was warned by the sound a moment before)
+                playSound("ambient.weather.thunder", 1.0F, 1.6F);
+                worldObj.addWeatherEffect(new net.minecraft.entity.effect.EntityLightningBolt(worldObj, t.posX, t.posY, t.posZ));
+                break;
+            case BossSpec.A.SPORES:
+                for (Object o : worldObj.getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(6, 3, 6)))
+                    ((EntityPlayer) o).addPotionEffect(new PotionEffect(Potion.confusion.id, 140, 0));
+                playSound("mob.slime.big", 1.0F, 0.5F);
+                break;
+            case BossSpec.A.VANISH:
+                addPotionEffect(new PotionEffect(Potion.invisibility.id, 80, 0));
+                playSound("mob.bat.takeoff", 0.8F, 0.5F);
+                break;
+            case BossSpec.A.ROOTS: // roots, or a vent, burst up under the target: hurt and thrown up
+                t.attackEntityFrom(DamageSource.causeMobDamage(this), dmg * 0.6F);
+                t.addVelocity(0, 0.7, 0);
+                t.velocityChanged = true;
+                if (spec.bolt == BossSpec.Bolt.SAP) t.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 40, 3));
+                playSound(spec.bolt == BossSpec.Bolt.SAP ? "dig.wood" : "random.fizz", 1.0F, 0.5F);
+                break;
             case BossSpec.A.FIRE_FLOOR: // vanilla fire round it, on the floor
                 for (int i = 0; i < 4; i++) {
                     int fx = MathHelper.floor_double(posX) + rand.nextInt(5) - 2, fz = MathHelper.floor_double(posZ) + rand.nextInt(5) - 2,
@@ -343,6 +382,7 @@ public abstract class EntityValierBoss extends EntityMob implements IBossDisplay
             case SLOW: t.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 60, 1)); break;
             case WITHER: t.addPotionEffect(new PotionEffect(Potion.wither.id, 80, 0)); break;
             case FIRE: t.setFire(4); break;
+            case POISON: t.addPotionEffect(new PotionEffect(Potion.poison.id, 80, 0)); break;
             case KNOCK:
                 t.addVelocity(-MathHelper.sin(rotationYaw * (float) Math.PI / 180F) * 1.2, 0.3, MathHelper.cos(rotationYaw * (float) Math.PI / 180F) * 1.2);
                 break;
@@ -603,10 +643,326 @@ public abstract class EntityValierBoss extends EntityMob implements IBossDisplay
         }
     }
 
+    // ---- 2.11.0: band II's twenty-six -------------------------------------------------------------------------------
+
+    public static class BrimstoneBehemoth extends EntityValierBoss {
+
+        public BrimstoneBehemoth(World w) {
+            super(w, BossSpec.BRIMSTONE_BEHEMOTH);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.BRIMSTONE_BEHEMOTH;
+        }
+    }
+
+    public static class PlumeWraith extends EntityValierBoss {
+
+        public PlumeWraith(World w) {
+            super(w, BossSpec.PLUME_WRAITH);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.PLUME_WRAITH;
+        }
+    }
+
+    public static class ScarpBasilisk extends EntityValierBoss {
+
+        public ScarpBasilisk(World w) {
+            super(w, BossSpec.SCARP_BASILISK);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.SCARP_BASILISK;
+        }
+    }
+
+    public static class MirrorWraith extends EntityValierBoss {
+
+        public MirrorWraith(World w) {
+            super(w, BossSpec.MIRROR_WRAITH);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.MIRROR_WRAITH;
+        }
+    }
+
+    public static class DomeTortoise extends EntityValierBoss {
+
+        public DomeTortoise(World w) {
+            super(w, BossSpec.DOME_TORTOISE);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.DOME_TORTOISE;
+        }
+    }
+
+    public static class AcidWyrm extends EntityValierBoss {
+
+        public AcidWyrm(World w) {
+            super(w, BossSpec.ACID_WYRM);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.ACID_WYRM;
+        }
+    }
+
+    public static class CinderbloomQueen extends EntityValierBoss {
+
+        public CinderbloomQueen(World w) {
+            super(w, BossSpec.CINDERBLOOM_QUEEN);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.CINDERBLOOM_QUEEN;
+        }
+    }
+
+    public static class PlumeSerpent extends EntityValierBoss {
+
+        public PlumeSerpent(World w) {
+            super(w, BossSpec.PLUME_SERPENT);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.PLUME_SERPENT;
+        }
+    }
+
+    public static class DeepMother extends EntityValierBoss {
+
+        public DeepMother(World w) {
+            super(w, BossSpec.DEEP_MOTHER);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.DEEP_MOTHER;
+        }
+    }
+
+    public static class MethaneKraken extends EntityValierBoss {
+
+        public MethaneKraken(World w) {
+            super(w, BossSpec.METHANE_KRAKEN);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.METHANE_KRAKEN;
+        }
+    }
+
+    public static class AmberSleeper extends EntityValierBoss {
+
+        public AmberSleeper(World w) {
+            super(w, BossSpec.AMBER_SLEEPER);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.AMBER_SLEEPER;
+        }
+    }
+
+    public static class CryovolcanoDrake extends EntityValierBoss {
+
+        public CryovolcanoDrake(World w) {
+            super(w, BossSpec.CRYOVOLCANO_DRAKE);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.CRYOVOLCANO_DRAKE;
+        }
+    }
+
+    public static class DuskcapShambler extends EntityValierBoss {
+
+        public DuskcapShambler(World w) {
+            super(w, BossSpec.DUSKCAP_SHAMBLER);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.DUSKCAP_SHAMBLER;
+        }
+    }
+
+    public static class CrownWarden extends EntityValierBoss {
+
+        public CrownWarden(World w) {
+            super(w, BossSpec.CROWN_WARDEN);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.CROWN_WARDEN;
+        }
+    }
+
+    public static class CliffHunter extends EntityValierBoss {
+
+        public CliffHunter(World w) {
+            super(w, BossSpec.CLIFF_HUNTER);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.CLIFF_HUNTER;
+        }
+    }
+
+    public static class RedEyedStalker extends EntityValierBoss {
+
+        public RedEyedStalker(World w) {
+            super(w, BossSpec.RED_EYED_STALKER);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.RED_EYED_STALKER;
+        }
+    }
+
+    public static class NightrootHeart extends EntityValierBoss {
+
+        public NightrootHeart(World w) {
+            super(w, BossSpec.NIGHTROOT_HEART);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.NIGHTROOT_HEART;
+        }
+    }
+
+    public static class GeyserTitan extends EntityValierBoss {
+
+        public GeyserTitan(World w) {
+            super(w, BossSpec.GEYSER_TITAN);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.GEYSER_TITAN;
+        }
+    }
+
+    public static class Starfallen extends EntityValierBoss {
+
+        public Starfallen(World w) {
+            super(w, BossSpec.STARFALLEN);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.STARFALLEN;
+        }
+    }
+
+    public static class Sunwarden extends EntityValierBoss {
+
+        public Sunwarden(World w) {
+            super(w, BossSpec.SUNWARDEN);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.SUNWARDEN;
+        }
+    }
+
+    public static class Stormcaller extends EntityValierBoss {
+
+        public Stormcaller(World w) {
+            super(w, BossSpec.STORMCALLER);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.STORMCALLER;
+        }
+    }
+
+    public static class HazeColossus extends EntityValierBoss {
+
+        public HazeColossus(World w) {
+            super(w, BossSpec.HAZE_COLOSSUS);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.HAZE_COLOSSUS;
+        }
+    }
+
+    public static class GloamLich extends EntityValierBoss {
+
+        public GloamLich(World w) {
+            super(w, BossSpec.GLOAM_LICH);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.GLOAM_LICH;
+        }
+    }
+
+    public static class Seamstress extends EntityValierBoss {
+
+        public Seamstress(World w) {
+            super(w, BossSpec.SEAMSTRESS);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.SEAMSTRESS;
+        }
+    }
+
+    public static class CinderSmith extends EntityValierBoss {
+
+        public CinderSmith(World w) {
+            super(w, BossSpec.CINDER_SMITH);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.CINDER_SMITH;
+        }
+    }
+
+    public static class Retrograde extends EntityValierBoss {
+
+        public Retrograde(World w) {
+            super(w, BossSpec.RETROGRADE);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.RETROGRADE;
+        }
+    }
+
     /** The class of each spec, in BossSpec order. */
     public static final Class<?>[] CLASSES = { BrineAncient.class, PaleLeviathan.class, RimeStag.class, AuroraWyrm.class, IronshellMatriarch.class,
         CairnWight.class, DimrootElder.class, FlareHound.class, DriftWyrm.class, Rimewarden.class, LodestoneColossus.class, UnmovingKing.class,
-        FlareWarden.class, RockEater.class };
+        FlareWarden.class, RockEater.class,
+        // 2.11.0: band II
+        BrimstoneBehemoth.class, PlumeWraith.class, ScarpBasilisk.class, MirrorWraith.class, DomeTortoise.class, AcidWyrm.class, CinderbloomQueen.class, PlumeSerpent.class, DeepMother.class, MethaneKraken.class, AmberSleeper.class, CryovolcanoDrake.class, DuskcapShambler.class, CrownWarden.class, CliffHunter.class, RedEyedStalker.class, NightrootHeart.class, GeyserTitan.class, Starfallen.class, Sunwarden.class, Stormcaller.class, HazeColossus.class, GloamLich.class, Seamstress.class, CinderSmith.class, Retrograde.class };
 
     public static EntityValierBoss make(BossSpec s, World w) {
         try {
@@ -614,6 +970,11 @@ public abstract class EntityValierBoss extends EntityMob implements IBossDisplay
         } catch (Exception e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    /** Whether it is hiding in its shell (for the self-test). */
+    public boolean hiding() {
+        return shell > 0;
     }
 
     /** Band I's bosses live on airless worlds; Galacticraft would suffocate them otherwise. */

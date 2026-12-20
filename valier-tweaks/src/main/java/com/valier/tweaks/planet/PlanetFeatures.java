@@ -27,7 +27,14 @@ public final class PlanetFeatures {
         RIMEBARK,
         LODEWOOD,
         DIMROOT,
-        COPPERLEAF
+        COPPERLEAF,
+        // 2.11.0
+        SUNVINE,
+        SCORCHWOOD,
+        RINGFROST,
+        TARWOOD,
+        CINDERTHORN,
+        RETROGRADE
     }
 
     private static final int[] DX = { 1, -1, 0, 0 }, DZ = { 0, 0, 1, -1 };
@@ -73,6 +80,18 @@ public final class PlanetFeatures {
                 return tree(w, r, x, y, z, PlanetBlocks.dimrootLog, PlanetBlocks.dimrootLeaves, 8 + r.nextInt(4), true);
             case COPPERLEAF:
                 return tree(w, r, x, y, z, Blocks.log, PlanetBlocks.copperLeaves, 4 + r.nextInt(3), false);
+            case SUNVINE: // low, wide-crowned, drooping (Mercury's Twilight Belt)
+                return tree(w, r, x, y, z, BandTwoBlocks.sunvineLog, BandTwoBlocks.sunvineLeaves, 3 + r.nextInt(2), true);
+            case SCORCHWOOD:
+                return tree(w, r, x, y, z, BandTwoBlocks.scorchwoodLog, BandTwoBlocks.scorchwoodLeaves, 5 + r.nextInt(3), false);
+            case RINGFROST:
+                return tree(w, r, x, y, z, BandTwoBlocks.ringfrostLog, BandTwoBlocks.ringfrostLeaves, 6 + r.nextInt(4), false);
+            case TARWOOD:
+                return tree(w, r, x, y, z, BandTwoBlocks.tarwoodLog, BandTwoBlocks.tarwoodLeaves, 4 + r.nextInt(3), true);
+            case CINDERTHORN:
+                return tree(w, r, x, y, z, BandTwoBlocks.cinderthornLog, BandTwoBlocks.cinderthornLeaves, 3 + r.nextInt(3), false);
+            case RETROGRADE:
+                return tree(w, r, x, y, z, BandTwoBlocks.retrogradeLog, BandTwoBlocks.retrogradeLeaves, 7 + r.nextInt(4), true);
             default:
                 return sporecap(w, r, x, y, z);
         }
@@ -363,6 +382,7 @@ public final class PlanetFeatures {
 
     static void populate(World w, PlanetTerrain terrain, Planet p, PlanetBiome b, int cx, int cz, Random r) {
         int x0 = (cx << 4) + 8, z0 = (cz << 4) + 8;
+        if (BandTwo.features(w, terrain, p, b, cx, cz, r)) return; // 2.11.0: band II
         switch (b.life) {
             case RUST_DUNES:
                 plants(w, r, x0, z0, 3, PlanetBlocks.rustbrush);

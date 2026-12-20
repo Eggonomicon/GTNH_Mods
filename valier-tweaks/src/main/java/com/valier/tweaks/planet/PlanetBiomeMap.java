@@ -235,4 +235,84 @@ public class PlanetBiomeMap extends WorldChunkManager {
             return out;
         }
     }
+
+    /** 2.11.0 */
+    public static final class Io extends PlanetBiomeMap {
+
+        public Io(World world) {
+            super(world, Planet.IO);
+        }
+    }
+
+    /** 2.11.0 */
+    public static final class Mercury extends PlanetBiomeMap {
+
+        public Mercury(World world) {
+            super(world, Planet.MERCURY);
+        }
+    }
+
+    /** 2.11.0 */
+    public static final class Venus extends PlanetBiomeMap {
+
+        public Venus(World world) {
+            super(world, Planet.VENUS);
+        }
+    }
+
+    /** 2.11.0 */
+    public static final class Enceladus extends PlanetBiomeMap {
+
+        public Enceladus(World world) {
+            super(world, Planet.ENCELADUS);
+        }
+    }
+
+    /** 2.11.0 */
+    public static final class Titan extends PlanetBiomeMap {
+
+        public Titan(World world) {
+            super(world, Planet.TITAN);
+        }
+    }
+
+    /** 2.11.0 */
+    public static final class Oberon extends PlanetBiomeMap {
+
+        public Oberon(World world) {
+            super(world, Planet.OBERON);
+        }
+    }
+
+    /** 2.11.0 */
+    public static final class Miranda extends PlanetBiomeMap {
+
+        public Miranda(World world) {
+            super(world, Planet.MIRANDA);
+        }
+    }
+
+    /** 2.11.0 */
+    public static final class Ross128ba extends PlanetBiomeMap {
+
+        public Ross128ba(World world) {
+            super(world, Planet.ROSS128BA);
+        }
+    }
+
+    /** 2.11.0 */
+    public static final class Proteus extends PlanetBiomeMap {
+
+        public Proteus(World world) {
+            super(world, Planet.PROTEUS);
+        }
+    }
+
+    /** 2.11.0 */
+    public static final class Triton extends PlanetBiomeMap {
+
+        public Triton(World world) {
+            super(world, Planet.TRITON);
+        }
+    }
 }

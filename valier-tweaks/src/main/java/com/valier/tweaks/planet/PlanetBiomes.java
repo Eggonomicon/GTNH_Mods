@@ -59,6 +59,11 @@ public final class PlanetBiomes {
             callisto(dev ? devIds(7) : TweaksConfig.band1BiomeIds[3]);
         }
         if (Loader.isModLoaded("gregtech") || dev) ross(dev ? devIds(6) : TweaksConfig.band1BiomeIds[4]);
+        // 2.11.0: band II, one switch and one ID list each
+        for (int i = 0; i < Planet.BAND2.length; i++) {
+            Planet.BAND2[i].enabled = TweaksConfig.band2Biomes[i];
+            if (gc && gs || dev) BandTwo.make(Planet.BAND2[i], dev ? devIds(TweaksConfig.BAND2_COUNTS[i]) : TweaksConfig.band2BiomeIds[i]);
+        }
         if (gc) Gc.link(gs);
         for (Planet p : Planet.ALL) if (p.made) ValierTweaks.LOG.info(p.title + " biomes made (" + p.all.length + "); new " + p.title
             + " terrain " + (p.enabled ? "on" : "off (" + p.key + "Biomes=false)"));
@@ -73,7 +78,7 @@ public final class PlanetBiomes {
     }
 
     /** The IDs are free and not used twice (here or by the other planets); else logs why and some free IDs. */
-    private static boolean free(Planet p, int[] ids, int n) {
+    static boolean free(Planet p, int[] ids, int n) {
         BiomeGenBase[] list = BiomeGenBase.getBiomeGenArray();
         List<String> taken = new ArrayList<>();
         if (ids.length < n) taken.add(n + " IDs needed, " + ids.length + " given");
@@ -91,7 +96,7 @@ public final class PlanetBiomes {
         return false;
     }
 
-    private static PlanetBiome b(Planet p, int[] ids, int i, String name, int map, int weight, Life life) {
+    static PlanetBiome b(Planet p, int[] ids, int i, String name, int map, int weight, Life life) {
         return new PlanetBiome(p, ids[i], name, map, weight, life);
     }
 
@@ -401,6 +406,10 @@ public final class PlanetBiomes {
             Planet.PHOBOS.palette(PlanetBlocks.haloStone, 0, PlanetBlocks.marsglowLog, PlanetBlocks.marsglowPlanks, null).people = EntityKobold::new;
             Planet.DEIMOS.palette(PlanetBlocks.duskPlanks, 0, PlanetBlocks.duskLog, PlanetBlocks.fernThatch, null).people = EntityGoblin::new;
             BandOne.link(villages, gs);
+            if (gs) {
+                BandTwo.link(villages); // 2.11.0
+                PlanetBosses.link(); // band II's roaming bosses, after its worlds' spawn lists are copied
+            }
             micdoodle8.mods.galacticraft.core.world.gen.MapGenVillageMoon.villageSpawnBiomes = villages;
         }
     }
