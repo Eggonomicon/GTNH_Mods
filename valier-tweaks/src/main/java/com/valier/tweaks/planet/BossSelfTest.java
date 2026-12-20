@@ -76,14 +76,16 @@ public final class BossSelfTest {
     /** 2.11.0: -Dvaliertweaks.planetsOnly=band2 tests band II's bosses only (a dungeon index: band I below 5). */
     static boolean picked(BossSpec s) {
         String only = System.getProperty("valiertweaks.planetsOnly", "");
-        if (only.equals("band2") || only.equals("band3")) return s.band() == only.charAt(4) - '0'; // 2.12.0: band3
+        if (only.equals("amunra")) return ",neper,maahes,anubis,horus,seth,".contains("," + s.planetKey + ","); // 2.13.0
+        if (only.equals("band2") || only.equals("band3")) return s.band() == only.charAt(4) - '0' && !",neper,maahes,anubis,horus,seth,".contains("," + s.planetKey + ","); // 2.12.0: band3
         return only.isEmpty() || ("," + only + ",").contains("," + s.planetKey + ",");
     }
 
     static boolean picked(int dungeon) {
         String only = System.getProperty("valiertweaks.planetsOnly", "");
         if (only.equals("band2")) return dungeon >= 5 && dungeon < 12;
-        if (only.equals("band3")) return dungeon >= 12; // 2.12.0
+        if (only.equals("band3")) return dungeon >= 12 && dungeon < 19; // 2.12.0
+        if (only.equals("amunra")) return dungeon >= 19; // 2.13.0
         return only.isEmpty() || ("," + only + ",").contains("," + VaultDungeon.WORLDS[dungeon] + ",");
     }
 
@@ -242,7 +244,7 @@ public final class BossSelfTest {
     // ---- dungeons --------------------------------------------------------------------------------------------------
 
     /** By VaultDungeon.WORLDS (the Asteroids' 30 is the Hollow Vault's). */
-    static final int[] DUNGEON_DIMS = { 35, 43, 45, 64, 30, 37, 39, 44, 46, 86, 63, 48, 25, 83, 31, 81, 82, 84, 85 };
+    static final int[] DUNGEON_DIMS = { 35, 43, 45, 64, 30, 37, 39, 44, 46, 86, 63, 48, 25, 83, 31, 81, 82, 84, 85 , 90, 91, 92, 94 };
 
     private int[] at;
 
@@ -272,7 +274,7 @@ public final class BossSelfTest {
 
     private void dungeonCheck(int i, WorldServer w) {
         String name = VaultDungeon.WORLDS[i];
-        int guardians = 0, treasures = 0, chests = 0, filled = 0, spawners = 0, bricks = 0;
+        int guardians = 0, treasures = 0, chests = 0, filled = 0, spawners = 0, bricks = 0, lootChests = 0;
         int[] tre = null;
         VaultBlocks.TileGuardianSpawner gs = null;
         for (int a = -10; a <= 10; a++) for (int b = -10; b <= 10; b++) {
@@ -284,10 +286,8 @@ public final class BossSelfTest {
                     gs = (VaultBlocks.TileGuardianSpawner) te;
                 } else if (te instanceof TileEntityChest) {
                     chests++;
-                    for (int s = 0; s < 27; s++) if (((TileEntityChest) te).getStackInSlot(s) != null) {
-                        filled++;
-                        break;
-                    }
+                    if (LootChests.stacks(w, te.xCoord, te.yCoord, te.zCoord) > 0) filled++;
+                    if (LootChests.isLoot(w, te.xCoord, te.yCoord, te.zCoord)) lootChests++;
                 } else if (te instanceof net.minecraft.tileentity.TileEntityMobSpawner) spawners++;
             }
             for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) for (int y = 8; y < 60; y++) {
@@ -303,6 +303,7 @@ public final class BossSelfTest {
             + chests + " (" + filled + " filled), spawners " + spawners + ", bricks " + bricks);
         check(guardians == 1 && treasures == 1 && filled >= 1 && spawners + chests >= 2 && bricks > 500, name + ": its dungeon is made: the guardian's spawner, "
             + "the treasure, filled chests and spawner rooms (as GC rolls its rooms) (" + guardians + ", " + treasures + ", " + filled + ", " + spawners + ")");
+        if (LootChests.on()) check(lootChests == filled && filled > 0, name + ": its filled chests are per-player Valier Loot chests (" + lootChests + " of " + filled + ")");
         if (gs != null) {
             gs.updateEntity();
             check(gs.bossClass == EntityValierBoss.CLASSES[BossSpec.guardian(i).ordinal()], name + ": its spawner calls " + BossSpec.guardian(i).reg());
@@ -316,9 +317,8 @@ public final class BossSelfTest {
             boolean locked = w.getBlock(tre[0], tre[1], tre[2]) == tb;
             fp.inventory.mainInventory[0] = new ItemStack(BossItems.key, 1, i);
             tb.onBlockActivated(w, tre[0], tre[1], tre[2], fp, 1, 0, 0, 0);
-            TileEntity te = w.getTileEntity(tre[0], tre[1], tre[2]);
-            int stacks = 0;
-            if (te instanceof TileEntityChest) for (int s = 0; s < 27; s++) if (((TileEntityChest) te).getStackInSlot(s) != null) stacks++;
+            int stacks = LootChests.stacks(w, tre[0], tre[1], tre[2]);
+            if (LootChests.on()) check(LootChests.isLoot(w, tre[0], tre[1], tre[2]), name + ": the opened treasure is a per-player Valier Loot chest");
             check(locked && stacks > 0 && fp.inventory.mainInventory[0] == null || locked && stacks > 0 && fp.inventory.mainInventory[0].stackSize == 0,
                 name + ": the treasure opens only with its own key, which it uses up (" + stacks + " stacks)");
         }
@@ -365,8 +365,10 @@ public final class BossSelfTest {
         load(s.dim(), l[0] - 1, l[1] - 1, l[0] + 2, l[1] + 2);
         steps.add(0, () -> {
             int x = (l[0] << 4) + 16, z = (l[1] << 4) + 16, n = 0;
-            for (Object o : w.loadedEntityList) if (o instanceof EntityValierBoss && ((EntityValierBoss) o).spec == s && ((Entity) o).getDistanceSq(x, ((Entity) o).posY, z) < 24 * 24
-                && ((EntityValierBoss) o).lair != null) n++;
+            // the lair chunks' own lists: a lair made in this very tick (its chunk populated by the load) is counted too
+            for (int a = -1; a <= 2; a++) for (int c2 = -1; c2 <= 2; c2++) for (java.util.List<?> el : w.getChunkFromChunkCoords(l[0] + a, l[1] + c2).entityLists)
+                for (Object o : el) if (o instanceof EntityValierBoss && ((EntityValierBoss) o).spec == s && !((Entity) o).isDead
+                    && ((Entity) o).getDistanceSq(x, ((Entity) o).posY, z) < 24 * 24 && ((EntityValierBoss) o).lair != null) n++;
             long[] rec = PlanetBosses.data(w).lairs.get(PlanetBosses.chunkKey(l[0], l[1]));
             BiomeGenBase b = w.getBiomeGenForCoords(x, z);
             log("bosses: " + s.reg() + " lair at " + x + "," + z + " (" + b.biomeName + "): " + n + " boss, recorded " + (rec != null));

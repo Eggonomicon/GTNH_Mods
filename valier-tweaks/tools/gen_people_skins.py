@@ -415,12 +415,54 @@ def selkie():
     return img
 
 
+
+def thalwen():  # 2.13.0
+    skin, silver, robe, bronze = (232, 210, 160), (220, 224, 232), (60, 130, 80), (180, 120, 60)
+    img, rnd = biped(7022, skin, robe, (230, 236, 226), ((90, 160, 120), (240, 240, 230)),
+                     lambda f, x, y, r: noisy(silver, r, 0.06) if f in ('top', 'back') or y < 2 or f in ('left', 'right') and y < 6 else None,
+                     lambda f, x, y, r: (236, 240, 230) if x in (3, 4) else None)
+    box(img, 0, 32, 1, 2, 4, lambda f, x, y, w, h: noisy(skin, rnd, 0.05))  # ears
+    box(img, 10, 32, 9, 1, 9, lambda f, x, y, w, h: noisy(bronze, rnd, 0.1) if (x + y) % 3 else (120, 180, 90))  # circlet
+    return img
+
+
+def mireling():
+    skin, spot, pod, eye = (90, 130, 70), (110, 70, 130), (80, 110, 50), (240, 190, 40)
+    img, rnd = biped(7023, skin, pod, shade(skin, 0.85), ((30, 20, 10), shade(skin, 0.9)),
+                     lambda f, x, y, r: spot if (x * 5 + y * 3) % 7 == 0 else None,
+                     lambda f, x, y, r: shade(pod, 0.8) if (x + y) % 3 == 0 else None)
+    box(img, 0, 32, 3, 3, 3, lambda f, x, y, w, h: (20, 14, 6) if f == 'front' and x == 1 and y == 1 else noisy(eye, rnd, 0.06))  # eyes
+    box(img, 12, 32, 9, 10, 1, lambda f, x, y, w, h: noisy(pod, rnd, 0.12) if (x * 3 + y) % 4 else shade(pod, 0.7))  # pod cloak
+    return img
+
+
+def glasswright():
+    skin, linen, gold, eye = (24, 20, 30), (236, 232, 220), (230, 180, 60), (255, 130, 30)
+    img, rnd = biped(7024, skin, linen, linen, (eye, skin),
+                     lambda f, x, y, r: (60, 54, 70) if (x + y * 3) % 11 == 0 else None,
+                     lambda f, x, y, r: gold if y == 0 else None)
+    box(img, 0, 32, 9, 2, 5, lambda f, x, y, w, h: noisy(gold, rnd, 0.08) if (x + y) % 3 else (255, 160, 60))  # collar
+    box(img, 28, 32, 9, 1, 9, lambda f, x, y, w, h: noisy(gold, rnd, 0.08))  # headband
+    return img
+
+
+def coralkin():
+    pink, teal, gold, polyp = (220, 120, 150), (60, 170, 160), (230, 190, 80), (200, 255, 240)
+    tints = (pink, teal, gold)
+    img, rnd = biped(7025, pink, teal, gold, (polyp, polyp),
+                     lambda f, x, y, r: tints[(x + y) % 3] if (x * 3 + y * 5) % 7 == 0 else None,
+                     lambda f, x, y, r: tints[(x + y) % 3] if (x + y) % 5 == 0 else None)
+    box(img, 0, 32, 2, 6, 2, lambda f, x, y, w, h: polyp if y == 0 else noisy(pink, rnd, 0.1))  # head branches
+    box(img, 8, 32, 2, 4, 2, lambda f, x, y, w, h: polyp if y == 0 else noisy(teal, rnd, 0.1))  # shoulder branches
+    return img
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     skins = {'verdani': verdani(), 'kobold': kobold(), 'goblin': goblin(), 'saltdelver': saltdelver(), 'merrow': merrow(),
              'lodekin': lodekin(), 'hearthkin': hearthkin(), 'slagborn': slagborn(), 'duskling': duskling(), 'emberkin': emberkin(),
              'lanternfolk': lanternfolk(), 'gloamfolk': gloamfolk(), 'nixie': nixie(),
-             'rimetroll': rimetroll(), 'drakeling': drakeling(), 'mosskin': mosskin(), 'prismfolk': prismfolk(), 'selkie': selkie()}
+             'rimetroll': rimetroll(), 'drakeling': drakeling(), 'mosskin': mosskin(), 'prismfolk': prismfolk(), 'selkie': selkie(),
+             'thalwen': thalwen(), 'mireling': mireling(), 'glasswright': glasswright(), 'coralkin': coralkin()}
     for name, img in skins.items():
         img.save(os.path.join(OUT, name + '.png'))
     print('wrote', ', '.join(skins), 'to', OUT)

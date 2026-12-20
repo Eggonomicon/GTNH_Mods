@@ -53,8 +53,16 @@ public final class Planet {
     public static final Planet VEGA_B = new Planet("vegab", "Vega B", 84, 40, 66, 0x56454742L);
     public static final Planet TCETI_E = new Planet("tcetie", "T Ceti E", 85, 0, 110, 0x54434554L);
     public static final Planet[] BAND3 = { MAKEMAKE, PLUTO, HAUMEA, ACENTAURI, BARNARDA_E, BARNARDA_F, VEGA_B, TCETI_E };
+    // 2.13.0: Amun-Ra's worlds (band III, rocket tier 9). Seth's sea is at 120, under its ice.
+    public static final Planet NEPER = new Planet("neper", "Neper", 90, 30, 48, 0x4E455045L);
+    public static final Planet MAAHES = new Planet("maahes", "Maahes", 91, 36, 53, 0x4D414148L);
+    public static final Planet ANUBIS = new Planet("anubis", "Anubis", 92, 40, 66, 0x414E5542L);
+    public static final Planet HORUS = new Planet("horus", "Horus", 93, 32, 56, 0x484F5255L);
+    public static final Planet SETH = new Planet("seth", "Seth", 94, 0, 120, 0x53455448L);
+    public static final Planet[] AMUNRA = { NEPER, MAAHES, ANUBIS, HORUS, SETH };
     public static final Planet[] ALL = { MARS, PHOBOS, DEIMOS, CERES, EUROPA, GANYMEDE, CALLISTO, ROSS128B, IO, MERCURY, VENUS, ENCELADUS, TITAN,
-        OBERON, MIRANDA, ROSS128BA, PROTEUS, TRITON, MAKEMAKE, PLUTO, HAUMEA, ACENTAURI, BARNARDA_E, BARNARDA_F, VEGA_B, TCETI_E };
+        OBERON, MIRANDA, ROSS128BA, PROTEUS, TRITON, MAKEMAKE, PLUTO, HAUMEA, ACENTAURI, BARNARDA_E, BARNARDA_F, VEGA_B, TCETI_E,
+        NEPER, MAAHES, ANUBIS, HORUS, SETH };
 
     public final String key, title;
     public final int dim;

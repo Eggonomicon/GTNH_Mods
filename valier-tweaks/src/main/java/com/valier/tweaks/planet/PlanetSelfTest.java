@@ -63,7 +63,8 @@ public final class PlanetSelfTest {
     static boolean picked(Planet p) {
         String only = System.getProperty("valiertweaks.planetsOnly", "");
         return only.isEmpty() || (only.equals("band2") ? java.util.Arrays.asList(Planet.BAND2).contains(p)
-            : only.equals("band3") ? java.util.Arrays.asList(Planet.BAND3).contains(p) : ("," + only + ",").contains("," + p.key + ","));
+            : only.equals("band3") ? java.util.Arrays.asList(Planet.BAND3).contains(p)
+            : only.equals("amunra") ? java.util.Arrays.asList(Planet.AMUNRA).contains(p) : ("," + only + ",").contains("," + p.key + ","));
     }
 
     public void start() {
@@ -93,7 +94,7 @@ public final class PlanetSelfTest {
             if (on && p.active()) {
                 steps.add(() -> map(p));
                 for (PlanetBiome b : p.all) steps.add(() -> biome(p, b));
-                steps.add(() -> village(p));
+                if (p != Planet.ANUBIS) steps.add(() -> village(p)); // 2.13.0: Anubis keeps Amun-Ra's villages
                 if (cacheLife(p) != null) steps.add(() -> cache(p));
                 if (p == Planet.MARS) steps.add(this::dungeon);
                 steps.add(() -> bench(p));
@@ -171,8 +172,10 @@ public final class PlanetSelfTest {
     private void ores(Planet p) {
         long genMs = (System.nanoTime() - genStart) / 1_000_000;
         WorldServer w = world(p.dim);
-        long ores = 0, desh = 0, rock = 0;
+        long ores = 0, desh = 0, rock = 0, snowOnIce = 0;
         Map<String, Long> byName = new TreeMap<>();
+        long[] byY = new long[16], rockY = new long[16], solidY = new long[16]; // 2.13.0: ores by height, 16 blocks a bucket
+        Map<String, Long> host = new TreeMap<>(); // and the blocks next to them
         for (int i = 0; i < 16; i++) for (int a = 0; a < 4; a++) for (int b = 0; b < 4; b++) {
             Chunk c = w.getChunkFromChunkCoords(ORE_PATCHES[i * 2] + a, ORE_PATCHES[i * 2 + 1] + b);
             for (ExtendedBlockStorage s : c.getBlockStorageArray()) {
@@ -180,9 +183,19 @@ public final class PlanetSelfTest {
                 for (int y = 0; y < 16; y++) for (int z = 0; z < 16; z++) for (int x = 0; x < 16; x++) {
                     Block bl = s.getBlockByExtId(x, y, z);
                     if (bl == Blocks.air) continue;
-                    if (bl == p.rock && s.getExtBlockMetadata(x, y, z) == p.rockMeta) rock++;
+                    if (bl.isOpaqueCube()) solidY[s.getYLocation() >> 4]++;
+                    if (bl == Blocks.snow_layer) {
+                        Block under = w.getBlock((c.xPosition << 4) + x, s.getYLocation() + y - 1, (c.zPosition << 4) + z);
+                        if (under == Blocks.ice || under == Blocks.packed_ice) snowOnIce++;
+                    }
+                    if (bl == p.rock && s.getExtBlockMetadata(x, y, z) == p.rockMeta) {
+                        rock++;
+                        rockY[s.getYLocation() >> 4]++;
+                    }
                     else if (isOre(bl)) {
                         ores++;
+                        byY[Math.min(15, s.getYLocation() >> 4)]++;
+                        if (x < 15 && !isOre(s.getBlockByExtId(x + 1, y, z))) host.merge(name(s.getBlockByExtId(x + 1, y, z)), 1L, Long::sum);
                         byName.merge(name(bl), 1L, Long::sum);
                         if (bl instanceof gregtech.common.blocks.GTBlockOre
                             && ((gregtech.common.blocks.GTBlockOre) bl).getMaterial(s.getExtBlockMetadata(x, y, z)) == gregtech.api.enums.Materials.Desh) desh++;
@@ -192,8 +205,11 @@ public final class PlanetSelfTest {
         }
         String k = p.key;
         log("PLANET " + (on ? "NEW " : "OLD ") + p.title + ": ores " + ores + " " + byName + ", Desh ore " + desh + ", rock " + rock + ", 256 chunks made in "
-            + genMs + " ms");
+            + genMs + " ms; ores by 16 y " + java.util.Arrays.toString(byY) + ", rock by 16 y " + java.util.Arrays.toString(rockY)
+            + ", solid by 16 y " + java.util.Arrays.toString(solidY) + ", beside " + host);
         now.setProperty(k + ".ores", String.valueOf(ores));
+        // 2.13.0: a snow layer can't stand on ice; one breaking breaks the next across a sheet (a stack overflow in worldgen)
+        if (on) check(snowOnIce == 0, p.title + ": no snow layers on ice (" + snowOnIce + ")");
         now.setProperty(k + ".desh", String.valueOf(desh));
         now.setProperty(k + ".ms", String.valueOf(genMs));
         if (!on) return;
@@ -250,7 +266,8 @@ public final class PlanetSelfTest {
         List<BiomeGenBase> villages = micdoodle8.mods.galacticraft.core.world.gen.MapGenVillageMoon.villageSpawnBiomes;
         int vb = 0;
         for (PlanetBiome b : p.all) if (villages.contains(b)) vb++;
-        check(vb >= 2, p.title + ": villages may spawn in " + vb + " of its biomes");
+        if (p == Planet.ANUBIS) check(vb == 0, "Anubis: only Amun-Ra's own villages (ours in " + vb + " of its biomes)"); // 2.13.0
+        else check(vb >= 2, p.title + ": villages may spawn in " + vb + " of its biomes");
     }
 
     private final Map<PlanetBiome, int[]> loaded = new HashMap<>();
@@ -338,7 +355,7 @@ public final class PlanetSelfTest {
             + "; up to 4 under an overhang allowed)");
         check(unset == 0 && mismatch == 0, p.title + ": " + b.biomeName + ": every column's biome is stored for clients (" + unset + " unset, "
             + mismatch + " differ)");
-        if (p != Planet.ROSS128B) check((p != Planet.MARS || !b.getSpawnableList(EnumCreatureType.monster).isEmpty()) // GalaxySpace lists them in its generator
+        if (p != Planet.ROSS128B && p != Planet.SETH) check((p != Planet.MARS || !b.getSpawnableList(EnumCreatureType.monster).isEmpty()) // GalaxySpace lists them in its generator
             && gen.getPossibleCreatures(EnumCreatureType.monster, cx << 4, 80, cz << 4) != null
             && !gen.getPossibleCreatures(EnumCreatureType.monster, cx << 4, 80, cz << 4).isEmpty(), p.title + ": " + b.biomeName + ": evolved mobs spawn there");
         // (BartWorks spawns no mobs on Ross 128 b: its generator lists none, and so does Valier's but for the Flare Hound)
@@ -393,7 +410,8 @@ public final class PlanetSelfTest {
             case EMBER_STEPPE: ok = has(n, PlanetBlocks.thornbush); break;
             case DIMROOT: ok = n.getOrDefault(PlanetBlocks.dimrootLog, 0) > 10; break;
             case FLARESCAR: ok = n.getOrDefault(Blocks.hardened_clay, 0) > 100; break;
-            default: ok = BandTwo.looksRight(b, n, top, lo, hi, high) && BandThree.looksRight(b, n, top, lo, hi, high); // 2.11.0, 2.12.0
+            default: ok = BandTwo.looksRight(b, n, top, lo, hi, high) && BandThree.looksRight(b, n, top, lo, hi, high)
+                && BandFour.looksRight(b, n, top, lo, hi, high); // 2.11.0, 2.12.0, 2.13.0
         }
         check(ok, p.title + ": " + b.biomeName + " has its ground and features (" + what + ")");
         if (b.life == PlanetBiome.Life.BLOODGLASS || b.life == PlanetBiome.Life.SPOREHEART) {
@@ -409,7 +427,8 @@ public final class PlanetSelfTest {
         if (b != null && b == BandTwoBlocks.floatingMat) return false; // 2.11.0: Titan's mats float on its methane
         return b == p.rock || b == p.dirt || b == p.turf || surfaceBlock(b) || b == PlanetBlocks.fossilStone || b == PlanetBlocks.bloodglass
             || b == Blocks.stone || b == Blocks.dirt || b == Blocks.grass || b == Blocks.hardened_clay || b == Blocks.snow || b == Blocks.ice
-            || b == Blocks.packed_ice || b == PlanetBlocks.glowSalt || b == PlanetBlocks.flareGlass || BandTwo.groundBlock(b) || BandThree.groundBlock(b);
+            || b == Blocks.packed_ice || b == PlanetBlocks.glowSalt || b == PlanetBlocks.flareGlass || BandTwo.groundBlock(b) || BandThree.groundBlock(b)
+            || BandFour.groundBlock(b);
     }
 
     /** What may only lie in the top 4 blocks (the rock rule): turf, soils, sand, banded clay, frost and volcanic crust. */
@@ -533,7 +552,7 @@ public final class PlanetSelfTest {
 
     private void cacheCheck(Planet p) {
         WorldServer w = world(p.dim);
-        int x = cacheAt[0], z = cacheAt[1], chests = 0, items = 0, spawners = 0, stones = 0;
+        int x = cacheAt[0], z = cacheAt[1], chests = 0, items = 0, spawners = 0, stones = 0, lootChests = 0;
         StringBuilder loot = new StringBuilder();
         for (int dx = -9; dx <= 9; dx++) for (int dz = -9; dz <= 9; dz++) for (int y = 2; y < 250; y++) {
             Block b = w.getBlock(x + dx, y, z + dz);
@@ -541,17 +560,20 @@ public final class PlanetSelfTest {
             if (b == PlanetBlocks.glyphMonolith) stones++;
             if (b != Blocks.chest) continue;
             chests++;
+            if (LootChests.on()) lootChests += LootChests.isLoot(w, x + dx, y, z + dz) ? 1 : 0;
+            if (LootChests.on() && items == 0) items = LootChests.stacks(w, x + dx, y, z + dz) > 0 ? -1 : 0; // already locked away
             TileEntity te = w.getTileEntity(x + dx, y, z + dz);
             if (te instanceof TileEntityChest) for (int s = 0; s < ((TileEntityChest) te).getSizeInventory(); s++) {
                 net.minecraft.item.ItemStack st = ((TileEntityChest) te).getStackInSlot(s);
                 if (st == null) continue;
-                items++;
+                items = Math.max(items, 0) + 1;
                 loot.append(st.stackSize).append(' ').append(st.getDisplayName()).append(", ");
             }
         }
         log("planets: " + p.title + " cache at " + x + "," + z + ": chests " + chests + ", spawners " + spawners + ", monoliths " + stones + ", loot: " + loot);
-        check(chests == 1 && items > 0 && spawners == 1, p.title + ": the rare biome's patch has one guarded cache, filled (" + chests + " chests, "
+        check(chests == 1 && items != 0 && spawners == 1, p.title + ": the rare biome's patch has one guarded cache, filled (" + chests + " chests, "
             + items + " stacks, " + spawners + " spawners)");
+        if (LootChests.on()) check(lootChests == chests && chests > 0, p.title + ": the cache is a per-player Valier Loot chest (" + lootChests + " of " + chests + ")");
         if (p == Planet.DEIMOS) check(stones >= 14, "Deimos: a ring of glyph monoliths stands round the cache (" + stones + " blocks)");
     }
 
@@ -565,7 +587,8 @@ public final class PlanetSelfTest {
         if (p == Planet.CALLISTO) return PlanetBiome.Life.ELDER_CAIRNS;
         if (p == Planet.ROSS128B) return PlanetBiome.Life.STARWELL;
         PlanetBiome.Life l = BandTwo.cacheLife(p); // 2.11.0
-        return l != null ? l : BandThree.cacheLife(p); // 2.12.0
+        if (l == null) l = BandThree.cacheLife(p); // 2.12.0
+        return l != null ? l : BandFour.cacheLife(p); // 2.13.0
     }
 
     static PlanetTerrain terrainOf(IChunkProvider gen) {
@@ -727,6 +750,9 @@ public final class PlanetSelfTest {
         } else if (java.util.Arrays.asList(Planet.BAND3).contains(p)) { // 2.12.0
             own = BandThree.ownGenerator(p, w, sd);
             neu = BandThree.ourGenerator(p, w, sd);
+        } else if (java.util.Arrays.asList(Planet.AMUNRA).contains(p)) { // 2.13.0
+            own = BandFour.ownGenerator(p, w, sd);
+            neu = BandFour.ourGenerator(p, w, sd);
         } else {
             own = new bwcrossmod.galacticraft.planets.ross128b.ChunkProviderRoss128b(w, sd, true);
             neu = new PlanetRoss.Provider(w, sd, true);
@@ -736,6 +762,7 @@ public final class PlanetSelfTest {
             : p == Planet.ROSS128B ? new WorldChunkManager(w)
                 : p == Planet.ROSS128BA ? new micdoodle8.mods.galacticraft.core.world.gen.WorldChunkManagerMoon()
                 : p == Planet.PLUTO ? new galaxyspace.SolarSystem.planets.pluto.dimension.WorldChunkManagerPluto(w)
+                : java.util.Arrays.asList(Planet.AMUNRA).contains(p) ? new de.katzenpapst.amunra.world.AmunraWorldChunkManager()
                 : new galaxyspace.core.dimension.WorldChunkManagerSpaceGS();
         try {
             for (int round = 0; round < 2; round++) for (int g = 0; g < 2; g++) {

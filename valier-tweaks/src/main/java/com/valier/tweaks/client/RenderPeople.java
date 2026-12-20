@@ -54,6 +54,11 @@ public class RenderPeople extends RenderLiving {
         RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityMosskin.class, new RenderPeople(new Mosskin(), "mosskin", 1.15F));
         RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityPrismfolk.class, new RenderPeople(new Prismfolk(), "prismfolk", 1.1F));
         RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntitySelkie.class, new RenderPeople(new Selkie(), "selkie", 0.98F));
+        // 2.13.0: Amun-Ra
+        RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityThalwen.class, new RenderPeople(new Thalwen(), "thalwen", 1.08F));
+        RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityMireling.class, new RenderPeople(new Mireling(), "mireling", 0.7F));
+        RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityGlasswright.class, new RenderPeople(new Glasswright(), "glasswright", 1.1F));
+        RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityCoralkin.class, new RenderPeople(new Coralkin(), "coralkin", 1.0F));
     }
 
     @Override
@@ -266,6 +271,50 @@ public class RenderPeople extends RenderLiving {
         Selkie() {
             part(this, bipedBody, 0, 32, -4.5F, 0F, 2F, 9, 14, 1); // cloak
             part(this, bipedHead, 20, 32, -4.5F, -9F, 1F, 9, 4, 4); // hood
+        }
+    }
+
+    /** 2.13.0: long pointed ears and a leaf-patterned bronze circlet. */
+    static final class Thalwen extends People {
+
+        Thalwen() {
+            ModelRenderer l = part(this, bipedHead, 0, 32, -5F, -6F, -1F, 1, 2, 4);
+            l.rotateAngleY = 0.4F;
+            ModelRenderer r = part(this, bipedHead, 0, 32, 4F, -6F, -1F, 1, 2, 4);
+            r.rotateAngleY = -0.4F;
+            part(this, bipedHead, 10, 32, -4.5F, -8.5F, -4.5F, 9, 1, 9); // circlet
+        }
+    }
+
+    /** Big gold eyes on top of the head and a pod cloak. */
+    static final class Mireling extends People {
+
+        Mireling() {
+            part(this, bipedHead, 0, 32, -4F, -10F, -3F, 3, 3, 3);
+            part(this, bipedHead, 0, 32, 1F, -10F, -3F, 3, 3, 3);
+            part(this, bipedBody, 12, 32, -4.5F, 0F, 2F, 9, 10, 1); // pod cloak
+        }
+    }
+
+    /** A gold-glass collar and headband. */
+    static final class Glasswright extends People {
+
+        Glasswright() {
+            part(this, bipedBody, 0, 32, -4.5F, -0.5F, -2.5F, 9, 2, 5); // collar
+            part(this, bipedHead, 28, 32, -4.5F, -6F, -4.5F, 9, 1, 9); // headband
+        }
+    }
+
+    /** Coral branches from the head and shoulders. */
+    static final class Coralkin extends People {
+
+        Coralkin() {
+            ModelRenderer a = part(this, bipedHead, 0, 32, -3F, -13F, -1F, 2, 6, 2);
+            a.rotateAngleZ = -0.3F;
+            ModelRenderer b = part(this, bipedHead, 0, 32, 1F, -13F, -1F, 2, 6, 2);
+            b.rotateAngleZ = 0.3F;
+            part(this, bipedRightArm, 8, 32, -3F, -5F, -1F, 2, 4, 2);
+            part(this, bipedLeftArm, 8, 32, 1F, -5F, -1F, 2, 4, 2);
         }
     }
 

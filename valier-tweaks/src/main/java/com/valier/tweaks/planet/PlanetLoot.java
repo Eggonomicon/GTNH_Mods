@@ -59,6 +59,10 @@ public final class PlanetLoot {
         lines.addAll(java.util.Arrays.asList(TweaksConfig.band2BossLoot));
         lines.addAll(java.util.Arrays.asList(TweaksConfig.band3Loot)); // 2.12.0
         lines.addAll(java.util.Arrays.asList(TweaksConfig.band3BossLoot));
+        if (cpw.mods.fml.common.Loader.isModLoaded("GalacticraftAmunRa")) { // 2.13.0
+            lines.addAll(java.util.Arrays.asList(TweaksConfig.amunraLoot));
+            lines.addAll(java.util.Arrays.asList(TweaksConfig.amunraBossLoot));
+        }
         for (String line : lines) {
             String[] p = line.trim().split("\\|");
             if (p.length < 5) continue;
@@ -125,6 +129,7 @@ public final class PlanetLoot {
             s.stackSize = pick.min + r.nextInt(pick.max - pick.min + 1);
             chest.setInventorySlotContents(r.nextInt(chest.getSizeInventory()), s);
         }
+        LootChests.register(chest); // 2.13.0: a per-player Valier Loot chest
     }
 
     /** 2.10.0: rolls a table into stacks (bosses' drops). */

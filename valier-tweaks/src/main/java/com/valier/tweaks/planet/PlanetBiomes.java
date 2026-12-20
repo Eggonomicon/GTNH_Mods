@@ -69,6 +69,12 @@ public final class PlanetBiomes {
             Planet.BAND3[i].enabled = TweaksConfig.band3Biomes[i];
             if (gc && gs || dev) BandThree.make(Planet.BAND3[i], dev ? devIds(TweaksConfig.BAND3_COUNTS[i]) : TweaksConfig.band3BiomeIds[i]);
         }
+        // 2.13.0: Amun-Ra's worlds
+        boolean ar = Loader.isModLoaded("GalacticraftAmunRa");
+        for (int i = 0; i < Planet.AMUNRA.length; i++) {
+            Planet.AMUNRA[i].enabled = TweaksConfig.amunraBiomes[i];
+            if (gc && ar || dev) BandFour.make(Planet.AMUNRA[i], dev ? devIds(TweaksConfig.AMUNRA_COUNTS[i]) : TweaksConfig.amunraBiomeIds[i]);
+        }
         if (gc) Gc.link(gs);
         for (Planet p : Planet.ALL) if (p.made) ValierTweaks.LOG.info(p.title + " biomes made (" + p.all.length + "); new " + p.title
             + " terrain " + (p.enabled ? "on" : "off (" + p.key + "Biomes=false)"));
@@ -414,6 +420,9 @@ public final class PlanetBiomes {
             if (gs) {
                 BandTwo.link(villages); // 2.11.0
                 BandThree.link(villages); // 2.12.0
+            }
+            if (Loader.isModLoaded("GalacticraftAmunRa")) BandFour.link(villages); // 2.13.0
+            if (gs) {
                 PlanetBosses.link(); // band II's roaming bosses, after its worlds' spawn lists are copied
             }
             micdoodle8.mods.galacticraft.core.world.gen.MapGenVillageMoon.villageSpawnBiomes = villages;

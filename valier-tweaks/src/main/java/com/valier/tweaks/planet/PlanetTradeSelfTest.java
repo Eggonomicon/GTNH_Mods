@@ -20,6 +20,7 @@ import java.util.UUID;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.IMerchant;
 import net.minecraft.item.Item;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.IRecipe;
@@ -51,9 +52,9 @@ public final class PlanetTradeSelfTest {
 
     public void run() {
         List<AlienTrades.Entry> pool = AlienTrades.pool();
-        Map<Integer, int[]> per = new HashMap<>(); // by world bit (2.12.0: 28 worlds)
-        for (int w = 0; w < 28; w++) per.put(1 << w, new int[4]);
-        for (AlienTrades.Entry e : pool) for (int w = 0; w < 28; w++) if ((e.worlds & 1 << w) != 0) per.get(1 << w)[e.kind]++;
+        Map<Integer, int[]> per = new HashMap<>(); // by world bit (2.13.0: 32 worlds)
+        for (int w = 0; w < 32; w++) per.put(1 << w, new int[4]);
+        for (AlienTrades.Entry e : pool) for (int w = 0; w < 32; w++) if ((e.worlds & 1 << w) != 0) per.get(1 << w)[e.kind]++;
         log("planettrades: pool " + pool.size() + "; Mars " + java.util.Arrays.toString(per.get(AlienTrades.MARS)) + ", Phobos "
             + java.util.Arrays.toString(per.get(AlienTrades.PHOBOS)) + ", Deimos " + java.util.Arrays.toString(per.get(AlienTrades.DEIMOS))
             + " (outfitter, prospector, gardener, mystic); left out: " + AlienTrades.MISSING);
@@ -96,6 +97,18 @@ public final class PlanetTradeSelfTest {
                 + "'s pools resolve: outfitter, prospector and gardener" + (mystic ? ", and at least 15 mystic" : ", no mystic"));
         }
         log("planettrades: band III pools " + sb3);
+        // 2.13.0: Amun-Ra (Mystics: the Thalwen and the Coralkin; Anubis keeps Amun-Ra's villagers)
+        StringBuilder sb4 = new StringBuilder();
+        int[] bits4 = { AlienTrades.NEPER, AlienTrades.MAAHES, AlienTrades.HORUS, AlienTrades.SETH };
+        Planet[] w4 = { Planet.NEPER, Planet.MAAHES, Planet.HORUS, Planet.SETH };
+        for (int i = 0; i < 4; i++) {
+            int[] k = per.get(bits4[i]);
+            boolean mystic = i == 0 || i == 3;
+            sb4.append(w4[i].title).append(' ').append(java.util.Arrays.toString(k)).append("; ");
+            check(k[0] >= 5 && k[1] >= 5 && k[2] >= 4 && (mystic ? k[3] >= 15 : k[3] == 0), w4[i].title
+                + "'s pools resolve: outfitter, prospector and gardener" + (mystic ? ", and at least 15 mystic" : ", no mystic"));
+        }
+        log("planettrades: Amun-Ra pools " + sb4);
         check(AlienTrades.MISSING.isEmpty(), "every trade line names something in this pack (" + AlienTrades.MISSING.size() + " left out)");
         people(29, EntityVerdani.class, "Verdani", AlienTrades.MARS);
         people(38, EntityKobold.class, "Kobold", AlienTrades.PHOBOS);
@@ -124,8 +137,16 @@ public final class PlanetTradeSelfTest {
         people(82, EntityMosskin.class, "Mosskin", AlienTrades.BARNARDA_F);
         people(84, EntityPrismfolk.class, "Prismfolk", AlienTrades.VEGA_B);
         people(85, EntitySelkie.class, "Selkie", AlienTrades.TCETI_E);
+        people(90, EntityThalwen.class, "Thalwen", AlienTrades.NEPER); // 2.13.0: Amun-Ra
+        people(91, EntityMireling.class, "Mireling", AlienTrades.MAAHES);
+        people(93, EntityGlasswright.class, "Glasswright", AlienTrades.HORUS);
+        people(94, EntityCoralkin.class, "Coralkin", AlienTrades.SETH);
+        prices(pool);
+        bags(pool);
+        bagRecipes();
         loot();
         tiers(pool);
+        if (cpw.mods.fml.common.Loader.isModLoaded("GalacticraftAmunRa")) anubis(); // 2.13.0
         if (!AlienTrades.MISSING.isEmpty() || !PlanetLoot.MISSING.isEmpty()) dump();
         SelfTest.summary();
     }
@@ -168,6 +189,7 @@ public final class PlanetTradeSelfTest {
             + " opens its trades (" + openedTitle + ")");
         int[] kinds = new int[4];
         boolean fromPool = true, compressed = false;
+        int elites = 0, eliteTop = 0, normalTop = 0, bagsSeen = 0;
         for (int i = 0; i < 600; i++) { // 600, so a 3:2 leaning shows past chance
             Entity u;
             try {
@@ -178,15 +200,27 @@ public final class PlanetTradeSelfTest {
             u.setPosition(x + 0.5, y, z + 0.5);
             int k = AlienTrades.kind(u);
             kinds[k]++;
+            boolean elite = AlienTrades.elite(u), top = false;
+            if (elite) elites++;
             for (Object o : AlienTrades.offers(u)) {
                 MerchantRecipe r = (MerchantRecipe) o;
                 boolean in = false;
-                for (AlienTrades.Entry e : AlienTrades.pool()) in |= e.kind == k && (e.worlds & worldBit) != 0 && ItemStack.areItemStacksEqual(e.sell, r.getItemToSell());
+                for (AlienTrades.Entry e : AlienTrades.pool()) if (e.kind == k && (e.worlds & worldBit) != 0 && ItemStack.areItemStacksEqual(e.sell, r.getItemToSell())) {
+                    in = true;
+                    top |= e.elite;
+                    if (e.bag) bagsSeen++;
+                }
                 fromPool &= in;
                 compressed |= r.getItemToBuy().getItemDamage() == 1 && r.getItemToBuy().getUnlocalizedName().toLowerCase().contains("meteor");
             }
+            if (top && elite) eliteTop++;
+            if (top && !elite) normalTop++;
         }
-        log("planettrades: 600 " + name + ": " + java.util.Arrays.toString(kinds) + " (outfitter, prospector, gardener, mystic)");
+        log("planettrades: 600 " + name + ": " + java.util.Arrays.toString(kinds) + " (outfitter, prospector, gardener, mystic), elites " + elites
+            + " (" + eliteTop + " with a top-end trade), bags offered " + bagsSeen);
+        check(elites >= 30 && elites <= 160 && eliteTop * 10 >= elites * 9 && normalTop == 0 && bagsSeen > 0, name + "s: about 1 in 7 is an elite, "
+            + "elites sell the top end and the others never do; loot bags are on offer (" + elites + " elites, " + eliteTop + " with top-end trades, "
+            + normalTop + " others with them, " + bagsSeen + " bags)");
         check(fromPool, "each " + name + " sells only from its world's pool for its kind");
         if (worldBit == AlienTrades.MARS) check(kinds[3] == 0 && kinds[0] > 0 && kinds[1] > 0 && kinds[2] > 0, "Verdani are outfitters, prospectors and gardeners, never mystics");
         if (worldBit == AlienTrades.PHOBOS) check(kinds[1] > kinds[0] && kinds[1] > kinds[2] && kinds[1] > kinds[3] && kinds[3] > 0,
@@ -206,7 +240,8 @@ public final class PlanetTradeSelfTest {
     private void loot() {
         Planet[] for_ = { null, Planet.PHOBOS, Planet.DEIMOS, Planet.CERES, Planet.EUROPA, Planet.GANYMEDE, Planet.CALLISTO, Planet.ROSS128B, Planet.IO,
             Planet.MERCURY, Planet.VENUS, Planet.ENCELADUS, Planet.TITAN, Planet.OBERON, Planet.MIRANDA, Planet.ROSS128BA, Planet.PROTEUS, Planet.TRITON,
-            Planet.MAKEMAKE, Planet.PLUTO, Planet.HAUMEA, Planet.ACENTAURI, Planet.BARNARDA_E, Planet.BARNARDA_F, Planet.VEGA_B, Planet.TCETI_E };
+            Planet.MAKEMAKE, Planet.PLUTO, Planet.HAUMEA, Planet.ACENTAURI, Planet.BARNARDA_E, Planet.BARNARDA_F, Planet.VEGA_B, Planet.TCETI_E,
+            Planet.NEPER, Planet.MAAHES, Planet.ANUBIS, Planet.HORUS, Planet.SETH };
         String[] table = new String[for_.length];
         java.util.Arrays.fill(table, PlanetLoot.CACHE);
         table[0] = PlanetLoot.RUINS;
@@ -252,14 +287,114 @@ public final class PlanetTradeSelfTest {
         "valiertweaks:crown_crystal", "valiertweaks:veil_ice", "valiertweaks:red_glass", "valiertweaks:gel_block", "valiertweaks:glassheart_crystal",
         // 2.12.0: band III's
         "valiertweaks:ruby_ice", "valiertweaks:heartglass", "valiertweaks:prism_crystal", "valiertweaks:sunwell_glass", "valiertweaks:spiral_plant",
-        "valiertweaks:radiant_crystal", "valiertweaks:lightfall_glass", "valiertweaks:coral_stone" };
+        "valiertweaks:radiant_crystal", "valiertweaks:lightfall_glass", "valiertweaks:coral_stone",
+        // 2.13.0: Amun-Ra's
+        "valiertweaks:starseed", "valiertweaks:glowpod", "valiertweaks:cold_light", "valiertweaks:ember_glass", "valiertweaks:lantern_jelly" };
     static final int EV = 2048;
 
     private final Map<Item, List<Object[]>> makes = new HashMap<>();
 
+    /** 2.13.0: every trade costs tradePricePercent (50) of its line's price, rounded up, at least 1. */
+    private void prices(List<AlienTrades.Entry> pool) {
+        int n = 0, bad = 0;
+        String eg = "";
+        for (AlienTrades.Entry e : pool) {
+            if (e.bag) continue;
+            n++;
+            int want = Math.min(128, Math.max(1, (e.base * com.valier.tweaks.TweaksConfig.tradePricePercent + 99) / 100));
+            if (e.price != want) bad++;
+            if (eg.isEmpty() && e.base >= 3) eg = e.spec + " " + e.base + " -> " + e.price;
+        }
+        check(com.valier.tweaks.TweaksConfig.tradePricePercent == 50 && n > 0 && bad == 0, "every planet and moon trade costs half its line's price, "
+            + "rounded up (" + n + " trades, " + bad + " off; e.g. " + eg + ")");
+    }
+
+    /** 2.13.0: each world's kinds sell the tier bags of its GregTech range: the low end's to everyone, the top end's to elites. */
+    private void bags(List<AlienTrades.Entry> pool) {
+        if (!cpw.mods.fml.common.Loader.isModLoaded("enhancedlootbags")) {
+            check(false, "Enhanced Loot Bags is loaded (for the loot bag trades)");
+            return;
+        }
+        int worlds = 0;
+        List<String> bad = new ArrayList<>();
+        for (int w : AlienTrades.WORLD_OF) {
+            int[] r = AlienTrades.range(w);
+            for (int k = 0; k < 4; k++) {
+                boolean sold = false, low = false, high = false, other = false;
+                for (AlienTrades.Entry e : pool) {
+                    if (e.kind != k || (e.worlds & w) == 0) continue;
+                    if (!e.bag) sold = true;
+                    else if (e.sell.getItemDamage() == AlienTrades.bagMeta(r[0]) && !e.elite) low = true;
+                    else if (e.sell.getItemDamage() == AlienTrades.bagMeta(r[1]) && e.elite) high = true;
+                    else other = true;
+                }
+                if (sold && (!low || !high || other)) bad.add(Integer.toBinaryString(w).length() - 1 + "/" + AlienTrades.KINDS[k]);
+            }
+            worlds++;
+        }
+        int[] mars = AlienTrades.range(AlienTrades.MARS), moon = AlienTrades.range(AlienTrades.MOON), neper = AlienTrades.range(AlienTrades.NEPER);
+        log("planettrades: loot bag ranges: Moon " + AlienTrades.TIER_NAMES[moon[0]] + "-" + AlienTrades.TIER_NAMES[moon[1]] + ", Mars "
+            + AlienTrades.TIER_NAMES[mars[0]] + "-" + AlienTrades.TIER_NAMES[mars[1]] + ", Neper " + AlienTrades.TIER_NAMES[neper[0]] + "-"
+            + AlienTrades.TIER_NAMES[neper[1]]);
+        check(bad.isEmpty() && worlds == 32, "on all " + worlds + " worlds every kind sells its range's loot bags: the low end's to all, the top end's "
+            + "to elites, nothing else (" + bad + ")");
+        check(mars[0] == 4 && mars[1] == 5 && moon[0] == 3 && moon[1] == 4 && neper[1] == 9, "Mars' bags are EV-IV, the Moon's HV-EV, Amun-Ra's up to UHV");
+    }
+
+    /** 2.13.0: every loot bag upgrades with only itself and a Fortune III book, to the same enchanted bag as before. */
+    private void bagRecipes() {
+        if (!com.valier.tweaks.TweaksConfig.lootBagFortuneOnly || com.valier.tweaks.LootBagRecipes.bag() == null) return;
+        java.util.Set<Integer> ids = com.valier.tweaks.LootBagRecipes.REMOVED;
+        check(ids.size() >= 15 && ids.containsAll(java.util.Arrays.asList(4, 5, 6, 7, 8)), "the core mod's enchanted loot bag recipes are found and "
+            + "taken out (" + ids.size() + " bags: " + ids + ")");
+        int recipes = 0, two = 0;
+        for (Object o : net.minecraft.item.crafting.CraftingManager.getInstance()
+            .getRecipeList()) {
+            net.minecraft.item.crafting.IRecipe r = (net.minecraft.item.crafting.IRecipe) o;
+            if (!com.valier.tweaks.LootBagRecipes.enchantedBag(r.getRecipeOutput())) continue;
+            recipes++;
+            if (r.getRecipeSize() == 2) two++;
+        }
+        check(recipes == ids.size() && two == recipes, "each bag has one upgrade recipe left, of two items (" + recipes + " recipes, " + two
+            + " of two items)");
+        net.minecraft.world.World w = DimensionManager.getWorld(0);
+        List<String> bad = new ArrayList<>();
+        int crafted = 0, assembled = 0;
+        for (ItemStack want : com.valier.tweaks.LootBagRecipes.MADE) {
+            ItemStack bag = new ItemStack(want.getItem(), 1, want.getItemDamage());
+            ItemStack got = craft(w, bag, com.valier.tweaks.LootBagRecipes.fortuneBook());
+            ItemStack plain = craft(w, bag, Items.enchanted_book.getEnchantedItemStack(new net.minecraft.enchantment.EnchantmentData(
+                net.minecraft.enchantment.Enchantment.efficiency, 3)));
+            if (got != null && ItemStack.areItemStacksEqual(got, want) && plain == null) crafted++;
+            else bad.add(want.getItemDamage() + (got == null ? " no match" : plain != null ? " any book works" : " differs: " + got.getTagCompound()));
+            for (gregtech.api.util.GTRecipe r : gregtech.api.recipe.RecipeMaps.assemblerRecipes.getAllRecipes())
+                if (r.mOutputs.length == 1 && ItemStack.areItemStacksEqual(r.mOutputs[0], want) && r.mInputs.length == 2 && r.mEUt <= 30) {
+                    assembled++;
+                    break;
+                }
+        }
+        check(bad.isEmpty() && crafted == ids.size(), "bag + Fortune III crafts each bag's enchanted bag, the same as before; other books don't ("
+            + crafted + " ok; " + bad + ")");
+        check(assembled == ids.size(), "each enchanted bag also has an LV assembler recipe of the bag and the book (" + assembled + ")");
+    }
+
+    private static ItemStack craft(net.minecraft.world.World w, ItemStack a, ItemStack b) {
+        net.minecraft.inventory.InventoryCrafting inv = new net.minecraft.inventory.InventoryCrafting(new net.minecraft.inventory.Container() {
+
+            @Override
+            public boolean canInteractWith(net.minecraft.entity.player.EntityPlayer p) {
+                return true;
+            }
+        }, 3, 3);
+        inv.setInventorySlotContents(0, a.copy());
+        inv.setInventorySlotContents(4, b.copy());
+        return net.minecraft.item.crafting.CraftingManager.getInstance()
+            .findMatchingRecipe(inv, w);
+    }
+
     private void tiers(List<AlienTrades.Entry> pool) {
         List<String[]> items = new ArrayList<>();
-        for (AlienTrades.Entry e : pool) if (e.kind == 3) items.add(new String[] { e.spec, "trade" });
+        for (AlienTrades.Entry e : pool) if (e.kind == 3 && !e.bag) items.add(new String[] { e.spec, "trade" });
         for (PlanetLoot.Entry e : PlanetLoot.entries()) if (e.table.startsWith(PlanetLoot.CACHE)) items.add(new String[] { e.spec, e.table });
         index();
         int pass = 0;
@@ -273,6 +408,35 @@ public final class PlanetTradeSelfTest {
             else fails.add(it[0] + " " + why);
         }
         check(fails.isEmpty() && pass > 0, "every Mystic trade and cache item keeps the magic tier rule (" + pass + " ok; " + fails + ")");
+    }
+
+    /**
+     * 2.13.0: Anubis keeps Amun-Ra's villagers. Their robot villagers' trades (every profession) are checked against the tier rule and any that
+     * break it are logged for the user, not changed; Amun-Ra's own villagers don't trade.
+     */
+    private void anubis() {
+        List<String> flagged = new ArrayList<>();
+        int n = 0;
+        for (int i = 0; i < 64; i++) {
+            de.katzenpapst.amunra.mob.RobotVillagerProfession pr;
+            try {
+                pr = de.katzenpapst.amunra.mob.RobotVillagerProfession.getProfession(i);
+            } catch (RuntimeException e) {
+                break;
+            }
+            if (pr == null) break;
+            for (Object o : pr.getRecipeList()) {
+                ItemStack out = ((net.minecraft.village.MerchantRecipe) o).getItemToSell();
+                if (out == null) continue;
+                n++;
+                String spec = Item.itemRegistry.getNameForObject(out.getItem()) + ":" + out.getItemDamage();
+                String why = rule(spec, out);
+                log("planettrades: anubis " + pr.getName() + " sells " + out.stackSize + " " + spec + " (" + safeName(out) + "): " + why);
+                if (!why.startsWith("ok") && !why.startsWith("NO RECIPE")) flagged.add(pr.getName() + ": " + safeName(out) + " " + why);
+            }
+        }
+        log("planettrades: anubis robot villager trades " + n + "; FLAGGED for the user: " + flagged);
+        check(n > 0, "Anubis: Amun-Ra's robot villagers' trades were read (" + n + "; " + flagged.size() + " flagged)");
     }
 
     private String rule(String spec, ItemStack s) {

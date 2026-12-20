@@ -379,4 +379,44 @@ public class PlanetBiomeMap extends WorldChunkManager {
             super(world, Planet.TCETI_E);
         }
     }
+
+    /** 2.13.0 */
+    public static final class Neper extends PlanetBiomeMap {
+
+        public Neper(World world) {
+            super(world, Planet.NEPER);
+        }
+    }
+
+    /** 2.13.0 */
+    public static final class Maahes extends PlanetBiomeMap {
+
+        public Maahes(World world) {
+            super(world, Planet.MAAHES);
+        }
+    }
+
+    /** 2.13.0 */
+    public static final class Anubis extends PlanetBiomeMap {
+
+        public Anubis(World world) {
+            super(world, Planet.ANUBIS);
+        }
+    }
+
+    /** 2.13.0 */
+    public static final class Horus extends PlanetBiomeMap {
+
+        public Horus(World world) {
+            super(world, Planet.HORUS);
+        }
+    }
+
+    /** 2.13.0 */
+    public static final class Seth extends PlanetBiomeMap {
+
+        public Seth(World world) {
+            super(world, Planet.SETH);
+        }
+    }
 }

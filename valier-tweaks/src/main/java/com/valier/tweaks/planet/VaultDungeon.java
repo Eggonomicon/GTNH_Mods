@@ -36,7 +36,9 @@ public class VaultDungeon extends MapGenDungeon {
         // 2.11.0: band II's (Io, Enceladus and Proteus keep GalaxySpace's dungeons)
         "mercury", "venus", "titan", "oberon", "miranda", "ross128ba", "triton",
         // 2.12.0: band III's (Pluto keeps GalaxySpace's dungeon)
-        "makemake", "haumea", "acentauri", "barnardae", "barnardaf", "vegab", "tcetie" };
+        "makemake", "haumea", "acentauri", "barnardae", "barnardaf", "vegab", "tcetie",
+        // 2.13.0: Amun-Ra's (Horus keeps its pyramids)
+        "neper", "maahes", "anubis", "seth" };
     final int index, y;
 
     public VaultDungeon(int index, int y) {
@@ -53,7 +55,7 @@ public class VaultDungeon extends MapGenDungeon {
     /** 2.11.0: the dungeon of a world, or null if it has none of ours. */
     public static VaultDungeon of(String world) {
         for (int i = 0; i < WORLDS.length; i++) if (WORLDS[i].equals(world) && !world.equals("asteroids"))
-            return new VaultDungeon(i, world.equals("titan") || world.equals("tcetie") ? 10 : 25); // Titan's and T Ceti E's seas lie low: their vaults go deeper
+            return new VaultDungeon(i, world.equals("titan") || world.equals("tcetie") || world.equals("seth") ? 10 : 25); // Titan's, T Ceti E's and Seth's seas lie low: their vaults go deeper
         return null;
     }
 

@@ -83,6 +83,10 @@ public final class TweaksConfig {
     public static int moonBiomeSize = 7;
     // 2.9.0: Mars, Phobos and Deimos
     public static boolean marsBiomes = false, phobosBiomes = false, deimosBiomes = false, planetTradesOn = true;
+    /** 2.13.0: every planet and moon trade costs this percent of its line's price; elites; Enhanced Loot Bags' tier bags. */
+    public static int tradePricePercent = 50, eliteVillagerChance = 15;
+    public static boolean lootBagTrades = true, lootBagFortuneOnly = true;
+    public static String[] lootBagPrices = { "1|12|ingot|4|compressed", "2|12|steel|3|steelblock", "3|12|steel|3|steelblock" };
     public static int[] marsBiomeIds = { 2900, 2901, 2902, 2903, 2904, 2905, 2906, 2907, 2908, 2909, 2910, 2911, 2912, 2913 };
     public static int[] phobosBiomeIds = { 2920, 2921, 2922, 2923, 2924, 2925 };
     public static int[] deimosBiomeIds = { 2930, 2931, 2932, 2933, 2934, 2935 };
@@ -116,6 +120,20 @@ public final class TweaksConfig {
             for (int k = 0; k < BAND3_COUNTS[i]; k++) band3BiomeIds[i][k] = 3100 + i * 10 + k;
         }
     }
+    // 2.13.0: Amun-Ra's worlds, in Planet.AMUNRA's order
+    public static final String[] AMUNRA_KEYS = { "neper", "maahes", "anubis", "horus", "seth" };
+    public static final int[] AMUNRA_COUNTS = { 10, 9, 8, 8, 9 };
+    public static boolean[] amunraBiomes = new boolean[5];
+    public static int[][] amunraBiomeIds = new int[5][];
+    static {
+        for (int i = 0; i < 5; i++) {
+            amunraBiomeIds[i] = new int[AMUNRA_COUNTS[i]];
+            for (int k = 0; k < AMUNRA_COUNTS[i]; k++) amunraBiomeIds[i][k] = 3200 + i * 10 + k;
+        }
+    }
+    public static String[] amunraTrades = com.valier.tweaks.planet.BandFourDefaults.LINES;
+    public static String[] amunraLoot = com.valier.tweaks.planet.BandFourDefaults.LOOT;
+    public static String[] amunraBossLoot = com.valier.tweaks.planet.BandFourDefaults.BOSS_LOOT;
     public static String[] band2Trades = com.valier.tweaks.planet.BandTwoDefaults.LINES;
     public static String[] band2Loot = com.valier.tweaks.planet.BandTwoDefaults.LOOT;
     public static String[] band2BossLoot = com.valier.tweaks.planet.BandTwoDefaults.BOSS_LOOT;
@@ -455,6 +473,18 @@ public final class TweaksConfig {
         deimosBiomeIds = c.get(cat, "deimosBiomeIds", deimosBiomeIds, "Deimos' six biome IDs.").getIntList();
         planetBiomeSize = c.getInt("planetBiomeSize", cat, 7, 4, 10, "Biome size on all three: each first cell is 4 x 2^size blocks across (7: 512).");
         planetTradesOn = c.getBoolean("planetTradesOn", cat, true, "Mars', Phobos' and Deimos' peoples trade (needs moonTradesOn too).");
+        tradePricePercent = c.getInt("tradePricePercent", cat, 50, 1, 1000, "2.13.0: every planet and moon trade (the Moon's too) costs this percent of "
+            + "its line's price, rounded up, at least 1.");
+        eliteVillagerChance = c.getInt("eliteVillagerChance", cat, 15, 0, 100, "2.13.0: percent of planet and moon villagers that are elites. Elites "
+            + "also sell the top end of their world's range: trades in the dear currency (compressed meteoric iron, meteoric steel blocks"
+            + "), lines ending in |elite, and the top end's loot bag. The others sell the rest.");
+        lootBagTrades = c.getBoolean("lootBagTrades", cat, true, "2.13.0: villagers on every planet and moon sell Enhanced Loot Bags' tier bags for "
+            + "their world's GregTech range (rocket tier 1 HV-EV, 2 EV-IV, 3-4 IV-LuV, 5-6 LuV-ZPM, 7 ZPM-UV, 8-9 UV-UHV): the low end's bag from "
+            + "everyone, the top end's from elites only.");
+        lootBagFortuneOnly = c.getBoolean("lootBagFortuneOnly", cat, true, "2.13.0: a loot bag upgrades to its enchanted version with only the "
+            + "bag and a Fortune III book (crafting table or LV assembler), not the GTNH core mod's extra parts.");
+        lootBagPrices = c.getStringList("lootBagPrices", cat, lootBagPrices, "2.13.0: loot bag prices by band: \"band|low end price|currency|top end "
+            + "price|currency\" (currencies as the trade lines).");
         planetTrades = c.getStringList("planetTrades", cat, com.valier.tweaks.planet.PlanetTradeDefaults.LINES, "What they sell: "
             + "\"planet:kind|item|count|price|currency\". planet: mars, phobos, deimos or moons (both moons); kind: outfitter, prospector, "
             + "gardener or mystic (moons only); currency raw, ingot or compressed (compressed meteoric iron). Nothing above the planet's tier.");
@@ -539,6 +569,27 @@ public final class TweaksConfig {
             + "with commas; currency steel (meteoric steel ingots) or steelblock (meteoric steel blocks). Nothing above band III's tier.");
         band3Loot = c.getStringList("band3Loot", cat, com.valier.tweaks.planet.BandThreeDefaults.LOOT, "Cache loot, as planetLoot: table cache:<world>.");
         band3BossLoot = c.getStringList("band3BossLoot", cat, com.valier.tweaks.planet.BandThreeDefaults.BOSS_LOOT, "Dungeon, guardian and rare "
+            + "boss loot, as band1BossLoot: tables dungeon:<world>, treasure:<world>, guardian:<world> and boss:<world>.");
+        cat = "amunra"; // 2.13.0
+        c.setCategoryComment(cat, "Amun-Ra's worlds (2.13.0): Neper, Maahes, Anubis, Horus and Seth get living biomes. Amun-Ra's own villages "
+            + "(Anubis), pyramids and Mummy Boss (Horus), volcanoes, crystal formations, ores, GregTech veins, hazards and mobs are kept. "
+            + "Chunks already made stay as they are.");
+        String[] what4 = { "ten biomes of the garden world (rare: The Hanging Gardens, Starseed Grove, The Sleeping City)",
+            "nine biomes of methane jungle (rare: The Breathing Grove, Glowpod Caverns, The Hive)",
+            "eight biomes of frozen dust; Amun-Ra's villages are kept (rare: The Black Mirror, The Frozen Gate)",
+            "eight biomes of obsidian; its pyramids are kept (rare: The Eye of Horus Plateau, The Burning Library)",
+            "nine biomes of its sea under the ice (rare: The Lantern Trench, The Sunken Crown, The Silent Dark)" };
+        for (int i = 0; i < 5; i++) {
+            String k = AMUNRA_KEYS[i];
+            amunraBiomes[i] = c.getBoolean(k + "Biomes", cat, false, "New chunks get " + what4[i] + ".");
+            amunraBiomeIds[i] = c.get(cat, k + "BiomeIds", amunraBiomeIds[i], AMUNRA_COUNTS[i] + " biome IDs, each free (the log lists free ones if not).")
+                .getIntList();
+        }
+        amunraTrades = c.getStringList("amunraTrades", cat, com.valier.tweaks.planet.BandFourDefaults.LINES, "What Amun-Ra's peoples sell, as "
+            + "planetTrades: world neper, maahes, anubis, horus, seth or amunra (all of them), or several with commas; currency crystal "
+            + "(mysterious crystal) or crystalblock (mysterious crystal blocks). Nothing above band III's tier.");
+        amunraLoot = c.getStringList("amunraLoot", cat, com.valier.tweaks.planet.BandFourDefaults.LOOT, "Cache loot, as planetLoot: table cache:<world>.");
+        amunraBossLoot = c.getStringList("amunraBossLoot", cat, com.valier.tweaks.planet.BandFourDefaults.BOSS_LOOT, "Dungeon, guardian and rare "
             + "boss loot, as band1BossLoot: tables dungeon:<world>, treasure:<world>, guardian:<world> and boss:<world>.");
         cat = "space";
         c.setCategoryComment(cat, "Space infusions (2.7.0): Thaumic Horizons self-infusions that protect on planets, alongside suits.");

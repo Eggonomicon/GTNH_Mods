@@ -31,6 +31,11 @@ public final class PlanetPeoples {
         EntityRegistry.registerModEntity(EntityMosskin.class, "Mosskin", 31, mod, 80, 3, true);
         EntityRegistry.registerModEntity(EntityPrismfolk.class, "Prismfolk", 32, mod, 80, 3, true);
         EntityRegistry.registerModEntity(EntitySelkie.class, "Selkie", 33, mod, 80, 3, true);
+        // 2.13.0: Amun-Ra
+        EntityRegistry.registerModEntity(EntityThalwen.class, "Thalwen", 34, mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntityMireling.class, "Mireling", 35, mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntityGlasswright.class, "Glasswright", 36, mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntityCoralkin.class, "Coralkin", 37, mod, 80, 3, true);
         MinecraftForge.EVENT_BUS.register(new PlanetVillages.Events());
     }
 }

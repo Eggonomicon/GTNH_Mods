@@ -37,7 +37,10 @@ public final class PlanetFeatures {
         RETROGRADE,
         // 2.12.0
         BRASS,
-        PRISMWOOD
+        PRISMWOOD,
+        // 2.13.0
+        SILVERBARK,
+        MOONLIT
     }
 
     private static final int[] DX = { 1, -1, 0, 0 }, DZ = { 0, 0, 1, -1 };
@@ -99,6 +102,10 @@ public final class PlanetFeatures {
                 return tree(w, r, x, y, z, BandThreeBlocks.brassLog, BandThreeBlocks.brassLeaves, 5 + r.nextInt(3), false);
             case PRISMWOOD:
                 return tree(w, r, x, y, z, BandThreeBlocks.prismwoodLog, BandThreeBlocks.prismwoodLeaves, 6 + r.nextInt(4), true);
+            case SILVERBARK:
+                return tree(w, r, x, y, z, BandFourBlocks.silverbarkLog, BandFourBlocks.silverbarkLeaves, 5 + r.nextInt(3), false);
+            case MOONLIT:
+                return tree(w, r, x, y, z, BandFourBlocks.silverbarkLog, BandFourBlocks.moonlitLeaves, 8 + r.nextInt(5), true);
             default:
                 return sporecap(w, r, x, y, z);
         }
@@ -391,6 +398,7 @@ public final class PlanetFeatures {
         int x0 = (cx << 4) + 8, z0 = (cz << 4) + 8;
         if (BandTwo.features(w, terrain, p, b, cx, cz, r)) return; // 2.11.0: band II
         if (BandThree.features(w, terrain, p, b, cx, cz, r)) return; // 2.12.0: band III
+        if (BandFour.features(w, terrain, p, b, cx, cz, r)) return; // 2.13.0: Amun-Ra
         switch (b.life) {
             case RUST_DUNES:
                 plants(w, r, x0, z0, 3, PlanetBlocks.rustbrush);

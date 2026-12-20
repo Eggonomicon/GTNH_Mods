@@ -50,9 +50,12 @@ public final class AlienTrades {
     /** 2.12.0: band III's worlds. */
     public static final int MAKEMAKE = 1 << 20, PLUTO = 1 << 21, HAUMEA = 1 << 22, ACENTAURI = 1 << 23, BARNARDA_E = 1 << 24, BARNARDA_F = 1 << 25,
         VEGA_B = 1 << 26, TCETI_E = 1 << 27, BAND3 = MAKEMAKE | PLUTO | HAUMEA | ACENTAURI | BARNARDA_E | BARNARDA_F | VEGA_B | TCETI_E;
+    /** 2.13.0: Amun-Ra's worlds with our peoples (Anubis keeps Amun-Ra's villagers). SETH is the sign bit: only ever tested with &. */
+    public static final int NEPER = 1 << 28, MAAHES = 1 << 29, HORUS = 1 << 30, SETH = 1 << 31, AMUNRA = NEPER | MAAHES | HORUS | SETH;
     static final String[] PEOPLES = { "Alien", "Verdani", "Kobold", "Goblin", "Saltdelver", "Merrow", "Lodekin", "Lodekin Elder", "Hearthkin",
         "Kobold", "Slagborn", "Duskling", "Emberkin", "Lanternfolk", "Lanternfolk", "Gloamfolk", "Gloamfolk", "Hearthkin", "Nixie", "Nixie",
-        "Rimetroll", "Rimetroll", "Rimetroll", "Drakeling", "Mosskin", "Mosskin", "Prismfolk", "Selkie" };
+        "Rimetroll", "Rimetroll", "Rimetroll", "Drakeling", "Mosskin", "Mosskin", "Prismfolk", "Selkie",
+        "Thalwen", "Mireling", "Glasswright", "Coralkin" };
     /**
      * Kind weights per world (outfitter, prospector, gardener, mystic): kobolds lean to prospecting, goblins to magic;
      * Saltdelvers and Lodekin to prospecting, Merrow and Hearthkin to gardening, Callisto's elders to magic.
@@ -64,10 +67,13 @@ public final class AlienTrades {
         { 1, 2, 3, 0 },
         // 2.12.0: Rimetrolls do magic and prospect, Drakelings prospect and outfit, Mosskin garden and do magic, Prismfolk do magic and garden,
         // Selkies garden and prospect
-        { 1, 3, 1, 3 }, { 1, 3, 1, 3 }, { 1, 3, 1, 3 }, { 3, 3, 1, 0 }, { 1, 1, 3, 2 }, { 1, 1, 3, 2 }, { 1, 1, 2, 3 }, { 1, 2, 3, 0 } };
+        { 1, 3, 1, 3 }, { 1, 3, 1, 3 }, { 1, 3, 1, 3 }, { 3, 3, 1, 0 }, { 1, 1, 3, 2 }, { 1, 1, 3, 2 }, { 1, 1, 2, 3 }, { 1, 2, 3, 0 },
+        // 2.13.0: the Thalwen do magic and garden, Mirelings garden and prospect, Glasswrights outfit and garden (glass), Coralkin garden and do magic
+        { 1, 1, 3, 3 }, { 1, 3, 3, 0 }, { 3, 1, 3, 0 }, { 1, 1, 3, 2 } };
     /** The world bits in PEOPLES' order (the Moon's aliens first). */
-    static final int[] WORLD_OF = { MOON, MARS, PHOBOS, DEIMOS, CERES, EUROPA, GANYMEDE, CALLISTO, ROSS128B, ASTEROIDS, IO, MERCURY, VENUS, ENCELADUS,
-        TITAN, OBERON, MIRANDA, ROSS128BA, PROTEUS, TRITON, MAKEMAKE, PLUTO, HAUMEA, ACENTAURI, BARNARDA_E, BARNARDA_F, VEGA_B, TCETI_E };
+    public static final int[] WORLD_OF = { MOON, MARS, PHOBOS, DEIMOS, CERES, EUROPA, GANYMEDE, CALLISTO, ROSS128B, ASTEROIDS, IO, MERCURY, VENUS, ENCELADUS,
+        TITAN, OBERON, MIRANDA, ROSS128BA, PROTEUS, TRITON, MAKEMAKE, PLUTO, HAUMEA, ACENTAURI, BARNARDA_E, BARNARDA_F, VEGA_B, TCETI_E,
+        NEPER, MAAHES, HORUS, SETH };
     /** Offers a new villager starts with. */
     static final int START = 3;
 
@@ -83,7 +89,18 @@ public final class AlienTrades {
         /** The worlds it is sold on (MOON, MARS, PHOBOS, DEIMOS bits). */
         public final int worlds;
 
+        /** 2.13.0: the price its line gives (before tradePricePercent); only elite villagers sell it; a loot bag. */
+        public final int base;
+        public final boolean elite, bag;
+
         Entry(int kind, ItemStack sell, int price, int currency, String spec, int worlds) {
+            this(kind, sell, price, price, currency, spec, worlds, false, false);
+        }
+
+        Entry(int kind, ItemStack sell, int price, int base, int currency, String spec, int worlds, boolean elite, boolean bag) {
+            this.base = base;
+            this.elite = elite;
+            this.bag = bag;
             this.kind = kind;
             this.sell = sell;
             this.price = price;
@@ -94,7 +111,7 @@ public final class AlienTrades {
     }
 
     private static List<Entry> pool;
-    private static ItemStack raw, ingot, compressed, steel, steelBlock;
+    private static ItemStack raw, ingot, compressed, steel, steelBlock, crystal, crystalBlock;
     public static final List<String> MISSING = new ArrayList<>();
 
     private AlienTrades() {}
@@ -119,12 +136,15 @@ public final class AlienTrades {
         compressed = stack("GalacticraftCore:item.meteoricIronIngot:1", 1);
         steel = stack("ore:ingotMeteoricSteel", 1); // 2.11.0: band II pays in meteoric steel
         steelBlock = stack("ore:blockMeteoricSteel", 1);
+        crystal = stack("ore:gemMysteriousCrystal", 1); // 2.13.0: Amun-Ra's peoples pay in mysterious crystal
+        crystalBlock = stack("ore:blockMysteriousCrystal", 1);
         List<String> lines = new ArrayList<>(java.util.Arrays.asList(TweaksConfig.moonTrades));
         if (TweaksConfig.planetTradesOn && cpw.mods.fml.common.Loader.isModLoaded("GalacticraftMars")) {
             lines.addAll(java.util.Arrays.asList(TweaksConfig.planetTrades));
             lines.addAll(java.util.Arrays.asList(TweaksConfig.band1Trades)); // 2.10.0
             lines.addAll(java.util.Arrays.asList(TweaksConfig.band2Trades)); // 2.11.0
             lines.addAll(java.util.Arrays.asList(TweaksConfig.band3Trades)); // 2.12.0
+            lines.addAll(java.util.Arrays.asList(TweaksConfig.amunraTrades)); // 2.13.0
         }
         for (String line : lines) {
             String[] p = line.trim()
@@ -155,16 +175,107 @@ public final class AlienTrades {
                 continue;
             }
             String cur = p.length > 4 ? p[4].trim().toLowerCase() : "raw";
-            int currency = "ingot".equals(cur) ? 1 : "compressed".equals(cur) ? 2 : "steel".equals(cur) ? 3 : "steelblock".equals(cur) ? 4 : 0;
+            int currency = "ingot".equals(cur) ? 1 : "compressed".equals(cur) ? 2 : "steel".equals(cur) ? 3 : "steelblock".equals(cur) ? 4
+                : "crystal".equals(cur) ? 5 : "crystalblock".equals(cur) ? 6 : 0;
             if (currency == 3 && steel == null || currency == 4 && steelBlock == null) {
                 MISSING.add(line + " (no meteoric steel)");
                 continue;
             }
-            out.add(new Entry(kind, s, Math.min(128, price), currency, p[1].trim(), worlds));
+            if (currency == 5 && crystal == null || currency == 6 && crystalBlock == null) {
+                MISSING.add(line + " (no mysterious crystal)");
+                continue;
+            }
+            // 2.13.0: prices are tradePricePercent of the line's (rounded up, at least 1); the dear-currency trades and lines
+            // marked elite are sold by elite villagers only
+            int cost = Math.max(1, (int) Math.ceil(price * (double) TweaksConfig.tradePricePercent / 100));
+            boolean elite = currency == 2 || currency == 4 || currency == 6 || p.length > 5 && "elite".equalsIgnoreCase(p[5].trim());
+            out.add(new Entry(kind, s, Math.min(128, cost), price, currency, p[1].trim(), worlds, elite, false));
         }
+        bags(out);
         if (!MISSING.isEmpty()) ValierTweaks.LOG.warn("Alien villager trades: these moonTrades lines name nothing in this pack and are left out: " + MISSING);
         if (raw == null || ingot == null) ValierTweaks.LOG.warn("Alien villager trades: no meteoric iron found; aliens won't trade");
         return pool = out;
+    }
+
+    // ---- 2.13.0: loot bags and elite villagers -------------------------------------------------------------------
+
+    /** Each world's rocket tier, in WORLD_OF's order (from Galacticraft and GalaxySpace; docs/space-bands.md). */
+    static final int[] ROCKET = { 1, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 5, 5, 5, 5, 5, 6, 6, 7, 7, 7, 8, 8, 8, 8, 8, 9, 9, 9, 9 };
+    /** The GregTech tier (HV 3 to UHV 9) of the low end of a rocket tier's range (index: rocket tier); the top end is one up. */
+    static final int[] LOW_TIER = { 3, 3, 4, 5, 5, 6, 6, 7, 8, 8 };
+    /** Enhanced Loot Bags' tier bags (their metadata), by GregTech tier: HV, EV, IV, LuV, ZPM, UV, UHV. */
+    static final int[] BAG_META = { 0, 0, 0, 6, 7, 8, 41, 42, 43, 44 };
+    public static final String[] TIER_NAMES = { "ULV", "LV", "MV", "HV", "EV", "IV", "LuV", "ZPM", "UV", "UHV" };
+
+    /** A world's GregTech range, low and high (the world's bit). */
+    public static int[] range(int worldBit) {
+        for (int i = 0; i < WORLD_OF.length; i++) if (WORLD_OF[i] == worldBit) {
+            int low = LOW_TIER[ROCKET[i]];
+            return new int[] { low, Math.min(9, low + 1) };
+        }
+        return new int[] { 3, 4 };
+    }
+
+    public static int bagMeta(int gtTier) {
+        return BAG_META[Math.max(3, Math.min(9, gtTier))];
+    }
+
+    /**
+     * Every kind a world sells also sells Enhanced Loot Bags' tier bags for the world's range: the low end's bag from
+     * everyone, the top end's from elites only, priced by band (lootBagPrices).
+     */
+    static void bags(List<Entry> out) {
+        if (!TweaksConfig.lootBagTrades) return;
+        net.minecraft.item.Item bag = (net.minecraft.item.Item) net.minecraft.item.Item.itemRegistry.getObject("enhancedlootbags:lootbag");
+        if (bag == null) return;
+        for (int i = 0; i < WORLD_OF.length; i++) {
+            int w = WORLD_OF[i], band = ROCKET[i] <= 3 ? 1 : ROCKET[i] <= 6 ? 2 : 3;
+            String[] price = bagPrice(band);
+            if (price == null) continue;
+            int[] r = range(w);
+            for (int k = 0; k < KINDS.length; k++) {
+                boolean sold = false;
+                for (Entry e : out) sold |= e.kind == k && (e.worlds & w) != 0 && !e.bag;
+                if (!sold) continue;
+                for (int end = 0; end < 2; end++) {
+                    int meta = bagMeta(r[end]), cost = Integer.parseInt(price[end * 2 + 1].trim());
+                    String cur = price[end * 2 + 2].trim().toLowerCase();
+                    int currency = "ingot".equals(cur) ? 1 : "compressed".equals(cur) ? 2 : "steel".equals(cur) ? 3 : "steelblock".equals(cur) ? 4
+                        : "crystal".equals(cur) ? 5 : "crystalblock".equals(cur) ? 6 : 0;
+                    if (currency == 2 && compressed == null || currency >= 3 && currency <= 4 && steel == null || currency >= 5 && crystal == null) continue;
+                    out.add(new Entry(k, new ItemStack(bag, 1, meta), Math.max(1, Math.min(128, cost)), cost, currency,
+                        "enhancedlootbags:lootbag:" + meta, w, end == 1, true));
+                }
+            }
+        }
+    }
+
+    /** The band's line of lootBagPrices: band|low price|low currency|top price|top currency. */
+    static String[] bagPrice(int band) {
+        for (String line : TweaksConfig.lootBagPrices) {
+            String[] p = line.trim()
+                .split("\\|");
+            try {
+                if (p.length >= 5 && Integer.parseInt(p[0].trim()) == band) {
+                    Integer.parseInt(p[1].trim());
+                    Integer.parseInt(p[3].trim());
+                    return p;
+                }
+            } catch (NumberFormatException e) {
+                MISSING.add(line + " (lootBagPrices: not numbers)");
+            }
+        }
+        return null;
+    }
+
+    static final String ELITE = "ValierElite";
+
+    /** Whether the villager is an elite (picked once, eliteVillagerChance percent of them). */
+    public static boolean elite(Entity v) {
+        NBTTagCompound d = v.getEntityData();
+        if (!d.hasKey(ELITE)) d.setBoolean(ELITE, new Random(v.getUniqueID()
+            .getMostSignificantBits() * 31 + 7).nextInt(100) < TweaksConfig.eliteVillagerChance);
+        return d.getBoolean(ELITE);
     }
 
     /** A world's bit by its name in a trade line ("moons": Phobos and Deimos; "band1": every band I world), or 0. */
@@ -234,6 +345,16 @@ public final class AlienTrades {
                 return TCETI_E;
             case "band3":
                 return BAND3;
+            case "neper":
+                return NEPER;
+            case "maahes":
+                return MAAHES;
+            case "horus":
+                return HORUS;
+            case "seth":
+                return SETH;
+            case "amunra":
+                return AMUNRA;
             default:
                 return 0;
         }
@@ -333,6 +454,14 @@ public final class AlienTrades {
                 return VEGA_B;
             case 85:
                 return TCETI_E;
+            case 90:
+                return NEPER;
+            case 91:
+                return MAAHES;
+            case 93:
+                return HORUS;
+            case 94:
+                return SETH;
             default:
                 return MOON;
         }
@@ -345,11 +474,11 @@ public final class AlienTrades {
     }
 
     public static String title(Entity v) {
-        return PEOPLES[people(v)] + " " + TITLES[kind(v)];
+        return PEOPLES[people(v)] + " " + (elite(v) ? "Elite " : "") + TITLES[kind(v)];
     }
 
     static MerchantRecipe recipe(Entry e) {
-        ItemStack pay = (e.currency == 4 ? steelBlock : e.currency == 3 ? steel : e.currency == 2 && compressed != null ? compressed : e.currency >= 1 ? ingot : raw)
+        ItemStack pay = (e.currency == 6 ? crystalBlock : e.currency == 5 ? crystal : e.currency == 4 ? steelBlock : e.currency == 3 ? steel : e.currency == 2 && compressed != null ? compressed : e.currency >= 1 ? ingot : raw)
             .copy();
         pay.stackSize = Math.min(64, e.price);
         ItemStack pay2 = null;
@@ -406,13 +535,19 @@ public final class AlienTrades {
     /** Adds one offer from its kind's pool it doesn't have yet; false when it has them all. */
     static boolean addNew(Entity v, MerchantRecipeList list, int kind) {
         List<Entry> pool = of(kind, world(v));
-        List<Entry> left = new ArrayList<>();
+        boolean elite = elite(v), normals = false;
+        for (Entry e : pool) normals |= !e.elite;
+        List<Entry> left = new ArrayList<>(), top = new ArrayList<>();
         for (Entry e : pool) {
             boolean have = false;
             for (Object o : list) have |= ItemStack.areItemStacksEqual(((MerchantRecipe) o).getItemToSell(), e.sell);
-            if (!have) left.add(e);
+            if (have || !elite && e.elite && normals) continue; // 2.13.0: the top end is for elites
+            left.add(e);
+            if (e.elite) top.add(e);
         }
         if (left.isEmpty() || raw == null || ingot == null) return false;
+        // 2.13.0: an elite's first two offers are from the top end, then half of its new ones
+        if (elite && !top.isEmpty() && (list.size() < 2 || v.worldObj.rand.nextBoolean())) left = top;
         Entry e = left.get(v.worldObj.rand.nextInt(left.size()));
         list.add(recipe(e));
         return true;

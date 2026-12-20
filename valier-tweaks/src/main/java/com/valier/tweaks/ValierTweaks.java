@@ -233,6 +233,7 @@ public class ValierTweaks {
     @Mod.EventHandler
     public void loadComplete(cpw.mods.fml.common.event.FMLLoadCompleteEvent event) {
         if (Loader.isModLoaded("Thaumcraft")) com.valier.tweaks.thaum.AspectPrism.registerTags();
+        if (Loader.isModLoaded("enhancedlootbags")) LootBagRecipes.register(); // 2.13.0: bag + Fortune III only
     }
 
     /** Every mod's recipes are in by now. */

@@ -111,7 +111,23 @@ public enum BossSpec {
     PRESSED_GIANT("pressed_giant", "barnardae", Kind.GUARD, Shape.GOLEM, 1250, 26, 0.18, 1.8F, 3.4F, 1.9F, A.SLAM | A.GAZE, Bolt.NONE, Hit.SLOW, Minion.NONE, null, null, 0, -1, -1, 15),
     GREEN_EYED_WARDEN("green_eyed_warden", "barnardaf", Kind.GUARD, Shape.BIPED, 1100, 22, 0.30, 0.8F, 3.0F, 1.5F, A.GAZE | A.BLINK | A.MINIONS, Bolt.DARK, Hit.NONE, Minion.SKELETON, null, null, 0, -1, -1, 16),
     SHATTERED_CHOIR("shattered_choir", "vegab", Kind.GUARD, Shape.BIPED, 1000, 20, 0.34, 0.8F, 2.6F, 1.4F, A.SHARDS | A.MINIONS | A.FLASH, Bolt.CRYSTAL, Hit.NONE, Minion.DECOY, null, null, 0, -1, -1, 17),
-    TIDELORD("tidelord", "tcetie", Kind.GUARD, Shape.BEETLE, 1200, 24, 0.24, 2.0F, 1.8F, 2.0F, A.SLAM | A.PULL | A.MINIONS, Bolt.NONE, Hit.KNOCK, Minion.CRAWLER, null, null, F.SWIM, -1, -1, 18);
+    TIDELORD("tidelord", "tcetie", Kind.GUARD, Shape.BEETLE, 1200, 24, 0.24, 2.0F, 1.8F, 2.0F, A.SLAM | A.PULL | A.MINIONS, Bolt.NONE, Hit.KNOCK, Minion.CRAWLER, null, null, F.SWIM, -1, -1, 18),
+    // 2.13.0: Amun-Ra's eleven rare bosses (band III: 600 to 1000 health, 16 to 22 melee) and four dungeon guardians (dungeons 19 to 22)
+    ORCHARD_STAG("orchard_stag", "neper", Kind.LAIR, Shape.QUAD, 800, 18, 0.36, 1.6F, 2.6F, 1.8F, A.CHARGE | A.FLASH, Bolt.NONE, Hit.NONE, Minion.NONE, "NEP_ORCHARDS", null, 0, BossItems.ANTLER_CROWN, BossItems.GOLD_ANTLER, -1),
+    GARDEN_SERPENT("garden_serpent", "neper", Kind.ROAM, Shape.SERPENT, 700, 18, 0.42, 1.6F, 1.1F, 1.8F, A.DIVE | A.PULL, Bolt.NONE, Hit.POISON, Minion.NONE, null, "NEP_HANGING", F.FLY, BossItems.SERPENT_BOOTS, BossItems.SERPENT_SCALE, -1),
+    STARSEED_SENTINEL("starseed_sentinel", "neper", Kind.LAIR, Shape.TREE, 850, 18, 0.24, 1.4F, 3.4F, 1.7F, A.SHARDS | A.SNARE | A.FLASH, Bolt.STAR, Hit.NONE, Minion.NONE, "NEP_STARSEED", null, F.DORMANT, BossItems.T + BossItems.HEARTSEED, -1, -1),
+    PORCODON_BULL("porcodon_bull", "maahes", Kind.ROAM, Shape.QUAD, 900, 20, 0.34, 2.0F, 2.0F, 2.0F, A.CHARGE | A.SLAM, Bolt.NONE, Hit.KNOCK, Minion.NONE, null, "MAA_PODS", 0, BossItems.TUSK_SPEAR, BossItems.BASALT_TUSK, -1),
+    BREATHING_TREE("breathing_tree", "maahes", Kind.LAIR, Shape.TREE, 1000, 18, 0.20, 1.6F, 3.6F, 1.8F, A.SLAM | A.SNARE | A.SPORES, Bolt.NONE, Hit.KNOCK, Minion.NONE, "MAA_BREATHING", null, 0, BossItems.BARK_VEST, BossItems.LIVING_BARK, -1),
+    DUST_DEVIL("dust_devil", "anubis", Kind.ROAM, Shape.GOLEM, 750, 18, 0.40, 1.2F, 3.2F, 1.6F, A.PULL | A.FLASH | A.SHARDS, Bolt.GRAVEL, Hit.NONE, Minion.NONE, null, "ANU_SCARS", 0, BossItems.STORM_EYE_AMULET, BossItems.STORM_EYE, -1),
+    OBSIDIAN_SPHINX("obsidian_sphinx", "horus", Kind.LAIR, Shape.QUAD, 950, 20, 0.30, 2.0F, 2.4F, 2.0F, A.GAZE | A.SLAM, Bolt.CRYSTAL, Hit.NONE, Minion.NONE, "HOR_EYE", null, F.DORMANT | F.FIREPROOF, BossItems.RIDDLE_STONE, BossItems.SPHINX_EYE, -1),
+    LAVA_DELTA_WYRM("lava_delta_wyrm", "horus", Kind.ROAM, Shape.SERPENT, 850, 20, 0.40, 1.8F, 1.2F, 2.0F, A.CHARGE | A.SHARDS, Bolt.FIRE, Hit.FIRE, Minion.NONE, null, "HOR_DELTA", F.FLY | F.FIREPROOF, BossItems.GLASS_PLATE, BossItems.GLASS_SCALE, -1),
+    LANTERN_MOTHER("lantern_mother", "seth", Kind.LAIR, Shape.GOLEM, 900, 16, 0.22, 1.8F, 2.4F, 1.8F, A.FLASH | A.MINIONS, Bolt.NONE, Hit.POISON, Minion.WISP, "SET_LANTERN", null, F.SWIM, BossItems.LANTERN_HEART, BossItems.LANTERN_STRING, -1),
+    ICE_BREAKER("ice_breaker", "seth", Kind.ROAM, Shape.SERPENT, 1000, 22, 0.34, 2.4F, 1.6F, 2.2F, A.CHARGE | A.SLAM | A.FROST, Bolt.NONE, Hit.KNOCK, Minion.NONE, null, "SET_CRACKS", F.SWIM, BossItems.ICE_HORN, -1, -1),
+    EYELESS_DEEP("eyeless_deep", "seth", Kind.LAIR, Shape.SERPENT, 950, 22, 0.32, 2.2F, 1.4F, 2.2F, A.PULL | A.FLASH | A.GAZE, Bolt.NONE, Hit.SLOW, Minion.NONE, "SET_DARK", null, F.SWIM, BossItems.PALE_PEARL, -1, -1),
+    LAST_ARCHIVIST("last_archivist", "neper", Kind.GUARD, Shape.GOLEM, 1200, 22, 0.24, 1.4F, 3.2F, 1.7F, A.SHARDS | A.GAZE | A.MINIONS, Bolt.RUNE, Hit.SLOW, Minion.WISP, null, null, 0, -1, -1, 19),
+    HIVE_QUEEN("hive_queen", "maahes", Kind.GUARD, Shape.BEETLE, 1300, 22, 0.26, 2.2F, 1.8F, 2.1F, A.CHARGE | A.SHARDS | A.MINIONS, Bolt.ACID, Hit.POISON, Minion.MITE, null, null, 0, -1, -1, 20),
+    GATEKEEPER("gatekeeper", "anubis", Kind.GUARD, Shape.BIPED, 1250, 24, 0.30, 0.8F, 3.0F, 1.6F, A.FROST | A.BLINK | A.SHARDS, Bolt.FROST, Hit.SLOW, Minion.NONE, null, null, 0, -1, -1, 21),
+    PALE_ABBOT("pale_abbot", "seth", Kind.GUARD, Shape.BIPED, 1300, 24, 0.28, 0.9F, 3.2F, 1.7F, A.FLASH | A.SHARDS | A.MINIONS, Bolt.NEEDLE, Hit.NONE, Minion.CRAWLER, null, null, 0, -1, -1, 22);
 
     /** 2.12.0: the first of band III's. */
     public static final int BAND3_FROM = 40;
@@ -227,7 +243,7 @@ public enum BossSpec {
         return ordinal() < 14 ? 1 : ordinal() < BAND3_FROM ? 2 : 3;
     }
 
-    /** The guardian of a dungeon (0 Europa, 1 Ganymede, 2 Callisto, 3 Ross 128 b, 4 the Asteroids; 2.11.0: 5 to 11 band II's; 2.12.0: 12 to 18 band III's, as VaultDungeon.WORLDS). */
+    /** The guardian of a dungeon (0 Europa, 1 Ganymede, 2 Callisto, 3 Ross 128 b, 4 the Asteroids; 2.11.0: 5 to 11 band II's; 2.12.0: 12 to 18 band III's; 2.13.0: 19 to 22 Amun-Ra's, as VaultDungeon.WORLDS). */
     public static BossSpec guardian(int dungeon) {
         for (BossSpec s : values()) if (s.guardianOf == dungeon) return s;
         return RIMEWARDEN;

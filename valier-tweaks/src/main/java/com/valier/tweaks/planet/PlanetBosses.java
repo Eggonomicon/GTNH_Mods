@@ -182,7 +182,8 @@ public final class PlanetBosses {
         b.setLocationAndAngles(x + 0.5, y + 0.2, z + 0.5, w.rand.nextFloat() * 360F, 0);
         b.lair = new int[] { x, y, z };
         b.func_110163_bv();
-        w.spawnEntityInWorld(b);
+        if (!w.spawnEntityInWorld(b)) com.valier.tweaks.ValierTweaks.LOG.warn("Planet bosses: " + s.reg() + " at " + x + "," + y + "," + z
+            + " was not let into DIM" + w.provider.dimensionId + " (chunk loaded: " + w.getChunkProvider().chunkExists(x >> 4, z >> 4) + ")");
         return b;
     }
 

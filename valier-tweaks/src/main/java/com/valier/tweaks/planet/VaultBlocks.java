@@ -37,7 +37,9 @@ public final class VaultBlocks {
         // 2.11.0: band II's
         "sunken_observatory", "storm_temple", "lantern_temple", "starless_crypt", "seam_vault", "ember_forge", "backward_spire",
         // 2.12.0: band III's (from 16 on the second set of blocks: a block's meta holds 16)
-        "egg_vault", "spindle", "ember_hoard", "pressure_vault", "watchers_hall", "refraction_halls", "sunken_city" };
+        "egg_vault", "spindle", "ember_hoard", "pressure_vault", "watchers_hall", "refraction_halls", "sunken_city",
+        // 2.13.0: Amun-Ra's
+        "archive_beneath", "hive_depths", "gate_below", "drowned_reliquary" };
     public static Block brick, spawner, treasure;
     /** 2.12.0: dungeons 16 and up, meta = dungeon - 16. */
     public static Block brick3, spawner3, treasure3;
