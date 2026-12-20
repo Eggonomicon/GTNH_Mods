@@ -2,6 +2,7 @@
 
 Amun-Ra's worlds (Neper, Maahes, Anubis, Horus, Seth), from `custom-mods/valier-tweaks/docs/planets/amun-ra-system-biomes-design.md`,
 plus the loot changes asked for on 20 Dec. Green on the test server on 20 Dec 2026:
+- planettrades: 177 checks, trades: 9;
 - planets: 1888 checks, all bands old and new;
 - bosses: 797 checks;
 - the full suite: 999 of 1000 checks. `pdimterrain`'s biome-mix check fails as it did in earlier full runs.
@@ -9,7 +10,7 @@ plus the loot changes asked for on 20 Dec. Green on the test server on 20 Dec 20
 ## Loot and vendors (every planet and moon)
 
 - **Loot chests:** every chest our generation fills is registered with Valier Loot (`LootData.addPending`), so each player gets their own copy (`planet/LootChests.java`). That covers ruins, caches, vault rooms and the treasure a key opens. Other mods' own chests are not covered: GC and GS dungeon treasure chests, and Amun-Ra's.
-- **Prices:** each trade costs `tradePricePercent` (default 50) of its line's price, rounded up, at least 1. The Moon is included.
+- **Prices:** each trade costs `tradePricePercent` (default 50) of its line's price, rounded up, at least 1. The Moon is included. Villagers that already exist have their saved offers made again at the new price once, keeping their uses.
 - **Loot bags:** every kind on every world sells Enhanced Loot Bags' tier bags for its world's GregTech range, which comes from the rocket tier:
 
   | Rocket tier | Range |

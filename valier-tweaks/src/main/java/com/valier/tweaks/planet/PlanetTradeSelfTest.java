@@ -216,6 +216,7 @@ public final class PlanetTradeSelfTest {
             if (top && elite) eliteTop++;
             if (top && !elite) normalTop++;
         }
+        if (worldBit == AlienTrades.MARS) reprice(w, cls, x, y, z);
         log("planettrades: 600 " + name + ": " + java.util.Arrays.toString(kinds) + " (outfitter, prospector, gardener, mystic), elites " + elites
             + " (" + eliteTop + " with a top-end trade), bags offered " + bagsSeen);
         check(elites >= 30 && elites <= 160 && eliteTop * 10 >= elites * 9 && normalTop == 0 && bagsSeen > 0, name + "s: about 1 in 7 is an elite, "
@@ -293,6 +294,57 @@ public final class PlanetTradeSelfTest {
     static final int EV = 2048;
 
     private final Map<Item, List<Object[]>> makes = new HashMap<>();
+
+    /** 2.13.0: a villager's offers saved before 2.13.0 (at full price) are made again at half price, keeping their uses. */
+    private void reprice(WorldServer w, Class<? extends Entity> cls, int x, int y, int z) {
+        Entity u;
+        try {
+            u = cls.getConstructor(net.minecraft.world.World.class).newInstance(w);
+        } catch (Exception e) {
+            return;
+        }
+        u.setPosition(x + 0.5, y, z + 0.5);
+        net.minecraft.village.MerchantRecipeList fresh = AlienTrades.offers(u);
+        int checked = 0, ok = 0;
+        // as a 2.12.0 save: the same offers at twice the price (the old full price), used twice, and no price version
+        net.minecraft.village.MerchantRecipeList old = new net.minecraft.village.MerchantRecipeList();
+        int[] want = new int[fresh.size()];
+        for (int i = 0; i < fresh.size(); i++) {
+            MerchantRecipe r = (MerchantRecipe) fresh.get(i);
+            want[i] = paid(r);
+            net.minecraft.nbt.NBTTagCompound t = r.writeToTags();
+            ItemStack buy = ItemStack.loadItemStackFromNBT(t.getCompoundTag("buy"));
+            int full = Math.min(128, want[i] * 2);
+            buy.stackSize = Math.min(64, full);
+            t.setTag("buy", buy.writeToNBT(new net.minecraft.nbt.NBTTagCompound()));
+            if (full > 64) {
+                ItemStack b2 = buy.copy();
+                b2.stackSize = full - 64;
+                t.setTag("buyB", b2.writeToNBT(new net.minecraft.nbt.NBTTagCompound()));
+            } else t.removeTag("buyB");
+            t.setInteger("uses", 2);
+            old.add(new MerchantRecipe(t));
+        }
+        u.getEntityData()
+            .setTag(AlienTrades.OFFERS, old.getRecipiesAsTags());
+        u.getEntityData()
+            .removeTag(AlienTrades.PRICES);
+        net.minecraft.village.MerchantRecipeList again = AlienTrades.offers(u);
+        for (int i = 0; i < Math.min(again.size(), want.length); i++) {
+            MerchantRecipe r = (MerchantRecipe) again.get(i);
+            checked++;
+            int uses = r.writeToTags()
+                .getInteger("uses");
+            if (paid(r) == want[i] && uses == 2) ok++;
+            else log("planettrades: repriced " + r.getItemToSell() + " pays " + paid(r) + ", want " + want[i] + ", uses " + uses);
+        }
+        check(checked > 0 && ok == checked && old.size() > 0, "a villager's offers saved before 2.13.0 are made again at half price, keeping their "
+            + "uses (" + ok + " of " + checked + ")");
+    }
+
+    private static int paid(MerchantRecipe r) {
+        return r.getItemToBuy().stackSize + (r.getSecondItemToBuy() == null ? 0 : r.getSecondItemToBuy().stackSize);
+    }
 
     /** 2.13.0: every trade costs tradePricePercent (50) of its line's price, rounded up, at least 1. */
     private void prices(List<AlienTrades.Entry> pool) {

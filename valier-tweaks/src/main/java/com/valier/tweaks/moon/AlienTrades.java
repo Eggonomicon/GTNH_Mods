@@ -36,6 +36,9 @@ import cpw.mods.fml.common.registry.GameRegistry;
 public final class AlienTrades {
 
     public static final String KIND = "ValierTradeKind", OFFERS = "ValierOffers", REFRESH = "ValierRefreshAt";
+    /** 2.13.0: the price version a villager's saved offers were made at (missing: before 2.13.0, full price). */
+    public static final String PRICES = "ValierPrices";
+    static final int PRICE_VERSION = 2130;
     public static final String[] KINDS = { "outfitter", "prospector", "gardener", "mystic" }; // mystic: 2.9.0, Phobos and Deimos
     public static final String[] TITLES = { "Outfitter", "Prospector", "Gardener", "Mystic" };
     /** 2.9.0: which worlds an entry is sold on (a bit each), and the people who sell there. */
@@ -513,6 +516,8 @@ public final class AlienTrades {
         if (d.hasKey(OFFERS, 10)) list.readRecipiesFromTags(d.getCompoundTag(OFFERS));
         int kind = kind(v);
         boolean changed = false;
+        if (!list.isEmpty() && d.getInteger(PRICES) != PRICE_VERSION) changed |= reprice(v, list, kind);
+        d.setInteger(PRICES, PRICE_VERSION);
         if (list.isEmpty()) {
             for (int i = 0; i < START; i++) changed |= addNew(v, list, kind);
         }
@@ -530,6 +535,29 @@ public final class AlienTrades {
         }
         if (changed) save(v, list);
         return list;
+    }
+
+    /**
+     * 2.13.0: offers saved before 2.13.0 are made again at today's prices (tradePricePercent), keeping how often each was
+     * used; an offer no longer in the pool is kept as it is.
+     */
+    static boolean reprice(Entity v, MerchantRecipeList list, int kind) {
+        if (raw == null || ingot == null) return false;
+        boolean changed = false;
+        List<Entry> pool = of(kind, world(v));
+        for (int i = 0; i < list.size(); i++) {
+            MerchantRecipe old = (MerchantRecipe) list.get(i);
+            for (Entry e : pool) {
+                if (!ItemStack.areItemStacksEqual(old.getItemToSell(), e.sell)) continue;
+                NBTTagCompound was = old.writeToTags(), now = recipe(e).writeToTags();
+                now.setInteger("uses", was.getInteger("uses"));
+                if (was.hasKey("maxUses")) now.setInteger("maxUses", was.getInteger("maxUses"));
+                list.set(i, new MerchantRecipe(now));
+                changed = true;
+                break;
+            }
+        }
+        return changed;
     }
 
     /** Adds one offer from its kind's pool it doesn't have yet; false when it has them all. */
