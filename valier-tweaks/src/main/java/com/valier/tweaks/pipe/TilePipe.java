@@ -158,7 +158,10 @@ public class TilePipe extends TileEntity
     @Override
     @Optional.Method(modid = "Thaumcraft")
     public thaumcraft.api.aspects.Aspect getSuctionType(ForgeDirection face) {
-        return null;
+        // 2.8.1: the aspect a face lets TC pull, though it sucks for nothing (amount 0): the Thaumic Restorer and Automagy's
+        // blocks take only when their source's suction type is the aspect they want
+        if (!essentia() || face == null || face == ForgeDirection.UNKNOWN) return null;
+        return EssentiaMover.typeFor(this, face.ordinal());
     }
 
     @Override

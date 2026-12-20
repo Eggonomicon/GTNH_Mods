@@ -58,7 +58,7 @@ public final class EssentiaSelfTest { // public: Forge calls its tick handler fr
 
     // rigs, checked later
     int[] jA, jB, lSrcI, lSrcA, lLab, lPlain, vSrc, vVoid, xSrc, xDst, aSrc, aDst, rSrc, rDst, alDst, cIn, cOut, tSrc, tJar,
-        thSrc, mSrc, crJar, wSrc, wDst, wStr;
+        thSrc, mSrc, crJar, wSrc, wDst, wStr, reTool, reFire, reAt;
     TileAlembic alembic;
     TileThaumatorium thaum;
     TileEntity drainAt;
@@ -274,6 +274,26 @@ public final class EssentiaSelfTest { // public: Forge calls its tick handler fr
         put(world, at(21, 24), Blocks.chest, 0);
         drainAt = world.getTileEntity(bx + 21, y, bz + 24);
         if (last != null) last.updateConnections();
+        // 13. 2.8.1: a Thaumic Restorer (it pulls only when its source's suction type is the aspect it wants) on a tube
+        // whose network offers instrumentum and ignis
+        net.minecraft.block.Block rep = cpw.mods.fml.common.registry.GameRegistry.findBlock("ThaumicTinkerer", "repairer");
+        if (rep != null) {
+            reTool = at(8, 16);
+            reFire = at(8, 18);
+            jar(reTool, Aspect.TOOL, 20);
+            jar(reFire, Aspect.FIRE, 20);
+            TilePipe r1 = tube(at(9, 16), el), r2 = tube(at(9, 17), el), r3 = tube(at(9, 18), el);
+            reAt = at(11, 17);
+            put(world, reAt, rep, ForgeDirection.WEST.ordinal()); // it faces the tube to its west
+            TileEntity rt = world.getTileEntity(reAt[0], reAt[1], reAt[2]);
+            if (rt instanceof net.minecraft.inventory.IInventory) ((net.minecraft.inventory.IInventory) rt).setInventorySlotContents(0,
+                new ItemStack(net.minecraft.init.Items.iron_pickaxe, 1, 200));
+            TilePipe r4 = tube(at(10, 17), el);
+            face(r1, W, FaceMode.PROVIDE);
+            face(r3, W, FaceMode.PROVIDE);
+            face(r4, E, FaceMode.INSERT);
+            if (r2 != null) r2.updateConnections();
+        }
         // 11. a creative tube's source (Allow: ordo) fills a jar
         crJar = at(15, 0);
         jar(crJar, null, 0);
@@ -482,6 +502,14 @@ public final class EssentiaSelfTest { // public: Forge calls its tick handler fr
             SelfTest.check(got == 30 && str == 0 && n(wSrc, Aspect.EARTH) == 0, "Wireless tubes tagged e1 link overworld to "
                 + "Nether (same team); another team's e1 gets nothing, though it is first in line (" + got + " / " + str + ")");
         } else SelfTest.check(false, "the Nether loaded for the wireless check");
+        if (reAt != null) {
+            TileEntity rt = world.getTileEntity(reAt[0], reAt[1], reAt[2]);
+            ItemStack tool = rt instanceof net.minecraft.inventory.IInventory ? ((net.minecraft.inventory.IInventory) rt).getStackInSlot(0) : null;
+            int dmg = tool == null ? -1 : tool.getItemDamage();
+            SelfTest.check(dmg >= 0 && dmg < 200 && n(reTool, Aspect.TOOL) < 20 && n(reFire, Aspect.FIRE) == 20, "a Thaumic Restorer draws "
+                + "instrumentum through a tube and mends a pickaxe; the ignis also on the network stays put (damage 200 -> " + dmg + ", "
+                + n(reTool, Aspect.TOOL) + " instrumentum, " + n(reFire, Aspect.FIRE) + " ignis left)");
+        } else SelfTest.log("essentia: Thaumic Tinkerer's Restorer isn't in the pack; its check skipped");
         List<String> stats = PipeNetworks.stats();
         for (String s : stats) SelfTest.log("essentia: " + s);
     }
