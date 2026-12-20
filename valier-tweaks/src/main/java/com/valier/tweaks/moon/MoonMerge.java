@@ -22,6 +22,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.chunk.Chunk;
+import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraft.world.chunk.storage.AnvilChunkLoader;
 import net.minecraftforge.common.DimensionManager;
 
@@ -51,33 +52,142 @@ import micdoodle8.mods.galacticraft.core.world.gen.ChunkProviderMoon;
  */
 public final class MoonMerge {
 
-    private static final int DIM = 28;
-
     private MoonMerge() {}
 
-    static File folder() {
-        return new File(new File(DimensionManager.getCurrentSaveRootDirectory(), "DIM" + DIM), "valier-moon-merge");
+    /**
+     * A world the merge can run in (2.9.0: Mars too). Its recordings are {@code DIM<dim>/valier-moon-merge/}, as
+     * {@code tools/moon_prune.py --dim} writes them; everything else about a world is here.
+     */
+    public abstract static class Site {
+
+        public final int dim;
+        public final String name;
+
+        protected Site(int dim, String name) {
+            this.dim = dim;
+            this.name = name;
+        }
+
+        /** Whether the new terrain is on (the merge waits otherwise). */
+        public abstract boolean active();
+
+        /** The world's old generator, for the old terrain (no decoration). */
+        public abstract IChunkProvider pristine(WorldServer w);
+
+        /** The world's own ground (rock, dirt, turf): player-placed when it stands where the old terrain had open air. */
+        public abstract boolean ground(Block b);
+
+        /** Natural in the old terrain besides the ground and what every world shares. */
+        public abstract boolean naturalHere(Block b);
+
+        public abstract Block fill();
+
+        public abstract int fillMeta();
+
+        /** New tree parts (they go whole within 2 blocks of a build). */
+        public abstract boolean tree(Block b);
+
+        /** New plants (removed next to a build; room to fill under one). */
+        public abstract boolean plant(Block b);
+
+        /** What else the new terrain grows over a build's columns (cut away). */
+        public abstract boolean newGrowth(Block b);
+
+        /** Room to fill under a build besides air, liquids and plants. */
+        public boolean openHere(Block b) {
+            return false;
+        }
+
+        File folder() {
+            return new File(new File(DimensionManager.getCurrentSaveRootDirectory(), "DIM" + dim), "valier-moon-merge");
+        }
     }
 
-    /** At server start: if chunks are waiting, merge them on the first tick (with the new terrain on). */
-    public static void serverStarting() {
-        File f = folder();
-        if (!f.isDirectory()) return;
-        if (!MoonBiomes.active()) {
-            ValierTweaks.LOG.warn("Moon merge: " + f + " is waiting, but the Moon biomes are off; nothing is merged");
-            return;
+    /** The Moon (2.6.0). */
+    public static final Site MOON = new Site(28, "Moon") {
+
+        @Override
+        public boolean active() {
+            return MoonBiomes.active();
         }
-        ValierTweaks.LOG.info("Moon merge: " + f + " is waiting; it runs on the first server tick");
-        FMLCommonHandler.instance().bus().register(new FirstTick(f));
+
+        @Override
+        public IChunkProvider pristine(WorldServer w) {
+            return new ChunkProviderMoon(w, w.getSeed(), false);
+        }
+
+        @Override
+        public boolean ground(Block b) {
+            return b == GCBlocks.blockMoon;
+        }
+
+        @Override
+        public boolean naturalHere(Block b) {
+            return b == GCBlocks.fallenMeteor;
+        }
+
+        @Override
+        public Block fill() {
+            return GCBlocks.blockMoon;
+        }
+
+        @Override
+        public int fillMeta() {
+            return 4;
+        }
+
+        @Override
+        public boolean tree(Block b) {
+            return b instanceof BlockSilverwoodLog || b == com.valier.tweaks.ModBlocks.silverLeaves || b == com.valier.tweaks.ModBlocks.glowcapStem
+                || b == com.valier.tweaks.ModBlocks.glowcapCap || b == com.valier.tweaks.ModBlocks.glowVine;
+        }
+
+        @Override
+        public boolean plant(Block b) {
+            return b instanceof BlockMoonDeco && ((BlockMoonDeco) b).plant();
+        }
+
+        @Override
+        public boolean newGrowth(Block b) {
+            return b instanceof BlockMoonDeco || b instanceof BlockSilverwoodLog || b == Blocks.packed_ice;
+        }
+
+        @Override
+        public boolean openHere(Block b) {
+            return b instanceof BlockFloatingPad;
+        }
+    };
+
+    static File folder() {
+        return MOON.folder();
+    }
+
+    /** At server start: if chunks are waiting (Moon, and Mars from 2.9.0), merge them on the first tick (new terrain on). */
+    public static void serverStarting() {
+        List<Site> sites = new ArrayList<>();
+        sites.add(MOON);
+        if (cpw.mods.fml.common.Loader.isModLoaded("GalacticraftMars")) sites.add(com.valier.tweaks.planet.PlanetMerge.MARS);
+        for (Site site : sites) {
+            File f = site.folder();
+            if (!f.isDirectory()) continue;
+            if (!site.active()) {
+                ValierTweaks.LOG.warn(site.name + " merge: " + f + " is waiting, but the " + site.name + " biomes are off; nothing is merged");
+                continue;
+            }
+            ValierTweaks.LOG.info(site.name + " merge: " + f + " is waiting; it runs on the first server tick");
+            FMLCommonHandler.instance().bus().register(new FirstTick(site, f));
+        }
     }
 
     /** Runs the merge once, at the end of the first server tick. */
     public static final class FirstTick {
 
+        private final Site site;
         private final File f;
         private boolean ran;
 
-        FirstTick(File f) {
+        FirstTick(Site site, File f) {
+            this.site = site;
             this.f = f;
         }
 
@@ -86,30 +196,34 @@ public final class MoonMerge {
             if (e.phase != TickEvent.Phase.END || ran) return;
             ran = true;
             try {
-                run(f);
+                run(site, f);
             } catch (Throwable t) {
-                ValierTweaks.LOG.error("Moon merge failed; the recordings stay in " + f, t);
+                ValierTweaks.LOG.error(site.name + " merge failed; the recordings stay in " + f, t);
             }
         }
     }
 
     static void run(File f) throws Exception {
-        if (DimensionManager.getWorld(DIM) == null) DimensionManager.initDimension(DIM);
-        WorldServer w = DimensionManager.getWorld(DIM);
+        run(MOON, f);
+    }
+
+    static void run(Site site, File f) throws Exception {
+        if (DimensionManager.getWorld(site.dim) == null) DimensionManager.initDimension(site.dim);
+        WorldServer w = DimensionManager.getWorld(site.dim);
         File[] files = f.listFiles((d, n) -> n.startsWith("c.") && n.endsWith(".nbt"));
-        StringBuilder report = new StringBuilder("Moon merge, " + new java.util.Date() + "\n");
+        StringBuilder report = new StringBuilder(site.name + " merge, " + new java.util.Date() + "\n");
         for (File file : files == null ? new File[0] : files) {
             String[] p = file.getName().split("\\.");
-            report.append(merge(w, Integer.parseInt(p[1]), Integer.parseInt(p[2]), file));
+            report.append(merge(site, w, Integer.parseInt(p[1]), Integer.parseInt(p[2]), file));
         }
         File out = new File(f.getParentFile(), "valier-moon-merge-report.txt");
         try (PrintWriter pw = new PrintWriter(out, StandardCharsets.UTF_8.name())) {
             pw.print(report);
         }
         File done = new File(f.getParentFile(), "valier-moon-merge.done-" + System.currentTimeMillis());
-        if (!f.renameTo(done)) ValierTweaks.LOG.error("Moon merge: could not rename " + f + "; it will run again");
+        if (!f.renameTo(done)) ValierTweaks.LOG.error(site.name + " merge: could not rename " + f + "; it will run again");
         w.theChunkProviderServer.saveChunks(true, null);
-        for (String line : report.toString().split("\n")) ValierTweaks.LOG.info("[Moon merge] " + line);
+        for (String line : report.toString().split("\n")) ValierTweaks.LOG.info("[" + site.name + " merge] " + line);
     }
 
     // ---- one chunk ----
@@ -147,8 +261,8 @@ public final class MoonMerge {
         }
     }
 
-    private static boolean natural(Block b) {
-        if (b == GCBlocks.blockMoon || b == Blocks.bedrock || b == GCBlocks.fallenMeteor || b == Blocks.mob_spawner || b == Blocks.web
+    private static boolean natural(Site site, Block b) {
+        if (site.ground(b) || site.naturalHere(b) || b == Blocks.bedrock || b == Blocks.mob_spawner || b == Blocks.web
             || b == Blocks.lava || b == Blocks.flowing_lava) return true;
         Object n = Block.blockRegistry.getNameForObject(b);
         String s = n == null ? "" : n.toString();
@@ -159,7 +273,7 @@ public final class MoonMerge {
         return b == Blocks.air;
     }
 
-    static String merge(WorldServer w, int cx, int cz, File file) throws Exception {
+    static String merge(Site site, WorldServer w, int cx, int cz, File file) throws Exception {
         NBTTagCompound root;
         try (FileInputStream in = new FileInputStream(file)) {
             root = CompressedStreamTools.readCompressed(in);
@@ -173,7 +287,7 @@ public final class MoonMerge {
         java.lang.reflect.Method read = ReflectionHelper.findMethod(AnvilChunkLoader.class, loader,
             new String[] { "readChunkFromNBT", "func_75823_a" }, World.class, NBTTagCompound.class);
         Chunk old = (Chunk) read.invoke(loader, w, blocksOnly);
-        Chunk pristine = new ChunkProviderMoon(w, w.getSeed(), false).provideChunk(cx, cz);
+        Chunk pristine = site.pristine(w).provideChunk(cx, cz);
         int bx = cx << 4, bz = cz << 4;
         StringBuilder r = new StringBuilder("chunk " + cx + "," + cz + " (blocks x " + bx + ".." + (bx + 15) + ", z " + bz + ".." + (bz + 15) + "):\n");
 
@@ -188,17 +302,17 @@ public final class MoonMerge {
             }
             if (b == g && old.getBlockMetadata(x, y, z) == pristine.getBlockMetadata(x, y, z)) continue;
             boolean placed = false;
-            if (!natural(b)) {
+            if (!natural(site, b)) {
                 placed = true;
                 byKind++;
-            } else if (b == GCBlocks.blockMoon && air(g)) {
+            } else if (site.ground(b) && air(g)) {
                 placed = true;
                 byOpenAir++;
             }
             if (placed) player[(x * 16 + z) * 256 + y] = true;
         }
-        r.append("  player blocks: ").append(byKind).append(" not natural Moon blocks, ").append(byOpenAir)
-            .append(" moon blocks where the old terrain had open air; ").append(dug).append(" old-terrain blocks dug out\n");
+        r.append("  player blocks: ").append(byKind).append(" not natural ").append(site.name).append(" blocks, ").append(byOpenAir)
+            .append(" ground blocks where the old terrain had open air; ").append(dug).append(" old-terrain blocks dug out\n");
 
         // 2. Builds: touching player blocks, each in a box one block lower (its floor).
         List<Box> boxes = new ArrayList<>();
@@ -276,13 +390,13 @@ public final class MoonMerge {
                     copied++;
                 }
                 int depth = 0;
-                for (int y = box.y0 - 1; y > 0 && open(w.getBlock(bx + x, y, bz + z)); y--, depth++) {
-                    w.setBlock(bx + x, y, bz + z, GCBlocks.blockMoon, 4, 2);
+                for (int y = box.y0 - 1; y > 0 && open(site, w.getBlock(bx + x, y, bz + z)); y--, depth++) {
+                    w.setBlock(bx + x, y, bz + z, site.fill(), site.fillMeta(), 2);
                     filled++;
                 }
                 deepest = Math.max(deepest, depth);
                 int over = 0;
-                for (int y = box.y1 + 1; y < 256 && !air(w.getBlock(bx + x, y, bz + z)) && newGround(w.getBlock(bx + x, y, bz + z)); y++, over++) {
+                for (int y = box.y1 + 1; y < 256 && !air(w.getBlock(bx + x, y, bz + z)) && newGround(site, w.getBlock(bx + x, y, bz + z)); y++, over++) {
                     w.setBlockToAir(bx + x, y, bz + z);
                     cleared++;
                 }
@@ -298,8 +412,8 @@ public final class MoonMerge {
                 for (int y = box.y0; y < 256; y++) {
                     if (box.in(x, y, z)) continue;
                     Block b = w.getBlock(bx + x, y, bz + z);
-                    if (tree(b)) q.add(new int[] { bx + x, y, bz + z });
-                    else if (b instanceof BlockMoonDeco && ((BlockMoonDeco) b).plant()) {
+                    if (site.tree(b)) q.add(new int[] { bx + x, y, bz + z });
+                    else if (site.plant(b)) {
                         w.setBlockToAir(bx + x, y, bz + z);
                         plants++;
                     }
@@ -309,17 +423,17 @@ public final class MoonMerge {
         while (!q.isEmpty()) {
             int[] p = q.poll();
             if (Math.abs(p[0] - bx - 8) > 24 || Math.abs(p[2] - bz - 8) > 24 || inAny(boxes, p[0] - bx, p[1], p[2] - bz)) continue;
-            if (!gone.add(((long) p[0] << 40) ^ ((long) p[1] << 20) ^ (p[2] & 0xFFFFFL)) || !tree(w.getBlock(p[0], p[1], p[2]))) continue;
+            if (!gone.add(((long) p[0] << 40) ^ ((long) p[1] << 20) ^ (p[2] & 0xFFFFFL)) || !site.tree(w.getBlock(p[0], p[1], p[2]))) continue;
             w.setBlockToAir(p[0], p[1], p[2]);
             trees++;
             for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 1; dy++) for (int dz = -1; dz <= 1; dz++)
                 if (p[1] + dy > 0 && p[1] + dy < 256) q.add(new int[] { p[0] + dx, p[1] + dy, p[2] + dz });
         }
-        if (trees + plants > 0) r.append("  removed new growth next to the builds: ").append(trees).append(" blocks of trees and glowcaps, ")
+        if (trees + plants > 0) r.append("  removed new growth next to the builds: ").append(trees).append(" blocks of trees, ")
             .append(plants).append(" plants\n");
-        r.append("  copied ").append(copied).append(" places; filled ").append(filled).append(" with moon rock under the builds (deepest ")
+        r.append("  copied ").append(copied).append(" places; filled ").append(filled).append(" with ").append(site.name).append(" rock under the builds (deepest ")
             .append(deepest).append("); cleared ").append(cleared).append(" new-ground blocks over them (highest ").append(highest).append(")\n");
-        if (deepest > 6) r.append("    LOOK: a build stands up to ").append(deepest).append(" blocks over the new ground, now on a moon-rock plinth\n");
+        if (deepest > 6) r.append("    LOOK: a build stands up to ").append(deepest).append(" blocks over the new ground, now on a rock plinth\n");
         if (highest > 6) r.append("    LOOK: the new ground rose up to ").append(highest).append(" blocks over a build; it was cut away round it\n");
 
         // 5. Tile entities, scheduled ticks and non-living entities in the boxes.
@@ -377,22 +491,14 @@ public final class MoonMerge {
         return false;
     }
 
-    /** New tree parts: silverwood logs and leaves, glowcap stems and caps, glow vines. */
-    private static boolean tree(Block b) {
-        return b instanceof BlockSilverwoodLog || b == com.valier.tweaks.ModBlocks.silverLeaves || b == com.valier.tweaks.ModBlocks.glowcapStem
-            || b == com.valier.tweaks.ModBlocks.glowcapCap || b == com.valier.tweaks.ModBlocks.glowVine;
-    }
-
     /** Room under a build to fill: air, water and plants. */
-    private static boolean open(Block b) {
-        return b == Blocks.air || b.getMaterial().isLiquid() || b instanceof BlockMoonDeco && ((BlockMoonDeco) b).plant()
-            || b instanceof BlockFloatingPad;
+    private static boolean open(Site site, Block b) {
+        return b == Blocks.air || b.getMaterial().isLiquid() || site.plant(b) || site.openHere(b);
     }
 
-    /** What the new terrain grew over a build's columns: ground, trees, glowcaps, plants, crystal. */
-    private static boolean newGround(Block b) {
-        return b == GCBlocks.blockMoon || b instanceof BlockMoonDeco || b instanceof BlockSilverwoodLog || b == Blocks.packed_ice
-            || b.getMaterial().isLiquid() || natural(b);
+    /** What the new terrain grew over a build's columns: ground, trees, plants, crystal. */
+    private static boolean newGround(Site site, Block b) {
+        return site.ground(b) || site.newGrowth(b) || site.tree(b) || b.getMaterial().isLiquid() || natural(site, b);
     }
 
     private static String diff(NBTTagCompound a, NBTTagCompound b) {

@@ -27,6 +27,10 @@ The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/release
   Witchery and Magic Bees items no higher than the tier 3 rocket stage: no research shortcuts, nothing from Avaritia
   or Draconic Evolution. Their dearest offers cost compressed meteoric iron.
 - **Biome IDs** 2900 to 2935 (EndlessIDs), in config.
+- **Regenerating an old Mars** keeps its builds as the Moon's merge does: with the server stopped,
+  `python -I tools/moon_prune.py --world <World> --dim DIM29 --merge x,z ... --apply --backup <folder>` records the
+  chunks named and drops Mars. On the next start with marsBiomes on, their player-placed blocks, tile entities and
+  entities go back on the new terrain, on Mars rock, and `DIM29/valier-moon-merge-report.txt` says what was done.
 
 ## 2.8.0: Essentia Tubes, the Aspect Prism, Moon trades and Moon colours (every player needs 2.8.0: new blocks and an item)
 

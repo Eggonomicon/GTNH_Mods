@@ -14,6 +14,9 @@ oxygen machine the same way (for a build that crosses into it). --keep x,z (repe
 instead. The Moon's village starts (data/MoonVillage.dat) and village records (data/villages.dat) go to the backup
 too: they hold the old ground heights and would rebuild villages at them. Copying the backup's DIM28 back over the
 world (and deleting valier-moon-merge) undoes it all.
+
+2.9.0: --dim DIM29 does the same for Mars (Mars has no oxygen machines on Valier: name the chunks with --merge). Old
+Mars' own blocks (its rock, cave sludge and vines, sand, dungeon pieces, AE2 meteorites) count as natural there.
 """
 import argparse, gzip, hashlib, io, os, shutil, struct, sys, zlib
 
@@ -95,6 +98,12 @@ def server_running(world):
 
 NATURAL = ('GalacticraftCore:tile.moonBlock', 'minecraft:bedrock', 'GalacticraftCore:tile.fallenMeteor', 'minecraft:mob_spawner',
            'minecraft:web', 'minecraft:lava', 'minecraft:flowing_lava', 'Thaumcraft:blockAiry')
+# 2.9.0: old Mars' own (--dim DIM29): its rock, cave sludge and vines, sand, the dungeon's torches, glowstone, eggs and
+# chest, fire, and AE2 meteorites. MoonMerge's Mars site (PlanetMerge) counts the same blocks as natural.
+NATURAL_MARS = ('GalacticraftMars:tile.mars', 'GalacticraftMars:tile.sludge', 'GalacticraftMars:tile.cavernVines',
+                'GalacticraftMars:tile.slimelingEgg', 'GalacticraftMars:tile.creeperEgg', 'GalacticraftMars:tile.treasureT2',
+                'GalacticraftCore:tile.unlitTorch', 'minecraft:sand', 'minecraft:glowstone', 'minecraft:fire',
+                'appliedenergistics2:tile.BlockSkyStone', 'appliedenergistics2:tile.BlockSkyChest')
 
 
 def block_names(world):
@@ -104,8 +113,8 @@ def block_names(world):
     return {e['V']: e['K'][1:] for e in ld['FML']['ItemData'] if e['K'].startswith('\x01')}
 
 
-def player_looking(lvl, names):
-    """(x, y, z) world positions of blocks that are not natural Moon blocks (for the edge report)."""
+def player_looking(lvl, names, natural=NATURAL):
+    """(x, y, z) world positions of blocks that are not natural there (for the edge report)."""
     out = []
     cx, cz = lvl['xPos'], lvl['zPos']
     for s in lvl.get('Sections') or []:
@@ -116,7 +125,7 @@ def player_looking(lvl, names):
             if add2: v |= ((add2[j >> 1] >> ((j & 1) * 4)) & 15) << 12
             if not v: continue
             n = names.get(v, '?')
-            if n in NATURAL or n.startswith('gregtech:gt.blockores'): continue
+            if n in natural or n.startswith('gregtech:gt.blockores'): continue
             out.append((cx * 16 + (j & 15), s['Y'] * 16 + (j >> 8), cz * 16 + ((j >> 4) & 15), n))
     return out
 
@@ -137,6 +146,7 @@ def main():
     if a.apply and server_running(a.world): sys.exit('the world is locked: stop the server first')
     if os.path.isdir(merge_dir): sys.exit(merge_dir + ' is still waiting from an earlier run: start the server once first')
     names = block_names(a.world)
+    natural = NATURAL + NATURAL_MARS if a.dim == 'DIM29' else NATURAL
 
     keep = {tuple(int(v) for v in k.split(',')) for k in a.keep}
     oxygen = {}  # (cx, cz) -> [(id, x, y, z)]
@@ -168,7 +178,7 @@ def main():
             for dz in (-1, 0, 1):
                 n = (cx + dx, cz + dz)
                 if n == (cx, cz) or n not in payloads or n in oxygen or n in keep: continue
-                near = [p for p in player_looking(chunk_nbt(payloads[n])['Level'], names)
+                near = [p for p in player_looking(chunk_nbt(payloads[n])['Level'], names, natural)
                         if cx * 16 - 4 <= p[0] <= cx * 16 + 19 and cz * 16 - 4 <= p[2] <= cz * 16 + 19]
                 if not near: continue
                 kinds = {}
@@ -176,6 +186,7 @@ def main():
                 print('    NOTE: %d non-natural blocks next to it in chunk %d,%d (x %d..%d, y %d..%d, z %d..%d): %s; they regenerate'
                       % (len(near), n[0], n[1], min(p[0] for p in near), max(p[0] for p in near), min(p[1] for p in near),
                          max(p[1] for p in near), min(p[2] for p in near), max(p[2] for p in near), kinds))
+                if len(near) <= 20: print('      at ' + ', '.join('%d %d %d' % p[:3] for p in near))
     for k in sorted(keep): print('  keep chunk %d,%d whole%s' % (k[0], k[1], '' if k in payloads else ' (not generated: nothing to keep)'))
     kept = {k for k in keep if k in payloads}
     extra = [os.path.join(dim, 'data', n) for n in ('MoonVillage.dat', 'villages.dat') if os.path.exists(os.path.join(dim, 'data', n))]
