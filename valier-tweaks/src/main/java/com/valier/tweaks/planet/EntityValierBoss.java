@@ -957,12 +957,230 @@ public abstract class EntityValierBoss extends EntityMob implements IBossDisplay
         }
     }
 
+    public static class BarrowKing extends EntityValierBoss {
+
+        public BarrowKing(World w) {
+            super(w, BossSpec.BARROW_KING);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.BARROW_KING;
+        }
+    }
+
+    public static class HeartWarden extends EntityValierBoss {
+
+        public HeartWarden(World w) {
+            super(w, BossSpec.HEART_WARDEN);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.HEART_WARDEN;
+        }
+    }
+
+    public static class Hatchling extends EntityValierBoss {
+
+        public Hatchling(World w) {
+            super(w, BossSpec.HATCHLING);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.HATCHLING;
+        }
+    }
+
+    public static class PrismWyrm extends EntityValierBoss {
+
+        public PrismWyrm(World w) {
+            super(w, BossSpec.PRISM_WYRM);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.PRISM_WYRM;
+        }
+    }
+
+    public static class TwinSunPhoenix extends EntityValierBoss {
+
+        public TwinSunPhoenix(World w) {
+            super(w, BossSpec.TWIN_SUN_PHOENIX);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.TWIN_SUN_PHOENIX;
+        }
+    }
+
+    public static class FirethornBehemoth extends EntityValierBoss {
+
+        public FirethornBehemoth(World w) {
+            super(w, BossSpec.FIRETHORN_BEHEMOTH);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.FIRETHORN_BEHEMOTH;
+        }
+    }
+
+    public static class GlareStalker extends EntityValierBoss {
+
+        public GlareStalker(World w) {
+            super(w, BossSpec.GLARE_STALKER);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.GLARE_STALKER;
+        }
+    }
+
+    public static class AbyssLeviathan extends EntityValierBoss {
+
+        public AbyssLeviathan(World w) {
+            super(w, BossSpec.ABYSS_LEVIATHAN);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.ABYSS_LEVIATHAN;
+        }
+    }
+
+    public static class StormGull extends EntityValierBoss {
+
+        public StormGull(World w) {
+            super(w, BossSpec.STORM_GULL);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.STORM_GULL;
+        }
+    }
+
+    public static class FogLeviathan extends EntityValierBoss {
+
+        public FogLeviathan(World w) {
+            super(w, BossSpec.FOG_LEVIATHAN);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.FOG_LEVIATHAN;
+        }
+    }
+
+    public static class StoneShepherd extends EntityValierBoss {
+
+        public StoneShepherd(World w) {
+            super(w, BossSpec.STONE_SHEPHERD);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.STONE_SHEPHERD;
+        }
+    }
+
+    public static class Nestmother extends EntityValierBoss {
+
+        public Nestmother(World w) {
+            super(w, BossSpec.NESTMOTHER);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.NESTMOTHER;
+        }
+    }
+
+    public static class SpinningSentinel extends EntityValierBoss {
+
+        public SpinningSentinel(World w) {
+            super(w, BossSpec.SPINNING_SENTINEL);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.SPINNING_SENTINEL;
+        }
+    }
+
+    public static class OldWyrm extends EntityValierBoss {
+
+        public OldWyrm(World w) {
+            super(w, BossSpec.OLD_WYRM);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.OLD_WYRM;
+        }
+    }
+
+    public static class PressedGiant extends EntityValierBoss {
+
+        public PressedGiant(World w) {
+            super(w, BossSpec.PRESSED_GIANT);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.PRESSED_GIANT;
+        }
+    }
+
+    public static class GreenEyedWarden extends EntityValierBoss {
+
+        public GreenEyedWarden(World w) {
+            super(w, BossSpec.GREEN_EYED_WARDEN);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.GREEN_EYED_WARDEN;
+        }
+    }
+
+    public static class ShatteredChoir extends EntityValierBoss {
+
+        public ShatteredChoir(World w) {
+            super(w, BossSpec.SHATTERED_CHOIR);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.SHATTERED_CHOIR;
+        }
+    }
+
+    public static class Tidelord extends EntityValierBoss {
+
+        public Tidelord(World w) {
+            super(w, BossSpec.TIDELORD);
+        }
+
+        @Override
+        protected BossSpec specEarly() {
+            return BossSpec.TIDELORD;
+        }
+    }
+
     /** The class of each spec, in BossSpec order. */
     public static final Class<?>[] CLASSES = { BrineAncient.class, PaleLeviathan.class, RimeStag.class, AuroraWyrm.class, IronshellMatriarch.class,
         CairnWight.class, DimrootElder.class, FlareHound.class, DriftWyrm.class, Rimewarden.class, LodestoneColossus.class, UnmovingKing.class,
         FlareWarden.class, RockEater.class,
         // 2.11.0: band II
-        BrimstoneBehemoth.class, PlumeWraith.class, ScarpBasilisk.class, MirrorWraith.class, DomeTortoise.class, AcidWyrm.class, CinderbloomQueen.class, PlumeSerpent.class, DeepMother.class, MethaneKraken.class, AmberSleeper.class, CryovolcanoDrake.class, DuskcapShambler.class, CrownWarden.class, CliffHunter.class, RedEyedStalker.class, NightrootHeart.class, GeyserTitan.class, Starfallen.class, Sunwarden.class, Stormcaller.class, HazeColossus.class, GloamLich.class, Seamstress.class, CinderSmith.class, Retrograde.class };
+        BrimstoneBehemoth.class, PlumeWraith.class, ScarpBasilisk.class, MirrorWraith.class, DomeTortoise.class, AcidWyrm.class, CinderbloomQueen.class, PlumeSerpent.class, DeepMother.class, MethaneKraken.class, AmberSleeper.class, CryovolcanoDrake.class, DuskcapShambler.class, CrownWarden.class, CliffHunter.class, RedEyedStalker.class, NightrootHeart.class, GeyserTitan.class, Starfallen.class, Sunwarden.class, Stormcaller.class, HazeColossus.class, GloamLich.class, Seamstress.class, CinderSmith.class, Retrograde.class,
+        // 2.12.0: band III
+        BarrowKing.class, HeartWarden.class, Hatchling.class, PrismWyrm.class, TwinSunPhoenix.class, FirethornBehemoth.class, GlareStalker.class, AbyssLeviathan.class, StormGull.class, FogLeviathan.class, StoneShepherd.class, Nestmother.class, SpinningSentinel.class, OldWyrm.class, PressedGiant.class, GreenEyedWarden.class, ShatteredChoir.class, Tidelord.class };
 
     public static EntityValierBoss make(BossSpec s, World w) {
         try {

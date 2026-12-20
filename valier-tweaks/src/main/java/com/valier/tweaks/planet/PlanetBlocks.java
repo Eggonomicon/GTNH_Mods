@@ -182,6 +182,7 @@ public final class PlanetBlocks {
         wood(marsglowPlanks, marsglowLeaves, marsglowSapling, marsglowLog, PlanetFeatures.Tree.MARSGLOW);
         wood(duskPlanks, duskLeaves, duskSapling, duskLog, PlanetFeatures.Tree.DUSKWILLOW);
         BandTwoBlocks.register(); // 2.11.0: band II
+        BandThreeBlocks.register(); // 2.12.0: band III
         all = list.toArray(new Block[0]);
     }
 }

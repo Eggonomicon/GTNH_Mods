@@ -34,11 +34,13 @@ public class VaultDungeon extends MapGenDungeon {
 
     static final String[] WORLDS = { "europa", "ganymede", "callisto", "ross128b", "asteroids",
         // 2.11.0: band II's (Io, Enceladus and Proteus keep GalaxySpace's dungeons)
-        "mercury", "venus", "titan", "oberon", "miranda", "ross128ba", "triton" };
+        "mercury", "venus", "titan", "oberon", "miranda", "ross128ba", "triton",
+        // 2.12.0: band III's (Pluto keeps GalaxySpace's dungeon)
+        "makemake", "haumea", "acentauri", "barnardae", "barnardaf", "vegab", "tcetie" };
     final int index, y;
 
     public VaultDungeon(int index, int y) {
-        super(VaultBlocks.brick, index, 8, 16, 3);
+        super(VaultBlocks.brick(index), index & 15, 8, 16, 3);
         this.index = index;
         this.y = y;
         for (int i = 0; i < 2; i++) otherRooms.add(new Room(null, 0, 0, 0, ForgeDirection.UNKNOWN, Room.EMPTY));
@@ -51,7 +53,7 @@ public class VaultDungeon extends MapGenDungeon {
     /** 2.11.0: the dungeon of a world, or null if it has none of ours. */
     public static VaultDungeon of(String world) {
         for (int i = 0; i < WORLDS.length; i++) if (WORLDS[i].equals(world) && !world.equals("asteroids"))
-            return new VaultDungeon(i, world.equals("titan") ? 10 : 25); // Titan's seas lie low: its vault goes deeper
+            return new VaultDungeon(i, world.equals("titan") || world.equals("tcetie") ? 10 : 25); // Titan's and T Ceti E's seas lie low: their vaults go deeper
         return null;
     }
 
@@ -135,10 +137,10 @@ public class VaultDungeon extends MapGenDungeon {
             int hx = posX + sx / 2, hz = posZ + sz / 2;
             switch (kind) {
                 case BOSS:
-                    if (placeBlock(ids, meta, hx, posY - 1, hz, cx, cz, VaultBlocks.spawner, wm)) todo.add(new int[] { BOSS, hx, posY - 1, hz });
+                    if (placeBlock(ids, meta, hx, posY - 1, hz, cx, cz, VaultBlocks.spawner(idx()), wm)) todo.add(new int[] { BOSS, hx, posY - 1, hz });
                     break;
                 case TREASURE:
-                    if (placeBlock(ids, meta, hx, posY, hz, cx, cz, VaultBlocks.treasure, wm)) todo.add(new int[] { TREASURE, hx, posY, hz });
+                    if (placeBlock(ids, meta, hx, posY, hz, cx, cz, VaultBlocks.treasure(idx()), wm)) todo.add(new int[] { TREASURE, hx, posY, hz });
                     break;
                 case SPAWNER:
                     if (placeBlock(ids, meta, hx, posY, hz, cx, cz, Blocks.mob_spawner, 0)) todo.add(new int[] { SPAWNER, hx, posY, hz });
@@ -152,6 +154,10 @@ public class VaultDungeon extends MapGenDungeon {
                     break;
                 default:
             }
+        }
+
+        int idx() {
+            return ((VaultDungeon) dungeonInstance).index;
         }
 
         @Override
@@ -171,12 +177,12 @@ public class VaultDungeon extends MapGenDungeon {
                 int x = t[1], y = t[2], z = t[3];
                 switch (t[0]) {
                     case BOSS:
-                        worldObj.setBlock(x, y, z, VaultBlocks.spawner, idx, 3);
+                        worldObj.setBlock(x, y, z, VaultBlocks.spawner(idx), idx & 15, 3);
                         TileEntity te = worldObj.getTileEntity(x, y, z);
                         if (te instanceof VaultBlocks.TileGuardianSpawner) ((VaultBlocks.TileGuardianSpawner) te).setRoom(new Vector3(posX, posY, posZ),
                             new Vector3(sx, sy, sz));
                         break;
-                    case TREASURE: worldObj.setBlock(x, y, z, VaultBlocks.treasure, idx, 3); break;
+                    case TREASURE: worldObj.setBlock(x, y, z, VaultBlocks.treasure(idx), idx & 15, 3); break;
                     case SPAWNER: PlanetLoot.guard(worldObj, x, y, z); break;
                     case CHESTS:
                         worldObj.setBlock(x, y, z, Blocks.chest, 0, 2);

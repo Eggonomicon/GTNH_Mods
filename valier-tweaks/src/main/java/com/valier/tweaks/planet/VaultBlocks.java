@@ -35,8 +35,37 @@ public final class VaultBlocks {
 
     static final String[] NAMES = { "reliquary", "lodestone_vault", "barrow", "flare_bunker", "hollow_vault",
         // 2.11.0: band II's
-        "sunken_observatory", "storm_temple", "lantern_temple", "starless_crypt", "seam_vault", "ember_forge", "backward_spire" };
+        "sunken_observatory", "storm_temple", "lantern_temple", "starless_crypt", "seam_vault", "ember_forge", "backward_spire",
+        // 2.12.0: band III's (from 16 on the second set of blocks: a block's meta holds 16)
+        "egg_vault", "spindle", "ember_hoard", "pressure_vault", "watchers_hall", "refraction_halls", "sunken_city" };
     public static Block brick, spawner, treasure;
+    /** 2.12.0: dungeons 16 and up, meta = dungeon - 16. */
+    public static Block brick3, spawner3, treasure3;
+
+    public static Block brick(int dungeon) {
+        return dungeon < 16 ? brick : brick3;
+    }
+
+    public static Block spawner(int dungeon) {
+        return dungeon < 16 ? spawner : spawner3;
+    }
+
+    public static Block treasure(int dungeon) {
+        return dungeon < 16 ? treasure : treasure3;
+    }
+
+    /** The dungeon a vault block and meta stand for. */
+    public static int dungeon(Block b, int meta) {
+        return meta + (b == brick3 || b == spawner3 || b == treasure3 ? 16 : 0);
+    }
+
+    public static boolean isBrick(Block b) {
+        return b == brick || b == brick3;
+    }
+
+    public static boolean isTreasure(Block b) {
+        return b == treasure || b == treasure3;
+    }
 
     private VaultBlocks() {}
 
@@ -48,6 +77,12 @@ public final class VaultBlocks {
         treasure = new Treasure().setCreativeTab(tab);
         GameRegistry.registerBlock(treasure, MetaItem.class, "vault_treasure");
         GameRegistry.registerTileEntity(TileGuardianSpawner.class, "valiertweaks.vault_spawner");
+        brick3 = new Brick().from(16).setCreativeTab(tab);
+        GameRegistry.registerBlock(brick3, MetaItem.class, "vault_brick3");
+        spawner3 = new Spawner().from(16);
+        GameRegistry.registerBlock(spawner3, MetaItem.class, "vault_spawner3");
+        treasure3 = ((Treasure) new Treasure().from(16)).setCreativeTab(tab);
+        GameRegistry.registerBlock(treasure3, MetaItem.class, "vault_treasure3");
     }
 
     public static class MetaItem extends ItemBlock {
@@ -64,7 +99,8 @@ public final class VaultBlocks {
 
         @Override
         public String getUnlocalizedName(ItemStack s) {
-            return super.getUnlocalizedName() + "." + NAMES[Math.max(0, Math.min(NAMES.length - 1, s.getItemDamage()))];
+            int off = field_150939_a instanceof Brick ? ((Brick) field_150939_a).off : field_150939_a instanceof Spawner ? ((Spawner) field_150939_a).off : 0;
+            return super.getUnlocalizedName() + "." + NAMES[Math.max(0, Math.min(NAMES.length - 1, off + s.getItemDamage()))];
         }
     }
 
@@ -73,6 +109,17 @@ public final class VaultBlocks {
 
         IIcon[] icons;
         final String base;
+        /** 2.12.0: the dungeon its meta 0 stands for. */
+        int off;
+
+        Brick from(int off) {
+            this.off = off;
+            return this;
+        }
+
+        int count() {
+            return Math.max(1, Math.min(16, NAMES.length - off));
+        }
 
         Brick() {
             this(Material.rock, "vault_brick");
@@ -91,8 +138,8 @@ public final class VaultBlocks {
         @Override
         @SideOnly(Side.CLIENT)
         public void registerBlockIcons(IIconRegister reg) {
-            icons = new IIcon[NAMES.length];
-            for (int i = 0; i < NAMES.length; i++) icons[i] = reg.registerIcon(ValierTweaks.MODID + ":vault/" + base + "_" + NAMES[i]);
+            icons = new IIcon[count()];
+            for (int i = 0; i < icons.length; i++) icons[i] = reg.registerIcon(ValierTweaks.MODID + ":vault/" + base + "_" + NAMES[off + i]);
         }
 
         @Override
@@ -108,12 +155,19 @@ public final class VaultBlocks {
         @Override
         @SuppressWarnings({ "unchecked", "rawtypes" })
         public void getSubBlocks(Item item, CreativeTabs tab, List list) {
-            for (int i = 0; i < NAMES.length; i++) list.add(new ItemStack(item, 1, i));
+            for (int i = 0; i < count(); i++) list.add(new ItemStack(item, 1, i));
         }
     }
 
     /** The guardian's spawner, set in the boss room's floor: unbreakable, drawn as its dungeon's brick. */
     static class Spawner extends BlockContainer {
+
+        int off;
+
+        Spawner from(int off) {
+            this.off = off;
+            return this;
+        }
 
         Spawner() {
             super(Material.rock);
@@ -128,7 +182,7 @@ public final class VaultBlocks {
 
         @Override
         public IIcon getIcon(int side, int meta) {
-            return brick.getIcon(side, meta);
+            return (off == 0 ? brick : brick3).getIcon(side, meta);
         }
 
         @Override
@@ -156,7 +210,7 @@ public final class VaultBlocks {
         @SuppressWarnings("unchecked")
         public void updateEntity() {
             if (worldObj != null && !worldObj.isRemote) bossClass = (Class<? extends micdoodle8.mods.galacticraft.core.entities.IBoss>) EntityValierBoss.CLASSES[BossSpec
-                .guardian(getBlockMetadata()).ordinal()];
+                .guardian(dungeon(getBlockType(), getBlockMetadata())).ordinal()];
             super.updateEntity();
         }
     }
@@ -177,12 +231,12 @@ public final class VaultBlocks {
             if (w.isRemote) return true;
             int meta = w.getBlockMetadata(x, y, z);
             ItemStack held = p.getHeldItem();
-            if (held == null || held.getItem() != BossItems.key || held.getItemDamage() != meta) {
+            if (held == null || held.getItem() != BossItems.key || held.getItemDamage() != off + meta) {
                 p.addChatMessage(new ChatComponentTranslation("tile." + ValierTweaks.MODID + ".vault_treasure.locked"));
                 return true;
             }
             if (!p.capabilities.isCreativeMode) held.stackSize--;
-            open(w, x, y, z, meta, w.rand);
+            open(w, x, y, z, off + meta, w.rand);
             p.addChatMessage(new ChatComponentTranslation("tile." + ValierTweaks.MODID + ".vault_treasure.opened"));
             w.playSoundEffect(x + 0.5, y + 0.5, z + 0.5, "random.chestopen", 1.0F, 0.6F);
             return true;

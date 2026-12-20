@@ -51,10 +51,14 @@ public final class BossItems {
     public static final int SALT_WARD = 0, LANTERN = 1, PENDANT = 2, HEARTWOOD_CHARM = 3, DRIFT_BELT = 4,
         // 2.11.0: band II's
         ASH_VEIL = 5, MIRROR_AMULET = 6, DEEP_PEARL = 7, KRAKENS_GRIP = 8, FROSTHEART_CHARM = 9, SHAMBLERS_CENSER = 10, CLIFF_GAUNTLETS = 11,
-        STALKERS_EYE = 12;
+        STALKERS_EYE = 12,
+        // 2.12.0: band III's
+        HEARTGLASS_LENS = 13, SHELL_CHARM = 14, PHOENIX_FEATHER = 15, GLARE_CLOAK = 16, ABYSS_LANTERN = 17, FOG_CAPE = 18;
     // the gear (BossSpec.unique codes from 100; 2.11.0: were 10 to 13)
     public static final int RIME_BOW = 100, AURORA_CLOAK = 101, WIGHT_HOOD = 102, FLARE_BOOTS = 103,
-        BRIMSTONE_MAUL = 104, BASILISK_DAGGER = 105, ACID_FANG = 106, PLUME_SPEAR = 107, DOME_PLATE = 108, CROWN_HELM = 109, GEYSER_BOOTS = 110;
+        BRIMSTONE_MAUL = 104, BASILISK_DAGGER = 105, ACID_FANG = 106, PLUME_SPEAR = 107, DOME_PLATE = 108, CROWN_HELM = 109, GEYSER_BOOTS = 110,
+        // 2.12.0: band III's
+        BARROW_CROWN = 111, THORNHIDE_PLATE = 112, STORM_BOOTS = 113, SHEPHERDS_CROOK = 114;
     /** 2.11.0: a unique that is a trophy (a craft material only that boss drops): T + its meta. */
     public static final int T = 200;
     // the trophies (boss_trophy metas)
@@ -63,23 +67,34 @@ public final class BossItems {
         // 2.11.0: band II's
         BRIMSTONE_HEART = 9, WRAITH_ASH = 10, BASILISK_EYE = 11, MIRROR_SHARD = 12, DOME_SCUTE = 13, ACID_TOOTH = 14, QUEENS_SEED = 15, PLUME_COIL = 16,
         GLOW_TENDRIL = 17, KRAKEN_BEAK = 18, SLEEPERS_AMBER = 19, DRAKE_FROSTHEART = 20, SHAMBLER_CAP = 21, CROWN_SHARD = 22, CLIFF_CLAW = 23,
-        STALKER_EYE = 24, NIGHTROOT_CORE = 25, TITANS_FROST = 26, FALLEN_STAR = 27;
+        STALKER_EYE = 24, NIGHTROOT_CORE = 25, TITANS_FROST = 26, FALLEN_STAR = 27,
+        // 2.12.0: band III's
+        BARROW_RUNE = 28, HEARTGLASS_CORE = 29, EGG_SHELL = 30, PRISM_SCALE = 31, SUNFIRE_ASH = 32, FIRETHORN_HIDE = 33, GLARE_LENS = 34,
+        LANTERN_SCALE = 35, STORM_FEATHER = 36, FOG_HIDE = 37, SHEPHERD_STONE = 38;
 
     static final String[] CHARMS = { "salt_ward", "leviathans_lantern", "lodestone_pendant", "heartwood_charm", "drift_scale_belt",
-        "ash_veil", "mirror_amulet", "deep_pearl", "krakens_grip", "frostheart_charm", "shamblers_censer", "cliff_claw_gauntlets", "stalkers_eye" };
+        "ash_veil", "mirror_amulet", "deep_pearl", "krakens_grip", "frostheart_charm", "shamblers_censer", "cliff_claw_gauntlets", "stalkers_eye",
+        "heartglass_lens", "hatchlings_shell_charm", "phoenix_feather", "glare_glass_cloak", "abyss_lantern", "fog_ray_glider_cape" };
     static final String[] TROPHIES = { "brine_heart", "leviathan_baleen", "rime_antler", "aurora_scale", "lodestone_carapace", "rune_cloth",
         "elder_heartwood", "flare_pelt", "drift_scale",
         "brimstone_heart", "wraith_ash", "basilisk_eye", "mirror_shard", "dome_scute", "acid_wyrm_tooth", "queens_seed", "plume_coil", "glow_tendril",
         "kraken_beak", "sleepers_amber", "drake_frostheart", "shambler_cap", "crown_shard", "cliff_claw", "stalker_eye", "nightroot_core",
-        "titans_frost", "fallen_star" };
+        "titans_frost", "fallen_star",
+        "barrow_rune", "heartglass_core", "egg_shell_shard", "prism_scale", "sunfire_ash", "firethorn_hide", "glare_lens", "leviathan_lantern_scale",
+        "storm_feather", "fog_ray_hide", "shepherd_stone" };
     static final String[] KEYS = { "reliquary_key", "lodestone_vault_key", "barrow_key", "bunker_key", "hollow_vault_key",
-        "observatory_key", "storm_temple_key", "lantern_temple_key", "starless_crypt_key", "seam_vault_key", "ember_forge_key", "backward_spire_key" };
+        "observatory_key", "storm_temple_key", "lantern_temple_key", "starless_crypt_key", "seam_vault_key", "ember_forge_key", "backward_spire_key",
+        // 2.12.0: band III's
+        "egg_vault_key", "spindle_key", "ember_hoard_key", "pressure_vault_key", "watchers_hall_key", "refraction_halls_key", "sunken_city_key" };
 
     public static Item charm, trophy, key, rimeBow, auroraCloak, wightHood, flareBoots;
     public static Block saltdelverLamp;
     // 2.11.0: band II's gear and what its craft materials make
     public static Item brimstoneMaul, basiliskDagger, acidFang, plumeSpear, domePlate, crownHelm, geyserBoots, nightrootBow, starCompass;
     public static Block cinderbloomLantern, amberLamp, sleeperStatue, nightrootLantern, starLantern;
+    // 2.12.0: band III's gear and what the Prism Scale makes
+    public static Item barrowCrown, thornhidePlate, stormBoots, shepherdsCrook;
+    public static Block prismLamp, prismGlass;
     static final boolean BAUBLES = Loader.isModLoaded("Baubles") || Loader.isModLoaded("Baubles|Expanded");
 
     private BossItems() {}
@@ -106,6 +121,7 @@ public final class BossItems {
         GameRegistry.addShapedRecipe(new ItemStack(saltdelverLamp, 4), "GSG", "SHS", "GSG", 'G', PlanetBlocks.glowSalt, 'S', PlanetBlocks.saltBrick, 'H',
             new ItemStack(trophy, 1, BRINE_HEART));
         registerBandTwo(tab);
+        registerBandThree(tab);
         VaultBlocks.register(tab);
     }
 
@@ -144,6 +160,31 @@ public final class BossItems {
         GameRegistry.addShapedRecipe(new ItemStack(starCompass), " S ", "SCS", " F ", 'S', BandTwoBlocks.starStone, 'C', net.minecraft.init.Items.compass, 'F', star);
     }
 
+    /** 2.12.0: band III's gear (diamond-tier, one small effect each) and the Prism Scale's lamp and glass. */
+    static void registerBandThree(CreativeTabs tab) {
+        barrowCrown = new ItemBossArmor("barrow_crown", 0, ItemArmor.ArmorMaterial.DIAMOND).setCreativeTab(tab);
+        GameRegistry.registerItem(barrowCrown, "barrow_crown");
+        thornhidePlate = new ItemBossArmor("thornhide_plate", 1, ItemArmor.ArmorMaterial.DIAMOND).setCreativeTab(tab);
+        GameRegistry.registerItem(thornhidePlate, "thornhide_plate");
+        stormBoots = new ItemBossArmor("storm_feather_boots", 3, ItemArmor.ArmorMaterial.DIAMOND).setCreativeTab(tab);
+        GameRegistry.registerItem(stormBoots, "storm_feather_boots");
+        shepherdsCrook = sword("shepherds_crook", tab);
+        prismLamp = lamp("prism_lamp", tab, Material.glass, Block.soundTypeGlass);
+        prismGlass = new net.minecraft.block.BlockGlass(Material.glass, false) {
+
+            @Override
+            @SideOnly(Side.CLIENT)
+            public int getRenderBlockPass() {
+                return 1;
+            }
+        }.setHardness(0.3F).setStepSound(Block.soundTypeGlass).setBlockName(ValierTweaks.MODID + ".prism_glass")
+            .setBlockTextureName(ValierTweaks.MODID + ":planet/prism_glass").setCreativeTab(tab);
+        GameRegistry.registerBlock(prismGlass, "prism_glass");
+        ItemStack scale = new ItemStack(trophy, 1, PRISM_SCALE);
+        GameRegistry.addShapedRecipe(new ItemStack(prismGlass, 8), "GGG", "GSG", "GGG", 'G', net.minecraft.init.Blocks.glass, 'S', scale);
+        GameRegistry.addShapedRecipe(new ItemStack(prismLamp, 4), "GCG", "CSC", "GCG", 'G', prismGlass, 'C', BandThreeBlocks.prismCrystal, 'S', scale);
+    }
+
     static Item sword(String name, CreativeTabs tab) {
         Item i = new ItemBossSword(name).setCreativeTab(tab);
         GameRegistry.registerItem(i, name);
@@ -172,6 +213,14 @@ public final class BossItems {
             case DOME_PLATE: return new ItemStack(domePlate);
             case CROWN_HELM: return new ItemStack(crownHelm);
             case GEYSER_BOOTS: return new ItemStack(geyserBoots);
+            case BARROW_CROWN: { // 2.12.0: with Unbreaking
+                ItemStack s = new ItemStack(barrowCrown);
+                s.addEnchantment(net.minecraft.enchantment.Enchantment.unbreaking, 2);
+                return s;
+            }
+            case THORNHIDE_PLATE: return new ItemStack(thornhidePlate);
+            case STORM_BOOTS: return new ItemStack(stormBoots);
+            case SHEPHERDS_CROOK: return new ItemStack(shepherdsCrook);
             default: return new ItemStack(flareBoots);
         }
     }
@@ -269,7 +318,8 @@ public final class BossItems {
     @Optional.Interface(iface = "baubles.api.expanded.IBaubleExpanded", modid = "Baubles|Expanded", striprefs = true)
     public static class ItemCharm extends ItemMeta implements baubles.api.expanded.IBaubleExpanded {
 
-        static final String[] TYPES = { "ring", "charm", "amulet", "charm", "belt", "charm", "amulet", "amulet", "gloves", "charm", "charm", "gloves", "charm" };
+        static final String[] TYPES = { "ring", "charm", "amulet", "charm", "belt", "charm", "amulet", "amulet", "gloves", "charm", "charm", "gloves", "charm",
+            "amulet", "charm", "charm", "cape", "charm", "cape" };
 
         ItemCharm() {
             super("boss_charm", CHARMS);
@@ -311,7 +361,40 @@ public final class BossItems {
                         }
                     } else if (e.ticksExisted % 40 == 0) e.getEntityData().removeTag("vtFrostHalved");
                     break;
+                // 2.12.0: band III's
+                case HEARTGLASS_LENS: // night vision in the dark (the light where the wearer stands), and no slowness
+                    if (e.ticksExisted % 40 == 0 && e.worldObj.getBlockLightValue((int) Math.floor(e.posX), (int) Math.floor(e.posY + e.getEyeHeight()),
+                        (int) Math.floor(e.posZ)) < 7) e.addPotionEffect(new PotionEffect(Potion.nightVision.id, 300, 0, true));
+                    if (e.ticksExisted % 20 == 0 && e.isPotionActive(Potion.moveSlowdown)) e.removePotionEffect(Potion.moveSlowdown.id);
+                    break;
+                case ABYSS_LANTERN: // water breathing and night vision under water (its own air; no oxygen in space)
+                    if (e.ticksExisted % 40 == 0 && e.isInsideOfMaterial(Material.water)) {
+                        e.setAir(300);
+                        e.addPotionEffect(new PotionEffect(Potion.nightVision.id, 300, 0, true));
+                    }
+                    break;
+                case GLARE_CLOAK: { // still for 3 s: invisible until it moves
+                    if (e.ticksExisted % 20 != 0) break;
+                    net.minecraft.nbt.NBTTagCompound d = e.getEntityData();
+                    double dx = e.posX - d.getDouble("vtGlareX"), dz = e.posZ - d.getDouble("vtGlareZ"), dy = e.posY - d.getDouble("vtGlareY");
+                    d.setDouble("vtGlareX", e.posX);
+                    d.setDouble("vtGlareY", e.posY);
+                    d.setDouble("vtGlareZ", e.posZ);
+                    if (dx * dx + dy * dy + dz * dz < 0.0025) {
+                        int still = d.getInteger("vtGlare") + 1;
+                        d.setInteger("vtGlare", still);
+                        if (still >= 3) e.addPotionEffect(new PotionEffect(Potion.invisibility.id, 30, 0, true));
+                    } else {
+                        if (d.getInteger("vtGlare") >= 3 && e.isPotionActive(Potion.invisibility)) e.removePotionEffect(Potion.invisibility.id);
+                        d.setInteger("vtGlare", 0);
+                    }
+                    break;
+                }
                 default:
+            }
+            if (s.getItemDamage() == FOG_CAPE && e.isSneaking() && !e.onGround && e.motionY < -0.15) { // 2.12.0: a slow glide while sneaking
+                e.motionY = -0.15;
+                e.fallDistance = 0;
             }
             if (s.getItemDamage() == KRAKENS_GRIP && e.isInWater() && (e.motionX * e.motionX + e.motionZ * e.motionZ) < 0.09) { // faster swimming
                 e.motionX *= 1.12;
@@ -522,6 +605,13 @@ public final class BossItems {
             if (wearsArmour(e.entityLiving, domePlate) && e.entityLiving.isSneaking()) e.ammount *= 0.7F;
             if (by instanceof EntityLivingBase && by != e.entityLiving && e.source.getSourceOfDamage() == by && wearsArmour(e.entityLiving, crownHelm))
                 by.attackEntityFrom(DamageSource.causeThornsDamage(e.entityLiving), e.ammount * 0.1F);
+            // 2.12.0: band III's
+            if (by instanceof EntityLivingBase && by != e.entityLiving && e.source.getSourceOfDamage() == by && wearsArmour(e.entityLiving, thornhidePlate))
+                by.attackEntityFrom(DamageSource.causeThornsDamage(e.entityLiving), 2F);
+            if (e.entityLiving instanceof net.minecraft.entity.passive.EntityWolf && ((net.minecraft.entity.passive.EntityWolf) e.entityLiving).isTamed()) {
+                EntityLivingBase owner = ((net.minecraft.entity.passive.EntityWolf) e.entityLiving).getOwner();
+                if (owner != null && wearsArmour(owner, barrowCrown)) e.ammount *= 0.7F;
+            }
             String type = e.source.getDamageType().toLowerCase(java.util.Locale.ROOT);
             if ((type.contains("frost") || type.contains("cold") || type.contains("freez")) && wears(e.entityLiving, FROSTHEART_CHARM) && rand.nextInt(5) == 0)
                 e.setCanceled(true);
@@ -535,6 +625,18 @@ public final class BossItems {
                 e.entityLiving.extinguish();
             }
             if (e.entityLiving.worldObj.isRemote || e.isCanceled()) return;
+            // 2.12.0: the Hatchling's Shell Charm (15% of melee hits) and the Shepherd's Crook (endermen calm before they strike)
+            Entity by = e.source.getEntity();
+            if (by instanceof EntityLivingBase && by != e.entityLiving && e.source.getSourceOfDamage() == by && !e.source.isProjectile()
+                && wears(e.entityLiving, SHELL_CHARM) && rand.nextInt(100) < 15) {
+                e.setCanceled(true);
+                return;
+            }
+            if (by instanceof net.minecraft.entity.monster.EntityEnderman && holds(e.entityLiving, shepherdsCrook)) {
+                ((net.minecraft.entity.EntityCreature) by).setTarget(null);
+                e.setCanceled(true);
+                return;
+            }
             // 2.11.0: the Ash Veil (a quarter of fire's hits) and the Mirror Amulet (15% of projectiles, turned back)
             if (e.source.isFireDamage() && wears(e.entityLiving, ASH_VEIL) && rand.nextInt(4) == 0) e.setCanceled(true);
             else if (e.source.isProjectile() && e.source.getSourceOfDamage() != null && wears(e.entityLiving, MIRROR_AMULET) && rand.nextInt(100) < 15) {
@@ -573,6 +675,32 @@ public final class BossItems {
             if (wearsArmour(e.entityLiving, auroraCloak)) e.distance = 3 + (e.distance - 3) / 2;
             if (wears(e.entityLiving, DRIFT_BELT)) e.distance = 3 + (e.distance - 3) / 2;
             if (e.distance < 8 && wears(e.entityLiving, CLIFF_GAUNTLETS)) e.distance = 0; // 2.11.0
+            if (wearsArmour(e.entityLiving, stormBoots) || e.entityLiving.isSneaking() && wears(e.entityLiving, FOG_CAPE)) e.distance = 0; // 2.12.0
+        }
+
+        /** 2.12.0: Storm Feather Boots: lightning does not touch the wearer. */
+        @SubscribeEvent
+        public void lightning(net.minecraftforge.event.entity.EntityStruckByLightningEvent e) {
+            if (e.entity instanceof EntityLivingBase && wearsArmour((EntityLivingBase) e.entity, stormBoots)) e.setCanceled(true);
+        }
+
+        /** 2.12.0: the Phoenix Feather saves its wearer once from death, leaving 4 hearts, then burns away. */
+        @SubscribeEvent
+        public void death(net.minecraftforge.event.entity.living.LivingDeathEvent e) {
+            if (e.entityLiving.worldObj.isRemote || !(e.entityLiving instanceof EntityPlayer) || !BAUBLES) return;
+            IInventory inv = Baubles.of((EntityPlayer) e.entityLiving);
+            if (inv == null) return;
+            for (int i = 0; i < inv.getSizeInventory(); i++) {
+                ItemStack s = inv.getStackInSlot(i);
+                if (s == null || s.getItem() != charm || s.getItemDamage() != PHOENIX_FEATHER) continue;
+                inv.setInventorySlotContents(i, null);
+                e.setCanceled(true);
+                e.entityLiving.setHealth(8F);
+                e.entityLiving.extinguish();
+                e.entityLiving.addPotionEffect(new PotionEffect(Potion.fireResistance.id, 200, 0));
+                e.entityLiving.worldObj.playSoundAtEntity(e.entityLiving, "mob.blaze.death", 1.0F, 1.4F);
+                return;
+            }
         }
 
         /** Arrows from the Rime Antler Bow are marked as they leave it. */

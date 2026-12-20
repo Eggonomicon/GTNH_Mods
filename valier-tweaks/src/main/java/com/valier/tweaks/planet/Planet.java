@@ -43,8 +43,18 @@ public final class Planet {
     public static final Planet PROTEUS = new Planet("proteus", "Proteus", 47, 52, 66, 0x50524F54L);
     public static final Planet TRITON = new Planet("triton", "Triton", 48, 40, 66, 0x54524954L);
     public static final Planet[] BAND2 = { IO, MERCURY, VENUS, ENCELADUS, TITAN, OBERON, MIRANDA, ROSS128BA, PROTEUS, TRITON };
+    // 2.12.0: band III, GalaxySpace's far worlds. Pluto keeps its GalaxySpace dungeon (deep, as Io's), so its ground stays above 52; T Ceti E's sea is at 110.
+    public static final Planet MAKEMAKE = new Planet("makemake", "Makemake", 25, 40, 66, 0x4D414B45L);
+    public static final Planet PLUTO = new Planet("pluto", "Pluto", 49, 52, 66, 0x504C5554L);
+    public static final Planet HAUMEA = new Planet("haumea", "Haumea", 83, 40, 66, 0x4841554DL);
+    public static final Planet ACENTAURI = new Planet("acentauri", "Alpha Centauri Bb", 31, 40, 66, 0x41434542L);
+    public static final Planet BARNARDA_E = new Planet("barnardae", "Barnarda E", 81, 40, 66, 0x42415245L);
+    public static final Planet BARNARDA_F = new Planet("barnardaf", "Barnarda F", 82, 40, 66, 0x42415246L);
+    public static final Planet VEGA_B = new Planet("vegab", "Vega B", 84, 40, 66, 0x56454742L);
+    public static final Planet TCETI_E = new Planet("tcetie", "T Ceti E", 85, 0, 110, 0x54434554L);
+    public static final Planet[] BAND3 = { MAKEMAKE, PLUTO, HAUMEA, ACENTAURI, BARNARDA_E, BARNARDA_F, VEGA_B, TCETI_E };
     public static final Planet[] ALL = { MARS, PHOBOS, DEIMOS, CERES, EUROPA, GANYMEDE, CALLISTO, ROSS128B, IO, MERCURY, VENUS, ENCELADUS, TITAN,
-        OBERON, MIRANDA, ROSS128BA, PROTEUS, TRITON };
+        OBERON, MIRANDA, ROSS128BA, PROTEUS, TRITON, MAKEMAKE, PLUTO, HAUMEA, ACENTAURI, BARNARDA_E, BARNARDA_F, VEGA_B, TCETI_E };
 
     public final String key, title;
     public final int dim;

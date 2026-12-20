@@ -35,6 +35,9 @@ public class LateMixinLoader implements ILateMixinLoader {
             "MixinWorldProviderVenus", "MixinWorldProviderEnceladus", "MixinWorldProviderTitan", "MixinWorldProviderOberon", "MixinWorldProviderMiranda",
             "MixinWorldProviderProteus", "MixinWorldProviderTriton")); // 2.11.0: band II
         if (loadedMods.contains("GalacticraftMars") && loadedMods.contains("gregtech")) mixins.add("MixinWorldProviderRoss128ba"); // 2.11.0, BartWorks' (in GT)
+        if (loadedMods.contains("GalacticraftMars") && loadedMods.contains("GalaxySpace")) mixins.addAll(Arrays.asList("MixinWorldProviderMakemake", "MixinWorldProviderPluto",
+            "MixinWorldProviderHaumea", "MixinWorldProviderACentauri", "MixinWorldProviderBarnardaE", "MixinWorldProviderBarnardaF", "MixinWorldProviderVegaB",
+            "MixinWorldProviderTCetiE")); // 2.12.0: band III
         if (loadedMods.contains("ThaumicHorizons") && loadedMods.contains("GalacticraftCore")) { // 2.7.0: space infusions
             mixins.add("MixinGCPlayerHandlerThermal");
             if (loadedMods.contains("GalaxySpace")) mixins.add("MixinGSEventHandler");

@@ -25,6 +25,12 @@ public final class PlanetPeoples {
         EntityRegistry.registerModEntity(EntityLanternfolk.class, "Lanternfolk", 26, mod, 80, 3, true);
         EntityRegistry.registerModEntity(EntityGloamfolk.class, "Gloamfolk", 27, mod, 80, 3, true);
         EntityRegistry.registerModEntity(EntityNixie.class, "Nixie", 28, mod, 80, 3, true);
+        // 2.12.0: band III
+        EntityRegistry.registerModEntity(EntityRimetroll.class, "Rimetroll", 29, mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntityDrakeling.class, "Drakeling", 30, mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntityMosskin.class, "Mosskin", 31, mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntityPrismfolk.class, "Prismfolk", 32, mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntitySelkie.class, "Selkie", 33, mod, 80, 3, true);
         MinecraftForge.EVENT_BUS.register(new PlanetVillages.Events());
     }
 }

@@ -76,12 +76,15 @@ public final class BossSelfTest {
     /** 2.11.0: -Dvaliertweaks.planetsOnly=band2 tests band II's bosses only (a dungeon index: band I below 5). */
     static boolean picked(BossSpec s) {
         String only = System.getProperty("valiertweaks.planetsOnly", "");
-        return only.isEmpty() || (only.equals("band2") ? s.band() == 2 : ("," + only + ",").contains("," + s.planetKey + ","));
+        if (only.equals("band2") || only.equals("band3")) return s.band() == only.charAt(4) - '0'; // 2.12.0: band3
+        return only.isEmpty() || ("," + only + ",").contains("," + s.planetKey + ",");
     }
 
     static boolean picked(int dungeon) {
         String only = System.getProperty("valiertweaks.planetsOnly", "");
-        return only.isEmpty() || (only.equals("band2") ? dungeon >= 5 : ("," + only + ",").contains("," + VaultDungeon.WORLDS[dungeon] + ","));
+        if (only.equals("band2")) return dungeon >= 5 && dungeon < 12;
+        if (only.equals("band3")) return dungeon >= 12; // 2.12.0
+        return only.isEmpty() || ("," + only + ",").contains("," + VaultDungeon.WORLDS[dungeon] + ",");
     }
 
     @SubscribeEvent
@@ -183,11 +186,12 @@ public final class BossSelfTest {
         check(!b.isDead && b.getHealth() > 0, s.reg() + ": lives through the timed fight (" + b.getHealth()
             + (b.getHealth() > 0 ? "" : ", " + b.func_110142_aN().func_151521_b().getUnformattedText() + " at " + (int) b.posX + "," + (int) b.posY + "," + (int) b.posZ) + ")");
         b.setHealth(b.getMaxHealth());
-        boolean two = s.band() == 2, guard = s.kind == BossSpec.Kind.GUARD;
-        check(b.getMaxHealth() >= (two ? guard ? 450 : 300 : guard ? 300 : 150) * TweaksConfig.bossHealthScale
-            && b.getMaxHealth() <= (two ? guard ? 750 : 500 : guard ? 400 : 250) * TweaksConfig.bossHealthScale, s.reg() + ": band " + (two ? "II" : "I")
-                + " health (" + b.getMaxHealth() + ")");
+        boolean two = s.band() == 2, three = s.band() == 3, guard = s.kind == BossSpec.Kind.GUARD;
+        int lo = three ? guard ? 900 : 600 : two ? guard ? 450 : 300 : guard ? 300 : 150, hi = three ? guard ? 1500 : 1000 : two ? guard ? 750 : 500 : guard ? 400 : 250;
+        check(b.getMaxHealth() >= lo * TweaksConfig.bossHealthScale && b.getMaxHealth() <= hi * TweaksConfig.bossHealthScale, s.reg() + ": band "
+            + (three ? "III" : two ? "II" : "I") + " health (" + b.getMaxHealth() + ")");
         if (two) check(s.damage >= 10 && s.damage <= (guard ? 20 : 16), s.reg() + ": band II damage (" + s.damage + ")");
+        if (three) check(s.damage >= 16 && s.damage <= (guard ? 28 : 24), s.reg() + ": band III damage (" + s.damage + ")"); // 2.12.0
         // drops
         List<ItemStack> d = PlanetBosses.drops(s, new Random(s.ordinal()));
         StringBuilder sb = new StringBuilder();
@@ -238,7 +242,7 @@ public final class BossSelfTest {
     // ---- dungeons --------------------------------------------------------------------------------------------------
 
     /** By VaultDungeon.WORLDS (the Asteroids' 30 is the Hollow Vault's). */
-    static final int[] DUNGEON_DIMS = { 35, 43, 45, 64, 30, 37, 39, 44, 46, 86, 63, 48 };
+    static final int[] DUNGEON_DIMS = { 35, 43, 45, 64, 30, 37, 39, 44, 46, 86, 63, 48, 25, 83, 31, 81, 82, 84, 85 };
 
     private int[] at;
 
@@ -286,10 +290,10 @@ public final class BossSelfTest {
                     }
                 } else if (te instanceof net.minecraft.tileentity.TileEntityMobSpawner) spawners++;
             }
-            for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) for (int y = 10; y < 60; y++) {
+            for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) for (int y = 8; y < 60; y++) {
                 Block bl = ch.getBlock(x, y, z);
-                if (bl == VaultBlocks.brick) bricks++;
-                else if (bl == VaultBlocks.treasure) {
+                if (VaultBlocks.isBrick(bl)) bricks++;
+                else if (VaultBlocks.isTreasure(bl)) {
                     treasures++;
                     tre = new int[] { ch.xPosition * 16 + x, y, ch.zPosition * 16 + z };
                 }
@@ -307,10 +311,11 @@ public final class BossSelfTest {
             FakePlayer fp = player(w);
             fp.inventory.mainInventory[0] = new ItemStack(BossItems.key, 1, (i + 1) % VaultDungeon.WORLDS.length);
             fp.inventory.currentItem = 0;
-            VaultBlocks.treasure.onBlockActivated(w, tre[0], tre[1], tre[2], fp, 1, 0, 0, 0);
-            boolean locked = w.getBlock(tre[0], tre[1], tre[2]) == VaultBlocks.treasure;
+            Block tb = VaultBlocks.treasure(i);
+            tb.onBlockActivated(w, tre[0], tre[1], tre[2], fp, 1, 0, 0, 0);
+            boolean locked = w.getBlock(tre[0], tre[1], tre[2]) == tb;
             fp.inventory.mainInventory[0] = new ItemStack(BossItems.key, 1, i);
-            VaultBlocks.treasure.onBlockActivated(w, tre[0], tre[1], tre[2], fp, 1, 0, 0, 0);
+            tb.onBlockActivated(w, tre[0], tre[1], tre[2], fp, 1, 0, 0, 0);
             TileEntity te = w.getTileEntity(tre[0], tre[1], tre[2]);
             int stacks = 0;
             if (te instanceof TileEntityChest) for (int s = 0; s < 27; s++) if (((TileEntityChest) te).getStackInSlot(s) != null) stacks++;

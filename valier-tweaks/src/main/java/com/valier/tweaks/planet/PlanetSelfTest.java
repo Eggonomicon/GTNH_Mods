@@ -62,7 +62,8 @@ public final class PlanetSelfTest {
     /** 2.11.0: -Dvaliertweaks.planetsOnly, e.g. "band2" or "io,venus", tests fewer worlds. */
     static boolean picked(Planet p) {
         String only = System.getProperty("valiertweaks.planetsOnly", "");
-        return only.isEmpty() || (only.equals("band2") ? java.util.Arrays.asList(Planet.BAND2).contains(p) : ("," + only + ",").contains("," + p.key + ","));
+        return only.isEmpty() || (only.equals("band2") ? java.util.Arrays.asList(Planet.BAND2).contains(p)
+            : only.equals("band3") ? java.util.Arrays.asList(Planet.BAND3).contains(p) : ("," + only + ",").contains("," + p.key + ","));
     }
 
     public void start() {
@@ -392,7 +393,7 @@ public final class PlanetSelfTest {
             case EMBER_STEPPE: ok = has(n, PlanetBlocks.thornbush); break;
             case DIMROOT: ok = n.getOrDefault(PlanetBlocks.dimrootLog, 0) > 10; break;
             case FLARESCAR: ok = n.getOrDefault(Blocks.hardened_clay, 0) > 100; break;
-            default: ok = BandTwo.looksRight(b, n, top, lo, hi, high); // 2.11.0: band II's (true for the rest)
+            default: ok = BandTwo.looksRight(b, n, top, lo, hi, high) && BandThree.looksRight(b, n, top, lo, hi, high); // 2.11.0, 2.12.0
         }
         check(ok, p.title + ": " + b.biomeName + " has its ground and features (" + what + ")");
         if (b.life == PlanetBiome.Life.BLOODGLASS || b.life == PlanetBiome.Life.SPOREHEART) {
@@ -408,7 +409,7 @@ public final class PlanetSelfTest {
         if (b != null && b == BandTwoBlocks.floatingMat) return false; // 2.11.0: Titan's mats float on its methane
         return b == p.rock || b == p.dirt || b == p.turf || surfaceBlock(b) || b == PlanetBlocks.fossilStone || b == PlanetBlocks.bloodglass
             || b == Blocks.stone || b == Blocks.dirt || b == Blocks.grass || b == Blocks.hardened_clay || b == Blocks.snow || b == Blocks.ice
-            || b == Blocks.packed_ice || b == PlanetBlocks.glowSalt || b == PlanetBlocks.flareGlass || BandTwo.groundBlock(b);
+            || b == Blocks.packed_ice || b == PlanetBlocks.glowSalt || b == PlanetBlocks.flareGlass || BandTwo.groundBlock(b) || BandThree.groundBlock(b);
     }
 
     /** What may only lie in the top 4 blocks (the rock rule): turf, soils, sand, banded clay, frost and volcanic crust. */
@@ -563,7 +564,8 @@ public final class PlanetSelfTest {
         if (p == Planet.GANYMEDE) return PlanetBiome.Life.HALL_OF_CURRENTS;
         if (p == Planet.CALLISTO) return PlanetBiome.Life.ELDER_CAIRNS;
         if (p == Planet.ROSS128B) return PlanetBiome.Life.STARWELL;
-        return BandTwo.cacheLife(p); // 2.11.0
+        PlanetBiome.Life l = BandTwo.cacheLife(p); // 2.11.0
+        return l != null ? l : BandThree.cacheLife(p); // 2.12.0
     }
 
     static PlanetTerrain terrainOf(IChunkProvider gen) {
@@ -722,6 +724,9 @@ public final class PlanetSelfTest {
         } else if (java.util.Arrays.asList(Planet.BAND2).contains(p)) { // 2.11.0
             own = BandTwo.ownGenerator(p, w, sd);
             neu = BandTwo.ourGenerator(p, w, sd);
+        } else if (java.util.Arrays.asList(Planet.BAND3).contains(p)) { // 2.12.0
+            own = BandThree.ownGenerator(p, w, sd);
+            neu = BandThree.ourGenerator(p, w, sd);
         } else {
             own = new bwcrossmod.galacticraft.planets.ross128b.ChunkProviderRoss128b(w, sd, true);
             neu = new PlanetRoss.Provider(w, sd, true);
@@ -730,6 +735,7 @@ public final class PlanetSelfTest {
         WorldChunkManager ours = w.provider.worldChunkMgr, theirs = p == Planet.MARS ? ours
             : p == Planet.ROSS128B ? new WorldChunkManager(w)
                 : p == Planet.ROSS128BA ? new micdoodle8.mods.galacticraft.core.world.gen.WorldChunkManagerMoon()
+                : p == Planet.PLUTO ? new galaxyspace.SolarSystem.planets.pluto.dimension.WorldChunkManagerPluto(w)
                 : new galaxyspace.core.dimension.WorldChunkManagerSpaceGS();
         try {
             for (int round = 0; round < 2; round++) for (int g = 0; g < 2; g++) {

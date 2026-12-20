@@ -105,9 +105,23 @@ public final class TweaksConfig {
             for (int k = 0; k < BAND2_COUNTS[i]; k++) band2BiomeIds[i][k] = 3000 + i * 10 + k;
         }
     }
+    // 2.12.0: band III, in Planet.BAND3's order
+    public static final String[] BAND3_KEYS = { "makemake", "pluto", "haumea", "acentauri", "barnardae", "barnardaf", "vegab", "tcetie" };
+    public static final int[] BAND3_COUNTS = { 6, 9, 6, 8, 7, 7, 8, 9 };
+    public static boolean[] band3Biomes = new boolean[8];
+    public static int[][] band3BiomeIds = new int[8][];
+    static {
+        for (int i = 0; i < 8; i++) {
+            band3BiomeIds[i] = new int[BAND3_COUNTS[i]];
+            for (int k = 0; k < BAND3_COUNTS[i]; k++) band3BiomeIds[i][k] = 3100 + i * 10 + k;
+        }
+    }
     public static String[] band2Trades = com.valier.tweaks.planet.BandTwoDefaults.LINES;
     public static String[] band2Loot = com.valier.tweaks.planet.BandTwoDefaults.LOOT;
     public static String[] band2BossLoot = com.valier.tweaks.planet.BandTwoDefaults.BOSS_LOOT;
+    public static String[] band3Trades = com.valier.tweaks.planet.BandThreeDefaults.LINES; // 2.12.0
+    public static String[] band3Loot = com.valier.tweaks.planet.BandThreeDefaults.LOOT;
+    public static String[] band3BossLoot = com.valier.tweaks.planet.BandThreeDefaults.BOSS_LOOT;
     public static boolean asteroidKinds = false;
     public static String[] band1Trades = com.valier.tweaks.planet.BandOneDefaults.LINES;
     public static String[] band1Loot = com.valier.tweaks.planet.BandOneDefaults.LOOT;
@@ -501,6 +515,30 @@ public final class TweaksConfig {
             + "with commas; currency steel (meteoric steel ingots) or steelblock (meteoric steel blocks). Nothing above band II's tier.");
         band2Loot = c.getStringList("band2Loot", cat, com.valier.tweaks.planet.BandTwoDefaults.LOOT, "Cache loot, as planetLoot: table cache:<world>.");
         band2BossLoot = c.getStringList("band2BossLoot", cat, com.valier.tweaks.planet.BandTwoDefaults.BOSS_LOOT, "Dungeon, guardian and rare "
+            + "boss loot, as band1BossLoot: tables dungeon:<world>, treasure:<world>, guardian:<world> and boss:<world>.");
+        cat = "band3"; // 2.12.0
+        c.setCategoryComment(cat, "Band III's GalaxySpace worlds (2.12.0): Makemake, Pluto, Haumea, Alpha Centauri Bb, Barnarda E, Barnarda F, Vega B and "
+            + "T Ceti E get living biomes. Each world's own dungeon and boss (Pluto), ores, GregTech veins, meteors, hazards and mobs are kept. "
+            + "Chunks already made stay as they are.");
+        String[] what3 = { "six biomes of red ice (rare: Ruby Glacier, Sky-Egg Hollow)",
+            "nine biomes (rare: Heartglass, Howling Barrows); its dungeon and Wolf Boss are kept",
+            "six biomes of crystal ice (rare: Shatter Fields, Prism Vault)",
+            "eight biomes under two suns (rare: Dragonbone Fields, The Sunwell)",
+            "seven biomes under heavy air (rare: Pressure Gardens, The Anvil)",
+            "seven biomes (rare: The Eye, Starbridge)",
+            "eight biomes under the blue star (rare: Lightfall Canyon, The Spectrum)",
+            "nine biomes of its ocean (rare: Bioluminescent Bay, The Drowned Arch, Abyss)" };
+        for (int i = 0; i < 8; i++) {
+            String k = BAND3_KEYS[i];
+            band3Biomes[i] = c.getBoolean(k + "Biomes", cat, false, "New chunks get " + what3[i] + ".");
+            band3BiomeIds[i] = c.get(cat, k + "BiomeIds", band3BiomeIds[i], BAND3_COUNTS[i] + " biome IDs, each free (the log lists free ones if not).")
+                .getIntList();
+        }
+        band3Trades = c.getStringList("band3Trades", cat, com.valier.tweaks.planet.BandThreeDefaults.LINES, "What band III's peoples sell, as "
+            + "planetTrades: world makemake, pluto, haumea, acentauri, barnardae, barnardaf, vegab, tcetie or band3 (all of them), or several "
+            + "with commas; currency steel (meteoric steel ingots) or steelblock (meteoric steel blocks). Nothing above band III's tier.");
+        band3Loot = c.getStringList("band3Loot", cat, com.valier.tweaks.planet.BandThreeDefaults.LOOT, "Cache loot, as planetLoot: table cache:<world>.");
+        band3BossLoot = c.getStringList("band3BossLoot", cat, com.valier.tweaks.planet.BandThreeDefaults.BOSS_LOOT, "Dungeon, guardian and rare "
             + "boss loot, as band1BossLoot: tables dungeon:<world>, treasure:<world>, guardian:<world> and boss:<world>.");
         cat = "space";
         c.setCategoryComment(cat, "Space infusions (2.7.0): Thaumic Horizons self-infusions that protect on planets, alongside suits.");

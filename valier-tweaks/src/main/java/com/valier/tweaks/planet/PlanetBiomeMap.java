@@ -315,4 +315,68 @@ public class PlanetBiomeMap extends WorldChunkManager {
             super(world, Planet.TRITON);
         }
     }
+
+    /** 2.12.0 */
+    public static final class Makemake extends PlanetBiomeMap {
+
+        public Makemake(World world) {
+            super(world, Planet.MAKEMAKE);
+        }
+    }
+
+    /** 2.12.0 */
+    public static final class Pluto extends PlanetBiomeMap {
+
+        public Pluto(World world) {
+            super(world, Planet.PLUTO);
+        }
+    }
+
+    /** 2.12.0 */
+    public static final class Haumea extends PlanetBiomeMap {
+
+        public Haumea(World world) {
+            super(world, Planet.HAUMEA);
+        }
+    }
+
+    /** 2.12.0 */
+    public static final class ACentauri extends PlanetBiomeMap {
+
+        public ACentauri(World world) {
+            super(world, Planet.ACENTAURI);
+        }
+    }
+
+    /** 2.12.0 */
+    public static final class BarnardaE extends PlanetBiomeMap {
+
+        public BarnardaE(World world) {
+            super(world, Planet.BARNARDA_E);
+        }
+    }
+
+    /** 2.12.0 */
+    public static final class BarnardaF extends PlanetBiomeMap {
+
+        public BarnardaF(World world) {
+            super(world, Planet.BARNARDA_F);
+        }
+    }
+
+    /** 2.12.0 */
+    public static final class VegaB extends PlanetBiomeMap {
+
+        public VegaB(World world) {
+            super(world, Planet.VEGA_B);
+        }
+    }
+
+    /** 2.12.0 */
+    public static final class TCetiE extends PlanetBiomeMap {
+
+        public TCetiE(World world) {
+            super(world, Planet.TCETI_E);
+        }
+    }
 }

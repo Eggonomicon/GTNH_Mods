@@ -47,8 +47,12 @@ public final class AlienTrades {
     public static final int IO = 1 << 10, MERCURY = 1 << 11, VENUS = 1 << 12, ENCELADUS = 1 << 13, TITAN = 1 << 14, OBERON = 1 << 15,
         MIRANDA = 1 << 16, ROSS128BA = 1 << 17, PROTEUS = 1 << 18, TRITON = 1 << 19,
         BAND2 = IO | MERCURY | VENUS | ENCELADUS | TITAN | OBERON | MIRANDA | ROSS128BA | PROTEUS | TRITON;
+    /** 2.12.0: band III's worlds. */
+    public static final int MAKEMAKE = 1 << 20, PLUTO = 1 << 21, HAUMEA = 1 << 22, ACENTAURI = 1 << 23, BARNARDA_E = 1 << 24, BARNARDA_F = 1 << 25,
+        VEGA_B = 1 << 26, TCETI_E = 1 << 27, BAND3 = MAKEMAKE | PLUTO | HAUMEA | ACENTAURI | BARNARDA_E | BARNARDA_F | VEGA_B | TCETI_E;
     static final String[] PEOPLES = { "Alien", "Verdani", "Kobold", "Goblin", "Saltdelver", "Merrow", "Lodekin", "Lodekin Elder", "Hearthkin",
-        "Kobold", "Slagborn", "Duskling", "Emberkin", "Lanternfolk", "Lanternfolk", "Gloamfolk", "Gloamfolk", "Hearthkin", "Nixie", "Nixie" };
+        "Kobold", "Slagborn", "Duskling", "Emberkin", "Lanternfolk", "Lanternfolk", "Gloamfolk", "Gloamfolk", "Hearthkin", "Nixie", "Nixie",
+        "Rimetroll", "Rimetroll", "Rimetroll", "Drakeling", "Mosskin", "Mosskin", "Prismfolk", "Selkie" };
     /**
      * Kind weights per world (outfitter, prospector, gardener, mystic): kobolds lean to prospecting, goblins to magic;
      * Saltdelvers and Lodekin to prospecting, Merrow and Hearthkin to gardening, Callisto's elders to magic.
@@ -57,10 +61,13 @@ public final class AlienTrades {
         { 1, 1, 1, 3 }, { 3, 1, 3, 0 }, { 1, 3, 1, 0 },
         // 2.11.0: Slagborn and Emberkin outfit and prospect, Dusklings and Nixies garden and prospect, Lanternfolk and Gloamfolk garden and do magic
         { 3, 3, 1, 0 }, { 1, 2, 3, 0 }, { 3, 3, 1, 0 }, { 1, 1, 3, 2 }, { 1, 1, 3, 2 }, { 1, 1, 2, 3 }, { 1, 1, 2, 3 }, { 2, 3, 1, 0 }, { 1, 2, 3, 0 },
-        { 1, 2, 3, 0 } };
+        { 1, 2, 3, 0 },
+        // 2.12.0: Rimetrolls do magic and prospect, Drakelings prospect and outfit, Mosskin garden and do magic, Prismfolk do magic and garden,
+        // Selkies garden and prospect
+        { 1, 3, 1, 3 }, { 1, 3, 1, 3 }, { 1, 3, 1, 3 }, { 3, 3, 1, 0 }, { 1, 1, 3, 2 }, { 1, 1, 3, 2 }, { 1, 1, 2, 3 }, { 1, 2, 3, 0 } };
     /** The world bits in PEOPLES' order (the Moon's aliens first). */
     static final int[] WORLD_OF = { MOON, MARS, PHOBOS, DEIMOS, CERES, EUROPA, GANYMEDE, CALLISTO, ROSS128B, ASTEROIDS, IO, MERCURY, VENUS, ENCELADUS,
-        TITAN, OBERON, MIRANDA, ROSS128BA, PROTEUS, TRITON };
+        TITAN, OBERON, MIRANDA, ROSS128BA, PROTEUS, TRITON, MAKEMAKE, PLUTO, HAUMEA, ACENTAURI, BARNARDA_E, BARNARDA_F, VEGA_B, TCETI_E };
     /** Offers a new villager starts with. */
     static final int START = 3;
 
@@ -117,6 +124,7 @@ public final class AlienTrades {
             lines.addAll(java.util.Arrays.asList(TweaksConfig.planetTrades));
             lines.addAll(java.util.Arrays.asList(TweaksConfig.band1Trades)); // 2.10.0
             lines.addAll(java.util.Arrays.asList(TweaksConfig.band2Trades)); // 2.11.0
+            lines.addAll(java.util.Arrays.asList(TweaksConfig.band3Trades)); // 2.12.0
         }
         for (String line : lines) {
             String[] p = line.trim()
@@ -208,6 +216,24 @@ public final class AlienTrades {
                 return TRITON;
             case "band2":
                 return BAND2;
+            case "makemake":
+                return MAKEMAKE;
+            case "pluto":
+                return PLUTO;
+            case "haumea":
+                return HAUMEA;
+            case "acentauri":
+                return ACENTAURI;
+            case "barnardae":
+                return BARNARDA_E;
+            case "barnardaf":
+                return BARNARDA_F;
+            case "vegab":
+                return VEGA_B;
+            case "tcetie":
+                return TCETI_E;
+            case "band3":
+                return BAND3;
             default:
                 return 0;
         }
@@ -291,6 +317,22 @@ public final class AlienTrades {
                 return PROTEUS;
             case 48:
                 return TRITON;
+            case 25:
+                return MAKEMAKE;
+            case 49:
+                return PLUTO;
+            case 83:
+                return HAUMEA;
+            case 31:
+                return ACENTAURI;
+            case 81:
+                return BARNARDA_E;
+            case 82:
+                return BARNARDA_F;
+            case 84:
+                return VEGA_B;
+            case 85:
+                return TCETI_E;
             default:
                 return MOON;
         }

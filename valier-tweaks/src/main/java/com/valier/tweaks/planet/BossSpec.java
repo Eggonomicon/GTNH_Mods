@@ -91,7 +91,30 @@ public enum BossSpec {
     CINDER_SMITH("cinder_smith", "ross128ba", Kind.GUARD, Shape.GOLEM, 640, 18, 0.22, 1.6F, 3.0F, 1.6F, A.SLAM | A.FIRE_FLOOR, Bolt.NONE, Hit.FIRE,
         Minion.NONE, null, null, F.FIREPROOF, -1, -1, 10),
     RETROGRADE("retrograde", "triton", Kind.GUARD, Shape.GOLEM, 620, 16, 0.30, 1.2F, 2.4F, 1.5F, A.SHARDS | A.BLINK, Bolt.FROST, Hit.NONE,
-        Minion.NONE, null, null, F.FLY, -1, -1, 11);
+        Minion.NONE, null, null, F.FLY, -1, -1, 11),
+    // 2.12.0: band III's eleven rare bosses (600 to 1000 health, 16 to 22 melee)
+    BARROW_KING("barrow_king", "pluto", Kind.LAIR, Shape.BIPED, 900, 22, 0.26, 1.0F, 3.2F, 1.8F, A.SHARDS | A.FROST | A.MINIONS, Bolt.RUNE, Hit.SLOW, Minion.PUP, "PLU_BARROWS", null, F.DORMANT, BossItems.BARROW_CROWN, BossItems.BARROW_RUNE, -1),
+    HEART_WARDEN("heart_warden", "pluto", Kind.LAIR, Shape.GOLEM, 1000, 20, 0.18, 1.6F, 3.2F, 1.8F, A.SHARDS | A.FROST | A.SLAM, Bolt.FROST, Hit.SLOW, Minion.NONE, "PLU_HEARTGLASS", null, F.SHELL, BossItems.HEARTGLASS_LENS, BossItems.HEARTGLASS_CORE, -1),
+    HATCHLING("hatchling", "makemake", Kind.LAIR, Shape.QUAD, 700, 18, 0.38, 1.6F, 1.8F, 1.7F, A.CHARGE | A.SHARDS | A.HOWL, Bolt.GRAVEL, Hit.NONE, Minion.NONE, "MAK_SKY_EGG", null, F.DORMANT, BossItems.SHELL_CHARM, BossItems.EGG_SHELL, -1),
+    PRISM_WYRM("prism_wyrm", "haumea", Kind.ROAM, Shape.SERPENT, 750, 18, 0.42, 1.6F, 1.1F, 1.8F, A.DIVE | A.FLASH | A.SHARDS, Bolt.CRYSTAL, Hit.NONE, Minion.NONE, null, "HAU_SHATTER,HAU_PRISM", F.FLY, BossItems.T + BossItems.PRISM_SCALE, -1, -1),
+    TWIN_SUN_PHOENIX("twin_sun_phoenix", "acentauri", Kind.ROAM, Shape.SERPENT, 650, 18, 0.44, 1.4F, 1.0F, 1.7F, A.DIVE | A.SHARDS, Bolt.FIRE, Hit.FIRE, Minion.NONE, null, "ACE_WASTES", F.FLY | F.DAY | F.FIREPROOF, BossItems.PHOENIX_FEATHER, BossItems.SUNFIRE_ASH, -1),
+    FIRETHORN_BEHEMOTH("firethorn_behemoth", "acentauri", Kind.LAIR, Shape.QUAD, 1000, 22, 0.24, 2.2F, 2.2F, 2.1F, A.CHARGE | A.SLAM, Bolt.NONE, Hit.KNOCK, Minion.NONE, "ACE_FIRETHORN", null, F.FIREPROOF | F.REFLECT, BossItems.THORNHIDE_PLATE, BossItems.FIRETHORN_HIDE, -1),
+    GLARE_STALKER("glare_stalker", "vegab", Kind.ROAM, Shape.QUAD, 650, 20, 0.42, 1.4F, 1.2F, 1.6F, A.CHARGE | A.FLASH | A.SHARDS | A.VANISH, Bolt.CRYSTAL, Hit.NONE, Minion.NONE, null, "VEG_GLASS_DUNES,VEG_GLARE", F.DAY, BossItems.GLARE_CLOAK, BossItems.GLARE_LENS, -1),
+    ABYSS_LEVIATHAN("abyss_leviathan", "tcetie", Kind.ROAM, Shape.SERPENT, 950, 22, 0.34, 2.4F, 1.6F, 2.2F, A.CHARGE | A.FLASH | A.PULL, Bolt.NONE, Hit.NONE, Minion.NONE, null, "TCE_ABYSS,TCE_OPEN_SEA", F.SWIM, BossItems.ABYSS_LANTERN, BossItems.LANTERN_SCALE, -1),
+    STORM_GULL("storm_gull", "tcetie", Kind.ROAM, Shape.SERPENT, 600, 16, 0.44, 1.4F, 1.0F, 1.7F, A.DIVE | A.LIGHTNING, Bolt.SHOCK, Hit.KNOCK, Minion.NONE, null, "TCE_STORM_COAST", F.FLY, BossItems.STORM_BOOTS, BossItems.STORM_FEATHER, -1),
+    FOG_LEVIATHAN("fog_leviathan", "barnardae", Kind.ROAM, Shape.SERPENT, 850, 20, 0.32, 2.4F, 1.0F, 2.2F, A.DIVE | A.SLAM | A.FLASH, Bolt.NONE, Hit.NONE, Minion.NONE, null, "BRE_FOG", F.FLY, BossItems.FOG_CAPE, BossItems.FOG_HIDE, -1),
+    STONE_SHEPHERD("stone_shepherd", "barnardaf", Kind.LAIR, Shape.BIPED, 800, 18, 0.28, 0.8F, 3.4F, 1.6F, A.BLINK | A.SHARDS | A.MINIONS, Bolt.GRAVEL, Hit.NONE, Minion.STONE, "BRF_ENDER", null, 0, BossItems.SHEPHERDS_CROOK, BossItems.SHEPHERD_STONE, -1),
+    // band III's seven dungeon guardians (dungeons 12 to 18)
+    NESTMOTHER("nestmother", "makemake", Kind.GUARD, Shape.QUAD, 1100, 22, 0.30, 1.8F, 2.6F, 1.9F, A.CHARGE | A.HOWL | A.FROST, Bolt.FROST, Hit.KNOCK, Minion.NONE, null, null, 0, -1, -1, 12),
+    SPINNING_SENTINEL("spinning_sentinel", "haumea", Kind.GUARD, Shape.GOLEM, 1000, 20, 0.30, 1.4F, 1.6F, 1.6F, A.SHARDS | A.BLINK, Bolt.CRYSTAL, Hit.NONE, Minion.NONE, null, null, F.FLY, -1, -1, 13),
+    OLD_WYRM("old_wyrm", "acentauri", Kind.GUARD, Shape.QUAD, 1250, 25, 0.24, 2.2F, 2.2F, 2.1F, A.SHARDS | A.SLAM | A.HOWL, Bolt.FIRE, Hit.FIRE, Minion.NONE, null, null, F.FIREPROOF, -1, -1, 14),
+    PRESSED_GIANT("pressed_giant", "barnardae", Kind.GUARD, Shape.GOLEM, 1250, 26, 0.18, 1.8F, 3.4F, 1.9F, A.SLAM | A.GAZE, Bolt.NONE, Hit.SLOW, Minion.NONE, null, null, 0, -1, -1, 15),
+    GREEN_EYED_WARDEN("green_eyed_warden", "barnardaf", Kind.GUARD, Shape.BIPED, 1100, 22, 0.30, 0.8F, 3.0F, 1.5F, A.GAZE | A.BLINK | A.MINIONS, Bolt.DARK, Hit.NONE, Minion.SKELETON, null, null, 0, -1, -1, 16),
+    SHATTERED_CHOIR("shattered_choir", "vegab", Kind.GUARD, Shape.BIPED, 1000, 20, 0.34, 0.8F, 2.6F, 1.4F, A.SHARDS | A.MINIONS | A.FLASH, Bolt.CRYSTAL, Hit.NONE, Minion.DECOY, null, null, 0, -1, -1, 17),
+    TIDELORD("tidelord", "tcetie", Kind.GUARD, Shape.BEETLE, 1200, 24, 0.24, 2.0F, 1.8F, 2.0F, A.SLAM | A.PULL | A.MINIONS, Bolt.NONE, Hit.KNOCK, Minion.CRAWLER, null, null, F.SWIM, -1, -1, 18);
+
+    /** 2.12.0: the first of band III's. */
+    public static final int BAND3_FROM = 40;
 
     public enum Kind { LAIR, ROAM, GUARD }
 
@@ -199,12 +222,12 @@ public enum BossSpec {
         return false;
     }
 
-    /** 2.11.0: band I (the first 14) or band II. */
+    /** 2.11.0: band I (the first 14) or band II (2.12.0: band III from {@link #BAND3_FROM}). */
     public int band() {
-        return ordinal() < 14 ? 1 : 2;
+        return ordinal() < 14 ? 1 : ordinal() < BAND3_FROM ? 2 : 3;
     }
 
-    /** The guardian of a dungeon (0 Europa, 1 Ganymede, 2 Callisto, 3 Ross 128 b, 4 the Asteroids; 2.11.0: 5 to 11 band II's, as VaultDungeon.WORLDS). */
+    /** The guardian of a dungeon (0 Europa, 1 Ganymede, 2 Callisto, 3 Ross 128 b, 4 the Asteroids; 2.11.0: 5 to 11 band II's; 2.12.0: 12 to 18 band III's, as VaultDungeon.WORLDS). */
     public static BossSpec guardian(int dungeon) {
         for (BossSpec s : values()) if (s.guardianOf == dungeon) return s;
         return RIMEWARDEN;

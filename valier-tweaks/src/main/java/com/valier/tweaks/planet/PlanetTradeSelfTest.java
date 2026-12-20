@@ -51,22 +51,22 @@ public final class PlanetTradeSelfTest {
 
     public void run() {
         List<AlienTrades.Entry> pool = AlienTrades.pool();
-        int[][] per = new int[1 << 20][]; // by world bit (2.11.0: 20 worlds)
-        for (int w = 0; w < 20; w++) per[1 << w] = new int[4];
-        for (AlienTrades.Entry e : pool) for (int w = 0; w < 20; w++) if ((e.worlds & 1 << w) != 0) per[1 << w][e.kind]++;
-        log("planettrades: pool " + pool.size() + "; Mars " + java.util.Arrays.toString(per[AlienTrades.MARS]) + ", Phobos "
-            + java.util.Arrays.toString(per[AlienTrades.PHOBOS]) + ", Deimos " + java.util.Arrays.toString(per[AlienTrades.DEIMOS])
+        Map<Integer, int[]> per = new HashMap<>(); // by world bit (2.12.0: 28 worlds)
+        for (int w = 0; w < 28; w++) per.put(1 << w, new int[4]);
+        for (AlienTrades.Entry e : pool) for (int w = 0; w < 28; w++) if ((e.worlds & 1 << w) != 0) per.get(1 << w)[e.kind]++;
+        log("planettrades: pool " + pool.size() + "; Mars " + java.util.Arrays.toString(per.get(AlienTrades.MARS)) + ", Phobos "
+            + java.util.Arrays.toString(per.get(AlienTrades.PHOBOS)) + ", Deimos " + java.util.Arrays.toString(per.get(AlienTrades.DEIMOS))
             + " (outfitter, prospector, gardener, mystic); left out: " + AlienTrades.MISSING);
-        check(per[AlienTrades.MARS][0] >= 5 && per[AlienTrades.MARS][1] >= 5 && per[AlienTrades.MARS][2] >= 5 && per[AlienTrades.MARS][3] == 0,
+        check(per.get(AlienTrades.MARS)[0] >= 5 && per.get(AlienTrades.MARS)[1] >= 5 && per.get(AlienTrades.MARS)[2] >= 5 && per.get(AlienTrades.MARS)[3] == 0,
             "Mars' pools resolve: outfitter, prospector and gardener, no mystic");
-        check(per[AlienTrades.PHOBOS][1] >= 5 && per[AlienTrades.DEIMOS][1] >= 5 && per[AlienTrades.PHOBOS][3] >= 20 && per[AlienTrades.DEIMOS][3] >= 20,
+        check(per.get(AlienTrades.PHOBOS)[1] >= 5 && per.get(AlienTrades.DEIMOS)[1] >= 5 && per.get(AlienTrades.PHOBOS)[3] >= 20 && per.get(AlienTrades.DEIMOS)[3] >= 20,
             "the moons' pools resolve, with prospectors and at least 20 mystic trades each");
         // 2.10.0: band I
         String[] b1 = { "Ceres", "Europa", "Ganymede", "Callisto", "Ross 128 b", "Asteroids" };
         int[] bits = { AlienTrades.CERES, AlienTrades.EUROPA, AlienTrades.GANYMEDE, AlienTrades.CALLISTO, AlienTrades.ROSS128B, AlienTrades.ASTEROIDS };
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < 6; i++) {
-            int[] k = per[bits[i]];
+            int[] k = per.get(bits[i]);
             sb.append(b1[i]).append(' ').append(java.util.Arrays.toString(k)).append("; ");
             check(k[0] >= 5 && k[1] >= 5 && k[2] >= 4 && (bits[i] == AlienTrades.CALLISTO ? k[3] >= 20 : k[3] == 0), b1[i]
                 + "'s pools resolve: outfitter, prospector and gardener" + (bits[i] == AlienTrades.CALLISTO ? ", and at least 20 mystic" : ", no mystic"));
@@ -77,13 +77,25 @@ public final class PlanetTradeSelfTest {
         int[] bits2 = { AlienTrades.IO, AlienTrades.MERCURY, AlienTrades.VENUS, AlienTrades.ENCELADUS, AlienTrades.TITAN, AlienTrades.OBERON,
             AlienTrades.MIRANDA, AlienTrades.ROSS128BA, AlienTrades.PROTEUS, AlienTrades.TRITON };
         for (int i = 0; i < 10; i++) {
-            int[] k = per[bits2[i]];
+            int[] k = per.get(bits2[i]);
             boolean mystic = i == 3 || i == 4 || i == 5 || i == 6;
             sb2.append(Planet.BAND2[i].title).append(' ').append(java.util.Arrays.toString(k)).append("; ");
             check(k[0] >= 5 && k[1] >= (i == 7 ? 1 : 5) && k[2] >= 4 && (mystic ? k[3] >= 20 : k[3] == 0), Planet.BAND2[i].title
                 + "'s pools resolve: outfitter, prospector and gardener" + (mystic ? ", and at least 20 mystic" : ", no mystic"));
         }
         log("planettrades: band II pools " + sb2);
+        // 2.12.0: band III (Mystics: the Rimetrolls, Mosskin and Prismfolk)
+        StringBuilder sb3 = new StringBuilder();
+        int[] bits3 = { AlienTrades.MAKEMAKE, AlienTrades.PLUTO, AlienTrades.HAUMEA, AlienTrades.ACENTAURI, AlienTrades.BARNARDA_E, AlienTrades.BARNARDA_F,
+            AlienTrades.VEGA_B, AlienTrades.TCETI_E };
+        for (int i = 0; i < 8; i++) {
+            int[] k = per.get(bits3[i]);
+            boolean mystic = i != 3 && i != 7;
+            sb3.append(Planet.BAND3[i].title).append(' ').append(java.util.Arrays.toString(k)).append("; ");
+            check(k[0] >= 5 && k[1] >= 5 && k[2] >= 4 && (mystic ? k[3] >= 15 : k[3] == 0), Planet.BAND3[i].title
+                + "'s pools resolve: outfitter, prospector and gardener" + (mystic ? ", and at least 15 mystic" : ", no mystic"));
+        }
+        log("planettrades: band III pools " + sb3);
         check(AlienTrades.MISSING.isEmpty(), "every trade line names something in this pack (" + AlienTrades.MISSING.size() + " left out)");
         people(29, EntityVerdani.class, "Verdani", AlienTrades.MARS);
         people(38, EntityKobold.class, "Kobold", AlienTrades.PHOBOS);
@@ -104,6 +116,14 @@ public final class PlanetTradeSelfTest {
         people(63, EntityHearthkin.class, "Hearthkin", AlienTrades.ROSS128BA);
         people(47, EntityNixie.class, "Nixie", AlienTrades.PROTEUS);
         people(48, EntityNixie.class, "Nixie", AlienTrades.TRITON);
+        people(25, EntityRimetroll.class, "Rimetroll", AlienTrades.MAKEMAKE); // 2.12.0: band III
+        people(49, EntityRimetroll.class, "Rimetroll", AlienTrades.PLUTO);
+        people(83, EntityRimetroll.class, "Rimetroll", AlienTrades.HAUMEA);
+        people(31, EntityDrakeling.class, "Drakeling", AlienTrades.ACENTAURI);
+        people(81, EntityMosskin.class, "Mosskin", AlienTrades.BARNARDA_E);
+        people(82, EntityMosskin.class, "Mosskin", AlienTrades.BARNARDA_F);
+        people(84, EntityPrismfolk.class, "Prismfolk", AlienTrades.VEGA_B);
+        people(85, EntitySelkie.class, "Selkie", AlienTrades.TCETI_E);
         loot();
         tiers(pool);
         if (!AlienTrades.MISSING.isEmpty() || !PlanetLoot.MISSING.isEmpty()) dump();
@@ -185,7 +205,8 @@ public final class PlanetTradeSelfTest {
 
     private void loot() {
         Planet[] for_ = { null, Planet.PHOBOS, Planet.DEIMOS, Planet.CERES, Planet.EUROPA, Planet.GANYMEDE, Planet.CALLISTO, Planet.ROSS128B, Planet.IO,
-            Planet.MERCURY, Planet.VENUS, Planet.ENCELADUS, Planet.TITAN, Planet.OBERON, Planet.MIRANDA, Planet.ROSS128BA, Planet.PROTEUS, Planet.TRITON };
+            Planet.MERCURY, Planet.VENUS, Planet.ENCELADUS, Planet.TITAN, Planet.OBERON, Planet.MIRANDA, Planet.ROSS128BA, Planet.PROTEUS, Planet.TRITON,
+            Planet.MAKEMAKE, Planet.PLUTO, Planet.HAUMEA, Planet.ACENTAURI, Planet.BARNARDA_E, Planet.BARNARDA_F, Planet.VEGA_B, Planet.TCETI_E };
         String[] table = new String[for_.length];
         java.util.Arrays.fill(table, PlanetLoot.CACHE);
         table[0] = PlanetLoot.RUINS;
@@ -228,7 +249,10 @@ public final class PlanetTradeSelfTest {
         "valiertweaks:dimroot_sapling",
         // 2.11.0: band II's
         "valiertweaks:glowpipe_glass", "valiertweaks:mirror_flower", "valiertweaks:cinderbloom", "valiertweaks:ringfrost_sapling", "valiertweaks:gas_bladder",
-        "valiertweaks:crown_crystal", "valiertweaks:veil_ice", "valiertweaks:red_glass", "valiertweaks:gel_block", "valiertweaks:glassheart_crystal" };
+        "valiertweaks:crown_crystal", "valiertweaks:veil_ice", "valiertweaks:red_glass", "valiertweaks:gel_block", "valiertweaks:glassheart_crystal",
+        // 2.12.0: band III's
+        "valiertweaks:ruby_ice", "valiertweaks:heartglass", "valiertweaks:prism_crystal", "valiertweaks:sunwell_glass", "valiertweaks:spiral_plant",
+        "valiertweaks:radiant_crystal", "valiertweaks:lightfall_glass", "valiertweaks:coral_stone" };
     static final int EV = 2048;
 
     private final Map<Item, List<Object[]>> makes = new HashMap<>();

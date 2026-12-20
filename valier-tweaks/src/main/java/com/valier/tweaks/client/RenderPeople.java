@@ -48,6 +48,12 @@ public class RenderPeople extends RenderLiving {
         RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityLanternfolk.class, new RenderPeople(new Lanternfolk(), "lanternfolk", 1.02F));
         RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityGloamfolk.class, new RenderPeople(new Gloamfolk(), "gloamfolk", 1.12F));
         RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityNixie.class, new RenderPeople(new Nixie(), "nixie", 0.56F));
+        // 2.12.0: band III
+        RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityRimetroll.class, new RenderPeople(new Rimetroll(), "rimetroll", 1.3F));
+        RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityDrakeling.class, new RenderPeople(new Drakeling(), "drakeling", 0.82F));
+        RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityMosskin.class, new RenderPeople(new Mosskin(), "mosskin", 1.15F));
+        RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityPrismfolk.class, new RenderPeople(new Prismfolk(), "prismfolk", 1.1F));
+        RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntitySelkie.class, new RenderPeople(new Selkie(), "selkie", 0.98F));
     }
 
     @Override
@@ -203,6 +209,63 @@ public class RenderPeople extends RenderLiving {
         Gloamfolk() {
             part(this, bipedHead, 0, 32, -4.5F, -10F, -4.5F, 9, 3, 9); // hood peak
             part(this, bipedBody, 0, 44, -4.5F, 10F, -2.5F, 9, 12, 5); // robe
+        }
+    }
+
+    /** 2.12.0: a long frost beard, a bead necklace and broad shoulders. */
+    static final class Rimetroll extends People {
+
+        Rimetroll() {
+            part(this, bipedHead, 0, 32, -3F, -2F, -4.5F, 6, 6, 1); // beard
+            part(this, bipedBody, 14, 32, -4.5F, 0F, -3F, 9, 2, 1); // beads
+            part(this, bipedRightArm, 40, 32, -3.5F, -2.5F, -2.5F, 5, 3, 5); // shoulders
+            part(this, bipedLeftArm, 40, 32, -1.5F, -2.5F, -2.5F, 5, 3, 5);
+        }
+    }
+
+    /** Two swept-back horns, a brass collar and a long tail. */
+    static final class Drakeling extends People {
+
+        Drakeling() {
+            ModelRenderer a = part(this, bipedHead, 0, 32, -4F, -11F, 0F, 1, 4, 1);
+            a.rotateAngleX = -0.5F;
+            ModelRenderer b = part(this, bipedHead, 0, 32, 3F, -11F, 0F, 1, 4, 1);
+            b.rotateAngleX = -0.5F;
+            part(this, bipedBody, 6, 32, -4.5F, -0.5F, -2.5F, 9, 2, 5); // collar
+            ModelRenderer tail = part(this, bipedBody, 34, 32, -1F, 0F, 0F, 2, 2, 12);
+            tail.setRotationPoint(0F, 11F, 1.5F);
+            tail.rotateAngleX = -0.5F;
+        }
+    }
+
+    /** A crown of leaves and glowing seed-pods on the shoulders. */
+    static final class Mosskin extends People {
+
+        Mosskin() {
+            part(this, bipedHead, 0, 32, -5F, -11F, -5F, 10, 3, 10); // leaf crown
+            part(this, bipedRightArm, 40, 32, -3F, -4F, -1.5F, 3, 3, 3); // pods
+            part(this, bipedLeftArm, 40, 32, 0F, -4F, -1.5F, 3, 3, 3);
+        }
+    }
+
+    /** Crystal shards rising from the head and shoulders. */
+    static final class Prismfolk extends People {
+
+        Prismfolk() {
+            part(this, bipedHead, 0, 32, -1F, -13F, -1F, 2, 5, 2);
+            part(this, bipedHead, 0, 32, -3.5F, -11F, 0F, 1, 3, 1);
+            part(this, bipedHead, 0, 32, 2.5F, -11F, 0F, 1, 3, 1);
+            part(this, bipedRightArm, 8, 32, -3F, -4F, -1F, 2, 3, 2);
+            part(this, bipedLeftArm, 8, 32, 1F, -4F, -1F, 2, 3, 2);
+        }
+    }
+
+    /** A sealskin cloak down the back, its hood a seal's head. */
+    static final class Selkie extends People {
+
+        Selkie() {
+            part(this, bipedBody, 0, 32, -4.5F, 0F, 2F, 9, 14, 1); // cloak
+            part(this, bipedHead, 20, 32, -4.5F, -9F, 1F, 9, 4, 4); // hood
         }
     }
 

@@ -93,6 +93,25 @@ BOSSES = {
     'seamstress': ('BIPED', (140, 140, 150), (70, 70, 80), (180, 160, 220), (190, 130, 255)),
     'cinder_smith': ('GOLEM', (70, 64, 60), (34, 30, 28), (160, 80, 40), (255, 130, 40)),
     'retrograde': ('GOLEM', (240, 170, 200), (60, 30, 60), (250, 200, 220), (255, 220, 240)),
+    # 2.12.0: band III
+    'barrow_king': ('BIPED', (200, 210, 225), (90, 96, 110), (150, 200, 240), (200, 236, 255)),
+    'heart_warden': ('GOLEM', (230, 226, 210), (150, 160, 180), (120, 190, 240), (220, 245, 255)),
+    'hatchling': ('QUAD', (176, 150, 110), (100, 84, 60), (220, 190, 130), (255, 220, 120)),
+    'prism_wyrm': ('SERPENT', (220, 230, 250), (150, 160, 210), (240, 200, 255), (255, 255, 255)),
+    'twin_sun_phoenix': ('SERPENT', (240, 150, 40), (180, 60, 20), (255, 220, 90), (255, 250, 200)),
+    'firethorn_behemoth': ('QUAD', (90, 50, 30), (40, 24, 14), (230, 90, 30), (255, 160, 40)),
+    'glare_stalker': ('QUAD', (210, 225, 240), (150, 170, 200), (240, 248, 255), (255, 255, 255)),
+    'abyss_leviathan': ('SERPENT', (40, 30, 70), (16, 12, 30), (80, 70, 140), (140, 220, 255)),
+    'storm_gull': ('SERPENT', (150, 156, 166), (80, 84, 92), (230, 232, 236), (210, 230, 255)),
+    'fog_leviathan': ('SERPENT', (150, 166, 160), (90, 100, 98), (200, 214, 210), (230, 240, 240)),
+    'stone_shepherd': ('BIPED', (30, 28, 36), (12, 12, 16), (70, 60, 90), (190, 130, 255)),
+    'nestmother': ('QUAD', (160, 70, 56), (90, 36, 28), (232, 220, 220), (255, 200, 180)),
+    'spinning_sentinel': ('GOLEM', (200, 220, 240), (120, 140, 170), (240, 250, 255), (255, 255, 255)),
+    'old_wyrm': ('QUAD', (170, 100, 50), (70, 40, 20), (230, 150, 70), (255, 140, 40)),
+    'pressed_giant': ('GOLEM', (140, 110, 70), (80, 62, 40), (190, 160, 110), (90, 230, 210)),
+    'green_eyed_warden': ('BIPED', (30, 28, 36), (12, 12, 16), (50, 60, 50), (80, 230, 110)),
+    'shattered_choir': ('BIPED', (200, 190, 240), (130, 120, 190), (240, 220, 255), (255, 240, 255)),
+    'tidelord': ('BEETLE', (60, 100, 96), (30, 50, 48), (230, 120, 140), (120, 230, 210)),
 }
 
 
@@ -255,6 +274,14 @@ VAULTS = {  # dungeon: brick base, mortar, glow
     'seam_vault': ((120, 122, 134), (70, 70, 80), (190, 140, 255)),
     'ember_forge': ((130, 60, 50), (70, 30, 26), (255, 120, 50)),
     'backward_spire': ((236, 186, 206), (170, 120, 150), (255, 240, 250)),
+    # 2.12.0: band III
+    'egg_vault': ((176, 150, 110), (110, 90, 64), (255, 220, 120)),
+    'spindle': ((200, 220, 240), (130, 150, 180), (255, 255, 255)),
+    'ember_hoard': ((170, 130, 50), (90, 60, 26), (255, 150, 40)),
+    'pressure_vault': ((120, 104, 80), (70, 60, 46), (90, 230, 210)),
+    'watchers_hall': ((30, 28, 36), (12, 12, 16), (80, 230, 110)),
+    'refraction_halls': ((190, 200, 240), (120, 130, 190), (240, 180, 255)),
+    'sunken_city': ((70, 96, 88), (36, 52, 48), (120, 230, 210)),
 }
 
 
@@ -316,6 +343,15 @@ def armour(kind):
     elif kind == 'geyser_boots':
         base, edge, glow = (190, 200, 220), (60, 60, 80), (200, 240, 255)
         boxes = [(0, 16, 4, 12, 4)]
+    elif kind == 'barrow_crown':  # 2.12.0
+        base, edge, glow = (200, 210, 225), (90, 96, 110), (150, 200, 240)
+        boxes = [(0, 0, 8, 8, 8)]
+    elif kind == 'thornhide_plate':
+        base, edge, glow = (90, 50, 30), (40, 24, 14), (255, 160, 40)
+        boxes = [(16, 16, 8, 12, 4), (40, 16, 4, 12, 4)]
+    elif kind == 'storm_feather_boots':
+        base, edge, glow = (150, 156, 166), (80, 84, 92), (210, 230, 255)
+        boxes = [(0, 16, 4, 12, 4)]
     elif kind == 'wights_hood':
         base, edge, glow = (142, 142, 136), (64, 64, 68), (150, 210, 255)
         boxes = [(0, 0, 8, 8, 8)]
@@ -326,9 +362,9 @@ def armour(kind):
         for face, (fx, fy, fw, fh) in faces(u, v, w, h, d).items():
             for y in range(fh):
                 for x in range(fw):
-                    if kind in ('flare_pelt_boots', 'geyser_boots') and face != 'top' and face != 'bottom' and y < fh - 5:
+                    if kind in ('flare_pelt_boots', 'geyser_boots', 'storm_feather_boots') and face != 'top' and face != 'bottom' and y < fh - 5:
                         continue  # boots: the lower part only
-                    if kind in ('wights_hood', 'crown_shard_helm') and face == 'front' and 1 <= x <= fw - 2 and 2 <= y <= fh - 1:
+                    if kind in ('wights_hood', 'crown_shard_helm', 'barrow_crown') and face == 'front' and 1 <= x <= fw - 2 and 2 <= y <= fh - 1:
                         continue  # the face stays open
                     c = noisy(base, rnd, 0.08)
                     if (x in (0, fw - 1)) or y in (0, fh - 1):
@@ -524,7 +560,8 @@ def main():
     ]:
         save_icon(name, icon(M[mask], base, dark, light, glow, accent))
     for name, (base, mortar, glow) in zip(['observatory_key', 'storm_temple_key', 'lantern_temple_key', 'starless_crypt_key', 'seam_vault_key',
-                                           'ember_forge_key', 'backward_spire_key'], list(VAULTS.values())[5:]):
+                                           'ember_forge_key', 'backward_spire_key', 'egg_vault_key', 'spindle_key', 'ember_hoard_key',
+                                           'pressure_vault_key', 'watchers_hall_key', 'refraction_halls_key', 'sunken_city_key'], list(VAULTS.values())[5:]):
         save_icon(name, icon(MASKS['key'], shade(base, 1.2), shade(mortar, 0.6), base, glow, base))
     save_icon('brimstone_maul', icon(m_sword(8), (90, 60, 20), (40, 26, 10), (200, 180, 60), (255, 120, 30), (255, 200, 60)))
     save_icon('basilisk_fang_dagger', icon(m_sword(5, False), (128, 112, 96), (50, 40, 30), (230, 220, 190), (255, 210, 80), (210, 170, 60)))
@@ -541,7 +578,45 @@ def main():
                      ('sleeper_statue', statue())]:
         im.save(os.path.join(out['planet'], name + '.png'))
         made.append(('blocks/planet/' + name, im))
-    for k in ('aurora_scale_cloak', 'wights_hood', 'flare_pelt_boots', 'dome_scute_plate', 'crown_shard_helm', 'geyser_boots'):
+    # 2.12.0: band III's charms, trophies, gear and blocks
+    for name, mask, base, dark, light, glow, accent in [
+        ('heartglass_lens', 'amulet', (120, 190, 240), (40, 70, 110), (230, 250, 255), (220, 245, 255), (200, 200, 210)),
+        ('hatchlings_shell_charm', 'charm', (176, 150, 110), (90, 76, 54), (230, 210, 170), (255, 220, 120), (200, 180, 130)),
+        ('phoenix_feather', 'charm', (240, 150, 40), (150, 50, 16), (255, 220, 90), (255, 250, 200), (255, 120, 40)),
+        ('glare_glass_cloak', 'chest', (210, 225, 240), (120, 140, 170), (250, 252, 255), (255, 255, 255), (190, 210, 240)),
+        ('abyss_lantern', 'lantern', (40, 30, 70), (16, 12, 30), (90, 80, 150), (140, 220, 255), (100, 100, 120)),
+        ('fog_ray_glider_cape', 'chest', (150, 166, 160), (80, 90, 88), (200, 214, 210), (230, 240, 240), (120, 136, 130)),
+        ('barrow_rune', 'shard', (150, 156, 166), (70, 74, 84), (210, 220, 230), (150, 200, 240), (120, 126, 136)),
+        ('heartglass_core', 'core', (120, 190, 240), (40, 70, 110), (230, 250, 255), (220, 245, 255), (60, 90, 130)),
+        ('egg_shell_shard', 'shard', (176, 150, 110), (90, 76, 54), (230, 210, 170), (255, 220, 120), (176, 150, 110)),
+        ('prism_scale', 'scale', (220, 230, 250), (130, 140, 200), (250, 240, 255), (255, 200, 255), (200, 255, 230)),
+        ('sunfire_ash', 'ash', (200, 120, 50), (100, 50, 20), (255, 210, 120), (255, 240, 160), (200, 120, 50)),
+        ('firethorn_hide', 'pelt', (90, 50, 30), (40, 24, 14), (160, 90, 50), (255, 160, 40), (230, 90, 30)),
+        ('glare_lens', 'eye', (210, 225, 240), (120, 140, 170), (250, 252, 255), (255, 255, 255), (210, 225, 240)),
+        ('leviathan_lantern_scale', 'scale', (40, 30, 70), (16, 12, 30), (80, 70, 140), (140, 220, 255), (60, 50, 100)),
+        ('storm_feather', 'tooth', (150, 156, 166), (70, 74, 84), (230, 232, 236), (210, 230, 255), (150, 156, 166)),
+        ('fog_ray_hide', 'pelt', (150, 166, 160), (80, 90, 88), (200, 214, 210), (230, 240, 240), (150, 166, 160)),
+        ('shepherd_stone', 'core', (30, 28, 36), (10, 10, 14), (70, 60, 90), (190, 130, 255), (40, 36, 50)),
+    ]:
+        save_icon(name, icon(M[mask], base, dark, light, glow, accent))
+    save_icon('barrow_crown', icon(MASKS['helm'], (200, 210, 225), (70, 76, 90), (240, 245, 255), (150, 200, 240), (200, 210, 225)))
+    save_icon('thornhide_plate', icon(MASKS['chest'], (90, 50, 30), (40, 24, 14), (160, 90, 50), (255, 160, 40), (230, 90, 30)))
+    save_icon('storm_feather_boots', icon(MASKS['boots'], (150, 156, 166), (70, 74, 84), (230, 232, 236), (210, 230, 255), (150, 156, 166)))
+    save_icon('shepherds_crook', icon(m_spear(), (40, 36, 50), (20, 18, 26), (90, 80, 110), (190, 130, 255), (70, 60, 90)))
+    for name, im in [('prism_lamp', lamp2((190, 200, 240), (250, 220, 255), 95))]:
+        im.save(os.path.join(out['planet'], name + '.png'))
+        made.append(('blocks/planet/' + name, im))
+    pg = Image.new('RGBA', (16, 16))
+    tints = ((255, 190, 200), (200, 255, 210), (190, 210, 255), (255, 240, 180))
+    for y in range(16):
+        for x in range(16):
+            edge = x in (0, 15) or y in (0, 15)
+            c = (230, 236, 250) if edge else tints[((x // 4) + (y // 4)) % 4]
+            pg.putpixel((x, y), c + ((230,) if edge else (110,)))
+    pg.save(os.path.join(out['planet'], 'prism_glass.png'))
+    made.append(('blocks/planet/prism_glass', pg))
+    for k in ('aurora_scale_cloak', 'wights_hood', 'flare_pelt_boots', 'dome_scute_plate', 'crown_shard_helm', 'geyser_boots', 'barrow_crown', 'thornhide_plate',
+              'storm_feather_boots'):
         im = armour(k)
         im.save(os.path.join(out['armor'], k + '.png'))
         made.append(('models/armor/' + k, im))

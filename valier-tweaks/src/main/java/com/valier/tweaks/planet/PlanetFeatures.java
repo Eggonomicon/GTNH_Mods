@@ -34,7 +34,10 @@ public final class PlanetFeatures {
         RINGFROST,
         TARWOOD,
         CINDERTHORN,
-        RETROGRADE
+        RETROGRADE,
+        // 2.12.0
+        BRASS,
+        PRISMWOOD
     }
 
     private static final int[] DX = { 1, -1, 0, 0 }, DZ = { 0, 0, 1, -1 };
@@ -92,6 +95,10 @@ public final class PlanetFeatures {
                 return tree(w, r, x, y, z, BandTwoBlocks.cinderthornLog, BandTwoBlocks.cinderthornLeaves, 3 + r.nextInt(3), false);
             case RETROGRADE:
                 return tree(w, r, x, y, z, BandTwoBlocks.retrogradeLog, BandTwoBlocks.retrogradeLeaves, 7 + r.nextInt(4), true);
+            case BRASS:
+                return tree(w, r, x, y, z, BandThreeBlocks.brassLog, BandThreeBlocks.brassLeaves, 5 + r.nextInt(3), false);
+            case PRISMWOOD:
+                return tree(w, r, x, y, z, BandThreeBlocks.prismwoodLog, BandThreeBlocks.prismwoodLeaves, 6 + r.nextInt(4), true);
             default:
                 return sporecap(w, r, x, y, z);
         }
@@ -383,6 +390,7 @@ public final class PlanetFeatures {
     static void populate(World w, PlanetTerrain terrain, Planet p, PlanetBiome b, int cx, int cz, Random r) {
         int x0 = (cx << 4) + 8, z0 = (cz << 4) + 8;
         if (BandTwo.features(w, terrain, p, b, cx, cz, r)) return; // 2.11.0: band II
+        if (BandThree.features(w, terrain, p, b, cx, cz, r)) return; // 2.12.0: band III
         switch (b.life) {
             case RUST_DUNES:
                 plants(w, r, x0, z0, 3, PlanetBlocks.rustbrush);
