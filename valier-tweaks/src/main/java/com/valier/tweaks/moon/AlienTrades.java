@@ -40,9 +40,19 @@ public final class AlienTrades {
     public static final String[] TITLES = { "Outfitter", "Prospector", "Gardener", "Mystic" };
     /** 2.9.0: which worlds an entry is sold on (a bit each), and the people who sell there. */
     public static final int MOON = 1, MARS = 2, PHOBOS = 4, DEIMOS = 8;
-    static final String[] PEOPLES = { "Alien", "Verdani", "Kobold", "Goblin" };
-    /** Kind weights per world (outfitter, prospector, gardener, mystic): kobolds lean to prospecting, goblins to magic. */
-    static final int[][] LEAN = { { 1, 1, 1, 0 }, { 2, 1, 2, 0 }, { 1, 3, 1, 1 }, { 1, 1, 1, 3 } };
+    /** 2.10.0: band I's worlds. */
+    public static final int CERES = 16, EUROPA = 32, GANYMEDE = 64, CALLISTO = 128, ROSS128B = 256, ASTEROIDS = 512,
+        BAND1 = CERES | EUROPA | GANYMEDE | CALLISTO | ROSS128B | ASTEROIDS;
+    static final String[] PEOPLES = { "Alien", "Verdani", "Kobold", "Goblin", "Saltdelver", "Merrow", "Lodekin", "Lodekin Elder", "Hearthkin",
+        "Kobold" };
+    /**
+     * Kind weights per world (outfitter, prospector, gardener, mystic): kobolds lean to prospecting, goblins to magic;
+     * Saltdelvers and Lodekin to prospecting, Merrow and Hearthkin to gardening, Callisto's elders to magic.
+     */
+    static final int[][] LEAN = { { 1, 1, 1, 0 }, { 2, 1, 2, 0 }, { 1, 3, 1, 1 }, { 1, 1, 1, 3 }, { 2, 3, 1, 0 }, { 1, 2, 3, 0 }, { 2, 3, 1, 0 },
+        { 1, 1, 1, 3 }, { 3, 1, 3, 0 }, { 1, 3, 1, 0 } };
+    /** The world bits in PEOPLES' order (the Moon's aliens first). */
+    static final int[] WORLD_OF = { MOON, MARS, PHOBOS, DEIMOS, CERES, EUROPA, GANYMEDE, CALLISTO, ROSS128B, ASTEROIDS };
     /** Offers a new villager starts with. */
     static final int START = 3;
 
@@ -93,8 +103,10 @@ public final class AlienTrades {
         if (ingot != null) ingot.stackSize = 1;
         compressed = stack("GalacticraftCore:item.meteoricIronIngot:1", 1);
         List<String> lines = new ArrayList<>(java.util.Arrays.asList(TweaksConfig.moonTrades));
-        if (TweaksConfig.planetTradesOn && cpw.mods.fml.common.Loader.isModLoaded("GalacticraftMars"))
+        if (TweaksConfig.planetTradesOn && cpw.mods.fml.common.Loader.isModLoaded("GalacticraftMars")) {
             lines.addAll(java.util.Arrays.asList(TweaksConfig.planetTrades));
+            lines.addAll(java.util.Arrays.asList(TweaksConfig.band1Trades)); // 2.10.0
+        }
         for (String line : lines) {
             String[] p = line.trim()
                 .split("\\|");
@@ -104,8 +116,8 @@ public final class AlienTrades {
             if (colon > 0) {
                 String w = k.substring(0, colon);
                 k = k.substring(colon + 1);
-                worlds = "mars".equals(w) ? MARS : "phobos".equals(w) ? PHOBOS : "deimos".equals(w) ? DEIMOS
-                    : "moons".equals(w) ? PHOBOS | DEIMOS : "moon".equals(w) ? MOON : 0;
+                worlds = 0;
+                for (String one : w.split(",")) worlds |= bit(one.trim());
             }
             int kind = worlds == 0 ? -1 : java.util.Arrays.asList(KINDS)
                 .indexOf(k);
@@ -130,6 +142,38 @@ public final class AlienTrades {
         if (!MISSING.isEmpty()) ValierTweaks.LOG.warn("Alien villager trades: these moonTrades lines name nothing in this pack and are left out: " + MISSING);
         if (raw == null || ingot == null) ValierTweaks.LOG.warn("Alien villager trades: no meteoric iron found; aliens won't trade");
         return pool = out;
+    }
+
+    /** A world's bit by its name in a trade line ("moons": Phobos and Deimos; "band1": every band I world), or 0. */
+    static int bit(String w) {
+        switch (w) {
+            case "moon":
+                return MOON;
+            case "mars":
+                return MARS;
+            case "phobos":
+                return PHOBOS;
+            case "deimos":
+                return DEIMOS;
+            case "moons":
+                return PHOBOS | DEIMOS;
+            case "ceres":
+                return CERES;
+            case "europa":
+                return EUROPA;
+            case "ganymede":
+                return GANYMEDE;
+            case "callisto":
+                return CALLISTO;
+            case "ross128b":
+                return ROSS128B;
+            case "asteroids":
+                return ASTEROIDS;
+            case "band1":
+                return BAND1;
+            default:
+                return 0;
+        }
     }
 
     /** "modid:name", "modid:name:meta" or "ore:name" (its first entry). */
@@ -165,15 +209,40 @@ public final class AlienTrades {
         return out;
     }
 
-    /** 2.9.0: the world bit of where a villager lives (anywhere but Mars and its moons trades as the Moon). */
+    /** 2.9.0: the world bit of where a villager lives (anywhere else trades as the Moon). 2.10.0: and band I's. */
     public static int world(Entity v) {
-        int dim = v.worldObj.provider.dimensionId;
-        return dim == 29 ? MARS : dim == 38 ? PHOBOS : dim == 40 ? DEIMOS : MOON;
+        return worldOf(v.worldObj.provider.dimensionId);
+    }
+
+    public static int worldOf(int dim) {
+        switch (dim) {
+            case 29:
+                return MARS;
+            case 38:
+                return PHOBOS;
+            case 40:
+                return DEIMOS;
+            case 42:
+                return CERES;
+            case 35:
+                return EUROPA;
+            case 43:
+                return GANYMEDE;
+            case 45:
+                return CALLISTO;
+            case 64:
+                return ROSS128B;
+            case 30:
+                return ASTEROIDS;
+            default:
+                return MOON;
+        }
     }
 
     static int people(Entity v) {
         int w = world(v);
-        return w == MARS ? 1 : w == PHOBOS ? 2 : w == DEIMOS ? 3 : 0;
+        for (int i = 0; i < WORLD_OF.length; i++) if (WORLD_OF[i] == w) return i;
+        return 0;
     }
 
     public static String title(Entity v) {

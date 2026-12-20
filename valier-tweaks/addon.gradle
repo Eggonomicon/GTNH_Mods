@@ -6,7 +6,7 @@ if (project.hasProperty("valierDevClient")) {
         // -PvalierDevClient=skins (2.4.4): only the barrel skins (DevSkins)
         // -PvalierDevClient=essence (2.5.1): essence barrels' labels (DevEssence; dependencies.gradle adds Thaumcraft and Baubles)
         def dc = project.property("valierDevClient")
-        systemProperty("valiertweaks.devclient", dc == "skins" || dc == "essence" || dc == "biomes" ? dc : "true")
+        systemProperty("valiertweaks.devclient", dc == "skins" || dc == "essence" || dc == "biomes" || dc == "bosses" ? dc : "true")
         args("--width", "1280", "--height", "720")
     }
 }

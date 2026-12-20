@@ -36,6 +36,11 @@ public class RenderPeople extends RenderLiving {
         RenderingRegistry.registerEntityRenderingHandler(EntityVerdani.class, new RenderPeople(new Verdani(), "verdani", 1.05F));
         RenderingRegistry.registerEntityRenderingHandler(EntityKobold.class, new RenderPeople(new Kobold(), "kobold", 0.62F));
         RenderingRegistry.registerEntityRenderingHandler(EntityGoblin.class, new RenderPeople(new Goblin(), "goblin", 0.64F));
+        // 2.10.0: band I
+        RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntitySaltdelver.class, new RenderPeople(new Saltdelver(), "saltdelver", 0.72F));
+        RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityMerrow.class, new RenderPeople(new Merrow(), "merrow", 0.98F));
+        RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityLodekin.class, new RenderPeople(new Lodekin(), "lodekin", 1.1F));
+        RenderingRegistry.registerEntityRenderingHandler(com.valier.tweaks.planet.EntityHearthkin.class, new RenderPeople(new Hearthkin(), "hearthkin", 0.68F));
     }
 
     @Override
@@ -96,6 +101,46 @@ public class RenderPeople extends RenderLiving {
             ModelRenderer r = part(this, bipedHead, 10, 32, 4F, -7F, -0.5F, 4, 3, 1);
             r.rotateAngleZ = -0.25F;
             part(this, bipedHead, 20, 32, -1F, -4F, -6F, 2, 2, 2); // nose
+        }
+    }
+
+    /** 2.10.0: a white beard and a lamp on the helmet. */
+    static final class Saltdelver extends People {
+
+        Saltdelver() {
+            part(this, bipedHead, 0, 32, -4F, -3F, -5F, 8, 5, 1); // beard
+            part(this, bipedHead, 20, 32, -1F, -9F, -5F, 2, 2, 1); // lamp
+        }
+    }
+
+    /** A fin-crest over the head and fins at the sides. */
+    static final class Merrow extends People {
+
+        Merrow() {
+            part(this, bipedHead, 0, 32, -0.5F, -12F, -3F, 1, 4, 7);
+            part(this, bipedHead, 18, 32, -5F, -6F, -1F, 1, 3, 3);
+            part(this, bipedHead, 18, 32, 4F, -6F, -1F, 1, 3, 3);
+        }
+    }
+
+    /** Copper antler-crests and long coat tails. */
+    static final class Lodekin extends People {
+
+        Lodekin() {
+            part(this, bipedHead, 0, 32, -3.5F, -12F, -0.5F, 1, 4, 1);
+            part(this, bipedHead, 0, 32, 2.5F, -12F, -0.5F, 1, 4, 1);
+            part(this, bipedHead, 8, 32, -5.5F, -11F, -0.5F, 2, 1, 1);
+            part(this, bipedHead, 8, 32, 3.5F, -11F, -0.5F, 2, 1, 1);
+            part(this, bipedBody, 16, 32, -4.5F, 10F, -2.5F, 9, 8, 5);
+        }
+    }
+
+    /** A broad straw hat. */
+    static final class Hearthkin extends People {
+
+        Hearthkin() {
+            part(this, bipedHead, 0, 32, -6F, -8.5F, -6F, 12, 1, 12);
+            part(this, bipedHead, 0, 48, -3F, -11F, -3F, 6, 3, 6);
         }
     }
 }

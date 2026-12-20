@@ -52,3 +52,16 @@ if (project.findProperty("valierDevClient") == "essence") {
         runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/BaublesExpanded-2.2.29-GTNH.jar")))
     }
 }
+
+// -PvalierDevClient=bosses (2.10.0): the dev client runs with Galacticraft and what it needs (mixins, NEI, Tinkers').
+if (project.findProperty("valierDevClient") == "bosses") {
+    dependencies {
+        runtimeOnlyNonPublishable(files("${gtnh}/mods/+unimixins-all-1.7.10-0.3.1.jar"))
+        runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/CodeChickenCore-1.4.24.jar")))
+        runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/NotEnoughItems-2.8.176-GTNH.jar")))
+        runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/Mantle-0.5.4.jar")))
+        runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/TConstruct-1.14.124-GTNH.jar")))
+        runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/Galacticraft-3.4.39-GTNH.jar")))
+        runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/BaublesExpanded-2.2.29-GTNH.jar")))
+    }
+}

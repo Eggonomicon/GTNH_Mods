@@ -1,4 +1,4 @@
-"""Draws the skins of Mars', Phobos' and Deimos' peoples (2.9.0) from code, all original: the Verdani (tall, green,
+"""Draws the skins of Mars', Phobos' and Deimos' peoples (2.9.0), and band I's (2.10.0: Saltdelvers, Merrow, Lodekin, Hearthkin), from code, all original: the Verdani (tall, green,
 dark-haired, in red-ochre robes with gold and copper), kobolds (rust and ember scales, a tool belt and a mining lamp)
 and goblins (green-grey, big ears, a patched leather coat full of trinkets). 64x64, laid out for
 client/RenderPeople.java's models (a biped, then each people's own parts from row 32).
@@ -163,14 +163,123 @@ def goblin():
     return img
 
 
+# ---- 2.10.0: band I ------------------------------------------------------------------------------------------------
+
+def saltdelver():
+    img, rnd = Image.new('RGBA', (64, 64), (0, 0, 0, 0)), random.Random(7004)
+    skin, beard, leather, iron, lamp = (200, 150, 120), (236, 236, 228), (110, 74, 44), (128, 132, 140), (255, 240, 170)
+
+    def head(face, x, y, w, h):
+        if y < 2 or face == 'top':
+            return noisy(iron, rnd, 0.08)  # the helmet
+        if face == 'front':
+            if y == 3 and x in (1, 2, 5, 6):
+                return (40, 60, 90) if x in (2, 5) else (250, 250, 250)
+            if y >= 5:
+                return noisy(beard, rnd, 0.05)
+        if face in ('left', 'right', 'back') and y >= 3:
+            return noisy(beard, rnd, 0.05) if (x + y) % 3 else shade(beard, 0.85)  # braids
+        return noisy(skin, rnd, 0.05)
+    box(img, 0, 0, 8, 8, 8, head)
+    box(img, 16, 16, 8, 12, 4, lambda f, x, y, w, h: (180, 150, 60) if y in (8, 9) and f == 'front' and x in (3, 4)
+        else shade(leather, 0.7) if y in (8, 9) else noisy(leather, rnd, 0.1))
+    box(img, 40, 16, 4, 12, 4, lambda f, x, y, w, h: noisy(skin, rnd, 0.05) if y >= 10 else noisy(shade(leather, 0.9), rnd, 0.1))
+    box(img, 0, 16, 4, 12, 4, lambda f, x, y, w, h: (50, 40, 34) if y >= 9 else noisy(iron, rnd, 0.1))
+    box(img, 0, 32, 8, 5, 1, lambda f, x, y, w, h: noisy(beard, rnd, 0.06))  # beard
+    box(img, 20, 32, 2, 2, 1, lambda f, x, y, w, h: lamp)  # helmet lamp
+    return img
+
+
+def merrow():
+    img, rnd = Image.new('RGBA', (64, 64), (0, 0, 0, 0)), random.Random(7005)
+    skin, fin, kelp, shell = (112, 140, 160), (80, 170, 190), (50, 110, 80), (236, 210, 196)
+
+    def head(face, x, y, w, h):
+        if face == 'front':
+            if y == 3 and x in (1, 2, 5, 6):
+                return (20, 30, 60) if x in (2, 5) else (200, 240, 255)  # large dark eyes
+            if y == 6 and 2 <= x <= 5:
+                return shade(skin, 0.7)
+        if face in ('left', 'right') and y in (5, 6) and x in (2, 4):
+            return shade(skin, 0.6)  # gills
+        return noisy(skin, rnd, 0.06) if (x + y) % 4 else shade(skin, 1.08)
+    box(img, 0, 0, 8, 8, 8, head)
+    box(img, 16, 16, 8, 12, 4, lambda f, x, y, w, h: shell if f == 'front' and y == 1 and x % 2 == 0
+        else noisy(kelp, rnd, 0.15) if y >= 3 or x % 2 == 0 else noisy(skin, rnd, 0.05))
+    box(img, 40, 16, 4, 12, 4, lambda f, x, y, w, h: shade(fin, 0.9) if y >= 10 else noisy(skin, rnd, 0.06))
+    box(img, 0, 16, 4, 12, 4, lambda f, x, y, w, h: noisy(kelp, rnd, 0.15) if y < 8 else noisy(skin, rnd, 0.06))
+    box(img, 0, 32, 1, 4, 7, lambda f, x, y, w, h: noisy(fin, rnd, 0.1) if (x + y) % 3 else shade(fin, 1.2))  # fin-crest
+    box(img, 18, 32, 1, 3, 3, lambda f, x, y, w, h: noisy(fin, rnd, 0.1))  # side fins
+    return img
+
+
+def lodekin():
+    img, rnd = Image.new('RGBA', (64, 64), (0, 0, 0, 0)), random.Random(7006)
+    skin, coat, copper, belt = (150, 152, 158), (60, 70, 96), (200, 120, 70), (40, 36, 40)
+
+    def head(face, x, y, w, h):
+        if face == 'front':
+            if y == 3 and x in (1, 2, 5, 6):
+                return (110, 220, 230) if x in (2, 5) else (40, 44, 50)  # pale glowing eyes
+            if y == 6 and 3 <= x <= 4:
+                return shade(skin, 0.7)
+        if face == 'top' and (x + y) % 3 == 0:
+            return copper
+        return noisy(skin, rnd, 0.05)
+    box(img, 0, 0, 8, 8, 8, head)
+    box(img, 16, 16, 8, 12, 4, lambda f, x, y, w, h: belt if y in (7, 8) else copper if f == 'front' and x == 4 and y % 2 == 0
+        else noisy(coat, rnd, 0.1))
+    box(img, 40, 16, 4, 12, 4, lambda f, x, y, w, h: noisy(skin, rnd, 0.05) if y >= 10 else noisy(coat, rnd, 0.1))
+    box(img, 0, 16, 4, 12, 4, lambda f, x, y, w, h: (40, 36, 40) if y >= 10 else noisy(shade(coat, 0.85), rnd, 0.1))
+    box(img, 0, 32, 1, 4, 1, lambda f, x, y, w, h: noisy(copper, rnd, 0.1))  # crest stems
+    box(img, 8, 32, 2, 1, 1, lambda f, x, y, w, h: noisy(copper, rnd, 0.1))  # tines
+    box(img, 16, 32, 9, 8, 5, lambda f, x, y, w, h: shade(coat, 0.75) if y == h - 1 else noisy(coat, rnd, 0.1))  # coat tails
+    return img
+
+
+def hearthkin():
+    img, rnd = Image.new('RGBA', (64, 64), (0, 0, 0, 0)), random.Random(7007)
+    skin, straw, apron, shirt, patch = (214, 120, 96), (226, 196, 110), (150, 110, 80), (120, 60, 50), [(90, 120, 70), (70, 90, 140), (170, 140, 60)]
+
+    def head(face, x, y, w, h):
+        if face == 'top':
+            return noisy((120, 70, 40), rnd, 0.1)
+        if face == 'front':
+            if y == 3 and x in (1, 2, 5, 6):
+                return (60, 36, 20) if x in (2, 5) else (250, 240, 230)
+            if y == 5 and x in (1, 6):
+                return shade(skin, 1.12)  # ruddy cheeks
+            if y == 6 and 2 <= x <= 5:
+                return shade(skin, 0.75)
+        return noisy(skin, rnd, 0.05)
+    box(img, 0, 0, 8, 8, 8, head)
+    patches = {(rnd.randrange(8), rnd.randrange(4, 12)): rnd.choice(patch) for _ in range(3)}
+
+    def body(face, x, y, w, h):
+        if face == 'front' and 1 <= x <= 6 and y >= 3:
+            for (px, py), c in patches.items():
+                if abs(x - px) <= 0 and abs(y - py) <= 1:
+                    return c
+            return noisy(apron, rnd, 0.08)  # the patched apron
+        return noisy(shirt, rnd, 0.1)
+    box(img, 16, 16, 8, 12, 4, body)
+    box(img, 40, 16, 4, 12, 4, lambda f, x, y, w, h: noisy(skin, rnd, 0.05) if y >= 9 else noisy(shirt, rnd, 0.1))
+    box(img, 0, 16, 4, 12, 4, lambda f, x, y, w, h: (70, 46, 30) if y >= 10 else noisy((96, 80, 60), rnd, 0.1))
+    weave = lambda f, x, y, w, h: shade(straw, 0.85) if (x + y) % 2 else noisy(straw, rnd, 0.06)
+    box(img, 0, 32, 12, 1, 12, weave)  # hat brim
+    box(img, 0, 48, 6, 3, 6, lambda f, x, y, w, h: (150, 40, 40) if f != 'top' and f != 'bottom' and y == 2 else weave(f, x, y, w, h))  # crown, red band
+    return img
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
-    skins = {'verdani': verdani(), 'kobold': kobold(), 'goblin': goblin()}
+    skins = {'verdani': verdani(), 'kobold': kobold(), 'goblin': goblin(), 'saltdelver': saltdelver(), 'merrow': merrow(),
+             'lodekin': lodekin(), 'hearthkin': hearthkin()}
     for name, img in skins.items():
         img.save(os.path.join(OUT, name + '.png'))
     print('wrote', ', '.join(skins), 'to', OUT)
     if '--preview' in sys.argv:
-        sheet = Image.new('RGBA', (3 * 64 * 6, 64 * 6), (40, 40, 48, 255))
+        sheet = Image.new('RGBA', (len(skins) * 64 * 6, 64 * 6), (40, 40, 48, 255))
         for i, img in enumerate(skins.values()):
             big = img.resize((64 * 6, 64 * 6), Image.NEAREST)
             sheet.paste(big, (i * 64 * 6, 0), big)

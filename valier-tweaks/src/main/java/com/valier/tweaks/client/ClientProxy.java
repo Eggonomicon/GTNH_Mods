@@ -30,11 +30,13 @@ public class ClientProxy extends CommonProxy {
             .bus()
             .register(new ClientSpectator.Ticks()); // spectator: through blocks
         if (cpw.mods.fml.common.Loader.isModLoaded("GalacticraftMars")) RenderPeople.register(); // 2.9.0: the planets' peoples
+        if (cpw.mods.fml.common.Loader.isModLoaded("GalacticraftMars")) RenderBoss.register(); // 2.10.0: band I's bosses
         if (DevClient.ENABLED) DevClient.register();
         else if (DevClient.JOIN) DevClient.registerJoin();
         else if (DevSkins.ENABLED) DevSkins.register(); // 2.4.4: -PvalierDevClient=skins
         else if (DevEssence.ENABLED) DevEssence.register(); // 2.5.1: -PvalierDevClient=essence (Thaumcraft)
         else if (DevBiomes.ENABLED) DevBiomes.register(); // 2.8.0: -PvalierDevClient=biomes (biome colours)
+        else if (DevBosses.ENABLED) DevBosses.register(); // 2.10.0: -PvalierDevClient=bosses (Galacticraft)
         if (cpw.mods.fml.common.Loader.isModLoaded("NotEnoughItems")) NeiPipes.register(); // drag items into pipe filters
     }
 

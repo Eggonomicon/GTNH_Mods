@@ -22,7 +22,12 @@ public final class PlanetFeatures {
         EMBERWOOD,
         MARSGLOW,
         DUSKWILLOW,
-        SPORECAP
+        SPORECAP,
+        // 2.10.0
+        RIMEBARK,
+        LODEWOOD,
+        DIMROOT,
+        COPPERLEAF
     }
 
     private static final int[] DX = { 1, -1, 0, 0 }, DZ = { 0, 0, 1, -1 };
@@ -34,6 +39,11 @@ public final class PlanetFeatures {
         Block b = w.getBlock(x, y, z);
         if (b == PlanetBlocks.rustGrass || b == PlanetBlocks.redMoss || b == PlanetBlocks.phobosGrass || b == PlanetBlocks.deimosGrass
             || b == PlanetBlocks.marsFrost || b == PlanetBlocks.volcanicCrust || b == Blocks.sand || b == Blocks.dirt || b == Blocks.grass) return true;
+        if (b instanceof BlockPlanetDeco) { // 2.10.0: band I's turf, soils and salt
+            BlockPlanetDeco d = (BlockPlanetDeco) b;
+            if (d.shape == BlockPlanetDeco.Shape.TURF || d.shape == BlockPlanetDeco.Shape.SOIL) return true;
+        }
+        if (b == Blocks.hardened_clay || b == Blocks.snow || b == Blocks.packed_ice) return true;
         for (Planet p : Planet.ALL) {
             if (p.turf == null) continue;
             int m = w.getBlockMetadata(x, y, z);
@@ -55,9 +65,91 @@ public final class PlanetFeatures {
                 return tree(w, r, x, y, z, PlanetBlocks.marsglowLog, PlanetBlocks.marsglowLeaves, 3 + r.nextInt(2), false);
             case DUSKWILLOW:
                 return tree(w, r, x, y, z, PlanetBlocks.duskLog, PlanetBlocks.duskLeaves, 5 + r.nextInt(3), true);
+            case RIMEBARK:
+                return tree(w, r, x, y, z, PlanetBlocks.rimebarkLog, PlanetBlocks.rimeglassLeaves, 6 + r.nextInt(3), false);
+            case LODEWOOD:
+                return tree(w, r, x, y, z, PlanetBlocks.lodewoodLog, PlanetBlocks.lodewoodLeaves, 5 + r.nextInt(3), false);
+            case DIMROOT:
+                return tree(w, r, x, y, z, PlanetBlocks.dimrootLog, PlanetBlocks.dimrootLeaves, 8 + r.nextInt(4), true);
+            case COPPERLEAF:
+                return tree(w, r, x, y, z, Blocks.log, PlanetBlocks.copperLeaves, 4 + r.nextInt(3), false);
             default:
                 return sporecap(w, r, x, y, z);
         }
+    }
+
+    /** 2.10.0: n tries at a tree of a kind, on open ground in the 16x16 area. */
+    static void trees(World w, Random r, int x0, int z0, int n, Tree t) {
+        for (int i = 0; i < n; i++) {
+            int x = x0 + r.nextInt(16), z = z0 + r.nextInt(16);
+            grow(t, w, r, x, w.getHeightValue(x, z), z);
+        }
+    }
+
+    /** 2.10.0: a petrified Stillwood tree: a bare grey trunk with a few stubby branches, glowing rune stone at its roots. */
+    static void stillTree(World w, Random r, int x, int z) {
+        int y = w.getHeightValue(x, z), h = 5 + r.nextInt(5);
+        if (y < 2 || y + h + 3 >= 250 || !ground(w, x, y - 1, z)) return;
+        for (int i = 0; i < h; i++) w.setBlock(x, y + i, z, PlanetBlocks.stillwoodLog, 0, 2);
+        for (int d = 0; d < 4; d++) {
+            if (r.nextInt(3) == 0) continue;
+            int by = y + h / 2 + r.nextInt(Math.max(1, h / 2)), len = 1 + r.nextInt(3);
+            for (int k = 1; k <= len; k++) {
+                int bx = x + DX[d] * k, bz = z + DZ[d] * k, yy = by + k / 2;
+                if (w.isAirBlock(bx, yy, bz)) w.setBlock(bx, yy, bz, PlanetBlocks.stillwoodLog, DX[d] != 0 ? 4 : 8, 2);
+            }
+        }
+        if (r.nextBoolean()) {
+            int d = r.nextInt(4);
+            if (ground(w, x + DX[d], y - 1, z + DZ[d])) w.setBlock(x + DX[d], y - 1, z + DZ[d], PlanetBlocks.runeCairn, 0, 2);
+        }
+    }
+
+    /** 2.10.0: a cairn: a rough cone of a stone, sitting on the ground (r 1 to 3). */
+    static int cairn(World w, Random r, int x, int z, int rad, Block stone) {
+        int y = w.getHeightValue(x, z);
+        if (y < 2 || y + rad * 2 > 245) return y;
+        for (int ay = 0; ay <= rad * 2; ay++) {
+            int rr = rad - ay / 2;
+            for (int ax = -rr; ax <= rr; ax++) for (int az = -rr; az <= rr; az++) {
+                if (ax * ax + az * az > rr * rr + (r.nextInt(3) == 0 ? 1 : 0)) continue;
+                if (w.isAirBlock(x + ax, y + ay, z + az)) w.setBlock(x + ax, y + ay, z + az, stone, 0, 2);
+            }
+        }
+        return y;
+    }
+
+    /** 2.10.0: a spike or cone of a block (frost pinnacles, frost cones, ice rafts), base r 0 to 2. */
+    static void spike(World w, Random r, int x, int z, int tall, int rad, Block b) {
+        int y = w.getHeightValue(x, z);
+        if (y < 2 || y + tall >= 250 || !w.getBlock(x, y - 1, z).isOpaqueCube()) return;
+        for (int i = 0; i < tall; i++) {
+            int rr = rad * (tall - i) / tall;
+            for (int ax = -rr; ax <= rr; ax++) for (int az = -rr; az <= rr; az++) {
+                if (ax * ax + az * az > rr * rr) continue;
+                if (w.isAirBlock(x + ax, y + i, z + az)) w.setBlock(x + ax, y + i, z + az, b, 0, 2);
+            }
+        }
+    }
+
+    /** 2.10.0: speckles a glowing or bright block into the top of the ground. */
+    static void speckle(World w, Random r, int x0, int z0, int n, Block b) {
+        for (int i = 0; i < n; i++) {
+            int x = x0 + r.nextInt(16), z = z0 + r.nextInt(16), y = w.getHeightValue(x, z) - 1;
+            if (y < 2 || !ground(w, x, y, z) || !w.isAirBlock(x, y + 1, z)) continue;
+            w.setBlock(x, y, z, b, 0, 2);
+        }
+    }
+
+    /** 2.10.0: a guarded cache in a ring of a block (crystal walls, cairn stones, glowing stones). */
+    static void ringCache(World w, Random r, int cx, int cz, Planet p, Block ring, int height) {
+        int mx = (cx << 4) + 16, mz = (cz << 4) + 16, y = w.getHeightValue(mx, mz);
+        if (y < 4 || y > 240) return;
+        for (int ax = -2; ax <= 2; ax++) for (int az = -2; az <= 2; az++) {
+            if (Math.abs(ax) < 2 && Math.abs(az) < 2) continue;
+            for (int k = 0; k < height; k++) w.setBlock(mx + ax, y + k, mz + az, ring, 0, 2);
+        }
+        chest(w, r, mx, y, mz, PlanetLoot.CACHE, p);
     }
 
     /** A round-crowned tree; a willow's crown droops its leaves down the sides. */
@@ -391,8 +483,178 @@ public final class PlanetFeatures {
                     for (int k = 0, t = 3 + r.nextInt(4); y > 2 && y < 240 && k < t; k++) w.setBlock(x, y + k, z, PlanetBlocks.glyphMonolith, 0, 2);
                 }
                 break;
+            // ---- 2.10.0: Ceres ----
+            case REGOLITH_PLAINS:
+                plants(w, r, x0, z0, 4, PlanetBlocks.phobosTuft);
+                if (r.nextInt(3) == 0) boulder(w, r, p, x0 + 2 + r.nextInt(12), z0 + 2 + r.nextInt(12));
+                break;
+            case CERES_HIGHLANDS:
+                for (int n = r.nextInt(3), i = 0; i < n; i++) boulder(w, r, p, x0 + 2 + r.nextInt(12), z0 + 2 + r.nextInt(12));
+                break;
+            case LANDSLIDE_LOBES:
+                plants(w, r, x0, z0, 3, PlanetBlocks.phobosTuft);
+                speckle(w, r, x0, z0, 6, PlanetBlocks.iceMud);
+                break;
+            case SALTGLOW:
+                speckle(w, r, x0, z0, 14, PlanetBlocks.glowSalt);
+                for (int n = r.nextInt(3), i = 0; i < n; i++) shard(w, r, x0 + r.nextInt(16), z0 + r.nextInt(16), 1 + r.nextInt(3), PlanetBlocks.saltCrystal);
+                break;
+            case MUDFROST:
+                plants(w, r, x0, z0, 14, PlanetBlocks.brineReed);
+                break;
+            case SALTSPIRE:
+                speckle(w, r, x0, z0, 10, PlanetBlocks.glowSalt);
+                if (r.nextInt(4) == 0) shard(w, r, x0 + r.nextInt(16), z0 + r.nextInt(16), 2 + r.nextInt(3), PlanetBlocks.saltCrystal);
+                break;
+            case GEODE_HOLLOW:
+                for (int n = 3 + r.nextInt(4), i = 0; i < n; i++) shard(w, r, x0 + r.nextInt(16), z0 + r.nextInt(16), 2 + r.nextInt(6), PlanetBlocks.saltCrystal);
+                speckle(w, r, x0, z0, 8, PlanetBlocks.glowSalt);
+                if (cacheChunk(terrain, w, p, cx, cz, PlanetBiome.Life.GEODE_HOLLOW)) ringCache(w, r, cx, cz, p, PlanetBlocks.saltCrystal, 3);
+                break;
+            // ---- Europa (the crust's shapes are drawn in ValierEuropaChunkProvider) ----
+            case LINEAE:
+                plants(w, r, x0, z0, 2, PlanetBlocks.rimeLily);
+                break;
+            case CHAOS:
+                for (int n = 1 + r.nextInt(3), i = 0; i < n; i++) spike(w, r, x0 + 2 + r.nextInt(12), z0 + 2 + r.nextInt(12), 2 + r.nextInt(3), 2, Blocks.packed_ice);
+                break;
+            case GEYSER_FIELDS:
+                for (int n = r.nextInt(3), i = 0; i < n; i++) spike(w, r, x0 + 2 + r.nextInt(12), z0 + 2 + r.nextInt(12), 3 + r.nextInt(3), 1, Blocks.packed_ice);
+                break;
+            case RIMEGLASS:
+                trees(w, r, x0, z0, 3 + r.nextInt(3), Tree.RIMEBARK);
+                plants(w, r, x0, z0, 4, PlanetBlocks.rimeLily);
+                break;
+            case BRINE_POOLS:
+                plants(w, r, x0, z0, 10, PlanetBlocks.rimeLily);
+                break;
+            case ABYSSAL_WINDOWS:
+                plants(w, r, x0, z0, 6, PlanetBlocks.lumenFrond);
+                break;
+            case DROWNED_SPIRES:
+                if (cacheChunk(terrain, w, p, cx, cz, PlanetBiome.Life.DROWNED_SPIRES)) {
+                    int x = (cx + 1) << 4, z = (cz + 1) << 4, y = w.getHeightValue(x, z);
+                    spike(w, r, x, z, 34, 3, Blocks.packed_ice);
+                    if (y > 4 && y < 200) {
+                        for (int k = 4; k < 30; k += 5) w.setBlock(x, y + k, z + 3 - k / 10, PlanetBlocks.glyphIce, 0, 2);
+                        w.setBlock(x, y + 6, z, Blocks.air, 0, 2);
+                        w.setBlock(x, y + 7, z, Blocks.air, 0, 2);
+                        chest(w, r, x, y + 5, z, PlanetLoot.CACHE, p);
+                    }
+                } else if (r.nextInt(3) == 0) {
+                    int x = x0 + 2 + r.nextInt(12), z = z0 + 2 + r.nextInt(12), y = w.getHeightValue(x, z), tall = 12 + r.nextInt(16);
+                    spike(w, r, x, z, tall, 2, Blocks.packed_ice);
+                    for (int k = 3; k < tall - 2; k += 4) if (y + k < 250) w.setBlock(x, y + k, z, PlanetBlocks.glyphIce, 0, 2);
+                }
+                break;
+            // ---- Ganymede ----
+            case GROOVE_TERRAIN:
+                plants(w, r, x0, z0, 3, PlanetBlocks.phobosTuft);
+                break;
+            case DARK_REGIO:
+                if (r.nextInt(3) == 0) boulder(w, r, p, x0 + 2 + r.nextInt(12), z0 + 2 + r.nextInt(12));
+                break;
+            case RAY_CRATERS:
+                speckle(w, r, x0, z0, 10, Blocks.snow);
+                break;
+            case AURORA_STEPPE:
+                plants(w, r, x0, z0, 16, PlanetBlocks.auroraGrass);
+                break;
+            case LODESTONE_THICKET:
+                trees(w, r, x0, z0, 3 + r.nextInt(4), Tree.LODEWOOD);
+                for (int n = r.nextInt(2), i = 0; i < n; i++) boulder(w, r, p, x0 + 2 + r.nextInt(12), z0 + 2 + r.nextInt(12));
+                break;
+            case PALIMPSEST:
+                plants(w, r, x0, z0, 2, PlanetBlocks.phobosTuft);
+                break;
+            case FLOATING_LODESTONES:
+                plants(w, r, x0, z0, 4, PlanetBlocks.auroraGrass);
+                if (cacheChunk(terrain, w, p, cx, cz, PlanetBiome.Life.FLOATING_LODESTONES)) {
+                    int x = (cx + 1) << 4, z = (cz + 1) << 4, y = w.getHeightValue(x, z);
+                    if (y > 2 && y < 250) chest(w, r, x, y, z, PlanetLoot.CACHE, p);
+                }
+                break;
+            case HALL_OF_CURRENTS:
+                for (int n = 2 + r.nextInt(3), i = 0; i < n; i++) shard(w, r, x0 + r.nextInt(16), z0 + r.nextInt(16), 3 + r.nextInt(8), PlanetBlocks.auroraGlass);
+                plants(w, r, x0, z0, 6, PlanetBlocks.auroraGrass);
+                if (cacheChunk(terrain, w, p, cx, cz, PlanetBiome.Life.HALL_OF_CURRENTS)) ringCache(w, r, cx, cz, p, PlanetBlocks.auroraGlass, 2);
+                break;
+            // ---- Callisto ----
+            case CRATERFIELD:
+                if (r.nextInt(4) == 0) boulder(w, r, p, x0 + 2 + r.nextInt(12), z0 + 2 + r.nextInt(12));
+                break;
+            case DUST_SLUMP:
+                for (int n = r.nextInt(4), i = 0; i < n; i++) spike(w, r, x0 + 2 + r.nextInt(12), z0 + 2 + r.nextInt(12), 1 + r.nextInt(2), 1, Blocks.packed_ice);
+                break;
+            case RING_BASIN:
+                plants(w, r, x0, z0, 2, PlanetBlocks.phobosTuft);
+                break;
+            case FROST_PINNACLES:
+                for (int n = 2 + r.nextInt(4), i = 0; i < n; i++) spike(w, r, x0 + 2 + r.nextInt(12), z0 + 2 + r.nextInt(12), 5 + r.nextInt(10), r.nextInt(2), PlanetBlocks.frostPinnacle);
+                break;
+            case OLD_MOSS:
+                plants(w, r, x0, z0, 8, PlanetBlocks.silverFern);
+                break;
+            case STILLWOOD:
+                for (int n = 2 + r.nextInt(4), i = 0; i < n; i++) stillTree(w, r, x0 + r.nextInt(16), z0 + r.nextInt(16));
+                break;
+            case ELDER_CAIRNS:
+                if (cacheChunk(terrain, w, p, cx, cz, PlanetBiome.Life.ELDER_CAIRNS)) {
+                    int x = (cx + 1) << 4, z = (cz + 1) << 4;
+                    int y = cairn(w, r, x, z, 3, PlanetBlocks.runeCairn);
+                    if (y > 4 && y < 240) chest(w, r, x, y - 1, z, PlanetLoot.CACHE, p); // under the largest cairn
+                } else if (r.nextInt(3) == 0) cairn(w, r, x0 + 3 + r.nextInt(10), z0 + 3 + r.nextInt(10), 1 + r.nextInt(2), PlanetBlocks.runeCairn);
+                plants(w, r, x0, z0, 4, PlanetBlocks.silverFern);
+                break;
+            // ---- Ross 128 b (called from its biomes' decorate) ----
+            case REDLIGHT:
+                plants(w, r, x0, z0, 10, PlanetBlocks.redlightFlower);
+                plants(w, r, x0, z0, 6, PlanetBlocks.thornbush);
+                if (r.nextInt(6) == 0) trees(w, r, x0, z0, 1, Tree.COPPERLEAF);
+                break;
+            case COPPERLEAF:
+                trees(w, r, x0, z0, 4 + r.nextInt(4), Tree.COPPERLEAF);
+                plants(w, r, x0, z0, 3, PlanetBlocks.redlightFlower);
+                break;
+            case EMBER_STEPPE:
+                plants(w, r, x0, z0, 10, PlanetBlocks.thornbush);
+                break;
+            case DIMROOT:
+                trees(w, r, x0, z0, 5 + r.nextInt(4), Tree.DIMROOT);
+                plants(w, r, x0, z0, 3, PlanetBlocks.redlightFlower);
+                break;
+            case FLARESCAR:
+                for (int n = 2 + r.nextInt(4), i = 0; i < n; i++) {
+                    int x = x0 + r.nextInt(16), z = z0 + r.nextInt(16), y = w.getHeightValue(x, z) - 1;
+                    if (y > 2 && w.getBlock(x, y, z) == Blocks.hardened_clay) w.setBlock(x, y, z, PlanetBlocks.flareGlass, 0, 2);
+                }
+                plants(w, r, x0, z0, 2, PlanetBlocks.thornbush);
+                break;
+            case STARWELL:
+                plants(w, r, x0, z0, 6, PlanetBlocks.redlightFlower);
+                if (cacheChunk(terrain, w, p, cx, cz, PlanetBiome.Life.STARWELL)) starwell(w, r, cx, cz, p);
+                break;
             default: // Frost Caps: bare frost and frozen lakes
         }
+    }
+
+    /** 2.10.0: a Starwell: a round pool of glowing water ringed by pale stones, its cache under the pool. */
+    static void starwell(World w, Random r, int cx, int cz, Planet p) {
+        int mx = (cx << 4) + 16, mz = (cz << 4) + 16, y = w.getHeightValue(mx, mz) - 1;
+        if (y < 6 || y > 240) return;
+        for (int ax = -6; ax <= 6; ax++) for (int az = -6; az <= 6; az++) {
+            int d = ax * ax + az * az;
+            if (d <= 12) {
+                w.setBlock(mx + ax, y, mz + az, Blocks.water, 0, 2);
+                w.setBlock(mx + ax, y - 1, mz + az, d <= 2 ? Blocks.water : PlanetBlocks.starwellStone, 0, 2);
+                for (int k = 1; k < 4; k++) if (!w.isAirBlock(mx + ax, y + k, mz + az)) w.setBlock(mx + ax, y + k, mz + az, Blocks.air, 0, 2);
+            } else if (d >= 30 && d <= 36 && (ax + az & 1) == 0) {
+                int sy = w.getHeightValue(mx + ax, mz + az);
+                for (int k = 0, t = 2 + r.nextInt(2); k < t && sy + k < 250; k++) w.setBlock(mx + ax, sy + k, mz + az, PlanetBlocks.starwellStone, 0, 2);
+            }
+        }
+        w.setBlock(mx, y - 2, mz, PlanetBlocks.starwellStone, 0, 2);
+        chest(w, r, mx, y - 3, mz, PlanetLoot.CACHE, p);
     }
 
     /**
@@ -400,9 +662,14 @@ public final class PlanetFeatures {
      * The chunk whose populate area holds that middle (its south-east corner) places it.
      */
     public static boolean cacheChunk(PlanetTerrain t, Planet p, int cx, int cz, PlanetBiome.Life life) {
+        return cacheChunk(t, null, p, cx, cz, life);
+    }
+
+    /** 2.10.0: as above; with no terrain helper (Europa, Ross 128 b), the world's own biome map. */
+    public static boolean cacheChunk(PlanetTerrain t, World w, Planet p, int cx, int cz, PlanetBiome.Life life) {
         int x = (cx + 1) << 4, z = (cz + 1) << 4, cell = 4 << Math.max(1, p.size);
         if (Math.floorMod(x, cell) != cell / 2 || Math.floorMod(z, cell) != cell / 2) return false;
-        net.minecraft.world.biome.BiomeGenBase g = t.manager().getBiomeGenAt(x, z);
+        net.minecraft.world.biome.BiomeGenBase g = t != null ? t.manager().getBiomeGenAt(x, z) : w.getWorldChunkManager().getBiomeGenAt(x, z);
         return g instanceof PlanetBiome && ((PlanetBiome) g).life == life;
     }
 }

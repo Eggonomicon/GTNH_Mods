@@ -592,14 +592,35 @@ public final class EssentiaMover {
         return got;
     }
 
-    /** The aspect it shows TC on that side: the ones it can give, in turn, a tick each (TC tubes ask for one). */
+    /**
+     * The aspect it shows TC on that side: the one the block there asks for, if the network can give it (2.8.1: so a
+     * block that pulls only its own aspect, as the Thaumic Restorer and Automagy's blocks do, gets it every tick), else
+     * the ones it can give, in turn, a tick each (TC tubes ask for one).
+     */
     static Aspect typeFor(TilePipe p, int side) {
         if (!letsPull(p, side)) return null;
         AspectList l = offer(p, side);
         Aspect[] all = l.getAspects();
         if (all == null || all.length == 0) return null;
+        Aspect want = wantedOn(p, side);
+        if (want != null && l.getAmount(want) > 0) return want;
         return all[(int) Math.floorMod(p.getWorldObj()
             .getTotalWorldTime(), all.length)];
+    }
+
+    /** What the (non-tube) TC block on that side sucks for on its face toward the tube, or null. */
+    static Aspect wantedOn(TilePipe p, int side) {
+        ForgeDirection d = ForgeDirection.getOrientation(side);
+        World w = p.getWorldObj();
+        int x = p.xCoord + d.offsetX, y = p.yCoord + d.offsetY, z = p.zCoord + d.offsetZ;
+        if (y < 0 || y >= w.getHeight() || !w.blockExists(x, y, z)) return null;
+        TileEntity te = w.getTileEntity(x, y, z);
+        if (!(te instanceof IEssentiaTransport) || te instanceof TilePipe) return null;
+        try {
+            return ((IEssentiaTransport) te).getSuctionType(d.getOpposite());
+        } catch (Throwable e) {
+            return null;
+        }
     }
 
     static int amountFor(TilePipe p, int side) {

@@ -156,14 +156,14 @@ public final class PlanetTerrain {
                 meta[index(x, y, z)] = 0;
             }
             if (wet[c] >= 0.5 && top < planet.waterTop) {
-                Block w = planet == Planet.MARS ? Blocks.packed_ice : Blocks.water;
+                Block w = planet.wetBlock;
                 for (int y = top + 1; y <= planet.waterTop; y++) {
                     ids[index(x, y, z)] = w;
                     meta[index(x, y, z)] = 0;
                 }
             }
         }
-        if (planet == Planet.MARS) islands(cx, cz, ids, meta);
+        if (planet.islands != null) islands(cx, cz, ids, meta);
         if (planet == Planet.PHOBOS) halos(cx, cz, ids, meta);
     }
 
@@ -174,7 +174,7 @@ public final class PlanetTerrain {
         return g instanceof PlanetBiome && ((PlanetBiome) g).life == life;
     }
 
-    /** Skyrock Spires: rock islands over the chasm, one chance per 32-block cell. */
+    /** Skyrock Spires (Mars), Floating Lodestones (Ganymede, 2.10.0): rock islands over the chasm, one chance per 32-block cell. */
     private void islands(int cx, int cz, Block[] ids, byte[] meta) {
         int x0 = cx << 4, z0 = cz << 4, gx0 = Math.floorDiv(x0, 32), gz0 = Math.floorDiv(z0, 32);
         Random r = new Random();
@@ -182,7 +182,7 @@ public final class PlanetTerrain {
             r.setSeed(gx * 341873128712L + gz * 132897987541L ^ seed ^ 0x534B59L);
             if (r.nextInt(10) >= 7) continue;
             double px = gx * 32 + 4 + r.nextDouble() * 24, pz = gz * 32 + 4 + r.nextDouble() * 24;
-            if (!cellIs((int) px, (int) pz, PlanetBiome.Life.SKYROCK)) continue;
+            if (!cellIs((int) px, (int) pz, planet.islands)) continue;
             double rad = 5 + r.nextDouble() * 7;
             int py = 112 + r.nextInt(40);
             long s = r.nextLong();
@@ -202,8 +202,10 @@ public final class PlanetTerrain {
             for (int y = Math.max(1, bottom); y <= Math.min(250, top); y++) {
                 int i = index(x, y, z);
                 if (ids[i] != null && ids[i] != Blocks.air) continue;
-                ids[i] = y == top ? PlanetBlocks.rustGrass : y >= top - 2 ? planet.dirt : planet.rock;
-                meta[i] = (byte) (y == top ? 0 : y >= top - 2 ? planet.dirtMeta : planet.rockMeta);
+                Block body = planet.islandBody != null ? planet.islandBody : planet.rock;
+                ids[i] = y == top ? planet.islandTop : y >= top - 2 && planet.islandBody == null ? planet.dirt : body;
+                meta[i] = (byte) (y == top ? planet.islandTopMeta : y >= top - 2 && planet.islandBody == null ? planet.dirtMeta
+                    : planet.islandBody != null ? planet.islandBodyMeta : planet.rockMeta);
             }
         }
     }

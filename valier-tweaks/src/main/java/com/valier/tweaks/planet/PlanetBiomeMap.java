@@ -66,6 +66,35 @@ public class PlanetBiomeMap extends WorldChunkManager {
         }
     }
 
+    // 2.10.0: band I
+    public static final class Ceres extends PlanetBiomeMap {
+
+        public Ceres(World world) {
+            super(world, Planet.CERES);
+        }
+    }
+
+    public static final class Europa extends PlanetBiomeMap {
+
+        public Europa(World world) {
+            super(world, Planet.EUROPA);
+        }
+    }
+
+    public static final class Ganymede extends PlanetBiomeMap {
+
+        public Ganymede(World world) {
+            super(world, Planet.GANYMEDE);
+        }
+    }
+
+    public static final class Callisto extends PlanetBiomeMap {
+
+        public Callisto(World world) {
+            super(world, Planet.CALLISTO);
+        }
+    }
+
     BiomeGenBase biome(int id) {
         BiomeGenBase b = id >= 0 && id < BiomeGenBase.getBiomeGenArray().length ? BiomeGenBase.getBiomeGenArray()[id] : null;
         return b != null ? b : planet.fallback;

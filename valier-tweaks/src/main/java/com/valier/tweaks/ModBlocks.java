@@ -129,5 +129,6 @@ public final class ModBlocks {
         net.minecraftforge.oredict.OreDictionary.registerOre("treeLeaves", silverLeaves);
         net.minecraftforge.oredict.OreDictionary.registerOre("treeSapling", silverSapling);
         com.valier.tweaks.planet.PlanetBlocks.register(tab); // 2.9.0: Mars, Phobos and Deimos
+        if (cpw.mods.fml.common.Loader.isModLoaded("GalacticraftMars")) com.valier.tweaks.planet.BossItems.register(tab); // 2.10.0: band I boss items and dungeon blocks
     }
 }

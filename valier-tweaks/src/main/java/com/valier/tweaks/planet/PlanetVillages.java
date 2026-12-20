@@ -76,12 +76,14 @@ public final class PlanetVillages {
             int m = w.getBlockMetadata(x, y, z);
             Block to = null;
             int tm = 0;
-            if (bl == GCBlocks.basicBlock) to = p == Planet.MARS ? PlanetBlocks.ochreBrick : p == Planet.PHOBOS ? PlanetBlocks.haloStone : PlanetBlocks.duskPlanks;
-            else if (bl == Blocks.log || bl == Blocks.log2) {
-                to = p == Planet.MARS ? PlanetBlocks.emberLog : p == Planet.PHOBOS ? PlanetBlocks.marsglowLog : PlanetBlocks.duskLog;
+            if (bl == GCBlocks.basicBlock) {
+                to = p.wall;
+                tm = p.wallMeta;
+            } else if ((bl == Blocks.log || bl == Blocks.log2) && p.log != null) {
+                to = p.log;
                 tm = m & 12; // keep its axis
-            } else if (bl == Blocks.planks) to = p == Planet.MARS ? PlanetBlocks.emberPlanks : p == Planet.PHOBOS ? PlanetBlocks.marsglowPlanks : PlanetBlocks.fernThatch;
-            else if ((bl == Blocks.glass || bl == Blocks.glass_pane) && p == Planet.MARS) to = PlanetBlocks.rustGlass;
+            } else if (bl == Blocks.planks) to = p.planks;
+            else if (bl == Blocks.glass || bl == Blocks.glass_pane) to = p.glass;
             if (to != null) w.setBlock(x, y, z, to, tm, 2);
         }
     }
@@ -90,12 +92,12 @@ public final class PlanetVillages {
     static Entity people(World w) {
         Planet p = Planet.of(w.provider.dimensionId);
         if (p == null || !p.active()) return null;
-        return p == Planet.MARS ? new EntityVerdani(w) : p == Planet.PHOBOS ? new EntityKobold(w) : new EntityGoblin(w);
+        return p.people == null ? null : p.people.make(w);
     }
 
     public static final class Events {
 
-        /** A plain Galacticraft villager joining Mars, Phobos or Deimos (its villages, eggs) becomes that planet's people. */
+        /** A plain Galacticraft villager joining a planet with a people (its villages, eggs) becomes that planet's people. */
         @SubscribeEvent
         public void onJoin(EntityJoinWorldEvent e) {
             if (e.world.isRemote || e.entity.getClass() != EntityAlienVillager.class) return;

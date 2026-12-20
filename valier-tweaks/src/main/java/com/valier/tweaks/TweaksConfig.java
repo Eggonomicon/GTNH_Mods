@@ -89,6 +89,17 @@ public final class TweaksConfig {
     public static int planetBiomeSize = 7;
     public static String[] planetTrades = com.valier.tweaks.planet.PlanetTradeDefaults.LINES;
     public static String[] planetLoot = com.valier.tweaks.planet.PlanetTradeDefaults.LOOT;
+    // 2.10.0: band I (Ceres, Europa, Ganymede, Callisto, Ross 128 b), in that order
+    public static final String[] BAND1_KEYS = { "ceres", "europa", "ganymede", "callisto", "ross128b" };
+    public static boolean[] band1Biomes = new boolean[5];
+    public static int[][] band1BiomeIds = { { 2940, 2941, 2942, 2943, 2944, 2945, 2946 }, { 2950, 2951, 2952, 2953, 2954, 2955, 2956, 2957, 2958 },
+        { 2960, 2961, 2962, 2963, 2964, 2965, 2966, 2967 }, { 2970, 2971, 2972, 2973, 2974, 2975, 2976 }, { 2980, 2981, 2982, 2983, 2984, 2985 } };
+    public static boolean asteroidKinds = false;
+    public static String[] band1Trades = com.valier.tweaks.planet.BandOneDefaults.LINES;
+    public static String[] band1Loot = com.valier.tweaks.planet.BandOneDefaults.LOOT;
+    public static String[] band1BossLoot = com.valier.tweaks.planet.BandOneDefaults.BOSS_LOOT;
+    public static double bossHealthScale = 1.0, bossDamageScale = 1.0;
+    public static int bossRearmDays = 5, bossRoamCooldownDays = 3;
     public static boolean spaceInfusions = true;
     public static int spaceInfusionIdBase = 9100;
     public static String[] spaceBands = {};
@@ -422,6 +433,35 @@ public final class TweaksConfig {
         planetLoot = c.getStringList("planetLoot", cat, com.valier.tweaks.planet.PlanetTradeDefaults.LOOT, "Chest loot: "
             + "\"table|item|min|max|weight\". table: ruins (Mars' ruins, low tier), cache:phobos (Shattered Halo) or cache:deimos "
             + "(Whispering Monoliths). An item may end in {nbt}.");
+        cat = "band1"; // 2.10.0
+        c.setCategoryComment(cat, "Band I's worlds (2.10.0): Ceres, Europa, Ganymede, Callisto and Ross 128 b get living biomes, villages of "
+            + "their own peoples, trades and caches; the Asteroids get asteroid kinds. Each world's own dungeon, boss, ores, GregTech veins, "
+            + "meteors and mobs are kept. Chunks already made stay as they are.");
+        String[] what = { "seven biomes (rare: Saltspire Mount, Geode Hollow) and Saltdelver hill-halls; its dungeon and Blaze Boss are kept",
+            "nine biomes on its own ice crust (rare: Abyssal Windows, Drowned Spires) and Merrow ice-halls; the crust, ocean and geysers are kept",
+            "eight biomes (rare: Floating Lodestones, Hall of Currents) and Lodekin ring-towns",
+            "seven biomes (rare: Stillwood, Elder Cairns) and Lodekin elders' outposts",
+            "six biomes in about a quarter of new land (rare: Flarescar Barrens, Starwell Glade) and Hearthkin farm villages; vanilla's biomes, "
+                + "BartWorks' ruins and terrain are kept" };
+        int[] count = { 7, 9, 8, 7, 6 };
+        for (int i = 0; i < 5; i++) {
+            String k = BAND1_KEYS[i];
+            band1Biomes[i] = c.getBoolean(k + "Biomes", cat, false, "New chunks get " + what[i] + ".");
+            band1BiomeIds[i] = c.get(cat, k + "BiomeIds", band1BiomeIds[i], count[i] + " biome IDs, each free (the log lists free ones if not).").getIntList();
+        }
+        asteroidKinds = c.getBoolean("asteroidKinds", cat, false, "New asteroids get kinds: frost-shells, moss caps, crystal studs, drift-trees "
+            + "and shard halos. Only the rocks' outer blocks change; the asteroid stone inside, its ores and GregTech's asteroids are kept.");
+        band1Trades = c.getStringList("band1Trades", cat, com.valier.tweaks.planet.BandOneDefaults.LINES, "What band I's peoples sell, as "
+            + "planetTrades: world ceres, europa, ganymede, callisto, ross128b, asteroids or band1 (all of them), or several with commas. Paid in "
+            + "meteoric iron. Mystic only on Callisto. Nothing above band I's tier.");
+        band1Loot = c.getStringList("band1Loot", cat, com.valier.tweaks.planet.BandOneDefaults.LOOT, "Cache loot, as planetLoot: table "
+            + "cache:ceres, cache:europa, cache:ganymede, cache:callisto or cache:ross128b.");
+        band1BossLoot = c.getStringList("band1BossLoot", cat, com.valier.tweaks.planet.BandOneDefaults.BOSS_LOOT, "Dungeon, guardian and rare "
+            + "boss loot, as planetLoot: tables dungeon:<world> (chest rooms), treasure:<world> (the locked treasure), guardian:<world> and boss:<world>.");
+        bossHealthScale = c.get(cat, "bossHealthScale", 1.0, "Band I bosses' health, times their own (rare bosses 180 to 250, guardians 320 to 360).").getDouble();
+        bossDamageScale = c.get(cat, "bossDamageScale", 1.0, "Band I bosses' melee damage, times their own (7 to 12).").getDouble();
+        bossRearmDays = c.getInt("bossRearmDays", cat, 5, 1, 365, "In-game days after a lair's boss dies before it is back (on the next load of its chunk).");
+        bossRoamCooldownDays = c.getInt("bossRoamCooldownDays", cat, 3, 1, 365, "In-game days a 32x32 chunk region waits between roaming bosses.");
         cat = "space";
         c.setCategoryComment(cat, "Space infusions (2.7.0): Thaumic Horizons self-infusions that protect on planets, alongside suits.");
         spaceInfusions = c.getBoolean("spaceInfusions", cat, true, "Self: Void Lungs (breathe without air), Self: Thermal Hide (heat "

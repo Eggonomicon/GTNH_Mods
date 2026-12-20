@@ -15,7 +15,8 @@ import com.valier.tweaks.planet.PlanetBiome.Life;
 import cpw.mods.fml.common.Loader;
 
 /**
- * 2.9.0: the biomes of Mars (14), Phobos (6) and Deimos (6), made on both sides when Galacticraft (and, for the moons,
+ * 2.9.0: the biomes of Mars (14), Phobos (6) and Deimos (6), and from 2.10.0 band I's (Ceres 7, Europa 9, Ganymede 8,
+ * Callisto 7, Ross 128 b 6), made on both sides when Galacticraft (and, for the moons,
  * GalaxySpace) is loaded and their IDs are free, so a player's F3 names them. The new terrain on each is the server's
  * own setting (off by default), as the Moon's is.
  */
@@ -25,7 +26,7 @@ public final class PlanetBiomes {
 
     /** A biome map for a planet whose world doesn't use one (the self-test's out-of-world generators). */
     static PlanetBiomeMap map(World w, Planet p) {
-        return p == Planet.MARS ? new PlanetBiomeMap.Mars(w) : p == Planet.PHOBOS ? new PlanetBiomeMap.Phobos(w) : new PlanetBiomeMap.Deimos(w);
+        return new PlanetBiomeMap(w, p);
     }
 
     public static void make() {
@@ -36,6 +37,10 @@ public final class PlanetBiomes {
         Planet.PHOBOS.enabled = TweaksConfig.phobosBiomes;
         Planet.DEIMOS.enabled = TweaksConfig.deimosBiomes;
         for (Planet p : Planet.ALL) p.size = TweaksConfig.planetBiomeSize;
+        // 2.10.0: band I, one switch and one ID list each
+        Planet[] band1 = { Planet.CERES, Planet.EUROPA, Planet.GANYMEDE, Planet.CALLISTO, Planet.ROSS128B };
+        for (int i = 0; i < band1.length; i++) band1[i].enabled = TweaksConfig.band1Biomes[i];
+        Planet.ROSS128B.size = 6; // its patches are swapped into vanilla's map: 256 blocks before zooming
         if (Boolean.getBoolean("valiertweaks.selftest")) { // the pack's biome table, to pick free IDs
             StringBuilder t = new StringBuilder();
             BiomeGenBase[] list = BiomeGenBase.getBiomeGenArray();
@@ -47,6 +52,13 @@ public final class PlanetBiomes {
             phobos(dev ? devIds(6) : TweaksConfig.phobosBiomeIds);
             deimos(dev ? devIds(6) : TweaksConfig.deimosBiomeIds);
         }
+        if (gc && gs || dev) {
+            ceres(dev ? devIds(7) : TweaksConfig.band1BiomeIds[0]);
+            europa(dev ? devIds(9) : TweaksConfig.band1BiomeIds[1]);
+            ganymede(dev ? devIds(8) : TweaksConfig.band1BiomeIds[2]);
+            callisto(dev ? devIds(7) : TweaksConfig.band1BiomeIds[3]);
+        }
+        if (Loader.isModLoaded("gregtech") || dev) ross(dev ? devIds(6) : TweaksConfig.band1BiomeIds[4]);
         if (gc) Gc.link(gs);
         for (Planet p : Planet.ALL) if (p.made) ValierTweaks.LOG.info(p.title + " biomes made (" + p.all.length + "); new " + p.title
             + " terrain " + (p.enabled ? "on" : "off (" + p.key + "Biomes=false)"));
@@ -177,6 +189,146 @@ public final class PlanetBiomes {
         p.made = true;
     }
 
+    // ---- 2.10.0: band I -----------------------------------------------------------------------------------------
+
+    private static void ceres(int[] id) {
+        Planet p = Planet.CERES;
+        if (!free(p, id, 7)) return;
+        PlanetBiome plains = b(p, id, 0, "Regolith Plains", 0x9A9A94, 16, Life.REGOLITH_PLAINS).land(84, 3, 0).craters(0.5, 1, 1, 1)
+            .colours(0xA8A8A0, 0xA0A098, 0x8A9090);
+        PlanetBiome high = b(p, id, 1, "Cratered Highlands", 0x7A746C, 16, Life.CERES_HIGHLANDS).land(92, 12, 0).craters(1.6, 1.2, 1.2, 1.4)
+            .colours(0x8C847A, 0x847C72, 0x8A9090);
+        PlanetBiome lobes = b(p, id, 2, "Landslide Lobes", 0xA89880, 16, Life.LANDSLIDE_LOBES).land(88, 6, 0).shape(0, 5, 0, 0).craters(0.3, 1, 1, 1)
+            .colours(0xB0A088, 0xA89880, 0x909494);
+        PlanetBiome faculae = b(p, id, 3, "Saltglow Faculae", 0xF0F0EC, 9, Life.SALTGLOW).land(82, 2, 0).cut(0, 0.03, 8).craters(0.8, 1.4, 0.8, 1)
+            .colours(0xF4F4F0, 0xECECE8, 0xE8ECEC);
+        PlanetBiome fens = b(p, id, 4, "Mudfrost Fens", 0x507870, 9, Life.MUDFROST).land(80, 2, 0).cut(0, 0.03, 4).wet(2)
+            .colours(0x5A8880, 0x508078, 0x408880);
+        PlanetBiome spire = b(p, id, 5, "Saltspire Mount", 0xD8C890, 4, Life.SALTSPIRE).land(90, 4, 0).shape(70, 0, 0, 0).craters(0.1, 1, 1, 1)
+            .colours(0xE0D098, 0xD8C890, 0xE8ECEC);
+        PlanetBiome geode = b(p, id, 6, "Geode Hollow", 0x5080E0, 4, Life.GEODE_HOLLOW).land(82, 3, 0).cut(0, 0.03, 16).craters(0.4, 1.5, 1.2, 1.6)
+            .colours(0x6090F0, 0x5888E8, 0x4080FF);
+        p.all = new PlanetBiome[] { plains, high, lobes, faculae, fens, spire, geode };
+        p.fallback = plains;
+        reg(plains, Type.COLD, Type.DRY, Type.PLAINS);
+        reg(high, Type.COLD, Type.DRY, Type.HILLS);
+        reg(lobes, Type.COLD, Type.WASTELAND);
+        reg(faculae, Type.COLD, Type.MAGICAL, Type.SANDY);
+        reg(fens, Type.COLD, Type.WET, Type.SWAMP);
+        reg(spire, Type.COLD, Type.MOUNTAIN, Type.MAGICAL);
+        reg(geode, Type.COLD, Type.MAGICAL, Type.SPOOKY);
+        p.made = true;
+    }
+
+    /** Europa keeps GalaxySpace's ice crust over its ocean: its biomes shape only the top of the crust (in {@link ValierEuropaChunkProvider}). */
+    private static void europa(int[] id) {
+        Planet p = Planet.EUROPA;
+        if (!free(p, id, 9)) return;
+        PlanetBiome lineae = b(p, id, 0, "Lineae Plains", 0xE8E4E0, 14, Life.LINEAE).colours(0xD89088, 0xD09890, 0xB8D8F0);
+        PlanetBiome chaos = b(p, id, 1, "Chaos Terrain", 0xC8C8CC, 14, Life.CHAOS).colours(0xD0D0D4, 0xC8C8CC, 0xB8D8F0);
+        PlanetBiome geysers = b(p, id, 2, "Geyser Fields", 0xF0F8FF, 14, Life.GEYSER_FIELDS).colours(0xF0F8FF, 0xE8F4FF, 0x90E8F0);
+        PlanetBiome dunes = b(p, id, 3, "Rime Dunes", 0xE0ECF8, 14, Life.RIME_DUNES).colours(0xE0ECF8, 0xD8E8F8, 0xB8D8F0);
+        PlanetBiome forest = b(p, id, 4, "Rimeglass Forest", 0x90C8F0, 8, Life.RIMEGLASS).colours(0xA0D0F0, 0x90C8F0, 0x90E8F0);
+        PlanetBiome pools = b(p, id, 5, "Brine Pools", 0x408888, 8, Life.BRINE_POOLS).colours(0x50A0A0, 0x48A098, 0x307878);
+        PlanetBiome ridges = b(p, id, 6, "Double Ridges", 0xA8B8C8, 8, Life.DOUBLE_RIDGES).colours(0xB0C0D0, 0xA8B8C8, 0xB8D8F0);
+        PlanetBiome windows = b(p, id, 7, "Abyssal Windows", 0x203880, 4, Life.ABYSSAL_WINDOWS).colours(0x3050A0, 0x284898, 0x102048);
+        PlanetBiome spires = b(p, id, 8, "Drowned Spires", 0xA0B8D8, 4, Life.DROWNED_SPIRES).colours(0xB8C8E0, 0xA8C0D8, 0x307878);
+        p.all = new PlanetBiome[] { lineae, chaos, geysers, dunes, forest, pools, ridges, windows, spires };
+        p.fallback = lineae;
+        for (PlanetBiome b : p.all) reg(b, Type.COLD, Type.SNOWY);
+        reg(forest, Type.FOREST, Type.MAGICAL);
+        reg(pools, Type.WET, Type.OCEAN);
+        reg(windows, Type.MAGICAL, Type.OCEAN);
+        reg(spires, Type.MAGICAL, Type.SPOOKY);
+        p.made = true;
+    }
+
+    private static void ganymede(int[] id) {
+        Planet p = Planet.GANYMEDE;
+        if (!free(p, id, 8)) return;
+        PlanetBiome grooves = b(p, id, 0, "Groove Terrain", 0xB8C0A8, 14, Life.GROOVE_TERRAIN).land(74, 3, 0).shape(0, 0, 6, 0)
+            .colours(0xB8C4A8, 0xB0BCA0, 0x8898A8);
+        PlanetBiome regio = b(p, id, 1, "Dark Regio", 0x505848, 14, Life.DARK_REGIO).land(72, 4, 0).craters(0.9, 1, 1, 1)
+            .colours(0x606850, 0x586048, 0x607080);
+        PlanetBiome rays = b(p, id, 2, "Ray Craters", 0xD8DCE0, 14, Life.RAY_CRATERS).land(73, 3, 0).craters(1.3, 1.3, 1.1, 1.3)
+            .colours(0xD8DCE0, 0xD0D4D8, 0x8898A8);
+        PlanetBiome aurora = b(p, id, 3, "Aurora Steppe", 0x60C890, 8, Life.AURORA_STEPPE).land(76, 6, 0).craters(0.2, 1, 1, 1)
+            .colours(0x70D0A0, 0x9070D0, 0x60E0A0);
+        PlanetBiome thicket = b(p, id, 4, "Lodestone Thicket", 0x506890, 8, Life.LODESTONE_THICKET).land(74, 4, 0)
+            .colours(0x6880A0, 0x6078A0, 0x607080);
+        PlanetBiome palimpsest = b(p, id, 5, "Palimpsest Flats", 0xE0E0D8, 8, Life.PALIMPSEST).land(70, 1, 0).craters(0.9, 1.8, 0.25, 0.5)
+            .colours(0xE0E0D8, 0xD8D8D0, 0x8898A8);
+        PlanetBiome floating = b(p, id, 6, "Floating Lodestones", 0x6080A8, 4, Life.FLOATING_LODESTONES).land(72, 3, 0).cut(0, 0.03, 26)
+            .colours(0x7090B0, 0x6888A8, 0xC0C8D8);
+        PlanetBiome hall = b(p, id, 7, "Hall of Currents", 0x8050D0, 4, Life.HALL_OF_CURRENTS).land(70, 2, 0).cut(0, 0.03, 20).craters(0.4, 1.4, 1, 1.4)
+            .colours(0x9060E0, 0x8858D8, 0xA070FF);
+        p.all = new PlanetBiome[] { grooves, regio, rays, aurora, thicket, palimpsest, floating, hall };
+        p.fallback = grooves;
+        reg(grooves, Type.COLD, Type.PLAINS);
+        reg(regio, Type.COLD, Type.WASTELAND);
+        reg(rays, Type.COLD, Type.DRY);
+        reg(aurora, Type.COLD, Type.PLAINS, Type.MAGICAL);
+        reg(thicket, Type.COLD, Type.FOREST);
+        reg(palimpsest, Type.COLD, Type.DRY);
+        reg(floating, Type.COLD, Type.MAGICAL, Type.MOUNTAIN);
+        reg(hall, Type.COLD, Type.MAGICAL, Type.SPOOKY);
+        p.made = true;
+    }
+
+    private static void callisto(int[] id) {
+        Planet p = Planet.CALLISTO;
+        if (!free(p, id, 7)) return;
+        PlanetBiome field = b(p, id, 0, "Ancient Craterfield", 0x7A6A54, 16, Life.CRATERFIELD).land(74, 4, 0).craters(2.2, 1, 0.7, 0.8)
+            .colours(0x8A7860, 0x847258, 0x707468);
+        PlanetBiome slump = b(p, id, 1, "Dust-Slump Plains", 0x5A4A3C, 16, Life.DUST_SLUMP).land(72, 2, 0).craters(0.4, 1, 1, 1)
+            .colours(0x6A5848, 0x625040, 0x707468);
+        PlanetBiome ring = b(p, id, 2, "Ring Basin", 0x84745C, 16, Life.RING_BASIN).land(70, 2, 0).cut(0, 0.03, 10).craters(0.5, 2.5, 0.6, 1.8)
+            .colours(0x8A7860, 0x847258, 0x787C78);
+        PlanetBiome pinnacles = b(p, id, 3, "Frost Pinnacles", 0xD8E4F0, 9, Life.FROST_PINNACLES).land(74, 3, 0).colours(0xD8E4F0, 0xD0DCE8, 0xA8B0B8);
+        PlanetBiome moss = b(p, id, 4, "Old Moss Hollows", 0x708098, 9, Life.OLD_MOSS).land(70, 2, 0).cut(0, 0.03, 8).wet(1)
+            .colours(0x8898A8, 0x8090A0, 0x708878);
+        PlanetBiome stillwood = b(p, id, 5, "Stillwood", 0x909090, 4, Life.STILLWOOD).land(73, 3, 0).colours(0x989898, 0x909090, 0xC0C8D0);
+        PlanetBiome cairns = b(p, id, 6, "Elder Cairns", 0xD8C080, 4, Life.ELDER_CAIRNS).land(72, 2, 0).colours(0xE0C888, 0xD8C080, 0xC0C8D0);
+        p.all = new PlanetBiome[] { field, slump, ring, pinnacles, moss, stillwood, cairns };
+        p.fallback = field;
+        reg(field, Type.COLD, Type.DRY, Type.WASTELAND);
+        reg(slump, Type.COLD, Type.PLAINS);
+        reg(ring, Type.COLD, Type.DRY);
+        reg(pinnacles, Type.COLD, Type.SNOWY);
+        reg(moss, Type.COLD, Type.WET, Type.LUSH);
+        reg(stillwood, Type.COLD, Type.FOREST, Type.SPOOKY, Type.MAGICAL);
+        reg(cairns, Type.COLD, Type.MAGICAL, Type.SPOOKY);
+        p.made = true;
+    }
+
+    /** Ross 128 b keeps vanilla's terrain: its six biomes are vanilla-shaped and swapped into a share of the land ({@link PlanetRoss}). */
+    private static void ross(int[] id) {
+        Planet p = Planet.ROSS128B;
+        if (!free(p, id, 6)) return;
+        net.minecraft.block.Block dirt = net.minecraft.init.Blocks.dirt, grass = net.minecraft.init.Blocks.grass;
+        PlanetBiome meadows = b(p, id, 0, "Redlight Meadows", 0x902850, 16, Life.REDLIGHT).vanilla(0.125F, 0.05F, PlanetBlocks.redGrass, dirt)
+            .colours(0x903060, 0x802858, 0x702030);
+        PlanetBiome woods = b(p, id, 1, "Copperleaf Woods", 0xC07030, 16, Life.COPPERLEAF).vanilla(0.1F, 0.2F, grass, dirt)
+            .colours(0xC08040, 0xC87030, 0xB07028);
+        PlanetBiome steppe = b(p, id, 2, "Ember Steppe", 0xC09040, 9, Life.EMBER_STEPPE).vanilla(0.125F, 0.05F, grass, dirt)
+            .colours(0xC89040, 0xB07030, 0xB07028);
+        PlanetBiome dimroot = b(p, id, 3, "Dimroot Forest", 0x281828, 9, Life.DIMROOT).vanilla(0.2F, 0.3F, PlanetBlocks.redGrass, dirt)
+            .colours(0x382838, 0x301828, 0x301840);
+        PlanetBiome flare = b(p, id, 4, "Flarescar Barrens", 0x705030, 4, Life.FLARESCAR)
+            .vanilla(0.15F, 0.1F, net.minecraft.init.Blocks.hardened_clay, net.minecraft.init.Blocks.hardened_clay).colours(0x806040, 0x705030, 0x806030);
+        PlanetBiome well = b(p, id, 5, "Starwell Glade", 0xB0A0E0, 4, Life.STARWELL).vanilla(0.1F, 0.05F, grass, dirt)
+            .colours(0xB8A8E0, 0xA898D8, 0x9060FF);
+        p.all = new PlanetBiome[] { meadows, woods, steppe, dimroot, flare, well };
+        p.fallback = meadows;
+        reg(meadows, Type.PLAINS, Type.MAGICAL);
+        reg(woods, Type.FOREST);
+        reg(steppe, Type.PLAINS, Type.DRY, Type.SAVANNA);
+        reg(dimroot, Type.FOREST, Type.DENSE, Type.SPOOKY);
+        reg(flare, Type.WASTELAND, Type.DRY, Type.HOT);
+        reg(well, Type.MAGICAL, Type.PLAINS);
+        p.made = true;
+    }
+
     private static void reg(PlanetBiome b, Type... types) {
         BiomeDictionary.registerBiomeType(b, types);
     }
@@ -242,6 +394,13 @@ public final class PlanetBiomes {
                     for (String v : new String[] { "Dust Mantle", "Pale Fernlands" }) villages.add(d.biome(v));
                 }
             }
+            m.palette(PlanetBlocks.ochreBrick, 0, PlanetBlocks.emberLog, PlanetBlocks.emberPlanks, PlanetBlocks.rustGlass).people = EntityVerdani::new;
+            m.wetBlock = net.minecraft.init.Blocks.packed_ice;
+            m.islands = Life.SKYROCK;
+            m.islandTop = PlanetBlocks.rustGrass;
+            Planet.PHOBOS.palette(PlanetBlocks.haloStone, 0, PlanetBlocks.marsglowLog, PlanetBlocks.marsglowPlanks, null).people = EntityKobold::new;
+            Planet.DEIMOS.palette(PlanetBlocks.duskPlanks, 0, PlanetBlocks.duskLog, PlanetBlocks.fernThatch, null).people = EntityGoblin::new;
+            BandOne.link(villages, gs);
             micdoodle8.mods.galacticraft.core.world.gen.MapGenVillageMoon.villageSpawnBiomes = villages;
         }
     }

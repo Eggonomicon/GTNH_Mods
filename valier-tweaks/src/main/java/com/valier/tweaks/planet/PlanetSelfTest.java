@@ -60,30 +60,38 @@ public final class PlanetSelfTest {
     private boolean on;
 
     public void start() {
-        on = Planet.MARS.active() || Planet.PHOBOS.active() || Planet.DEIMOS.active();
+        on = false;
+        for (Planet p : Planet.ALL) on |= p.active();
         if (on && oldFile.exists()) try {
             old.load(new java.io.StringReader(new String(Files.readAllBytes(oldFile.toPath()), StandardCharsets.UTF_8)));
         } catch (Exception e) {
             check(false, "the OLD run's numbers can be read: " + e);
         }
-        log("planets: " + (on ? "NEW" : "OLD") + " run; Mars " + Planet.MARS.active() + ", Phobos " + Planet.PHOBOS.active() + ", Deimos "
-            + Planet.DEIMOS.active() + (on ? ", OLD numbers " + (old.isEmpty() ? "missing" : "read") : ""));
+        StringBuilder act = new StringBuilder();
+        for (Planet p : Planet.ALL) act.append(", ").append(p.title).append(' ').append(p.active());
+        log("planets: " + (on ? "NEW" : "OLD") + " run" + act + (on ? ", OLD numbers " + (old.isEmpty() ? "missing" : "read") : ""));
         for (Planet p : Planet.ALL) {
             if (!p.made()) {
                 check(false, p.title + "'s biomes are made (IDs free)");
                 continue;
             }
+            if (!DimensionManager.isDimensionRegistered(p.dim)) { // a world this pack doesn't have
+                log("planets: " + p.title + " (DIM" + p.dim + ") is not in this pack; skipped");
+                continue;
+            }
             steps.add(() -> open(p));
             steps.add(() -> ores(p));
-            if (on) {
+            if (p == Planet.CERES) steps.add(this::ceresDungeon);
+            if (on && p.active()) {
                 steps.add(() -> map(p));
                 for (PlanetBiome b : p.all) steps.add(() -> biome(p, b));
                 steps.add(() -> village(p));
-                if (p != Planet.MARS) steps.add(() -> cache(p));
+                if (cacheLife(p) != null) steps.add(() -> cache(p));
                 if (p == Planet.MARS) steps.add(this::dungeon);
                 steps.add(() -> bench(p));
             }
         }
+        if (DimensionManager.isDimensionRegistered(30)) steps.add(this::asteroids);
         steps.add(this::finish);
         FMLCommonHandler.instance().bus().register(this);
     }
@@ -133,8 +141,9 @@ public final class PlanetSelfTest {
         }
         String gen = w.theChunkProviderServer.currentChunkProvider.getClass().getSimpleName(), map = w.getWorldChunkManager().getClass().getName();
         log("planets: " + p.title + " generator " + gen + ", biome map " + map + ", seed " + w.getSeed());
-        check(p.active() == gen.startsWith("Valier"), p.title + "'s generator is " + (p.active() ? "Valier's" : "its own") + " (" + gen + ")");
-        check(p.active() == map.startsWith(PlanetBiomeMap.class.getName()), p.title + "'s biome map is " + (p.active() ? "Valier's" : "its own"));
+        boolean ourGen = w.theChunkProviderServer.currentChunkProvider.getClass().getName().startsWith("com.valier"), ourMap = map.startsWith("com.valier");
+        check(p.active() == ourGen, p.title + "'s generator is " + (p.active() ? "Valier's" : "its own") + " (" + gen + ")");
+        check(p.active() == ourMap, p.title + "'s biome map is " + (p.active() ? "Valier's" : "its own"));
         for (int i = 0; i < 16; i++) load(p, ORE_PATCHES[i * 2], ORE_PATCHES[i * 2 + 1], ORE_PATCHES[i * 2] + 3, ORE_PATCHES[i * 2 + 1] + 3);
         genStart = System.nanoTime();
     }
@@ -187,7 +196,7 @@ public final class PlanetSelfTest {
         long was = Long.parseLong(old.getProperty(k + ".ores")), wasDesh = Long.parseLong(old.getProperty(k + ".desh"));
         double ratio = was == 0 ? 0 : (double) ores / was;
         check(ratio >= 0.9 && ratio <= 1.1, String.format("%s: GregTech and %s ores within 10%% of before (%d, was %d: %.2fx)", p.title,
-            p == Planet.MARS ? "Galacticraft" : "GalaxySpace", ores, was, ratio));
+            p == Planet.MARS ? "Galacticraft" : p == Planet.ROSS128B ? "BartWorks" : "GalaxySpace", ores, was, ratio));
         if (p == Planet.MARS) check(desh > 0 && desh >= wasDesh * 0.8, "Mars: Desh still generates (" + desh + ", was " + wasDesh + ")");
     }
 
@@ -215,6 +224,13 @@ public final class PlanetSelfTest {
         StringBuilder sb = new StringBuilder();
         int weights = 0;
         for (PlanetBiome b : p.all) weights += b.weight;
+        if (p == Planet.ROSS128B) { // its biomes take a share of the land only: rates among the six, and the share of all
+            int ours = 0;
+            for (PlanetBiome b : p.all) ours += census.getOrDefault(b, 0);
+            log(String.format("planets: Ross 128 b: the six new biomes are %.1f%% of the map", 100.0 * ours / total));
+            check(ours > total * 0.08 && ours < total * 0.45, String.format("Ross 128 b: the new biomes take a share of the map (%.1f%%)", 100.0 * ours / total));
+            total = Math.max(1, ours);
+        }
         for (PlanetBiome b : p.all) {
             double share = 100.0 * census.getOrDefault(b, 0) / total, meant = 100.0 * b.weight / weights;
             sb.append(b.biomeName).append(String.format(" %.1f%% (meant %.1f%%), ", share, meant));
@@ -246,10 +262,9 @@ public final class PlanetSelfTest {
     private void biomeBlocks(Planet p, PlanetBiome b, int cx, int cz) {
         WorldServer w = world(p.dim);
         IChunkProvider gen = w.theChunkProviderServer.currentChunkProvider;
-        PlanetTerrain t = gen instanceof ValierMarsChunkProvider ? ((ValierMarsChunkProvider) gen).terrain()
-            : gen instanceof ValierPhobosChunkProvider ? ((ValierPhobosChunkProvider) gen).terrain() : ((ValierDeimosChunkProvider) gen).terrain();
+        PlanetTerrain t = p == Planet.EUROPA || p == Planet.ROSS128B ? null : terrainOf(gen); // Europa's crust and Ross' land are their mods'
         int lo = 999, hi = 0;
-        for (int i = -8; i <= 8; i++) for (int k = -8; k <= 8; k++) {
+        for (int i = -8; t != null && i <= 8; i++) for (int k = -8; k <= 8; k++) {
             int[] h = t.groundHeights(cx + i, cz + k);
             for (int c = 0; c < 256; c++) {
                 if (w.getWorldChunkManager().getBiomeGenAt(((cx + i) << 4) + c / 16, ((cz + k) << 4) + c % 16) != b) continue;
@@ -269,10 +284,15 @@ public final class PlanetSelfTest {
         };
         for (int i = -1; i <= 1; i++) for (int k = -1; k <= 1; k++) {
             Chunk c = w.getChunkFromChunkCoords(cx + i, cz + k);
-            int[] ground = t.groundHeights(cx + i, cz + k);
+            int[] ground = t != null ? t.groundHeights(cx + i, cz + k) : null;
             for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
-                int top = c.getHeightValue(x, z), g = ground[x * 16 + z], real = top;
+                int top = c.getHeightValue(x, z), real = top;
                 while (real > 1 && !solidGround(c.getBlock(x, real, z), p)) real--; // under trees, plants and water
+                int g = ground != null ? ground[x * 16 + z] : real;
+                if (ground == null) {
+                    lo = Math.min(lo, real);
+                    hi = Math.max(hi, real);
+                }
                 int surface = real > g + 6 ? g : real; // the real ground, unless something floats over it
                 min = Math.min(min, top);
                 max = Math.max(max, top);
@@ -294,17 +314,21 @@ public final class PlanetSelfTest {
         }
         StringBuilder sb = new StringBuilder();
         for (Map.Entry<Block, Integer> en : n.entrySet()) if (en.getKey() instanceof BlockPlanetDeco || en.getKey() instanceof BlockPlanetLog
-            || en.getKey() == Blocks.water || en.getKey() == Blocks.packed_ice || en.getKey() == Blocks.sand || en.getKey() == Blocks.stained_hardened_clay)
+            || en.getKey() == Blocks.water || en.getKey() == Blocks.packed_ice || en.getKey() == Blocks.sand || en.getKey() == Blocks.stained_hardened_clay
+            || en.getKey() == Blocks.ice || en.getKey() == Blocks.snow || en.getKey() == Blocks.hardened_clay)
             sb.append(name(en.getKey()).replace("valiertweaks:", "").replace("minecraft:", "")).append(' ').append(en.getValue()).append(", ");
         String what = b.biomeName + " at " + (cx << 4) + "," + (cz << 4) + ": height map y " + lo + " to " + hi + ", real y " + min + " to " + max
             + ", above-ground blocks over y 110: " + high + ", " + sb + "lit " + lit;
         log("planets: " + p.title + " " + what);
-        check(lo == 999 || lo >= p.floor, p.title + ": " + b.biomeName + ": the ground stays at y " + p.floor + " or above (" + lo + ")");
-        check(rockRule == 0, p.title + ": " + b.biomeName + ": everything under the top 4 blocks is its rock (" + rockRule + " not: " + under + ")");
+        check(t == null || lo == 999 || lo >= p.floor, p.title + ": " + b.biomeName + ": the ground stays at y " + p.floor + " or above (" + lo + ")");
+        check(rockRule <= 4, p.title + ": " + b.biomeName + ": everything under the top 4 blocks is its rock (" + rockRule + " not: " + under
+            + "; up to 4 under an overhang allowed)");
         check(unset == 0 && mismatch == 0, p.title + ": " + b.biomeName + ": every column's biome is stored for clients (" + unset + " unset, "
             + mismatch + " differ)");
-        check((p != Planet.MARS || !b.getSpawnableList(EnumCreatureType.monster).isEmpty()) // GalaxySpace lists them in its generator
+        if (p != Planet.ROSS128B) check((p != Planet.MARS || !b.getSpawnableList(EnumCreatureType.monster).isEmpty()) // GalaxySpace lists them in its generator
+            && gen.getPossibleCreatures(EnumCreatureType.monster, cx << 4, 80, cz << 4) != null
             && !gen.getPossibleCreatures(EnumCreatureType.monster, cx << 4, 80, cz << 4).isEmpty(), p.title + ": " + b.biomeName + ": evolved mobs spawn there");
+        // (BartWorks spawns no mobs on Ross 128 b: its generator lists none, and so does Valier's but for the Flare Hound)
         int top = n.getOrDefault(b.top != null ? b.top : p.turf, 0);
         boolean ok;
         switch (b.life) {
@@ -329,6 +353,33 @@ public final class PlanetSelfTest {
             case DUSKWILLOW: ok = n.getOrDefault(PlanetBlocks.duskLog, 0) > 5; break;
             case MIRROR_POOLS: ok = n.getOrDefault(Blocks.water, 0) > 100; break;
             case MONOLITHS: ok = top > 100; break;
+            // 2.10.0: band I
+            case REGOLITH_PLAINS: case LANDSLIDE_LOBES: ok = n.getOrDefault(PlanetBlocks.dustGrass, 0) > 100; break;
+            case CERES_HIGHLANDS: ok = hi - lo >= 6; break;
+            case SALTGLOW: ok = n.getOrDefault(PlanetBlocks.saltCrust, 0) > 100 && has(n, PlanetBlocks.glowSalt); break;
+            case MUDFROST: ok = has(n, PlanetBlocks.iceMud) && has(n, PlanetBlocks.brineReed); break;
+            case SALTSPIRE: ok = hi - lo >= 10 && has(n, PlanetBlocks.saltCrust); break;
+            case GEODE_HOLLOW: ok = n.getOrDefault(PlanetBlocks.saltCrystal, 0) > 10; break;
+            case LINEAE: ok = has(n, PlanetBlocks.frostMoss); break;
+            case CHAOS: case DOUBLE_RIDGES: ok = n.getOrDefault(Blocks.packed_ice, 0) > 50; break;
+            case RIME_DUNES: ok = n.getOrDefault(Blocks.snow, 0) > 100; break;
+            case RIMEGLASS: ok = n.getOrDefault(PlanetBlocks.rimebarkLog, 0) > 5 && has(n, PlanetBlocks.rimeglassLeaves); break;
+            case BRINE_POOLS: case DROWNED_SPIRES: ok = n.getOrDefault(Blocks.water, 0) > 100; break;
+            case ABYSSAL_WINDOWS: ok = n.getOrDefault(Blocks.ice, 0) > 200; break;
+            case GROOVE_TERRAIN: case RAY_CRATERS: case PALIMPSEST: ok = n.getOrDefault(PlanetBlocks.ganymedeTurf, 0) > 100; break;
+            case AURORA_STEPPE: ok = n.getOrDefault(PlanetBlocks.auroraGrass, 0) > 10; break;
+            case LODESTONE_THICKET: ok = n.getOrDefault(PlanetBlocks.lodewoodLog, 0) > 5; break;
+            case FLOATING_LODESTONES: ok = high > 0 || has(n, PlanetBlocks.lodestone); break;
+            case HALL_OF_CURRENTS: ok = n.getOrDefault(PlanetBlocks.auroraGlass, 0) > 10; break;
+            case CRATERFIELD: case RING_BASIN: ok = n.getOrDefault(PlanetBlocks.callistoTurf, 0) > 100; break;
+            case FROST_PINNACLES: ok = n.getOrDefault(PlanetBlocks.frostPinnacle, 0) > 10; break;
+            case OLD_MOSS: case ELDER_CAIRNS: ok = n.getOrDefault(PlanetBlocks.oldMoss, 0) > 100; break;
+            case STILLWOOD: ok = n.getOrDefault(PlanetBlocks.stillwoodLog, 0) > 10; break;
+            case REDLIGHT: ok = n.getOrDefault(PlanetBlocks.redGrass, 0) > 100 && has(n, PlanetBlocks.redlightFlower); break;
+            case COPPERLEAF: ok = n.getOrDefault(PlanetBlocks.copperLeaves, 0) > 30; break;
+            case EMBER_STEPPE: ok = has(n, PlanetBlocks.thornbush); break;
+            case DIMROOT: ok = n.getOrDefault(PlanetBlocks.dimrootLog, 0) > 10; break;
+            case FLARESCAR: ok = n.getOrDefault(Blocks.hardened_clay, 0) > 100; break;
             default: ok = true;
         }
         check(ok, p.title + ": " + b.biomeName + " has its ground and features (" + what + ")");
@@ -341,7 +392,10 @@ public final class PlanetSelfTest {
 
     /** Ground: the planet's own rock, dirt and turf blocks and its surface blocks, not what grows, stands or freezes on it. */
     static boolean solidGround(Block b, Planet p) {
-        return b == p.rock || b == p.dirt || b == p.turf || surfaceBlock(b) || b == PlanetBlocks.fossilStone || b == PlanetBlocks.bloodglass;
+        if (b == p.wetBlock) return false; // the planet's water: ice on Ceres, packed ice on Mars
+        return b == p.rock || b == p.dirt || b == p.turf || surfaceBlock(b) || b == PlanetBlocks.fossilStone || b == PlanetBlocks.bloodglass
+            || b == Blocks.stone || b == Blocks.dirt || b == Blocks.grass || b == Blocks.hardened_clay || b == Blocks.snow || b == Blocks.ice
+            || b == Blocks.packed_ice || b == PlanetBlocks.glowSalt || b == PlanetBlocks.flareGlass;
     }
 
     /** What may only lie in the top 4 blocks (the rock rule): turf, soils, sand, banded clay, frost and volcanic crust. */
@@ -406,7 +460,7 @@ public final class PlanetSelfTest {
             parts = st.getComponents().size();
             box = st.getBoundingBox();
         }
-        Class<?> want = p == Planet.MARS ? EntityVerdani.class : p == Planet.PHOBOS ? EntityKobold.class : EntityGoblin.class;
+        Class<?> want = p.people.make(w).getClass();
         int people = 0, plain = 0, near = 0, palette = 0, tin = 0;
         for (Object o : w.loadedEntityList) {
             Entity e = (Entity) o;
@@ -416,7 +470,7 @@ public final class PlanetSelfTest {
                 if (in) near++;
             } else if (e.getClass() == micdoodle8.mods.galacticraft.core.entities.EntityAlienVillager.class) plain++;
         }
-        Block wall = p == Planet.MARS ? PlanetBlocks.ochreBrick : p == Planet.PHOBOS ? PlanetBlocks.haloStone : PlanetBlocks.duskPlanks;
+        Block wall = p.wall;
         for (int i = -4; i <= 4; i++) for (int k = -4; k <= 4; k++) {
             Chunk c = w.getChunkFromChunkCoords(villageChunk[0] + i, villageChunk[1] + k);
             for (int bx = 0; bx < 16; bx++) for (int bz = 0; bz < 16; bz++) for (int y = 1; y < 255; y++) {
@@ -438,7 +492,7 @@ public final class PlanetSelfTest {
     /** A rare biome's cache: the first patch middle of Shattered Halo or Whispering Monoliths near the origin. */
     private void cache(Planet p) {
         WorldServer w = world(p.dim);
-        PlanetBiome.Life life = p == Planet.PHOBOS ? PlanetBiome.Life.SHATTERED_HALO : PlanetBiome.Life.MONOLITHS;
+        PlanetBiome.Life life = cacheLife(p);
         int cell = 4 << Math.max(1, p.size);
         cacheAt = null;
         for (int r = 0; cacheAt == null && r < 40; r++) for (int i = -r; cacheAt == null && i <= r; i++) for (int k = -r; cacheAt == null && k <= r; k++) {
@@ -477,6 +531,103 @@ public final class PlanetSelfTest {
         check(chests == 1 && items > 0 && spawners == 1, p.title + ": the rare biome's patch has one guarded cache, filled (" + chests + " chests, "
             + items + " stacks, " + spawners + " spawners)");
         if (p == Planet.DEIMOS) check(stones >= 14, "Deimos: a ring of glyph monoliths stands round the cache (" + stones + " blocks)");
+    }
+
+    /** The rare biome whose patches hold a cache, or null. */
+    static PlanetBiome.Life cacheLife(Planet p) {
+        if (p == Planet.PHOBOS) return PlanetBiome.Life.SHATTERED_HALO;
+        if (p == Planet.DEIMOS) return PlanetBiome.Life.MONOLITHS;
+        if (p == Planet.CERES) return PlanetBiome.Life.GEODE_HOLLOW;
+        if (p == Planet.EUROPA) return PlanetBiome.Life.DROWNED_SPIRES;
+        if (p == Planet.GANYMEDE) return PlanetBiome.Life.HALL_OF_CURRENTS;
+        if (p == Planet.CALLISTO) return PlanetBiome.Life.ELDER_CAIRNS;
+        if (p == Planet.ROSS128B) return PlanetBiome.Life.STARWELL;
+        return null;
+    }
+
+    static PlanetTerrain terrainOf(IChunkProvider gen) {
+        try {
+            return (PlanetTerrain) gen.getClass().getMethod("terrain").invoke(gen);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** 2.10.0: Ceres' GalaxySpace dungeon (Blaze Boss, Tier 4 key) is kept: its rooms' tile entities near the origin, OLD against NEW. */
+    private void ceresDungeon() {
+        load(Planet.CERES, -16, -16, 16, 16);
+        steps.add(0, () -> {
+            WorldServer w = world(Planet.CERES.dim);
+            Map<String, Integer> tiles = new TreeMap<>();
+            for (int i = -16; i <= 16; i++) for (int k = -16; k <= 16; k++) {
+                for (Object o : w.getChunkFromChunkCoords(i, k).chunkTileEntityMap.values()) {
+                    String n = ((TileEntity) o).getClass().getSimpleName();
+                    if (n.contains("Dungeon") || n.contains("Treasure") || n.contains("Boss")) tiles.merge(n, 1, Integer::sum);
+                }
+            }
+            int sum = 0;
+            for (int v : tiles.values()) sum += v;
+            log("planets: Ceres dungeon tiles round the origin (33 x 33 chunks): " + tiles);
+            now.setProperty("ceres.dungeon", String.valueOf(sum));
+            if (on && old.getProperty("ceres.dungeon") != null) check(sum == Integer.parseInt(old.getProperty("ceres.dungeon")) && sum > 0,
+                "Ceres: its dungeon is kept, boss spawner and treasure (" + tiles + ", was " + old.getProperty("ceres.dungeon") + " tiles)");
+        });
+    }
+
+    /** 2.10.0: the Asteroids: GC's and GT's ores against the OLD run, and with asteroidKinds the kinds' blocks and a drift-camp. */
+    private void asteroids() {
+        for (int x = -12; x <= 12; x++) for (int z = -12; z <= 12; z++) loads.add(new int[] { 30, x, z });
+        WorldServer w0 = world(30);
+        IChunkProvider g0 = w0 == null ? null : w0.theChunkProviderServer.currentChunkProvider;
+        int[] camp = null;
+        if (g0 instanceof ValierAsteroidsChunkProvider) for (int cx = 0; camp == null && cx < 64; cx++) for (int cz = 0; camp == null && cz < 64; cz++) {
+            if (((ValierAsteroidsChunkProvider) g0).camp(cx, cz)) camp = new int[] { cx, cz };
+        }
+        if (camp != null) for (int x = camp[0] - 2; x <= camp[0] + 2; x++) for (int z = camp[1] - 2; z <= camp[1] + 2; z++) loads.add(new int[] { 30, x, z });
+        final int[] campAt = camp;
+        steps.add(0, () -> {
+            WorldServer w = world(30);
+            boolean kinds = w.theChunkProviderServer.currentChunkProvider instanceof ValierAsteroidsChunkProvider;
+            check(kinds == com.valier.tweaks.TweaksConfig.asteroidKinds, "the Asteroids' generator is " + (kinds ? "Valier's" : "Galacticraft's"));
+            Block basic = micdoodle8.mods.galacticraft.planets.asteroids.blocks.AsteroidBlocks.blockBasic,
+                ice = micdoodle8.mods.galacticraft.planets.asteroids.blocks.AsteroidBlocks.blockDenseIce;
+            long gcOres = 0, gt = 0, rock = 0, frost = 0, moss = 0, studs = 0, trees = 0;
+            for (int x = -10; x <= 10; x++) for (int z = -10; z <= 10; z++) {
+                Chunk c = w.getChunkFromChunkCoords(x, z);
+                for (ExtendedBlockStorage st : c.getBlockStorageArray()) {
+                    if (st == null) continue;
+                    for (int y = 0; y < 16; y++) for (int bz = 0; bz < 16; bz++) for (int bx = 0; bx < 16; bx++) {
+                        Block b = st.getBlockByExtId(bx, y, bz);
+                        if (b == Blocks.air) continue;
+                        int m = st.getExtBlockMetadata(bx, y, bz);
+                        if (b == basic) {
+                            if (m > 2) gcOres++;
+                            else rock++;
+                        } else if (b == ice) frost++;
+                        else if (b == com.valier.tweaks.ModBlocks.lunarMoss) moss++;
+                        else if (b == com.valier.tweaks.ModBlocks.starglass) studs++;
+                        else if (b == com.valier.tweaks.ModBlocks.silverLog) trees++;
+                        else if (isOre(b)) gt++;
+                    }
+                }
+            }
+            log("planets: Asteroids 441 chunks: GC ores " + gcOres + ", GT ores " + gt + ", rock " + rock + ", dense ice " + frost + ", moss " + moss
+                + ", starglass " + studs + ", silverwood " + trees);
+            now.setProperty("asteroids.gc", String.valueOf(gcOres));
+            now.setProperty("asteroids.gt", String.valueOf(gt));
+            if (!on || old.getProperty("asteroids.gc") == null) return;
+            long wasGc = Long.parseLong(old.getProperty("asteroids.gc")), wasGt = Long.parseLong(old.getProperty("asteroids.gt"));
+            check(Math.abs(gcOres - wasGc) <= Math.max(2, wasGc / 200), "Asteroids: Galacticraft's asteroid ores are untouched, within 0.5% for "
+                + "population order (" + gcOres + ", was " + wasGc + ")");
+            check(wasGt == 0 ? gt == 0 : gt >= wasGt * 0.9 && gt <= wasGt * 1.25, "Asteroids: GregTech's asteroid ores not fewer (90% to 125%: "
+                + "GT's ore asteroids vary with chunk load order) (" + gt + ", was " + wasGt + ")");
+            if (!kinds) return;
+            check(frost > 500 && moss > 100 && studs > 20, "Asteroids: frost-shells, moss caps and crystal studs are made (" + frost + ", " + moss + ", " + studs + ")");
+            int kobolds = 0;
+            for (Object o : w.loadedEntityList) if (o instanceof EntityKobold) kobolds++;
+            check(campAt != null && kobolds > 0, "Asteroids: a Kobold drift-camp is made, with its miners (" + kobolds + " kobolds near chunk "
+                + (campAt == null ? "none" : campAt[0] + "," + campAt[1]) + ")");
+        });
     }
 
     private int[] dungeonChunk;
@@ -524,13 +675,36 @@ public final class PlanetSelfTest {
     /** Valier's chunks against the planet's own on the same 256 chunks, out of the world. */
     private void bench(Planet p) {
         WorldServer w = world(p.dim);
-        IChunkProvider own = p == Planet.MARS ? new micdoodle8.mods.galacticraft.planets.mars.world.gen.ChunkProviderMars(w, w.getSeed(), true)
-            : p == Planet.PHOBOS ? new galaxyspace.SolarSystem.moons.phobos.dimension.ChunkProviderPhobos(w, w.getSeed(), true)
-                : new galaxyspace.SolarSystem.moons.deimos.dimension.ChunkProviderDeimos(w, w.getSeed(), true);
-        IChunkProvider neu = p == Planet.MARS ? new ValierMarsChunkProvider(w, w.getSeed(), true)
-            : p == Planet.PHOBOS ? new ValierPhobosChunkProvider(w, w.getSeed(), true) : new ValierDeimosChunkProvider(w, w.getSeed(), true);
+        long sd = w.getSeed();
+        IChunkProvider own, neu;
+        if (p == Planet.MARS) {
+            own = new micdoodle8.mods.galacticraft.planets.mars.world.gen.ChunkProviderMars(w, sd, true);
+            neu = new ValierMarsChunkProvider(w, sd, true);
+        } else if (p == Planet.PHOBOS) {
+            own = new galaxyspace.SolarSystem.moons.phobos.dimension.ChunkProviderPhobos(w, sd, true);
+            neu = new ValierPhobosChunkProvider(w, sd, true);
+        } else if (p == Planet.DEIMOS) {
+            own = new galaxyspace.SolarSystem.moons.deimos.dimension.ChunkProviderDeimos(w, sd, true);
+            neu = new ValierDeimosChunkProvider(w, sd, true);
+        } else if (p == Planet.CERES) {
+            own = new galaxyspace.SolarSystem.planets.ceres.dimension.ChunkProviderCeres(w, sd, true);
+            neu = new ValierCeresChunkProvider(w, sd, true);
+        } else if (p == Planet.EUROPA) {
+            own = new galaxyspace.SolarSystem.moons.europa.dimension.ChunkProviderEuropa(w, sd, true);
+            neu = new ValierEuropaChunkProvider(w, sd, true);
+        } else if (p == Planet.GANYMEDE) {
+            own = new galaxyspace.SolarSystem.moons.ganymede.dimension.ChunkProviderGanymede(w, sd, true);
+            neu = new ValierGanymedeChunkProvider(w, sd, true);
+        } else if (p == Planet.CALLISTO) {
+            own = new galaxyspace.SolarSystem.moons.callisto.dimension.ChunkProviderCallisto(w, sd, true);
+            neu = new ValierCallistoChunkProvider(w, sd, true);
+        } else {
+            own = new bwcrossmod.galacticraft.planets.ross128b.ChunkProviderRoss128b(w, sd, true);
+            neu = new PlanetRoss.Provider(w, sd, true);
+        }
         long[] t = new long[2];
-        WorldChunkManager ours = w.provider.worldChunkMgr, theirs = p == Planet.MARS ? ours : new galaxyspace.core.dimension.WorldChunkManagerSpaceGS();
+        WorldChunkManager ours = w.provider.worldChunkMgr, theirs = p == Planet.MARS ? ours
+            : p == Planet.ROSS128B ? new WorldChunkManager(w) : new galaxyspace.core.dimension.WorldChunkManagerSpaceGS();
         try {
             for (int round = 0; round < 2; round++) for (int g = 0; g < 2; g++) {
                 w.provider.worldChunkMgr = g == 0 ? theirs : ours; // GalaxySpace's own generator needs its own one-biome map

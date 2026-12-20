@@ -82,9 +82,39 @@ public final class AlienTradeSelfTest {
         ItemStack got = out.getStack();
         boolean shows = got != null && ItemStack.areItemStacksEqual(got, sell);
         if (got != null) out.onPickupFromSlot(p, got.copy());
+        SelfTest.log("trades: first trade shows " + shows + ", paid " + (in.getStack() == null) + ", uses " + countUses(r0) + ", gave "
+            + (got == null ? "nothing" : got.stackSize + " " + got.getDisplayName()) + ", sells " + sell.stackSize);
         SelfTest.check(meteoric && shows && in.getStack() == null && countUses(r0) == 1,
             "a trade takes the meteoric iron and gives the item (" + (got == null ? "nothing" : got.getDisplayName()) + ", paid "
                 + (in.getStack() == null) + ")");
+        // 2.10.0: every offer in the pool goes through the trade menu (one Frequency Module trade failed once)
+        List<String> bad = new java.util.ArrayList<>();
+        for (AlienTrades.Entry e : pool) {
+            AlienTrades.Merchant one = new AlienTrades.Merchant(v);
+            one.list = new MerchantRecipeList();
+            MerchantRecipe r = AlienTrades.recipe(e);
+            one.list.add(r);
+            one.setCustomer(p);
+            ContainerMerchant k = new ContainerMerchant(p.inventory, one, world);
+            k.getSlot(0)
+                .putStack(r.getItemToBuy()
+                    .copy());
+            if (r.hasSecondItemToBuy()) k.getSlot(1)
+                .putStack(r.getSecondItemToBuy()
+                    .copy());
+            ItemStack g = k.getSlot(2)
+                .getStack();
+            boolean show = g != null && ItemStack.areItemStacksEqual(g, r.getItemToSell());
+            if (g != null) k.getSlot(2)
+                .onPickupFromSlot(p, g.copy());
+            boolean paid = k.getSlot(0)
+                .getStack() == null && k.getSlot(1)
+                    .getStack() == null;
+            if (!show || !paid || countUses(r) != 1) bad.add(e.spec + " (shows " + show + ", paid " + paid + ", uses " + countUses(r) + ", gave "
+                + (g == null ? "nothing" : g.stackSize + " " + g.getDisplayName()) + " for " + r.getItemToSell().stackSize + ")");
+            one.list = null;
+        }
+        SelfTest.check(bad.isEmpty(), "every offer in the pool trades through the menu (" + pool.size() + " offers; failing: " + bad + ")");
         for (int i = 0; i < 6; i++) m.useRecipe(r0);
         SelfTest.check(r0.isRecipeDisabled(), "an offer locks after 7 trades");
         int before = list.size();

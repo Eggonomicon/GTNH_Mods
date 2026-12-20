@@ -141,6 +141,7 @@ public class ValierTweaks {
         if (cpw.mods.fml.common.Loader.isModLoaded("GalacticraftCore"))
             MinecraftForge.EVENT_BUS.register(new com.valier.tweaks.moon.AlienTrades.Events()); // 2.8.0: alien villagers trade
         if (cpw.mods.fml.common.Loader.isModLoaded("GalacticraftMars")) com.valier.tweaks.planet.PlanetPeoples.register(this); // 2.9.0
+        if (cpw.mods.fml.common.Loader.isModLoaded("GalacticraftMars")) com.valier.tweaks.planet.PlanetBosses.register(this); // 2.10.0: band I bosses
         com.valier.tweaks.grid.GridNets grid = new com.valier.tweaks.grid.GridNets();
         MinecraftForge.EVENT_BUS.register(grid); // the overworld unloading
         FMLCommonHandler.instance()

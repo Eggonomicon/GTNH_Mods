@@ -7,7 +7,7 @@ import net.minecraft.world.biome.BiomeGenBase;
 import com.valier.tweaks.moon.BiomeTints;
 
 /**
- * 2.9.0: one biome of Mars, Phobos or Deimos. Like the Moon's ({@link com.valier.tweaks.moon.MoonBiome}) it carries
+ * 2.9.0: one biome of Mars, Phobos or Deimos (2.10.0: or a band I world). Like the Moon's ({@link com.valier.tweaks.moon.MoonBiome}) it carries
  * the terrain numbers {@link PlanetTerrain} blends between biomes, its top block, what grows there ({@link Life}, see
  * {@link PlanetFeatures}), its grass, foliage and water colours, and its world's mob lists (copied from the planet's
  * own one biome, so evolved mobs spawn as before).
@@ -44,7 +44,49 @@ public final class PlanetBiome extends BiomeGenBase implements BiomeTints.Tinted
         PALE_FERNLANDS,
         DUSKWILLOW,
         MIRROR_POOLS,
-        MONOLITHS
+        MONOLITHS,
+        // 2.10.0: Ceres
+        REGOLITH_PLAINS,
+        CERES_HIGHLANDS,
+        LANDSLIDE_LOBES,
+        SALTGLOW,
+        MUDFROST,
+        SALTSPIRE,
+        GEODE_HOLLOW,
+        // Europa
+        LINEAE,
+        CHAOS,
+        GEYSER_FIELDS,
+        RIME_DUNES,
+        RIMEGLASS,
+        BRINE_POOLS,
+        DOUBLE_RIDGES,
+        ABYSSAL_WINDOWS,
+        DROWNED_SPIRES,
+        // Ganymede
+        GROOVE_TERRAIN,
+        DARK_REGIO,
+        RAY_CRATERS,
+        AURORA_STEPPE,
+        LODESTONE_THICKET,
+        PALIMPSEST,
+        FLOATING_LODESTONES,
+        HALL_OF_CURRENTS,
+        // Callisto
+        CRATERFIELD,
+        DUST_SLUMP,
+        RING_BASIN,
+        FROST_PINNACLES,
+        OLD_MOSS,
+        STILLWOOD,
+        ELDER_CAIRNS,
+        // Ross 128 b (vanilla terrain)
+        REDLIGHT,
+        COPPERLEAF,
+        EMBER_STEPPE,
+        DIMROOT,
+        FLARESCAR,
+        STARWELL
     }
 
     public final Planet planet;
@@ -69,8 +111,32 @@ public final class PlanetBiome extends BiomeGenBase implements BiomeTints.Tinted
         this.weight = weight;
         setBiomeName(name);
         setColor(color);
-        setDisableRain();
-        rainfall = 0F;
+        if (planet == Planet.ROSS128B) { // 2.10.0: it has air and weather
+            temperature = 0.8F;
+            rainfall = 0.4F;
+            theBiomeDecorator.treesPerChunk = -999;
+            theBiomeDecorator.flowersPerChunk = 0;
+            theBiomeDecorator.grassPerChunk = 0;
+        } else {
+            setDisableRain();
+            rainfall = 0F;
+        }
+    }
+
+    /** 2.10.0: a biome on vanilla terrain (Ross 128 b): its height, spread and top and filler blocks. */
+    PlanetBiome vanilla(float root, float variation, Block top, Block filler) {
+        rootHeight = root;
+        heightVariation = variation;
+        topBlock = top;
+        fillerBlock = filler;
+        return this;
+    }
+
+    /** 2.10.0: Ross 128 b decorates through its biomes (vanilla's way): vanilla's lakes, sand and clay, then ours. */
+    @Override
+    public void decorate(net.minecraft.world.World w, java.util.Random r, int x, int z) {
+        super.decorate(w, r, x, z);
+        if (planet == Planet.ROSS128B) PlanetFeatures.populate(w, null, planet, this, x >> 4, z >> 4, r);
     }
 
     PlanetBiome land(double base, double hills, double peaks) {

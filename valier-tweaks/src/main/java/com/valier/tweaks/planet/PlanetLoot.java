@@ -52,7 +52,10 @@ public final class PlanetLoot {
         if (entries != null) return entries;
         List<Entry> out = new ArrayList<>();
         MISSING.clear();
-        for (String line : TweaksConfig.planetLoot) {
+        List<String> lines = new ArrayList<>(java.util.Arrays.asList(TweaksConfig.planetLoot));
+        lines.addAll(java.util.Arrays.asList(TweaksConfig.band1Loot)); // 2.10.0
+        lines.addAll(java.util.Arrays.asList(TweaksConfig.band1BossLoot));
+        for (String line : lines) {
             String[] p = line.trim().split("\\|");
             if (p.length < 5) continue;
             try {
@@ -118,6 +121,30 @@ public final class PlanetLoot {
             s.stackSize = pick.min + r.nextInt(pick.max - pick.min + 1);
             chest.setInventorySlotContents(r.nextInt(chest.getSizeInventory()), s);
         }
+    }
+
+    /** 2.10.0: rolls a table into stacks (bosses' drops). */
+    static List<ItemStack> roll(String table, Random r, int rolls) {
+        List<ItemStack> out = new ArrayList<>();
+        List<Entry> list = table(table, null);
+        if (list.isEmpty()) return out;
+        int total = 0;
+        for (Entry e : list) total += e.weight;
+        for (int i = 0; i < rolls; i++) {
+            int roll = r.nextInt(total);
+            Entry pick = list.get(0);
+            for (Entry e : list) {
+                if (roll < e.weight) {
+                    pick = e;
+                    break;
+                }
+                roll -= e.weight;
+            }
+            ItemStack s = pick.stack.copy();
+            s.stackSize = pick.min + r.nextInt(pick.max - pick.min + 1);
+            out.add(s);
+        }
+        return out;
     }
 
     /** A spawner of evolved skeletons under a cache (Galacticraft's mob, as its dungeons use). */

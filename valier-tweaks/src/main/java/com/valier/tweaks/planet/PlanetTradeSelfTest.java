@@ -51,8 +51,8 @@ public final class PlanetTradeSelfTest {
 
     public void run() {
         List<AlienTrades.Entry> pool = AlienTrades.pool();
-        int[][] per = new int[16][4];
-        for (AlienTrades.Entry e : pool) for (int w = 0; w < 4; w++) if ((e.worlds & 1 << w) != 0) per[1 << w][e.kind]++;
+        int[][] per = new int[1024][4];
+        for (AlienTrades.Entry e : pool) for (int w = 0; w < 10; w++) if ((e.worlds & 1 << w) != 0) per[1 << w][e.kind]++;
         log("planettrades: pool " + pool.size() + "; Mars " + java.util.Arrays.toString(per[AlienTrades.MARS]) + ", Phobos "
             + java.util.Arrays.toString(per[AlienTrades.PHOBOS]) + ", Deimos " + java.util.Arrays.toString(per[AlienTrades.DEIMOS])
             + " (outfitter, prospector, gardener, mystic); left out: " + AlienTrades.MISSING);
@@ -60,10 +60,27 @@ public final class PlanetTradeSelfTest {
             "Mars' pools resolve: outfitter, prospector and gardener, no mystic");
         check(per[AlienTrades.PHOBOS][1] >= 5 && per[AlienTrades.DEIMOS][1] >= 5 && per[AlienTrades.PHOBOS][3] >= 20 && per[AlienTrades.DEIMOS][3] >= 20,
             "the moons' pools resolve, with prospectors and at least 20 mystic trades each");
+        // 2.10.0: band I
+        String[] b1 = { "Ceres", "Europa", "Ganymede", "Callisto", "Ross 128 b", "Asteroids" };
+        int[] bits = { AlienTrades.CERES, AlienTrades.EUROPA, AlienTrades.GANYMEDE, AlienTrades.CALLISTO, AlienTrades.ROSS128B, AlienTrades.ASTEROIDS };
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 6; i++) {
+            int[] k = per[bits[i]];
+            sb.append(b1[i]).append(' ').append(java.util.Arrays.toString(k)).append("; ");
+            check(k[0] >= 5 && k[1] >= 5 && k[2] >= 4 && (bits[i] == AlienTrades.CALLISTO ? k[3] >= 20 : k[3] == 0), b1[i]
+                + "'s pools resolve: outfitter, prospector and gardener" + (bits[i] == AlienTrades.CALLISTO ? ", and at least 20 mystic" : ", no mystic"));
+        }
+        log("planettrades: band I pools " + sb);
         check(AlienTrades.MISSING.isEmpty(), "every trade line names something in this pack (" + AlienTrades.MISSING.size() + " left out)");
         people(29, EntityVerdani.class, "Verdani", AlienTrades.MARS);
         people(38, EntityKobold.class, "Kobold", AlienTrades.PHOBOS);
         people(40, EntityGoblin.class, "Goblin", AlienTrades.DEIMOS);
+        people(42, EntitySaltdelver.class, "Saltdelver", AlienTrades.CERES);
+        people(35, EntityMerrow.class, "Merrow", AlienTrades.EUROPA);
+        people(43, EntityLodekin.class, "Lodekin", AlienTrades.GANYMEDE);
+        people(45, EntityLodekin.class, "Lodekin Elder", AlienTrades.CALLISTO);
+        people(64, EntityHearthkin.class, "Hearthkin", AlienTrades.ROSS128B);
+        people(30, EntityKobold.class, "Kobold", AlienTrades.ASTEROIDS);
         loot();
         tiers(pool);
         if (!AlienTrades.MISSING.isEmpty() || !PlanetLoot.MISSING.isEmpty()) dump();
@@ -108,7 +125,7 @@ public final class PlanetTradeSelfTest {
             + " opens its trades (" + openedTitle + ")");
         int[] kinds = new int[4];
         boolean fromPool = true, compressed = false;
-        for (int i = 0; i < 60; i++) {
+        for (int i = 0; i < 600; i++) { // 600, so a 3:2 leaning shows past chance
             Entity u;
             try {
                 u = cls.getConstructor(net.minecraft.world.World.class).newInstance(w);
@@ -126,7 +143,7 @@ public final class PlanetTradeSelfTest {
                 compressed |= r.getItemToBuy().getItemDamage() == 1 && r.getItemToBuy().getUnlocalizedName().toLowerCase().contains("meteor");
             }
         }
-        log("planettrades: 60 " + name + ": " + java.util.Arrays.toString(kinds) + " (outfitter, prospector, gardener, mystic)");
+        log("planettrades: 600 " + name + ": " + java.util.Arrays.toString(kinds) + " (outfitter, prospector, gardener, mystic)");
         check(fromPool, "each " + name + " sells only from its world's pool for its kind");
         if (worldBit == AlienTrades.MARS) check(kinds[3] == 0 && kinds[0] > 0 && kinds[1] > 0 && kinds[2] > 0, "Verdani are outfitters, prospectors and gardeners, never mystics");
         if (worldBit == AlienTrades.PHOBOS) check(kinds[1] > kinds[0] && kinds[1] > kinds[2] && kinds[1] > kinds[3] && kinds[3] > 0,
@@ -134,16 +151,22 @@ public final class PlanetTradeSelfTest {
         if (worldBit == AlienTrades.DEIMOS) {
             check(kinds[3] > kinds[0] && kinds[3] > kinds[1] && kinds[3] > kinds[2], "goblins lean to magic (mystics)");
         }
-        if (worldBit != AlienTrades.MARS) check(compressed, name + "s ask compressed meteoric iron for their dearest trades");
+        if (worldBit == AlienTrades.PHOBOS || worldBit == AlienTrades.DEIMOS) check(compressed, name + "s ask compressed meteoric iron for their dearest trades");
+        if (worldBit == AlienTrades.CERES || worldBit == AlienTrades.GANYMEDE || worldBit == AlienTrades.ASTEROIDS)
+            check(kinds[1] > kinds[0] && kinds[1] > kinds[2] && kinds[3] == 0, name + "s lean to prospecting");
+        if (worldBit == AlienTrades.EUROPA) check(kinds[2] > kinds[0] && kinds[2] > kinds[1] && kinds[3] == 0, "Merrow lean to gardening");
+        if (worldBit == AlienTrades.ROSS128B) check(kinds[2] > kinds[1] && kinds[0] > kinds[1] && kinds[3] == 0, "Hearthkin lean to gardening and outfitting");
+        if (worldBit == AlienTrades.CALLISTO) check(kinds[3] > kinds[0] && kinds[3] > kinds[1] && kinds[3] > kinds[2], "Callisto's elders lean to magic");
         v.setDead();
     }
 
     private void loot() {
-        Planet[] for_ = { null, Planet.PHOBOS, Planet.DEIMOS };
-        String[] table = { PlanetLoot.RUINS, PlanetLoot.CACHE, PlanetLoot.CACHE };
+        Planet[] for_ = { null, Planet.PHOBOS, Planet.DEIMOS, Planet.CERES, Planet.EUROPA, Planet.GANYMEDE, Planet.CALLISTO, Planet.ROSS128B };
+        String[] table = { PlanetLoot.RUINS, PlanetLoot.CACHE, PlanetLoot.CACHE, PlanetLoot.CACHE, PlanetLoot.CACHE, PlanetLoot.CACHE, PlanetLoot.CACHE,
+            PlanetLoot.CACHE };
         log("planettrades: loot tables: " + PlanetLoot.entries().size() + " entries; left out: " + PlanetLoot.MISSING);
         check(PlanetLoot.MISSING.isEmpty(), "every loot line names something in this pack (" + PlanetLoot.MISSING.size() + " left out)");
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < for_.length; i++) {
             TileEntityChest c = new TileEntityChest();
             PlanetLoot.fill(c, table[i], for_[i], new java.util.Random(91 + i));
             int stacks = 0;
@@ -174,7 +197,10 @@ public final class PlanetTradeSelfTest {
     /** Plain drops and gathered things: shards, pearls, combs, drops, pollen, propolis, reagents, flowers. */
     static final String[] DROPS = { "Thaumcraft:ItemShard", "Thaumcraft:ItemEldritchObject:3", "MagicBees:", "ForbiddenMagic:NetherShard",
         "witchery:ingredient", "AWWayofTime:incendium", "AWWayofTime:aquasalus", "AWWayofTime:terrae", "AWWayofTime:sanctus",
-        "Botania:specialFlower", "AWWayofTime:weakBloodShard" };
+        "Botania:specialFlower", "AWWayofTime:weakBloodShard",
+        // 2.10.0: gathered on band I's worlds (their biomes grow them)
+        "valiertweaks:salt_crystal", "valiertweaks:glyph_ice", "valiertweaks:lumen_frond", "valiertweaks:aurora_glass", "valiertweaks:starwell_stone",
+        "valiertweaks:dimroot_sapling" };
     static final int EV = 2048;
 
     private final Map<Item, List<Object[]>> makes = new HashMap<>();

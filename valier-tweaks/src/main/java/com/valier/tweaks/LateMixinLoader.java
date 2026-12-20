@@ -27,7 +27,10 @@ public class LateMixinLoader implements ILateMixinLoader {
         if (loadedMods.contains("Thaumcraft")) mixins.addAll(Arrays.asList("MixinTileAlchemyFurnace", "MixinThaumcraftCraftingManager")); // 2.8.0: the Aspect Prism
         if (loadedMods.contains("GalacticraftCore")) mixins.add("MixinWorldProviderMoon"); // 2.6.0: Moon biomes
         if (loadedMods.contains("GalacticraftMars")) mixins.add("MixinWorldProviderMars"); // 2.9.0: Mars, Phobos and Deimos biomes
-        if (loadedMods.contains("GalacticraftMars") && loadedMods.contains("GalaxySpace")) mixins.addAll(Arrays.asList("MixinWorldProviderPhobos", "MixinWorldProviderDeimos"));
+        if (loadedMods.contains("GalacticraftMars") && loadedMods.contains("GalaxySpace")) mixins.addAll(Arrays.asList("MixinWorldProviderPhobos", "MixinWorldProviderDeimos",
+            "MixinWorldProviderCeres", "MixinWorldProviderEuropa", "MixinWorldProviderGanymede", "MixinWorldProviderCallisto")); // 2.10.0: band I
+        if (loadedMods.contains("GalacticraftMars") && loadedMods.contains("gregtech")) mixins.add("MixinWorldProviderRoss128b"); // 2.10.0, BartWorks' (in GT)
+        if (loadedMods.contains("GalacticraftMars")) mixins.add("MixinWorldProviderAsteroids"); // 2.10.0: asteroid kinds
         if (loadedMods.contains("ThaumicHorizons") && loadedMods.contains("GalacticraftCore")) { // 2.7.0: space infusions
             mixins.add("MixinGCPlayerHandlerThermal");
             if (loadedMods.contains("GalaxySpace")) mixins.add("MixinGSEventHandler");
