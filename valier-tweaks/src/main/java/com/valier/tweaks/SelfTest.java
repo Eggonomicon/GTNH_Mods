@@ -164,8 +164,8 @@ public final class SelfTest {
             && !"oplock".equals(step) && !"quests".equals(step) && !"wand".equals(step) && !"pdimreset".equals(step) && !"pdimterrain".equals(step) && !"spectate".equals(step)
             && !"filterpages".equals(step) && !"filterperf".equals(step) && !"moon".equals(step) && !"space".equals(step)
             && !"prism".equals(step) && !"essentia".equals(step) && !"essentiaperf".equals(step) && !"trades".equals(step)
-            && !"planets".equals(step) && !"planettrades".equals(step) && !"bosses".equals(step)) {
-            sender.addChatMessage(new ChatComponentText("Steps: trees, peaceful, boilers, lootspawner, xpcrafter, railboiler, mod, pipes, filterpages, pipeperf, filterperf, barrels, barrelperf, barrelcontroller, barrelskins, satchels, grid, gridperf, gridbalance, gtpipes, cost, pipebench, oplock, quests, wand, pdimreset, pdimterrain, spectate, moon, space, prism, essentia, essentiaperf, trades, planets, planettrades, bosses"));
+            && !"planets".equals(step) && !"planettrades".equals(step) && !"bosses".equals(step) && !"lamps".equals(step)) {
+            sender.addChatMessage(new ChatComponentText("Steps: trees, peaceful, boilers, lootspawner, xpcrafter, railboiler, mod, pipes, filterpages, pipeperf, filterperf, barrels, barrelperf, barrelcontroller, barrelskins, satchels, grid, gridperf, gridbalance, gtpipes, cost, pipebench, oplock, quests, wand, pdimreset, pdimterrain, spectate, moon, space, prism, essentia, essentiaperf, trades, planets, planettrades, bosses, lamps"));
             return;
         }
         passed = failed = 0;
@@ -205,6 +205,7 @@ public final class SelfTest {
                 else summary();
             }
             else if ("prism".equals(step)) new com.valier.tweaks.thaum.AspectPrismSelfTest().run(); // 2.8.0
+            else if ("lamps".equals(step)) new com.valier.tweaks.thaum.ArcaneLampSelfTest().run(); // 2.13.2
             else if ("bosses".equals(step)) { // 2.10.0: band I's bosses, dungeons and boss items (not in "all": band I's switches on)
                 if (!cpw.mods.fml.common.Loader.isModLoaded("GalacticraftMars") || !cpw.mods.fml.common.Loader.isModLoaded("GalaxySpace")) {
                     log(step + ": Galacticraft Mars or GalaxySpace isn't loaded; nothing to test");

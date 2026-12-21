@@ -25,6 +25,7 @@ public class LateMixinLoader implements ILateMixinLoader {
         if (loadedMods.contains("gregtech")) mixins.addAll(Arrays.asList("MixinBoilerBronze", "MixinAdvancedBoiler", "MixinBasicTank"));
         if (loadedMods.contains("personalspace") && loadedMods.contains("rwg2")) mixins.add("MixinPersonalWorldProvider");
         if (loadedMods.contains("Thaumcraft")) mixins.addAll(Arrays.asList("MixinTileAlchemyFurnace", "MixinThaumcraftCraftingManager")); // 2.8.0: the Aspect Prism
+        if (loadedMods.contains("Thaumcraft")) mixins.add("MixinTileArcaneLamp"); // 2.13.2: lamps don't load chunks
         if (loadedMods.contains("GalacticraftCore")) mixins.add("MixinWorldProviderMoon"); // 2.6.0: Moon biomes
         if (loadedMods.contains("GalacticraftMars")) mixins.add("MixinWorldProviderMars"); // 2.9.0: Mars, Phobos and Deimos biomes
         if (loadedMods.contains("GalacticraftMars") && loadedMods.contains("GalaxySpace")) mixins.addAll(Arrays.asList("MixinWorldProviderPhobos", "MixinWorldProviderDeimos",
