@@ -40,7 +40,9 @@ import micdoodle8.mods.galacticraft.core.tile.TileEntityDungeonSpawner;
  * {@link IBoss} it can stand in a Galacticraft dungeon spawner's room. Lair bosses never despawn and tell their lair
  * when they die (it re-arms after bossRearmDays); roaming bosses despawn like vanilla mobs.
  */
-public abstract class EntityValierBoss extends EntityMob implements IBossDisplayData, IBoss, micdoodle8.mods.galacticraft.api.entity.IEntityBreathable {
+@cpw.mods.fml.common.Optional.Interface(iface = "com.kuba6000.mobsinfo.api.IMobInfoProvider", modid = "mobsinfo")
+public abstract class EntityValierBoss extends EntityMob implements IBossDisplayData, IBoss, micdoodle8.mods.galacticraft.api.entity.IEntityBreathable,
+    com.kuba6000.mobsinfo.api.IMobInfoProvider {
 
     public final BossSpec spec;
     private int cool = 60, swing, shell;
@@ -399,6 +401,20 @@ public abstract class EntityValierBoss extends EntityMob implements IBossDisplay
         for (ItemStack s : PlanetBosses.drops(spec, rand)) {
             EntityItem it = entityDropItem(s, 0.5F);
             if (it != null) it.delayBeforeCanPickup = 10;
+        }
+    }
+
+    /**
+     * 2.13.1: NEI's Mob Drops map (MobsInfo) gets the drops straight from the spec, each at its average count per kill,
+     * instead of trying every branch of three weighted rolls (minutes at every start with a changed mod list).
+     */
+    @Override
+    @cpw.mods.fml.common.Optional.Method(modid = "mobsinfo")
+    public void provideDropsInformation(ArrayList<com.kuba6000.mobsinfo.api.MobDrop> out) {
+        for (PlanetBosses.Expected e : PlanetBosses.expectedDrops(spec)) {
+            ItemStack one = e.stack.copy();
+            one.stackSize = 1;
+            out.add(com.kuba6000.mobsinfo.api.MobDrop.create(one).withChance(e.perKill).withHardPlayerRestriction());
         }
     }
 

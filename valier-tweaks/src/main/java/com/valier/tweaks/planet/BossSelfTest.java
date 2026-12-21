@@ -207,6 +207,23 @@ public final class BossSelfTest {
         }
         log("bosses: " + s.reg() + " drops " + sb);
         check(unique && trophy && key && d.size() >= 3, s.reg() + ": drops its unique item, trophy or key, and loot (" + sb + ")");
+        // 2.13.1: NEI's Mob Drops averages are the real rolls' (2000 kills, each item within 15% or 0.05 a kill)
+        java.util.Map<String, double[]> avg = new java.util.HashMap<>();
+        for (PlanetBosses.Expected e : PlanetBosses.expectedDrops(s))
+            avg.computeIfAbsent(e.stack.getUnlocalizedName() + "@" + e.stack.getItemDamage(), k -> new double[2])[0] += e.perKill;
+        Random rr = new Random(s.ordinal() * 31L + 7);
+        int kills = 2000;
+        for (int i = 0; i < kills; i++) for (ItemStack st : PlanetBosses.drops(s, rr)) {
+            double[] a = avg.get(st.getUnlocalizedName() + "@" + st.getItemDamage());
+            if (a == null) avg.put(st.getUnlocalizedName() + "@" + st.getItemDamage() + " (not in NEI)", new double[] { 0, 1e9 });
+            else a[1] += st.stackSize;
+        }
+        StringBuilder bad = new StringBuilder();
+        for (java.util.Map.Entry<String, double[]> e : avg.entrySet()) {
+            double want = e.getValue()[0], got = e.getValue()[1] / kills;
+            if (Math.abs(got - want) > Math.max(0.05, want * 0.15)) bad.append(e.getKey()).append(String.format(" NEI %.2f, rolled %.2f; ", want, got));
+        }
+        check(bad.length() == 0, s.reg() + ": NEI's Mob Drops averages match the real rolls" + (bad.length() == 0 ? "" : " (" + bad + ")"));
         // a lair boss's death is kept, and it comes back
         if (s.kind == BossSpec.Kind.LAIR) {
             int cx = (p[0] - 16) >> 4, cz = (p[2] - 16) >> 4;

@@ -129,6 +129,33 @@ public final class PlanetBosses {
         return out;
     }
 
+    /** One drop and how many of it a kill gives on average (for NEI's Mob Drops map). */
+    public static final class Expected {
+
+        public final ItemStack stack;
+        public final double perKill;
+
+        Expected(ItemStack stack, double perKill) {
+            this.stack = stack;
+            this.perKill = perKill;
+        }
+    }
+
+    /** What {@link #drops} gives, as averages: the same items, worked out once instead of rolled. */
+    public static List<Expected> expectedDrops(BossSpec s) {
+        List<Expected> out = new ArrayList<>();
+        ItemStack u = BossItems.unique(s.unique);
+        if (u != null) out.add(new Expected(u, u.stackSize));
+        if (s.trophy >= 0) out.add(new Expected(new ItemStack(BossItems.trophy, 1, s.trophy), 1.5)); // 1 + nextInt(2)
+        if (s.guardianOf >= 0) out.add(new Expected(new ItemStack(BossItems.key, 1, s.guardianOf), 1));
+        List<PlanetLoot.Entry> list = PlanetLoot.table((s.kind == BossSpec.Kind.GUARD ? "guardian:" : "boss:") + s.planetKey, null);
+        int total = 0;
+        for (PlanetLoot.Entry e : list) total += e.weight;
+        if (total > 0) for (PlanetLoot.Entry e : list) // three rolls, each this entry at weight / total, min..max of it
+            out.add(new Expected(e.stack, 3.0 * e.weight / total * (e.min + e.max) / 2.0));
+        return out;
+    }
+
     // ---- lairs ------------------------------------------------------------------------------------------------------
 
     private static final Map<Long, long[]> CELLS = new java.util.LinkedHashMap<Long, long[]>(256, 0.75F, true) {
