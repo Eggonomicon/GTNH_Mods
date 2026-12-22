@@ -28,6 +28,9 @@ public final class BarrelSync {
     private static final List<TileTankBarrel> TANK_LOADED = new ArrayList<>();
     /** 2.14.0: essentia barrels with a Thaumcraft tube or alembic beside them: they draw from it every 5 ticks. */
     private static final Set<TileTankBarrel> PULLERS = Collections.newSetFromMap(new IdentityHashMap<>());
+    /** 2.15.0: tank controllers just loaded (they look round a tick later) and essentia controllers drawing like jars. */
+    private static final List<TileTankController> CTRL_LOADED = new ArrayList<>();
+    private static final Set<TileTankController> CTRL_PULLERS = Collections.newSetFromMap(new IdentityHashMap<>());
     private static int tick;
     /** How long the last tick's work took (the barrel perf test reads it). */
     static long lastTickNanos;
@@ -58,6 +61,23 @@ public final class BarrelSync {
     }
 
     /** How many essentia barrels draw from blocks beside them now (the self-test reads it). */
+    static void controllerLoaded(TileTankController c) {
+        CTRL_LOADED.add(c);
+    }
+
+    static void controllerGone(TileTankController c) {
+        CTRL_PULLERS.remove(c);
+    }
+
+    static void controllerPulls(TileTankController c, boolean on) {
+        if (on && !c.isInvalid()) CTRL_PULLERS.add(c);
+        else CTRL_PULLERS.remove(c);
+    }
+
+    static int controllerPullers() {
+        return CTRL_PULLERS.size();
+    }
+
     static int pullers() {
         return PULLERS.size();
     }
@@ -123,6 +143,17 @@ public final class BarrelSync {
             TANK_LOADED.clear();
             for (TileTankBarrel t : now) if (!t.isInvalid() && t.getWorldObj() != null) t.loaded();
         }
+        if (!CTRL_LOADED.isEmpty()) {
+            TileTankController[] now = CTRL_LOADED.toArray(new TileTankController[0]);
+            CTRL_LOADED.clear();
+            for (TileTankController c : now) if (!c.isInvalid() && c.getWorldObj() != null) c.lookAround();
+        }
+        if (tick % 5 == 0 && !CTRL_PULLERS.isEmpty()) {
+            for (TileTankController c : CTRL_PULLERS.toArray(new TileTankController[0])) {
+                if (c.isInvalid()) CTRL_PULLERS.remove(c);
+                else c.pullTick();
+            }
+        }
         if (tick % 5 == 0 && !PULLERS.isEmpty()) {
             for (TileTankBarrel t : PULLERS.toArray(new TileTankBarrel[0])) {
                 if (t.isInvalid()) PULLERS.remove(t);
@@ -147,5 +178,7 @@ public final class BarrelSync {
         TANK_DIRTY.clear();
         TANK_LOADED.clear();
         PULLERS.clear();
+        CTRL_LOADED.clear();
+        CTRL_PULLERS.clear();
     }
 }

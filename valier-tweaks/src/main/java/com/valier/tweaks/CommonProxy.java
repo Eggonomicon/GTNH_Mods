@@ -46,6 +46,10 @@ public class CommonProxy {
         return null;
     }
 
+    public Object tankControllerGui(com.valier.tweaks.storage.TankControllerMenu container) {
+        return null;
+    }
+
     /** A Barrel Controller's menu screen (players' computers only). */
     public Object barrelControllerGui(com.valier.tweaks.storage.BarrelControllerMenu container) {
         return null;

@@ -6,6 +6,32 @@ Gameplay additions for the Valier server. **Since 2.0.0 it is needed on the serv
 The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar
 (the same jar, named `valiertweaks.jar`; keep only one Valier Tweaks jar in `mods`).
 
+## 2.15.0: Valier Fluid Controller and Essentia Controller (every player needs 2.15.0: two new blocks)
+
+What the Valier Barrel Controller is for item barrels, for fluid and essentia barrels.
+
+- **Valier Fluid Controller**: one Forge tank on every side in front of every Valier Fluid Barrel touching it, or
+  touching one that does (chained; the Barrel Controller's limits: `barrelControllerMax` barrels, 2,048 by default,
+  within `barrelControllerRange` blocks, 64; only loaded barrels, it never loads chunks). GregTech pipes, covers and
+  machines, AE2 fluid storage buses and interfaces, EnderIO conduits and Valier fluid pipes fill and drain the whole
+  network through it. A fluid goes to the barrels holding it (or locked to it), spilling from a full one into the next;
+  a fluid no barrel holds goes into an empty barrel only with **Fill empty barrels** on (its menu; off by default). A
+  fluid asked for comes out of every barrel holding it. To other mods it lists one tank per fluid (its barrels summed)
+  and one for the empty barrels' room. Right-click with a bucket, cell or tank item: in or out, as at a barrel.
+- **Valier Essentia Controller** (with Thaumcraft): the same for Valier Essentia Barrels, as a jar: TC tubes,
+  alembics beside it and Valier Essentia Tubes fill the network through it, labelled jars draw out of it through
+  tubes, and one Thaumic Energistics essentia storage bus on it sees and uses every barrel. Its suction is an
+  unlabelled jar's (32). It is not an aspect source: the infusion matrix already draws from each barrel round an altar.
+  Right-click with a phial: in, or 8 out of what it holds most of.
+- **Menu** (right-click with an empty hand): barrels reached, fluids or aspects held, how full they are in all (a bar
+  filled with the fluid held most of), the eight held most of, Fill empty barrels and Look (the five barrel skins;
+  sneak + mouse wheel in the hand too). Wrench (sneaking) picks it up in its skin.
+- **Cheap**: it never ticks. It finds its barrels once, and again only when a fluid or essentia barrel near it is
+  placed, broken, loaded or unloaded; filling is one lookup. An essentia controller draws from a TC tube or alembic
+  beside it every 5 ticks, only while one is there.
+- **Recipes**: as the Barrel Controller with its own barrel in the middle: 5 stone, 2 comparators, a Basic Fluid (or
+  Essentia) Barrel and a diamond (assembler: 2 stone, a comparator, the barrel, a diamond; LV).
+
 ## 2.14.0: Valier Fluid Barrels and Essentia Barrels (every player needs 2.14.0: two new blocks)
 
 - **Valier Fluid Barrel**: one fluid, gases too (GregTech's gases are fluids). A Basic one holds 64,000 mB; the same

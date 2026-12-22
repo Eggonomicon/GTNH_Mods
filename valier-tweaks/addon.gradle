@@ -5,9 +5,10 @@ if (project.hasProperty("valierDevClient")) {
     tasks.named("runClient") {
         // -PvalierDevClient=skins (2.4.4): only the barrel skins (DevSkins)
         // -PvalierDevClient=tanks (2.14.0): fluid barrels at three levels, every skin, and their menus (DevTanks)
+        // -PvalierDevClient=tankcontroller (2.15.0): fluid controllers in every skin and their menus (DevControllers)
         // -PvalierDevClient=essence (2.5.1): essence barrels' labels (DevEssence; dependencies.gradle adds Thaumcraft and Baubles)
         def dc = project.property("valierDevClient")
-        systemProperty("valiertweaks.devclient", dc == "skins" || dc == "essence" || dc == "biomes" || dc == "bosses" || dc == "tanks" ? dc : "true")
+        systemProperty("valiertweaks.devclient", dc == "skins" || dc == "essence" || dc == "biomes" || dc == "bosses" || dc == "tanks" || dc == "tankcontroller" ? dc : "true")
         // -PvalierBossBand=2 (2.11.0): DevBosses shoots only that band's bosses
         if (project.hasProperty("valierBossBand")) systemProperty("valiertweaks.devbosses.band", project.property("valierBossBand"))
         if (project.hasProperty("valierBossGap")) systemProperty("valiertweaks.devbosses.gap", project.property("valierBossGap"))

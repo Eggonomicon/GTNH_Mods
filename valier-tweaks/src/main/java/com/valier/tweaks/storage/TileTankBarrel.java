@@ -50,18 +50,21 @@ public abstract class TileTankBarrel extends TileEntity {
     public void validate() {
         super.validate();
         if (worldObj != null && !worldObj.isRemote) BarrelSync.tankLoaded(this); // a tick later: its neighbours are there
+        TileTankController.changed(this); // 2.15.0: controllers near it find their barrels again
     }
 
     @Override
     public void invalidate() {
         super.invalidate();
         BarrelSync.tankGone(this);
+        TileTankController.changed(this);
     }
 
     @Override
     public void onChunkUnload() {
         super.onChunkUnload();
         BarrelSync.tankGone(this);
+        TileTankController.changed(this);
     }
 
     /** A tick after it loaded or was placed (server). */

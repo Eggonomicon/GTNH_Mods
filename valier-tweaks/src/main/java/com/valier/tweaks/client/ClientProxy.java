@@ -28,6 +28,10 @@ public class ClientProxy extends CommonProxy {
         cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.storage.TileFluidBarrel.class, tanks);
         net.minecraftforge.client.MinecraftForgeClient
             .registerItemRenderer(net.minecraft.item.Item.getItemFromBlock(com.valier.tweaks.ModBlocks.fluidBarrel), skinned);
+        net.minecraftforge.client.MinecraftForgeClient // 2.15.0
+            .registerItemRenderer(net.minecraft.item.Item.getItemFromBlock(com.valier.tweaks.ModBlocks.fluidController), skinned);
+        if (com.valier.tweaks.ModBlocks.essentiaController != null) net.minecraftforge.client.MinecraftForgeClient
+            .registerItemRenderer(net.minecraft.item.Item.getItemFromBlock(com.valier.tweaks.ModBlocks.essentiaController), skinned);
         if (com.valier.tweaks.ModBlocks.essentiaBarrel != null) {
             cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.storage.TileEssentiaBarrel.class, tanks);
             net.minecraftforge.client.MinecraftForgeClient
@@ -48,6 +52,7 @@ public class ClientProxy extends CommonProxy {
         else if (DevBiomes.ENABLED) DevBiomes.register(); // 2.8.0: -PvalierDevClient=biomes (biome colours)
         else if (DevBosses.ENABLED) DevBosses.register(); // 2.10.0: -PvalierDevClient=bosses (Galacticraft)
         else if (DevTanks.ENABLED) DevTanks.register(); // 2.14.0: -PvalierDevClient=tanks (fluid barrels)
+        else if (DevControllers.ENABLED) DevControllers.register(); // 2.15.0: -PvalierDevClient=tankcontroller
         if (cpw.mods.fml.common.Loader.isModLoaded("NotEnoughItems")) NeiPipes.register(); // drag items into pipe filters
     }
 
@@ -79,6 +84,11 @@ public class ClientProxy extends CommonProxy {
     @Override
     public Object tankBarrelGui(com.valier.tweaks.storage.TankBarrelMenu container) {
         return new GuiTankBarrel(container);
+    }
+
+    @Override
+    public Object tankControllerGui(com.valier.tweaks.storage.TankControllerMenu container) {
+        return new GuiTankController(container);
     }
 
     @Override

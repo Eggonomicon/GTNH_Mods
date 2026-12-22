@@ -82,7 +82,8 @@ public final class BarrelSkin {
     public static boolean skinned(ItemStack s) {
         if (s == null || s.getItem() == null) return false;
         if (s.getItem() == Item.getItemFromBlock(ModBlocks.barrel) || s.getItem() == Item.getItemFromBlock(ModBlocks.barrelController)) return true;
-        return net.minecraft.block.Block.getBlockFromItem(s.getItem()) instanceof BlockTankBarrel; // 2.14.0
+        net.minecraft.block.Block b = net.minecraft.block.Block.getBlockFromItem(s.getItem());
+        return b instanceof BlockTankBarrel || b instanceof BlockTankController; // 2.14.0, 2.15.0
     }
 
     /**

@@ -18,6 +18,8 @@ public final class ModBlocks {
     public static com.valier.tweaks.storage.BlockBarrelController barrelController;
     /** 2.14.0; the essentia barrel only with Thaumcraft (else null). */
     public static com.valier.tweaks.storage.BlockTankBarrel fluidBarrel, essentiaBarrel;
+    /** 2.15.0; the essentia controller only with Thaumcraft (else null). */
+    public static com.valier.tweaks.storage.BlockTankController fluidController, essentiaController;
     public static com.valier.tweaks.storage.ItemSatchel satchel, flask;
     public static com.valier.tweaks.storage.ItemSatchelUpgrade satchelUpgrade;
     public static com.valier.tweaks.storage.BlockSatchelDock satchelDock;
@@ -87,6 +89,17 @@ public final class ModBlocks {
             essentiaBarrel.setCreativeTab(tab);
             GameRegistry.registerBlock(essentiaBarrel, com.valier.tweaks.storage.ItemBlockTankBarrel.class, "essentia_barrel");
             GameRegistry.registerTileEntity(com.valier.tweaks.storage.TileEssentiaBarrel.class, ValierTweaks.MODID + ".EssentiaBarrel");
+        }
+        fluidController = new com.valier.tweaks.storage.BlockTankController(com.valier.tweaks.storage.BlockTankBarrel.FLUID); // 2.15.0
+        fluidController.setCreativeTab(tab);
+        GameRegistry.registerBlock(fluidController, com.valier.tweaks.storage.ItemBlockBarrelController.class, "fluid_controller");
+        GameRegistry.registerTileEntity(com.valier.tweaks.storage.TileFluidController.class, ValierTweaks.MODID + ".FluidController");
+        if (essentiaBarrel != null) {
+            essentiaController = new com.valier.tweaks.storage.BlockTankController(com.valier.tweaks.storage.BlockTankBarrel.ESSENTIA);
+            essentiaController.setCreativeTab(tab);
+            GameRegistry.registerBlock(essentiaController, com.valier.tweaks.storage.ItemBlockBarrelController.class, "essentia_controller");
+            GameRegistry.registerTileEntity(com.valier.tweaks.storage.TileEssentiaController.class,
+                ValierTweaks.MODID + ".EssentiaController");
         }
         barrelUpgrade = new com.valier.tweaks.storage.ItemBarrelUpgrade();
         barrelUpgrade.setCreativeTab(tab);

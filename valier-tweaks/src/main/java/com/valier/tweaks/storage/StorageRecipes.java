@@ -74,6 +74,21 @@ public final class StorageRecipes {
         if (gt) ValierRecipes.assembler(fluid, 10, ValierRecipes.STEAM, ValierRecipes.ore("slabWood", 2), ValierRecipes.ore("plankWood", 2),
             new ItemStack(net.minecraft.init.Items.bucket));
         if (ModBlocks.essentiaBarrel != null) Tc.essentia(gt);
+        controllers(gt);
+    }
+
+    /** 2.15.0: the fluid and essentia controllers, as the Barrel Controller with their own barrel in the middle. */
+    static void controllers(boolean gt) {
+        for (int k = 0; k < 2; k++) {
+            net.minecraft.block.Block ctrl = k == 0 ? ModBlocks.fluidController : ModBlocks.essentiaController;
+            net.minecraft.block.Block barrel = k == 0 ? ModBlocks.fluidBarrel : ModBlocks.essentiaBarrel;
+            if (ctrl == null || barrel == null) continue;
+            ItemStack out = new ItemStack(ctrl), b = new ItemStack(barrel, 1, BarrelTier.BASIC);
+            GameRegistry.addRecipe(new ShapedOreRecipe(out, "SSS", "CBC", "SDS", 'S', new ItemStack(Blocks.stone), 'C',
+                new ItemStack(net.minecraft.init.Items.comparator), 'B', b, 'D', "gemDiamond"));
+            if (gt) ValierRecipes.assembler(out, 10, ValierRecipes.LV, new ItemStack(Blocks.stone, 2),
+                new ItemStack(net.minecraft.init.Items.comparator), b, ValierRecipes.ore("gemDiamond", 1));
+        }
     }
 
     /** Thaumcraft's parts (only touched with Thaumcraft loaded). */

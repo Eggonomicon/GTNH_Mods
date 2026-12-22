@@ -10,7 +10,8 @@ import cpw.mods.fml.common.network.IGuiHandler;
 /** Opens Valier's menus: pipe faces (ids 10 to 16, {@link PipeGui}), loot spawners ({@value #LOOT}), barrels ({@value #BARREL}). */
 public final class ValierGui implements IGuiHandler {
 
-    public static final int LOOT = 20, BARREL = 21, SATCHEL = 22, GRID = 23, BARREL_CONTROLLER = 24, TANK_BARREL = 25;
+    public static final int LOOT = 20, BARREL = 21, SATCHEL = 22, GRID = 23, BARREL_CONTROLLER = 24, TANK_BARREL = 25,
+        TANK_CONTROLLER = 26;
 
     private final PipeGui pipes = new PipeGui();
 
@@ -25,6 +26,7 @@ public final class ValierGui implements IGuiHandler {
         if (id == BARREL) return com.valier.tweaks.storage.BarrelMenu.server(player, world, x, y, z);
         if (id == BARREL_CONTROLLER) return com.valier.tweaks.storage.BarrelControllerMenu.server(player, world, x, y, z);
         if (id == TANK_BARREL) return com.valier.tweaks.storage.TankBarrelMenu.server(player, world, x, y, z);
+        if (id == TANK_CONTROLLER) return com.valier.tweaks.storage.TankControllerMenu.server(player, world, x, y, z);
         if (id == GRID) return com.valier.tweaks.grid.GridMenu.server(player, world, x, y, z);
         if (id == SATCHEL) return satchel(player, x) ? new com.valier.tweaks.storage.SatchelMenu(player, x) : null;
         return pipes.getServerGuiElement(id, player, world, x, y, z);
@@ -37,6 +39,8 @@ public final class ValierGui implements IGuiHandler {
         if (id == BARREL_CONTROLLER) return ValierTweaks.proxy
             .barrelControllerGui(com.valier.tweaks.storage.BarrelControllerMenu.client(player, world, x, y, z));
         if (id == TANK_BARREL) return ValierTweaks.proxy.tankBarrelGui(com.valier.tweaks.storage.TankBarrelMenu.client(player, world, x, y, z));
+        if (id == TANK_CONTROLLER)
+            return ValierTweaks.proxy.tankControllerGui(com.valier.tweaks.storage.TankControllerMenu.client(player, world, x, y, z));
         if (id == GRID) return ValierTweaks.proxy.gridGui(com.valier.tweaks.grid.GridMenu.client(player, world, x, y, z));
         if (id == SATCHEL) return satchel(player, x) ? ValierTweaks.proxy.satchelGui(new com.valier.tweaks.storage.SatchelMenu(player, x)) : null;
         return pipes.getClientGuiElement(id, player, world, x, y, z);
