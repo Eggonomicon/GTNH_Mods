@@ -67,6 +67,9 @@ public abstract class TileTankBarrel extends TileEntity {
     /** A tick after it loaded or was placed (server). */
     void loaded() {}
 
+    /** A block beside it changed (server). */
+    void neighbourChanged() {}
+
     /** Every 5 ticks while listed as pulling ({@link BarrelSync#essentiaPulls}). */
     void pullTick() {}
 

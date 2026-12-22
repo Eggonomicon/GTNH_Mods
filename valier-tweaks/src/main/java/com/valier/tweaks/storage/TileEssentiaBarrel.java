@@ -256,6 +256,11 @@ public class TileEssentiaBarrel extends TileTankBarrel
     // ---- drawing from the blocks beside it (as a jar does from the tube over it) --------------------------------
 
     @Override
+    void neighbourChanged() {
+        lookAround();
+    }
+
+    @Override
     void loaded() {
         pulls = false;
         lookAround();

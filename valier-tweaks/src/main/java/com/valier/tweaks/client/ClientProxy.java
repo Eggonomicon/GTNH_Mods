@@ -47,6 +47,7 @@ public class ClientProxy extends CommonProxy {
         else if (DevEssence.ENABLED) DevEssence.register(); // 2.5.1: -PvalierDevClient=essence (Thaumcraft)
         else if (DevBiomes.ENABLED) DevBiomes.register(); // 2.8.0: -PvalierDevClient=biomes (biome colours)
         else if (DevBosses.ENABLED) DevBosses.register(); // 2.10.0: -PvalierDevClient=bosses (Galacticraft)
+        else if (DevTanks.ENABLED) DevTanks.register(); // 2.14.0: -PvalierDevClient=tanks (fluid barrels)
         if (cpw.mods.fml.common.Loader.isModLoaded("NotEnoughItems")) NeiPipes.register(); // drag items into pipe filters
     }
 

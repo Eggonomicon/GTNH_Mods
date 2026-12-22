@@ -148,7 +148,7 @@ public class GuiTankBarrel extends ValierScreen {
         fontRendererObj.drawString(trimTo(what, 140), 28, 18, 0x303030);
         fontRendererObj.drawString(String.format("%,d / ", c.amount) + TankBarrelClicks.amountText(c.kind, c.capacity), 28, 28, 0x505050);
         String pct = c.capacity <= 0 ? "" : String.format("%.1f%% full", 100 * full());
-        fontRendererObj.drawString(fluid() ? "Fluid gauge" : "Essentia gauge", 8, 66, TEXT);
+        fontRendererObj.drawString(fluid() ? "Fluid gauge" : "Essentia gauge", 8, 67, TEXT);
         int w = fontRendererObj.getStringWidth(pct);
         int gy = (GAUGE_Y0 + GAUGE_Y1) / 2 - 4;
         fontRendererObj.drawStringWithShadow(pct, (GAUGE_X0 + GAUGE_X1 - w) / 2, gy, 0xFFFFFF);

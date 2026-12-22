@@ -54,7 +54,7 @@ public class BlockTankBarrel extends BlockContainer {
 
     @Override
     public TileEntity createNewTileEntity(World world, int meta) {
-        TileTankBarrel t = kind == FLUID ? new TileFluidBarrel() : new TileEssentiaBarrel();
+        TileTankBarrel t = kind == FLUID ? new TileFluidBarrel() : Tc.essentia();
         t.tier = tier(meta);
         return t;
     }
@@ -129,7 +129,18 @@ public class BlockTankBarrel extends BlockContainer {
     public void onNeighborBlockChange(World w, int x, int y, int z, Block b) {
         if (w.isRemote || kind != ESSENTIA) return;
         TileEntity te = w.getTileEntity(x, y, z);
-        if (te instanceof TileEssentiaBarrel) ((TileEssentiaBarrel) te).lookAround();
+        if (te instanceof TileTankBarrel) ((TileTankBarrel) te).neighbourChanged();
+    }
+
+    /**
+     * Only loaded with Thaumcraft: naming the essentia barrel's tile in this block's own methods made the JVM load it
+     * (and Thaumcraft's interfaces) to check them, so the mod didn't start without Thaumcraft.
+     */
+    private static final class Tc {
+
+        static TileTankBarrel essentia() {
+            return new TileEssentiaBarrel();
+        }
     }
 
     // ---- clicks -----------------------------------------------------------------------------------------------------
