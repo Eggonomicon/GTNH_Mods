@@ -6,6 +6,28 @@ Gameplay additions for the Valier server. **Since 2.0.0 it is needed on the serv
 The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar
 (the same jar, named `valiertweaks.jar`; keep only one Valier Tweaks jar in `mods`).
 
+## 2.14.0: Valier Fluid Barrels and Essentia Barrels (every player needs 2.14.0: two new blocks)
+
+- **Valier Fluid Barrel**: one fluid, gases too (GregTech's gases are fluids). A Basic one holds 64,000 mB; the same
+  Barrel Upgrades as item barrels make it LV to LuV, 8 times more each (LuV: 16,777,216,000 mB). To other mods it is a
+  Forge tank on every side: GregTech pipes, covers and machines, AE2 fluid storage buses and interfaces, EnderIO
+  conduits, Valier fluid pipes. Past 2,147,483,647 mB it tells them that much (a Forge tank's number is an int) and
+  holds the rest. Right-click with a bucket, cell or tank item to empty it in; with an empty one to fill it.
+- **Valier Essentia Barrel** (with Thaumcraft): one aspect; a Basic one holds 512 essentia (eight warded jars), the
+  upgrades as above. To Thaumcraft it is a jar on every side: TC tubes, alembics and the Thaumatorium fill and drain
+  it (suction 32, or 64 when locked, as a labelled jar), the infusion matrix draws from it as from the jars round an
+  altar, Valier Essentia Tubes join it, and Thaumic Energistics' essentia storage buses and interfaces use the whole
+  barrel. Right-click with a phial to fill or empty it (8 at a time).
+- **The same skins and menu**: Classic, Dark oak, Machine hull, Gilded, Sci-fi, picked with the menu's Look button or
+  sneak + mouse wheel in the hand. The front's label panel is a window (blue glass for fluid, violet for essentia)
+  filled from the bottom as far as the barrel is full, with the fluid's or aspect's name over it and the amount on
+  it. The menu shows the fluid or aspect, the amount, a fill bar and a big gauge, and has Lock, Void overflow and Look.
+  Comparators read how full it is. Wrench (sneaking) picks it up with what it holds.
+- **Cheap**: like item barrels they never tick. An essentia barrel draws from a TC tube or alembic beside it every 5
+  ticks (as a jar draws from the tube over it), and only while one is there; faces update at most every 10 ticks.
+- **Recipes**: Fluid Barrel: 4 wood slabs, 4 planks and a bucket (assembler: 2, 2, the bucket). Essentia Barrel: 4
+  wood slabs, 4 greatwood planks and a warded jar (assembler: 2, 2, the jar).
+
 ## 2.9.0: Mars, Phobos and Deimos come alive (every player needs 2.9.0: forty new blocks and three new peoples)
 
 - **Mars biomes** (config `planets/marsBiomes`, off until the server turns it on): fourteen, as on the Moon. Common:

@@ -23,6 +23,16 @@ public class ClientProxy extends CommonProxy {
             .registerItemRenderer(net.minecraft.item.Item.getItemFromBlock(com.valier.tweaks.ModBlocks.barrel), skinned);
         net.minecraftforge.client.MinecraftForgeClient
             .registerItemRenderer(net.minecraft.item.Item.getItemFromBlock(com.valier.tweaks.ModBlocks.barrelController), skinned);
+        // 2.14.0: fluid and essentia barrels: their faces and their items in their skin
+        RenderTankBarrel tanks = new RenderTankBarrel();
+        cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.storage.TileFluidBarrel.class, tanks);
+        net.minecraftforge.client.MinecraftForgeClient
+            .registerItemRenderer(net.minecraft.item.Item.getItemFromBlock(com.valier.tweaks.ModBlocks.fluidBarrel), skinned);
+        if (com.valier.tweaks.ModBlocks.essentiaBarrel != null) {
+            cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.storage.TileEssentiaBarrel.class, tanks);
+            net.minecraftforge.client.MinecraftForgeClient
+                .registerItemRenderer(net.minecraft.item.Item.getItemFromBlock(com.valier.tweaks.ModBlocks.essentiaBarrel), skinned);
+        }
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new SatchelHud()); // sneak + wheel, the held satchel's slot
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new SkinHud()); // 2.4.4: sneak + wheel, a held barrel's look
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new ClientSpectator.Events()); // spectator: hello, no overlay
@@ -63,6 +73,11 @@ public class ClientProxy extends CommonProxy {
     @Override
     public Object barrelGui(com.valier.tweaks.storage.BarrelMenu container) {
         return new GuiBarrel(container);
+    }
+
+    @Override
+    public Object tankBarrelGui(com.valier.tweaks.storage.TankBarrelMenu container) {
+        return new GuiTankBarrel(container);
     }
 
     @Override

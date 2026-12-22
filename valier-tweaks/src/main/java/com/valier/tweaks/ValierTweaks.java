@@ -226,6 +226,8 @@ public class ValierTweaks {
             com.valier.tweaks.space.SpaceInfusions.postInit();
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.valier.tweaks.space.SpaceEvents());
         }
+        // 2.14.0: Thaumic Energistics' essentia storage buses and interfaces use essentia barrels
+        if (Loader.isModLoaded("thaumicenergistics") && ModBlocks.essentiaBarrel != null) com.valier.tweaks.storage.TankBarrelCompat.thaumicEnergistics();
         proxy.postInit(event);
     }
 

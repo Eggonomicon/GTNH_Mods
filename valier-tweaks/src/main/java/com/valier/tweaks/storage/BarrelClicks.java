@@ -190,6 +190,10 @@ public final class BarrelClicks {
         return s;
     }
 
+    static boolean may(EntityPlayer p, World w, int x, int y, int z) {
+        return LootSpawners.mayChange(p, w, x, y, z);
+    }
+
     static boolean may(EntityPlayer p, TileBarrel t) {
         return LootSpawners.mayChange(p, t.getWorldObj(), t.xCoord, t.yCoord, t.zCoord);
     }
@@ -213,13 +217,16 @@ public final class BarrelClicks {
             EntityPlayer p = event.entityPlayer;
             if (!p.isSneaking()) return;
             Block b = event.world.getBlock(event.x, event.y, event.z);
-            if (b != ModBlocks.barrel && b != ModBlocks.barrelController) return;
+            if (b != ModBlocks.barrel && b != ModBlocks.barrelController && !(b instanceof BlockTankBarrel)) return;
             ItemStack held = p.getHeldItem();
             if (!LootSpawners.isWrench(held, p, event.x, event.y, event.z)) return;
             Object te = event.world.getTileEntity(event.x, event.y, event.z);
             if (te instanceof TileBarrel) {
                 event.setCanceled(true);
                 pickUp(p, (TileBarrel) te, held);
+            } else if (te instanceof TileTankBarrel) { // 2.14.0: fluid and essentia barrels
+                event.setCanceled(true);
+                TankBarrelClicks.pickUp(p, (TileTankBarrel) te, held);
             } else if (te instanceof TileBarrelController) { // 2.4.4: the controller too (it keeps its skin)
                 event.setCanceled(true);
                 BlockBarrelController.pickUp(p, (TileBarrelController) te, held);

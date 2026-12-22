@@ -51,6 +51,27 @@ public final class Essence {
         }
     }
 
+    /** 2.14.0: an aspect's name from its tag ("ignis": "Ignis"); the tag itself without Thaumcraft. */
+    public static String aspectName(String tag) {
+        if (tag == null || tag.isEmpty()) return "";
+        if (TC) try {
+            thaumcraft.api.aspects.Aspect a = thaumcraft.api.aspects.Aspect.getAspect(tag);
+            if (a != null) return a.getName();
+        } catch (Throwable e) {}
+        return Character.toUpperCase(tag.charAt(0)) + tag.substring(1);
+    }
+
+    /** 2.14.0: {image, colour, blend} of an aspect by its tag, or null (client: essentia barrels' faces and menus). */
+    public static Object[] aspectIcon(String tag) {
+        if (!TC || tag == null || tag.isEmpty()) return null;
+        try {
+            thaumcraft.api.aspects.Aspect a = thaumcraft.api.aspects.Aspect.getAspect(tag);
+            return a == null || a.getImage() == null ? null : new Object[] { a.getImage(), a.getColor(), a.getBlend() };
+        } catch (Throwable e) {
+            return null;
+        }
+    }
+
     /** Only loaded with Thaumcraft. */
     private static final class Tc {
 

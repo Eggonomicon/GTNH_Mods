@@ -23,6 +23,9 @@ import gregtech.api.enums.ItemList;
  *                      (assembler: 2 plates, 2 pistons, the chest, the rod)
  * Barrel Controller:   5 stone, 2 comparators, a Basic barrel and a diamond, laid out as Storage Drawers' controller
  *                      (assembler: 2 stone, 1 comparator, the barrel, the diamond)
+ * Fluid Barrel (2.14): 4 wood slabs, 4 planks and a bucket   (assembler: 2 slabs, 2 planks, the bucket)
+ * Essentia Barrel:     4 wood slabs, 4 greatwood planks and a warded jar  (assembler: 2 slabs, 2 greatwood planks, the jar)
+ *                      Both take the item barrels' Barrel Upgrades.
  * </pre>
  *
  * Plates: steel, aluminium, stainless steel, titanium, tungstensteel, chrome. Without GregTech (a test client): iron
@@ -60,6 +63,33 @@ public final class StorageRecipes {
                 new ItemStack(Blocks.chest), ValierRecipes.ore(rod, 1));
         }
         satchels(gt);
+        tanks(gt);
+    }
+
+    /** 2.14.0: the Basic fluid and essentia barrels (the Barrel Upgrades make the rest). */
+    static void tanks(boolean gt) {
+        ItemStack fluid = new ItemStack(ModBlocks.fluidBarrel, 1, BarrelTier.BASIC);
+        GameRegistry.addRecipe(new ShapedOreRecipe(fluid, "SPS", "PBP", "SPS", 'S', "slabWood", 'P', "plankWood", 'B',
+            new ItemStack(net.minecraft.init.Items.bucket)));
+        if (gt) ValierRecipes.assembler(fluid, 10, ValierRecipes.STEAM, ValierRecipes.ore("slabWood", 2), ValierRecipes.ore("plankWood", 2),
+            new ItemStack(net.minecraft.init.Items.bucket));
+        if (ModBlocks.essentiaBarrel != null) Tc.essentia(gt);
+    }
+
+    /** Thaumcraft's parts (only touched with Thaumcraft loaded). */
+    private static final class Tc {
+
+        static void essentia(boolean gt) {
+            ItemStack out = new ItemStack(ModBlocks.essentiaBarrel, 1, BarrelTier.BASIC);
+            ItemStack planks = new ItemStack(thaumcraft.common.config.ConfigBlocks.blockWoodenDevice, 1, 6); // greatwood
+            ItemStack jar = new ItemStack(thaumcraft.common.config.ConfigBlocks.blockJar, 1, 0); // warded jar
+            GameRegistry.addRecipe(new ShapedOreRecipe(out, "SPS", "PJP", "SPS", 'S', "slabWood", 'P', planks, 'J', jar));
+            if (gt) {
+                ItemStack two = planks.copy();
+                two.stackSize = 2;
+                ValierRecipes.assembler(out, 10, ValierRecipes.STEAM, ValierRecipes.ore("slabWood", 2), two, jar);
+            }
+        }
     }
 
     /** The rod of a barrel tier's metal: "stickSteel" for "plateSteel". */

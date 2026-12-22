@@ -1,0 +1,169 @@
+package com.valier.tweaks.storage;
+
+import net.minecraft.block.Block;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.world.World;
+import net.minecraftforge.fluids.FluidContainerRegistry;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.IFluidContainerItem;
+
+import com.valier.tweaks.LootSpawners;
+import com.valier.tweaks.ValierGui;
+import com.valier.tweaks.ValierTweaks;
+
+/**
+ * 2.14.0: what players do to fluid and essentia barrels (server side): fill and empty them with buckets, cells, tank
+ * items and phials; upgrade them with the item barrels' Barrel Upgrades; open the menu; pick them up with a wrench
+ * ({@link BarrelClicks.Events}).
+ */
+public final class TankBarrelClicks {
+
+    /** The tag in a fluid or essentia barrel's item holding what it held. */
+    public static final String ITEM_TAG = "ValierTank";
+
+    private TankBarrelClicks() {}
+
+    static void rightClick(EntityPlayer p, TileTankBarrel t) {
+        ItemStack held = p.getHeldItem();
+        if (held != null && held.getItem() instanceof ItemBarrelUpgrade) {
+            upgrade(p, t, held);
+            return;
+        }
+        if (held == null) {
+            if (!p.isSneaking()) return;
+            if (BarrelClicks.may(p, t.getWorldObj(), t.xCoord, t.yCoord, t.zCoord))
+                p.openGui(ValierTweaks.instance, ValierGui.TANK_BARREL, t.getWorldObj(), t.xCoord, t.yCoord, t.zCoord);
+            else BarrelClicks.tell(p, EnumChatFormatting.RED, "You can't change this barrel: it's protected.");
+            return;
+        }
+        if (t instanceof TileFluidBarrel) useFluidItem(p, (TileFluidBarrel) t, held);
+        else t.use(p, held);
+        p.inventoryContainer.detectAndSendChanges();
+    }
+
+    /**
+     * A fluid item in the hand: full, it empties into the barrel; empty (or with room, and holding the barrel's
+     * fluid), it fills from it. Forge's registered containers (buckets, GregTech cells) and tank items
+     * ({@link IFluidContainerItem}: large cells, portable tanks). One item of the held stack at a time.
+     */
+    static void useFluidItem(EntityPlayer p, TileFluidBarrel t, ItemStack held) {
+        ItemStack one = held.copy();
+        one.stackSize = 1;
+        if (one.getItem() instanceof IFluidContainerItem) {
+            IFluidContainerItem c = (IFluidContainerItem) one.getItem();
+            FluidStack in = c.getFluid(one);
+            if (in != null && in.amount > 0 && t.takes(in)) { // empty it into the barrel
+                long n = t.insert(in, in.amount, true);
+                if (n <= 0) return;
+                FluidStack out = c.drain(one, (int) Math.min(n, in.amount), true);
+                if (out != null && out.amount > 0) t.insert(out, out.amount, false);
+                swapOne(p, held, one);
+                return;
+            }
+            if (t.fluid == null || t.amount <= 0) return; // fill it from the barrel
+            FluidStack offer = t.extract(Integer.MAX_VALUE, true);
+            int took = c.fill(one, offer, true);
+            if (took > 0) {
+                t.extract(took, false);
+                swapOne(p, held, one);
+            }
+            return;
+        }
+        FluidStack in = FluidContainerRegistry.getFluidForFilledItem(one);
+        if (in != null) {
+            if (!t.takes(in) || t.insert(in, in.amount, true) < in.amount) return;
+            ItemStack empty = FluidContainerRegistry.drainFluidContainer(one);
+            t.insert(in, in.amount, false);
+            if (!p.capabilities.isCreativeMode) swapOne(p, held, empty);
+            return;
+        }
+        if (FluidContainerRegistry.isEmptyContainer(one) && t.fluid != null && t.amount > 0) {
+            ItemStack full = FluidContainerRegistry.fillFluidContainer(t.extract(Integer.MAX_VALUE, true), one);
+            FluidStack got = full == null ? null : FluidContainerRegistry.getFluidForFilledItem(full);
+            if (got == null || got.amount > t.amount) return;
+            t.extract(got.amount, false);
+            swapOne(p, held, full);
+        }
+    }
+
+    /** One of the held stack becomes another item (null: used up); it goes in the hand if it was the only one. */
+    static void swapOne(EntityPlayer p, ItemStack held, ItemStack result) {
+        int slot = p.inventory.currentItem;
+        if (held.stackSize <= 1) {
+            p.inventory.setInventorySlotContents(slot, result);
+            return;
+        }
+        held.stackSize--;
+        if (result != null && !p.inventory.addItemStackToInventory(result))
+            LootSpawners.dropAt(p.worldObj, (int) Math.floor(p.posX), (int) Math.floor(p.posY), (int) Math.floor(p.posZ), result);
+    }
+
+    static void upgrade(EntityPlayer p, TileTankBarrel t, ItemStack held) {
+        int to = held.getItemDamage();
+        if (to != t.tier + 1) {
+            BarrelClicks.tell(p, EnumChatFormatting.RED, "This is " + BarrelClicks.an(BarrelTier.NAMES[t.tier]) + " barrel: it takes "
+                + (t.tier + 1 < BarrelTier.COUNT ? BarrelClicks.an(BarrelTier.NAMES[t.tier + 1]) + " upgrade." : "no more upgrades."));
+            return;
+        }
+        if (!BarrelClicks.may(p, t.getWorldObj(), t.xCoord, t.yCoord, t.zCoord)) {
+            BarrelClicks.tell(p, EnumChatFormatting.RED, "You can't change this barrel: it's protected.");
+            return;
+        }
+        t.getWorldObj()
+            .setBlockMetadataWithNotify(t.xCoord, t.yCoord, t.zCoord, to, 3);
+        t.tier = to;
+        t.changed();
+        if (!p.capabilities.isCreativeMode) {
+            held.stackSize--;
+            if (held.stackSize <= 0) p.inventory.setInventorySlotContents(p.inventory.currentItem, null);
+        }
+        ValierTweaks.LOG.info("{} upgraded the {} barrel at {} {} {} to {}", p.getCommandSenderName(), BlockTankBarrel.KINDS[t.kind()],
+            t.xCoord, t.yCoord, t.zCoord, BarrelTier.NAMES[to]);
+        BarrelClicks.tell(p, EnumChatFormatting.GREEN, "It is " + BarrelClicks.an(BarrelTier.NAMES[to]) + " barrel now: it holds "
+            + amountText(t.kind(), t.capacity()) + ".");
+    }
+
+    /** "64,000 mB" or "512 essentia". */
+    public static String amountText(int kind, long n) {
+        return String.format("%,d", n) + (kind == BlockTankBarrel.FLUID ? " mB" : " essentia");
+    }
+
+    /** Sneak + right-click with a wrench: the barrel comes off as an item holding what it held, in its skin. */
+    static void pickUp(EntityPlayer p, TileTankBarrel t, ItemStack wrench) {
+        if (!BarrelClicks.may(p, t.getWorldObj(), t.xCoord, t.yCoord, t.zCoord)) {
+            BarrelClicks.tell(p, EnumChatFormatting.RED, "You can't change this barrel: it's protected.");
+            return;
+        }
+        World w = t.getWorldObj();
+        int x = t.xCoord, y = t.yCoord, z = t.zCoord;
+        Block b = w.getBlock(x, y, z);
+        ItemStack item = toItem(t);
+        t.pickedUp = true;
+        w.playAuxSFX(2001, x, y, z, Block.getIdFromBlock(b) + (t.tier << 12));
+        w.setBlockToAir(x, y, z);
+        LootSpawners.give(p, item);
+        LootSpawners.wrenchUsed(wrench, p, x, y, z);
+    }
+
+    /** The barrel as an item, holding what it held and in its skin; the tile is emptied. */
+    static ItemStack toItem(TileTankBarrel t) {
+        Block b = t.getWorldObj() == null ? null : t.getWorldObj()
+            .getBlock(t.xCoord, t.yCoord, t.zCoord);
+        if (!(b instanceof BlockTankBarrel)) b = t.kind() == BlockTankBarrel.FLUID ? com.valier.tweaks.ModBlocks.fluidBarrel
+            : com.valier.tweaks.ModBlocks.essentiaBarrel;
+        ItemStack s = new ItemStack(b, 1, t.tier);
+        if (!t.storeEmpty()) {
+            NBTTagCompound root = new NBTTagCompound();
+            root.setTag(ITEM_TAG, t.writeStore(new NBTTagCompound()));
+            s.setTagCompound(root);
+        }
+        BarrelSkin.set(s, t.skin);
+        t.amount = 0;
+        t.locked = false;
+        t.forgetKind();
+        return s;
+    }
+}

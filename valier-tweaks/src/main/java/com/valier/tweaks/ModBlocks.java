@@ -16,6 +16,8 @@ public final class ModBlocks {
     public static com.valier.tweaks.storage.BlockBarrel barrel;
     public static com.valier.tweaks.storage.ItemBarrelUpgrade barrelUpgrade;
     public static com.valier.tweaks.storage.BlockBarrelController barrelController;
+    /** 2.14.0; the essentia barrel only with Thaumcraft (else null). */
+    public static com.valier.tweaks.storage.BlockTankBarrel fluidBarrel, essentiaBarrel;
     public static com.valier.tweaks.storage.ItemSatchel satchel, flask;
     public static com.valier.tweaks.storage.ItemSatchelUpgrade satchelUpgrade;
     public static com.valier.tweaks.storage.BlockSatchelDock satchelDock;
@@ -76,6 +78,16 @@ public final class ModBlocks {
         barrelController.setCreativeTab(tab);
         GameRegistry.registerBlock(barrelController, com.valier.tweaks.storage.ItemBlockBarrelController.class, "barrel_controller");
         GameRegistry.registerTileEntity(com.valier.tweaks.storage.TileBarrelController.class, ValierTweaks.MODID + ".BarrelController");
+        fluidBarrel = new com.valier.tweaks.storage.BlockTankBarrel(com.valier.tweaks.storage.BlockTankBarrel.FLUID); // 2.14.0
+        fluidBarrel.setCreativeTab(tab);
+        GameRegistry.registerBlock(fluidBarrel, com.valier.tweaks.storage.ItemBlockTankBarrel.class, "fluid_barrel");
+        GameRegistry.registerTileEntity(com.valier.tweaks.storage.TileFluidBarrel.class, ValierTweaks.MODID + ".FluidBarrel");
+        if (cpw.mods.fml.common.Loader.isModLoaded("Thaumcraft")) {
+            essentiaBarrel = new com.valier.tweaks.storage.BlockTankBarrel(com.valier.tweaks.storage.BlockTankBarrel.ESSENTIA);
+            essentiaBarrel.setCreativeTab(tab);
+            GameRegistry.registerBlock(essentiaBarrel, com.valier.tweaks.storage.ItemBlockTankBarrel.class, "essentia_barrel");
+            GameRegistry.registerTileEntity(com.valier.tweaks.storage.TileEssentiaBarrel.class, ValierTweaks.MODID + ".EssentiaBarrel");
+        }
         barrelUpgrade = new com.valier.tweaks.storage.ItemBarrelUpgrade();
         barrelUpgrade.setCreativeTab(tab);
         GameRegistry.registerItem(barrelUpgrade, "barrel_upgrade");

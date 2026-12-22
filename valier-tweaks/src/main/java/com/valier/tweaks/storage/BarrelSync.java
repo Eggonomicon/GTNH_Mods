@@ -23,6 +23,11 @@ public final class BarrelSync {
     private static final List<TileBarrel> LOADED = new ArrayList<>();
     /** Barrels placed while Forge could still undo it, with what their item held (see ItemBlockBarrel). */
     private static final List<Object[]> PLACED = new ArrayList<>();
+    /** 2.14.0: fluid and essentia barrels whose face and comparators wait for the next 10th tick. */
+    private static final Set<TileTankBarrel> TANK_DIRTY = Collections.newSetFromMap(new IdentityHashMap<>());
+    private static final List<TileTankBarrel> TANK_LOADED = new ArrayList<>();
+    /** 2.14.0: essentia barrels with a Thaumcraft tube or alembic beside them: they draw from it every 5 ticks. */
+    private static final Set<TileTankBarrel> PULLERS = Collections.newSetFromMap(new IdentityHashMap<>());
     private static int tick;
     /** How long the last tick's work took (the barrel perf test reads it). */
     static long lastTickNanos;
@@ -33,6 +38,28 @@ public final class BarrelSync {
 
     static void loaded(TileBarrel t) {
         LOADED.add(t);
+    }
+
+    static void tankChanged(TileTankBarrel t) {
+        TANK_DIRTY.add(t);
+    }
+
+    static void tankLoaded(TileTankBarrel t) {
+        TANK_LOADED.add(t);
+    }
+
+    static void tankGone(TileTankBarrel t) {
+        PULLERS.remove(t);
+    }
+
+    static void essentiaPulls(TileTankBarrel t, boolean on) {
+        if (on && !t.isInvalid()) PULLERS.add(t);
+        else PULLERS.remove(t);
+    }
+
+    /** How many essentia barrels draw from blocks beside them now (the self-test reads it). */
+    static int pullers() {
+        return PULLERS.size();
     }
 
     static void placed(TileBarrel t, net.minecraft.nbt.NBTTagCompound item, net.minecraft.entity.player.EntityPlayer by) {
@@ -77,13 +104,35 @@ public final class BarrelSync {
             }
         }
         TileBarrelController.refreshWatched();
-        if (++tick % 10 != 0 || DIRTY.isEmpty()) return;
+        tanks();
+        if (tick % 10 != 0 || DIRTY.isEmpty()) return;
         BarrelStore[] now = DIRTY.toArray(new BarrelStore[0]);
         DIRTY.clear();
         for (BarrelStore s : now) {
             s.dirty = false;
             for (TileBarrel t : s.viewers.toArray(new TileBarrel[0])) t.storeShown();
             for (BarrelStore.Watcher w : s.watchers.toArray(new BarrelStore.Watcher[0])) w.storeChanged();
+        }
+    }
+
+    /** 2.14.0: fluid and essentia barrels: those just loaded look round, pullers draw, changed ones are shown. */
+    private static void tanks() {
+        ++tick;
+        if (!TANK_LOADED.isEmpty()) {
+            TileTankBarrel[] now = TANK_LOADED.toArray(new TileTankBarrel[0]);
+            TANK_LOADED.clear();
+            for (TileTankBarrel t : now) if (!t.isInvalid() && t.getWorldObj() != null) t.loaded();
+        }
+        if (tick % 5 == 0 && !PULLERS.isEmpty()) {
+            for (TileTankBarrel t : PULLERS.toArray(new TileTankBarrel[0])) {
+                if (t.isInvalid()) PULLERS.remove(t);
+                else t.pullTick();
+            }
+        }
+        if (tick % 10 == 0 && !TANK_DIRTY.isEmpty()) {
+            TileTankBarrel[] now = TANK_DIRTY.toArray(new TileTankBarrel[0]);
+            TANK_DIRTY.clear();
+            for (TileTankBarrel t : now) t.sync();
         }
     }
 
@@ -95,5 +144,8 @@ public final class BarrelSync {
         DIRTY.clear();
         LOADED.clear();
         PLACED.clear();
+        TANK_DIRTY.clear();
+        TANK_LOADED.clear();
+        PULLERS.clear();
     }
 }

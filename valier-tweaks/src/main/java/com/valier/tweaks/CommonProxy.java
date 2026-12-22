@@ -41,6 +41,11 @@ public class CommonProxy {
         return null;
     }
 
+    /** 2.14.0: a fluid or essentia barrel's menu screen (players' computers only). */
+    public Object tankBarrelGui(com.valier.tweaks.storage.TankBarrelMenu container) {
+        return null;
+    }
+
     /** A Barrel Controller's menu screen (players' computers only). */
     public Object barrelControllerGui(com.valier.tweaks.storage.BarrelControllerMenu container) {
         return null;

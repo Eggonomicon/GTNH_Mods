@@ -67,5 +67,6 @@ public class ItemBarrelUpgrade extends Item {
         list.add(EnumChatFormatting.GRAY + "Right-click " + BarrelClicks.an(BarrelTier.NAMES[t - 1]) + " barrel with it:");
         list.add(EnumChatFormatting.GRAY + "it becomes " + BarrelClicks.an(BarrelTier.NAMES[t]) + " barrel, " + String.format("%,d",
             BarrelTier.stacks(t)) + " stacks.");
+        list.add(EnumChatFormatting.DARK_GRAY + "Fluid and essentia barrels take it too."); // 2.14.0
     }
 }
