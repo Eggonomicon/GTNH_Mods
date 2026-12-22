@@ -53,6 +53,7 @@ public class ClientProxy extends CommonProxy {
         else if (DevBosses.ENABLED) DevBosses.register(); // 2.10.0: -PvalierDevClient=bosses (Galacticraft)
         else if (DevTanks.ENABLED) DevTanks.register(); // 2.14.0: -PvalierDevClient=tanks (fluid barrels)
         else if (DevControllers.ENABLED) DevControllers.register(); // 2.15.0: -PvalierDevClient=tankcontroller
+        else if (DevConduits.ENABLED) DevConduits.register(); // 2.16.0: -PvalierDevClient=conduits
         if (cpw.mods.fml.common.Loader.isModLoaded("NotEnoughItems")) NeiPipes.register(); // drag items into pipe filters
     }
 

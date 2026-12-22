@@ -40,7 +40,7 @@ public final class EssentiaMover {
 
     /** A block an Essentia Tube works with, seen from {@code from} (its side facing the tube). */
     public static boolean isTarget(TileEntity te, ForgeDirection from) {
-        if (!TC || te == null || te.isInvalid() || te instanceof TilePipe) return false;
+        if (!TC || te == null || te.isInvalid() || TilePipe.isPipe(te)) return false;
         try {
             return Tank.of(te, from) != null;
         } catch (Throwable e) {
@@ -69,7 +69,7 @@ public final class EssentiaMover {
         }
 
         static Tank of(TileEntity te, ForgeDirection side) {
-            if (te == null || te.isInvalid() || te instanceof TilePipe) return null;
+            if (te == null || te.isInvalid() || TilePipe.isPipe(te)) return null;
             if (te instanceof thaumcraft.common.tiles.TileInfusionMatrix) return null; // it pulls by itself
             if (te instanceof thaumcraft.common.tiles.TileJarFillable) return new Tank(JAR, te, side, null);
             if (te instanceof IEssentiaTransport && ((IEssentiaTransport) te).isConnectable(side)) return new Tank(TRANSPORT, te, side, null);
@@ -515,7 +515,7 @@ public final class EssentiaMover {
 
     /** The face of the tube's network on that side of that tube, or null. */
     static PipeNetwork.Face faceAt(TilePipe p, int side) {
-        PipeNetwork net = PipeNetworks.networkAt(p.getWorldObj(), p.xCoord, p.yCoord, p.zCoord);
+        PipeNetwork net = PipeNetworks.networkAt(p.getWorldObj(), p.xCoord, p.yCoord, p.zCoord, PipeKind.ESSENTIA);
         if (net == null || net.tooBig) return null;
         for (PipeNetwork.Face f : net.all) if (f.pipe == p && f.side == side && !f.dead) return f;
         return null;
@@ -566,7 +566,7 @@ public final class EssentiaMover {
 
     /** Every Provide face of the tube's network, any tag (what the infusion matrix sees through a tube). */
     static List<PipeNetwork.Face> allProviders(TilePipe p) {
-        PipeNetwork net = PipeNetworks.networkAt(p.getWorldObj(), p.xCoord, p.yCoord, p.zCoord);
+        PipeNetwork net = PipeNetworks.networkAt(p.getWorldObj(), p.xCoord, p.yCoord, p.zCoord, PipeKind.ESSENTIA);
         if (net == null || net.tooBig) return java.util.Collections.emptyList();
         List<PipeNetwork.Face> out = new ArrayList<>();
         for (PipeNetwork.Face f : net.provides) if (!f.dead) out.add(f);
@@ -615,7 +615,7 @@ public final class EssentiaMover {
         int x = p.xCoord + d.offsetX, y = p.yCoord + d.offsetY, z = p.zCoord + d.offsetZ;
         if (y < 0 || y >= w.getHeight() || !w.blockExists(x, y, z)) return null;
         TileEntity te = w.getTileEntity(x, y, z);
-        if (!(te instanceof IEssentiaTransport) || te instanceof TilePipe) return null;
+        if (!(te instanceof IEssentiaTransport) || TilePipe.isPipe(te)) return null;
         try {
             return ((IEssentiaTransport) te).getSuctionType(d.getOpposite());
         } catch (Throwable e) {

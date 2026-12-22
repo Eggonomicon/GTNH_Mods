@@ -6,6 +6,34 @@ Gameplay additions for the Valier server. **Since 2.0.0 it is needed on the serv
 The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar
 (the same jar, named `valiertweaks.jar`; keep only one Valier Tweaks jar in `mods`).
 
+## 2.16.0: Valier Conduits and the Universal Pipe (every player needs 2.16.0: a new block)
+
+- **Valier Conduit**: one pipe with three **lanes**: items, fluids (gases too: GregTech's gases are fluids) and
+  essentia. Each lane is a whole Valier pipe of its kind: it touches the blocks of its kind (inventories, tanks, jars
+  and other essentia blocks), joins Valier pipes and tubes of its kind and the same lane of other conduits, and has its
+  own faces: modes, redstone, priority, spread, amount, interval and Allow/Deny/Void lists. So one face on a GregTech
+  machine can push items in, push water in and pull steam out at once. Speeds and recipes' tiers are the pipes'
+  (Basic, Advanced, Elite, Superior, Ultimate).
+  - **Its menu** is a pipe face's menu with three tabs on top, one per lane (grey: that lane touches nothing there).
+    A tag typed on a face goes on every lane touching that block (one tag per face). Sneak-right-click an arm with an
+    empty hand: every lane there takes the next mode. The plate where it touches a block shows three stripes, one per
+    lane, in its mode's colour.
+  - **To other mods** it is what the pipes of each kind are: GregTech item pipes deliver into its items lane (placing a
+    conduit connects the GT item pipes beside it), GregTech fluid pipes fill and drain through its fluids lane, TC tubes
+    and jars draw from its essentia lane's Provide faces, and the infusion matrix draws essentia through it as from a
+    warded jar (from the jars, alembics and barrels on its network).
+  - **Cost**: what three pipes cost. It never ticks; idle lanes cost nothing; the lanes run on the pipes' one timer
+    queue and time budget.
+- **Universal Pipe**: the conduit's Wireless tier. Its tagged faces link, lane by lane, to your team's Universal Pipes
+  and Wireless pipes and tubes with the same tag, anywhere (other dimensions too with `pipeWirelessCrossDimension`), no
+  pipe between. Two Universal Pipes tagged "Base" carry items, fluids and essentia between two machines. MV, as
+  Wireless pipes.
+- **Recipes** (shapeless): an item pipe, a fluid pipe and an Essentia Tube of one tier make one conduit of that tier;
+  three Wireless ones make a Universal Pipe. Also a Universal Pipe from an Elite conduit, an ender pearl, an MV emitter
+  and an MV sensor (as Wireless pipes are made). Without Thaumcraft, no tube.
+- Self-tests `conduits` and `conduitperf`. Test fix: `pdimterrain` allows RWG2 river columns near the arrival (it failed
+  whenever a river came within about 40 blocks, by the seed's luck) and still asks for 90% Jungle Canyon of the rest.
+
 ## 2.15.0: Valier Fluid Controller and Essentia Controller (every player needs 2.15.0: two new blocks)
 
 What the Valier Barrel Controller is for item barrels, for fluid and essentia barrels.

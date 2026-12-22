@@ -306,7 +306,7 @@ final class FluidMover {
     static IFluidHandler tank(World w, int x, int y, int z) {
         if (y < 0 || y >= w.getHeight() || !w.blockExists(x, y, z)) return null;
         TileEntity te = w.getTileEntity(x, y, z);
-        return te instanceof IFluidHandler && !te.isInvalid() && !(te instanceof TilePipe) ? (IFluidHandler) te : null;
+        return te instanceof IFluidHandler && !te.isInvalid() && !TilePipe.isPipe(te) ? (IFluidHandler) te : null;
     }
 
     /** Copies of what the tank holds, as it says, from that side. */

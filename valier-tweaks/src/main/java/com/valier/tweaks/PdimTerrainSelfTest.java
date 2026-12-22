@@ -163,7 +163,7 @@ public final class PdimTerrainSelfTest {
         // they're decorated).
         for (int i = (tx >> 4) - 3; i <= (tx >> 4) + 3; i++) for (int k = (tz >> 4) - 3; k <= (tz >> 4) + 3; k++) d.theChunkProviderServer.loadChunk(i, k);
         BiomeGenBase canyon = PdimTerrain.biomeOf(DimensionConfig.getForDimension(dim, false));
-        int min = 256, max = 0, columns = 0, water = 0, canyonCols = 0, trees = 0;
+        int min = 256, max = 0, columns = 0, water = 0, canyonCols = 0, riverCols = 0, trees = 0;
         java.util.Set<String> others = new java.util.TreeSet<>();
         for (int bx = tx - 32; bx < tx + 32; bx += 4) for (int bz = tz - 32; bz < tz + 32; bz += 4) {
             int top = d.getTopSolidOrLiquidBlock(bx, bz);
@@ -174,6 +174,7 @@ public final class PdimTerrainSelfTest {
             if (d.getBlock(bx, top, bz).getMaterial().isLiquid()) water++;
             BiomeGenBase b = d.getChunkFromBlockCoords(bx, bz).getBiomeGenForWorldCoords(bx & 15, bz & 15, d.getWorldChunkManager());
             if (b == canyon) canyonCols++;
+            else if (river(b)) riverCols++; // 2.16.0: an RWG2 river near the arrival ("Temperate River") is allowed
             else others.add(b == null ? "null" : b.biomeName);
             int over = d.getHeightValue(bx, bz);
             for (int k = top; k < over; k++) if (d.getBlock(bx, k, bz).getMaterial() == Material.wood || d.getBlock(bx, k, bz).getMaterial() == Material.leaves) {
@@ -181,7 +182,9 @@ public final class PdimTerrainSelfTest {
                 break;
             }
         }
-        check(columns > 200 && canyonCols * 10 >= columns * 9, "the land around is Jungle Canyon (" + canyonCols + " of " + columns + " columns; others: " + others + ")");
+        int rest = columns - riverCols;
+        check(columns > 200 && rest > 0 && canyonCols * 10 >= rest * 9, "the land around is Jungle Canyon (" + canyonCols + " of "
+            + rest + " columns that aren't river, " + riverCols + " river; others: " + others + ")");
         check(max - min >= 10, "the ground is far from flat: heights " + min + " to " + max);
         check(trees > 0, "there are trees (" + trees + " of " + columns + " columns)");
         check(water * 2 < columns, "it isn't mostly water (" + water + " of " + columns + " columns)");
@@ -285,5 +288,15 @@ public final class PdimTerrainSelfTest {
                 said.add(message.getUnformattedText());
             }
         };
+    }
+
+    /**
+     * 2.16.0: a river biome (RWG2 carves rivers through any land and names their columns "... River", e.g. "Temperate
+     * River"; vanilla's river and frozen river too). The column-biome check allows them: before, a river within about 40
+     * blocks of the arrival failed it, by the seed's luck.
+     */
+    static boolean river(BiomeGenBase b) {
+        return b != null && (b == BiomeGenBase.river || b == BiomeGenBase.frozenRiver
+            || b.biomeName != null && b.biomeName.endsWith("River"));
     }
 }

@@ -26,6 +26,8 @@ public class PipeActionMessage implements IMessage {
      * button), so it lands on the page the player sees; and turning the page ({@code a} the page, from 0).
      */
     public static final int GHOST = 20, PAGE = 21;
+    /** 2.16.0: a conduit's menu shows another lane ({@code a} the lane: 0 items, 1 fluids, 2 essentia). */
+    public static final int LANE = 22;
 
     /** Work handed from netty's thread to the server thread ({@link PipeNetworks} runs it each server tick). */
     public static final ConcurrentLinkedQueue<Runnable> TASKS = new ConcurrentLinkedQueue<>();

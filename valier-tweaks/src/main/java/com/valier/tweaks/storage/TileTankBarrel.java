@@ -27,7 +27,7 @@ public abstract class TileTankBarrel extends TileEntity {
     /** Locked: it keeps its fluid or aspect when empty. Void: full, it still takes its fluid or aspect and destroys it. */
     boolean locked, voidOverflow;
     /** Set when a wrench took it, so breaking it drops nothing more. */
-    boolean pickedUp;
+    public boolean pickedUp; // public: 2.16.0 conduit tests clear barrels without drops
     private int lastComparator = -1;
     private boolean syncQueued;
 

@@ -71,8 +71,27 @@ public final class PipeInfo {
     /** What WAILA shows for the pipe at x y z (server thread), or null if there's no pipe. */
     public static NBTTagCompound snapshot(World w, int x, int y, int z) {
         TileEntity te = w.getTileEntity(x, y, z);
+        if (te instanceof TileConduit) { // 2.16.0: each lane with a face or a network, as a pipe of its own
+            NBTTagCompound t = new NBTTagCompound();
+            t.setByte("Tier", (byte) ((TileConduit) te).tier());
+            NBTTagList lanes = new NBTTagList();
+            for (TilePipe l : ((TileConduit) te).lanes()) {
+                NBTTagCompound c = snapshot(w, l);
+                if (c.getTagList("Faces", 10)
+                    .tagCount() == 0 && !c.hasKey("Net", 10)) continue;
+                c.setString("Lane", TileConduit.LANE_WORDS[l.kind()
+                    .ordinal()]);
+                lanes.appendTag(c);
+            }
+            t.setTag("Lanes", lanes);
+            return t;
+        }
         if (!(te instanceof TilePipe)) return null;
-        TilePipe p = (TilePipe) te;
+        return snapshot(w, (TilePipe) te);
+    }
+
+    static NBTTagCompound snapshot(World w, TilePipe p) {
+        int x = p.xCoord, y = p.yCoord, z = p.zCoord;
         long tick = w.getTotalWorldTime();
         NBTTagCompound t = new NBTTagCompound();
         t.setByte("Tier", (byte) p.tier());
@@ -105,7 +124,7 @@ public final class PipeInfo {
             faces.appendTag(c);
         }
         t.setTag("Faces", faces);
-        PipeNetwork net = PipeNetworks.networkAt(w, x, y, z);
+        PipeNetwork net = PipeNetworks.networkAt(w, x, y, z, p.kind());
         if (net != null) {
             NBTTagCompound n = new NBTTagCompound();
             n.setInteger("Pipes", net.pipes.size());

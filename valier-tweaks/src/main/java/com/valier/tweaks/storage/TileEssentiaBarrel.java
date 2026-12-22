@@ -274,7 +274,7 @@ public class TileEssentiaBarrel extends TileTankBarrel
             int x = xCoord + d.offsetX, y = yCoord + d.offsetY, z = zCoord + d.offsetZ;
             if (y < 0 || y >= worldObj.getHeight() || !worldObj.blockExists(x, y, z)) continue; // never load a chunk
             TileEntity te = worldObj.getTileEntity(x, y, z);
-            if (te instanceof IEssentiaTransport && !(te instanceof TilePipe) && !(te instanceof TileEssentiaBarrel)
+            if (te instanceof IEssentiaTransport && !TilePipe.isPipe(te) && !(te instanceof TileEssentiaBarrel)
                 && !(te instanceof TileTankController)) {
                 any = true;
                 break;
@@ -296,7 +296,7 @@ public class TileEssentiaBarrel extends TileTankBarrel
             int x = xCoord + d.offsetX, y = yCoord + d.offsetY, z = zCoord + d.offsetZ;
             if (y < 0 || y >= worldObj.getHeight() || !worldObj.blockExists(x, y, z)) continue;
             TileEntity te = worldObj.getTileEntity(x, y, z);
-            if (!(te instanceof IEssentiaTransport) || te instanceof TilePipe || te instanceof TileEssentiaBarrel
+            if (!(te instanceof IEssentiaTransport) || TilePipe.isPipe(te) || te instanceof TileEssentiaBarrel
                 || te instanceof TileTankController) continue;
             IEssentiaTransport ic = (IEssentiaTransport) te;
             ForgeDirection o = d.getOpposite();

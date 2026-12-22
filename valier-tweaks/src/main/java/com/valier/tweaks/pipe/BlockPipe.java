@@ -132,8 +132,7 @@ public class BlockPipe extends BlockContainer {
         }
         p.updateConnections();
         for (ForgeDirection d : ForgeDirection.VALID_DIRECTIONS) {
-            TileEntity n = world.getTileEntity(x + d.offsetX, y + d.offsetY, z + d.offsetZ);
-            if (n instanceof TilePipe) ((TilePipe) n).updateConnections();
+            TilePipe.refresh(world.getTileEntity(x + d.offsetX, y + d.offsetY, z + d.offsetZ)); // 2.16.0: conduits too
         }
         // 2.4.3: GT6-style GregTech item pipes don't connect to a block placed beside them: connect those facing it.
         if (placer instanceof EntityPlayer) GtPipes.connect(p, (EntityPlayer) placer);
@@ -233,7 +232,7 @@ public class BlockPipe extends BlockContainer {
 
     static int conn(IBlockAccess world, int x, int y, int z) {
         TileEntity te = world.getTileEntity(x, y, z);
-        return te instanceof TilePipe ? ((TilePipe) te).conn : 0;
+        return te instanceof TilePipe ? ((TilePipe) te).conn : te instanceof TileConduit ? ((TileConduit) te).conn() : 0;
     }
 
     @Override

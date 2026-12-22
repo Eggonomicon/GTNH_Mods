@@ -25,12 +25,13 @@ public final class PipeWaila implements IWailaDataProvider {
     /** Called by WAILA (IMC {@code register}), on the server and on clients; only the server's is ever asked. */
     public static void callbackRegister(IWailaRegistrar registrar) {
         registrar.registerNBTProvider(new PipeWaila(), TilePipe.class);
+        registrar.registerNBTProvider(new PipeWaila(), TileConduit.class); // 2.16.0
     }
 
     @Override
     public NBTTagCompound getNBTData(EntityPlayerMP player, TileEntity te, NBTTagCompound tag, World world, int x, int y,
         int z) {
-        if (tag == null || world == null || world.isRemote || !(te instanceof TilePipe)) return tag;
+        if (tag == null || world == null || world.isRemote || !TilePipe.isPipe(te)) return tag;
         NBTTagCompound info = PipeInfo.wanted(world.provider.dimensionId, x, y, z);
         if (info != null) tag.setTag(TAG, info);
         return tag;

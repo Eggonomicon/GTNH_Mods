@@ -49,7 +49,7 @@ public class ItemPipeConfigurator extends Item {
         float hy, float hz) {
         if (!world.isRemote) return false;
         TileEntity te = world.getTileEntity(x, y, z);
-        return te instanceof TilePipe || te instanceof com.valier.tweaks.grid.TileGrid;
+        return TilePipe.isPipe(te) || te instanceof com.valier.tweaks.grid.TileGrid;
     }
 
     @Override
@@ -61,10 +61,10 @@ public class ItemPipeConfigurator extends Item {
             com.valier.tweaks.grid.GridConfigure.use(stack, player, (com.valier.tweaks.grid.TileGrid) te, player.isSneaking());
             return true;
         }
-        if (!(te instanceof TilePipe)) return false;
+        if (!TilePipe.isPipe(te)) return false;
         if (world.isRemote) return false; // the server decides; returning true here would keep the click from it
-        TilePipe p = (TilePipe) te;
         int arm = BlockPipe.armLookedAt(world, x, y, z, player);
+        TilePipe p = te instanceof TileConduit ? conduitLane((TileConduit) te, arm, stack, player.isSneaking()) : (TilePipe) te;
         int face = arm >= 0 && arm <= 5 ? arm : arm == 6 && p.creative() ? TilePipe.SOURCE : -1;
         FaceConfig cfg = face < 0 ? null : p.face(face);
         if (cfg == null) {
@@ -74,6 +74,16 @@ public class ItemPipeConfigurator extends Item {
         }
         use(stack, player, p, face, player.isSneaking());
         return true;
+    }
+
+    /**
+     * 2.16.0: the conduit lane a click with the configurator means: copying, the first lane touching a block on that side;
+     * pasting, the lane of the kind copied (so item settings land on the items lane).
+     */
+    static TilePipe conduitLane(TileConduit c, int arm, ItemStack stack, boolean copy) {
+        NBTTagCompound t = stack.stackTagCompound == null ? null : stack.stackTagCompound.getCompoundTag(TAG);
+        if (!copy && t != null) for (TilePipe l : c.lanes()) if (l.kind().word.equals(t.getString("Kind"))) return l;
+        return c.laneOn(arm);
     }
 
     /** Copies (sneaking) or pastes one face's settings; face 6: a creative pipe's source. Also for the self-test. */

@@ -274,6 +274,35 @@ public class TilePipe extends TileEntity
         return owner;
     }
 
+    // ---- 2.16.0: Valier Conduits -------------------------------------------------------------------------------------
+
+    /** The tile entity in the world: the pipe itself, or the conduit a lane belongs to. */
+    public TileEntity host() {
+        return this;
+    }
+
+    /** The conduit this is a lane of, or null for a pipe. */
+    public TileConduit conduit() {
+        return null;
+    }
+
+    /** Whether te is a Valier pipe or conduit (never a block a pipe works with). */
+    public static boolean isPipe(TileEntity te) {
+        return te instanceof TilePipe || te instanceof TileConduit;
+    }
+
+    /** The pipe of that kind at te: a pipe of that kind, or that lane of a conduit; else null. */
+    public static TilePipe of(TileEntity te, PipeKind kind) {
+        if (te instanceof TilePipe) return ((TilePipe) te).kind() == kind ? (TilePipe) te : null;
+        return te instanceof TileConduit ? ((TileConduit) te).lane(kind) : null;
+    }
+
+    /** A pipe or conduit at te works out its joins again (server). */
+    public static void refresh(TileEntity te) {
+        if (te instanceof TilePipe) ((TilePipe) te).updateConnections();
+        else if (te instanceof TileConduit) ((TileConduit) te).updateConnections();
+    }
+
     public String ownerName() {
         return ownerName;
     }
@@ -290,9 +319,9 @@ public class TilePipe extends TileEntity
             int x = xCoord + d.offsetX, y = yCoord + d.offsetY, z = zCoord + d.offsetZ;
             if (y < 0 || y >= worldObj.getHeight() || !worldObj.blockExists(x, y, z)) continue; // never load a chunk
             TileEntity te = worldObj.getTileEntity(x, y, z);
-            if (te instanceof TilePipe) {
-                TilePipe p = (TilePipe) te;
-                if (p.kind() == kind() && (p.blocked >> d.getOpposite()
+            if (isPipe(te)) { // 2.16.0: a pipe of its kind, or a conduit's lane of its kind
+                TilePipe p = of(te, kind());
+                if (p != null && (p.blocked >> d.getOpposite()
                     .ordinal() & 1) == 0) c |= 1 << s;
             } else if (isTarget(kind(), te, d.getOpposite()) && TeamScope.mayUse(owner, worldObj, x, z)) c |= 1 << (6 + s);
         }
@@ -309,7 +338,7 @@ public class TilePipe extends TileEntity
 
     /** A block a pipe of this kind works with: an inventory with slots (items), a tank (fluids); never another pipe. */
     public static boolean isTarget(PipeKind kind, TileEntity te, ForgeDirection from) {
-        if (te == null || te.isInvalid() || te instanceof TilePipe) return false;
+        if (te == null || te.isInvalid() || isPipe(te)) return false;
         if (kind == PipeKind.ITEM) return te instanceof IInventory && ((IInventory) te).getSizeInventory() > 0;
         if (kind == PipeKind.ESSENTIA) return EssentiaMover.isTarget(te, from); // 2.8.0
         if (!(te instanceof IFluidHandler)) return false;
@@ -326,8 +355,7 @@ public class TilePipe extends TileEntity
         blocked ^= 1 << side;
         updateConnections();
         ForgeDirection d = ForgeDirection.getOrientation(side);
-        TileEntity te = worldObj.getTileEntity(xCoord + d.offsetX, yCoord + d.offsetY, zCoord + d.offsetZ);
-        if (te instanceof TilePipe) ((TilePipe) te).updateConnections();
+        refresh(worldObj.getTileEntity(xCoord + d.offsetX, yCoord + d.offsetY, zCoord + d.offsetZ));
         markDirty();
     }
 
@@ -391,6 +419,11 @@ public class TilePipe extends TileEntity
     @Override
     public void writeToNBT(NBTTagCompound nbt) {
         super.writeToNBT(nbt);
+        writePipe(nbt);
+    }
+
+    /** Its own settings (2.16.0: apart from TileEntity's, so a conduit's lanes save the same way). */
+    void writePipe(NBTTagCompound nbt) {
         nbt.setByte("Blocked", (byte) blocked);
         nbt.setShort("Conn", (short) conn);
         NBTTagList list = new NBTTagList();
@@ -412,6 +445,10 @@ public class TilePipe extends TileEntity
     @Override
     public void readFromNBT(NBTTagCompound nbt) {
         super.readFromNBT(nbt);
+        readPipe(nbt);
+    }
+
+    void readPipe(NBTTagCompound nbt) {
         blocked = nbt.getByte("Blocked") & 63;
         conn = nbt.getShort("Conn") & 0xFFF;
         for (int s = 0; s < 6; s++) faces[s] = null;

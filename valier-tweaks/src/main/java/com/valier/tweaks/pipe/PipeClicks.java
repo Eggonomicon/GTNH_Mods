@@ -49,7 +49,23 @@ public final class PipeClicks {
             FaceConfig f = p.face(side);
             f.mode = f.mode.next(1);
             p.faceChanged();
-            tell(player, EnumChatFormatting.GRAY, "This face: " + f.mode.words + ". " + f.mode.explain);
+            String lanes = "";
+            if (p.conduit() != null) { // 2.16.0: every lane touching a block on that side takes the same mode
+                StringBuilder w = new StringBuilder();
+                for (TilePipe l : p.conduit()
+                    .lanes()) {
+                    if (!l.blockOn(side)) continue;
+                    if (l != p) {
+                        l.face(side).mode = f.mode;
+                        l.faceChanged();
+                    }
+                    w.append(w.length() == 0 ? "" : ", ")
+                        .append(TileConduit.LANE_WORDS[l.kind()
+                            .ordinal()].toLowerCase());
+                }
+                lanes = " (" + w + ")";
+            }
+            tell(player, EnumChatFormatting.GRAY, "This face" + lanes + ": " + f.mode.words + ". " + f.mode.explain);
             return true;
         }
         if (player.isSneaking()) return false; // placing a block against the pipe, and the like
@@ -62,8 +78,10 @@ public final class PipeClicks {
     static void toggle(TilePipe p, int side, EntityPlayer player, ItemStack wrench) {
         if (!may(p, player)) return;
         p.toggleSide(side);
-        boolean shut = (p.blocked >> side & 1) != 0;
-        tell(player, EnumChatFormatting.GRAY, "Pipe side " + words(side) + (shut ? " shut." : " open again."));
+        boolean shut = p.conduit() != null ? p.conduit()
+            .shut(side) : (p.blocked >> side & 1) != 0;
+        tell(player, EnumChatFormatting.GRAY, (p.conduit() != null ? "Conduit" : "Pipe") + " side " + words(side)
+            + (shut ? " shut." : " open again."));
         LootSpawners.wrenchUsed(wrench, player, p.xCoord, p.yCoord, p.zCoord);
     }
 
@@ -75,7 +93,9 @@ public final class PipeClicks {
         Block block = w.getBlock(x, y, z);
         int tier = p.tier();
         int held = 0;
-        for (FaceConfig f : p.faces) {
+        TilePipe[] all = p.conduit() != null ? p.conduit()
+            .lanes() : new TilePipe[] { p };
+        for (TilePipe l : all) for (FaceConfig f : l.faces) {
             if (f == null) continue;
             for (ItemStack s : f.heldItems) {
                 LootSpawners.give(player, s);
@@ -88,8 +108,8 @@ public final class PipeClicks {
         w.setBlockToAir(x, y, z); // it holds nothing now, so nothing else drops
         LootSpawners.give(player, new ItemStack(block, 1, tier));
         LootSpawners.wrenchUsed(wrench, player, x, y, z);
-        tell(player, EnumChatFormatting.GRAY, "Picked up the " + PipeTier.NAMES[tier] + " " + p.kind().word + " pipe"
-            + (held > 0 ? ", and what it was holding back." : "."));
+        tell(player, EnumChatFormatting.GRAY, "Picked up the " + (p.conduit() != null ? BlockConduit.name(tier)
+            : PipeTier.NAMES[tier] + " " + p.kind().word + " pipe") + (held > 0 ? ", and what it was holding back." : "."));
     }
 
     /** Sneak + wrench on a pipe, wherever the wrench's own mod sends the click. */
@@ -102,12 +122,12 @@ public final class PipeClicks {
             World world = event.world;
             if (world.isRemote || player == null || !player.isSneaking()) return;
             TileEntity te = world.getTileEntity(event.x, event.y, event.z);
-            if (!(te instanceof TilePipe)) return;
+            if (!TilePipe.isPipe(te)) return;
             ItemStack held = player.getHeldItem();
             if (!LootSpawners.isWrench(held, player, event.x, event.y, event.z)) return;
             event.setCanceled(true);
-            TilePipe p = (TilePipe) te;
             int arm = BlockPipe.armLookedAt(world, event.x, event.y, event.z, player);
+            TilePipe p = te instanceof TileConduit ? ((TileConduit) te).laneOn(arm) : (TilePipe) te;
             if (arm == 6) pickUp(p, player, held);
             else toggle(p, arm >= 0 && arm <= 5 ? arm : event.face, player, held);
         }
@@ -119,7 +139,7 @@ public final class PipeClicks {
             return false;
         }
         if (LootSpawners.mayChange(player, p.getWorldObj(), p.xCoord, p.yCoord, p.zCoord)) return true;
-        tell(player, EnumChatFormatting.RED, "You can't change this pipe: it's protected.");
+        tell(player, EnumChatFormatting.RED, "You can't change this " + (p.conduit() != null ? "conduit" : "pipe") + ": it's protected.");
         return false;
     }
 

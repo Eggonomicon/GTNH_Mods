@@ -357,7 +357,7 @@ public class TileEssentiaController extends TileTankController
     // ---- drawing from the TC blocks beside it ------------------------------------------------------------------------
 
     private static boolean pullsFrom(TileEntity te) {
-        return te instanceof IEssentiaTransport && !(te instanceof TilePipe) && !(te instanceof TileEssentiaBarrel)
+        return te instanceof IEssentiaTransport && !TilePipe.isPipe(te) && !(te instanceof TileEssentiaBarrel)
             && !(te instanceof TileTankController);
     }
 

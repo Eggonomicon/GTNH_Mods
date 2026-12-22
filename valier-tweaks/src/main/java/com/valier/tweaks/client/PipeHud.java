@@ -39,6 +39,7 @@ public final class PipeHud implements IWailaDataProvider {
     public static void callbackRegister(IWailaRegistrar registrar) {
         registrar.addConfig("Valier", OPTION, "option.valiertweaks.pipes", true);
         registrar.registerBodyProvider(new PipeHud(), com.valier.tweaks.pipe.TilePipe.class);
+        registrar.registerBodyProvider(new PipeHud(), com.valier.tweaks.pipe.TileConduit.class); // 2.16.0
     }
 
     @Override
@@ -54,6 +55,17 @@ public final class PipeHud implements IWailaDataProvider {
 
     /** The lines for what the server sent; part: the arm looked at (0-5), 6 the centre, -1 not known. */
     public static List<String> lines(NBTTagCompound t, int part) {
+        if (t.hasKey("Lanes", 9)) { // 2.16.0: a conduit, lane by lane (on an arm, only the lanes with a face there)
+            List<String> out = new ArrayList<>();
+            NBTTagList lanes = t.getTagList("Lanes", 10);
+            for (int i = 0; i < lanes.tagCount(); i++) {
+                NBTTagCompound l = lanes.getCompoundTagAt(i);
+                if (part >= 0 && part <= 5 && faceOn(l, part) == null) continue;
+                out.add(EnumChatFormatting.AQUA + l.getString("Lane") + ":");
+                for (String s : lines(l, part)) out.add("  " + s);
+            }
+            return out;
+        }
         List<String> out = new ArrayList<>();
         boolean fluid = t.getBoolean("Fluid");
         NBTTagCompound face = part >= 0 && part <= 5 ? faceOn(t, part) : null;

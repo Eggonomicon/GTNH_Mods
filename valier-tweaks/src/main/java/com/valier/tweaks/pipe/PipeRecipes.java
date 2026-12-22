@@ -26,6 +26,10 @@ import gregtech.api.enums.ItemList;
  * Wireless (1): an Elite pipe, an ender pearl, an MV emitter and an MV sensor
  * Creative:     none (creative tab and NEI only)
  * Pipe Configurator: a Basic item pipe, a Basic fluid pipe, redstone and paper (shapeless)
+ * Conduit (2.16.0, 1, shapeless): one item pipe, one fluid pipe and one Essentia Tube of a tier make a conduit of that
+ *               tier, Basic to Ultimate; the same at Wireless makes the Universal Pipe (MV). Also a Universal Pipe from
+ *               an Elite conduit, an ender pearl, an MV emitter and an MV sensor, as Wireless pipes are made.
+ *               Without Thaumcraft: no tube.
  * </pre>
  *
  * With GregTech, each also has a cheaper assembler recipe ({@link ValierRecipes}): Basic from 3 bronze plates, a glass
@@ -77,11 +81,26 @@ public final class PipeRecipes {
             ValierRecipes.assembler(new ItemStack(block, 2, PipeTier.WIRELESS), 10, ValierRecipes.MV,
                 new ItemStack(block, 2, PipeTier.ELITE), new ItemStack(Items.ender_pearl), Gt.emitterMV(), Gt.sensorMV());
         }
+        conduits(gt);
         GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(ModBlocks.pipeConfigurator), new ItemStack(ModBlocks.itemPipe, 1,
             PipeTier.BASIC), new ItemStack(ModBlocks.fluidPipe, 1, PipeTier.BASIC), "dustRedstone", new ItemStack(Items.paper)));
         if (gt) ValierRecipes.assembler(new ItemStack(ModBlocks.pipeConfigurator, 2), 5, ValierRecipes.STEAM,
             new ItemStack(ModBlocks.itemPipe, 1, PipeTier.BASIC), new ItemStack(ModBlocks.fluidPipe, 1, PipeTier.BASIC),
             ValierRecipes.ore("dustRedstone", 1), new ItemStack(Items.paper));
+    }
+
+    /** 2.16.0: Valier Conduits and the Universal Pipe: one pipe of each kind, of the same tier. */
+    static void conduits(boolean gt) {
+        boolean tubes = GameRegistry.findItemStack("Thaumcraft", "blockTube", 1) != null;
+        for (int t : BlockConduit.TIERS) {
+            ItemStack out = new ItemStack(ModBlocks.conduit, 1, t);
+            ItemStack item = new ItemStack(ModBlocks.itemPipe, 1, t), fluid = new ItemStack(ModBlocks.fluidPipe, 1, t);
+            if (tubes) GameRegistry.addRecipe(new ShapelessOreRecipe(out, item, fluid, new ItemStack(ModBlocks.essentiaPipe, 1, t)));
+            else GameRegistry.addRecipe(new ShapelessOreRecipe(out, item, fluid));
+        }
+        GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(ModBlocks.conduit, 1, PipeTier.WIRELESS),
+            new ItemStack(ModBlocks.conduit, 1, PipeTier.ELITE), new ItemStack(Items.ender_pearl), gt ? Gt.emitterMV() : Items.ender_eye,
+            gt ? Gt.sensorMV() : Items.ender_eye));
     }
 
     /** GregTech's parts (only touched with GregTech loaded). */

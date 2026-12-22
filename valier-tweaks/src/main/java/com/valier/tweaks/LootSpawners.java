@@ -1372,8 +1372,10 @@ public final class LootSpawners {
     static boolean accepts(World world, int x, int y, int z, ForgeDirection from) {
         TileEntity te = neighbour(world, x, y, z);
         if (te == null) return false;
-        if (te instanceof com.valier.tweaks.pipe.TilePipe) // a Valier pipe pulling from it takes items (2.0.0)
-            return ((com.valier.tweaks.pipe.TilePipe) te).pullsFrom(from.ordinal());
+        if (com.valier.tweaks.pipe.TilePipe.isPipe(te)) { // a Valier pipe pulling from it takes items (2.0.0; 2.16.0 conduits)
+            com.valier.tweaks.pipe.TilePipe p = com.valier.tweaks.pipe.TilePipe.of(te, com.valier.tweaks.pipe.PipeKind.ITEM);
+            return p != null && p.pullsFrom(from.ordinal());
+        }
         if (te instanceof IInventory) {
             // GregTech cables and the like are inventories with no slots.
             if (te instanceof net.minecraft.inventory.ISidedInventory)
@@ -1415,7 +1417,7 @@ public final class LootSpawners {
         TileEntity te = neighbour(world, x, y, z);
         if (te == null) return stack;
         try {
-            if (te instanceof com.valier.tweaks.pipe.TilePipe) // 2.3.1
+            if (com.valier.tweaks.pipe.TilePipe.isPipe(te)) // 2.3.1; 2.16.0 conduits
                 return com.valier.tweaks.pipe.PipeNetworks.pushInto(world, x, y, z, from.ordinal(), stack);
             if (te instanceof IInventory) {
                 // A double chest as one, like a hopper does, unless that would mean loading the chunk next to it.

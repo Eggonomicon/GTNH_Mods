@@ -12,6 +12,7 @@ public final class ModBlocks {
     public static BlockLootSpawner lootSpawner;
     public static BlockXpCrafter xpCrafter;
     public static com.valier.tweaks.pipe.BlockPipe itemPipe, fluidPipe, essentiaPipe; // essentia: 2.8.0
+    public static com.valier.tweaks.pipe.BlockConduit conduit; // 2.16.0
     public static com.valier.tweaks.pipe.ItemPipeConfigurator pipeConfigurator;
     public static com.valier.tweaks.storage.BlockBarrel barrel;
     public static com.valier.tweaks.storage.ItemBarrelUpgrade barrelUpgrade;
@@ -69,6 +70,10 @@ public final class ModBlocks {
         essentiaPipe.setCreativeTab(tab);
         GameRegistry.registerBlock(essentiaPipe, com.valier.tweaks.pipe.ItemBlockPipe.class, "essentia_pipe");
         GameRegistry.registerTileEntity(com.valier.tweaks.pipe.TilePipe.class, ValierTweaks.MODID + ".Pipe");
+        conduit = new com.valier.tweaks.pipe.BlockConduit(); // 2.16.0: Valier Conduits and the Universal Pipe
+        conduit.setCreativeTab(tab);
+        GameRegistry.registerBlock(conduit, com.valier.tweaks.pipe.ItemBlockConduit.class, "conduit");
+        GameRegistry.registerTileEntity(com.valier.tweaks.pipe.TileConduit.class, ValierTweaks.MODID + ".Conduit");
         pipeConfigurator = new com.valier.tweaks.pipe.ItemPipeConfigurator();
         pipeConfigurator.setCreativeTab(tab);
         GameRegistry.registerItem(pipeConfigurator, "pipe_configurator");

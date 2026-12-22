@@ -23,6 +23,7 @@ import com.valier.tweaks.pipe.FilterList;
 import com.valier.tweaks.pipe.Pages;
 import com.valier.tweaks.pipe.PipeActionMessage;
 import com.valier.tweaks.pipe.PipeTier;
+import com.valier.tweaks.pipe.TileConduit;
 import com.valier.tweaks.pipe.TilePipe;
 
 /**
@@ -356,6 +357,8 @@ public class GuiPipeFace extends ValierScreen {
         List<Integer> out = new ArrayList<>();
         TilePipe p = c.pipe;
         int conn = p.renderState & 0xFFF;
+        if (p.conduit() != null) for (TilePipe l : p.conduit()
+            .lanes()) conn |= l.renderState & 0xFFF; // 2.16.0: every side any lane touches
         for (int s = 0; s < 6; s++) if ((conn >> (6 + s) & 1) != 0) out.add(s);
         if (!out.contains(c.side) && !c.source()) out.add(0, c.side);
         return out;
@@ -375,13 +378,62 @@ public class GuiPipeFace extends ValierScreen {
     }
 
     FaceMode modeOf(int s) {
-        return FaceMode.of(c.pipe.renderState >> (12 + 3 * s) & 7);
+        TilePipe p = c.pipe.conduit() != null && !c.pipe.blockOn(s) ? c.pipe.conduit()
+            .laneOn(s) : c.pipe;
+        return FaceMode.of(p.renderState >> (12 + 3 * s) & 7);
+    }
+
+    // ---- 2.16.0: a conduit's lanes, as tabs down the right ------------------------------------------------------------
+
+    boolean conduit() {
+        return c.pipe.conduit() != null;
+    }
+
+    int laneY(int k) {
+        return guiTop + 6 + 24 * k;
+    }
+
+    int laneAt(int mx, int my) {
+        int x = guiLeft + xSize - 2;
+        if (!conduit() || mx < x || mx >= x + 24) return -1;
+        for (int k = 0; k < TileConduit.LANES.length; k++) if (my >= laneY(k) && my < laneY(k) + 22) return k;
+        return -1;
+    }
+
+    TilePipe lane(int k) {
+        return c.pipe.conduit()
+            .lane(TileConduit.LANES[k]);
+    }
+
+    /** A lane's tab: its pipe's item, and a bar in its mode's colour on this side (grey: it touches nothing here). */
+    void laneTab(int k, boolean on) {
+        int x = guiLeft + xSize - 2, y = laneY(k);
+        TilePipe l = lane(k);
+        drawRect(x, y, x + 24, y + 22, 0xFF000000);
+        drawRect(x, y + 1, x + 23, y + 21, on ? 0xFFC6C6C6 : 0xFFA4A4A4);
+        drawRect(x, y + 1, x + 23, y + 2, 0xFFFFFFFF);
+        if (on) drawRect(x - 1, y + 1, x + 2, y + 21, 0xFFC6C6C6); // joins the panel
+        int bar = 0x505050;
+        if (l.blockOn(c.side)) {
+            FaceMode m = FaceMode.of(l.renderState >> (12 + 3 * c.side) & 7);
+            bar = m == FaceMode.OFF ? 0x707070 : m.colour;
+        }
+        drawRect(x + 2, y + 18, x + 21, y + 20, 0xFF000000 | bar);
+        item(laneItem(k), x + 3, y + 2);
+    }
+
+    ItemStack laneItem(int k) {
+        net.minecraft.block.Block b = k == 0 ? com.valier.tweaks.ModBlocks.itemPipe : k == 1 ? com.valier.tweaks.ModBlocks.fluidPipe
+            : com.valier.tweaks.ModBlocks.essentiaPipe;
+        return new ItemStack(b, 1, c.pipe.tier());
     }
 
     /** NEI's item panel stays clear of the tabs. */
     @Override
     public boolean overTabs(int x, int y, int w, int h) {
         int tx = guiLeft - 24, ty = guiTop + 6, th = faces().size() * 24;
+        if (conduit() && x < guiLeft + xSize + 22 && x + w > guiLeft + xSize - 2 && y < laneY(TileConduit.LANES.length) && y + h > guiTop + 6)
+            return true; // 2.16.0: the lane tabs
         return x < tx + 24 && x + w > tx && y < ty + th && y + h > ty;
     }
 
@@ -392,7 +444,11 @@ public class GuiPipeFace extends ValierScreen {
         GL11.glColor4f(1, 1, 1, 1);
         List<Integer> faces = faces();
         for (int k = 0; k < faces.size(); k++) if (faces.get(k) != c.side) tab(k, faces.get(k), false);
+        int lane = c.pipe.kind()
+            .ordinal();
+        if (conduit()) for (int k = 0; k < TileConduit.LANES.length; k++) if (k != lane) laneTab(k, false);
         panel(guiLeft, guiTop, xSize, ySize);
+        if (conduit()) laneTab(lane, true);
         for (int k = 0; k < faces.size(); k++) if (faces.get(k) == c.side) tab(k, faces.get(k), true);
         filterArea(guiLeft + 5, guiTop + 84, guiLeft + xSize - 5, guiTop + 143);
         drawSlots();
@@ -414,7 +470,8 @@ public class GuiPipeFace extends ValierScreen {
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
-        String title = PipeTier.NAMES[c.pipe.tier()] + (c.fluid() ? " Fluid Pipe" : c.essentia() ? " Essentia Tube" : " Item Pipe");
+        String title = conduit() ? (c.pipe.tier() == PipeTier.WIRELESS ? "Universal Pipe" : PipeTier.NAMES[c.pipe.tier()] + " Conduit")
+            : PipeTier.NAMES[c.pipe.tier()] + (c.fluid() ? " Fluid Pipe" : c.essentia() ? " Essentia Tube" : " Item Pipe");
         fontRendererObj.drawString(title, 8, 5, TEXT);
         String face = c.source() ? "Source (endless)" : SIDES[c.side] + " face";
         fontRendererObj.drawString(face, xSize - 8 - fontRendererObj.getStringWidth(face), 5, 0x707070);
@@ -446,6 +503,18 @@ public class GuiPipeFace extends ValierScreen {
     public void drawScreen(int mx, int my, float partial) {
         super.drawScreen(mx, my, partial);
         if (widgetTip(mx, my)) return;
+        int ln = laneAt(mx, my);
+        if (ln >= 0) {
+            TilePipe l = lane(ln);
+            boolean here = l.blockOn(c.side), open = ln == c.pipe.kind()
+                .ordinal();
+            String state = here ? "Mode here: " + FaceMode.of(l.renderState >> (12 + 3 * c.side) & 7).words
+                : (l.renderState & 0xFC0) != 0 ? "Touches nothing on this side" : "Touches no block";
+            drawHoveringText(lines(EnumChatFormatting.WHITE + TileConduit.LANE_WORDS[ln] + (open ? " (open)" : ""), state,
+                EnumChatFormatting.GRAY + (open ? "Each kind has its own settings." : "Click to set up this kind.")), mx, my,
+                fontRendererObj);
+            return;
+        }
         List<Integer> faces = faces();
         for (int k = 0; k < faces.size(); k++) {
             int x = guiLeft - 22, y = tabY(k);
@@ -498,6 +567,15 @@ public class GuiPipeFace extends ValierScreen {
 
     @Override
     protected void mouseClicked(int mx, int my, int button) {
+        int ln = laneAt(mx, my);
+        if (ln >= 0) {
+            if (ln != c.pipe.kind()
+                .ordinal()) {
+                sendTag();
+                send(PipeActionMessage.LANE, ln, 0);
+            }
+            return;
+        }
         List<Integer> faces = faces();
         for (int k = 0; k < faces.size(); k++) {
             int x = guiLeft - 22, y = tabY(k);

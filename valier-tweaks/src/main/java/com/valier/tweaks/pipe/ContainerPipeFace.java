@@ -80,7 +80,7 @@ public class ContainerPipeFace extends Container implements ValierMenu {
     @Override
     public boolean canInteractWith(EntityPlayer player) {
         return !pipe.isInvalid() && pipe.getWorldObj()
-            .getTileEntity(pipe.xCoord, pipe.yCoord, pipe.zCoord) == pipe
+            .getTileEntity(pipe.xCoord, pipe.yCoord, pipe.zCoord) == pipe.host()
             && (side == TilePipe.SOURCE ? pipe.creative() : pipe.blockOn(side))
             && player.getDistanceSq(pipe.xCoord + 0.5, pipe.yCoord + 0.5, pipe.zCoord + 0.5) <= 64.0;
     }
@@ -263,10 +263,30 @@ public class ContainerPipeFace extends Container implements ValierMenu {
                 break;
             case PipeActionMessage.TAG:
                 cfg.tag = FaceConfig.cleanTag(text);
+                // 2.16.0: a conduit's face has one tag for all its lanes (a Universal Pipe pair is one tag, not three)
+                if (pipe.conduit() != null && side >= 0 && side < 6) for (TilePipe l : pipe.conduit()
+                    .lanes()) if (l != pipe && l.blockOn(side)) {
+                        l.face(side).tag = cfg.tag;
+                        l.faceChanged();
+                    }
                 break;
             case PipeActionMessage.FACE:
                 if (a >= 0 && a < 6 && a != side && pipe.blockOn(a)) PipeGui.open(player, pipe, a);
+                else if (a >= 0 && a < 6 && a != side && pipe.conduit() != null && pipe.conduit() // 2.16.0: another lane there
+                    .laneOn(a)
+                    .blockOn(a)) PipeGui.open(player, pipe.conduit()
+                        .laneOn(a), a);
                 return;
+            case PipeActionMessage.LANE: { // 2.16.0: a conduit's other lane, on this side if it touches a block there
+                TileConduit c = pipe.conduit();
+                if (c == null || a < 0 || a >= TileConduit.LANES.length) return;
+                TilePipe l = c.lane(TileConduit.LANES[a]);
+                if (l == pipe) return;
+                int s = l.blockOn(side) ? side : -1;
+                for (int k = 0; k < 6 && s < 0; k++) if (l.blockOn(k)) s = k;
+                if (s >= 0) PipeGui.open(player, l, s);
+                return;
+            }
             default:
                 return;
         }
@@ -380,7 +400,7 @@ public class ContainerPipeFace extends Container implements ValierMenu {
         t.setByte("List", (byte) list);
         t.setByte("Page", (byte) page);
         t.setByte("Pages", (byte) pages);
-        PipeNetwork net = PipeNetworks.networkAt(pipe.getWorldObj(), pipe.xCoord, pipe.yCoord, pipe.zCoord);
+        PipeNetwork net = PipeNetworks.networkAt(pipe.getWorldObj(), pipe.xCoord, pipe.yCoord, pipe.zCoord, pipe.kind());
         t.setString("Net", net == null ? "" : net.tooBig ? "network too big: it does nothing" : sourceHint(net) != null ? sourceHint(net)
             : net.pipes.size() + " pipes, " + net.all.size() + " faces on this network");
         return t;

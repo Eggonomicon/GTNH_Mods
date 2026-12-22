@@ -43,7 +43,12 @@ public class PipeNetworks {
 
     final World world;
     final Set<Long> dirty = new HashSet<>();
-    final Map<Long, PipeNetwork> byPos = new HashMap<>();
+    /** 2.16.0: the networks by place, one map per kind (a conduit's place is in three networks, one per lane). */
+    @SuppressWarnings("unchecked")
+    final Map<Long, PipeNetwork>[] byKind = new Map[PipeKind.values().length];
+    {
+        for (int i = 0; i < byKind.length; i++) byKind[i] = new HashMap<>();
+    }
     final PriorityQueue<PipeNetwork.Face> queue = new PriorityQueue<>((a, b) -> Long.compare(a.due, b.due));
     /** Faces woken by their block changing, put back in the queue at the start of the next run. */
     final List<PipeNetwork.Face> woken = new ArrayList<>();
@@ -104,12 +109,15 @@ public class PipeNetworks {
     public static void wake(World w, int x, int y, int z, int side) {
         PipeNetworks n = WORLDS.get(w);
         if (n == null) return;
-        PipeNetwork net = n.byPos.get(key(x, y, z));
-        if (net == null) return;
-        for (PipeNetwork.Face f : net.all) {
-            if (f.side == side && f.pipe.xCoord == x && f.pipe.yCoord == y && f.pipe.zCoord == z && f.idle > 0 && !f.dead) {
-                n.woken.add(f);
-                return;
+        long k = key(x, y, z);
+        for (Map<Long, PipeNetwork> byPos : n.byKind) {
+            PipeNetwork net = byPos.get(k);
+            if (net == null) continue;
+            for (PipeNetwork.Face f : net.all) {
+                if (f.side == side && f.pipe.xCoord == x && f.pipe.yCoord == y && f.pipe.zCoord == z && f.idle > 0 && !f.dead) {
+                    n.woken.add(f);
+                    break;
+                }
             }
         }
     }
@@ -123,8 +131,8 @@ public class PipeNetworks {
     public static ItemStack pushInto(World w, int x, int y, int z, int side, ItemStack stack) {
         PipeNetworks n = WORLDS.get(w);
         if (n == null || stack == null || w.isRemote) return stack;
-        PipeNetwork net = n.byPos.get(key(x, y, z));
-        if (net == null || net.kind != PipeKind.ITEM || net.isTooBig()) return stack;
+        PipeNetwork net = n.byKind[PipeKind.ITEM.ordinal()].get(key(x, y, z));
+        if (net == null || net.isTooBig()) return stack;
         for (PipeNetwork.Face f : net.all) {
             if (f.side != side || f.dead || f.pipe.xCoord != x || f.pipe.yCoord != y || f.pipe.zCoord != z) continue;
             FaceMode m = f.cfg.mode;
@@ -142,33 +150,45 @@ public class PipeNetworks {
         return -1;
     }
 
-    /** The network a pipe is in (for menus, WAILA, the command), or null. */
+    /** The network a pipe is in (for menus, WAILA, the command), or null; at a conduit, its first lane's that has one. */
     public static PipeNetwork networkAt(World w, int x, int y, int z) {
+        for (PipeKind k : PipeKind.values()) {
+            PipeNetwork net = networkAt(w, x, y, z, k);
+            if (net != null) return net;
+        }
+        return null;
+    }
+
+    /** 2.16.0: the network of that kind at a place (a pipe of that kind, or that lane of a conduit), or null. */
+    public static PipeNetwork networkAt(World w, int x, int y, int z, PipeKind kind) {
         PipeNetworks n = WORLDS.get(w);
-        return n == null ? null : n.byPos.get(key(x, y, z));
+        return n == null ? null : n.byKind[kind.ordinal()].get(key(x, y, z));
     }
 
     // ---- finding networks -------------------------------------------------------------------------------------------
 
     void rebuild() {
         if (dirty.isEmpty()) return;
-        Set<Long> seeds = new HashSet<>();
-        for (long p : dirty) {
-            seeds.add(p);
-            take(p, seeds);
-            int x = kx(p), y = ky(p), z = kz(p);
-            for (ForgeDirection d : ForgeDirection.VALID_DIRECTIONS) take(key(x + d.offsetX, y + d.offsetY, z + d.offsetZ), seeds);
+        for (PipeKind kind : PipeKind.values()) {
+            Map<Long, PipeNetwork> byPos = byKind[kind.ordinal()];
+            Set<Long> seeds = new HashSet<>();
+            for (long p : dirty) {
+                seeds.add(p);
+                take(byPos, p, seeds);
+                int x = kx(p), y = ky(p), z = kz(p);
+                for (ForgeDirection d : ForgeDirection.VALID_DIRECTIONS) take(byPos, key(x + d.offsetX, y + d.offsetY, z + d.offsetZ), seeds);
+            }
+            for (long s : seeds) {
+                if (byPos.containsKey(s)) continue;
+                TilePipe t = pipeAt(kx(s), ky(s), kz(s), kind);
+                if (t != null) flood(t);
+            }
         }
         dirty.clear();
-        for (long s : seeds) {
-            if (byPos.containsKey(s)) continue;
-            TilePipe t = pipeAt(kx(s), ky(s), kz(s));
-            if (t != null) flood(t);
-        }
     }
 
     /** The network at p (if any) is dropped; its pipes are found again. */
-    private void take(long p, Set<Long> seeds) {
+    private void take(Map<Long, PipeNetwork> byPos, long p, Set<Long> seeds) {
         PipeNetwork old = byPos.get(p);
         if (old == null) return;
         for (long q : old.pipes) {
@@ -181,14 +201,17 @@ public class PipeNetworks {
         }
     }
 
-    TilePipe pipeAt(int x, int y, int z) {
+    /** The pipe of that kind at a place: a pipe, or a conduit's lane (2.16.0); never loads a chunk. */
+    TilePipe pipeAt(int x, int y, int z, PipeKind kind) {
         if (y < 0 || y >= world.getHeight() || !world.blockExists(x, y, z)) return null;
         TileEntity te = world.getTileEntity(x, y, z);
-        return te instanceof TilePipe && !te.isInvalid() ? (TilePipe) te : null;
+        if (te == null || te.isInvalid()) return null;
+        return TilePipe.of(te, kind);
     }
 
     private void flood(TilePipe start) {
         PipeNetwork net = new PipeNetwork(start.kind());
+        Map<Long, PipeNetwork> byPos = byKind[net.kind.ordinal()];
         ArrayDeque<TilePipe> todo = new ArrayDeque<>();
         todo.add(start);
         byPos.put(key(start.xCoord, start.yCoord, start.zCoord), net);
@@ -203,8 +226,8 @@ public class PipeNetworks {
                 if (!p.pipeOn(d.ordinal())) continue;
                 long k = key(p.xCoord + d.offsetX, p.yCoord + d.offsetY, p.zCoord + d.offsetZ);
                 if (byPos.containsKey(k)) continue;
-                TilePipe q = pipeAt(p.xCoord + d.offsetX, p.yCoord + d.offsetY, p.zCoord + d.offsetZ);
-                if (q == null || q.kind() != net.kind || !q.pipeOn(d.getOpposite()
+                TilePipe q = pipeAt(p.xCoord + d.offsetX, p.yCoord + d.offsetY, p.zCoord + d.offsetZ, net.kind);
+                if (q == null || !q.pipeOn(d.getOpposite()
                     .ordinal())) continue;
                 byPos.put(k, net);
                 todo.add(q);
@@ -394,7 +417,9 @@ public class PipeNetworks {
     public void onWorldUnload(WorldEvent.Unload event) {
         PipeNetworks n = WORLDS.remove(event.world);
         if (n == null) return;
-        for (PipeNetwork net : new HashSet<>(n.byPos.values())) for (PipeNetwork.Face f : net.all) {
+        Set<PipeNetwork> all = new HashSet<>();
+        for (Map<Long, PipeNetwork> byPos : n.byKind) all.addAll(byPos.values());
+        for (PipeNetwork net : all) for (PipeNetwork.Face f : net.all) {
             f.dead = true;
             if (f.scope != null) unregisterWireless(f);
         }
@@ -405,7 +430,8 @@ public class PipeNetworks {
         List<String> out = new ArrayList<>();
         int nets = 0, faces = 0, active = 0, asleep = 0, big = 0;
         for (PipeNetworks n : WORLDS.values()) {
-            Set<PipeNetwork> seen = new HashSet<>(n.byPos.values());
+            Set<PipeNetwork> seen = new HashSet<>();
+            for (Map<Long, PipeNetwork> byPos : n.byKind) seen.addAll(byPos.values());
             nets += seen.size();
             for (PipeNetwork net : seen) {
                 if (net.tooBig) big++;
@@ -428,8 +454,15 @@ public class PipeNetworks {
     /** How many pipe networks are loaded (/valier cost). */
     public static int networks() {
         Set<PipeNetwork> seen = new HashSet<>();
-        for (PipeNetworks n : WORLDS.values()) seen.addAll(n.byPos.values());
+        for (PipeNetworks n : WORLDS.values()) for (Map<Long, PipeNetwork> byPos : n.byKind) seen.addAll(byPos.values());
         return seen.size();
+    }
+
+    /** 2.16.0, for the perf test: finds the networks of a world's marked places now; the time it took (ns). */
+    public static long rebuildNow(World w) {
+        long t0 = System.nanoTime();
+        of(w).rebuild();
+        return System.nanoTime() - t0;
     }
 
     public static void resetStats() {

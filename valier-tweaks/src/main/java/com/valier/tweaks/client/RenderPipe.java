@@ -11,6 +11,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.valier.tweaks.pipe.BlockPipe;
 import com.valier.tweaks.pipe.FaceMode;
+import com.valier.tweaks.pipe.TileConduit;
 import com.valier.tweaks.pipe.TilePipe;
 
 import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
@@ -34,6 +35,7 @@ public class RenderPipe implements ISimpleBlockRenderingHandler {
     @Override
     public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId, RenderBlocks rb) {
         TileEntity te = world.getTileEntity(x, y, z);
+        if (te instanceof TileConduit) return conduit((TileConduit) te, x, y, z, block, rb);
         int s = te instanceof TilePipe ? ((TilePipe) te).renderState : 0;
         BlockPipe pipe = (BlockPipe) block;
         IIcon icon = block.getIcon(0, world.getBlockMetadata(x, y, z));
@@ -55,6 +57,58 @@ public class RenderPipe implements ISimpleBlockRenderingHandler {
                     (c & 255) / 255F);
                 rb.setOverrideBlockTexture(icon);
             }
+        }
+        rb.clearOverrideBlockTexture();
+        rb.setRenderBounds(0, 0, 0, 1, 1, 1);
+        return true;
+    }
+
+    /** Stripe colour of a conduit lane with nothing on that side. */
+    static final int NO_LANE = 0x2A2A2A;
+
+    /**
+     * 2.16.0: a conduit. Arms where any lane joins; where it touches a block, the plate is three stripes, one per lane
+     * (items, fluids, essentia) in the colour of that lane's mode there, dark where that lane doesn't touch the block.
+     */
+    boolean conduit(TileConduit c, int x, int y, int z, Block block, RenderBlocks rb) {
+        int[] s = new int[TileConduit.LANES.length];
+        int conn = 0;
+        for (int i = 0; i < s.length; i++) {
+            s[i] = c.renderState(TileConduit.LANES[i]);
+            conn |= s[i] & 0xFFF;
+        }
+        BlockPipe pipe = (BlockPipe) block;
+        IIcon icon = block.getIcon(0, c.getWorldObj() == null ? 0 : c.getBlockMetadata());
+        rb.setOverrideBlockTexture(icon);
+        rb.setRenderBounds(LO, LO, LO, HI, HI, HI);
+        rb.renderStandardBlock(block, x, y, z);
+        for (int side = 0; side < 6; side++) {
+            boolean toPipe = (conn >> side & 1) != 0, toBlock = (conn >> (6 + side) & 1) != 0;
+            if (!toPipe && !toBlock) continue;
+            arm(rb, side, LO, HI, HI, toBlock ? 1 - P : 1);
+            rb.renderStandardBlock(block, x, y, z);
+            if (!toBlock) continue;
+            rb.setOverrideBlockTexture(pipe.plate);
+            float w = (PHI - PLO) / s.length;
+            for (int i = 0; i < s.length; i++) {
+                int col = NO_LANE;
+                if ((s[i] >> (6 + side) & 1) != 0) {
+                    FaceMode m = FaceMode.of(s[i] >> (12 + 3 * side) & 7);
+                    col = m == FaceMode.OFF ? 0x606060 : m.colour;
+                }
+                arm(rb, side, PLO, PHI, 1 - P, 1);
+                float a = PLO + w * i, b = PLO + w * (i + 1);
+                if (side >= 4) {
+                    rb.renderMinZ = a;
+                    rb.renderMaxZ = b;
+                } else {
+                    rb.renderMinX = a;
+                    rb.renderMaxX = b;
+                }
+                rb.renderStandardBlockWithColorMultiplier(block, x, y, z, (col >> 16 & 255) / 255F, (col >> 8 & 255) / 255F,
+                    (col & 255) / 255F);
+            }
+            rb.setOverrideBlockTexture(icon);
         }
         rb.clearOverrideBlockTexture();
         rb.setRenderBounds(0, 0, 0, 1, 1, 1);

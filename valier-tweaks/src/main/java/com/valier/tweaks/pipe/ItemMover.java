@@ -514,7 +514,7 @@ final class ItemMover {
     static IInventory inventory(World w, int x, int y, int z) {
         if (y < 0 || y >= w.getHeight() || !w.blockExists(x, y, z)) return null;
         TileEntity te = w.getTileEntity(x, y, z);
-        if (te == null || te.isInvalid() || te instanceof TilePipe || !(te instanceof IInventory)) return null;
+        if (te == null || te.isInvalid() || TilePipe.isPipe(te) || !(te instanceof IInventory)) return null;
         if (te instanceof TileEntityChest) {
             IInventory big = TileEntityHopper.func_145893_b(w, x, y, z);
             if (big != null) return big;
