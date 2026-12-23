@@ -14,11 +14,13 @@ The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/release
   own faces: modes, redstone, priority, spread, amount, interval and Allow/Deny/Void lists. So one face on a GregTech
   machine can push items in, push water in and pull steam out at once. Speeds and recipes' tiers are the pipes'
   (Basic, Advanced, Elite, Superior, Ultimate).
-  - **Its look**: a slim bundle, one 2 px strand per kind in use: items amber, essentia violet, and a liquid strand
-    and a gas strand coloured as the fluid last carried. A strand shows only while its lane's network touches some
-    block (a line moving only items is one amber strand). A small core in the tier's colour where arms meet (a collar
-    on a straight run; the Universal Pipe's has a teal eye); where it meets a block, a square plate, each strand ringed
-    there in its face mode's colour.
+  - **Its look**: a machine-hull casing (the Machine hull barrel skin's metal) with a window down its middle. The strip
+    behind the window shows what it carries: one fluid or gas in its own colour (water blue, lava orange), items amber,
+    essentia violet; more than one kind at once, one cyan-white; nothing, dark. Runes on its sides glow with a slow
+    pulse (`conduitRunePulse = false` in the config: a steady glow). A hull core in the tier's colours where arms meet
+    (a collar on a straight run; the Universal Pipe's has a teal eye); a hull plate where it meets a block, ringed in
+    its faces' mode colour. It costs nothing a frame: it is drawn into the chunk once and again only when what it
+    carries changes; the pulse is one shared animated texture.
   - **Its menu** is a pipe face's menu with three tabs down the right, one per lane (grey bar: that lane touches
     nothing there). A tag typed on a face goes on every lane touching that block (one tag per face).
     Sneak-right-click an arm with an empty hand: every lane there takes the next mode.

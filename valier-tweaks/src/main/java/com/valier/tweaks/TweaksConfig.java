@@ -47,6 +47,8 @@ public final class TweaksConfig {
     public static int pipeBudgetMicros = 2000;
     public static int pipeNetworkMax = 4096;
     public static boolean pipeWirelessCrossDimension = true;
+    /** 2.16.0, players' computers: conduit runes pulse (an animated texture: no cost per conduit); off: they glow steadily. */
+    public static boolean conduitRunePulse = true;
     public static int pipeHeldStacks = 4;
     public static int[] barrelStacks = com.valier.tweaks.storage.BarrelTier.STACKS.clone();
     public static int barrelControllerMax = 2048;
@@ -391,6 +393,9 @@ public final class TweaksConfig {
             + "(a safety limit against huge accidental networks).");
         pipeWirelessCrossDimension = c.getBoolean("pipeWirelessCrossDimension", cat, true, "Wireless pipes link across "
             + "dimensions (both ends' chunks must be loaded either way).");
+        conduitRunePulse = c.getBoolean("conduitRunePulse", cat, true, "Players' computers: the runes on Valier Conduits "
+            + "glow with a slow pulse (one shared animated texture, nothing per conduit). False: they glow steadily. Takes "
+            + "effect for chunks drawn after it changes (rejoin).");
         pipeHeldStacks = c.getInt("pipeHeldStacks", cat, 4, 1, 64, "Stacks a face may hold back (what a block took less of than "
             + "it said and that couldn't go back); past that the oldest drops.");
         cat = "barrels";

@@ -50,12 +50,15 @@ public final class DevConduits {
     static final int[] LINE = { PipeTier.ULTIMATE, PipeTier.BASIC, PipeTier.ADVANCED, PipeTier.ELITE, PipeTier.SUPERIOR, PipeTier.ULTIMATE,
         PipeTier.ULTIMATE };
 
-    static volatile boolean built, started;
+    static volatile boolean built, started, fieldBuilt;
+    static final int FIELD_Z = 20;
     static volatile int baseX, baseY, baseZ;
     /** 1: start moving; 2..: menus (fluids lane east, items lane north, of the last conduit). */
     static volatile int ask, done;
 
     private DevConduits() {}
+
+    static final Client CLIENT = new Client();
 
     /** Plain Forge has no gas: a dev-only one, so the gas strand shows (only registered in this mode). */
     static Fluid testGas;
@@ -77,7 +80,10 @@ public final class DevConduits {
         FluidRegistry.registerFluid(testGas);
         FMLCommonHandler.instance()
             .bus()
-            .register(new Client());
+            .register(CLIENT);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(CLIENT.frames);
         FMLCommonHandler.instance()
             .bus()
             .register(new Server());
@@ -105,6 +111,9 @@ public final class DevConduits {
             int lx = baseX + 7, ly = baseY, lz = baseZ;
             if (a == 2) PipeGui.open(p, ((TileConduit) w.getTileEntity(lx, ly, lz)).lane(PipeKind.FLUID), ForgeDirection.EAST.ordinal());
             if (a == 3) PipeGui.open(p, ((TileConduit) w.getTileEntity(lx, ly, lz)).lane(PipeKind.ITEM), ForgeDirection.NORTH.ordinal());
+            if (a == 4) w.setWorldTime(18000); // night: the runes' glow
+            if (a == 5) w.setWorldTime(6000);
+            if (a == 6) field(w);
             done = a;
         }
 
@@ -145,6 +154,15 @@ public final class DevConduits {
             for (int i = 0; i <= 19; i++) for (int dz = 0; dz <= 7; dz++) for (int dy = 0; dy <= 1; dy++)
                 TilePipe.refresh(w.getTileEntity(x + i, y + dy, z + dz));
             ValierTweaks.LOG.info("[DevConduits] scene built at {} {} {}", baseX, baseY, baseZ);
+        }
+
+        /** The perf check's field: 4,096 conduits in 64 straight runs of 64 (two layers), clear of the scene. */
+        void field(WorldServer w) {
+            for (int cx = -1; cx <= 5; cx++) for (int cz = 0; cz <= 6; cz++) w.theChunkProviderServer.loadChunk(cx, cz);
+            for (int layer = 0; layer < 2; layer++) for (int row = 0; row < 32; row++) for (int i = 0; i < 64; i++)
+                conduit(w, baseX + i, baseY + 1 + 2 * layer, baseZ + FIELD_Z + 2 * row, LINE[(i / 8) % LINE.length]);
+            fieldBuilt = true;
+            ValierTweaks.LOG.info("[DevConduits] perf field built: 4096 conduits");
         }
 
         /** The faces start working (after the "before" shot). */
@@ -203,6 +221,36 @@ public final class DevConduits {
         }
     }
 
+    /** Frame times (a frame: one render tick's end to the next), averaged over the frames asked for. */
+    public static final class Frames {
+
+        long last, total;
+        int left, counted;
+
+        void measure(int n) {
+            left = n;
+            counted = 0;
+            total = 0;
+            last = 0;
+        }
+
+        double ms() {
+            return counted == 0 ? -1 : total / 1e6 / counted;
+        }
+
+        @SubscribeEvent
+        public void onRender(TickEvent.RenderTickEvent event) {
+            if (event.phase != TickEvent.Phase.END || left <= 0) return;
+            long now = System.nanoTime();
+            if (last != 0) {
+                total += now - last;
+                counted++;
+                left--;
+            }
+            last = now;
+        }
+    }
+
     public static final class Client {
 
         private boolean launched, quitting, closing;
@@ -240,20 +288,22 @@ public final class DevConduits {
             if (mc.thePlayer == null || mc.theWorld == null || !built) return;
             t++;
             mc.thePlayer.capabilities.isFlying = true;
-            boolean menus = t >= 300;
+            boolean menus = t >= 300 && t < 360;
             mc.gameSettings.hideGUI = !menus;
             if (!menus && mc.currentScreen != null) mc.displayGuiScreen(null);
             if (t < 160) DevClient.camera(mc, baseX + 9.5, baseY + 5.5, baseZ + 14.5, 180F, 26F); // the whole scene
             else if (t < 200) DevClient.camera(mc, baseX + 4.2, baseY + 2.2, baseZ + 3.4, 180F, 22F); // line A, close
             else if (t < 240) DevClient.camera(mc, baseX + 15.5, baseY + 2.4, baseZ + 5.2, 180F, 16F); // the Universal pair
-            else if (!menus) DevClient.camera(mc, baseX + 3.5, baseY + 3.2, baseZ + 11.6, 180F, 28F); // lines B and C
-            else DevClient.camera(mc, baseX + 7.5, baseY + 1.6, baseZ + 3.4, 180F, 12F); // in reach of line A's last conduit
+            else if (t < 300) DevClient.camera(mc, baseX + 3.5, baseY + 3.2, baseZ + 11.6, 180F, 28F); // lines B and C
+            else if (menus) DevClient.camera(mc, baseX + 7.5, baseY + 1.6, baseZ + 3.4, 180F, 12F); // in reach of line A's end
+            else if (t < 460) DevClient.camera(mc, baseX + 3.2, baseY + 1.05, baseZ + 8.25, 200F, 18F); // lava line, very close
+            else DevClient.camera(mc, baseX + 32.5, baseY + 16, baseZ + FIELD_Z + 86, 180F, 30F); // the perf field's view
             if (shots == 0 && t >= 80) shot(mc, PREFIX + "1-before.png");
             if (t == 90) ask = 1; // the faces start working
             if (shots == 1 && t >= 150 && started) shot(mc, PREFIX + "2-after.png");
             if (shots == 2 && t >= 190) shot(mc, PREFIX + "3-line-items-water-gas.png");
             if (shots == 3 && t >= 230) shot(mc, PREFIX + "4-universal-pipes.png");
-            if (shots == 4 && t >= 270) shot(mc, PREFIX + "5-items-only-and-lava-only.png");
+            if (shots == 4 && t >= 290) shot(mc, PREFIX + "5-items-only-and-lava-only.png");
             for (int n = 1; n <= 2; n++) {
                 int at = 300 + (n - 1) * 30;
                 if (t == at + 2) ask = 1 + n;
@@ -265,7 +315,31 @@ public final class DevConduits {
                 }
                 if (t == at + 28 && mc.currentScreen != null) mc.thePlayer.closeScreen();
             }
-            if (shots == 7 || t > 420) {
+            if (shots == 7 && t >= 380) shot(mc, PREFIX + "8-closeup-strip-runes-day.png");
+            if (t == 390) ask = 4; // night
+            if (shots == 8 && t >= 440 && done == 4) shot(mc, PREFIX + "9-closeup-strip-runes-night.png");
+            if (t == 450) ask = 5;
+            // the client perf check: frame time looking at an empty field, then at 4,096 conduits there
+            if (t == 470) {
+                mc.gameSettings.limitFramerate = 260;
+                mc.gameSettings.enableVsync = false;
+                org.lwjgl.opengl.Display.setVSyncEnabled(false);
+            }
+            if (t == 540) frames.measure(300); // settled: the empty field
+            if (t == 620) {
+                baseline = frames.ms();
+                ask = 6;
+            }
+            if (t == 720 && fieldBuilt) frames.measure(300);
+            if (t == 800) {
+                double with = frames.ms();
+                ValierTweaks.LOG.info(String.format("[DevConduits] PERF frame time: %.2f ms (%.0f fps) without, %.2f ms (%.0f fps) "
+                    + "with 4,096 conduits in view (%+.2f ms); tile ticks: %s; a special renderer: %s", baseline, 1000 / baseline, with,
+                    1000 / with, with - baseline, new TileConduit().canUpdate(), net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher.instance
+                        .getSpecialRendererByClass(TileConduit.class) != null));
+                shot(mc, PREFIX + "10-perf-field.png");
+            }
+            if (shots == 10 || t > 1000) {
                 if (mc.currentScreen != null) mc.thePlayer.closeScreen();
                 mc.theWorld.sendQuittingDisconnectingPacket();
                 mc.loadWorld((WorldClient) null);
@@ -273,6 +347,9 @@ public final class DevConduits {
                 quitting = true;
             }
         }
+
+        double baseline;
+        final Frames frames = new Frames();
 
         void shot(Minecraft mc, String name) {
             shots++;

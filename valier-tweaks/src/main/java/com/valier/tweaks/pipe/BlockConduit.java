@@ -35,6 +35,8 @@ public class BlockConduit extends BlockPipe {
     private IIcon[] icons;
     /** The strands' grey texture, tinted per strand (client). */
     public IIcon strand;
+    /** The hull casing (its window cut out), and its runes: pulsing (an animated texture) and steady. */
+    public IIcon casing, runes, runesStill;
 
     public BlockConduit() {
         super(PipeKind.ITEM);
@@ -86,6 +88,9 @@ public class BlockConduit extends BlockPipe {
         for (int t = 0; t < PipeTier.COUNT; t++) icons[t] = reg.registerIcon(ValierTweaks.MODID + ":conduit_" + tierOf(t));
         plate = reg.registerIcon(ValierTweaks.MODID + ":conduit_plate");
         strand = reg.registerIcon(ValierTweaks.MODID + ":conduit_strand");
+        casing = reg.registerIcon(ValierTweaks.MODID + ":conduit_casing");
+        runes = reg.registerIcon(ValierTweaks.MODID + ":conduit_runes");
+        runesStill = reg.registerIcon(ValierTweaks.MODID + ":conduit_runes_still");
         blockIcon = icons[0];
     }
 
