@@ -239,6 +239,7 @@ public class PipeNetworks {
             return;
         }
         for (TilePipe p : members) if (PipeTier.wireless(p.tier())) net.wireless = true; // before any face asks
+        FluidLook.built(net, members);
         for (TilePipe p : members) {
             for (int s = 0; s < 6; s++) {
                 if (!p.blockOn(s) || p.face(s) == null || p.face(s).mode == FaceMode.OFF) continue;

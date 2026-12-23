@@ -75,6 +75,7 @@ final class FluidMover {
             FluidStack left = deliver(f, src, got, inserts, requests, overflow);
             int back = left == null ? 0 : left.amount;
             f.cfg.flow.add(got, took - back, false, tick);
+            if (took > back) FluidLook.moved(f.net, got, tick);
             if (f.source != null) left = null; // a creative source: what nobody took just goes
             if (left != null) {
                 int returned = src.fill(side, left.copy(), true);
@@ -209,6 +210,7 @@ final class FluidMover {
         int fit = voids ? fits(d, t, holds, s, take) : take;
         int filled = fit > 0 ? Math.max(0, Math.min(fit, t.fill(side, Fluids.copy(s, fit), true))) : 0;
         if (filled > 0 && !d.cfg.mode.active()) d.cfg.flow.add(s, filled, false, tick);
+        if (filled > 0 && d.net != null) FluidLook.moved(d.net, s, tick); // 2.16.0: across a wireless link too
         int gone = voids ? take : filled;
         if (voids && take > filled) d.cfg.flow.add(s, take - filled, true, tick);
         s.amount -= gone;
@@ -257,6 +259,10 @@ final class FluidMover {
                     if (left.amount > 0) hold(f, left);
                 }
                 f.cfg.flow.add(got, filled, false, tick);
+                if (filled > 0) {
+                    FluidLook.moved(f.net, got, tick);
+                    FluidLook.moved(p.net, got, tick);
+                }
                 moved += filled;
                 need -= filled;
             }

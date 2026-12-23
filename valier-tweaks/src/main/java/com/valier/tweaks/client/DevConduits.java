@@ -36,9 +36,10 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
  * {@code gradlew runClient -PvalierDevClient=conduits} (2.16.0): Valier Conduits and a Universal Pipe pair working, in
- * a fresh flat creative world. A line of conduits (every tier) carries items, water and lava at once from two source
- * barrels and a chest to their destinations; two Universal Pipes 6 blocks apart, nothing between, carry water by tag.
- * Shots: the scene before anything moves; after, the Universal pair and the line close up (the barrels' gauges); then
+ * a fresh flat creative world. A line of conduits (every tier) carries items, water and a gas (a dev-only test gas:
+ * plain Forge has none) at once; a line carries only items, another only lava (one strand each); two Universal Pipes 6
+ * blocks apart, nothing between, carry water by tag.
+ * Shots: the scene before anything moves and after; line A, the Universal pair and lines B and C close up; then
  * two conduit face menus (the lane tabs down the right). Saved in run/client/screenshots; then it quits. Plain Forge: no essentia, no GregTech.
  */
 public final class DevConduits {
@@ -56,7 +57,24 @@ public final class DevConduits {
 
     private DevConduits() {}
 
+    /** Plain Forge has no gas: a dev-only one, so the gas strand shows (only registered in this mode). */
+    static Fluid testGas;
+
     public static void register() {
+        testGas = new Fluid("valier_dev_test_gas") {
+
+            @Override
+            public net.minecraft.util.IIcon getStillIcon() {
+                return net.minecraft.init.Blocks.snow.getIcon(0, 0); // pale, tinted below
+            }
+
+            @Override
+            public int getColor() {
+                return 0xD8F07A;
+            }
+        }.setGaseous(true)
+            .setDensity(-100);
+        FluidRegistry.registerFluid(testGas);
         FMLCommonHandler.instance()
             .bus()
             .register(new Client());
@@ -103,21 +121,29 @@ public final class DevConduits {
             baseZ = 0;
             baseY = w.getHeightValue(0, 0) + 1;
             int x = baseX, y = baseY, z = baseZ;
-            // The line: water barrel | conduits (every tier) | water barrel; lava on top of both ends; chests behind them.
+            // Line A: items, water and a gas at once: water barrel and gas barrel | conduits (every tier) | the same.
             barrel(w, x, y, z, FluidRegistry.WATER, 0.9);
-            barrel(w, x, y + 1, z, FluidRegistry.LAVA, 0.9);
+            barrel(w, x, y + 1, z, testGas, 0.9);
             chest(w, x + 1, y, z - 1, true);
             for (int i = 0; i < LINE.length; i++) conduit(w, x + 1 + i, y, z, LINE[i]);
-            conduit(w, x + 1, y + 1, z, PipeTier.ULTIMATE); // over the first: the lava comes in here
+            conduit(w, x + 1, y + 1, z, PipeTier.ULTIMATE); // over the first: the gas comes in here
             barrel(w, x + 8, y, z, FluidRegistry.WATER, 0);
-            barrel(w, x + 7, y + 1, z, FluidRegistry.LAVA, 0);
+            barrel(w, x + 7, y + 1, z, testGas, 0);
             chest(w, x + 7, y, z - 1, false);
+            // Line B: items only (only the items strand). Line C: lava only (only the liquid strand, lava-coloured).
+            chest(w, x, y, z + 4, true);
+            for (int i = 1; i <= 5; i++) conduit(w, x + i, y, z + 4, PipeTier.ADVANCED);
+            chest(w, x + 6, y, z + 4, false);
+            barrel(w, x, y, z + 7, FluidRegistry.LAVA, 0.9);
+            for (int i = 1; i <= 5; i++) conduit(w, x + i, y, z + 7, PipeTier.SUPERIOR);
+            barrel(w, x + 6, y, z + 7, FluidRegistry.LAVA, 0);
             // Two Universal Pipes, nothing between: water on the left goes to the barrel on the right.
             barrel(w, x + 11, y, z, FluidRegistry.WATER, 0.9);
             conduit(w, x + 12, y, z, PipeTier.WIRELESS);
             conduit(w, x + 18, y, z, PipeTier.WIRELESS);
             barrel(w, x + 19, y, z, FluidRegistry.WATER, 0);
-            for (int i = 0; i <= 19; i++) for (int dy = 0; dy <= 1; dy++) TilePipe.refresh(w.getTileEntity(x + i, y + dy, z));
+            for (int i = 0; i <= 19; i++) for (int dz = 0; dz <= 7; dz++) for (int dy = 0; dy <= 1; dy++)
+                TilePipe.refresh(w.getTileEntity(x + i, y + dy, z + dz));
             ValierTweaks.LOG.info("[DevConduits] scene built at {} {} {}", baseX, baseY, baseZ);
         }
 
@@ -130,6 +156,10 @@ public final class DevConduits {
             set(w, x + 7, y, z, PipeKind.FLUID, ForgeDirection.EAST, FaceMode.INSERT, "");
             set(w, x + 7, y, z, PipeKind.FLUID, ForgeDirection.UP, FaceMode.INSERT, "");
             set(w, x + 7, y, z, PipeKind.ITEM, ForgeDirection.NORTH, FaceMode.INSERT, "");
+            set(w, x + 1, y, z + 4, PipeKind.ITEM, ForgeDirection.WEST, FaceMode.EXTRACT, "");
+            set(w, x + 5, y, z + 4, PipeKind.ITEM, ForgeDirection.EAST, FaceMode.INSERT, "");
+            set(w, x + 1, y, z + 7, PipeKind.FLUID, ForgeDirection.WEST, FaceMode.EXTRACT, "");
+            set(w, x + 5, y, z + 7, PipeKind.FLUID, ForgeDirection.EAST, FaceMode.INSERT, "");
             set(w, x + 12, y, z, PipeKind.FLUID, ForgeDirection.WEST, FaceMode.EXTRACT, "Pair");
             set(w, x + 18, y, z, PipeKind.FLUID, ForgeDirection.EAST, FaceMode.INSERT, "Pair");
             started = true;
@@ -210,29 +240,32 @@ public final class DevConduits {
             if (mc.thePlayer == null || mc.theWorld == null || !built) return;
             t++;
             mc.thePlayer.capabilities.isFlying = true;
-            boolean menus = t >= 200;
+            boolean menus = t >= 300;
             mc.gameSettings.hideGUI = !menus;
             if (!menus && mc.currentScreen != null) mc.displayGuiScreen(null);
-            if (t < 120) DevClient.camera(mc, baseX + 9.5, baseY + 3.6, baseZ + 10.0, 180F, 16F); // the whole scene
-            else if (t < 160) DevClient.camera(mc, baseX + 15.5, baseY + 2.4, baseZ + 5.2, 180F, 16F); // the Universal pair
-            else if (!menus) DevClient.camera(mc, baseX + 4.2, baseY + 2.4, baseZ + 4.6, 180F, 16F); // the line, closer
-            else DevClient.camera(mc, baseX + 7.5, baseY + 1.6, baseZ + 4.5, 180F, 12F); // in reach of the last conduit
+            if (t < 160) DevClient.camera(mc, baseX + 9.5, baseY + 5.5, baseZ + 14.5, 180F, 26F); // the whole scene
+            else if (t < 200) DevClient.camera(mc, baseX + 4.2, baseY + 2.2, baseZ + 3.4, 180F, 22F); // line A, close
+            else if (t < 240) DevClient.camera(mc, baseX + 15.5, baseY + 2.4, baseZ + 5.2, 180F, 16F); // the Universal pair
+            else if (!menus) DevClient.camera(mc, baseX + 3.5, baseY + 3.2, baseZ + 11.6, 180F, 28F); // lines B and C
+            else DevClient.camera(mc, baseX + 7.5, baseY + 1.6, baseZ + 3.4, 180F, 12F); // in reach of line A's last conduit
             if (shots == 0 && t >= 80) shot(mc, PREFIX + "1-before.png");
             if (t == 90) ask = 1; // the faces start working
-            if (shots == 1 && t >= 150 && started) shot(mc, PREFIX + "2-universal-after.png");
-            if (shots == 2 && t >= 190) shot(mc, PREFIX + "3-line-after.png");
+            if (shots == 1 && t >= 150 && started) shot(mc, PREFIX + "2-after.png");
+            if (shots == 2 && t >= 190) shot(mc, PREFIX + "3-line-items-water-gas.png");
+            if (shots == 3 && t >= 230) shot(mc, PREFIX + "4-universal-pipes.png");
+            if (shots == 4 && t >= 270) shot(mc, PREFIX + "5-items-only-and-lava-only.png");
             for (int n = 1; n <= 2; n++) {
-                int at = 200 + (n - 1) * 30;
+                int at = 300 + (n - 1) * 30;
                 if (t == at + 2) ask = 1 + n;
                 if (t >= at + 4 && t < at + 24) org.lwjgl.input.Mouse.setCursorPosition(mc.displayWidth - 20, 20);
-                if (shots == 2 + n && t >= at + 20 && done == 1 + n) {
+                if (shots == 4 + n && t >= at + 20 && done == 1 + n) {
                     if (!(mc.currentScreen instanceof GuiPipeFace))
                         ValierTweaks.LOG.warn("[DevConduits] the menu isn't open ({}); shot anyway", mc.currentScreen);
-                    shot(mc, PREFIX + (n == 1 ? "4-menu-fluids.png" : "5-menu-items.png"));
+                    shot(mc, PREFIX + (n == 1 ? "6-menu-fluids.png" : "7-menu-items.png"));
                 }
                 if (t == at + 28 && mc.currentScreen != null) mc.thePlayer.closeScreen();
             }
-            if (shots == 5 || t > 320) {
+            if (shots == 7 || t > 420) {
                 if (mc.currentScreen != null) mc.thePlayer.closeScreen();
                 mc.theWorld.sendQuittingDisconnectingPacket();
                 mc.loadWorld((WorldClient) null);

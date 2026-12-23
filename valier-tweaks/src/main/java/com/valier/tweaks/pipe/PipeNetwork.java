@@ -26,6 +26,10 @@ public final class PipeNetwork {
      * Wireless one only traded within its own pipes).
      */
     boolean wireless;
+    /** 2.16.0, the conduits' look: has conduits; the liquid and gas it last carried (fluid ids); when they last changed. */
+    boolean conduits;
+    int liquid = -1, gas = -1;
+    long liquidAt = -1000, gasAt = -1000;
 
     PipeNetwork(PipeKind kind) {
         this.kind = kind;

@@ -33,6 +33,8 @@ public class BlockConduit extends BlockPipe {
 
     @SideOnly(Side.CLIENT)
     private IIcon[] icons;
+    /** The strands' grey texture, tinted per strand (client). */
+    public IIcon strand;
 
     public BlockConduit() {
         super(PipeKind.ITEM);
@@ -82,7 +84,8 @@ public class BlockConduit extends BlockPipe {
     public void registerBlockIcons(IIconRegister reg) {
         icons = new IIcon[PipeTier.COUNT];
         for (int t = 0; t < PipeTier.COUNT; t++) icons[t] = reg.registerIcon(ValierTweaks.MODID + ":conduit_" + tierOf(t));
-        plate = reg.registerIcon(ValierTweaks.MODID + ":pipe_plate");
+        plate = reg.registerIcon(ValierTweaks.MODID + ":conduit_plate");
+        strand = reg.registerIcon(ValierTweaks.MODID + ":conduit_strand");
         blockIcon = icons[0];
     }
 

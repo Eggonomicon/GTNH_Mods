@@ -37,6 +37,11 @@ public class TileConduit extends TileEntity
 
     final Lane[] lanes = new Lane[LANES.length];
     int blocked;
+    /**
+     * The look (2.16.0): bit k set while lane k's network touches some block (only those strands are drawn), and the
+     * last liquid and gas its fluids lane carried (Forge fluid ids; -1: none yet), which tint the fluid and gas strands.
+     */
+    public int used = -1, liquid = -1, gas = -1;
     UUID owner;
     String ownerName = "";
 
@@ -159,6 +164,7 @@ public class TileConduit extends TileEntity
         int[] s = new int[lanes.length];
         for (int i = 0; i < s.length; i++) s[i] = lanes[i].renderBits();
         t.setIntArray("S", s);
+        t.setIntArray("V", new int[] { used, liquid, gas });
         return new S35PacketUpdateTileEntity(xCoord, yCoord, zCoord, 0, t);
     }
 
@@ -171,6 +177,12 @@ public class TileConduit extends TileEntity
         for (int i = 0; i < lanes.length && i < s.length; i++) {
             lanes[i].renderState = s[i];
             lanes[i].conn = s[i] & 0xFFF;
+        }
+        int[] v = t.getIntArray("V");
+        if (v.length == 3) {
+            used = v[0];
+            liquid = v[1];
+            gas = v[2];
         }
         if (worldObj != null) worldObj.markBlockRangeForRenderUpdate(xCoord, yCoord, zCoord, xCoord, yCoord, zCoord);
     }
@@ -186,6 +198,9 @@ public class TileConduit extends TileEntity
     public void writeToNBT(NBTTagCompound nbt) {
         super.writeToNBT(nbt);
         nbt.setByte("Blocked", (byte) blocked);
+        net.minecraftforge.fluids.Fluid lf = FluidLook.fluid(liquid), gf = FluidLook.fluid(gas);
+        if (lf != null) nbt.setString("Liquid", lf.getName());
+        if (gf != null) nbt.setString("Gas", gf.getName());
         if (owner != null) {
             nbt.setLong("OwnerMost", owner.getMostSignificantBits());
             nbt.setLong("OwnerLeast", owner.getLeastSignificantBits());
@@ -208,6 +223,8 @@ public class TileConduit extends TileEntity
         blocked = nbt.getByte("Blocked") & 63;
         owner = nbt.hasKey("OwnerMost") ? new UUID(nbt.getLong("OwnerMost"), nbt.getLong("OwnerLeast")) : null;
         ownerName = nbt.getString("OwnerName");
+        liquid = FluidLook.id(nbt.getString("Liquid"));
+        gas = FluidLook.id(nbt.getString("Gas"));
         for (Lane l : lanes) l.readPipe(nbt.getCompoundTag("Lane" + l.k.word));
         sync();
     }

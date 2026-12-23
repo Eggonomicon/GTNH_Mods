@@ -14,10 +14,14 @@ The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/release
   own faces: modes, redstone, priority, spread, amount, interval and Allow/Deny/Void lists. So one face on a GregTech
   machine can push items in, push water in and pull steam out at once. Speeds and recipes' tiers are the pipes'
   (Basic, Advanced, Elite, Superior, Ultimate).
-  - **Its menu** is a pipe face's menu with three tabs on top, one per lane (grey: that lane touches nothing there).
-    A tag typed on a face goes on every lane touching that block (one tag per face). Sneak-right-click an arm with an
-    empty hand: every lane there takes the next mode. The plate where it touches a block shows three stripes, one per
-    lane, in its mode's colour.
+  - **Its look**: a slim bundle, one 2 px strand per kind in use: items amber, essentia violet, and a liquid strand
+    and a gas strand coloured as the fluid last carried. A strand shows only while its lane's network touches some
+    block (a line moving only items is one amber strand). A small core in the tier's colour where arms meet (a collar
+    on a straight run; the Universal Pipe's has a teal eye); where it meets a block, a square plate, each strand ringed
+    there in its face mode's colour.
+  - **Its menu** is a pipe face's menu with three tabs down the right, one per lane (grey bar: that lane touches
+    nothing there). A tag typed on a face goes on every lane touching that block (one tag per face).
+    Sneak-right-click an arm with an empty hand: every lane there takes the next mode.
   - **To other mods** it is what the pipes of each kind are: GregTech item pipes deliver into its items lane (placing a
     conduit connects the GT item pipes beside it), GregTech fluid pipes fill and drain through its fluids lane, TC tubes
     and jars draw from its essentia lane's Provide faces, and the infusion matrix draws essentia through it as from a

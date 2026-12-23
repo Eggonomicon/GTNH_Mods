@@ -258,6 +258,15 @@ public final class ConduitSelfTest { // public: Forge calls its tick handler fro
             + " of 4,000 mB)");
         PipeNetwork in = PipeNetworks.networkAt(world, aChestS[0] + 1, y, aChestS[2], PipeKind.ITEM),
             fn = PipeNetworks.networkAt(world, aChestS[0] + 1, y, aChestS[2], PipeKind.FLUID);
+        TileConduit mid = (TileConduit) world.getTileEntity(bx + 5, y, bz + 2);
+        int want = 3 | (tc ? 4 : 0);
+        SelfTest.check(mid != null && mid.used == want && mid.liquid == FluidRegistry.WATER.getID() && mid.gas == gasFluid().getID(),
+            "the look: every conduit of the line shows the strands in use (" + (mid == null ? "none" : mid.used + " of " + want)
+                + ") and the liquid and gas it carried (" + (mid == null ? "" : FluidLook.fluid(mid.liquid) + ", " + FluidLook.fluid(mid.gas))
+                + ")");
+        TileConduit lone = (TileConduit) world.getTileEntity(bx + 3, y, bz + 6);
+        SelfTest.check(lone != null && lone.used == 3, "a conduit touching a chest and a barrel shows only the items and fluid strands ("
+            + (lone == null ? "none" : lone.used) + ")");
         SelfTest.check(in != null && fn != null && in != fn && in.pipeCount() == 5 && fn.pipeCount() == 5,
             "five conduits make one network per kind (items " + (in == null ? 0 : in.pipeCount()) + ", fluids "
                 + (fn == null ? 0 : fn.pipeCount()) + ")");
