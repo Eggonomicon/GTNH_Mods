@@ -35,12 +35,13 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
- * {@code gradlew runClient -PvalierDevClient=conduits} (2.16.0): Valier Conduits and a Universal Pipe pair working, in
+ * {@code gradlew runClient -PvalierDevClient=conduits} (2.16.1): Valier Conduits and a Universal Pipe pair working, in
  * a fresh flat creative world. A line of conduits (every tier) carries items, water and a gas (a dev-only test gas:
  * plain Forge has none) at once; a line carries only items, another only lava (one strand each); two Universal Pipes 6
  * blocks apart, nothing between, carry water by tag.
  * Shots: the scene before anything moves and after; line A, the Universal pair and lines B and C close up; then
- * two conduit face menus (the lane tabs down the right). Saved in run/client/screenshots; then it quits. Plain Forge: no essentia, no GregTech.
+ * two conduit face menus (the lane tabs down the right); a 16-block 4-lane run with a corner, close, by day
+ * and by night; the client perf check (4,096 conduits in view). Saved in run/client/screenshots; then it quits. Plain Forge: no essentia, no GregTech.
  */
 public final class DevConduits {
 
@@ -51,7 +52,7 @@ public final class DevConduits {
         PipeTier.ULTIMATE };
 
     static volatile boolean built, started, fieldBuilt;
-    static final int FIELD_Z = 20;
+    static final int FIELD_Z = 20, SHOW_Z = -5;
     static volatile int baseX, baseY, baseZ;
     /** 1: start moving; 2..: menus (fluids lane east, items lane north, of the last conduit). */
     static volatile int ask, done;
@@ -107,11 +108,14 @@ public final class DevConduits {
             }
             int a = ask;
             if (a == done) return;
-            if (a == 1) start(w);
+            if (a == 1) {
+                start(w);
+                show(w);
+            }
             int lx = baseX + 7, ly = baseY, lz = baseZ;
             if (a == 2) PipeGui.open(p, ((TileConduit) w.getTileEntity(lx, ly, lz)).lane(PipeKind.FLUID), ForgeDirection.EAST.ordinal());
             if (a == 3) PipeGui.open(p, ((TileConduit) w.getTileEntity(lx, ly, lz)).lane(PipeKind.ITEM), ForgeDirection.NORTH.ordinal());
-            if (a == 4) w.setWorldTime(18000); // night: the runes' glow
+            if (a == 4) w.setWorldTime(18000); // night: the strips' glow
             if (a == 5) w.setWorldTime(6000);
             if (a == 6) field(w);
             done = a;
@@ -151,9 +155,27 @@ public final class DevConduits {
             conduit(w, x + 12, y, z, PipeTier.WIRELESS);
             conduit(w, x + 18, y, z, PipeTier.WIRELESS);
             barrel(w, x + 19, y, z, FluidRegistry.WATER, 0);
-            for (int i = 0; i <= 19; i++) for (int dz = 0; dz <= 7; dz++) for (int dy = 0; dy <= 1; dy++)
+            // On show, behind line A: a 16-block run of conduits with a corner at its end (no machines: the dev client has
+            // no Thaumcraft, so all four lanes are switched on by hand below, as a conduit carrying all four would be).
+            for (int i = 0; i < 16; i++) conduit(w, x + i, y, z + SHOW_Z, PipeTier.ELITE);
+            for (int i = 1; i <= 2; i++) conduit(w, x + 15, y, z + SHOW_Z - i, PipeTier.ELITE);
+            for (int i = 0; i <= 19; i++) for (int dz = SHOW_Z - 2; dz <= 7; dz++) for (int dy = 0; dy <= 1; dy++)
                 TilePipe.refresh(w.getTileEntity(x + i, y + dy, z + dz));
+            show(w);
             ValierTweaks.LOG.info("[DevConduits] scene built at {} {} {}", baseX, baseY, baseZ);
+        }
+
+        /** The show run: all four lanes lit, water and the test gas in its fluid lanes. */
+        void show(WorldServer w) {
+            for (int i = 0; i < 18; i++) {
+                int sx = baseX + Math.min(i, 15), sz = baseZ + SHOW_Z - Math.max(0, i - 15);
+                if (!(w.getTileEntity(sx, baseY, sz) instanceof TileConduit)) continue;
+                TileConduit c = (TileConduit) w.getTileEntity(sx, baseY, sz);
+                c.used = 7;
+                c.liquid = FluidRegistry.WATER.getID();
+                c.gas = testGas.getID();
+                w.markBlockForUpdate(sx, baseY, sz);
+            }
         }
 
         /** The perf check's field: 4,096 conduits in 64 straight runs of 64 (two layers), clear of the scene. */
@@ -296,14 +318,15 @@ public final class DevConduits {
             else if (t < 240) DevClient.camera(mc, baseX + 15.5, baseY + 2.4, baseZ + 5.2, 180F, 16F); // the Universal pair
             else if (t < 300) DevClient.camera(mc, baseX + 3.5, baseY + 3.2, baseZ + 11.6, 180F, 28F); // lines B and C
             else if (menus) DevClient.camera(mc, baseX + 7.5, baseY + 1.6, baseZ + 3.4, 180F, 12F); // in reach of line A's end
-            else if (t < 460) DevClient.camera(mc, baseX + 3.2, baseY + 1.05, baseZ + 8.25, 200F, 18F); // lava line, very close
+            else if (t < 384) DevClient.camera(mc, baseX + 3.5, baseY + 0.75, baseZ + SHOW_Z + 1.6, 180F, 10F); // 4 lanes, close
+            else if (t < 460) DevClient.camera(mc, baseX + 8.5, baseY + 4.2, baseZ + SHOW_Z - 8.5, 0F, 28F); // the 16 run
             else DevClient.camera(mc, baseX + 32.5, baseY + 16, baseZ + FIELD_Z + 86, 180F, 30F); // the perf field's view
             if (shots == 0 && t >= 80) shot(mc, PREFIX + "1-before.png");
             if (t == 90) ask = 1; // the faces start working
             if (shots == 1 && t >= 150 && started) shot(mc, PREFIX + "2-after.png");
-            if (shots == 2 && t >= 190) shot(mc, PREFIX + "3-line-items-water-gas.png");
+            if (shots == 2 && t >= 190) shot(mc, PREFIX + "3-mixed-items-water-gas.png");
             if (shots == 3 && t >= 230) shot(mc, PREFIX + "4-universal-pipes.png");
-            if (shots == 4 && t >= 290) shot(mc, PREFIX + "5-items-only-and-lava-only.png");
+            if (shots == 4 && t >= 290) shot(mc, PREFIX + "5-single-lane-runs-items-lava.png");
             for (int n = 1; n <= 2; n++) {
                 int at = 300 + (n - 1) * 30;
                 if (t == at + 2) ask = 1 + n;
@@ -315,9 +338,10 @@ public final class DevConduits {
                 }
                 if (t == at + 28 && mc.currentScreen != null) mc.thePlayer.closeScreen();
             }
-            if (shots == 7 && t >= 380) shot(mc, PREFIX + "8-closeup-strip-runes-day.png");
+            if (shots == 7 && t >= 380) shot(mc, PREFIX + "8-closeup-4-lane-bundle-day.png");
+            if (shots == 8 && t >= 388) shot(mc, PREFIX + "9-16-block-bundle-run-corner-day.png");
             if (t == 390) ask = 4; // night
-            if (shots == 8 && t >= 440 && done == 4) shot(mc, PREFIX + "9-closeup-strip-runes-night.png");
+            if (shots == 9 && t >= 440 && done == 4) shot(mc, PREFIX + "10-16-block-bundle-run-corner-night.png");
             if (t == 450) ask = 5;
             // the client perf check: frame time looking at an empty field, then at 4,096 conduits there
             if (t == 470) {
@@ -337,9 +361,9 @@ public final class DevConduits {
                     + "with 4,096 conduits in view (%+.2f ms); tile ticks: %s; a special renderer: %s", baseline, 1000 / baseline, with,
                     1000 / with, with - baseline, new TileConduit().canUpdate(), net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher.instance
                         .getSpecialRendererByClass(TileConduit.class) != null));
-                shot(mc, PREFIX + "10-perf-field.png");
+                shot(mc, PREFIX + "11-perf-field.png");
             }
-            if (shots == 10 || t > 1000) {
+            if (shots == 11 || t > 1000) {
                 if (mc.currentScreen != null) mc.thePlayer.closeScreen();
                 mc.theWorld.sendQuittingDisconnectingPacket();
                 mc.loadWorld((WorldClient) null);

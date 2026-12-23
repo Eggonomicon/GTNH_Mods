@@ -6,7 +6,7 @@ Gameplay additions for the Valier server. **Since 2.0.0 it is needed on the serv
 The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar
 (the same jar, named `valiertweaks.jar`; keep only one Valier Tweaks jar in `mods`).
 
-## 2.16.0: Valier Conduits and the Universal Pipe (every player needs 2.16.0: a new block)
+## 2.16.1: Valier Conduits and the Universal Pipe (every player needs 2.16.1: a new block)
 
 - **Valier Conduit**: one pipe with three **lanes**: items, fluids (gases too: GregTech's gases are fluids) and
   essentia. Each lane is a whole Valier pipe of its kind: it touches the blocks of its kind (inventories, tanks, jars
@@ -14,13 +14,14 @@ The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/release
   own faces: modes, redstone, priority, spread, amount, interval and Allow/Deny/Void lists. So one face on a GregTech
   machine can push items in, push water in and pull steam out at once. Speeds and recipes' tiers are the pipes'
   (Basic, Advanced, Elite, Superior, Ultimate).
-  - **Its look**: a machine-hull casing (the Machine hull barrel skin's metal) with a window down its middle. The strip
-    behind the window shows what it carries: one fluid or gas in its own colour (water blue, lava orange), items amber,
-    essentia violet; more than one kind at once, one cyan-white; nothing, dark. Runes on its sides glow with a slow
-    pulse (`conduitRunePulse = false` in the config: a steady glow). A hull core in the tier's colours where arms meet
-    (a collar on a straight run; the Universal Pipe's has a teal eye); a hull plate where it meets a block, ringed in
-    its faces' mode colour. It costs nothing a frame: it is drawn into the chunk once and again only when what it
-    carries changes; the pulse is one shared animated texture.
+  - **Its look**: a bundle of slim dark gunmetal tubes side by side in the block, one per lane in use, each with a
+    glowing strip along it (a dashed line, one lamp a block): items cyan-teal, fluid blue (or the liquid's own colour),
+    gas pale yellow-white (or the gas's own colour), essentia purple. Only the lanes whose networks touch something
+    show (a gas tube once a gas went through). A slim dark collar at each join, a dark core at corners and joins
+    (with the tier's colour; the Universal Pipe's teal), a dark plate on a machine face with a lit icon per lane and a
+    ring in the faces' mode colour. The strips are full-bright and pulse slowly (`conduitGlowPulse = false` in the
+    config: steady). It costs nothing a frame: it is drawn into the chunk once and again only when what it carries
+    changes; the pulse is one shared animated texture.
   - **Its menu** is a pipe face's menu with three tabs down the right, one per lane (grey bar: that lane touches
     nothing there). A tag typed on a face goes on every lane touching that block (one tag per face).
     Sneak-right-click an arm with an empty hand: every lane there takes the next mode.

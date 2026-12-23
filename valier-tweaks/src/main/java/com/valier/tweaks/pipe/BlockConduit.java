@@ -33,10 +33,12 @@ public class BlockConduit extends BlockPipe {
 
     @SideOnly(Side.CLIENT)
     private IIcon[] icons;
-    /** The strands' grey texture, tinted per strand (client). */
-    public IIcon strand;
-    /** The hull casing (its window cut out), and its runes: pulsing (an animated texture) and steady. */
-    public IIcon casing, runes, runesStill;
+    /**
+     * Client: a lane's tube, its glow strip (pulsing: an animated texture; steady), and the plate's lane icons (items,
+     * fluid, gas, essentia).
+     */
+    public IIcon tube, glow, glowStill, ring;
+    public final IIcon[] laneIcons = new IIcon[4];
 
     public BlockConduit() {
         super(PipeKind.ITEM);
@@ -87,10 +89,11 @@ public class BlockConduit extends BlockPipe {
         icons = new IIcon[PipeTier.COUNT];
         for (int t = 0; t < PipeTier.COUNT; t++) icons[t] = reg.registerIcon(ValierTweaks.MODID + ":conduit_" + tierOf(t));
         plate = reg.registerIcon(ValierTweaks.MODID + ":conduit_plate");
-        strand = reg.registerIcon(ValierTweaks.MODID + ":conduit_strand");
-        casing = reg.registerIcon(ValierTweaks.MODID + ":conduit_casing");
-        runes = reg.registerIcon(ValierTweaks.MODID + ":conduit_runes");
-        runesStill = reg.registerIcon(ValierTweaks.MODID + ":conduit_runes_still");
+        tube = reg.registerIcon(ValierTweaks.MODID + ":conduit_tube");
+        glow = reg.registerIcon(ValierTweaks.MODID + ":conduit_glow");
+        glowStill = reg.registerIcon(ValierTweaks.MODID + ":conduit_glow_still");
+        ring = reg.registerIcon(ValierTweaks.MODID + ":conduit_ring");
+        for (int k = 0; k < laneIcons.length; k++) laneIcons[k] = reg.registerIcon(ValierTweaks.MODID + ":conduit_icon_" + k);
         blockIcon = icons[0];
     }
 
