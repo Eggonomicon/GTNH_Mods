@@ -31,7 +31,8 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  * <li>A wall: a row per skin (Classic at the bottom), LV barrels of water at 10%, 50% and 100%, a gap, lava at 10%,
  * 50% and 100%, and an empty one.</li>
  * <li>Close up: the Classic and Sci-fi rows.</li>
- * <li>The menus of three barrels: water at 10% and 50%, lava at 100%.</li>
+ * <li>The menus of three barrels: water at 10% and 50%, lava at 100%. 2.17.0: the 50% water ones are linked on "water",
+ * the full lava ones on "lava"; linked barrels' amounts are violet.</li>
  * </ol>
  */
 public final class DevTanks {
@@ -114,6 +115,10 @@ public final class DevTanks {
                     barrel(w, baseX + 4 + i, y, k, FluidRegistry.LAVA, LEVELS[i]);
                 }
                 barrel(w, baseX + 8, y, k, null, 0);
+            }
+            for (int k = 0; k < BarrelSkin.COUNT; k++) {
+                com.valier.tweaks.storage.TankBarrelSelfTest.linkForShots(w, baseX + 1, baseY + k, baseZ, "water");
+                if (k > 1) com.valier.tweaks.storage.TankBarrelSelfTest.linkForShots(w, baseX + 6, baseY + k, baseZ, "lava");
             }
             ValierTweaks.LOG.info("[DevTanks] scene built at {} {} {}", baseX, baseY, baseZ);
         }

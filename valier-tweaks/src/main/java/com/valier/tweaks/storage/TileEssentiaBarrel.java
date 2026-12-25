@@ -32,8 +32,6 @@ import thaumcraft.api.aspects.IEssentiaTransport;
 public class TileEssentiaBarrel extends TileTankBarrel
     implements IAspectSource, IEssentiaTransport, thaumicenergistics.api.storage.IAspectStorage {
 
-    /** The aspect it holds or is locked to; null when empty. */
-    Aspect aspect;
     /** Whether a Thaumcraft transport block (not a Valier tube, which pushes by itself) is beside it. */
     boolean pulls;
 
@@ -42,27 +40,14 @@ public class TileEssentiaBarrel extends TileTankBarrel
         return BlockTankBarrel.ESSENTIA;
     }
 
-    @Override
-    long perStack() {
-        return 8;
-    }
-
-    @Override
-    public boolean holdsKind() {
-        return aspect != null;
-    }
-
-    @Override
-    void forgetKind() {
-        aspect = null;
-    }
-
+    /** The aspect it holds or is locked to; null when empty. */
     public Aspect aspect() {
-        return aspect;
+        return (Aspect) store().what;
     }
 
     @Override
     public String aspectTag() {
+        Aspect aspect = aspect();
         return aspect == null ? null : aspect.getTag();
     }
 
@@ -71,49 +56,37 @@ public class TileEssentiaBarrel extends TileTankBarrel
         return usePhial(p, held);
     }
 
-    @Override
-    void writeKind(NBTTagCompound t) {
-        if (aspect != null) t.setString("Aspect", aspect.getTag());
-    }
-
-    @Override
-    void readKind(NBTTagCompound t) {
-        aspect = t.hasKey("Aspect") ? Aspect.getAspect(t.getString("Aspect")) : null;
-    }
-
-    @Override
-    public String kindName() {
-        return aspect == null ? "nothing" : aspect.getName();
-    }
-
     /** What it holds, as an int (Thaumcraft's numbers are ints). */
     int held() {
-        return (int) Math.min(amount, Integer.MAX_VALUE);
+        return (int) Math.min(amount(), Integer.MAX_VALUE);
     }
 
     boolean takes(Aspect a) {
-        return a != null && (aspect == null ? !locked : aspect == a);
+        TankStore st = store();
+        return a != null && (st.what == null ? !st.locked : st.what == a);
     }
 
     /** Puts up to n of an aspect in; returns what it took (void overflow: all of it). */
     int insert(Aspect a, int n, boolean simulate) {
         if (n <= 0 || !takes(a)) return 0;
-        int put = (int) Math.min(n, room());
+        TankStore st = store();
+        int put = (int) Math.min(n, st.room());
         if (!simulate && put > 0) {
-            aspect = a;
-            amount += put;
-            changed();
+            st.what = a;
+            st.amount += put;
+            st.changed();
         }
-        return voidOverflow ? n : put;
+        return st.voidOverflow ? n : put;
     }
 
     /** Takes up to n of an aspect out; returns what came out. */
     int extract(Aspect a, int n, boolean simulate) {
-        if (a == null || a != aspect || n <= 0 || amount <= 0) return 0;
-        int out = (int) Math.min(n, amount);
+        TankStore st = store();
+        if (a == null || a != st.what || n <= 0 || st.amount <= 0) return 0;
+        int out = (int) Math.min(n, st.amount);
         if (!simulate) {
-            amount -= out;
-            changed();
+            st.amount -= out;
+            st.changed();
         }
         return out;
     }
@@ -123,7 +96,8 @@ public class TileEssentiaBarrel extends TileTankBarrel
     @Override
     public AspectList getAspects() {
         AspectList l = new AspectList();
-        if (aspect != null && amount > 0) l.add(aspect, held());
+        Aspect a = getEssentiaType(ForgeDirection.UNKNOWN);
+        if (a != null) l.add(a, held());
         return l;
     }
 
@@ -144,7 +118,7 @@ public class TileEssentiaBarrel extends TileTankBarrel
 
     @Override
     public boolean takeFromContainer(Aspect tag, int n) {
-        if (worldObj != null && worldObj.isRemote || tag == null || tag != aspect || amount < n) return false;
+        if (worldObj != null && worldObj.isRemote || !doesContainerContainAmount(tag, n)) return false;
         extract(tag, n, false);
         return true;
     }
@@ -159,7 +133,7 @@ public class TileEssentiaBarrel extends TileTankBarrel
 
     @Override
     public boolean doesContainerContainAmount(Aspect tag, int n) {
-        return tag != null && tag == aspect && amount >= n;
+        return tag != null && tag == aspect() && amount() >= n;
     }
 
     @Override
@@ -172,7 +146,7 @@ public class TileEssentiaBarrel extends TileTankBarrel
 
     @Override
     public int containerContains(Aspect tag) {
-        return tag != null && tag == aspect ? held() : 0;
+        return tag != null && tag == aspect() ? held() : 0;
     }
 
     // ---- IEssentiaTransport (tubes, alembics, the Thaumatorium; Valier Essentia Tubes) -------------------------
@@ -197,14 +171,15 @@ public class TileEssentiaBarrel extends TileTankBarrel
 
     @Override
     public Aspect getSuctionType(ForgeDirection face) {
-        return aspect;
+        return aspect();
     }
 
     /** A jar's: 32, or 64 locked (a labelled jar); 0 full (unless it voids). */
     @Override
     public int getSuctionAmount(ForgeDirection face) {
-        if (room() <= 0 && !voidOverflow) return 0;
-        return locked ? 64 : 32;
+        TankStore st = store();
+        if (st.room() <= 0 && !st.voidOverflow) return 0;
+        return st.locked ? 64 : 32;
     }
 
     @Override
@@ -221,7 +196,8 @@ public class TileEssentiaBarrel extends TileTankBarrel
 
     @Override
     public Aspect getEssentiaType(ForgeDirection face) {
-        return amount > 0 ? aspect : null;
+        TankStore st = store();
+        return st.isEmpty() ? null : (Aspect) st.what;
     }
 
     @Override
@@ -231,7 +207,7 @@ public class TileEssentiaBarrel extends TileTankBarrel
 
     @Override
     public int getMinimumSuction() {
-        return locked ? 64 : 32;
+        return locked() ? 64 : 32;
     }
 
     @Override
@@ -262,6 +238,7 @@ public class TileEssentiaBarrel extends TileTankBarrel
 
     @Override
     void loaded() {
+        super.loaded();
         pulls = false;
         lookAround();
     }
@@ -302,10 +279,10 @@ public class TileEssentiaBarrel extends TileTankBarrel
             ForgeDirection o = d.getOpposite();
             if (!ic.isConnectable(o) || !ic.canOutputTo(o) || ic.getEssentiaAmount(o) <= 0) continue;
             if (ic.getSuctionAmount(o) >= suction || suction < ic.getMinimumSuction()) continue;
-            Aspect a = aspect != null ? aspect : ic.getEssentiaType(o);
+            Aspect a = aspect() != null ? aspect() : ic.getEssentiaType(o);
             if (!takes(a)) continue;
             int want = (int) Math.min(8, room());
-            if (want <= 0 && !voidOverflow) return;
+            if (want <= 0 && !voids()) return;
             int got = ic.takeEssentia(a, Math.max(1, want), o);
             if (got > 0) insert(a, got, false);
         }
@@ -321,7 +298,8 @@ public class TileEssentiaBarrel extends TileTankBarrel
         if (held == null || held.getItem() != thaumcraft.common.config.ConfigItems.itemEssence) return false;
         IEssentiaContainerItem it = (IEssentiaContainerItem) held.getItem();
         if (held.getItemDamage() == 0) { // empty
-            if (aspect == null || amount < 8) return true;
+            Aspect aspect = aspect();
+            if (aspect == null || amount() < 8) return true;
             ItemStack full = new ItemStack(held.getItem(), 1, 1);
             it.setAspects(full, new AspectList().add(aspect, 8));
             extract(aspect, 8, false);
@@ -332,7 +310,7 @@ public class TileEssentiaBarrel extends TileTankBarrel
         if (in == null || in.size() != 1) return true;
         Aspect a = in.getAspects()[0];
         int n = in.getAmount(a);
-        if (n <= 0 || !takes(a) || room() < n && !voidOverflow) return true;
+        if (n <= 0 || !takes(a) || room() < n && !voids()) return true;
         insert(a, n, false);
         TankBarrelClicks.swapOne(p, held, new ItemStack(held.getItem(), 1, 0));
         return true;

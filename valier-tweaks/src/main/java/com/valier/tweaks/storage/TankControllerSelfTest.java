@@ -153,7 +153,7 @@ public final class TankControllerSelfTest { // public: Forge calls its tick hand
 
     long total(TileTankController c) {
         long n = 0;
-        for (TileTankBarrel b : c.barrels) n += b.amount;
+        for (TileTankBarrel b : c.barrels) n += b.amount();
         return n;
     }
 
@@ -163,7 +163,7 @@ public final class TankControllerSelfTest { // public: Forge calls its tick hand
         TileFluidBarrel b2 = fluidBarrel(at(4, 2), water(10_000)); // chained through b1
         TileFluidBarrel b4 = fluidBarrel(at(5, 2), null); // empty, chained
         TileFluidBarrel b3 = fluidBarrel(at(2, 3), lava(5000)); // touches it; locked: it keeps lava when the hand checks empty it
-        b3.locked = true;
+        b3.store().locked = true;
         put(at(1, 2), ModBlocks.barrel, 0); // an item barrel: not its kind
         fluidBarrel(at(2, 5), water(1000)); // apart: one block of air between
         FluidTankInfo[] info = c.getTankInfo(ForgeDirection.NORTH);

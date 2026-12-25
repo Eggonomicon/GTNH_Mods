@@ -15,80 +15,54 @@ import net.minecraftforge.fluids.IFluidHandler;
  */
 public class TileFluidBarrel extends TileTankBarrel implements IFluidHandler {
 
-    /** The fluid it holds or is locked to (its amount is unused: {@link #amount} is the count); null when empty. */
-    FluidStack fluid;
-
     @Override
     public int kind() {
         return BlockTankBarrel.FLUID;
     }
 
-    @Override
-    long perStack() {
-        return 1000;
-    }
-
-    @Override
-    public boolean holdsKind() {
-        return fluid != null;
-    }
-
-    @Override
-    void forgetKind() {
-        fluid = null;
-    }
-
+    /** The fluid it holds or is locked to (its amount is unused: {@link #amount} is the count); null when empty. */
     public FluidStack fluid() {
-        return fluid;
-    }
-
-    @Override
-    void writeKind(NBTTagCompound t) {
-        if (fluid != null) t.setTag("Fluid", fluid.writeToNBT(new NBTTagCompound()));
-    }
-
-    @Override
-    void readKind(NBTTagCompound t) {
-        fluid = t.hasKey("Fluid", 10) ? FluidStack.loadFluidStackFromNBT(t.getCompoundTag("Fluid")) : null;
-        if (fluid != null) fluid.amount = 1000;
-    }
-
-    @Override
-    public String kindName() {
-        return fluid == null ? "nothing" : fluid.getLocalizedName();
+        return (FluidStack) store().what;
     }
 
     /** Whether this fluid may go in (its own fluid; any fluid when empty and not locked). */
     public boolean takes(FluidStack f) {
-        return f != null && f.getFluid() != null && (fluid == null ? !locked : fluid.isFluidEqual(f));
+        return takes(store(), f);
+    }
+
+    private static boolean takes(TankStore st, FluidStack f) {
+        return f != null && f.getFluid() != null && (st.what == null ? !st.locked : ((FluidStack) st.what).isFluidEqual(f));
     }
 
     // ---- filling and draining (longs: the barrel's own use; the Forge calls below are ints) ----------------------
 
     /** Puts up to n of a fluid in; returns what it took (void overflow: all of it, keeping what fits). */
     long insert(FluidStack f, long n, boolean simulate) {
-        if (n <= 0 || !takes(f)) return 0;
-        long put = Math.min(n, room());
+        TankStore st = store();
+        if (n <= 0 || !takes(st, f)) return 0;
+        long put = Math.min(n, st.room());
         if (!simulate && put > 0) {
-            if (fluid == null) {
-                fluid = f.copy();
-                fluid.amount = 1000;
+            if (st.what == null) {
+                FluidStack one = f.copy();
+                one.amount = 1000;
+                st.what = one;
             }
-            amount += put;
-            changed();
+            st.amount += put;
+            st.changed();
         }
-        return voidOverflow ? n : put;
+        return st.voidOverflow ? n : put;
     }
 
     /** Takes up to n out; returns what came out (null: nothing). */
     FluidStack extract(long n, boolean simulate) {
-        if (fluid == null || amount <= 0 || n <= 0) return null;
-        int out = (int) Math.min(Math.min(n, amount), Integer.MAX_VALUE);
-        FluidStack s = fluid.copy();
+        TankStore st = store();
+        if (st.isEmpty() || n <= 0) return null;
+        int out = (int) Math.min(Math.min(n, st.amount), Integer.MAX_VALUE);
+        FluidStack s = ((FluidStack) st.what).copy();
         s.amount = out;
         if (!simulate) {
-            amount -= out;
-            changed();
+            st.amount -= out;
+            st.changed();
         }
         return s;
     }
@@ -101,7 +75,8 @@ public class TileFluidBarrel extends TileTankBarrel implements IFluidHandler {
 
     @Override
     public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
-        if (resource == null || fluid == null || !fluid.isFluidEqual(resource)) return null;
+        FluidStack fluid = resource == null ? null : fluid();
+        if (fluid == null || !fluid.isFluidEqual(resource)) return null;
         return drain(from, resource.amount, doDrain);
     }
 
@@ -113,21 +88,24 @@ public class TileFluidBarrel extends TileTankBarrel implements IFluidHandler {
 
     @Override
     public boolean canFill(ForgeDirection from, Fluid f) {
-        return f != null && (fluid == null ? !locked : fluid.getFluid() == f) && (room() > 0 || voidOverflow);
+        TankStore st = store();
+        return f != null && (st.what == null ? !st.locked : ((FluidStack) st.what).getFluid() == f) && (st.room() > 0 || st.voidOverflow);
     }
 
     @Override
     public boolean canDrain(ForgeDirection from, Fluid f) {
-        return fluid != null && amount > 0 && (f == null || fluid.getFluid() == f);
+        TankStore st = store();
+        return !st.isEmpty() && (f == null || ((FluidStack) st.what).getFluid() == f);
     }
 
     @Override
     public FluidTankInfo[] getTankInfo(ForgeDirection from) {
+        TankStore st = store();
         FluidStack s = null;
-        if (fluid != null && amount > 0) {
-            s = fluid.copy();
-            s.amount = (int) Math.min(amount, Integer.MAX_VALUE);
+        if (!st.isEmpty()) {
+            s = ((FluidStack) st.what).copy();
+            s.amount = (int) Math.min(st.amount, Integer.MAX_VALUE);
         }
-        return new FluidTankInfo[] { new FluidTankInfo(s, (int) Math.min(capacity(), Integer.MAX_VALUE)) };
+        return new FluidTankInfo[] { new FluidTankInfo(s, (int) Math.min(st.capacity(), Integer.MAX_VALUE)) };
     }
 }

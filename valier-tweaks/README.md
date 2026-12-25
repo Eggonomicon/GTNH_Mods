@@ -6,6 +6,21 @@ Gameplay additions for the Valier server. **Since 2.0.0 it is needed on the serv
 The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar
 (the same jar, named `valiertweaks.jar`; keep only one Valier Tweaks jar in `mods`).
 
+## 2.17.0: Channels for Fluid and Essentia Barrels (every player needs 2.17.0)
+
+- **Linked Fluid and Essentia Barrels**, as item barrels: in the menu (sneak + right-click, empty hand) type a channel
+  name, or click one of your team's, and Link. Every barrel on a channel shares one store, in any place or dimension,
+  loaded or not, and the channel holds the sum of its barrels' capacities. Lock and void overflow are the channel's.
+  - A barrel holding something joins only an empty channel or one holding the same fluid or aspect; leaving (Unlink,
+    broken, picked up) it takes along what the rest can't hold. Its item remembers the channel and rejoins when placed.
+  - Fluid, essentia and item barrels each have their own channels: the same name on two kinds is two channels.
+  - A Fluid or Essentia Controller touching several barrels of one channel counts it once.
+  - A linked barrel's amount on its face is violet. The gauge in the menu moved beside the buttons.
+- **WAILA** says what a Fluid or Essentia Barrel holds, its tier, channel, lock and void overflow (option "Valier
+  barrels").
+- A linked barrel's menu now opens with its channel's name in the box, for item barrels too (it was empty, so the button
+  said Link instead of Unlink).
+
 ## 2.16.1: Valier Conduits and the Universal Pipe (every player needs 2.16.1: a new block)
 
 - **Valier Conduit**: one pipe with three **lanes**: items, fluids (gases too: GregTech's gases are fluids) and

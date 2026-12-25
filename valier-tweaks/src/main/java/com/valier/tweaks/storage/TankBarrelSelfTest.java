@@ -44,6 +44,11 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  * Thaumic Energistics putting in and taking out, an upgrade and a pick-up; only barrels with a TC block beside them
  * are on the pull list.</li>
  * </ul>
+ * <ul>
+ * <li>2.17.0, channels: two fluid barrels on one share its water and capacity; lava, another kind and another team kept
+ * out; lock, upgrade, a controller counting it once; picked up (what the rest can't hold goes along) and placed again,
+ * also when Forge undoes the placement; saved and loaded; essentia barrels the same.</li>
+ * </ul>
  * Builds, runs {@value #TICKS} ticks, checks, clears.
  */
 public final class TankBarrelSelfTest { // public: Forge calls its tick handler from another class loader
@@ -75,12 +80,14 @@ public final class TankBarrelSelfTest { // public: Forge calls its tick handler 
             fluidCalls();
             fluidHands();
             fluidUpgradeMenuPickup();
+            channels();
             ae2();
             gtRig();
             if (Loader.isModLoaded("Thaumcraft") && ModBlocks.essentiaBarrel != null) {
                 Tc t = new Tc();
                 tc = t;
                 t.immediate();
+                t.linked();
                 t.build();
             } else SelfTest.log("tankbarrels: Thaumcraft isn't loaded; no essentia checks");
         } catch (Throwable e) {
@@ -140,16 +147,16 @@ public final class TankBarrelSelfTest { // public: Forge calls its tick handler 
         int more = f.fill(ForgeDirection.EAST, water(100_000), true);
         SelfTest.check(more == 57_000 && f.amount() == 64_000 && f.fill(ForgeDirection.EAST, water(1), false) == 0
             && f.comparator() == 15, "full, it takes only what fits (57,000), then nothing; the comparator reads 15");
-        f.voidOverflow = true;
+        f.store().voidOverflow = true;
         int voided = f.fill(ForgeDirection.EAST, water(5000), true);
         SelfTest.check(voided == 5000 && f.amount() == 64_000, "void overflow on: full, it still takes water and destroys it");
-        f.voidOverflow = false;
+        f.store().voidOverflow = false;
         f.drain(ForgeDirection.UP, 32_000, true);
         SelfTest.check(f.comparator() == 8, "half full, the comparator reads 8 (" + f.comparator() + ")");
         f.drain(ForgeDirection.UP, Integer.MAX_VALUE, true);
         SelfTest.check(f.fluid() == null && f.fill(ForgeDirection.UP, new FluidStack(FluidRegistry.LAVA, 1000), true) == 1000,
             "emptied, it forgets water and takes lava");
-        f.setLocked(true);
+        f.store().setLocked(true);
         f.drain(ForgeDirection.UP, 1000, true);
         SelfTest.check(f.fluid() != null && f.fluid()
             .getFluid() == FluidRegistry.LAVA && f.fill(ForgeDirection.UP, water(10), true) == 0
@@ -212,7 +219,7 @@ public final class TankBarrelSelfTest { // public: Forge calls its tick handler 
         m.apply(player, BarrelMenu.LOCK, 0, 0, null, null);
         m.apply(player, BarrelMenu.VOID, 0, 0, null, null);
         m.apply(player, BarrelMenu.SKIN, 1, 0, null, null);
-        NBTTagCompound st = m.state();
+        NBTTagCompound st = m.state(null);
         SelfTest.check(f.locked() && f.voids() && f.skin == BarrelSkin.DARK && st.getBoolean("Locked") && st.getLong("Amount") == 20_000
             && st.hasKey("Fluid"), "its menu locks it, turns void overflow on and gives it the next look, and shows it all");
         ItemStack item = TankBarrelClicks.toItem(f);
@@ -230,6 +237,149 @@ public final class TankBarrelSelfTest { // public: Forge calls its tick handler 
         TileFluidBarrel g = te instanceof TileFluidBarrel ? (TileFluidBarrel) te : null;
         SelfTest.check(put && g != null && g.amount() == 20_000 && g.tier == 1 && g.skin == BarrelSkin.DARK && g.locked() && g.voids(),
             "placed again, it holds the same water, tier, look, lock and void setting");
+    }
+
+    /** The screenshot tool's: links the barrel there. */
+    public static void linkForShots(net.minecraft.world.World w, int x, int y, int z, String name) {
+        TileEntity te = w.getTileEntity(x, y, z);
+        TankChannels d = TankChannels.get();
+        if (te instanceof TileTankBarrel && d != null) d.join((TileTankBarrel) te, ((TileTankBarrel) te).scopeOf(null), name);
+    }
+
+    /** The menu's Link button (or Unlink, name null); returns its note. */
+    String link(TileTankBarrel t, String name) {
+        TankBarrelMenu m = new TankBarrelMenu(player.inventory, t, world, t.xCoord, t.yCoord, t.zCoord);
+        m.apply(player, name == null ? BarrelMenu.UNLINK : BarrelMenu.LINK, 0, 0, null, name);
+        return m.note;
+    }
+
+    void channels() {
+        String ch = "selftest-tank";
+        ForgeDirection up = ForgeDirection.UP;
+        TankChannels d = TankChannels.get();
+        d.channels.values()
+            .removeIf(x -> x.name.startsWith("selftest-tank")); // left in the world by a run that failed or was stopped
+        int[] pa = at(1, 8), pb = at(2, 8), pc = at(5, 8);
+        TileFluidBarrel a = (TileFluidBarrel) barrel(pa, ModBlocks.fluidBarrel, 0), b = (TileFluidBarrel) barrel(pb, ModBlocks.fluidBarrel, 0),
+            c = (TileFluidBarrel) barrel(pc, ModBlocks.fluidBarrel, 0);
+        a.fill(up, water(10_000), true);
+        b.fill(up, water(5000), true);
+        c.fill(up, new FluidStack(FluidRegistry.LAVA, 1000), true);
+        String n1 = link(a, ch), n2 = link(b, ch), n3 = link(c, ch);
+        SelfTest.check(n1.isEmpty() && n2.isEmpty() && a.amount() == 15_000 && b.amount() == 15_000 && a.capacity() == 128_000
+            && a.store() == b.store(), "two fluid barrels linked on one channel share 15,000 of 128,000 mB (" + a.amount() + ", " + b.amount() + ")");
+        SelfTest.check(!n3.isEmpty() && c.channel()
+            .isEmpty() && c.amount() == 1000, "a barrel of lava can't join it, and keeps its lava (\"" + n3 + "\")");
+        b.drain(up, 4000, true);
+        SelfTest.check(a.amount() == 11_000 && a.getTankInfo(up)[0].fluid.amount == 11_000, "4,000 mB drained from one is gone from the other ("
+            + a.amount() + ")");
+        NBTTagCompound menu = new TankBarrelMenu(player.inventory, a, world, pa[0], pa[1], pa[2]).state(player);
+        SelfTest.check(ch.equals(menu.getString("Channel")) && menu.getInteger("Barrels") == 2 && menu.getTagList("Channels", 10)
+            .tagCount() == 1, "the menu says its channel, its 2 barrels, and lists the team's channels");
+        // Another team, and another kind, don't see it.
+        String mine = a.scope;
+        SelfTest.check(d.find(BlockTankBarrel.FLUID, mine, ch) != null && d.find(BlockTankBarrel.ESSENTIA, mine, ch) == null
+            && d.of(BlockTankBarrel.FLUID, "someone-else")
+                .isEmpty(), "another team has no such channel, nor do essentia barrels");
+        // A controller beside both counts the channel once.
+        int[] pk = at(1, 9);
+        put(pk, ModBlocks.fluidController, 0);
+        TileFluidController k = (TileFluidController) world.getTileEntity(pk[0], pk[1], pk[2]);
+        FluidTankInfo[] info = k.getTankInfo(up);
+        SelfTest.check(k.barrels.size() == 2 && k.stores.size() == 1 && k.holds(water(1)) == 11_000 && info.length == 1
+            && info[0].capacity == 128_000 && k.drain(up, water(1000), true).amount == 1000 && a.amount() == 10_000,
+            "a Fluid Controller touching both counts their channel once (" + k.holds(water(1)) + " mB)");
+        // Lock and upgrade.
+        link(b, null);
+        SelfTest.check(b.channel()
+            .isEmpty() && b.amount() == 0 && a.amount() == 10_000 && a.capacity() == 64_000 && k.getTankInfo(up).length == 2,
+            "unlinked, one leaves the 10,000 mB to the other (the rest can hold it), and the controller sees both apart");
+        link(b, ch);
+        a.store()
+            .setLocked(true);
+        hold(new ItemStack(ModBlocks.barrelUpgrade, 1, 1));
+        TankBarrelClicks.rightClick(player, a);
+        hold(null);
+        SelfTest.check(b.locked() && b.capacity() == 576_000, "a lock and an LV upgrade on one count for the channel (" + b.capacity() + " mB)");
+        // More than b alone holds; then a is picked up: it takes what b can't hold.
+        b.fill(up, water(290_000), true);
+        long had = b.amount();
+        TankBarrelClicks.pickUp(player, a, null);
+        ItemStack item = take(ModBlocks.fluidBarrel);
+        NBTTagCompound tag = item == null ? null : ItemBlockTankBarrel.tag(item);
+        long in = tag == null ? -1 : tag.getLong("Amount");
+        SelfTest.check(had == 300_000 && b.amount() == 64_000 && in == 236_000 && ch.equals(tag.getString("Channel")),
+            "picked up, one takes along what the other can't hold (" + b.amount() + " + " + in + " mB) and remembers the channel");
+        if (item != null) {
+            world.setBlock(pa[0], pa[1] - 1, pa[2], Blocks.stone); // what the placing clicks on
+            // Forge undoes this placement: the item keeps it all, the channel gets nothing.
+            world.captureBlockSnapshots = true;
+            boolean put = item.copy()
+                .tryPlaceItemIntoWorld(player, world, pa[0], pa[1] - 1, pa[2], 1, 0.5F, 1F, 0.5F);
+            world.captureBlockSnapshots = false;
+            long during = b.amount();
+            TileEntity te = world.getTileEntity(pa[0], pa[1], pa[2]);
+            put &= te instanceof TileFluidBarrel && ((TileFluidBarrel) te).amount() == 236_000; // it stands there, not joined yet
+            if (te instanceof TileTankBarrel) ((TileTankBarrel) te).pickedUp = true;
+            world.capturedBlockSnapshots.clear();
+            world.setBlockToAir(pa[0], pa[1], pa[2]);
+            BarrelSync.flushPlaced();
+            SelfTest.check(put && during == 64_000 && b.amount() == 64_000 && d.find(BlockTankBarrel.FLUID, mine, ch)
+                .barrels() == 1, "a placement Forge undoes puts nothing in the channel (" + b.amount() + " mB)");
+            world.captureBlockSnapshots = true;
+            item.tryPlaceItemIntoWorld(player, world, pa[0], pa[1] - 1, pa[2], 1, 0.5F, 1F, 0.5F);
+            world.captureBlockSnapshots = false;
+            world.capturedBlockSnapshots.clear();
+            BarrelSync.flushPlaced();
+            te = world.getTileEntity(pa[0], pa[1], pa[2]);
+            SelfTest.check(te instanceof TileFluidBarrel && ch.equals(((TileFluidBarrel) te).channel()) && b.amount() == 300_000,
+                "placed again, it is back on its channel with its water (" + b.amount() + " mB)");
+        }
+        // Saved and loaded.
+        NBTTagCompound saved = new NBTTagCompound(), tile = new NBTTagCompound();
+        d.writeToNBT(saved);
+        TankChannels copy = new TankChannels(TankChannels.NAME);
+        copy.readFromNBT(saved);
+        TankChannels.Channel cc = copy.find(BlockTankBarrel.FLUID, mine, ch);
+        b.writeToNBT(tile);
+        TileFluidBarrel again = new TileFluidBarrel();
+        again.readFromNBT(tile);
+        SelfTest.check(cc != null && cc.barrels() == 2 && cc.store.amount == 300_000 && cc.store.locked && cc.store.capacity() == 576_000
+            && ch.equals(again.channel) && again.own.amount == 0, "the channel and its barrels' links are saved and loaded");
+        // Cost: a linked barrel's fill and drain.
+        long t0 = System.nanoTime();
+        for (int i = 0; i < 100_000; i++) {
+            b.fill(up, water(10), true);
+            b.drain(up, 10, true);
+        }
+        long ns = (System.nanoTime() - t0) / 200_000;
+        SelfTest.check(ns < 2000 && b.amount() == 300_000, "a fill or drain of a linked barrel costs " + ns + " ns");
+        // The last ones leave: all of it stays with the last, and the channel is gone.
+        TileEntity te = world.getTileEntity(pa[0], pa[1], pa[2]);
+        if (te instanceof TileTankBarrel) {
+            link(b, null);
+            link((TileTankBarrel) te, null);
+            SelfTest.check(b.amount() + ((TileTankBarrel) te).amount() == 300_000 && d.find(BlockTankBarrel.FLUID, mine, ch) == null,
+                "all unlinked, the 300,000 mB are in the barrels and the channel is gone");
+        }
+        c.pickedUp = b.pickedUp = true;
+        for (int[] p : new int[][] { pk, pa, pb, pc }) {
+            TileEntity x = world.getTileEntity(p[0], p[1], p[2]);
+            if (x instanceof TileTankBarrel) ((TileTankBarrel) x).pickedUp = true;
+            world.setBlockToAir(p[0], p[1], p[2]);
+        }
+    }
+
+    /** Takes a block's item out of the player's inventory. */
+    ItemStack take(Block b) {
+        for (int i = 0; i < player.inventory.mainInventory.length; i++) {
+            ItemStack s = player.inventory.mainInventory[i];
+            if (s != null && Block.getBlockFromItem(s.getItem()) == b) {
+                player.inventory.mainInventory[i] = null;
+                return s;
+            }
+        }
+        return null;
     }
 
     void ae2() {
@@ -321,10 +471,10 @@ public final class TankBarrelSelfTest { // public: Forge calls its tick handler 
             SelfTest.check(e.getSuctionAmount(ForgeDirection.UP) == 32 && e.takeEssentia(IGNIS, 20, ForgeDirection.EAST) == 20
                 && e.addEssentia(IGNIS, 5, ForgeDirection.WEST) == 5 && e.amount() == 485,
                 "as a transport: suction 32 (a jar's), 20 out and 5 in through its sides");
-            e.setLocked(true);
+            e.store().setLocked(true);
             SelfTest.check(e.getSuctionAmount(ForgeDirection.UP) == 64 && e.getSuctionType(ForgeDirection.UP) == IGNIS,
                 "locked, its suction is a labelled jar's: 64 for ignis");
-            e.setLocked(false);
+            e.store().setLocked(false);
             // Phials by hand.
             hold(new ItemStack(thaumcraft.common.config.ConfigItems.itemEssence, 1, 0));
             TankBarrelClicks.rightClick(player, e);
@@ -371,6 +521,28 @@ public final class TankBarrelSelfTest { // public: Forge calls its tick handler 
                 && ((TileEssentiaBarrel) te).tier == 1, "picked up and placed again, it holds the same " + had + " ignis at LV");
         }
 
+        /** 2.17.0: essentia barrels on one channel. */
+        void linked() {
+            String ch = "selftest-tank-e";
+            int[] pa = at(12, 1), pb = at(14, 1);
+            TileEssentiaBarrel a = (TileEssentiaBarrel) barrel(pa, ModBlocks.essentiaBarrel, 0),
+                b = (TileEssentiaBarrel) barrel(pb, ModBlocks.essentiaBarrel, 0);
+            a.addToContainer(IGNIS, 100);
+            String n1 = link(a, ch), n2 = link(b, ch);
+            SelfTest.check(n1.isEmpty() && n2.isEmpty() && b.containerContains(IGNIS) == 100 && b.capacity() == 1024
+                && !b.doesContainerAccept(AQUA) && b.getSuctionType(ForgeDirection.UP) == IGNIS && b.takeFromContainer(IGNIS, 30)
+                && a.amount() == 70 && a.getAspects()
+                    .getAmount(IGNIS) == 70, "two essentia barrels linked on one channel share their ignis: 30 taken from one leave 70 in both ("
+                        + a.amount() + ", " + b.amount() + ")");
+            link(a, null);
+            link(b, null);
+            SelfTest.check(a.amount() + b.amount() == 70, "unlinked, the 70 ignis are still there");
+            for (int[] p : new int[][] { pa, pb }) {
+                ((TileTankBarrel) world.getTileEntity(p[0], p[1], p[2])).pickedUp = true;
+                world.setBlockToAir(p[0], p[1], p[2]);
+            }
+        }
+
         /** The rigs the next {@value #TICKS} ticks run. */
         void build() {
             pullersBefore = BarrelSync.pullers();
@@ -380,9 +552,10 @@ public final class TankBarrelSelfTest { // public: Forge calls its tick handler 
             put(up(inJar, 1), thaumcraft.common.config.ConfigBlocks.blockTube, 0);
             inBarrel = up(at(8, 10), 1);
             TileEssentiaBarrel a = (TileEssentiaBarrel) barrel(inBarrel, ModBlocks.essentiaBarrel, 0);
-            a.aspect = IGNIS;
-            a.locked = true;
-            a.changed();
+            a.store().what = IGNIS;
+            a.store().locked = true;
+            a.store()
+                .changed();
             // Out: an unlocked barrel of 40 ignis beside a TC tube over an ignis-labelled jar.
             outJar = at(11, 10);
             jar(outJar, null, 0, IGNIS);

@@ -23,8 +23,8 @@ public final class BarrelSync {
     private static final List<TileBarrel> LOADED = new ArrayList<>();
     /** Barrels placed while Forge could still undo it, with what their item held (see ItemBlockBarrel). */
     private static final List<Object[]> PLACED = new ArrayList<>();
-    /** 2.14.0: fluid and essentia barrels whose face and comparators wait for the next 10th tick. */
-    private static final Set<TileTankBarrel> TANK_DIRTY = Collections.newSetFromMap(new IdentityHashMap<>());
+    /** 2.14.0: fluid and essentia barrels' stores that changed: their barrels' faces and comparators wait for the next 10th tick. */
+    private static final Set<TankStore> TANK_DIRTY = Collections.newSetFromMap(new IdentityHashMap<>());
     private static final List<TileTankBarrel> TANK_LOADED = new ArrayList<>();
     /** 2.14.0: essentia barrels with a Thaumcraft tube or alembic beside them: they draw from it every 5 ticks. */
     private static final Set<TileTankBarrel> PULLERS = Collections.newSetFromMap(new IdentityHashMap<>());
@@ -43,8 +43,8 @@ public final class BarrelSync {
         LOADED.add(t);
     }
 
-    static void tankChanged(TileTankBarrel t) {
-        TANK_DIRTY.add(t);
+    static void tankChanged(TankStore s) {
+        TANK_DIRTY.add(s);
     }
 
     static void tankLoaded(TileTankBarrel t) {
@@ -82,7 +82,7 @@ public final class BarrelSync {
         return PULLERS.size();
     }
 
-    static void placed(TileBarrel t, net.minecraft.nbt.NBTTagCompound item, net.minecraft.entity.player.EntityPlayer by) {
+    static void placed(net.minecraft.tileentity.TileEntity t, net.minecraft.nbt.NBTTagCompound item, net.minecraft.entity.player.EntityPlayer by) {
         PLACED.add(new Object[] { t, item, by });
     }
 
@@ -104,10 +104,13 @@ public final class BarrelSync {
         Object[][] now = PLACED.toArray(new Object[0][]);
         PLACED.clear();
         for (Object[] p : now) {
-            TileBarrel t = (TileBarrel) p[0];
+            net.minecraft.tileentity.TileEntity t = (net.minecraft.tileentity.TileEntity) p[0];
             net.minecraft.world.World w = t.getWorldObj();
             if (t.isInvalid() || w == null || w.getTileEntity(t.xCoord, t.yCoord, t.zCoord) != t) continue;
-            ItemBlockBarrel.fill(t, (net.minecraft.nbt.NBTTagCompound) p[1], (net.minecraft.entity.player.EntityPlayer) p[2]);
+            net.minecraft.nbt.NBTTagCompound item = (net.minecraft.nbt.NBTTagCompound) p[1];
+            net.minecraft.entity.player.EntityPlayer by = (net.minecraft.entity.player.EntityPlayer) p[2];
+            if (t instanceof TileTankBarrel) ItemBlockTankBarrel.rejoin((TileTankBarrel) t, item, by); // 2.17.0
+            else ItemBlockBarrel.fill((TileBarrel) t, item, by);
         }
     }
 
@@ -161,9 +164,12 @@ public final class BarrelSync {
             }
         }
         if (tick % 10 == 0 && !TANK_DIRTY.isEmpty()) {
-            TileTankBarrel[] now = TANK_DIRTY.toArray(new TileTankBarrel[0]);
+            TankStore[] now = TANK_DIRTY.toArray(new TankStore[0]);
             TANK_DIRTY.clear();
-            for (TileTankBarrel t : now) t.sync();
+            for (TankStore s : now) {
+                s.dirty = false;
+                for (TileTankBarrel t : s.viewers.toArray(new TileTankBarrel[0])) t.sync();
+            }
         }
     }
 
@@ -171,6 +177,7 @@ public final class BarrelSync {
     public void onWorldUnload(WorldEvent.Unload event) {
         if (event.world.isRemote || event.world.provider.dimensionId != 0) return;
         BarrelChannels.forget();
+        TankChannels.forget();
         TileBarrelController.aeWatched.clear();
         DIRTY.clear();
         LOADED.clear();

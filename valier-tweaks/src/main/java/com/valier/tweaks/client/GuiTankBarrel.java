@@ -9,8 +9,6 @@ import net.minecraft.util.EnumChatFormatting;
 import org.lwjgl.opengl.GL11;
 
 import com.valier.tweaks.ModBlocks;
-import com.valier.tweaks.ValierTweaks;
-import com.valier.tweaks.pipe.PipeActionMessage;
 import com.valier.tweaks.storage.BarrelMenu;
 import com.valier.tweaks.storage.BarrelSkin;
 import com.valier.tweaks.storage.BarrelTier;
@@ -21,12 +19,12 @@ import com.valier.tweaks.storage.TankBarrelMenu;
 
 /**
  * 2.14.0: a fluid or essentia barrel's menu ({@link TankBarrelMenu}), laid out as an item barrel's: what it holds in
- * the slot at the top left with its name and amount, the thin fill bar, then Lock, Void overflow and Look; where an
- * item barrel has its channel, a big gauge filled with the fluid (or the aspect's colour) as far as the barrel is full.
+ * the slot at the top left with its name and amount, the thin fill bar, then Lock, Void overflow and Look, beside them a
+ * gauge filled with the fluid (or the aspect's colour) as far as the barrel is full; under them its channel (2.17.0).
  */
-public class GuiTankBarrel extends ValierScreen {
+public class GuiTankBarrel extends GuiLinkedBarrel {
 
-    static final int GAUGE_X0 = 8, GAUGE_Y0 = 76, GAUGE_X1 = 168, GAUGE_Y1 = 128;
+    static final int GAUGE_X0 = 72, GAUGE_Y0 = 49, GAUGE_X1 = 167, GAUGE_Y1 = 65;
     final TankBarrelMenu c;
     private String iconFor;
     private Object[] aspectIcon;
@@ -34,13 +32,26 @@ public class GuiTankBarrel extends ValierScreen {
     public GuiTankBarrel(TankBarrelMenu c) {
         super(c);
         this.c = c;
-        xSize = 176;
-        ySize = 222;
     }
 
     @Override
-    void send(int action, int a, int b) {
-        ValierTweaks.NET.sendToServer(new PipeActionMessage(c.windowId, action, a, b, null, null));
+    String channel() {
+        return c.channel;
+    }
+
+    @Override
+    int barrels() {
+        return c.barrels;
+    }
+
+    @Override
+    java.util.List<String[]> channels() {
+        return c.channels;
+    }
+
+    @Override
+    String note() {
+        return c.note;
     }
 
     boolean fluid() {
@@ -69,8 +80,9 @@ public class GuiTankBarrel extends ValierScreen {
         Widget look = add(48, 48, 18, 18, b -> send(BarrelMenu.SKIN, b == 1 ? -1 : 1, 0));
         look.item = () -> BarrelSkin.set(new ItemStack(block(), 1, Math.max(0, Math.min(BarrelTier.COUNT - 1, c.tier))), c.skin);
         look.wheel = dir -> send(BarrelMenu.SKIN, dir > 0 ? -1 : 1, 0);
-        look.tip = () -> lines(EnumChatFormatting.WHITE + "Look: " + BarrelSkin.NAMES[c.skin], "Only how it looks: it holds as",
-            "before, and keeps its look when", "picked up with a wrench.", EnumChatFormatting.GRAY + "Click: next look. Right-click: back.");
+        look.tip = () -> lines(EnumChatFormatting.WHITE + "Look: " + BarrelSkin.NAMES[c.skin], "Only how it looks: it holds and",
+            "links as before, and keeps its look", "when picked up with a wrench.", EnumChatFormatting.GRAY + "Click: next look. Right-click: back.");
+        addChannel();
     }
 
     Block block() {
@@ -129,13 +141,14 @@ public class GuiTankBarrel extends ValierScreen {
         fill(gx0, gy0, gx1, gy1);
         for (int i = 1; i < 10; i++) {
             int tx = gx0 + (gx1 - gx0) * i / 10;
-            drawRect(tx, gy1 - (i == 5 ? 8 : 4), tx + 1, gy1, 0x80FFFFFF);
+            drawRect(tx, gy1 - (i == 5 ? 5 : 3), tx + 1, gy1, 0x80FFFFFF);
         }
         for (Object o : inventorySlots.inventorySlots) {
             net.minecraft.inventory.Slot s = (net.minecraft.inventory.Slot) o;
             slot(guiLeft + s.xDisplayPosition, guiTop + s.yDisplayPosition, false, false);
         }
         drawWidgets(mx, my);
+        name.drawTextBox();
     }
 
     @Override
@@ -148,15 +161,10 @@ public class GuiTankBarrel extends ValierScreen {
         fontRendererObj.drawString(trimTo(what, 140), 28, 18, 0x303030);
         fontRendererObj.drawString(String.format("%,d / ", c.amount) + TankBarrelClicks.amountText(c.kind, c.capacity), 28, 28, 0x505050);
         String pct = c.capacity <= 0 ? "" : String.format("%.1f%% full", 100 * full());
-        fontRendererObj.drawString(fluid() ? "Fluid gauge" : "Essentia gauge", 8, 67, TEXT);
         int w = fontRendererObj.getStringWidth(pct);
         int gy = (GAUGE_Y0 + GAUGE_Y1) / 2 - 4;
         fontRendererObj.drawStringWithShadow(pct, (GAUGE_X0 + GAUGE_X1 - w) / 2, gy, 0xFFFFFF);
-        if (!c.note.isEmpty()) fontRendererObj.drawString(trimTo(c.note, 160), 8, 131, 0x9A1A1A);
-    }
-
-    String trimTo(String s, int w) {
-        return fontRendererObj.trimStringToWidth(s, w);
+        drawChannel();
     }
 
     @Override
@@ -171,12 +179,5 @@ public class GuiTankBarrel extends ValierScreen {
                 EnumChatFormatting.GRAY + (fluid() ? "Buckets and cells: right-click the barrel." : "Phials: right-click the barrel.")), mx, my,
                 fontRendererObj);
         }
-    }
-
-    @Override
-    public void handleMouseInput() {
-        super.handleMouseInput();
-        int dir = wheel();
-        if (dir != 0) wheelWidgets(mouseX(), mouseY(), dir);
     }
 }

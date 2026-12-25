@@ -26,6 +26,7 @@ public final class BarrelWaila implements IWailaDataProvider {
     public static void callbackRegister(IWailaRegistrar registrar) {
         registrar.addConfig("Valier", OPTION, "option.valiertweaks.barrel", true);
         registrar.registerBodyProvider(new BarrelWaila(), TileBarrel.class);
+        registrar.registerBodyProvider(new BarrelWaila(), TileTankBarrel.class); // 2.17.0
     }
 
     @Override
@@ -33,6 +34,7 @@ public final class BarrelWaila implements IWailaDataProvider {
         if (tip == null || accessor == null || (config != null && !config.getConfig(OPTION, true))) return tip;
         TileEntity te = accessor.getTileEntity();
         if (te instanceof TileBarrel) tip.addAll(lines((TileBarrel) te));
+        else if (te instanceof TileTankBarrel) tip.addAll(lines((TileTankBarrel) te));
         return tip;
     }
 
@@ -56,6 +58,21 @@ public final class BarrelWaila implements IWailaDataProvider {
             ? stacks(t.shownCount / per) + " + " + t.shownCount % per + " of " + stacks(stacks)
             : stacks(stacks);
         out.add(grey + "Tier: " + white + BarrelTier.NAMES[BarrelTier.clamp(t.tier)] + grey + " (" + size + ")");
+        if (!t.shownChannel.isEmpty()) out.add(grey + "Linked: " + EnumChatFormatting.LIGHT_PURPLE + t.shownChannel + grey + " ("
+            + t.shownBarrels + (t.shownBarrels == 1 ? " barrel)" : " barrels)"));
+        if (t.shownLocked || t.shownVoid) out.add(EnumChatFormatting.YELLOW + (t.shownLocked ? "Locked" : "")
+            + (t.shownLocked && t.shownVoid ? ", " : "") + (t.shownVoid ? "voids overflow" : ""));
+        return out;
+    }
+
+    /** 2.17.0: a fluid or essentia barrel's: what it holds, its tier, its channel, lock and void. */
+    public static List<String> lines(TileTankBarrel t) {
+        List<String> out = new ArrayList<>();
+        String grey = EnumChatFormatting.GRAY.toString(), white = EnumChatFormatting.WHITE.toString();
+        if (t.own.what == null) out.add(grey + "Empty");
+        else out.add(white + String.format("%,d", t.shownAmount) + grey + " of " + white + TankBarrelClicks.amountText(t.kind(), t.shownCapacity)
+            + " " + EnumChatFormatting.AQUA + t.own.name());
+        out.add(grey + "Tier: " + white + BarrelTier.NAMES[BlockTankBarrel.tier(t.tier)]);
         if (!t.shownChannel.isEmpty()) out.add(grey + "Linked: " + EnumChatFormatting.LIGHT_PURPLE + t.shownChannel + grey + " ("
             + t.shownBarrels + (t.shownBarrels == 1 ? " barrel)" : " barrels)"));
         if (t.shownLocked || t.shownVoid) out.add(EnumChatFormatting.YELLOW + (t.shownLocked ? "Locked" : "")

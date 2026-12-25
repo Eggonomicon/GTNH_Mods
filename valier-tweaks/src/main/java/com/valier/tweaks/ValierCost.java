@@ -199,7 +199,8 @@ public final class ValierCost {
         Arrays.fill(out, "");
         out[Part.PIPES.ordinal()] = pipes + " pipes in " + com.valier.tweaks.pipe.PipeNetworks.networks() + " networks";
         out[Part.GRID.ordinal()] = grid + " blocks in " + com.valier.tweaks.grid.GridNets.networks() + " networks";
-        out[Part.BARRELS.ordinal()] = barrels + " loaded, " + com.valier.tweaks.storage.BarrelChannels.count() + " channels";
+        out[Part.BARRELS.ordinal()] = barrels + " loaded, " + (com.valier.tweaks.storage.BarrelChannels.count()
+            + com.valier.tweaks.storage.TankChannels.count()) + " channels";
         out[Part.SATCHELS.ordinal()] = satchels + (satchels == 1 ? " player carries one" : " players carry one")
             + (docks > 0 ? ", " + docks + " docks" : "");
         out[Part.LOOT.ordinal()] = spawners + " loaded";

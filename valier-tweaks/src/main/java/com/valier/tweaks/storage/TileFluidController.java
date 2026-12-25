@@ -50,10 +50,10 @@ public class TileFluidController extends TileTankController implements IFluidHan
         byFluid.clear();
         empty.clear();
         missed.clear();
-        for (TileTankBarrel t : barrels) {
+        for (TileTankBarrel t : stores) {
             TileFluidBarrel b = (TileFluidBarrel) t;
-            if (b.fluid != null) list(b);
-            else if (!b.locked) empty.add(b);
+            if (b.fluid() != null) list(b);
+            else if (!b.locked()) empty.add(b);
         }
         emptiesListed = worldObj == null ? 0 : worldObj.getTotalWorldTime();
         info = null;
@@ -61,7 +61,7 @@ public class TileFluidController extends TileTankController implements IFluidHan
 
     /** Puts a barrel holding a fluid into the lookup; true when it wasn't there. */
     private boolean list(TileFluidBarrel b) {
-        List<TileFluidBarrel> l = byFluid.computeIfAbsent(b.fluid.getFluid(), x -> new ArrayList<>(1));
+        List<TileFluidBarrel> l = byFluid.computeIfAbsent(b.fluid().getFluid(), x -> new ArrayList<>(1));
         return !l.contains(b) && l.add(b);
     }
 
@@ -73,9 +73,9 @@ public class TileFluidController extends TileTankController implements IFluidHan
         if (missed.size() > 1024) missed.clear();
         missed.put(f, now);
         boolean found = false;
-        for (TileTankBarrel t : barrels) {
+        for (TileTankBarrel t : stores) {
             TileFluidBarrel b = (TileFluidBarrel) t;
-            if (!b.isInvalid() && b.fluid != null && b.fluid.getFluid() == f) found |= list(b);
+            if (!b.isInvalid() && b.fluid() != null && b.fluid().getFluid() == f) found |= list(b);
         }
         return found;
     }
@@ -85,7 +85,7 @@ public class TileFluidController extends TileTankController implements IFluidHan
         if (now - emptiesListed < 20) return false;
         emptiesListed = now;
         empty.clear();
-        for (TileTankBarrel t : barrels) if (!t.isInvalid() && !t.holdsKind() && !t.locked) empty.add((TileFluidBarrel) t);
+        for (TileTankBarrel t : stores) if (!t.isInvalid() && !t.holdsKind() && !t.locked()) empty.add((TileFluidBarrel) t);
         return true;
     }
 
@@ -117,7 +117,7 @@ public class TileFluidController extends TileTankController implements IFluidHan
         long took = 0;
         for (Iterator<TileFluidBarrel> it = list.iterator(); it.hasNext() && took < n;) {
             TileFluidBarrel b = it.next();
-            if (b.isInvalid() || b.fluid == null || b.fluid.getFluid() != k) {
+            if (b.isInvalid() || b.fluid() == null || b.fluid().getFluid() != k) {
                 it.remove(); // emptied, or it holds something else now
                 continue;
             }
@@ -131,7 +131,7 @@ public class TileFluidController extends TileTankController implements IFluidHan
         long took = 0;
         for (Iterator<TileFluidBarrel> it = empty.iterator(); it.hasNext() && took < n;) {
             TileFluidBarrel b = it.next();
-            if (b.isInvalid() || b.fluid != null || b.locked) {
+            if (b.isInvalid() || b.fluid() != null || b.locked()) {
                 it.remove();
                 continue;
             }
@@ -165,11 +165,11 @@ public class TileFluidController extends TileTankController implements IFluidHan
         long took = 0;
         for (Iterator<TileFluidBarrel> it = list.iterator(); it.hasNext() && took < n;) {
             TileFluidBarrel b = it.next();
-            if (b.isInvalid() || b.fluid == null || b.fluid.getFluid() != k) {
+            if (b.isInvalid() || b.fluid() == null || b.fluid().getFluid() != k) {
                 it.remove();
                 continue;
             }
-            if (!b.fluid.isFluidEqual(f) || b.amount <= 0) continue;
+            if (!b.fluid().isFluidEqual(f) || b.amount() <= 0) continue;
             FluidStack got = b.extract(n - took, simulate);
             if (got != null) took += got.amount;
         }
@@ -180,9 +180,9 @@ public class TileFluidController extends TileTankController implements IFluidHan
     /** The fluid "anything" drains: the first barrel's that holds some. */
     FluidStack first() {
         network();
-        for (TileTankBarrel t : barrels) {
+        for (TileTankBarrel t : stores) {
             TileFluidBarrel b = (TileFluidBarrel) t;
-            if (!b.isInvalid() && b.fluid != null && b.amount > 0) return b.fluid;
+            if (!b.isInvalid() && b.fluid() != null && b.amount() > 0) return b.fluid();
         }
         return null;
     }
@@ -194,7 +194,7 @@ public class TileFluidController extends TileTankController implements IFluidHan
         if (!byFluid.containsKey(f.getFluid())) lookOver(f.getFluid());
         List<TileFluidBarrel> l = byFluid.get(f.getFluid());
         long n = 0;
-        if (l != null) for (TileFluidBarrel b : l) if (!b.isInvalid() && b.fluid != null && b.fluid.isFluidEqual(f)) n += b.amount;
+        if (l != null) for (TileFluidBarrel b : l) if (!b.isInvalid() && b.fluid() != null && b.fluid().isFluidEqual(f)) n += b.amount();
         return n;
     }
 
@@ -249,16 +249,16 @@ public class TileFluidController extends TileTankController implements IFluidHan
         Map<Fluid, long[]> sum = new LinkedHashMap<>();
         Map<Fluid, FluidStack> which = new HashMap<>();
         long emptyRoom = 0;
-        for (TileTankBarrel t : barrels) {
+        for (TileTankBarrel t : stores) {
             TileFluidBarrel b = (TileFluidBarrel) t;
             if (b.isInvalid()) continue;
-            if (b.fluid == null) {
+            if (b.fluid() == null) {
                 emptyRoom = sat(emptyRoom, b.capacity());
                 continue;
             }
-            long[] s = sum.computeIfAbsent(b.fluid.getFluid(), x -> new long[2]);
-            which.putIfAbsent(b.fluid.getFluid(), b.fluid);
-            s[0] += b.amount;
+            long[] s = sum.computeIfAbsent(b.fluid().getFluid(), x -> new long[2]);
+            which.putIfAbsent(b.fluid().getFluid(), b.fluid());
+            s[0] += b.amount();
             s[1] = sat(s[1], b.capacity());
         }
         List<FluidTankInfo> out = new ArrayList<>(sum.size() + 1);
@@ -288,12 +288,12 @@ public class TileFluidController extends TileTankController implements IFluidHan
     @Override
     List<Object[]> sums() {
         Map<Fluid, Object[]> by = new LinkedHashMap<>();
-        for (TileTankBarrel t : barrels) {
+        for (TileTankBarrel t : stores) {
             TileFluidBarrel b = (TileFluidBarrel) t;
-            if (b.isInvalid() || b.fluid == null) continue;
-            Object[] e = by.get(b.fluid.getFluid());
-            if (e == null) by.put(b.fluid.getFluid(), e = new Object[] { b.fluid.writeToNBT(new NBTTagCompound()), 0L });
-            e[1] = (Long) e[1] + b.amount;
+            if (b.isInvalid() || b.fluid() == null) continue;
+            Object[] e = by.get(b.fluid().getFluid());
+            if (e == null) by.put(b.fluid().getFluid(), e = new Object[] { b.fluid().writeToNBT(new NBTTagCompound()), 0L });
+            e[1] = (Long) e[1] + b.amount();
         }
         return new ArrayList<>(by.values());
     }

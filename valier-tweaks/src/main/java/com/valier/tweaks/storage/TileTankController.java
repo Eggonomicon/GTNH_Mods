@@ -22,7 +22,7 @@ import com.valier.tweaks.TweaksConfig;
  * One block in front of every barrel of its kind touching it, or touching one that does (chained, up to
  * {@code barrelControllerMax} barrels within {@code barrelControllerRange} blocks; only loaded ones, it never loads
  * chunks). It never ticks for that: the network is found once and again only after a tank barrel within its reach
- * appeared or went ({@link #changed}); a barrel that took another fluid or aspect since is noticed when it is next used.
+ * appeared, went or changed channel ({@link #changed}); a barrel that took another fluid or aspect since is noticed when it is next used.
  */
 public abstract class TileTankController extends TileEntity {
 
@@ -45,6 +45,8 @@ public abstract class TileTankController extends TileEntity {
     private long builtFor = -1;
     /** The network's barrels (server). */
     final List<TileTankBarrel> barrels = new ArrayList<>();
+    /** One barrel per store (2.17.0): barrels linked on one channel share its store, which counts and is used once. */
+    final List<TileTankBarrel> stores = new ArrayList<>();
     /** True when the network hit {@code barrelControllerMax}. */
     boolean capped;
     /** Times the network was found (the self-test reads it). */
@@ -58,7 +60,7 @@ public abstract class TileTankController extends TileEntity {
     /** {@link BlockTankBarrel#FLUID} or {@link BlockTankBarrel#ESSENTIA}: the barrels it links. */
     public abstract int kind();
 
-    /** The lookups, from {@link #barrels}. */
+    /** The lookups, from {@link #stores}. */
     abstract void index();
 
     // ---- the network ------------------------------------------------------------------------------------------------
@@ -96,6 +98,9 @@ public abstract class TileTankController extends TileEntity {
         if (!again) return;
         rebuilds++;
         flood();
+        stores.clear();
+        Set<TankStore> seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        for (TileTankBarrel b : barrels) if (seen.add(b.store())) stores.add(b);
         index();
     }
 
@@ -141,9 +146,9 @@ public abstract class TileTankController extends TileEntity {
         long amount = 0, capacity = 0;
         int empties = 0;
         List<Object[]> sums = sums();
-        for (TileTankBarrel b : barrels) {
+        for (TileTankBarrel b : stores) {
             if (b.isInvalid()) continue;
-            amount += b.amount;
+            amount += b.amount();
             capacity = capacity + b.capacity() < 0 ? Long.MAX_VALUE : capacity + b.capacity();
             if (!b.holdsKind()) empties++;
         }

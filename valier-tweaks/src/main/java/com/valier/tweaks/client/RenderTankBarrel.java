@@ -19,7 +19,8 @@ import com.valier.tweaks.storage.TileTankBarrel;
  * 2.14.0: a fluid or essentia barrel's face: its label panel is a window filled from the bottom with the fluid (or the
  * aspect's colour, its icon over it) as far as the barrel is full, the name over it and the amount on it. As cheap as
  * the item barrels' labels: only barrels within 16 blocks whose front the player is in front of are drawn, and the
- * text is made once per change, not per frame. Locked barrels' amounts are pale blue, voiding ones' pink.
+ * text is made once per change, not per frame. Linked barrels' amounts are violet (as item barrels'), locked ones' pale
+ * blue, voiding ones' pink.
  */
 public class RenderTankBarrel extends TileEntitySpecialRenderer {
 
@@ -74,7 +75,7 @@ public class RenderTankBarrel extends TileEntitySpecialRenderer {
             t.name = fl ? fluid.getLocalizedName() : Essence.aspectName(aspect);
         }
         text(font, t.name, big ? 0.455 : 0.425, 0.0075F, 0.82, 0xFFFFFF, big);
-        int colour = t.shownVoid ? 0xFFB0B0 : t.shownLocked ? 0xB0E0FF : 0xFFFFFF;
+        int colour = !t.shownChannel.isEmpty() ? 0xE6A0FF : t.shownVoid ? 0xFFB0B0 : t.shownLocked ? 0xB0E0FF : 0xFFFFFF;
         text(font, t.label, -0.235, 0.0105F, 0.48, colour, true);
         GL11.glEnable(GL11.GL_LIGHTING);
         GL11.glColor4f(1, 1, 1, 1);

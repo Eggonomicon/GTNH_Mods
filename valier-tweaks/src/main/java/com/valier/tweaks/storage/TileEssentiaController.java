@@ -57,17 +57,17 @@ public class TileEssentiaController extends TileTankController
         byAspect.clear();
         empty.clear();
         missed.clear();
-        for (TileTankBarrel t : barrels) {
+        for (TileTankBarrel t : stores) {
             TileEssentiaBarrel b = (TileEssentiaBarrel) t;
-            if (b.aspect != null) list(b);
-            else if (!b.locked) empty.add(b);
+            if (b.aspect() != null) list(b);
+            else if (!b.locked()) empty.add(b);
         }
         emptiesListed = worldObj == null ? 0 : worldObj.getTotalWorldTime();
         all = null;
     }
 
     private boolean list(TileEssentiaBarrel b) {
-        List<TileEssentiaBarrel> l = byAspect.computeIfAbsent(b.aspect, x -> new ArrayList<>(1));
+        List<TileEssentiaBarrel> l = byAspect.computeIfAbsent(b.aspect(), x -> new ArrayList<>(1));
         return !l.contains(b) && l.add(b);
     }
 
@@ -77,9 +77,9 @@ public class TileEssentiaController extends TileTankController
         if (at != null && now - at < 20) return false;
         missed.put(a, now);
         boolean found = false;
-        for (TileTankBarrel t : barrels) {
+        for (TileTankBarrel t : stores) {
             TileEssentiaBarrel b = (TileEssentiaBarrel) t;
-            if (!b.isInvalid() && b.aspect == a) found |= list(b);
+            if (!b.isInvalid() && b.aspect() == a) found |= list(b);
         }
         return found;
     }
@@ -89,7 +89,7 @@ public class TileEssentiaController extends TileTankController
         if (now - emptiesListed < 20) return false;
         emptiesListed = now;
         empty.clear();
-        for (TileTankBarrel t : barrels) if (!t.isInvalid() && !t.holdsKind() && !t.locked) empty.add((TileEssentiaBarrel) t);
+        for (TileTankBarrel t : stores) if (!t.isInvalid() && !t.holdsKind() && !t.locked()) empty.add((TileEssentiaBarrel) t);
         return true;
     }
 
@@ -123,7 +123,7 @@ public class TileEssentiaController extends TileTankController
         int took = 0;
         for (Iterator<TileEssentiaBarrel> it = list.iterator(); it.hasNext() && took < n;) {
             TileEssentiaBarrel b = it.next();
-            if (b.isInvalid() || b.aspect != a) {
+            if (b.isInvalid() || b.aspect() != a) {
                 it.remove();
                 continue;
             }
@@ -137,7 +137,7 @@ public class TileEssentiaController extends TileTankController
         int took = 0;
         for (Iterator<TileEssentiaBarrel> it = empty.iterator(); it.hasNext() && took < n;) {
             TileEssentiaBarrel b = it.next();
-            if (b.isInvalid() || b.aspect != null || b.locked) {
+            if (b.isInvalid() || b.aspect() != null || b.locked()) {
                 it.remove();
                 continue;
             }
@@ -170,7 +170,7 @@ public class TileEssentiaController extends TileTankController
         int took = 0;
         for (Iterator<TileEssentiaBarrel> it = list.iterator(); it.hasNext() && took < n;) {
             TileEssentiaBarrel b = it.next();
-            if (b.isInvalid() || b.aspect != a) {
+            if (b.isInvalid() || b.aspect() != a) {
                 it.remove();
                 continue;
             }
@@ -187,9 +187,9 @@ public class TileEssentiaController extends TileTankController
         long now = worldObj.getTotalWorldTime();
         if (all != null && allTick == now) return all;
         AspectList l = new AspectList();
-        for (TileTankBarrel t : barrels) {
+        for (TileTankBarrel t : stores) {
             TileEssentiaBarrel b = (TileEssentiaBarrel) t;
-            if (!b.isInvalid() && b.aspect != null && b.amount > 0) l.add(b.aspect, b.held());
+            if (!b.isInvalid() && b.aspect() != null && b.amount() > 0) l.add(b.aspect(), b.held());
         }
         all = l;
         allTick = now;
@@ -204,9 +204,9 @@ public class TileEssentiaController extends TileTankController
         if (roomTick == now) return room;
         roomTick = now;
         room = false;
-        for (TileTankBarrel t : barrels) {
+        for (TileTankBarrel t : stores) {
             if (t.isInvalid()) continue;
-            if (t.holdsKind() ? t.room() > 0 || t.voidOverflow : fillEmpty && !t.locked) {
+            if (t.holdsKind() ? t.room() > 0 || t.voids() : fillEmpty && !t.locked()) {
                 room = true;
                 break;
             }
@@ -344,7 +344,7 @@ public class TileEssentiaController extends TileTankController
     public int getContainerCapacity() {
         network();
         long c = 0;
-        for (TileTankBarrel t : barrels) if (!t.isInvalid()) c += t.capacity();
+        for (TileTankBarrel t : stores) if (!t.isInvalid()) c += t.capacity();
         return (int) Math.min(c, Integer.MAX_VALUE);
     }
 
@@ -406,16 +406,16 @@ public class TileEssentiaController extends TileTankController
     @Override
     List<Object[]> sums() {
         Map<Aspect, Object[]> by = new LinkedHashMap<>();
-        for (TileTankBarrel t : barrels) {
+        for (TileTankBarrel t : stores) {
             TileEssentiaBarrel b = (TileEssentiaBarrel) t;
-            if (b.isInvalid() || b.aspect == null) continue;
-            Object[] e = by.get(b.aspect);
+            if (b.isInvalid() || b.aspect() == null) continue;
+            Object[] e = by.get(b.aspect());
             if (e == null) {
                 NBTTagCompound tag = new NBTTagCompound();
-                tag.setString("Aspect", b.aspect.getTag());
-                by.put(b.aspect, e = new Object[] { tag, 0L });
+                tag.setString("Aspect", b.aspect().getTag());
+                by.put(b.aspect(), e = new Object[] { tag, 0L });
             }
-            e[1] = (Long) e[1] + b.amount;
+            e[1] = (Long) e[1] + b.amount();
         }
         return new ArrayList<>(by.values());
     }

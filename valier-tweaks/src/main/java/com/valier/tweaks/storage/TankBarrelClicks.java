@@ -21,7 +21,7 @@ import com.valier.tweaks.ValierTweaks;
  */
 public final class TankBarrelClicks {
 
-    /** The tag in a fluid or essentia barrel's item holding what it held. */
+    /** The tag in a fluid or essentia barrel's item holding what it held and its channel. */
     public static final String ITEM_TAG = "ValierTank";
 
     private TankBarrelClicks() {}
@@ -63,8 +63,8 @@ public final class TankBarrelClicks {
                 swapOne(p, held, one);
                 return;
             }
-            if (t.fluid == null || t.amount <= 0) return; // fill it from the barrel
-            FluidStack offer = t.extract(Integer.MAX_VALUE, true);
+            FluidStack offer = t.extract(Integer.MAX_VALUE, true); // fill it from the barrel
+            if (offer == null) return;
             int took = c.fill(one, offer, true);
             if (took > 0) {
                 t.extract(took, false);
@@ -80,10 +80,10 @@ public final class TankBarrelClicks {
             if (!p.capabilities.isCreativeMode) swapOne(p, held, empty);
             return;
         }
-        if (FluidContainerRegistry.isEmptyContainer(one) && t.fluid != null && t.amount > 0) {
+        if (FluidContainerRegistry.isEmptyContainer(one) && t.fluid() != null && t.amount() > 0) {
             ItemStack full = FluidContainerRegistry.fillFluidContainer(t.extract(Integer.MAX_VALUE, true), one);
             FluidStack got = full == null ? null : FluidContainerRegistry.getFluidForFilledItem(full);
-            if (got == null || got.amount > t.amount) return;
+            if (got == null || got.amount > t.amount()) return;
             t.extract(got.amount, false);
             swapOne(p, held, full);
         }
@@ -115,7 +115,11 @@ public final class TankBarrelClicks {
         t.getWorldObj()
             .setBlockMetadataWithNotify(t.xCoord, t.yCoord, t.zCoord, to, 3);
         t.tier = to;
-        t.changed();
+        TankChannels d = t.channel()
+            .isEmpty() ? null : TankChannels.get();
+        if (d != null) d.retier(t);
+        else t.store()
+            .changed();
         if (!p.capabilities.isCreativeMode) {
             held.stackSize--;
             if (held.stackSize <= 0) p.inventory.setInventorySlotContents(p.inventory.currentItem, null);
@@ -148,22 +152,33 @@ public final class TankBarrelClicks {
         LootSpawners.wrenchUsed(wrench, p, x, y, z);
     }
 
-    /** The barrel as an item, holding what it held and in its skin; the tile is emptied. */
+    /**
+     * The barrel as an item: it leaves its channel first (keeping what the others can't hold) and the item remembers the
+     * channel, so placed again it joins it again, and its skin. The tile is emptied.
+     */
     static ItemStack toItem(TileTankBarrel t) {
         Block b = t.getWorldObj() == null ? null : t.getWorldObj()
             .getBlock(t.xCoord, t.yCoord, t.zCoord);
         if (!(b instanceof BlockTankBarrel)) b = t.kind() == BlockTankBarrel.FLUID ? com.valier.tweaks.ModBlocks.fluidBarrel
             : com.valier.tweaks.ModBlocks.essentiaBarrel;
         ItemStack s = new ItemStack(b, 1, t.tier);
-        if (!t.storeEmpty()) {
+        String scope = t.scope, channel = t.channel();
+        if (!channel.isEmpty()) {
+            TankChannels d = TankChannels.get();
+            if (d != null) d.leave(t);
+        }
+        NBTTagCompound tag = t.own.write(new NBTTagCompound());
+        if (!channel.isEmpty()) {
+            tag.setString("Scope", scope);
+            tag.setString("Channel", channel);
+        }
+        if (!tag.hasNoTags()) {
             NBTTagCompound root = new NBTTagCompound();
-            root.setTag(ITEM_TAG, t.writeStore(new NBTTagCompound()));
+            root.setTag(ITEM_TAG, tag);
             s.setTagCompound(root);
         }
         BarrelSkin.set(s, t.skin);
-        t.amount = 0;
-        t.locked = false;
-        t.forgetKind();
+        t.own.clear();
         return s;
     }
 }

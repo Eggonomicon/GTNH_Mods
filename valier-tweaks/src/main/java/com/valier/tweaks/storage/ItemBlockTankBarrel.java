@@ -13,7 +13,7 @@ import net.minecraft.world.World;
 
 /**
  * 2.14.0: a fluid or essentia barrel as an item (metadata: its tier). Picked up with a wrench or broken, it holds what
- * the barrel held ({@value TankBarrelClicks#ITEM_TAG}) and its skin; placed, it holds that again.
+ * the barrel held, its channel ({@value TankBarrelClicks#ITEM_TAG}) and its skin; placed, it has them again.
  */
 public class ItemBlockTankBarrel extends ItemBlock {
 
@@ -63,9 +63,26 @@ public class ItemBlockTankBarrel extends ItemBlock {
         // If Forge undoes this placement, the block goes without dropping anything (restoringBlockSnapshots) and the
         // player keeps the item as it was: nothing is doubled.
         NBTTagCompound tag = tag(stack);
-        if (tag != null) t.readStore(tag);
-        t.changed();
+        if (tag != null) t.own.read(tag);
+        t.store()
+            .changed();
+        if (tag != null && !tag.getString("Channel")
+            .isEmpty()) {
+            // Joining a channel moves what it holds into it: only once Forge can't undo the placement any more.
+            if (world.captureBlockSnapshots) BarrelSync.placed(t, (NBTTagCompound) tag.copy(), player);
+            else rejoin(t, tag, player);
+        }
         return true;
+    }
+
+    /** A placed barrel goes back on the channel its item names (in its placer's team). */
+    static void rejoin(TileTankBarrel t, NBTTagCompound tag, EntityPlayer player) {
+        String channel = tag.getString("Channel"), scope = tag.getString("Scope");
+        TankChannels d = TankChannels.get();
+        // Its placer's team (an item carried out of another team's place doesn't open their channel).
+        String in = t.owner != null || scope.isEmpty() ? t.scopeOf(null) : scope;
+        String why = d == null ? "the channels aren't loaded" : d.join(t, in, channel);
+        if (why != null && player != null) BarrelClicks.tell(player, EnumChatFormatting.RED, "Not linked to \"" + channel + "\": " + why);
     }
 
     @Override
@@ -83,6 +100,8 @@ public class ItemBlockTankBarrel extends ItemBlock {
             if (!what.isEmpty() && n > 0) list.add(EnumChatFormatting.YELLOW + TankBarrelClicks.amountText(kind(), n) + " of " + what);
             if (tag.getBoolean("Locked")) list.add(EnumChatFormatting.AQUA + "Locked to " + (what.isEmpty() ? "its contents" : what));
             if (tag.getBoolean("Void")) list.add(EnumChatFormatting.LIGHT_PURPLE + "Voids what doesn't fit");
+            if (!tag.getString("Channel")
+                .isEmpty()) list.add(EnumChatFormatting.LIGHT_PURPLE + "Rejoins channel \"" + tag.getString("Channel") + "\" when placed");
         }
         int skin = BarrelSkin.of(stack);
         if (skin != BarrelSkin.CLASSIC) list.add(EnumChatFormatting.GRAY + "Look: " + BarrelSkin.NAMES[skin]);
