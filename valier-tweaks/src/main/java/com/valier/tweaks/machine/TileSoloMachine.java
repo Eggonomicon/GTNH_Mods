@@ -224,7 +224,7 @@ public class TileSoloMachine extends TileRecipeMachine
     void work() {
         if (tooHigh > 0) tooHigh--;
         SoloWork w = SoloWork.of(kind());
-        if (w != null && w.ticks()) {
+        if (w != null && w.ticks() && SteamRecipes.ON) {
             if (clock % 5 == 0) {
                 level = 0;
                 used = 0;
