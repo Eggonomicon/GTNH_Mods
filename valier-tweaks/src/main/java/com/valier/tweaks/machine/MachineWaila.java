@@ -25,7 +25,7 @@ public final class MachineWaila implements IWailaDataProvider {
 
     static final String[] SOLO_STATUS = { STATUS[0], "Working", "Nothing to do", "Needs EU or magic", "Output full", "Off (redstone)", "Needs a cleanroom",
         "Needs low gravity", "Voltage too high", "Too many fluids: use cells", "Choose what to make", "Needs essentia",
-        "Not researched yet", "Needs a better core", "Needs magic: radiation" };
+        "Not researched yet", "Needs a better core", "Needs magic: radiation", "Out of water", "Looking for ore", "Nothing left below", "Needs drilling fluid", "Needs more for a batch" };
 
     public static void callbackRegister(IWailaRegistrar registrar) {
         registrar.addConfig("Valier", OPTION, "option.valiertweaks.machine", true);
@@ -105,7 +105,7 @@ public final class MachineWaila implements IWailaDataProvider {
         }
         if (t.hasKey("SoloStatus")) {
             int st = Math.max(0, Math.min(SOLO_STATUS.length - 1, t.getInteger("SoloStatus")));
-            tip.add((st == TileSoloMachine.NO_POWER || st == TileSoloMachine.FULL || st > TileSoloMachine.STOPPED ? EnumChatFormatting.RED : w) + SOLO_STATUS[st]
+            tip.add((TileSoloMachine.trouble(st) ? EnumChatFormatting.RED : w) + SOLO_STATUS[st]
                 + (t.hasKey("At") ? g + ", " + t.getInteger("At") + " at once, " + t.getInteger("Percent") + "%" : ""));
             tip.add(w + ItemVoltageCore.NAME[Math.max(1, t.getInteger("Tier")) % ItemVoltageCore.NAME.length] + g + String.format(", %,.0f EU", t.getDouble("EU"))
                 + (st != TileSoloMachine.RUNNING ? "" : t.getBoolean("OnMagic") ? p + ", on magic" : g + String.format(", uses %,d EU/t", t.getInteger("Used")))

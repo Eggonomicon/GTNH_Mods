@@ -99,6 +99,20 @@ public final class MachineShots {
         b.job = j;
     }
 
+    /** A large machine (2.22.0), whole or only its controller and floor. */
+    public static void grand(World w, int x, int y, int z, GrandKind kind, int facing, boolean whole) {
+        w.setBlock(x, y, z, ModBlocks.grandMachines[kind.ordinal() / GrandKind.PAGE], kind.ordinal() % GrandKind.PAGE, 3);
+        ((TileGrandMachine) w.getTileEntity(x, y, z)).facing = facing;
+        GrandShape s = kind.shape;
+        for (int h = s.bottom(); h <= (whole ? s.top() : s.bottom()); h++) for (int d = 0; d < s.max(); d++) for (int a = s.low(); a <= s.high(); a++) {
+            int k = s.part(a, h, d, s.max());
+            if (k < 0) continue;
+            int[] o = Shape.offset(facing, a, h, d);
+            w.setBlock(x + o[0], y + o[1], z + o[2], ModBlocks.grandPart, k, 3);
+        }
+        w.markBlockForUpdate(x, y, z);
+    }
+
     /** A single block machine (2.20.0). */
     public static void solo(World w, int x, int y, int z, SoloKind kind, int facing) {
         w.setBlock(x, y, z, ModBlocks.soloMachines[kind.ordinal() / SoloKind.PAGE], kind.ordinal() % SoloKind.PAGE, 3);

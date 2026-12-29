@@ -1,0 +1,658 @@
+package com.valier.tweaks.machine;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.UUID;
+
+import net.minecraft.block.Block;
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.CraftingManager;
+import net.minecraft.item.crafting.IRecipe;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.world.WorldServer;
+import net.minecraftforge.common.DimensionManager;
+import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidRegistry;
+import net.minecraftforge.fluids.FluidStack;
+
+import com.valier.tweaks.ModBlocks;
+import com.valier.tweaks.SelfTest;
+
+import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.TickEvent;
+import goodgenerator.api.recipe.GoodGeneratorRecipeMaps;
+import gregtech.api.enums.ItemList;
+import gregtech.api.interfaces.tileentity.IEnergyConnected;
+import gregtech.api.recipe.RecipeMap;
+import gregtech.api.recipe.RecipeMaps;
+import gregtech.api.util.AssemblyLineUtils;
+import gregtech.api.util.GTRecipe;
+import gregtech.common.WirelessDataStore;
+
+/**
+ * {@code valiertweaks selftest grandmachines} (2.22.0): the 24 large machines in an empty corner of the test world: crafting,
+ * every one built, broken and mended facing each way, hatches, GregTech's recipes run whole on each, and the work of those
+ * that have their own.
+ */
+public class GrandSelfTest {
+
+    private static final UUID OWNER = UUID.nameUUIDFromBytes("vtweaks-grand".getBytes());
+    private final WorldServer world = DimensionManager.getWorld(0);
+    private final int bx = (SelfTest.CX + 80) << 4, bz = (SelfTest.CZ + 50) << 4, x0 = bx + 16, z0 = bz + 16;
+    private int y, ticks;
+
+    private static void check(boolean ok, String what) {
+        SelfTest.check(ok, what);
+    }
+
+    public void start() {
+        keep();
+        y = world.getHeightValue(x0, z0) + 12;
+        clear();
+        FMLCommonHandler.instance()
+            .bus()
+            .register(this);
+    }
+
+    private void keep() {
+        SelfTest.keepLoaded(world, (bx >> 4) - 1, (bz >> 4) - 1, (bx >> 4) + 3, (bz >> 4) + 3);
+    }
+
+    @SubscribeEvent
+    public void onTick(TickEvent.ServerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        keep();
+        if (++ticks < 20) return;
+        FMLCommonHandler.instance()
+            .bus()
+            .unregister(this);
+        step("crafting", this::crafting);
+        step("shapes", this::shapes);
+        step("hatches", this::hatches);
+        step("recipes", this::recipes);
+        step("ions and neutrons", this::tuned);
+        step("water", this::water);
+        step("beam", this::beam);
+        step("air", this::air);
+        step("heat", this::heat);
+        step("data", this::data);
+        step("cleanroom", this::cleanroom);
+        step("wells", this::well);
+        step("ore", this::ore);
+        step("saving", this::saving);
+        step("speed", this::speed);
+        clear();
+        SelfTest.summary();
+    }
+
+    private void step(String name, Runnable r) {
+        try {
+            r.run();
+        } catch (Throwable t) {
+            com.valier.tweaks.ValierTweaks.LOG.error("[ValierTweaks SelfTest] grandmachines threw", t);
+            check(false, name + " ran without an exception (" + t + ")");
+        }
+        clear();
+    }
+
+    private void clear() {
+        for (int x = bx; x < bx + 34; x++) for (int z = bz; z < bz + 34; z++) for (int h = y - 2; h < y + 14; h++) if (!world.isAirBlock(x, h, z)) world.setBlock(x, h, z, Blocks.air, 0, 2);
+        for (Object o : world.getEntitiesWithinAABB(net.minecraft.entity.item.EntityItem.class,
+            net.minecraft.util.AxisAlignedBB.getBoundingBox(bx - 4, 0, bz - 4, bx + 40, 256, bz + 40))) ((net.minecraft.entity.Entity) o).setDead();
+    }
+
+    private TileGrandMachine machine(GrandKind k, int facing) {
+        MachineShots.grand(world, x0, y, z0, k, facing, true);
+        TileGrandMachine b = (TileGrandMachine) world.getTileEntity(x0, y, z0);
+        b.owner = OWNER;
+        b.check();
+        fresh(b);
+        return b;
+    }
+
+    private static void fresh(TileGrandMachine b) {
+        SoloSelfTest.fresh(b);
+        b.own = new NBTTagCompound();
+        b.live = null;
+    }
+
+    private static int out(TileSoloMachine b, Fluid f) {
+        int n = 0;
+        for (FluidStack s : b.fluidOut) if (s != null && s.getFluid() == f) n += s.amount;
+        return n;
+    }
+
+    /** What has to be put in, big amounts too. */
+    private static void put(TileSoloMachine b, ItemStack s, int n) {
+        for (int i = 0; i < TileSoloMachine.IN && n > 0; i++) if (b.slots[i] == null) {
+            b.slots[i] = s.copy();
+            n -= b.slots[i].stackSize = Math.min(n, s.getMaxStackSize());
+        }
+        b.changed = true;
+    }
+
+    private static void pour(TileSoloMachine b, FluidStack f, int n) {
+        for (int i = 0; i < b.fluidIn.length; i++) if (b.fluidIn[i] == null) {
+            b.fluidIn[i] = new FluidStack(f.getFluid(), n);
+            break;
+        }
+        b.changed = true;
+    }
+
+    /** Until its job is done. */
+    private static boolean finish(TileSoloMachine b) {
+        b.updateEntity();
+        boolean any = b.job != null || b.finished > 0;
+        for (int i = 0; i < 200_000 && b.job != null; i++) {
+            b.eu = b.euCap();
+            b.updateEntity();
+        }
+        return any && b.job == null;
+    }
+
+    // ---- blocks -------------------------------------------------------------------------------------------------------------
+
+    private void crafting() {
+        int machines = 0, parts = 0, hatches = 0;
+        String names = "", none = "";
+        java.util.Set<String> made = new java.util.HashSet<>();
+        for (Object o : CraftingManager.getInstance()
+            .getRecipeList()) {
+            ItemStack out = ((IRecipe) o).getRecipeOutput();
+            Block b = out == null ? null : Block.getBlockFromItem(out.getItem());
+            if (!(b instanceof BlockGrandMachine) && !(b instanceof BlockGrandPart) || !made.add(out.getUnlocalizedName())) continue;
+            if (b instanceof BlockGrandMachine) machines++;
+            else if (b == ModBlocks.grandHatch) hatches++;
+            else parts++;
+            if (out.getDisplayName()
+                .contains("tile.")) names += out.getDisplayName() + "; ";
+            for (Object in : ((net.minecraftforge.oredict.ShapedOreRecipe) o).getInput()) if (in instanceof List && ((List<?>) in).isEmpty()) none += out.getDisplayName() + "; ";
+        }
+        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
+            "every controller, block and hatch can be crafted (" + machines + ", " + parts + ", " + hatches + "; missing " + SoloCrafting.MISSING + "; no name " + names + "; with a part nothing is " + none + ")");
+    }
+
+    private void shapes() {
+        String bad = "";
+        int blocks = 0;
+        for (GrandKind k : GrandKind.ALL) {
+            for (int f = 2; f < 6; f++) {
+                TileGrandMachine b = machine(k, f);
+                if (b.length != k.shape.max() || b.kind() != k) {
+                    bad += k + " facing " + f + " doesn't form; ";
+                    clear();
+                    continue;
+                }
+                List<int[]> at = new ArrayList<>();
+                b.each((x, yy, z) -> at.add(new int[] { x, yy, z }));
+                int own = 0;
+                for (int[] p : at) if (world.getTileEntity(p[0], p[1], p[2]) instanceof TileMachinePart && ((TileMachinePart) world.getTileEntity(p[0], p[1], p[2])).machine() == b) own++;
+                if (own != at.size()) bad += k + ": " + own + " of " + at.size() + " blocks know it; ";
+                if (f == 2) blocks += at.size();
+                // each kind of block taken out once, and put back
+                java.util.Set<Integer> tried = new java.util.HashSet<>();
+                b.slots[0] = new ItemStack(Items.diamond, 5);
+                for (int[] p : at) {
+                    int m = world.getBlockMetadata(p[0], p[1], p[2]) & 7;
+                    if (!tried.add(m)) continue;
+                    world.setBlockToAir(p[0], p[1], p[2]);
+                    b.check();
+                    boolean gone = b.length == 0;
+                    world.setBlock(p[0], p[1], p[2], ModBlocks.grandPart, m, 3);
+                    b.check();
+                    if (!gone || b.length == 0) bad += k + ": without its " + BlockGrandPart.PARTS[m] + (gone ? " doesn't form again; " : " is still whole; ");
+                    if (m != GrandShape.SERVICE && f == 2) { // no hatch there
+                        world.setBlock(p[0], p[1], p[2], ModBlocks.grandHatch, 0, 3);
+                        b.check();
+                        if (b.length > 0) bad += k + ": a hatch passes for its " + BlockGrandPart.PARTS[m] + "; ";
+                        world.setBlock(p[0], p[1], p[2], ModBlocks.grandPart, m, 3);
+                        b.check();
+                    }
+                }
+                if (b.slots[0] == null || b.slots[0].stackSize != 5) bad += k + " lost what it held; ";
+                clear();
+            }
+        }
+        check(bad.isEmpty(), GrandKind.ALL.length + " machines, facing each way: each forms, its blocks know it, it comes apart without any kind of block and forms again with it, and keeps what it holds ("
+            + blocks + " blocks in all) (" + bad + ")");
+    }
+
+    private void hatches() {
+        String bad = "";
+        for (GrandKind k : GrandKind.ALL) {
+            TileGrandMachine b = machine(k, 2);
+            List<int[]> at = new ArrayList<>();
+            b.each((x, yy, z) -> {
+                if ((world.getBlockMetadata(x, yy, z) & 7) == GrandShape.SERVICE) at.add(new int[] { x, yy, z });
+            });
+            if (at.size() != 2) bad += k + " has " + at.size() + " places for hatches; ";
+            for (int h = 0; h < BlockGrandPart.HATCHES.length; h++) for (int[] p : at) {
+                world.setBlock(p[0], p[1], p[2], ModBlocks.grandHatch, h, 3);
+                b.check();
+                if (b.length == 0) bad += k + " with a " + BlockGrandPart.HATCHES[h] + "; ";
+                world.setBlock(p[0], p[1], p[2], ModBlocks.grandPart, GrandShape.SERVICE, 3);
+            }
+            clear();
+        }
+        check(bad.isEmpty(), "each has two places a hatch may go, and any hatch does (" + bad + ")");
+        // One way only
+        TileGrandMachine b = machine(GrandKind.CRYO, 2);
+        List<int[]> at = new ArrayList<>();
+        b.each((x, yy, z) -> {
+            if ((world.getBlockMetadata(x, yy, z) & 7) == GrandShape.SERVICE) at.add(new int[] { x, yy, z });
+        });
+        int[] p = at.get(0), q = at.get(1);
+        ItemStack hot = null;
+        FluidStack cold = null;
+        for (GTRecipe r : RecipeMaps.vacuumFreezerRecipes.getAllRecipes()) {
+            if (hot == null && r.mEnabled && !r.mFakeRecipe && r.mInputs.length > 0 && r.mInputs[0] != null && r.mInputs[0].getItemDamage() != 32767) hot = r.mInputs[0].copy();
+            if (cold == null && r.mEnabled && r.mFluidInputs.length > 0) cold = r.mFluidInputs[0].copy();
+        }
+        String wrong = "";
+        int slot = TileSoloMachine.IN;
+        for (int h = 0; h < 7; h++) {
+            world.setBlock(p[0], p[1], p[2], ModBlocks.grandHatch, h, 3);
+            b.check();
+            TileMachineIO t = (TileMachineIO) world.getTileEntity(p[0], p[1], p[2]);
+            fresh(b);
+            b.eu = 0;
+            b.slots[slot] = new ItemStack(Items.iron_ingot, 3);
+            b.fluidOut[0] = new FluidStack(FluidRegistry.WATER, 500);
+            boolean in = t.canInsertItem(0, hot, 1), give = t.getAccessibleSlotsFromSide(1).length > 0 && t.canExtractItem(slot, b.slots[slot], 1),
+                fill = t.fill(ForgeDirection.UP, cold, false) > 0, drain = t.drain(ForgeDirection.UP, 100, false) != null,
+                eu = ((IEnergyConnected) t).injectEnergyUnits(ForgeDirection.UP, 32, 1) > 0;
+            if (in != (h == BlockGrandPart.ITEM_IN) || give != (h == BlockGrandPart.ITEM_OUT) || fill != (h == BlockGrandPart.FLUID_IN) || drain != (h == BlockGrandPart.FLUID_OUT)
+                || eu != (h == BlockGrandPart.ENERGY)) wrong += BlockGrandPart.HATCHES[h] + " " + in + give + fill + drain + eu + "; ";
+            if (h == BlockGrandPart.ENERGY && b.amps() != 2 * TileGrandMachine.AMPS) wrong += "amps " + b.amps() + "; ";
+            if (h == BlockGrandPart.MAINTENANCE) {
+                b.eu = 0;
+                put(b, hot, 1);
+                for (int i = 0; i < 25; i++) b.updateEntity();
+                int with = world.getBlock(p[0], p[1], p[2])
+                    .isProvidingWeakPower(world, p[0], p[1], p[2], 1);
+                b.eu = b.euCap();
+                b.slots[0] = null;
+                b.job = null;
+                b.changed = true;
+                for (int i = 0; i < 25; i++) b.updateEntity();
+                int without = world.getBlock(p[0], p[1], p[2])
+                    .isProvidingWeakPower(world, p[0], p[1], p[2], 1);
+                if (with != 15 || without != 0) wrong += "its signal " + with + ", " + without + "; ";
+            }
+        }
+        world.setBlock(p[0], p[1], p[2], ModBlocks.grandPart, GrandShape.SERVICE, 3);
+        b.check();
+        TileMachineIO t = (TileMachineIO) world.getTileEntity(q[0], q[1], q[2]);
+        fresh(b);
+        b.slots[slot] = new ItemStack(Items.iron_ingot, 3);
+        b.fluidOut[0] = new FluidStack(FluidRegistry.WATER, 500);
+        b.eu = 0;
+        boolean both = t.canInsertItem(0, hot, 1) && t.canExtractItem(slot, b.slots[slot], 1) && t.fill(ForgeDirection.UP, cold, false) > 0 && t.drain(ForgeDirection.UP, 100, false) != null
+            && ((IEnergyConnected) t).injectEnergyUnits(ForgeDirection.UP, 32, 1) > 0;
+        check(wrong.isEmpty() && both, "a hatch lets only its own kind through, one more energy hatch is 16 more amps, a maintenance hatch signals when it can't work, and any plain block takes and gives everything ("
+            + wrong + both + ")");
+    }
+
+    // ---- recipes --------------------------------------------------------------------------------------------------------------
+
+    private static List<GTRecipe> some(RecipeMap<?> map, int n, boolean free) {
+        List<GTRecipe> l = new ArrayList<>();
+        for (GTRecipe r : map.getAllRecipes()) {
+            boolean ok = r.mEnabled && !r.mFakeRecipe && (free || r.mEUt > 0) && r.mDuration <= 200_000 && r.mEUt <= ItemVoltageCore.volts(12) && r.mFluidInputs.length <= TileGrandMachine.TANKS_IN
+                && r.mFluidOutputs.length <= TileGrandMachine.TANKS_OUT && r.mSpecialItems == null && r.mInputs.length <= 9 && r.mOutputs.length <= 9
+                && r.mInputs.length + r.mFluidInputs.length > 0 && r.mOutputs.length + r.mFluidOutputs.length > 0 && r.mSpecialValue > -100
+                && r.getMetadataOrDefault(gregtech.api.util.GTRecipeConstants.COMPRESSION_TIER, 0) == 0;
+            for (ItemStack s : r.mInputs) ok &= s != null && s.stackSize * 2 <= SoloSelfTest.max(s) && s.getItemDamage() != 32767;
+            for (ItemStack s : r.mOutputs) ok &= s != null && s.stackSize > 0 && s.stackSize * 2 <= SoloSelfTest.max(s);
+            for (FluidStack f : r.mFluidInputs) ok &= f != null && f.amount > 0 && f.amount <= TileGrandMachine.FLUID_CAP / 2;
+            for (FluidStack f : r.mFluidOutputs) ok &= f != null && f.amount > 0 && f.amount <= TileGrandMachine.FLUID_CAP / 2;
+            if (ok) l.add(r);
+        }
+        List<GTRecipe> out = new ArrayList<>();
+        n = Math.min(n, l.size());
+        for (int i = 0; i < n; i++) out.add(l.get((int) ((long) i * l.size() / n)));
+        return out;
+    }
+
+    /** Two of each of some of a map's recipes, whole. */
+    private void run(TileGrandMachine b, String name, RecipeMap<?> map, int mode, boolean own) {
+        int full = 0;
+        String over = "";
+        for (GTRecipe r : map.getAllRecipes()) if (r.mEnabled && !r.mFakeRecipe) {
+            full++;
+            if (r.mInputs.length > 9 || r.mOutputs.length > 9 || r.mFluidInputs.length > TileGrandMachine.TANKS_IN || r.mFluidOutputs.length > TileGrandMachine.TANKS_OUT)
+                over += (r.mOutputs.length > 0 && r.mOutputs[0] != null ? r.mOutputs[0].getDisplayName() : "?") + " (" + r.mInputs.length + "/" + r.mOutputs.length + "/" + r.mFluidInputs.length + "/"
+                    + r.mFluidOutputs.length + "); ";
+        }
+        List<GTRecipe> l = some(map, 30, own);
+        int right = 0, other = 0;
+        String bad = "";
+        for (GTRecipe r : l) {
+            fresh(b);
+            b.mode = mode;
+            int t = own ? 9 : SoloSelfTest.tierFor(r);
+            SoloSelfTest.tier(b, t);
+            SoloSelfTest.load(b, r, 2);
+            String what = (r.mOutputs.length > 0 ? r.mOutputs[0].getDisplayName() : r.mFluidOutputs[0].getLocalizedName()) + " at " + r.mEUt + " EU/t";
+            b.updateEntity();
+            if (!own && b.last != r) {
+                other++;
+                if (b.last == null) bad += "nothing for " + what + " (status " + b.status + "); ";
+                continue;
+            }
+            finish(b);
+            boolean ok = b.job == null && b.finished == 2;
+            for (FluidStack f : b.fluidIn) ok &= f == null;
+            for (int i = 0; i < r.mOutputs.length; i++) {
+                int most = 0, least = 0;
+                for (int q = 0; q < r.mOutputs.length; q++) if (r.mOutputs[q].getItem() == r.mOutputs[i].getItem()) {
+                    most += 2 * r.mOutputs[q].stackSize;
+                    if (r.getOutputChance(q) >= 10_000) least += 2 * r.mOutputs[q].stackSize;
+                }
+                int got = 0;
+                for (int s = 9; s < 18; s++) if (b.slots[s] != null && b.slots[s].getItem() == r.mOutputs[i].getItem()) got += b.slots[s].stackSize;
+                ok &= got >= least && got <= most;
+            }
+            for (int i = 0; i < r.mFluidOutputs.length; i++) if (r.getFluidOutputChance(i) >= 10_000) ok &= out(b, r.mFluidOutputs[i].getFluid()) >= 2 * r.mFluidOutputs[i].amount;
+            if (ok) right++;
+            else bad += what + " (" + b.finished + " done, status " + b.status + "); ";
+        }
+        check(right > 0 && bad.isEmpty() && right + other == l.size() && over.isEmpty(), name + ": " + right + " of GregTech's " + full + " recipes, 2 at once, use and give what they list (" + other
+            + " share their inputs with another; no room for: " + over + ") (" + (bad.length() > 600 ? bad.substring(0, 600) : bad) + ")");
+    }
+
+    private void recipes() {
+        for (GrandKind k : GrandKind.ALL) for (int mode = 0; mode < Math.max(1, k.modes().length); mode++) {
+            RecipeMap<?> map = GrandRecipes.map(k, mode);
+            if (map == null) continue;
+            TileGrandMachine b = machine(k, 2);
+            run(b, k.title + (k.modes().length > 0 ? " (" + k.modes()[mode] + ")" : ""), map, mode, false);
+            if (mode == 0) { // how many at once
+                String s = "";
+                for (int t = 1; t <= 12; t += 1) {
+                    SoloSelfTest.tier(b, t);
+                    if (b.parallel() != k.each * (1 + t)) s += t + ": " + b.parallel() + "; ";
+                }
+                if (!s.isEmpty()) check(false, k.title + " at once " + s);
+            }
+            clear();
+        }
+    }
+
+    private void tuned() {
+        TileGrandMachine b = machine(GrandKind.CYCLOTRON, 2);
+        run(b, "Cyclotron", RecipeMaps.cyclotronRecipes, 0, true);
+        clear();
+        b = machine(GrandKind.ACTIVATOR, 2);
+        run(b, "Neutron Activator", GoodGeneratorRecipeMaps.neutronActivatorRecipes, 0, true);
+        clear();
+        b = machine(GrandKind.BASIN, 2);
+        run(b, "Neutralization Basin", RecipeMaps.multiblockChemicalReactorRecipes, 0, true);
+    }
+
+    // ---- work of their own ------------------------------------------------------------------------------------------------------
+
+    private void water() {
+        TileGrandMachine b = machine(GrandKind.PURIFIER, 2);
+        String bad = "";
+        for (int n = 0; n < 8; n++) {
+            fresh(b);
+            b.mode = n;
+            SoloSelfTest.tier(b, 11);
+            GrandWater.Grade g = GrandWater.grade(n);
+            pour(b, g.from, 10_000);
+            b.updateEntity();
+            boolean alone = b.job == null; // needs its dose, but the last lens or catalyst kinds
+            if (!alone) bad += "grade " + (n + 1) + " for nothing; ";
+            for (FluidStack f : g.fluids) pour(b, f, f.amount);
+            for (ItemStack s : g.items) put(b, s, s.stackSize);
+            if (n == 5) for (int i = 0; i < GrandWater.LENSES; i++) put(b, (ItemStack) gregtech.common.tileentities.machines.multi.purification.MTEPurificationUnitUVTreatment.LENS_ITEMS.get(i), 1);
+            if (n == 7) {
+                put(b, ItemList.Quark_Creation_Catalyst_Up.get(1), 1);
+                put(b, ItemList.Quark_Creation_Catalyst_Charm.get(1), 1);
+            }
+            for (int i = 0; i < 9; i++) if (b.slots[i] != null && !b.valid(0, b.slots[i])) bad += "grade " + (n + 1) + " won't take " + b.slots[i].getDisplayName() + "; ";
+            for (FluidStack f : b.fluidIn) if (f != null && !b.pours(f.getFluid())) bad += "nor " + f.getLocalizedName() + "; ";
+            boolean ok = finish(b);
+            if (!ok || out(b, g.to.getFluid()) != 9_000 || g.also != null && out(b, g.also.getFluid()) < g.also.amount) bad += "grade " + (n + 1) + ": " + out(b, g.to.getFluid()) + " (status " + b.status + "); ";
+            int lenses = 0;
+            for (int i = 0; i < 9; i++) if (b.slots[i] != null) lenses++;
+            if (n == 5 && lenses != 3) bad += "it used up a lens; ";
+            if (n == 7 && SoloSelfTest.out(b, ItemList.Quark_Creation_Catalyst_Unaligned.get(1)) != 2) bad += "the catalysts don't come back unaligned; ";
+        }
+        clear();
+        b = machine(GrandKind.BASIN, 2);
+        b.mode = 1;
+        SoloSelfTest.tier(b, 9);
+        GrandWater.Grade g = GrandWater.grade(3);
+        pour(b, g.from, 5_000);
+        for (FluidStack f : g.fluids) pour(b, f, f.amount);
+        for (ItemStack s : g.items) put(b, s, s.stackSize);
+        if (!finish(b) || out(b, g.to.getFluid()) != 4_500) bad += "the basin: " + out(b, g.to.getFluid()) + "; ";
+        check(bad.isEmpty(), "Purification Array: all eight grades from the one before, 10,000 L at once for one dose, none without it; and the basin's grade 4 (" + bad + ")");
+    }
+
+    private void beam() {
+        TileGrandMachine b = machine(GrandKind.BEAM, 2);
+        GrandBeam w = (GrandBeam) GrandWork.of(GrandKind.BEAM);
+        String bad = "";
+        int right = 0;
+        for (GrandBeam.Shot q : w.all()) {
+            fresh(b);
+            SoloSelfTest.tier(b, 10);
+            put(b, q.mask, 1);
+            int n = Math.min(8, Math.min(q.uses, 64 / q.wafer.stackSize));
+            n = Math.min(n, 9 * 64 / Math.max(1, q.out.stackSize));
+            put(b, q.wafer, n * q.wafer.stackSize);
+            finish(b);
+            int left = b.own.getInteger(net.minecraft.item.Item.itemRegistry.getNameForObject(q.mask.getItem()) + ":" + q.mask.getItemDamage());
+            if (SoloSelfTest.out(b, q.out) == n * q.out.stackSize && left == q.uses - n && b.slots[0] == null) right++;
+            else bad += q.out.getDisplayName() + " " + SoloSelfTest.out(b, q.out) + " of " + n * q.out.stackSize + ", " + left + " uses left; ";
+        }
+        SelfTest.log("Beam Line: " + w.all()
+            .size() + " prints");
+        check(right > 0 && bad.isEmpty(), "Beam Line: " + right + " wafers and masks: gives what GregTech's does for each wafer, and a mask lasts as long (" + (bad.length() > 600 ? bad.substring(0, 600) : bad) + ")");
+    }
+
+    private void air() {
+        TileGrandMachine b = machine(GrandKind.COLLECTOR, 2);
+        Fluid air = GrandAid.Collector.air(world);
+        String s = "";
+        for (int t = 1; t <= 5; t++) {
+            fresh(b);
+            SoloSelfTest.tier(b, t);
+            b.updateEntity();
+            int got = 0;
+            for (int i = 0; i < 100; i++) {
+                b.eu = b.euCap();
+                b.updateEntity();
+                got += out(b, air);
+                Arrays.fill(b.fluidOut, null);
+            }
+            int want = 5 * 20_000 << t - 1;
+            if (got != want) s += t + ": " + got + " of " + want + "; ";
+        }
+        check(s.isEmpty(), "Gas Collector: 20,000 L of air a second at LV, twice that each tier (" + s + ")");
+    }
+
+    private void heat() {
+        TileGrandMachine b = machine(GrandKind.EXCHANGER, 2);
+        pour(b, new FluidStack(FluidRegistry.LAVA, 1), 1_000_000);
+        for (int i = 0; i < 40; i++) b.updateEntity();
+        boolean dry = b.status == TileSoloMachine.NO_WATER && b.fluidIn[0].amount == 1_000_000;
+        pour(b, new FluidStack(FluidRegistry.getFluid("ic2distilledwater"), 1), 1_000_000);
+        b.eu = 0;
+        for (int i = 0; i < 100; i++) b.updateEntity();
+        int used = 1_000_000 - b.fluidIn[0].amount, steam = out(b, FluidRegistry.getFluid("steam")), rate = GrandAid.Exchanger.rate(b, gregtech.api.registries.LHECoolantRegistry.getCoolant("lava"));
+        int cold = out(b, gregtech.api.registries.LHECoolantRegistry.getCoolant("lava")
+            .getColdFluid());
+        check(dry && used == rate * 5 && cold == used && steam > used * 70 && b.eu == 0, "Heat Exchanger: waits without water and does not explode; " + used / 5 + " L of lava a second to " + steam / 5 + " L of steam, on no EU ("
+            + rate + ", " + cold + " cold)");
+    }
+
+    private void data() {
+        TileGrandMachine b = machine(GrandKind.DATA_BANK, 2);
+        SoloSelfTest.tier(b, 6);
+        List<GTRecipe.RecipeAssemblyLine> all = GTRecipe.RecipeAssemblyLine.sAssemblylineRecipes;
+        GTRecipe.RecipeAssemblyLine r = all.get(all.size() / 2);
+        ItemStack stick = ItemList.Tool_DataStick.get(1);
+        AssemblyLineUtils.setAssemblyLineRecipeOnDataStick(stick, r);
+        boolean takes = b.valid(0, stick) && !b.valid(0, ItemList.Tool_DataStick.get(1));
+        b.slots[0] = stick;
+        for (int i = 0; i < 40; i++) {
+            b.eu = b.euCap();
+            b.updateEntity();
+        }
+        boolean back = b.slots[0] == null && b.slots[TileSoloMachine.IN] != null, running = b.status == TileRecipeMachine.RUNNING;
+        NBTTagCompound t = new NBTTagCompound();
+        b.writeToNBT(t);
+        TileGrandMachine c = new TileGrandMachine();
+        c.readFromNBT(t);
+        int saved = c.own.getIntArray("Knows").length;
+        // Sent on the tick GregTech's own senders use
+        WirelessDataStore.getWirelessDataSticks(OWNER);
+        String note = GrandWork.of(GrandKind.DATA_BANK)
+            .note(b);
+        b.mode = 1;
+        b.slots[0] = b.slots[TileSoloMachine.IN];
+        b.slots[TileSoloMachine.IN] = null;
+        for (int i = 0; i < 20; i++) {
+            b.eu = b.euCap();
+            b.updateEntity();
+        }
+        int left = b.own.getIntArray("Knows").length;
+        check(takes && back && running && saved == 1 && left == 0 && b.status == TileRecipeMachine.IDLE, "Data Bank: learns a data stick's recipe, gives the stick back, keeps it saved, and forgets it again (" + takes + back
+            + running + saved + left + ", " + note + ")");
+    }
+
+    private void cleanroom() {
+        TileGrandMachine b = machine(GrandKind.CLEANROOM, 2);
+        MachineShots.solo(world, x0 + 9, y, z0 - 6, SoloKind.CUTTER, 2);
+        TileSoloMachine s = (TileSoloMachine) world.getTileEntity(x0 + 9, y, z0 - 6);
+        for (int i = 0; i < 130; i++) {
+            b.eu = b.euCap();
+            b.updateEntity();
+        }
+        boolean on = s.getCleanroom() != null && s.getCleanroom()
+            .isValidCleanroom() && s.getCleanroom()
+                .getCleanness() == 10_000;
+        b.eu = 0;
+        for (int i = 0; i < 40; i++) b.updateEntity();
+        boolean off = s.getCleanroom() == null || !s.getCleanroom()
+            .isValidCleanroom();
+        b.eu = b.euCap();
+        for (int i = 0; i < 40; i++) b.updateEntity();
+        boolean again = s.getCleanroom() != null && s.getCleanroom()
+            .isValidCleanroom();
+        world.setBlockToAir(x0, y, z0);
+        check(on && off && again && s.getCleanroom() == null, "Cleanroom: a machine 9 blocks off is in one while it has power, not without, and not once it is broken (" + on + off + again + (s.getCleanroom() == null) + ")");
+    }
+
+    private void well() {
+        TileGrandMachine b = machine(GrandKind.FLUID_RIG, 2);
+        SoloSelfTest.tier(b, 4);
+        FluidStack at = gregtech.common.UndergroundOil.undergroundOil(world, x0 >> 4, z0 >> 4, -1);
+        for (int i = 0; i < 110; i++) {
+            b.eu = b.euCap();
+            b.updateEntity();
+        }
+        String note = GrandWork.of(GrandKind.FLUID_RIG)
+            .note(b);
+        int got = at == null || at.getFluid() == null ? 0 : out(b, at.getFluid());
+        check(at == null || at.getFluid() == null || at.amount == 0 ? b.status == TileSoloMachine.DRY : got > at.amount, "Fluid Drilling Station: " + note + ", " + got + " L in 5 seconds at EV; " + (at == null ? "nothing" : at.amount + " L an operation")
+            + " here (status " + b.status + ")");
+    }
+
+    private void ore() {
+        TileGrandMachine b = machine(GrandKind.ORE_RIG, 2);
+        ItemStack kind = null;
+        for (ItemStack s : net.minecraftforge.oredict.OreDictionary.getOres("oreIron")) if (kind == null && Block.getBlockFromItem(s.getItem()) != Blocks.air) {
+            gregtech.common.ores.OreInfo<?> i = gregtech.common.ores.OreManager.getOreInfo(Block.getBlockFromItem(s.getItem()), s.getItemDamage());
+            if (i != null && i.isNatural) kind = s;
+            if (i != null) i.close();
+        }
+        if (kind == null) {
+            check(false, "a natural iron ore to mine");
+            return;
+        }
+        // The first chunk it looks in; a few below it
+        int cx = (x0 >> 4) - 3, cz = (z0 >> 4) - 3, n = 0;
+        b.updateEntity();
+        boolean mud = b.status == TileSoloMachine.NO_MUD || b.status == TileSoloMachine.SEEKING;
+        fresh(b);
+        world.getChunkFromChunkCoords(cx, cz);
+        for (int i = 0; i < 6; i++) world.setBlock((cx << 4) + 5, 40, (cz << 4) + 3 + i, Block.getBlockFromItem(kind.getItem()), kind.getItemDamage(), 2);
+        pour(b, new FluidStack(GrandDrills.Ore.fluid(), 1), 400_000);
+        int had = 400_000;
+        for (int i = 0; i < 40_000 && world.getBlock((cx << 4) + 5, 40, (cz << 4) + 8) != Blocks.cobblestone && b.status != TileRecipeMachine.FULL; i++) {
+            b.eu = b.euCap();
+            b.updateEntity();
+        }
+        for (int i = 0; i < 6; i++) {
+            Block q = world.getBlock((cx << 4) + 5, 40, (cz << 4) + 3 + i);
+            if (gregtech.common.ores.OreManager.getOreInfo(q, world.getBlockMetadata((cx << 4) + 5, 40, (cz << 4) + 3 + i)) == null) n++;
+            world.setBlock((cx << 4) + 5, 40, (cz << 4) + 3 + i, Blocks.stone, 0, 2);
+        }
+        int crushed = 0;
+        String what = "";
+        for (int i = 9; i < 18; i++) if (b.slots[i] != null) {
+            crushed += b.slots[i].stackSize;
+            what += b.slots[i].stackSize + " " + b.slots[i].getDisplayName() + ", ";
+        }
+        int used = had - (b.fluidIn[0] == null ? 0 : b.fluidIn[0].amount);
+        String note = GrandWork.of(GrandKind.ORE_RIG)
+            .note(b);
+        check(mud && n > 0 && crushed > 0 && used >= n * 2000, "Ore Drilling Rig: finds ore under it, takes " + n + " of 6 so far, " + used + " L of fluid: " + what + "(" + note + ", status " + b.status + ")");
+    }
+
+    private void saving() {
+        String bad = "";
+        for (GrandKind k : GrandKind.ALL) {
+            TileGrandMachine b = machine(k, 3);
+            SoloSelfTest.tier(b, 5);
+            b.mode = 0;
+            for (int i = 0; i < 5; i++) b.updateEntity();
+            for (int i = 0; i < b.fluidIn.length; i++) b.fluidIn[i] = new FluidStack(FluidRegistry.WATER, 100 + i);
+            for (int i = 0; i < b.fluidOut.length; i++) b.fluidOut[i] = new FluidStack(FluidRegistry.LAVA, 3_000_000 + i);
+            b.setTag(TileSoloMachine.TAG_FLUID_OUT, "somewhere");
+            NBTTagCompound t = new NBTTagCompound(), u = new NBTTagCompound();
+            b.writeToNBT(t);
+            TileGrandMachine c = new TileGrandMachine();
+            c.readFromNBT(t);
+            c.writeToNBT(u);
+            if (!t.equals(u) || c.tier() != 5 || c.fluidOut[11] == null || c.fluidOut[11].amount != 3_000_011) bad += k + "; ";
+            clear();
+        }
+        check(bad.isEmpty(), "each saved and loaded: the same (" + bad + ")");
+    }
+
+    private void speed() {
+        StringBuilder s = new StringBuilder();
+        double all = 0, worst = 0;
+        for (GrandKind k : GrandKind.ALL) {
+            TileGrandMachine b = machine(k, 2);
+            SoloSelfTest.tier(b, 5);
+            for (int i = 0; i < 2000; i++) {
+                b.eu = b.euCap();
+                b.updateEntity();
+            }
+            long t0 = System.nanoTime();
+            for (int i = 0; i < 4000; i++) {
+                b.eu = b.euCap();
+                b.updateEntity();
+            }
+            double us = (System.nanoTime() - t0) / 1000.0 / 4000;
+            all += us;
+            worst = Math.max(worst, us);
+            s.append(String.format("%s %.1f, ", k.id, us));
+            clear();
+        }
+        SelfTest.log("microseconds a tick: " + s);
+        check(all / GrandKind.ALL.length < 20 && worst < 200, String.format("one of each with nothing to do costs %.1f microseconds a tick, the most %.1f", all / GrandKind.ALL.length, worst));
+    }
+}

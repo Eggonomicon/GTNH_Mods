@@ -1,6 +1,5 @@
 package com.valier.tweaks.machine;
 
-import goodgenerator.api.recipe.GoodGeneratorRecipeMaps;
 import gregtech.api.recipe.RecipeMap;
 import gregtech.api.recipe.RecipeMaps;
 import gtnhlanth.api.recipe.LanthanidesRecipeMaps;
@@ -15,7 +14,7 @@ final class GrandRecipes {
             case SIFTER:
                 return RecipeMaps.sifterRecipes;
             case DISSECTOR:
-                return RecipeMaps.unpackagerRecipes;
+                return mode == 1 ? RecipeMaps.unpackagerRecipes : RecipeMaps.extractorRecipes;
             case BREWERY:
                 return mode == 1 ? RecipeMaps.fermentingRecipes : mode == 2 ? RecipeMaps.fluidHeaterRecipes : RecipeMaps.brewingRecipes;
             case SHAPER:
@@ -32,12 +31,8 @@ final class GrandRecipes {
                 return RecipeMaps.fluidSolidifierRecipes;
             case DISSOLVER:
                 return LanthanidesRecipeMaps.dissolutionTankRecipes;
-            case CYCLOTRON:
-                return RecipeMaps.cyclotronRecipes;
-            case ACTIVATOR:
-                return GoodGeneratorRecipeMaps.neutronActivatorRecipes;
             case CONDENSER:
-                return RecipeMaps.neutroniumCompressorRecipes;
+                return mode == 1 ? RecipeMaps.compressorRecipes : RecipeMaps.neutroniumCompressorRecipes;
             default:
                 return null;
         }

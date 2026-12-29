@@ -51,7 +51,7 @@ public final class TeamScope {
     }
 
     /** Whether a pipe of this owner may join the block at x, z (claims). Unknown owners and unclaimed chunks: yes. */
-    static boolean mayUse(UUID owner, World w, int x, int z) {
+    public static boolean mayUse(UUID owner, World w, int x, int z) {
         if (!SU || owner == null) return true;
         try {
             return Su.mayUse(owner, w.provider.dimensionId, x >> 4, z >> 4);

@@ -1,0 +1,120 @@
+package com.valier.tweaks.machine;
+
+import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemStack;
+
+import com.valier.tweaks.ModBlocks;
+import com.valier.tweaks.ValierRecipes;
+
+import gregtech.api.enums.ItemList;
+
+/**
+ * 2.22.0: how the large machines are made. Only used with GregTech there.
+ *
+ * <pre>
+ * Controller:    C X C   X: GregTech's machine it takes the place of, or its biggest part
+ *                T H T   T: what it works with; the hull and circuits of the age GregTech's belongs to
+ *                B K B   brass plates, a Runic Brass Core
+ * </pre>
+ *
+ * Their blocks are steel and brass, two to four at a time; a hatch is a service casing with an LV part on its outside (in) or
+ * inside (out).
+ */
+final class GrandCrafting {
+
+    private GrandCrafting() {}
+
+    /** {age, X, T} of a controller. */
+    private static Object[] of(GrandKind k) {
+        switch (k) {
+            case SIFTER:
+                return new Object[] { 3, ItemList.Machine_HV_Sifter, ItemList.Electric_Piston_HV };
+            case DISSECTOR:
+                return new Object[] { 3, ItemList.Machine_HV_Extractor, ItemList.Robot_Arm_HV };
+            case BREWERY:
+                return new Object[] { 3, ItemList.Machine_HV_Brewery, ItemList.Electric_Pump_HV };
+            case SHAPER:
+                return new Object[] { 4, ItemList.Machine_EV_Extruder, ItemList.Electric_Pump_EV };
+            case POLARIZER:
+                return new Object[] { 4, ItemList.Machine_EV_ElectromagneticSeparator, ItemList.Conveyor_Module_EV };
+            case ENGRAVER:
+                return new Object[] { 4, ItemList.Machine_EV_LaserEngraver, ItemList.Emitter_EV };
+            case FRACTIONATOR:
+                return new Object[] { 3, ItemList.Distillation_Tower, ItemList.Electric_Pump_HV };
+            case CRYO:
+                return new Object[] { 3, ItemList.Machine_Multi_VacuumFreezer, ItemList.Electric_Pump_HV };
+            case SOLIDIFIER:
+                return new Object[] { 4, ItemList.Machine_EV_FluidSolidifier, ItemList.Electric_Pump_EV };
+            case CRAFTER:
+                return new Object[] { 4, BlockSoloMachine.item(SoloKind.WORKTABLE, 1), ItemList.Robot_Arm_EV };
+            case SCANNER:
+                return new Object[] { 4, BlockSoloMachine.item(SoloKind.ANALYZER, 1), ItemList.Sensor_EV };
+            case DISSOLVER:
+                return new Object[] { 4, ItemList.Machine_EV_ChemicalBath, ItemList.Electric_Motor_EV };
+            case BASIN:
+                return new Object[] { 3, ItemList.Machine_Multi_LargeChemicalReactor, ItemList.Electric_Pump_HV };
+            case CYCLOTRON:
+                return new Object[] { 5, ItemList.Machine_IV_ElectromagneticSeparator, ItemList.Emitter_IV };
+            case ACTIVATOR:
+                return new Object[] { 5, ItemList.Neutron_Reflector, ItemList.Emitter_IV };
+            case CONDENSER:
+                return new Object[] { 8, ItemList.Machine_Multi_NeutroniumCompressor, ItemList.Electric_Piston_UV };
+            case CLEANROOM:
+                return new Object[] { 3, ItemList.Machine_Multi_Cleanroom, ItemList.Electric_Motor_HV };
+            case ORE_RIG:
+                return new Object[] { 3, ItemList.Component_Grinder_Diamond, ItemList.Electric_Motor_HV };
+            case FLUID_RIG:
+                return new Object[] { 2, ItemList.OilDrill1, ItemList.Electric_Pump_MV };
+            case COLLECTOR:
+                return new Object[] { 3, "rotorStainlessSteel", ItemList.Electric_Pump_HV };
+            case EXCHANGER:
+                return new Object[] { 4, ItemList.Machine_Multi_HeatExchanger, ItemList.Electric_Pump_EV };
+            case DATA_BANK:
+                return new Object[] { 6, ItemList.Tool_DataOrb, ItemList.Sensor_LuV };
+            case PURIFIER:
+                return new Object[] { 6, ItemList.Machine_Multi_PurificationPlant, ItemList.Electric_Pump_LuV };
+            default:
+                return new Object[] { 6, gtnhlanth.common.register.LanthItemList.TARGET_CHAMBER, ItemList.Emitter_LuV };
+        }
+    }
+
+    static ItemStack part(int meta, int n) {
+        return new ItemStack(ModBlocks.grandPart, n, meta);
+    }
+
+    static ItemStack hatch(int meta) {
+        return new ItemStack(ModBlocks.grandHatch, 1, meta);
+    }
+
+    static void register() {
+        ItemStack core = new ItemStack(ModBlocks.machinePart, 1, BlockMachinePart.CORE), brick = new ItemStack(ModBlocks.machinePart, 1, BlockMachinePart.CASING),
+            tank = new ItemStack(ModBlocks.machinePart, 1, BlockMachinePart.TANK), casing = part(GrandShape.CASING, 1), service = part(GrandShape.SERVICE, 1);
+        String steel = "plateSteel", brass = "plateBrass";
+        SoloCrafting.craft(part(GrandShape.CASING, 2), "SBS", "BAB", "SBS", 'S', steel, 'B', brass, 'A', brick);
+        SoloCrafting.craft(part(GrandShape.FRAME, 4), "RBR", "BAB", "RBR", 'R', "stickSteel", 'B', brass, 'A', brick);
+        SoloCrafting.craft(part(GrandShape.SIGHT, 4), "RGR", "GTG", "RGR", 'R', "stickBrass", 'G', "blockGlass", 'T', tank);
+        SoloCrafting.craft(part(GrandShape.SPINDLE, 2), "SGS", "PKP", "SGS", 'S', steel, 'G', "gearGtSmallSteel", 'P', "pipeSmallBronze", 'K', core);
+        SoloCrafting.craft(service, " B ", "BAB", " B ", 'B', "screwBrass", 'A', casing);
+        hatch(BlockGrandPart.ITEM_IN, ItemList.Conveyor_Module_LV, true);
+        hatch(BlockGrandPart.ITEM_OUT, ItemList.Conveyor_Module_LV, false);
+        hatch(BlockGrandPart.FLUID_IN, ItemList.Electric_Pump_LV, true);
+        hatch(BlockGrandPart.FLUID_OUT, ItemList.Electric_Pump_LV, false);
+        hatch(BlockGrandPart.ESSENTIA, tank, true);
+        hatch(BlockGrandPart.ENERGY, "wireGt04Tin", true);
+        hatch(BlockGrandPart.MAINTENANCE, new ItemStack(Blocks.redstone_torch), true);
+        ValierRecipes.assembler(part(GrandShape.CASING, 2), 50, 16, brick, ValierRecipes.ore(steel, 3), ValierRecipes.ore(brass, 3));
+        ValierRecipes.assembler(part(GrandShape.FRAME, 4), 50, 16, brick, ValierRecipes.ore("stickSteel", 3), ValierRecipes.ore(brass, 3));
+        ValierRecipes.assembler(part(GrandShape.SIGHT, 4), 50, 16, tank, ValierRecipes.ore("stickBrass", 3), new ItemStack(Blocks.glass, 3));
+        ValierRecipes.assembler(part(GrandShape.SPINDLE, 2), 50, 16, core, ValierRecipes.ore(steel, 3), ValierRecipes.ore("gearGtSmallSteel", 2));
+        for (GrandKind k : GrandKind.ALL) {
+            Object[] o = of(k);
+            int t = (Integer) o[0];
+            SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THT", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'H', SoloCrafting.HULL[t], 'B',
+                brass, 'K', core);
+        }
+    }
+
+    private static void hatch(int kind, Object x, boolean in) {
+        SoloCrafting.craft(hatch(kind), in ? "X" : "A", in ? "A" : "X", 'X', x, 'A', part(GrandShape.SERVICE, 1));
+    }
+}

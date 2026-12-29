@@ -7,31 +7,31 @@ package com.valier.tweaks.machine;
 public enum GrandKind implements MachineKind {
 
     // name, what it does, its light, slots one item may fill (0: all), fluids, recipes at once for each tier, time, EU a tick
-    SIFTER("arcane_vacuum_sifter", "Arcane Vacuum Sifter", 0xD289FF, 0, true, 8, .2, .75),
-    DISSECTOR("alchemical_dissection_apparatus", "Alchemical Dissection Apparatus", 0xC275FF, 0, false, 16, .33, .85),
+    SIFTER("arcane_vacuum_sifter", "Arcane Vacuum Sifter", 0xD289FF, 0, true, 8, .16, .7),
+    DISSECTOR("alchemical_dissection_apparatus", "Alchemical Dissection Apparatus", 0xC275FF, 0, false, 16, .3, .8, "Extract", "Unpack"),
     BREWERY("enchanted_brewery", "Enchanted Brewery", 0xFFB030, 2, true, 16, .4, .7, "Brew", "Ferment", "Heat"),
     SHAPER("magical_fluid_shaper", "Magical Fluid Shaper", 0x50D0FF, 2, true, 8, .3, .8, "Extrude", "Melt"),
-    POLARIZER("runic_polarizer", "Runic Polarizer", 0xB070FF, 0, false, 8, .4, .7, "Polarize", "Separate"),
-    ENGRAVER("runic_laser_engraver", "Runic Laser Engraver", 0xE060FF, 2, true, 8, .3, .8),
-    FRACTIONATOR("prismatic_fractionator", "Prismatic Fractionator", 0xC860FF, 2, true, 8, .4, .8, "Tower", "Distillery"),
-    CRYO("runic_cryogenic_condenser", "Runic Cryogenic Condenser", 0x60D8FF, 2, true, 8, .4, .8),
-    SOLIDIFIER("thaumic_solidification_chamber", "Thaumic Solidification Chamber", 0xFFA040, 2, true, 8, .3, .8),
+    POLARIZER("runic_polarizer", "Runic Polarizer", 0xB070FF, 0, false, 24, .4, .6, "Polarize", "Separate"),
+    ENGRAVER("runic_laser_engraver", "Runic Laser Engraver", 0xE060FF, 2, true, 8, .28, .75),
+    FRACTIONATOR("prismatic_fractionator", "Prismatic Fractionator", 0xC860FF, 2, true, 20, .33, .8, "Tower", "Distillery"),
+    CRYO("runic_cryogenic_condenser", "Runic Cryogenic Condenser", 0x60D8FF, 2, true, 20, .4, .8),
+    SOLIDIFIER("thaumic_solidification_chamber", "Thaumic Solidification Chamber", 0xFFA040, 2, true, 20, .3, .75),
     CRAFTER("arcane_molecular_assembler", "Arcane Molecular Assembler", 0xD289FF, 2, false, 32, .5, .8),
     SCANNER("astral_material_scanner", "Astral Material Scanner", 0xF9A2E7, 4, true, 8, .3, .8),
     DISSOLVER("alchemical_dissolution_tank", "Alchemical Dissolution Tank", 0x80E040, 2, true, 8, .4, .8),
-    BASIN("arcane_neutralization_basin", "Arcane Neutralization Basin", 0x70E0A0, 2, true, 8, .4, .8),
+    BASIN("arcane_neutralization_basin", "Arcane Neutralization Basin", 0x70E0A0, 2, true, 8, .4, .8, "React", "Balance pH"),
     CYCLOTRON("arcane_particle_cyclotron", "Arcane Particle Cyclotron", 0xC860FF, 2, true, 4, .4, .8),
     ACTIVATOR("stellar_neutron_activator", "Stellar Neutron Activator", 0xFFC567, 2, true, 4, .5, .8),
-    CONDENSER("void_matter_condenser", "Void Matter Condenser", 0xA040FF, 0, true, 4, .5, .8),
+    CONDENSER("void_matter_condenser", "Void Matter Condenser", 0xA040FF, 0, true, 8, .18, .7, "Condense", "Compress"),
     // The rest have work of their own (GrandWork)
     CLEANROOM("arcane_cleanroom", "Arcane Cleanroom", 0xA0F0FF, 0, false, 0, 1, 1),
     ORE_RIG("thaumic_ore_drilling_rig", "Thaumic Ore Drilling Rig", 0xFFB030, 0, true, 0, 1, 1),
     FLUID_RIG("arcane_fluid_drilling_station", "Arcane Fluid Drilling Station", 0x40A0FF, 0, false, 0, 1, 1),
     COLLECTOR("enchanted_gas_collector", "Enchanted Gas Collector", 0x70E8D0, 0, false, 0, 1, 1),
-    EXCHANGER("thaumic_heat_exchanger", "Thaumic Heat Exchanger", 0xFF8040, 0, true, 0, 1, 1),
-    DATA_BANK("crystal_data_bank", "Crystal Data Bank", 0xB060FF, 0, false, 0, 1, 1),
-    PURIFIER("magical_purification_array", "Magical Purification Array", 0x60C0FF, 0, true, 0, 1, 1),
-    BEAM("celestial_beam_line", "Celestial Beam Line", 0xE0A0FF, 2, true, 0, 1, 1);
+    EXCHANGER("thaumic_heat_exchanger", "Thaumic Heat Exchanger", 0xFF8040, 0, true, 0, 1, 1, "Steam", "Superheated"),
+    DATA_BANK("crystal_data_bank", "Crystal Data Bank", 0xB060FF, 0, false, 0, 1, 1, "Store", "Forget"),
+    PURIFIER("magical_purification_array", "Magical Purification Array", 0x60C0FF, 0, true, 0, .5, .8, "Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6", "Grade 7", "Grade 8"),
+    BEAM("celestial_beam_line", "Celestial Beam Line", 0xE0A0FF, 2, false, 4, .5, .8);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -106,7 +106,7 @@ public enum GrandKind implements MachineKind {
             case SIFTER:
                 return "GregTech's sifter recipes, by the stack.";
             case DISSECTOR:
-                return "GregTech's unpackager recipes: takes crates and packs apart.";
+                return "GregTech's extractor recipes; and its unpackager's: takes crates and packs apart.";
             case BREWERY:
                 return "GregTech's brewing, fermenting and fluid heating recipes.";
             case SHAPER:
@@ -132,9 +132,25 @@ public enum GrandKind implements MachineKind {
             case ACTIVATOR:
                 return "GregTech's neutron activator recipes.";
             case CONDENSER:
-                return "GregTech's neutronium compressor recipes: singularities.";
+                return "GregTech's neutronium compressor recipes, singularities among them; and its compressor's.";
+            case BASIN:
+                return "GregTech's large chemical reactor recipes; and grade 4 purified water.";
+            case CLEANROOM:
+                return "Machines near it work as if in a cleanroom: no walls, no filters, no waiting.";
+            case ORE_RIG:
+                return "Mines every ore below it, chunk by chunk, crushed three times.";
+            case FLUID_RIG:
+                return "Pumps the oil and gas under the chunks around it.";
+            case COLLECTOR:
+                return "Takes air in: Nether and toxic air too, where there is some.";
+            case EXCHANGER:
+                return "Lava and hot coolants to steam, on no EU. It never explodes.";
+            case DATA_BANK:
+                return "Keeps assembly line data and sends it to all your wireless data hatches.";
+            case PURIFIER:
+                return "Purified water, grades 1 to 8, without the riddles: a batch never fails.";
             default:
-                return "";
+                return "GregTech's target chamber recipes: makes the beam itself.";
         }
     }
 

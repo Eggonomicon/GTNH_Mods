@@ -36,7 +36,7 @@ final class SoloCrafting {
 
     private SoloCrafting() {}
 
-    private static final ItemList[] HULL = { null, ItemList.Hull_LV, ItemList.Hull_MV, ItemList.Hull_HV, ItemList.Hull_EV, ItemList.Hull_IV, ItemList.Hull_LuV,
+    static final ItemList[] HULL = { null, ItemList.Hull_LV, ItemList.Hull_MV, ItemList.Hull_HV, ItemList.Hull_EV, ItemList.Hull_IV, ItemList.Hull_LuV,
         ItemList.Hull_ZPM, ItemList.Hull_UV, ItemList.Hull_MAX, ItemList.Hull_UEV, ItemList.Hull_UIV, ItemList.Hull_UMV },
         MOTOR = { null, ItemList.Electric_Motor_LV, ItemList.Electric_Motor_MV, ItemList.Electric_Motor_HV, ItemList.Electric_Motor_EV, ItemList.Electric_Motor_IV,
             ItemList.Electric_Motor_LuV, ItemList.Electric_Motor_ZPM, ItemList.Electric_Motor_UV, ItemList.Electric_Motor_UHV, ItemList.Electric_Motor_UEV,
@@ -169,14 +169,14 @@ final class SoloCrafting {
         return o;
     }
 
-    private static void craft(ItemStack out, String a, String b, String c, Object... in) {
-        Object[] r = new Object[3 + in.length];
-        r[0] = a;
-        r[1] = b;
-        r[2] = c;
-        for (int i = 0; i < in.length; i++) {
-            r[3 + i] = i % 2 == 0 ? in[i] : real(in[i]);
-            if (r[3 + i] == null) {
+    /** Rows of the grid, then what each letter is. */
+    static void craft(ItemStack out, Object... in) {
+        Object[] r = in.clone();
+        int rows = 0;
+        while (r[rows] instanceof String) rows++;
+        for (int i = rows + 1; i < r.length; i += 2) {
+            r[i] = real(in[i]);
+            if (r[i] == null) {
                 MISSING.add(out.getUnlocalizedName() + ": " + in[i]);
                 ValierTweaks.LOG.warn("No recipe for {}: {} is missing", out.getUnlocalizedName(), in[i]);
                 return;

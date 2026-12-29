@@ -23,7 +23,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  */
 public class TileGrandMachine extends TileSoloMachine {
 
-    public static final int TANKS_IN = 4, TANKS_OUT = 12, FLUID_CAP = 4_000_000, CHARGE_CAP = 200_000;
+    public static final int TANKS_IN = 6, TANKS_OUT = 12, FLUID_CAP = 4_000_000, CHARGE_CAP = 200_000;
     public static final int AMPS = 16;
     /** Magical charge a tick at each overclock level, for each tier. */
     public static final double[] DRAIN = { 0, 2, 4, 8 };
@@ -147,7 +147,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     /** Something keeps it from working. */
     boolean stuck() {
-        return length > 0 && (status == NO_POWER || status == FULL || status > STOPPED);
+        return length > 0 && trouble(status);
     }
 
     @Override

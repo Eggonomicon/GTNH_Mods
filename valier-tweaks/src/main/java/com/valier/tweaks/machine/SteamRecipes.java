@@ -81,7 +81,7 @@ final class SteamRecipes {
 
     private static final java.util.Map<Long, Boolean> SMELTS = new java.util.HashMap<>();
 
-    private static GTRecipe find(RecipeMap<?> map, ItemStack[] in, FluidStack[] fl, long volts, Object last) {
+    static GTRecipe find(RecipeMap<?> map, ItemStack[] in, FluidStack[] fl, long volts, Object last) {
         return map.findRecipeQuery()
             .items(in)
             .fluids(fl)
