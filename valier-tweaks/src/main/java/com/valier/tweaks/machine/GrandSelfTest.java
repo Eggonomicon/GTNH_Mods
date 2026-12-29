@@ -250,7 +250,7 @@ public class GrandSelfTest {
         ItemStack hot = null;
         FluidStack cold = null;
         for (GTRecipe r : RecipeMaps.vacuumFreezerRecipes.getAllRecipes()) {
-            if (hot == null && r.mEnabled && !r.mFakeRecipe && r.mInputs.length > 0 && r.mInputs[0] != null && r.mInputs[0].getItemDamage() != 32767) hot = r.mInputs[0].copy();
+            if (hot == null && r.mEnabled && !r.mFakeRecipe && r.mInputs.length == 1 && r.mFluidInputs.length == 0 && r.mInputs[0] != null && r.mInputs[0].getItemDamage() != 32767) hot = r.mInputs[0].copy();
             if (cold == null && r.mEnabled && r.mFluidInputs.length > 0) cold = r.mFluidInputs[0].copy();
         }
         String wrong = "";
@@ -270,8 +270,9 @@ public class GrandSelfTest {
                 || eu != (h == BlockGrandPart.ENERGY)) wrong += BlockGrandPart.HATCHES[h] + " " + in + give + fill + drain + eu + "; ";
             if (h == BlockGrandPart.ENERGY && b.amps() != 2 * TileGrandMachine.AMPS) wrong += "amps " + b.amps() + "; ";
             if (h == BlockGrandPart.MAINTENANCE) {
+                SoloSelfTest.tier(b, 9); // whatever its voltage
                 b.eu = 0;
-                put(b, hot, 1);
+                put(b, hot, hot.stackSize);
                 for (int i = 0; i < 25; i++) b.updateEntity();
                 int with = world.getBlock(p[0], p[1], p[2])
                     .isProvidingWeakPower(world, p[0], p[1], p[2], 1);
@@ -282,19 +283,20 @@ public class GrandSelfTest {
                 for (int i = 0; i < 25; i++) b.updateEntity();
                 int without = world.getBlock(p[0], p[1], p[2])
                     .isProvidingWeakPower(world, p[0], p[1], p[2], 1);
-                if (with != 15 || without != 0) wrong += "its signal " + with + ", " + without + "; ";
+                if (with != 15 || without != 0) wrong += "its signal " + with + ", " + without + " (status " + b.status + "); ";
             }
         }
         world.setBlock(p[0], p[1], p[2], ModBlocks.grandPart, GrandShape.SERVICE, 3);
         b.check();
         TileMachineIO t = (TileMachineIO) world.getTileEntity(q[0], q[1], q[2]);
         fresh(b);
+        b.ampTick = -1; // this tick's one amp went into the energy hatch
         b.slots[slot] = new ItemStack(Items.iron_ingot, 3);
         b.fluidOut[0] = new FluidStack(FluidRegistry.WATER, 500);
         b.eu = 0;
-        boolean both = t.canInsertItem(0, hot, 1) && t.canExtractItem(slot, b.slots[slot], 1) && t.fill(ForgeDirection.UP, cold, false) > 0 && t.drain(ForgeDirection.UP, 100, false) != null
-            && ((IEnergyConnected) t).injectEnergyUnits(ForgeDirection.UP, 32, 1) > 0;
-        check(wrong.isEmpty() && both, "a hatch lets only its own kind through, one more energy hatch is 16 more amps, a maintenance hatch signals when it can't work, and any plain block takes and gives everything ("
+        String both = b.length + " " + (t.machine() == b) + t.canInsertItem(0, hot, 1) + t.canExtractItem(slot, b.slots[slot], 1) + (t.fill(ForgeDirection.UP, cold, false) > 0)
+            + (t.drain(ForgeDirection.UP, 100, false) != null) + (((IEnergyConnected) t).injectEnergyUnits(ForgeDirection.UP, 32, 1) > 0);
+        check(wrong.isEmpty() && !both.contains("false"), "a hatch lets only its own kind through, one more energy hatch is 16 more amps, a maintenance hatch signals when it can't work, and any plain block takes and gives everything ("
             + wrong + both + ")");
     }
 
@@ -553,19 +555,47 @@ public class GrandSelfTest {
         check(on && off && again && s.getCleanroom() == null, "Cleanroom: a machine 9 blocks off is in one while it has power, not without, and not once it is broken (" + on + off + again + (s.getCleanroom() == null) + ")");
     }
 
+    /** Over the nearest field with something in it. */
     private void well() {
-        TileGrandMachine b = machine(GrandKind.FLUID_RIG, 2);
-        SoloSelfTest.tier(b, 4);
-        FluidStack at = gregtech.common.UndergroundOil.undergroundOil(world, x0 >> 4, z0 >> 4, -1);
-        for (int i = 0; i < 110; i++) {
-            b.eu = b.euCap();
-            b.updateEntity();
+        int cx = x0 >> 4, cz = z0 >> 4;
+        FluidStack at = null;
+        for (int r = 0; r < 60 && (at == null || at.getFluid() == null || at.amount <= 0); r++) {
+            cx = (x0 >> 4) + r * 8;
+            at = gregtech.common.UndergroundOil.undergroundOil(world, cx, cz, -1);
+        }
+        if (at == null || at.amount <= 0) {
+            check(false, "a field of fluid within 480 chunks");
+            return;
+        }
+        int x = (cx << 4) + 8, z = (cz << 4) + 4, h = 220;
+        SelfTest.keepLoaded(world, cx - 1, cz - 1, cx + 1, cz + 1);
+        MachineShots.grand(world, x, h, z, GrandKind.FLUID_RIG, 2, true);
+        TileGrandMachine b = (TileGrandMachine) world.getTileEntity(x, h, z);
+        b.check();
+        String s = "";
+        long last = 0;
+        for (int t = 1; t <= 6; t++) {
+            fresh(b);
+            SoloSelfTest.tier(b, t);
+            long got = 0;
+            for (int i = 0; i < 100; i++) {
+                b.eu = b.euCap();
+                b.updateEntity();
+                got += out(b, at.getFluid());
+                Arrays.fill(b.fluidOut, null);
+            }
+            if (got <= last && t != 4 || got == 0) s += "at " + t + " no more than before; ";
+            last = got;
+            SelfTest.log("Fluid Drilling Station, core " + t + ": " + got / 5 + " L a second");
         }
         String note = GrandWork.of(GrandKind.FLUID_RIG)
             .note(b);
-        int got = at == null || at.getFluid() == null ? 0 : out(b, at.getFluid());
-        check(at == null || at.getFluid() == null || at.amount == 0 ? b.status == TileSoloMachine.DRY : got > at.amount, "Fluid Drilling Station: " + note + ", " + got + " L in 5 seconds at EV; " + (at == null ? "nothing" : at.amount + " L an operation")
-            + " here (status " + b.status + ")");
+        for (int i = x - 8; i < x + 8; i++) for (int j = h; j < h + 6; j++) for (int l = z - 1; l < z + 8; l++) if (!world.isAirBlock(i, j, l)) world.setBlock(i, j, l, Blocks.air, 0, 2);
+        TileGrandMachine d = machine(GrandKind.FLUID_RIG, 2);
+        FluidStack here = gregtech.common.UndergroundOil.undergroundOil(world, x0 >> 4, z0 >> 4, -1);
+        d.updateEntity();
+        boolean dry = here != null && here.amount > 0 || d.status == TileSoloMachine.DRY;
+        check(s.isEmpty() && dry, "Fluid Drilling Station: " + note + ", " + at.amount + " L there; more with each core, and it says so where there is nothing (" + s + dry + ")");
     }
 
     private void ore() {

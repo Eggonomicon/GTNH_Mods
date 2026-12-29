@@ -6,6 +6,10 @@ The pictures come from the structures themselves (machine/StructurePreview.java)
 """
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from grand_words import WORDS  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, 'src/main/resources/assets/valiertweaks/guidenh/_en_us')
@@ -181,6 +185,79 @@ def special(solo, sid):
           + ''.join('## Arcane %s\n\n%s\n\n%s\n\n<RecipesFor id="%s" />\n\n' % (d, item(sid(n)), SPECIAL[i], sid(n)) for n, i, d in at))
 
 
+# 2.22.0: the large machines: one size each, two places for a hatch
+GRAND = ['Arcane Machine Casing', 'Reinforced Brass Frame', 'Arcane Sight Frame', 'Spindle Housing', 'Service Casing']
+HATCH = ['item_input', 'item_output', 'fluid_input', 'fluid_output', 'essentia', 'energy', 'maintenance']
+
+
+def gpart(k):
+    return item('valiertweaks:grand_part:%d' % k)
+
+
+def layouts():
+    s = open(os.path.join(JAVA, 'GrandLayouts.java'), encoding='utf-8').read()
+    return {i: [r.split('/') for r in l.split('|')] for i, l in re.findall(r'case "([a-z_]+)":\s+return "([^"]+)";', s)}
+
+
+def bold(t):
+    return re.sub(r'\*([^*]+)\*', r'**\1**', t)
+
+
+def grands(out):
+    src = open(os.path.join(JAVA, 'GrandKind.java'), encoding='utf-8').read()
+    kinds_ = re.findall(r'^    [A-Z_]+\("([a-z_]+)", "([^"]+)", 0x[0-9A-F]+, \d+, \w+, (\d+), ([\d.]+), ([\d.]+)', src, re.M)
+    lay = layouts()
+    assert [k[0] for k in kinds_] == list(WORDS), 'grand_words.py and GrandKind differ'
+    gid = lambda n: 'valiertweaks:grand_machine%s:%d' % ('' if n < 16 else '_%d' % (n // 16 + 1), n % 16)
+    for n, (i, t, each, time, power) in enumerate(kinds_):
+        c, l, w = gid(n), lay[i], WORDS[i]
+        each = int(each)
+        s = head(t, [c], 'grand.md', c, n) + scene(c).replace(' tier="3"', '')
+        s += bold(w[2]) + '\n\nDrag the picture to turn it. The **Layer** slider takes it apart layer by layer. Point at a block to see what goes there.\n\n'
+        s += '## Running it\n\n' + ''.join('%d. %s\n' % (a + 1, bold(x)) for a, x in enumerate(w[3])) + '\n'
+        if each:
+            s += '| Core | ' + ' | '.join(['None, LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV']) + ' |\n| --- |' + ' --- |' * 8 + '\n| Recipes at once |' + ''.join(' %d |' % (each * (a + 2)) for a in range(8))
+            s += '\n\nOne recipe takes %d%% of the time and %d%% of the EU a tick that GregTech lists.\n\n' % (round(float(time) * 100), round(float(power) * 100))
+        s += '## When it stops\n\n' + ''.join('- %s\n' % bold(x) for x in w[4]) + '\n'
+        letters, names = 'BFGKH', 'CFGSH'
+        ks = [k for k in range(5) if any(letters[k] in r for h in l for r in h)]
+        s += '## Blocks\n\n| Block | How many | What may replace it |\n| --- | --- | --- |\n'
+        for k in ks:
+            s += '| %s | %d | %s |\n' % (gpart(k), sum(r.count(letters[k]) for h in l for r in h), 'Any [hatch](grand_hatches.md)' if k == 4 else 'Nothing')
+        s += '\nAnd one controller. It is %d wide, %d deep and %d high.\n\n## Layers\n\nSeen from above, bottom layer first, back row on top. **C** controller, ' % (len(l[0][0]), len(l[0]), len(l))
+        s += ', '.join('**%s** %s' % ('ABGSH'[k], GRAND[k]) for k in ks) + '.\n\n'
+        for h in range(0, len(l), 3):
+            some = l[h:h + 3]
+            s += '| |' + ''.join(' Layer %d |' % (h + a + 1) for a in range(len(some))) + '\n| --- |' + ' --- |' * len(some) + '\n'
+            for d in range(len(l[0]) - 1, -1, -1):
+                # from behind the front, as you stand before it: the model's west is on the right
+                s += '| %s |' % {len(l[0]) - 1: 'Back', 0: 'Front'}.get(d, '') + ''.join(' %s |' % ' '.join({'C': 'C', '.': '-'}.get(q) or 'ABGSH'[letters.index(q)] for q in reversed(y[d])) for y in some) + '\n'
+            s += '\n'
+        s += BUILD.replace(' One projector in the stack shows it 3 long, five show it 7 long.', '').replace('You can make it longer later. Add the blocks and it notices by itself.\n\n', '') + TAGS
+        s += '## Recipe\n\n<RecipesFor id="%s" />\n' % c
+        write('%s.md' % i, s)
+    write('grand.md', head('Large Machines', [], 'index.md', gid(0), 21)
+          + 'Multiblocks that run on EU, on magic, or on both. Each has one size, and they are all built of the same five blocks.\n\n'
+          '- **One controller for every tier.** It is LV as crafted. Put in a [Voltage Core](voltage_cores.md) for MV and up. Each core makes it do more at once.\n'
+          '- **16 A**, and 16 more for each energy hatch. Without EU it runs on magical charge, 32 EU for each.\n'
+          '- **No hatch is needed.** Any block takes and gives everything. A [hatch](grand_hatches.md) is for when you want only one thing to go through.\n'
+          '- There is no maintenance, no pollution and no muffler, and nothing explodes.\n\n'
+          + OC % '| x2 | 2.5 times the EU | No extra EU, byproducts 1.5 times as likely |\n| x3 | Not possible | No extra EU, byproducts twice as likely |\n| x4 | Not possible | No extra EU, byproducts three times as likely |\n'
+          + '## All of them\n\n' + ''.join('- %s\n' % item(gid(n)) for n in range(len(kinds_)))
+          + '\n## The blocks\n\n' + ''.join('- %s\n' % gpart(k) for k in range(5)) + '- [Hatches](grand_hatches.md)\n')
+    write('grand_blocks.md', head('Large Machine Blocks', ['valiertweaks:grand_part:%d' % k for k in range(5)], 'grand.md', 'valiertweaks:grand_part:0', 40)
+          + 'The five blocks that every [large machine](grand.md) is built of. They can be taken down and used again.\n\n| Block | Where it goes |\n| --- | --- |\n'
+          + '| %s | The floor under everything |\n| %s | Posts, arches and rails |\n| %s | Glass: where you see it work |\n| %s | Round the parts that move |\n| %s | Two at the back. Any [hatch](grand_hatches.md) may take their place |\n\n## Recipes\n\n'
+          % tuple(gpart(k) for k in range(5)) + ''.join('<RecipesFor id="valiertweaks:grand_part:%d" />\n\n' % k for k in range(5)))
+    h = lambda k: item('valiertweaks:grand_hatch:%d' % k)
+    write('grand_hatches.md', head('Hatches', ['valiertweaks:grand_hatch:%d' % k for k in range(7)], 'grand.md', 'valiertweaks:grand_hatch:0', 41)
+          + 'A large machine needs **none** of them. Every block of it takes and gives items, fluids, essentia and power.\n\n'
+          'A hatch lets only its own kind through. That is useful when one pipe would take what is not meant for it. It goes in the place of a %s, one of the two at the back.\n\n| Hatch | What it is for |\n| --- | --- |\n' % gpart(4)
+          + '| %s | Only takes items |\n| %s | Only gives items |\n| %s | Only takes fluids |\n| %s | Only gives fluids |\n| %s | Only essentia, for overclocking |\n| %s | EU and Ember. Each one adds 16 A |\n| %s | Gives a redstone signal while the machine has something to do and can\'t. There is no maintenance |\n\n'
+          % tuple(h(k) for k in range(7)) + '## Recipes\n\n' + ''.join('<RecipesFor id="valiertweaks:grand_hatch:%d" />\n\n' % k for k in range(7)))
+    return ''.join('- [%s](%s.md)\n' % (t, i) for i, t, *_ in kinds_)
+
+
 def main():
     steam = kinds('SteamKind.java', r'^    [A-Z]+\("([a-z_]+)", "([^"]+)", "([^"]+)"')
     solo = kinds('SoloKind.java', r'^    [A-Z]+\("([a-z_]+)", "([^"]+)"')
@@ -188,7 +265,7 @@ def main():
     write('index.md', head('Valier Machines', [], None, 'valiertweaks:arcane_boiler', 45)
           + 'Valier\'s own machines. They are faster than the ones they replace, they need no hatches, and they run very well on magic.\n\n'
           '## Multiblocks\n\n- [Arcane Boiler](arcane_boiler.md)\n' + ''.join('- [%s](%s.md)\n' % (t, i) for i, t, _ in steam)
-          + '- [The blocks they are built of](blocks.md)\n\n## One block\n\n- [Arcane single block machines](single_blocks.md)\n- [The ones with work of their own](special_blocks.md)\n- [Voltage Cores](voltage_cores.md)\n\n'
+          + '- [The blocks they are built of](blocks.md)\n\n## Large machines\n\nFor EU and magic. [How they all work](grand.md).\n\n' + grands(OUT) + '\n## One block\n\n- [Arcane single block machines](single_blocks.md)\n- [The ones with work of their own](special_blocks.md)\n- [Voltage Cores](voltage_cores.md)\n\n'
           '## Magic\n\n- [Magical fuel](magic.md)\n')
     b = lambda n: ' %s | %d million L |' % (format(540 * (n - 1), ','), 4 * (n - 1))
     write('arcane_boiler.md', head('Arcane Boiler', ['valiertweaks:arcane_boiler'], 'index.md', 'valiertweaks:arcane_boiler', 1) + scene('valiertweaks:arcane_boiler')

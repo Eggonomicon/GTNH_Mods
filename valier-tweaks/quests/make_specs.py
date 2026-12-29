@@ -5,8 +5,12 @@ Keys never change (a quest's id comes from its key, and players' progress is kep
 """
 import json
 from pathlib import Path
+import sys
 
 HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent / "tools")]
+from grand_words import WORDS  # noqa: E402
+from howto import FREEZER, IMPLOSION, REPLICATOR, SOLO as HOWTO, gold, steps, trouble  # noqa: E402
 M = "valiertweaks"
 
 # GTNH's tier milestone quests (legacy ids) and the rewards GTNH pays per tier (as Valier Magic's quests do)
@@ -872,10 +876,10 @@ WORKS = [  # key, metadata, tier, title, x, y, text, asked for before it
      "recipe wants radiation it takes §6magical charge§r.", ("machines.core_mv",)),
 ]
 for key, meta, tier, title, col, row, text, before in WORKS:
-    m("solo_" + key, title, 96 + 40 * col, 336 + 40 * row, text, solo(meta), [have(solo(meta))], ["machines.solo", *before], SOLO, tier=tier)
+    m("solo_" + key, title, 96 + 40 * col, 336 + 40 * row, text + steps(HOWTO.pop(key)), solo(meta), [have(solo(meta))], ["machines.solo", *before], SOLO, tier=tier)
 
 for key, meta, title, col, row, text in SINGLE:
-    m("solo_" + key, title, 96 + 40 * col, 336 + 40 * row, text, solo(meta), [have(solo(meta))], ["machines.solo"], SOLO,
+    m("solo_" + key, title, 96 + 40 * col, 336 + 40 * row, text + steps(HOWTO.pop(key)), solo(meta), [have(solo(meta))], ["machines.solo"], SOLO,
       main=key == "assembler", tier="lv")
 
 CORES = [
@@ -918,19 +922,19 @@ m("solo_clean", "Spotless", 240, 576,
 m("solo_freezer", "Cold Snap", 288, 576,
   "GregTech's Vacuum Freezer is a room. This is the same cold in a jar.\n\n"
   "The §6Arcane Void Freezer§r cools hot ingots and turns gases to liquid. Its recipe takes a real Vacuum Freezer controller, "
-  "because the cold has to come from somewhere.\n\n[note]Most of its recipes want MV or more. Give it a Voltage Core.[/note]",
+  "because the cold has to come from somewhere.\n\n[note]Most of its recipes want MV or more. Give it a Voltage Core.[/note]" + steps(FREEZER),
   solo(35), [have(solo(35))], ["machines.core_mv", "gtnh:160"], SOLO, tier="hv")
 
 m("solo_implosion", "Quiet Explosions", 336, 576,
   "Industrial diamonds are made by putting dust next to dynamite. The neighbours have complained.\n\n"
   "The §6Arcane Void Compressor§r runs the Implosion Compressor's recipes inside a very small nothing. It still wants the "
-  "explosives. You just won't hear them.\n\nIts recipe takes GregTech's own controller.",
+  "explosives. You just won't hear them.\n\nIts recipe takes GregTech's own controller." + steps(IMPLOSION),
   solo(36), [have(solo(36))], ["machines.core_mv", "gtnh:160"], SOLO, tier="hv")
 
 m("solo_replicator", "Ctrl+C, Ctrl+V", 384, 576,
   "Matter is only information that takes up room. This machine deals with the second half.\n\n"
   "The §6Arcane Replicator§r makes an element out of §6UU-Matter§r. It wants a data orb with that element on it, which your "
-  "§6Arcane Analyzer§r writes. The orb is not used up.",
+  "§6Arcane Analyzer§r writes. The orb is not used up." + steps(REPLICATOR),
   solo(48), [have(solo(48))], ["machines.core_mv", "machines.solo_analyzer"], SOLO, tier="ev")
 
 m("solo_all", "Gotta Craft 'Em All", 432, 576,
@@ -942,10 +946,105 @@ m("solo_all", "Gotta Craft 'Em All", 432, 576,
                                   "centrifuge")],
   [{"type": "choice", "items": [ingot(11305, 64), ingot(11019, 32), bag(5, 3)]}, coins("CoinTechnicianI", 15)], main=True, tier="mv")
 
+# ---------------------------------------------------------------- 2.22.0: the large machines
+
+GRANDS = list(WORDS)
+
+
+def grand(n, count=1):
+    return it("grand_machine" + (f"_{n // 16 + 1}" if n >= 16 else ""), n % 16, count)
+
+
+def gpart(kind, n=1):
+    return it("grand_part", kind, n)
+
+
+def grand_blocks():
+    """{id: how many of each of the five blocks}, from the layouts the game builds by."""
+    import re
+    src = (HERE.parent / "src/main/java/com/valier/tweaks/machine/GrandLayouts.java").read_text(encoding="utf-8")
+    return {i: [l.count(c) for c in "BFGKH"] for i, l in re.findall(r'case "([a-z_]+)":\s+return "([^"]+)";', src)}
+
+
+GY = 672
+GRAND_PAY = {"mv": (ingot(11019, 16), "CoinTechnicianI", 5), "hv": (ingot(11306, 16), "CoinTechnicianI", 10), "ev": (ingot(11028, 16), "CoinTechnicianI", 15),
+             "iv": (ingot(11316, 16), "CoinTechnicianII", 5), "luv": (ingot(11084, 8), "CoinTechnicianII", 10), "uv": (ingot(11129, 4), "CoinTechnicianII", 20)}
+
+
+def gpay(tier):
+    i, c, n = GRAND_PAY[tier]
+    return [{"type": "choice", "items": [i, ingot(11305, 32), bag(TIER[tier][2])]}, coins(c, n)]
+
+
+m("grand", "Think Bigger", 0, GY,
+  "Your single blocks do two or three things at a time. That was plenty for a while.\n\n"
+  "The §6large machines§r do dozens, then hundreds. There are 24 of them. They run on EU, on magic, or on both. GregTech's "
+  "multiblocks of the same trade ask for hatches, mufflers, coils and a wrench. These don't."
+  + steps(["Point at any large controller in NEI and *hold G*. The guide shows the whole machine, layer by layer, and names every block.",
+           "Every one of them is built of the same *five blocks*. The next quests make those.",
+           "Place the controller with its front towards you. Right-click it: the menu lists what is missing and outlines it in the world.",
+           "Carry the blocks and press *Build it*. It places them for you.",
+           "Bring EU, items and fluids to *any block* of it. Or write barrel names on its *Tags* page and use no pipes at all."], "How they work")
+  + "\n\n[note]Each has one size. A Voltage Core makes it stronger, not longer.[/note]",
+  grand(0), CHECK, ["machines.core_mv", "machines.guide"], SOLO, main=True, tier="mv")
+
+m("grand_blocks", "Five Easy Pieces", 48, GY,
+  "Every large machine is a different puzzle of the same five pieces. Take one down, and you have the pieces for the next."
+  + steps(["*Arcane Machine Casing*: the floor. You need 17 to 30 of these for each machine.",
+           "*Reinforced Brass Frame*: posts and arches.",
+           "*Arcane Sight Frame*: glass, where you see the work.",
+           "*Spindle Housing*: round the parts that move. A Runic Brass Core goes in it.",
+           "*Service Casing*: two for each machine, at the back."], "What they are")
+  + "\n\nThe assembler makes them for half the steel. Set your §6Arcane Assembler§r on it, and let the blocks pile up in a barrel.",
+  gpart(0), [have(gpart(0, 20)), shopping(gpart(1, 16), gpart(2, 16), gpart(3, 16), gpart(4, 2))], ["machines.grand"], SOLO, main=True, tier="mv")
+
+m("grand_hatches", "No Hatch Required", 48, GY + 40,
+  "GregTech has taught you to look for the hatch. You may stop now.\n\nEvery block of a large machine takes and gives everything. A hatch is for "
+  "the one time you want a wall to say no."
+  + steps(["A hatch goes in the place of one of the two *Service Casings*. Nowhere else.",
+           "*Item* and *Fluid Hatches* let one kind through, one way. Useful when an import bus takes back what an export bus just put in.",
+           "An *Energy Hatch* adds 16 A. That is the one worth building: more amps, more recipes at once at full speed.",
+           "An *Essentia Hatch* is for a tube that must not touch anything else.",
+           "A *Maintenance Hatch* gives a redstone signal while the machine is stuck. Put a lamp on it. There is no maintenance."], "Which one and why"),
+  it("grand_hatch", 5), [have(it("grand_hatch", 5))], ["machines.grand_blocks"], SOLO, tier="mv")
+
+m("grand_power", "Sixteen Amps", 96, GY + 40,
+  "A bigger core makes it do more at once, and more at once eats more power. Here is how to feed it."
+  + steps(["As crafted, a large machine is *LV*. Right-click it with a *Voltage Core* and it is as good as that core.",
+           "It takes *16 A* of its voltage, and 16 more for each Energy Hatch. A 16x cable on any block does it, and so does a Grid Point beside it.",
+           "It first runs as many recipes as the power allows. Only when there is some left does it make them faster.",
+           "Too little power? It runs fewer recipes and doesn't stop.",
+           "Magic for the overclock: x2 without magic costs 2.5 times the EU. With magic x2, x3 and x4 cost none, and small chances get 1.5, 2 and 3 times as good."], "Power and overclock"),
+  it("voltage_core", 2), CHECK, ["machines.grand_blocks", "machines.magic"], MAGIC, tier="mv")
+
+assert len(GRANDS) == 24
+for i, (key, blocks) in enumerate(zip(GRANDS, map(grand_blocks().get, GRANDS))):
+    tier, title, why, how, wrong = WORDS[key]
+    needs = ["machines.grand_blocks"]
+    if tier in ("hv", "ev", "iv", "luv"):
+        needs.append("machines.core_" + tier)
+    elif tier == "uv":
+        needs.append(TIER["uv"][0])
+    m("grand_" + key, title, 144 + 48 * (i % 8), GY + 48 * (i // 8), gold(why) + steps(how) + trouble(wrong)
+      + "\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+      grand(i), [have(grand(i)), shopping(*[gpart(k, n) for k, n in enumerate(blocks) if n])], needs, gpay(tier), tier=tier)
+
+m("grand_line", "The Whole Nine Yards", 528, GY + 48,
+  "Each of these is good. In a row, they are a factory."
+  + steps(["*Oil*: Fluid Drilling Station, Prismatic Fractionator, Neutralization Basin. Crude oil to plastic with three machines.",
+           "*Metal*: blast furnace, Cryogenic Condenser, Fluid Shaper on Melt, Solidification Chamber. Hot ingots to finished parts.",
+           "*Wafers*: cutting machine, Laser Engraver, Arcane Cleanroom beside them, and your circuit assembler last.",
+           "*Ore*: Ore Drilling Rig, Alchemical Washer, thermal centrifuge, Vacuum Sifter for the gems.",
+           "Join them by *tag*: what one sends to a barrel, the next takes from it. Nothing has to stand side by side."], "Four lines to build")
+  + "\n\nTick this off when your first line runs by itself.",
+  grand(6), CHECK, ["machines.grand_arcane_fluid_drilling_station", "machines.grand_prismatic_fractionator", "machines.grand_arcane_neutralization_basin",
+                    "machines.grand_runic_cryogenic_condenser", "machines.grand_runic_laser_engraver", "machines.grand_thaumic_ore_drilling_rig"],
+  gpay("ev"), main=True, tier="ev")
+
 LINES["lines"].append({
     "key": "valiermachines",
     "name": "Valier Machines",
-    "desc": "Valier's own multiblocks: the Arcane Boiler, eight steam machines, 51 machines in one block, and the magic that drives them.",
+    "desc": "Valier's own multiblocks: the Arcane Boiler, eight steam machines, 51 machines in one block, 24 large machines, and the magic that drives them.",
     "icon": it("arcane_boiler"),
     "visibility": "UNLOCKED",
     "after": "Valier Logistics",

@@ -324,7 +324,7 @@
      "betterquesting:10": {
       "bg_image:8": "",
       "bg_size:3": 256,
-      "desc:8": "Valier's own multiblocks: the Arcane Boiler, eight steam machines, 51 machines in one block, and the magic that drives them.",
+      "desc:8": "Valier's own multiblocks: the Arcane Boiler, eight steam machines, 51 machines in one block, 24 large machines, and the magic that drives them.",
       "icon:10": {
        "Count:3": 1,
        "Damage:2": 0,
@@ -1057,6 +1057,238 @@
       "sizeY:3": 24,
       "x:3": 432,
       "y:3": 576
+     },
+     "90:10": {
+      "questIDHigh:4": 7707050582423787986,
+      "questIDLow:4": -5497005702089422382,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 0,
+      "y:3": 672
+     },
+     "91:10": {
+      "questIDHigh:4": -4454846524148459798,
+      "questIDLow:4": -5030713867066281018,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 48,
+      "y:3": 672
+     },
+     "92:10": {
+      "questIDHigh:4": 6028699132209225718,
+      "questIDLow:4": -8946125524187147957,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 48,
+      "y:3": 712
+     },
+     "93:10": {
+      "questIDHigh:4": 7570531767099349162,
+      "questIDLow:4": -8424454219449960473,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 96,
+      "y:3": 712
+     },
+     "94:10": {
+      "questIDHigh:4": -3093861925574519444,
+      "questIDLow:4": -4899591064562923639,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 144,
+      "y:3": 672
+     },
+     "95:10": {
+      "questIDHigh:4": -3381815109854798485,
+      "questIDLow:4": -5854490407982638599,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 192,
+      "y:3": 672
+     },
+     "96:10": {
+      "questIDHigh:4": 5800585943099003517,
+      "questIDLow:4": -7954892319462548388,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 240,
+      "y:3": 672
+     },
+     "97:10": {
+      "questIDHigh:4": -4528646365580533823,
+      "questIDLow:4": -8704773288595381296,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 288,
+      "y:3": 672
+     },
+     "98:10": {
+      "questIDHigh:4": 5262183239404441831,
+      "questIDLow:4": -8483786633023131682,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 336,
+      "y:3": 672
+     },
+     "99:10": {
+      "questIDHigh:4": -5360413099301642711,
+      "questIDLow:4": -8384698311815314694,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 384,
+      "y:3": 672
+     },
+     "100:10": {
+      "questIDHigh:4": -7954777113351792939,
+      "questIDLow:4": -5834753951801366341,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 432,
+      "y:3": 672
+     },
+     "101:10": {
+      "questIDHigh:4": -6544437933598747901,
+      "questIDLow:4": -6776177137816281157,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 480,
+      "y:3": 672
+     },
+     "102:10": {
+      "questIDHigh:4": 4655174881618189755,
+      "questIDLow:4": -6337184940995267130,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 144,
+      "y:3": 720
+     },
+     "103:10": {
+      "questIDHigh:4": -245536052686202659,
+      "questIDLow:4": -7018840972195898987,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 192,
+      "y:3": 720
+     },
+     "104:10": {
+      "questIDHigh:4": -5205552517534820894,
+      "questIDLow:4": -4810478631342320878,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 240,
+      "y:3": 720
+     },
+     "105:10": {
+      "questIDHigh:4": -680513338829547893,
+      "questIDLow:4": -9011997186850061975,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 288,
+      "y:3": 720
+     },
+     "106:10": {
+      "questIDHigh:4": -5287008309912381325,
+      "questIDLow:4": -6109828984230335444,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 336,
+      "y:3": 720
+     },
+     "107:10": {
+      "questIDHigh:4": -4191736373153212973,
+      "questIDLow:4": -7512622118875769589,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 384,
+      "y:3": 720
+     },
+     "108:10": {
+      "questIDHigh:4": -6239046208412296813,
+      "questIDLow:4": -6657006316784188733,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 432,
+      "y:3": 720
+     },
+     "109:10": {
+      "questIDHigh:4": 8855249185644238075,
+      "questIDLow:4": -7908820002566668722,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 480,
+      "y:3": 720
+     },
+     "110:10": {
+      "questIDHigh:4": -7343771184824426683,
+      "questIDLow:4": -6066867347903489360,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 144,
+      "y:3": 768
+     },
+     "111:10": {
+      "questIDHigh:4": 4989197331121001706,
+      "questIDLow:4": -6674486241345717025,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 192,
+      "y:3": 768
+     },
+     "112:10": {
+      "questIDHigh:4": 5892366139696962812,
+      "questIDLow:4": -6134436554506093428,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 240,
+      "y:3": 768
+     },
+     "113:10": {
+      "questIDHigh:4": -6268342810686826981,
+      "questIDLow:4": -8907465562343600144,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 288,
+      "y:3": 768
+     },
+     "114:10": {
+      "questIDHigh:4": 8571994185050315001,
+      "questIDLow:4": -8174740816682004549,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 336,
+      "y:3": 768
+     },
+     "115:10": {
+      "questIDHigh:4": 5239370500698296771,
+      "questIDLow:4": -5242846202198726487,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 384,
+      "y:3": 768
+     },
+     "116:10": {
+      "questIDHigh:4": -5344919698276066235,
+      "questIDLow:4": -6814081462886173261,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 432,
+      "y:3": 768
+     },
+     "117:10": {
+      "questIDHigh:4": -5030120891902175003,
+      "questIDLow:4": -5011556726649759156,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 480,
+      "y:3": 768
+     },
+     "118:10": {
+      "questIDHigh:4": -1112075720580047207,
+      "questIDLow:4": -4715407803785058196,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 528,
+      "y:3": 720
      }
     }
    }
@@ -9502,7 +9734,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Railways are nine parts rolled steel and one part patience.\n\nThe §6Arcane Rolling Machine§r runs Railcraft's rolling recipes: rails, plates and rebar. Put what you want in its §6Make§r row, or leave the row empty and it rolls whatever it has the parts for.",
+     "desc:8": "Railways are nine parts rolled steel and one part patience.\n\nThe §6Arcane Rolling Machine§r runs Railcraft's rolling recipes: rails, plates and rebar. Put what you want in its §6Make§r row, or leave the row empty and it rolls whatever it has the parts for.\n\n§eHow to use it:§r\n1. Drag what you want from NEI to the §6Make§r row: rails, rebar, plates.\n2. Bring steel or iron by tag.\n3. §6Lacks§r in the menu names what is missing.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -9629,7 +9861,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "A bare wire is a cable that wants to meet you in person.\n\nThe §6Arcane Plating Machine§r covers wires in molten rubber, and in the better plastics that come later. It uses the same recipes as GregTech's cable machines.",
+     "desc:8": "A bare wire is a cable that wants to meet you in person.\n\nThe §6Arcane Plating Machine§r covers wires in molten rubber, and in the better plastics that come later. It uses the same recipes as GregTech's cable machines.\n\n§eHow to use it:§r\n1. Bring §6molten rubber§r. The §6Arcane Extractor§r on fluid extraction makes it from rubber bars.\n2. Feed wire of any thickness. NEI shows how much rubber each takes.\n3. Later, silicone and styrene rubber cover high voltages for less.\n4. Bare wire loses more power over distance, and it hurts. Cover it.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -9760,7 +9992,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "You own nineteen extruder shapes. You can find four.\n\nThe §6Arcane Material Press§r runs the extruder's recipes with §6no shape at all§r. Put the thing you want in its §6Make§r row. It takes only the metal for that, so it can share a barrel with everything else.",
+     "desc:8": "You own nineteen extruder shapes. You can find four.\n\nThe §6Arcane Material Press§r runs the extruder's recipes with §6no shape at all§r. Put the thing you want in its §6Make§r row. It takes only the metal for that, so it can share a barrel with everything else.\n\n§eHow to use it:§r\n1. Put up to six products in the §6Make§r row.\n2. Name an ingot barrel in §6Items from§r. It takes what the products need and nothing else.\n3. It makes the first in the row that it can. Order them by what you miss most.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -9887,7 +10119,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Nine slots. You have clicked them a hundred thousand times.\n\nThe §6Arcane Worktable§r crafts for you. Put up to six things in its §6Make§r row, and it makes the first one it has the parts for. So put parts first, and what is made of them after.\n\nTools stay in it and wear down as they would in your hands. Empty buckets come back out.",
+     "desc:8": "Nine slots. You have clicked them a hundred thousand times.\n\nThe §6Arcane Worktable§r crafts for you. Put up to six things in its §6Make§r row, and it makes the first one it has the parts for. So put parts first, and what is made of them after.\n\nTools stay in it and wear down as they would in your hands. Empty buckets come back out.\n\n§eHow to use it:§r\n1. Drag a product from NEI to the §6Make§r row. It knows the recipe.\n2. Bring the parts. Hammers, files and wrenches go in as well.\n3. Example: machine casings. Put plates and a wrench in and have a stack in seconds.\n4. For big amounts, there is the §6Arcane Molecular Assembler§r at EV.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -10014,7 +10246,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Batteries, drills, jetpacks, and a wand that has been empty since Tuesday.\n\nThe §6Arcane Charger§r fills anything that holds power, one after the other, and sends the full ones on by pipe or tag. §6Wands§r it fills with vis, out of magical charge.",
+     "desc:8": "Batteries, drills, jetpacks, and a wand that has been empty since Tuesday.\n\nThe §6Arcane Charger§r fills anything that holds power, one after the other, and sends the full ones on by pipe or tag. §6Wands§r it fills with vis, out of magical charge.\n\n§eHow to use it:§r\n1. Put in anything with a battery icon on it. Full ones move to the output.\n2. Its §6voltage§r must be as high as the item's. A jetpack of HV needs an HV core.\n3. For §6wands§r, give it magical charge: blaze powder, shards or an ember pipe.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -10141,7 +10373,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Your wrench is one good knock away from being two halves of a wrench.\n\nThe §6Arcane Maintenance Station§r repairs tools and armour for 200 EU a point. Put them in, or just walk past: it takes care of what you §6wear§r and what is on your §6hotbar§r within 8 blocks. Each tier of Voltage Core adds 2 blocks.\n\n[note]Tinkers' tools, powered tools and turbine rotors are not its line of work.[/note]",
+     "desc:8": "Your wrench is one good knock away from being two halves of a wrench.\n\nThe §6Arcane Maintenance Station§r repairs tools and armour for 200 EU a point. Put them in, or just walk past: it takes care of what you §6wear§r and what is on your §6hotbar§r within 8 blocks. Each tier of Voltage Core adds 2 blocks.\n\n[note]Tinkers' tools, powered tools and turbine rotors are not its line of work.[/note]\n\n§eHow to use it:§r\n1. Give it EU and put it where you walk by often.\n2. Or send worn tools in from a barrel by §6Items from§r, and back by §6Items to§r.\n3. It costs 200 EU for each point of damage. A nearly broken drill is a big bill, so let it take its time.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -10268,7 +10500,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Your bees don't like the rain. Or the night. Or the desert, or those flowers.\n\nThe §6Arcane Apiary§r doesn't ask them. Put in a princess and a drone, and it runs the queen's whole life as one job. Set to §6Keep breeding§r, it puts the new princess and a drone back in by itself.\n\n[note]Mutations keep the chances they have in an apiary. For breeding you can plan, there are fairies.[/note]",
+     "desc:8": "Your bees don't like the rain. Or the night. Or the desert, or those flowers.\n\nThe §6Arcane Apiary§r doesn't ask them. Put in a princess and a drone, and it runs the queen's whole life as one job. Set to §6Keep breeding§r, it puts the new princess and a drone back in by itself.\n\n[note]Mutations keep the chances they have in an apiary. For breeding you can plan, there are fairies.[/note]\n\n§eHow to use it:§r\n1. Put a §6princess§r and a §6drone§r in, or a queen that is mated already.\n2. Choose §6Keep breeding§r for honey and combs, §6Give all the bees§r for breeding.\n3. Send combs to a centrifuge by tag.\n4. Frames, climate and flowers don't matter here.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -10395,7 +10627,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "An alchemical furnace loses some of what it burns. You have been breathing it in.\n\nThe §6Arcane Essentia Transposer§r breaks an item into §6all§r of its essentia. Name your §6Essentia Barrels§r in its tag, and each aspect finds the barrel that holds it already. Jars beside it and essentia tubes work too.",
+     "desc:8": "An alchemical furnace loses some of what it burns. You have been breathing it in.\n\nThe §6Arcane Essentia Transposer§r breaks an item into §6all§r of its essentia. Name your §6Essentia Barrels§r in its tag, and each aspect finds the barrel that holds it already. Jars beside it and essentia tubes work too.\n\n§eHow to use it:§r\n1. Fill §6Essentia Barrels§r first by naming them in §6Essentia to§r. An empty one takes the next new aspect.\n2. Look an item up in NEI for its aspects, and feed the one that has the most of what you want.\n3. Stops when full? One aspect has no barrel. Add an empty one.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -10526,7 +10758,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Twelve pedestals, four candles, and a bolt of flux through your best chestplate.\n\nThe §6Arcane Infuser§r does infusions in one block, and §6nothing goes wrong§r. Choose what to make, name the barrels its essentia is in, and bring the parts. If there are more than nine, name their barrels as well.\n\n- You must have done the research yourself.\n- It takes exactly the essentia of the recipe.\n- Unstable infusions need a better §6Voltage Core§r.",
+     "desc:8": "Twelve pedestals, four candles, and a bolt of flux through your best chestplate.\n\nThe §6Arcane Infuser§r does infusions in one block, and §6nothing goes wrong§r. Choose what to make, name the barrels its essentia is in, and bring the parts. If there are more than nine, name their barrels as well.\n\n- You must have done the research yourself.\n- It takes exactly the essentia of the recipe.\n- Unstable infusions need a better §6Voltage Core§r.\n\n§eHow to use it:§r\n1. Put the product in the §6Make§r row.\n2. Name the barrels of its essentia in §6Essentia from§r, and those of its parts in §6Items from§r.\n3. Read the menu. It says what is missing: essentia, an item, the research, or a better core.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -10653,7 +10885,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "What is this made of? Whose bee is that? Where is the oil?\n\nThe §6Arcane Analyzer§r answers all three. It scans elements to data orbs, copies orbs and data sticks, and reads bees, trees, plants and prospecting data. Living things want a little honey first.",
+     "desc:8": "What is this made of? Whose bee is that? Where is the oil?\n\nThe §6Arcane Analyzer§r answers all three. It scans elements to data orbs, copies orbs and data sticks, and reads bees, trees, plants and prospecting data. Living things want a little honey first.\n\n§eHow to use it:§r\n1. Elements: a §6data orb§r and one dust or cell of the element.\n2. Copies: a full orb or stick and an empty one.\n3. Bees and plants: the creature, and a little §6honey§r in the tank.\n4. Prospecting data: print it on a data stick with a book printer afterwards.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -10780,7 +11012,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "It's green, it's slimy, and half of chemistry is made of it.\n\nThe §6Arcane Algae Reactor§r grows algae on §6power alone§r. Give it §6compost§r, and the next harvest is as good as one tier up.",
+     "desc:8": "It's green, it's slimy, and half of chemistry is made of it.\n\nThe §6Arcane Algae Reactor§r grows algae on §6power alone§r. Give it §6compost§r, and the next harvest is as good as one tier up.\n\n§eHow to use it:§r\n1. Give it power. That is the whole recipe.\n2. Put §6compost§r in for a better harvest.\n3. A better core grows better algae, which gives cellulose, alginic acid and biomass.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -10907,7 +11139,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Too hot, and it warps. Too cold, and it cracks. Machines are as fussy as bears.\n\nEvery Valier machine that touches an §6Arcane Temperature Regulator§r works §620% faster§r, and up to 50% when you overclock it with magic. Put it in the middle: it has six sides. Multiblocks count too.",
+     "desc:8": "Too hot, and it warps. Too cold, and it cracks. Machines are as fussy as bears.\n\nEvery Valier machine that touches an §6Arcane Temperature Regulator§r works §620% faster§r, and up to 50% when you overclock it with magic. Put it in the middle: it has six sides. Multiblocks count too.\n\n§eHow to use it:§r\n1. Place it so that it touches as many machines as it can. Six is the most.\n2. Give it power. The menu says how many it helps.\n3. It is worth most beside slow machines: autoclave, fermenter, blast furnace parts.\n4. Two regulators on one machine don't add up.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -11038,7 +11270,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Somewhere in this jar are nine billion workers, and none of them has asked for a day off.\n\nThe §6Arcane Bacterial Vat§r runs GregTech's vat recipes in one block, §6up to 100 times at once§r. The culture stays in it. Its Voltage Core counts as the glass, and where a recipe wants radiation it takes §6magical charge§r.",
+     "desc:8": "Somewhere in this jar are nine billion workers, and none of them has asked for a day off.\n\nThe §6Arcane Bacterial Vat§r runs GregTech's vat recipes in one block, §6up to 100 times at once§r. The culture stays in it. Its Voltage Core counts as the glass, and where a recipe wants radiation it takes §6magical charge§r.\n\n§eHow to use it:§r\n1. Put the §6culture§r in one slot. It stays.\n2. Bring the food and the fluid that NEI shows.\n3. NEI also shows which glass a recipe wants. Your §6Voltage Core§r has to be of that tier.\n4. Radiation? Give it magical charge.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -11165,7 +11397,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Hammering plates by hand wastes your metal and all of your patience.\n\nThe §6Arcane Bending Machine§r makes one plate from one ingot, two sheets at a time. The circuit number decides the shape: plates, double plates, foils and more.",
+     "desc:8": "Hammering plates by hand wastes your metal and all of your patience.\n\nThe §6Arcane Bending Machine§r makes one plate from one ingot, two sheets at a time. The circuit number decides the shape: plates, double plates, foils and more.\n\n§eHow to use it:§r\n1. Click the §6circuit button§r and set §61§r for plates. NEI shows the number for everything else, foil and dense plates for example.\n2. Put ingots in by hand, hopper or pipe, or name your ingot barrel in §6Items from§r.\n3. Name a plate barrel in §6Items to§r. Now plates make themselves.\n4. Stuck? With no number set, or the wrong one, the same ingots make nothing or something else.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -11292,7 +11524,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Rods are half of every recipe, and filing them by hand is nobody's idea of an industrial age.\n\nThe §6Arcane Lathe§r turns ingots into rods and bolts into screws. It keeps the shavings as well, so take the small dust out along with the rods.",
+     "desc:8": "Rods are half of every recipe, and filing them by hand is nobody's idea of an industrial age.\n\nThe §6Arcane Lathe§r turns ingots into rods and bolts into screws. It keeps the shavings as well, so take the small dust out along with the rods.\n\n§eHow to use it:§r\n1. Ingots give two rods' worth. Bolts give screws. No circuit is needed.\n2. Give §6Items to§r two names: a barrel for the rods and one for the small dust.\n3. Stuck on §6Output full§r? It is nearly always the dust.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -11419,7 +11651,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Cables, coils and circuits all begin as wire.\n\nThe §6Arcane Wiremill§r pulls an ingot into two wires, where the wire cutter gives you one. Set the circuit number for thicker wire or for fine wire.",
+     "desc:8": "Cables, coils and circuits all begin as wire.\n\nThe §6Arcane Wiremill§r pulls an ingot into two wires, where the wire cutter gives you one. Set the circuit number for thicker wire or for fine wire.\n\n§eHow to use it:§r\n1. Set the §6circuit button§r to §61§r for single wire. §63§r makes fine wire. NEI shows the numbers for thicker ones.\n2. Feed it copper, tin or red alloy, and send the wire to the machine that wants it by tag.\n3. One ingot gives two wires. Never cut wire by hand again.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -11546,7 +11778,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "A diamond saw blade goes a long way when it has something to cool it.\n\nThe §6Arcane Cutting Machine§r slices logs into planks, rods into bolts and boules into wafers. It needs water, distilled water or lubricant. §6Lubricant§r is by far the fastest, and you use the least of it.",
+     "desc:8": "A diamond saw blade goes a long way when it has something to cool it.\n\nThe §6Arcane Cutting Machine§r slices logs into planks, rods into bolts and boules into wafers. It needs water, distilled water or lubricant. §6Lubricant§r is by far the fastest, and you use the least of it.\n\n§eHow to use it:§r\n1. Bring a fluid first: a pipe from your water, or a fluid barrel in §6Fluid from§r.\n2. Then the logs, rods or boules.\n3. Change to §6lubricant§r as soon as you have it. Recipes get several times shorter.\n4. Wafers from silicon boules need this machine, and there are a lot of wafers ahead of you.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -11673,7 +11905,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Push hot metal through a hole, and it comes out the shape of the hole. Civilisation has never found a better trick.\n\nThe §6Arcane Extruder§r needs an §6extruder shape§r, which it doesn't use up. Many of its recipes want more than LV, so this is a good first home for a Voltage Core.",
+     "desc:8": "Push hot metal through a hole, and it comes out the shape of the hole. Civilisation has never found a better trick.\n\nThe §6Arcane Extruder§r needs an §6extruder shape§r, which it doesn't use up. Many of its recipes want more than LV, so this is a good first home for a Voltage Core.\n\n§eHow to use it:§r\n1. Put the §6extruder shape§r in any slot by hand. It stays there.\n2. Feed ingots. The shape decides what comes out.\n3. §6Needs a Voltage Core§r? Most metals want MV. Right-click the machine with the core.\n4. Want another product? Take the shape out first, or it goes on with the old one.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -11800,7 +12032,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Some things only fit together if you insist.\n\nThe §6Arcane Forming Press§r presses circuit parts and food into shape, with molds that are not used up. One item fills two slots at most, so a full barrel can't push the mold out.",
+     "desc:8": "Some things only fit together if you insist.\n\nThe §6Arcane Forming Press§r presses circuit parts and food into shape, with molds that are not used up. One item fills two slots at most, so a full barrel can't push the mold out.\n\n§eHow to use it:§r\n1. Put the §6mold§r or press plate in. It is not used up.\n2. Feed the rest by pipe or tag. For circuit chips, that is a wafer or a plate.\n3. Give each mold a machine of its own if you use it a lot.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -11927,7 +12159,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The Runic Forge Hammer is a building. The §6Arcane Sledgehammer§r is the same idea for people with one spare block.\n\nIt makes plates, long rods and gravel, and crushes ore without a macerator.",
+     "desc:8": "The Runic Forge Hammer is a building. The §6Arcane Sledgehammer§r is the same idea for people with one spare block.\n\nIt makes plates, long rods and gravel, and crushes ore without a macerator.\n\n§eHow to use it:§r\n1. Stone goes to cobblestone, then gravel, then sand. One machine for each step makes a sand line.\n2. Ore in, crushed ore out. A macerator gets more from it, so use the hammer only before you have one.\n3. Ingots in, plates out: three ingots for two plates. The bending machine wastes none.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -12054,7 +12286,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Dust to blocks, plants to balls, and air to something you can put in a cell.\n\nThe §6Arcane Compressor§r runs everything the Runic Squasher does, and with a Voltage Core it goes past LV as well.\n\n[note]It can't do recipes that need a black hole. Neither can you, yet.[/note]",
+     "desc:8": "Dust to blocks, plants to balls, and air to something you can put in a cell.\n\nThe §6Arcane Compressor§r runs everything the Runic Squasher does, and with a Voltage Core it goes past LV as well.\n\n[note]It can't do recipes that need a black hole. Neither can you, yet.[/note]\n\n§eHow to use it:§r\n1. Nine ingots or gems make a block. Eight plants make a plant ball.\n2. For §6compressed air§r, put empty cells in and nothing else.\n3. Point §6Items from§r at your dust barrels to pack them away as blocks.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -12181,7 +12413,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "GregTech keeps byproducts from you until the HV Macerator. We don't see why you should wait.\n\nThe §6Arcane Macerator§r in one block gives §6every output§r from the day you build it, at LV.",
+     "desc:8": "GregTech keeps byproducts from you until the HV Macerator. We don't see why you should wait.\n\nThe §6Arcane Macerator§r in one block gives §6every output§r from the day you build it, at LV.\n\n§eHow to use it:§r\n1. Send ore in. You get two crushed ore and the byproducts, right from LV.\n2. Name a crushed ore barrel and a byproduct barrel in §6Items to§r.\n3. Next, wash the crushed ore. A washer, then the §6Arcane Thermal Centrifuge§r, then this machine again gives the most metal for an ore.\n4. Overclock it with magic for more byproducts.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -12308,7 +12540,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Purified ore still has secrets, and heat is how you get them out.\n\nThe §6Arcane Thermal Centrifuge§r spins purified ore red hot, into centrifuged ore and two byproducts. It is the slow step in most ore plants, so give it the overclock first.",
+     "desc:8": "Purified ore still has secrets, and heat is how you get them out.\n\nThe §6Arcane Thermal Centrifuge§r spins purified ore red hot, into centrifuged ore and two byproducts. It is the slow step in most ore plants, so give it the overclock first.\n\n§eHow to use it:§r\n1. Put it after your ore washer. Purified ore in, centrifuged ore and two byproducts out.\n2. Macerate the centrifuged ore for the dust.\n3. Two of these keep pace with one washer. Overclock before you build a third.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -12435,7 +12667,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Some dusts have a little iron, gold or neodymium in them. It comes out if you ask with a big enough magnet.\n\nThe §6Arcane Electromagnetic Separator§r takes purified dusts. Its byproducts have small chances, and that is just what a magical overclock is good for.",
+     "desc:8": "Some dusts have a little iron, gold or neodymium in them. It comes out if you ask with a big enough magnet.\n\nThe §6Arcane Electromagnetic Separator§r takes purified dusts. Its byproducts have small chances, and that is just what a magical overclock is good for.\n\n§eHow to use it:§r\n1. Give it §6purified ore dust§r, not plain dust.\n2. Iron, gold or neodymium come out as a chance. NEI shows the chances, and the arrow in the menu shows them as they are now.\n3. Use x2, x3 or x4 with magic. That is what this one is for.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -12562,7 +12794,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "You have built a stone one, an iron one, a steam one and an electric one. Stop here.\n\nThe one-block §6Arcane Furnace§r smelts everything a furnace does. It takes only what smelts, so you can feed it from a mixed barrel.",
+     "desc:8": "You have built a stone one, an iron one, a steam one and an electric one. Stop here.\n\nThe one-block §6Arcane Furnace§r smelts everything a furnace does. It takes only what smelts, so you can feed it from a mixed barrel.\n\n§eHow to use it:§r\n1. Name any barrels in §6Items from§r, mixed ones too. It leaves alone what doesn't smelt.\n2. Name the ingot barrel in §6Items to§r.\n3. It smelts food as well. Set the §6Take only§r filter if you don't want your beef cooked.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -12689,7 +12921,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Bronze was the easy one. Red alloy, blue alloy and electrum all want the same thing: two ingredients and some heat.\n\nThe §6Arcane Alloy Smelter§r keeps room for both. One item fills two slots at most, however much of it you have.",
+     "desc:8": "Bronze was the easy one. Red alloy, blue alloy and electrum all want the same thing: two ingredients and some heat.\n\nThe §6Arcane Alloy Smelter§r keeps room for both. One item fills two slots at most, however much of it you have.\n\n§eHow to use it:§r\n1. Feed both metals. For bronze that is three copper and one tin.\n2. With a §6mold§r in place of the second metal it casts ingots, plates, glass and rubber. The mold stays.\n3. If it is set up right it never clogs: one metal can only fill two slots.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -12816,7 +13048,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Every machine you no longer need is a pile of ingots that hasn't been told yet.\n\nThe §6Arcane Arc Furnace§r melts hulls, pipes and tools back to metal, and it makes §6wrought iron§r and annealed copper in seconds. It needs a little oxygen.",
+     "desc:8": "Every machine you no longer need is a pile of ingots that hasn't been told yet.\n\nThe §6Arcane Arc Furnace§r melts hulls, pipes and tools back to metal, and it makes §6wrought iron§r and annealed copper in seconds. It needs a little oxygen.\n\n§eHow to use it:§r\n1. Bring §6oxygen§r by pipe. An electrolyzer on water makes it.\n2. Iron ingots give wrought iron, copper gives annealed copper. Those two alone are worth it.\n3. Throw in old machines, pipes and armour. Name a scrap barrel in §6Items from§r and put everything you don't need there.\n4. Out come ingots, ash and slag. Give all of them a place.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -12943,7 +13175,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "A motor is a magnet with ambitions, and motors are in everything.\n\nThe §6Arcane Polarizer§r magnetises rods of iron and steel, and later neodymium and samarium, without redstone.",
+     "desc:8": "A motor is a magnet with ambitions, and motors are in everything.\n\nThe §6Arcane Polarizer§r magnetises rods of iron and steel, and later neodymium and samarium, without redstone.\n\n§eHow to use it:§r\n1. Iron and steel rods work at LV. Neodymium wants HV, samarium IV: give it the core.\n2. Rods in from the lathe's barrel, magnetic rods out to the one your assembler takes from.\n3. Never put magnetic rods in a furnace or a macerator. They lose their magnetism.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -13070,7 +13302,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "You have eleven thousand cobblestone. You were saving it for something.\n\nThe §6Arcane Recycler§r turns about one item in eight into §6scrap§r. Point its §6Items from§r tag at the barrel that is always full.\n\n[note]A few very cheap items give nothing at all, as in GregTech's own.[/note]",
+     "desc:8": "You have eleven thousand cobblestone. You were saving it for something.\n\nThe §6Arcane Recycler§r turns about one item in eight into §6scrap§r. Point its §6Items from§r tag at the barrel that is always full.\n\n[note]A few very cheap items give nothing at all, as in GregTech's own.[/note]\n\n§eHow to use it:§r\n1. Name your fullest barrel in §6Items from§r. Cobblestone, dirt and wood all work.\n2. Name a scrap barrel in §6Items to§r.\n3. Scrap is for UU-Matter and scrap boxes. You will want tens of thousands, so start early and overclock.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -13197,7 +13429,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "For small batches, a whole mixing hall is a bit much.\n\nThe §6Arcane Mixer§r in one block stirs dusts and fluids together. When two recipes use the same things, the circuit number tells them apart.",
+     "desc:8": "For small batches, a whole mixing hall is a bit much.\n\nThe §6Arcane Mixer§r in one block stirs dusts and fluids together. When two recipes use the same things, the circuit number tells them apart.\n\n§eHow to use it:§r\n1. Bring dusts by tag and fluid by pipe, or choose §6Fluids in cells§r and bring those.\n2. Name each dust's barrel in §6Items from§r. It takes only what one recipe needs.\n3. Making the wrong thing? Set the number that NEI shows on the §6circuit button§r.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -13324,7 +13556,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "From here on, most of your problems are chemistry. So are most of your solutions.\n\nThe §6Arcane Chemical Reactor§r makes plastics, acids and everything else that is on fire. One fluid comes by pipe. If a recipe wants a second one, bring it in §6cells§r, and the empty cells come back out.",
+     "desc:8": "From here on, most of your problems are chemistry. So are most of your solutions.\n\nThe §6Arcane Chemical Reactor§r makes plastics, acids and everything else that is on fire. One fluid comes by pipe. If a recipe wants a second one, bring it in §6cells§r, and the empty cells come back out.\n\n§eHow to use it:§r\n1. Look the recipe up in NEI and set its number on the §6circuit button§r.\n2. Bring the first fluid by pipe or from §6Fluid from§r, the second in cells.\n3. Use one reactor for each product. A reactor that makes one thing never gets stuck.\n4. Stuck? Look for a byproduct with no barrel to go to.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -13451,7 +13683,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Water is hydrogen and oxygen, holding hands. Clay is aluminium in disguise.\n\nThe §6Arcane Electrolyzer§r pulls them apart. Set to §6Fluids by pipe§r, the gases come straight out by pipe or tag, and you don't need a stack of empty cells. A few recipes give three gases or more. Those want the §6Fluids in cells§r setting.",
+     "desc:8": "Water is hydrogen and oxygen, holding hands. Clay is aluminium in disguise.\n\nThe §6Arcane Electrolyzer§r pulls them apart. Set to §6Fluids by pipe§r, the gases come straight out by pipe or tag, and you don't need a stack of empty cells. A few recipes give three gases or more. Those want the §6Fluids in cells§r setting.\n\n§eHow to use it:§r\n1. Water in, hydrogen and oxygen out. Name a fluid barrel for each in §6Fluid to§r.\n2. Clay dust, bauxite and salts give metals you can't smelt.\n3. Set §6Fluids by pipe§r for one or two gases and §6Fluids in cells§r for three or more.\n4. It is hungry. Give it a cable of its own.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -13578,7 +13810,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The Arcane Separator does this on steam, twenty-four at a time. This one fits in a corner.\n\nThe §6Arcane Centrifuge§r spins dusts into up to six others, and gases into lighter gases. A button in its menu chooses whether fluids come out by pipe or in cells.",
+     "desc:8": "The Arcane Separator does this on steam, twenty-four at a time. This one fits in a corner.\n\nThe §6Arcane Centrifuge§r spins dusts into up to six others, and gases into lighter gases. A button in its menu chooses whether fluids come out by pipe or in cells.\n\n§eHow to use it:§r\n1. Dusts in, up to six dusts out. Give §6Items to§r a name for each, or one to a §6Barrel Controller§r that sorts them.\n2. Choose with the button how fluids come: by pipe or in cells.\n3. Redstone, lapis and purified dusts are good things to begin with.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -13705,7 +13937,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Rubber from resin was how it all started.\n\nThe §6Arcane Extractor§r is two machines in one block. A button in its menu switches between §6Extract§r and §6Fluid extraction§r, which melts glass, metals and dusts into fluid.",
+     "desc:8": "Rubber from resin was how it all started.\n\nThe §6Arcane Extractor§r is two machines in one block. A button in its menu switches between §6Extract§r and §6Fluid extraction§r, which melts glass, metals and dusts into fluid.\n\n§eHow to use it:§r\n1. §6Extract§r: one sticky resin gives three raw rubber. That is three times what a furnace gives you.\n2. §6Fluid extraction§r: glass, plastics and metals to fluid, for the §6Arcane Fluid Cooler§r or a reactor.\n3. If it ignores what is in it, press the button. It is in the other mode.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -13832,7 +14064,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Paper, wood pulp, hot ingots and crushed ore. There is hardly a thing that isn't improved by a good soak.\n\nThe §6Arcane Chemical Bath§r runs on whatever you pour in it: water, chlorine, mercury or sodium persulfate, for different byproducts from the same ore.",
+     "desc:8": "Paper, wood pulp, hot ingots and crushed ore. There is hardly a thing that isn't improved by a good soak.\n\nThe §6Arcane Chemical Bath§r runs on whatever you pour in it: water, chlorine, mercury or sodium persulfate, for different byproducts from the same ore.\n\n§eHow to use it:§r\n1. Pour in water and feed crushed ore, dusted paper or wood pulp.\n2. §6Mercury§r gets gold, silver and platinum metals out of crushed ore. §6Sodium persulfate§r gets nickel, copper and cobalt.\n3. Use one bath for each fluid. It can't throw out a fluid by itself. Shift-click the tank to empty it.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -13959,7 +14191,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Dust to crystals, with a little water and a lot of patience.\n\nThe §6Arcane Autoclave§r grows gems and quartz. With §6distilled water§r it is a sure thing. With plain water it isn't always.",
+     "desc:8": "Dust to crystals, with a little water and a lot of patience.\n\nThe §6Arcane Autoclave§r grows gems and quartz. With §6distilled water§r it is a sure thing. With plain water it isn't always.\n\n§eHow to use it:§r\n1. Dust and §6distilled water§r in, a gem out. A distillery makes the water.\n2. It takes its time. Two or three with tags on the same barrels beat one that is watched.\n3. Certus and nether quartz seeds for AE2 grow here too.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -14086,7 +14318,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Every engineer has a still. Yours has a permit.\n\nThe §6Arcane Distillery§r takes one fluid and gives you one part of it at a time. The circuit number chooses which part. It is how you begin with distilled water and oil.",
+     "desc:8": "Every engineer has a still. Yours has a permit.\n\nThe §6Arcane Distillery§r takes one fluid and gives you one part of it at a time. The circuit number chooses which part. It is how you begin with distilled water and oil.\n\n§eHow to use it:§r\n1. Set the number of the product on the §6circuit button§r. NEI lists them.\n2. Water with number 1 gives distilled water. Everyone needs that first.\n3. The rest of the fluid is gone. For all the parts at once, build the §6Prismatic Fractionator§r at HV.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -14213,7 +14445,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§6Lubricant§r from redstone or talc, and biomass from anything green. Your cutting machine will thank you for the first.\n\nThe §6Arcane Brewer§r keeps room for both the plant and the fluid, so it runs nicely from two barrels.",
+     "desc:8": "§6Lubricant§r from redstone or talc, and biomass from anything green. Your cutting machine will thank you for the first.\n\nThe §6Arcane Brewer§r keeps room for both the plant and the fluid, so it runs nicely from two barrels.\n\n§eHow to use it:§r\n1. §6Lubricant§r: oil or creosote with redstone or talc. Send it to your cutting machine.\n2. §6Biomass§r: water with plant balls, saplings or crops. Send it to a fermenter.\n3. Name the plant barrel in §6Items from§r and the fluid barrel in §6Fluid from§r.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -14340,7 +14572,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Leave it alone for long enough, and biomass becomes fuel.\n\nThe §6Arcane Fermenter§r works with fluids only, and it is slow by nature. Give it an overclock early.",
+     "desc:8": "Leave it alone for long enough, and biomass becomes fuel.\n\nThe §6Arcane Fermenter§r works with fluids only, and it is slow by nature. Give it an overclock early.\n\n§eHow to use it:§r\n1. Biomass in, fermented biomass out. Distil that for methane, acetic acid and fertilizer.\n2. It takes no items at all, so two fluid tags and a cable are the whole setup.\n3. Overclock it first of all your machines, or build several.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -14467,7 +14699,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Some recipes don't want water. They want hot water.\n\nThe §6Arcane Fluid Heater§r warms fluids for the recipes that ask for them. Set the circuit number when a fluid can become two different things.",
+     "desc:8": "Some recipes don't want water. They want hot water.\n\nThe §6Arcane Fluid Heater§r warms fluids for the recipes that ask for them. Set the circuit number when a fluid can become two different things.\n\n§eHow to use it:§r\n1. Water to §6hot water§r or steam, oil to heated oil. NEI shows the circuit number for each.\n2. Put it right beside the machine that wants the fluid and join them with one pipe.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -14594,7 +14826,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Molten metal is only an ingot that hasn't made up its mind.\n\nThe §6Arcane Fluid Cooler§r pours fluids into a §6mold§r and gives you plates, ingots, gears and more. The mold is not used up.",
+     "desc:8": "Molten metal is only an ingot that hasn't made up its mind.\n\nThe §6Arcane Fluid Cooler§r pours fluids into a §6mold§r and gives you plates, ingots, gears and more. The mold is not used up.\n\n§eHow to use it:§r\n1. Put the §6mold§r in. It stays.\n2. Bring molten metal by pipe or tag. 144 L are one ingot.\n3. Rubber, plastic and glass go in here too: sheets, foils and tubes begin this way.\n4. Take the mold out before you cast something else.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -14721,7 +14953,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Batteries, cells and lunch. All of them need something put into something else.\n\nThe §6Arcane Canner§r fills and empties containers, for items and for fluids.",
+     "desc:8": "Batteries, cells and lunch. All of them need something put into something else.\n\nThe §6Arcane Canner§r fills and empties containers, for items and for fluids.\n\n§eHow to use it:§r\n1. Items: empty §6battery hulls§r and a dust make batteries. Cans and food make lunch.\n2. Fluids: cells or buckets and a tank. It fills them, or empties them if the tank has room.\n3. To empty cells, put only full ones in. To fill them, only empty ones.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -14848,7 +15080,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "If you build a single machine from this page, build this one.\n\nThe §6Arcane Assembler§r makes hulls, pumps, motors and nearly every part of nearly every other machine. It takes a fluid as well, and one item never fills more than one slot, so recipes of many parts always fit.\n\nPut its number in with the circuit button and leave your circuits in the drawer.",
+     "desc:8": "If you build a single machine from this page, build this one.\n\nThe §6Arcane Assembler§r makes hulls, pumps, motors and nearly every part of nearly every other machine. It takes a fluid as well, and one item never fills more than one slot, so recipes of many parts always fit.\n\nPut its number in with the circuit button and leave your circuits in the drawer.\n\n§eHow to use it:§r\n1. Set the number on the §6circuit button§r before anything else. Many recipes differ only by that.\n2. Bring the parts from several barrels: §6Items from§r takes a whole list of names.\n3. Molten solder, plastic or rubber comes by pipe or §6Fluid from§r.\n4. Build one for hulls and one for motors as soon as you can. Then a third.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -14975,7 +15207,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Circuits are made of boards, chips and swearing. This machine takes care of the boards and chips.\n\nThe §6Arcane Circuit Assembler§r needs molten solder. Soldering alloy goes further than tin, and tin goes further than lead.",
+     "desc:8": "Circuits are made of boards, chips and swearing. This machine takes care of the boards and chips.\n\nThe §6Arcane Circuit Assembler§r needs molten solder. Soldering alloy goes further than tin, and tin goes further than lead.\n\n§eHow to use it:§r\n1. Give it §6soldering alloy§r in §6Fluid from§r. A circuit takes half as much of that as of tin.\n2. Bring the board, the chips and the small parts by tag. There are six of them at most, and all fit.\n3. Better circuits need a §6cleanroom§r. The menu tells you.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -15102,7 +15334,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Wafers become chips when you shine the right colour at them for long enough.\n\nThe §6Arcane Laser Engraver§r takes a §6lens§r that is not used up. The better chips need a §6cleanroom§r, and the machine works in GregTech's just as GregTech's own do.",
+     "desc:8": "Wafers become chips when you shine the right colour at them for long enough.\n\nThe §6Arcane Laser Engraver§r takes a §6lens§r that is not used up. The better chips need a §6cleanroom§r, and the machine works in GregTech's just as GregTech's own do.\n\n§eHow to use it:§r\n1. Put the §6lens§r in. NEI shows its colour, and any lens of that colour works.\n2. Feed wafers. Name the wafer barrel in §6Items from§r.\n3. §6Needs a cleanroom§r? Build an §6Arcane Cleanroom§r near it, or put it in GregTech's own.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -15229,7 +15461,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "It prints things. Some of them are even books.\n\nThe §6Arcane 3D Printer§r colours and copies with dye, as GregTech's printer does.",
+     "desc:8": "It prints things. Some of them are even books.\n\nThe §6Arcane 3D Printer§r colours and copies with dye, as GregTech's printer does.\n\n§eHow to use it:§r\n1. Bring a dye as fluid and something to print on.\n2. A written book or map in the slot is copied and not used up.\n3. It also colours wool, glass and cables by the stack.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -15356,7 +15588,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Tiny dust to dust, nuggets to ingots, ingots to blocks.\n\nThe §6Arcane Packaging Unit§r has a button with three settings: §6Pack§r for GregTech's own packaging recipes, and §62x2§r and §63x3 crafting§r for everything else. The schematics are built in.",
+     "desc:8": "Tiny dust to dust, nuggets to ingots, ingots to blocks.\n\nThe §6Arcane Packaging Unit§r has a button with three settings: §6Pack§r for GregTech's own packaging recipes, and §62x2§r and §63x3 crafting§r for everything else. The schematics are built in.\n\n§eHow to use it:§r\n1. §6Pack§r: tiny dusts to dust, small dusts to dust.\n2. §62x2§r and §63x3§r do what a crafting table does with four or nine of one thing.\n3. Put one behind your centrifuge, with the tiny dust barrel in §6Items from§r.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -15483,7 +15715,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "What was packed can be unpacked, and no one will ask you to like and subscribe.\n\nThe §6Arcane Unpackager§r takes wrapped goods, crates and dusts apart again.",
+     "desc:8": "What was packed can be unpacked, and no one will ask you to like and subscribe.\n\nThe §6Arcane Unpackager§r takes wrapped goods, crates and dusts apart again.\n\n§eHow to use it:§r\n1. Crates, wrapped cables and packed dusts in, their parts out.\n2. It is handy when a bee or a quest pays you in crates.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -16296,7 +16528,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "GregTech's Vacuum Freezer is a room. This is the same cold in a jar.\n\nThe §6Arcane Void Freezer§r cools hot ingots and turns gases to liquid. Its recipe takes a real Vacuum Freezer controller, because the cold has to come from somewhere.\n\n[note]Most of its recipes want MV or more. Give it a Voltage Core.[/note]",
+     "desc:8": "GregTech's Vacuum Freezer is a room. This is the same cold in a jar.\n\nThe §6Arcane Void Freezer§r cools hot ingots and turns gases to liquid. Its recipe takes a real Vacuum Freezer controller, because the cold has to come from somewhere.\n\n[note]Most of its recipes want MV or more. Give it a Voltage Core.[/note]\n\n§eHow to use it:§r\n1. Hot ingots in from your blast furnace, cold ones out. Name both barrels.\n2. Liquid oxygen and liquid air are made here as well.\n3. For a whole hall of blast furnaces, build the §6Runic Cryogenic Condenser§r.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -16427,7 +16659,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Industrial diamonds are made by putting dust next to dynamite. The neighbours have complained.\n\nThe §6Arcane Void Compressor§r runs the Implosion Compressor's recipes inside a very small nothing. It still wants the explosives. You just won't hear them.\n\nIts recipe takes GregTech's own controller.",
+     "desc:8": "Industrial diamonds are made by putting dust next to dynamite. The neighbours have complained.\n\nThe §6Arcane Void Compressor§r runs the Implosion Compressor's recipes inside a very small nothing. It still wants the explosives. You just won't hear them.\n\nIts recipe takes GregTech's own controller.\n\n§eHow to use it:§r\n1. Dust and §6industrial TNT§r in, or any other explosive that NEI shows. A gem and some dark ash come out.\n2. Give each its own barrel: gems and ash.\n3. Keep the explosives in a barrel, never in a chest next to it. You know why.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -16558,7 +16790,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Matter is only information that takes up room. This machine deals with the second half.\n\nThe §6Arcane Replicator§r makes an element out of §6UU-Matter§r. It wants a data orb with that element on it, which your §6Arcane Analyzer§r writes. The orb is not used up.",
+     "desc:8": "Matter is only information that takes up room. This machine deals with the second half.\n\nThe §6Arcane Replicator§r makes an element out of §6UU-Matter§r. It wants a data orb with that element on it, which your §6Arcane Analyzer§r writes. The orb is not used up.\n\n§eHow to use it:§r\n1. Scan the element to a §6data orb§r in your analyzer, then put the orb in here. It stays.\n2. Bring §6UU-Matter§r by pipe or §6Fluid from§r.\n3. Heavier elements cost more of it. Use it for what you can't mine.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -16876,7 +17108,4530 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -6026066687932738805,
+     "questIDLow:4": -7106250899783070877
+    },
+    "1:10": {
+     "questIDHigh:4": 6286003972159789061,
+     "questIDLow:4": -6064250464857583949
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Your single blocks do two or three things at a time. That was plenty for a while.\n\nThe §6large machines§r do dozens, then hundreds. There are 24 of them. They run on EU, on magic, or on both. GregTech's multiblocks of the same trade ask for hatches, mufflers, coils and a wrench. These don't.\n\n§eHow they work:§r\n1. Point at any large controller in NEI and §6hold G§r. The guide shows the whole machine, layer by layer, and names every block.\n2. Every one of them is built of the same §6five blocks§r. The next quests make those.\n3. Place the controller with its front towards you. Right-click it: the menu lists what is missing and outlines it in the world.\n4. Carry the blocks and press §6Build it§r. It places them for you.\n5. Bring EU, items and fluids to §6any block§r of it. Or write barrel names on its §6Tags§r page and use no pipes at all.\n\n[note]Each has one size. A Voltage Core makes it stronger, not longer.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 1,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lThink Bigger",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 7707050582423787986,
+   "questIDLow:4": -5497005702089422382,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11035,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 32,
+       "Damage:2": 11057,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 75,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnician"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 7707050582423787986,
+     "questIDLow:4": -5497005702089422382
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Every large machine is a different puzzle of the same five pieces. Take one down, and you have the pieces for the next.\n\n§eWhat they are:§r\n1. §6Arcane Machine Casing§r: the floor. You need 17 to 30 of these for each machine.\n2. §6Reinforced Brass Frame§r: posts and arches.\n3. §6Arcane Sight Frame§r: glass, where you see the work.\n4. §6Spindle Housing§r: round the parts that move. A Runic Brass Core goes in it.\n5. §6Service Casing§r: two for each machine, at the back.\n\nThe assembler makes them for half the steel. Set your §6Arcane Assembler§r on it, and let the blocks pile up in a barrel.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_part"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 1,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lFive Easy Pieces",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -4454846524148459798,
+   "questIDLow:4": -5030713867066281018,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11035,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 32,
+       "Damage:2": 11057,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 75,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnician"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 20,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 16,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 16,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "GregTech has taught you to look for the hatch. You may stop now.\n\nEvery block of a large machine takes and gives everything. A hatch is for the one time you want a wall to say no.\n\n§eWhich one and why:§r\n1. A hatch goes in the place of one of the two §6Service Casings§r. Nowhere else.\n2. §6Item§r and §6Fluid Hatches§r let one kind through, one way. Useful when an import bus takes back what an export bus just put in.\n3. An §6Energy Hatch§r adds 16 A. That is the one worth building: more amps, more recipes at once at full speed.\n4. An §6Essentia Hatch§r is for a tube that must not touch anything else.\n5. A §6Maintenance Hatch§r gives a redstone signal while the machine is stuck. Put a lamp on it. There is no maintenance.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 5,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_hatch"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lNo Hatch Required",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 6028699132209225718,
+   "questIDLow:4": -8946125524187147957,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11035,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 32,
+       "Damage:2": 11057,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 75,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnician"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 5,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_hatch"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": -8610255644154310178,
+     "questIDLow:4": -6370731421975298499
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "A bigger core makes it do more at once, and more at once eats more power. Here is how to feed it.\n\n§ePower and overclock:§r\n1. As crafted, a large machine is §6LV§r. Right-click it with a §6Voltage Core§r and it is as good as that core.\n2. It takes §616 A§r of its voltage, and 16 more for each Energy Hatch. A 16x cable on any block does it, and so does a Grid Point beside it.\n3. It first runs as many recipes as the power allows. Only when there is some left does it make them faster.\n4. Too little power? It runs fewer recipes and doesn't stop.\n5. Magic for the overclock: x2 without magic costs 2.5 times the EU. With magic x2, x3 and x4 cost none, and small chances get 1.5, 2 and 3 times as good.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 2,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:voltage_core"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lSixteen Amps",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 7570531767099349162,
+   "questIDLow:4": -8424454219449960473,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 8,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "minecraft:blaze_powder"
+      },
+      "1:10": {
+       "Count:3": 4,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "Thaumcraft:ItemShard"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 30,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": -6620809385830362782,
+     "questIDLow:4": -6041867688182322278
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Purified ore holds gems that a macerator grinds to dust. A sifter shakes them out whole, exquisite ones included. GregTech's single block does one at a time and takes half a minute over it.\n\n§eHow to use it:§r\n1. Send §6purified crushed ore§r in: by pipe, by hopper, or from the barrel your §6Arcane Alchemical Washer§r fills. It takes any sifting recipe, no circuit needed.\n2. At HV it sifts 32 at once, in a sixth of the time.\n3. Name a barrel for every gem grade in §6Items to§r. The gems have a chance each, so sift stacks, not pieces.\n4. Overclock it with magic. x2 makes each chance 1.5 times as good, x3 twice, x4 three times. This is the machine where that pays most.\n\n§eIf it stops:§r\n- §6Output full§r: a sifter gives up to nine different things. Every one of them needs a place to go.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lShaken, Not Stirred",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -3093861925574519444,
+   "questIDLow:4": -4899591064562923639,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11306,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 17,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 12,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 18,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": -6620809385830362782,
+     "questIDLow:4": -6041867688182322278
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Rubber, resin, dyes, plant oils and what is locked in crates: taking things apart is dull, and you need thousands of them.\n\n§eHow to use it:§r\n1. The §6Mode§r button chooses. §6Extract§r runs GregTech's extractor recipes. §6Unpack§r opens crates, tiny dust piles and packs.\n2. Extract: name your §6Sticky Resin§r barrel in §6Items from§r and your raw rubber barrel in §6Items to§r. That settles rubber for good.\n3. It does 64 at once at HV.\n\n§eIf it stops:§r\n- §6Nothing to do§r with items in it: it is in the other mode.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 1,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lTake It Apart",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -3381815109854798485,
+   "questIDLow:4": -5854490407982638599,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11306,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 21,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 36,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": -6620809385830362782,
+     "questIDLow:4": -6041867688182322278
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Brewing, fermenting and heating are the slow steps of oil, fertilizer and potion lines. One brewery does the work of 64 single blocks at HV.\n\n§eHow to use it:§r\n1. Choose a §6Mode§r. §6Brew§r makes biomass, lubricant and seed oils out of an item and a fluid. §6Ferment§r turns biomass to fermented biomass, the start of methane and acetic acid. §6Heat§r warms a fluid with nothing added.\n2. Give it the fluid by pipe or from a fluid barrel in §6Fluid from§r, and the item from a barrel in §6Items from§r.\n3. Two breweries in a row, one on Brew and one on Ferment, make a whole biomass line out of plant balls and water.\n\n§eIf it stops:§r\n- Several recipes use the same fluid. Set the §6circuit number§r in its menu if NEI shows one.\n- Ferment is slow by nature. Overclock this one first.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 2,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lLast Orders",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 5800585943099003517,
+   "questIDLow:4": -7954892319462548388,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11306,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 21,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 6,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 32,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 6206588324264632302,
+     "questIDLow:4": -7235763486233491840
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Extruders make pipes, casings, rods and bolts out of plain ingots, and fluid extractors melt things down again. This tower does both by the hundred.\n\n§eHow to use it:§r\n1. §6Extrude§r: put one §6extruder shape§r in a slot. It stays. Then feed ingots.\n2. One shape at a time makes a clean line. With tags, name only the barrel of the ingot you want pressed.\n3. §6Melt§r gives molten metal, glass and more from items. Send it to a fluid barrel in §6Fluid to§r, or straight on to a §6Thaumic Solidification Chamber§r.\n\n§eIf it stops:§r\n- §6Nothing to do§r in Extrude: the shape is missing, or there are fewer ingots than the shape needs.\n- Two shapes in it at once: it uses the first that fits.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 3,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§8§lShape of Water",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -4528646365580533823,
+   "questIDLow:4": -8704773288595381296,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11028,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 15,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 17,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 35,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 6206588324264632302,
+     "questIDLow:4": -7235763486233491840
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Every motor in the game starts with a magnetic rod, and every rare earth line ends at a magnetic separator. Here both are one machine.\n\n§eHow to use it:§r\n1. §6Polarize§r makes rods, ingots and dusts magnetic. At EV it does 120 at once.\n2. §6Separate§r pulls iron, neodymium and gold out of purified ore dust. Its second and third outputs are chances, so overclock it with magic.\n3. For motors: name the steel rod barrel in §6Items from§r and send the magnetic rods to the barrel that feeds your assembler.\n\n§eIf it stops:§r\n- Neodymium and samarium rods want EV. Give it the §6Voltage Core§r to match.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 4,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§8§lAttraction",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 5262183239404441831,
+   "questIDLow:4": -8483786633023131682,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11028,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 15,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 17,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 12,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 18,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "4:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 6206588324264632302,
+     "questIDLow:4": -7235763486233491840
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Wafers are what every circuit after HV waits for. An engraver line that keeps up with them would fill a hall of single blocks.\n\n§eHow to use it:§r\n1. Put the §6lens§r of the right colour in one slot. It is never used up.\n2. Feed the wafers, and §6purified water§r too if the recipe asks for it.\n3. Better wafers need a §6cleanroom§r. Put the machine near an §6Arcane Cleanroom§r, or in GregTech's own.\n4. Build one engraver for each lens you use a lot. A machine that never changes its lens never waits.\n\n§eIf it stops:§r\n- §6Needs a cleanroom§r: the recipe does, and there is none round it.\n- §6Nothing to do§r: NEI shows the colour of the lens. Any lens of that colour does.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 5,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§8§lLight Reading",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -5360413099301642711,
+   "questIDLow:4": -8384698311815314694,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11028,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 15,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 5,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 17,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 14,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 10,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "4:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": -6620809385830362782,
+     "questIDLow:4": -6041867688182322278
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Oil is no use raw. A distillation tower splits it into everything at once, and GregTech's needs an output hatch on the right floor for each. This one has no floors.\n\n§eHow to use it:§r\n1. §6Tower§r runs distillation tower recipes: charcoal byproducts, crude oil, fermented biomass, liquid air. §6Distillery§r makes only one product at a time and picks it by circuit number.\n2. Name one fluid barrel for each product in §6Fluid to§r. It has twelve tanks for them.\n3. At HV it runs 80 at once.\n\n§eIf it stops:§r\n- §6Output full§r: one product has nowhere to go. All of them stop for it. Send what you don't need to a fluid barrel set to §6Void overflow§r.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 6,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lGoing Up",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -7954777113351792939,
+   "questIDLow:4": -5834753951801366341,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11306,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 17,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 50,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": -6620809385830362782,
+     "questIDLow:4": -6041867688182322278
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Tungstensteel and everything after it leave the blast furnace too hot to hold. A vacuum freezer cools one ingot at a time, for minutes.\n\n§eHow to use it:§r\n1. Send §6hot ingots§r in from the blast furnace by pipe or tag.\n2. It cools 80 at once at HV, and it makes liquid oxygen, liquid nitrogen and super coolant as well.\n3. Keep hot ingots and the coolant recipes in two machines, so neither waits for the other.\n\n§eIf it stops:§r\n- Hot ingots burn you when you carry them. Tags don't have hands.\n- Some recipes want a fluid with the ingot, molten helium for example. NEI shows it.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 7,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lAbsolute Zero",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -6544437933598747901,
+   "questIDLow:4": -6776177137816281157,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11306,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 21,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 36,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 8,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 6206588324264632302,
+     "questIDLow:4": -7235763486233491840
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Plates, rods, gears and circuits parts poured straight from molten metal skip a bender, a lathe and a lot of waiting.\n\n§eHow to use it:§r\n1. Put one §6mold§r in a slot. It stays.\n2. Bring molten metal by pipe or from a fluid barrel in §6Fluid from§r.\n3. It casts 100 at once at EV.\n4. Pair it with a §6Magical Fluid Shaper§r on Melt, and scrap parts turn into the parts you need.\n\n§eIf it stops:§r\n- Two metals in the tanks: it casts the first it can. Use one chamber for each metal you cast all day.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 8,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§8§lSet in Stone",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 4655174881618189755,
+   "questIDLow:4": -6337184940995267130,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11028,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 15,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 8,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 17,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 16,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 18,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "4:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 6206588324264632302,
+     "questIDLow:4": -7235763486233491840
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Some things are crafted at a table, thousands of times: tubes, casings, cables, hulls. An ME network can do it, one molecular assembler at a time.\n\n§eHow to use it:§r\n1. Put up to six things to make in the §6Make§r row, by hand or dragged from NEI.\n2. Feed the parts, or name their barrels in §6Items from§r. It only takes what those recipes need.\n3. It makes the first thing it has the parts for. Put parts before what is made of them, and it does the whole chain by itself.\n4. At EV it crafts 160 at a time.\n\n§eIf it stops:§r\n- Tools such as hammers and files stay in it and wear down. Send a spare with them.\n- §6Lacks§r names the first part it is missing.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 9,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§8§lBulk Order",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -245536052686202659,
+   "questIDLow:4": -7018840972195898987,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11028,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 15,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 9,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 17,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 16,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 6,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 6206588324264632302,
+     "questIDLow:4": -7235763486233491840
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Replication wants elements on data orbs. Bees and crops want scanning. So do the ore samples of your drills. One scanner does them in stacks.\n\n§eHow to use it:§r\n1. An element in, with an empty §6data orb§r: out comes an orb that a §6Replicator§r can use.\n2. An assembly line item in, with an empty §6data stick§r: its research. Copies are made the same way.\n3. Bees, saplings and seeds need a little §6honey§r in the tank.\n4. Send copies to a §6Crystal Data Bank§r and every assembly line of yours can read them.\n\n§eIf it stops:§r\n- Assembly line research needs the voltage of the item. Give it a better §6Voltage Core§r.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 10,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§8§lRead the Stars",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -5205552517534820894,
+   "questIDLow:4": -4810478631342320878,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11028,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 15,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 10,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 17,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 6,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 24,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 6206588324264632302,
+     "questIDLow:4": -7235763486233491840
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Lanthanides are what stand between you and the better circuits. Their line begins by dissolving ore dust in just the right amount of acid.\n\n§eHow to use it:§r\n1. GregTech's tank watches the ratio of two fluids and voids the batch if it is off. This one measures by itself.\n2. Bring both fluids and the dust. NEI shows them on GregTech's Dissolution Tank page.\n3. Send the solution on to your §6Prismatic Fractionator§r or an §6Arcane Reactor§r.\n\n§eIf it stops:§r\n- It keeps what it can't use yet. If it stops, look which of the two fluids ran out.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 11,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§8§lBad Solutions",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -680513338829547893,
+   "questIDLow:4": -9011997186850061975,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11028,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 15,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 11,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 17,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 12,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 27,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": -6620809385830362782,
+     "questIDLow:4": -6041867688182322278
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Plastics, acids, epoxy, fuel: from HV on, everything is chemistry. The large chemical reactor does it with no coils to heat here.\n\n§eHow to use it:§r\n1. §6React§r runs GregTech's large chemical reactor recipes, 32 at once at HV. It has six tanks to take in, enough for the longest of them.\n2. Set the §6circuit number§r in the menu. Nearly every reactor recipe uses one.\n3. Build one basin for each product and name its barrels in the tags. Reactors that change recipes get stuck. Reactors that don't never do.\n4. §6Balance pH§r makes grade 4 purified water out of grade 3, much later on.\n\n§eIf it stops:§r\n- Wrong product: another circuit number.\n- §6Output full§r: chemistry nearly always makes something you didn't ask for. Give it a barrel too.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 12,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lNo Reaction",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -5287008309912381325,
+   "questIDLow:4": -6109828984230335444,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11306,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 12,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 22,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 6,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 9,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 8890548198443143926,
+     "questIDLow:4": -5783336493201444722
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Ions and quantum anomalies sound like something other people make. They open neutronium, better plasma and the science of the last tiers.\n\n§eHow to use it:§r\n1. It runs GT++'s cyclotron recipes, 24 at once at IV.\n2. An ion with a charge comes out as + or - by chance, as in GT++'s own.\n3. Overclock it with magic: most outputs here are small chances, and magic makes them better.\n\n§eIf it stops:§r\n- One craft may give nothing at all. That is how the recipe is, not a fault.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 13,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§9§lRound and Round",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -4191736373153212973,
+   "questIDLow:4": -7512622118875769589,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11316,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 8,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 13,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 25,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 48,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 6,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 8890548198443143926,
+     "questIDLow:4": -5783336493201444722
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Naquadah fuel, thorium and plutonium 241 need neutrons of just the right energy. GregTech's activator has you tune a tower of pipes to hit it.\n\n§eHow to use it:§r\n1. This one tunes itself. Give it the items and fluids that NEI shows, and it makes neutrons of the energy the recipe asks for.\n2. Neutrons cost EU: 16 EU a tick for each MeV, 1,920 at least.\n3. It works on 24 at once at IV.\n\n§eIf it stops:§r\n- §6Needs EU§r: high energies are expensive. Look at the voltage first, then at the cable.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 14,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§9§lSlow Neutrons",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -6239046208412296813,
+   "questIDLow:4": -6657006316784188733,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11316,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 8,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 14,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 21,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 18,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 20,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 2613
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Neutronium and singularities take thousands of blocks each. A compressor that does one item an hour is a poor thing to hang the endgame on.\n\n§eHow to use it:§r\n1. §6Condense§r runs neutronium compressor recipes: singularities and eternal matter.\n2. §6Compress§r runs plain compressor recipes, by the stack.\n3. Name the block barrel in §6Items from§r. A singularity needs far more than one slot holds, and the machine draws from the barrel until it has enough.\n\n§eIf it stops:§r\n- It keeps what it has so far and waits. Nothing is lost when the barrel runs dry.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 15,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§3§lNothing, Compressed",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 8855249185644238075,
+   "questIDLow:4": -7908820002566668722,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 4,
+       "Damage:2": 11129,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 43,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 20,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 15,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 21,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 28,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 2,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 32,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "4:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": -6620809385830362782,
+     "questIDLow:4": -6041867688182322278
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "GregTech's cleanroom is a sealed hall of plascrete, filters, one door and an hour of looking for the leak. This one is a machine.\n\n§eHow to use it:§r\n1. Build it, give it EU, and every GregTech single block and every Valier machine near it counts as being in a §6clean room§r.\n2. It reaches 12 blocks each way at LV and 4 more with each §6Voltage Core§r, up to 48. Magic adds to it.\n3. There are no walls. Pipes, cables and players may come and go.\n4. The menu says how many machines it keeps clean.\n\n§eIf it stops:§r\n- The power goes, and so does the clean air. Give it a buffer.\n- It doesn't make low gravity. Some wafers still want a space station.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_2"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lNot a Speck",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -7343771184824426683,
+   "questIDLow:4": -6066867347903489360,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11306,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_2"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 17,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 20,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 5,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "4:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": -6620809385830362782,
+     "questIDLow:4": -6041867688182322278
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Mining by hand is over. The rig takes every ore under it, chunk by chunk, and never leaves its place.\n\n§eHow to use it:§r\n1. Put it over a vein. A map or a prospector tells you where.\n2. Bring §6drilling fluid§r, 2,000 L an ore. Without it, 8 magical charge an ore does as well.\n3. It mines 6 by 6 chunks at LV, 8 by 8 at HV, 12 by 12 at EV and 18 by 18 from IV on. Each ore comes out crushed, §6three times§r, with its byproducts.\n4. It leaves cobblestone where the ore was, so nothing caves in.\n5. Name an ore barrel in §6Items to§r, or send it all to your §6Alchemical Washer§r.\n\n§eIf it stops:§r\n- It leaves alone the chunks another team claimed.\n- §6All chunks are done§r: take it down and carry on somewhere else. All its blocks can be used again.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 1,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_2"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lDig Down",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 4989197331121001706,
+   "questIDLow:4": -6674486241345717025,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11306,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_2"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 13,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 27,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 3,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 5,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "4:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Oil, natural gas and the fluids of other worlds lie in fields under the ground. This station pumps them with no pipe to lower.\n\n§eHow to use it:§r\n1. Find a field first. A seismic prospector or the §6Astral Material Scanner§r shows what lies under a chunk, and how much.\n2. Build it there. It pumps 1 chunk at LV, 2 by 2 at MV, 4 by 4 at HV, 8 by 8 from EV on.\n3. Name a fluid barrel in §6Fluid to§r, or lay a pipe from any block to your §6Prismatic Fractionator§r.\n\n§eIf it stops:§r\n- §6Dry§r: there is nothing under this chunk, or it has run out. Fields run down as you pump, as they do under GregTech's.\n- Fields are 8 by 8 chunks. A station in the middle of one is worth more.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 2,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_2"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lBlack Gold",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 5892366139696962812,
+   "questIDLow:4": -6134436554506093428,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11019,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 5,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_2"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 21,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 6,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 45,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": -6620809385830362782,
+     "questIDLow:4": -6041867688182322278
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Nitrogen, oxygen, argon and the noble gases are all in the air. You only need a lot of air.\n\n§eHow to use it:§r\n1. Give it EU. That is all it wants. It takes in 80,000 L a second at HV, and twice that with each tier.\n2. It gives §6compressed air§r in the Overworld, §6nether air§r in the Nether and §6toxic air§r in the Everglades.\n3. Send the air to an §6Arcane Separator§r or a §6Runic Cryogenic Condenser§r, then to a §6Prismatic Fractionator§r for the noble gases.\n\n§eIf it stops:§r\n- §6Output full§r means it is ahead of you. That is good. It uses no power while it waits.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 3,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_2"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lBreathe In",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -6268342810686826981,
+   "questIDLow:4": -8907465562343600144,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11306,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_2"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 21,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 40,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 6206588324264632302,
+     "questIDLow:4": -7235763486233491840
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Reactors, plasma and lava make heat. Turbines want steam. GregTech's heat exchanger joins the two, and explodes if the water stops.\n\n§eHow to use it:§r\n1. Bring a hot fluid: §6lava§r, hot coolant, molten salt. And §6distilled water§r, 1 L for each 160 L of steam.\n2. §6Steam§r gives steam. §6Superheated§r gives superheated steam, for the turbines that take it.\n3. It uses no EU. It gives a tenth more steam than GregTech's, and up to half more with magic.\n4. The cooled fluid comes out too. Send coolant back to the reactor. Lava comes out as pahoehoe lava.\n\n§eIf it stops:§r\n- §6No water§r: it waits. It §6never§r explodes.\n- Distilled water, not plain water.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 4,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_2"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§8§lHot Stuff",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 8571994185050315001,
+   "questIDLow:4": -8174740816682004549,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11028,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 15,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_2"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 21,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 12,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 24,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 6875415669092668156,
+     "questIDLow:4": -8457518170086124654
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Each assembly line needs the data stick of what it makes. With three lines and forty recipes that is a lot of walking about with sticks.\n\n§eHow to use it:§r\n1. §6Store§r: put data sticks in. It reads each and gives it back.\n2. Put a §6Wireless Data Reception Hatch§r on your assembly lines. They can now make everything the bank knows, wherever they stand.\n3. It holds 32 recipes for each tier of its §6Voltage Core§r.\n4. §6Forget§r: the same stick again takes its recipe out.\n\n§eIf it stops:§r\n- Without EU it sends nothing, and the lines stop. Give it a cable of its own.\n- It is for the one who placed it and their team.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 5,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_2"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§d§lTotal Recall",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 5239370500698296771,
+   "questIDLow:4": -5242846202198726487,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 8,
+       "Damage:2": 11084,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 41,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 5,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_2"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 17,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 16,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 24,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "4:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 6875415669092668156,
+     "questIDLow:4": -8457518170086124654
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "The best wafers are washed with water purer than anything in nature. GregTech's plant has eight units, and each asks you a riddle every two minutes. Get it wrong and the batch is gone.\n\n§eHow to use it:§r\n1. One machine makes one §6grade§r, chosen by its mode, from the grade before. Grade 1 begins with plain water.\n2. Each batch takes one dose, however big it is: a §6filter mesh§r for grade 1, §6ozone§r for 2, §6polyaluminium chloride§r for 3, §6sodium hydroxide§r and §6hydrochloric acid§r for 4, §6helium plasma§r and §6super coolant§r for 5, §6lenses§r for 6, §6helium§r, §6super coolant§r and §6molten neutronium§r for 7, §6quark catalysts§r and §6molten infinity§r for 8.\n3. So let it fill up first. 10,000 L for one dose is a tenth of the cost.\n4. Build one array for each grade and join them by tag. 1,000 L gives 900 L of the next.\n\n§eIf it stops:§r\n- A batch §6never fails§r. If it doesn't start, it is missing its dose.\n- Grade 6 uses its lenses again and again. Only the first set costs you.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 6,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_2"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§d§lPure Water",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -5344919698276066235,
+   "questIDLow:4": -6814081462886173261,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 8,
+       "Damage:2": 11084,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 41,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_2"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 29,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 26,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 6875415669092668156,
+     "questIDLow:4": -8457518170086124654
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Masks and wafers of the last circuits are printed by particles. GregTech wants a source, accelerators, a synchrotron and a target chamber, in one straight line and all tuned to each other.\n\n§eHow to use it:§r\n1. This is all four. It makes the beam that the mask asks for by itself.\n2. Put a §6mask§r in and feed the §6wafers§r. NEI shows them on the Target Chamber page.\n3. A mask lasts as many wafers as in GregTech's. The machine remembers how many are left when you take the wafers away.\n4. Print one kind of chip per machine.\n\n§eIf it stops:§r\n- The mask seems gone: it is in the beam. It is used up over many wafers, and the menu counts them.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 7,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_2"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§d§lBeam Me Up",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -5030120891902175003,
+   "questIDLow:4": -5011556726649759156,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 8,
+       "Damage:2": 11084,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 41,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_2"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    },
+    "1:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 1,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 25,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "1:10": {
+       "Count:3": 3,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "2:10": {
+       "Count:3": 45,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      },
+      "3:10": {
+       "Count:3": 2,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_part"
+      }
+     },
+     "taskID:8": "bq_standard:optional_retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 5892366139696962812,
+     "questIDLow:4": -6134436554506093428
+    },
+    "1:10": {
+     "questIDHigh:4": -7954777113351792939,
+     "questIDLow:4": -5834753951801366341
+    },
+    "2:10": {
+     "questIDHigh:4": -5287008309912381325,
+     "questIDLow:4": -6109828984230335444
+    },
+    "3:10": {
+     "questIDHigh:4": -6544437933598747901,
+     "questIDLow:4": -6776177137816281157
+    },
+    "4:10": {
+     "questIDHigh:4": -5360413099301642711,
+     "questIDLow:4": -8384698311815314694
+    },
+    "5:10": {
+     "questIDHigh:4": 4989197331121001706,
+     "questIDLow:4": -6674486241345717025
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Each of these is good. In a row, they are a factory.\n\n§eFour lines to build:§r\n1. §6Oil§r: Fluid Drilling Station, Prismatic Fractionator, Neutralization Basin. Crude oil to plastic with three machines.\n2. §6Metal§r: blast furnace, Cryogenic Condenser, Fluid Shaper on Melt, Solidification Chamber. Hot ingots to finished parts.\n3. §6Wafers§r: cutting machine, Laser Engraver, Arcane Cleanroom beside them, and your circuit assembler last.\n4. §6Ore§r: Ore Drilling Rig, Alchemical Washer, thermal centrifuge, Vacuum Sifter for the gems.\n5. Join them by §6tag§r: what one sends to a barrel, the next takes from it. Nothing has to stand side by side.\n\nTick this off when your first line runs by itself.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 6,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 1,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§8§lThe Whole Nine Yards",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -1112075720580047207,
+   "questIDLow:4": -4715407803785058196,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11028,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 15,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnicianI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
   }
  ],
- "version": "05f2f85e9b8f1344"
+ "version": "7b1b5c113196925c"
 }

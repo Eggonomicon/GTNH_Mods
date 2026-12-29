@@ -74,7 +74,8 @@ public class TileSoloMachine extends TileRecipeMachine
     /** The last tick ran on magic by itself. */
     boolean onMagic;
     private int tooHigh;
-    private long ampTick, ampsIn;
+    long ampTick;
+    private long ampsIn;
     /** The GregTech cleanroom it stands in. */
     Object cleanroom;
     private SoloKind kind;

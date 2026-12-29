@@ -33,8 +33,10 @@ public final class DevBoiler {
     static final boolean STEAM = "steam".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
     /** 2.20.0: {@code -PvalierDevClient=solo}: the single block machines. */
     static final boolean SOLO = "solo".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
-    public static final boolean ENABLED = STEAM || SOLO || "boiler".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
-    private static final String PREFIX = SOLO ? "valier-solo-" : STEAM ? "valier-steam-" : "valier-boiler-", WORLD = "valier-devboiler";
+    /** 2.22.0: {@code -PvalierDevClient=grand}: the large machines. */
+    static final boolean GRAND = "grand".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
+    public static final boolean ENABLED = STEAM || SOLO || GRAND || "boiler".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
+    private static final String PREFIX = GRAND ? "valier-grand-" : SOLO ? "valier-solo-" : STEAM ? "valier-steam-" : "valier-boiler-", WORLD = "valier-devboiler";
     static volatile boolean built;
     static volatile int y0, ask, done;
     static volatile long clock = 6000;
@@ -70,6 +72,10 @@ public final class DevBoiler {
                 return;
             }
             w.setWorldTime(clock);
+            if (GRAND) {
+                grand(w, p);
+                return;
+            }
             if (SOLO) {
                 solo(w, p);
                 return;
@@ -91,6 +97,31 @@ public final class DevBoiler {
             else if (a == 3) p.openGui(ValierTweaks.instance, ValierGui.MAGIC_SOURCE, w, -9, y0, -4);
             else if (a == 4) p.inventory.setInventorySlotContents(p.inventory.currentItem, new ItemStack(ModBlocks.machinePart, 64, 1));
             done = a;
+        }
+
+        private boolean magic;
+
+        /** The large machines at work, 6 to a row, 14 blocks apart; on magic from the 25th picture on. */
+        void grand(WorldServer w, EntityPlayerMP p) {
+            int a = ask;
+            if (a >= 20) magic = a == 20;
+            for (com.valier.tweaks.machine.GrandKind k : com.valier.tweaks.machine.GrandKind.ALL)
+                MachineShots.keepSolo(w, k.ordinal() % 6 * 14, y0, k.ordinal() / 6 * 14, magic ? 5 : 1, magic ? 3 : 0);
+            if (a == done) return;
+            if (a >= 1 && a <= 4) {
+                int k = new int[] { 7, 22, 9, 24 }[a - 1];
+                p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, k % 6 * 14, y0, k / 6 * 14);
+            }
+            done = a;
+        }
+
+        void buildGrand(WorldServer w) {
+            for (int cx = -2; cx <= 6; cx++) for (int cz = -2; cz <= 5; cz++) w.theChunkProviderServer.loadChunk(cx, cz);
+            for (int x = -16; x < 86; x++) for (int z = -14; z < 74; z++) if ((x * 7 + z * 13 & 3) != 0) w.setBlock(x, y0 - 1, z, Blocks.stonebrick, (x * 3 + z * 5 & 7) == 0 ? 2 : 0, 2);
+            for (com.valier.tweaks.machine.GrandKind k : com.valier.tweaks.machine.GrandKind.ALL) MachineShots.grand(w, k.ordinal() % 6 * 14, y0, k.ordinal() / 6 * 14, k, 2, true);
+            MachineShots.grand(w, 0, y0, 56, com.valier.tweaks.machine.GrandKind.SIFTER, 2, false);
+            for (int i = 0; i < 5; i++) w.setBlock(12 + i * 2, y0, 56, ModBlocks.grandPart, i, 3);
+            for (int i = 0; i < 7; i++) w.setBlock(12 + i * 2, y0, 59, ModBlocks.grandHatch, i, 3);
         }
 
         /** Every single block at work, 4 to a row, 6 blocks between rows; the first row again on magic behind them. */
@@ -159,6 +190,10 @@ public final class DevBoiler {
                 .func_147139_a(net.minecraft.world.EnumDifficulty.PEACEFUL);
             y0 = w.getHeightValue(0, 0);
             for (int x = -16; x < 40; x++) for (int z = -14; z < 36; z++) if ((x * 7 + z * 13 & 3) != 0) w.setBlock(x, y0 - 1, z, Blocks.stonebrick, (x * 3 + z * 5 & 7) == 0 ? 2 : 0, 2);
+            if (GRAND) {
+                buildGrand(w);
+                return;
+            }
             if (SOLO) {
                 buildSolo(w);
                 return;
@@ -201,7 +236,7 @@ public final class DevBoiler {
         private int ticks, t = -1, shot;
 
         /** {x, eye height, z, yaw, pitch, time of day, what to ask of the server (0 nothing)}; one a picture. */
-        static final double[][] VIEW = SOLO ? soloViews() : STEAM ? steamViews() : new double[][] { { -4.9, 3.3, -2.7, -50, 9, 5000, 0 }, // front and side, day
+        static final double[][] VIEW = GRAND ? grandViews() : SOLO ? soloViews() : STEAM ? steamViews() : new double[][] { { -4.9, 3.3, -2.7, -50, 9, 5000, 0 }, // front and side, day
             { 9.1, 3.3, -2.7, -50, 9, 13000, 0 }, // overclocked, dusk
             { 19.4, 4.4, 7.2, 126, 18, 13000, 0 }, // its back and tanks
             { .5, 2.6, -4.4, 0, 2, 5000, 0 }, // the front
@@ -210,9 +245,43 @@ public final class DevBoiler {
             { 23.6, 4.6, -2.6, -48, 18, 5000, 4 }, // outlines of what is missing
             { 8.0, 3.2, -5.2, -40, 10, 14500, 1 }, // menus
             { 8.0, 3.2, -5.2, -40, 10, 14500, 11 }, { 22.5, 5.0, -5.0, -40, 24, 5000, 2 }, { -10.5, 1.9, -8.3, 0, 8, 5000, 3 } };
-        static final String[] NAME = SOLO ? soloNames() : STEAM ? steamNames() : new String[] { "1-running", "2-overclocked", "3-overclocked-back", "4-front", "5-sizes", "6-blocks", "7-outlines", "8-menu", "9-menu-tags",
+        static final String[] NAME = GRAND ? grandNames() : SOLO ? soloNames() : STEAM ? steamNames() : new String[] { "1-running", "2-overclocked", "3-overclocked-back", "4-front", "5-sizes", "6-blocks", "7-outlines", "8-menu", "9-menu-tags",
             "10-menu-build", "11-menu-well" };
         static final int EACH = 34;
+
+        static double[][] grandViews() {
+            double[][] v = new double[60][];
+            for (int i = 0; i < 24; i++) {
+                double x = i % 6 * 14, z = i / 6 * 14;
+                v[i] = new double[] { x - 6.2, 5.6, z - 5.8, -41, 19, 5000, i == 0 ? 21 : 0 };
+                v[24 + i] = new double[] { x - 6.2, 5.6, z - 5.8, -41, 19, 13400, i == 0 ? 20 : 0 };
+            }
+            for (int i = 0; i < 4; i++) v[48 + i] = new double[] { i * 28 / 2 + 6.6, 5.6, 10.8, 139, 19, 5000, 0 }; // backs
+            v[52] = new double[] { -5.0, 5.0, 51, -41, 19, 5000, 0 }; // unfinished
+            v[53] = new double[] { 18.5, 3.6, 51.5, 0, 18, 5000, 0 }; // blocks and hatches
+            for (int i = 0; i < 4; i++) v[54 + i] = new double[] { 14, 5, 7, 0, 25, 5000, i < 3 ? i + 1 : 11 };
+            v[58] = new double[] { 35, 30, -22, 0, 38, 5000, 0 }; // all of them
+            v[59] = new double[] { 35, 26, -20, 0, 34, 14500, 0 };
+            return v;
+        }
+
+        static String[] grandNames() {
+            String[] n = new String[60];
+            for (com.valier.tweaks.machine.GrandKind k : com.valier.tweaks.machine.GrandKind.ALL) {
+                n[k.ordinal()] = String.format("a%02d-%s", k.ordinal(), k.id);
+                n[24 + k.ordinal()] = String.format("b%02d-%s-magic", k.ordinal(), k.id);
+            }
+            for (int i = 0; i < 4; i++) n[48 + i] = "c-back" + i;
+            n[52] = "d-unfinished";
+            n[53] = "e-blocks";
+            n[54] = "f-menu-cryo";
+            n[55] = "f-menu-purifier";
+            n[56] = "f-menu-crafter";
+            n[57] = "f-menu-crafter-tags";
+            n[58] = "g-all";
+            n[59] = "g-all-night";
+            return n;
+        }
 
         static double[][] soloViews() {
             double[][] v = new double[22][];
@@ -295,7 +364,7 @@ public final class DevBoiler {
                 }
                 return;
             }
-            if (++ticks > 20 * 60 * 3) {
+            if (++ticks > 20 * 60 * 4) {
                 ValierTweaks.LOG.error("[DevBoiler] timed out");
                 mc.shutdown();
                 return;
@@ -308,7 +377,7 @@ public final class DevBoiler {
                 int start = 60 + shot * EACH, in = t - start, want = (int) v[6];
                 clock = (long) v[5];
                 DevClient.camera(mc, v[0], y0 + v[1], v[2], (float) v[3], (float) v[4]);
-                boolean menu = want > 0 && want != 4;
+                boolean menu = want > 0 && want != 4 && want < 20;
                 mc.gameSettings.hideGUI = !menu;
                 if (!menu && mc.currentScreen != null) mc.displayGuiScreen(null);
                 if (in < 0) return;

@@ -281,6 +281,8 @@ def known_names(problems):
         names[n] = None
     if "BlockSoloMachine.name(" in text:  # 2.20.0: arcane_machine, arcane_machine_2, ... sixteen machines each
         names["arcane_machine*"] = None
+    if "BlockGrandMachine.name(" in text:  # 2.22.0
+        names["grand_machine*"] = None
     return names
 
 

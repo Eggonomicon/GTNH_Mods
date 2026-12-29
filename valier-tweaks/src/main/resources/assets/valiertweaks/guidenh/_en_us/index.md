@@ -22,6 +22,35 @@ Valier's own machines. They are faster than the ones they replace, they need no 
 - [Arcane Mixer](arcane_mixer.md)
 - [The blocks they are built of](blocks.md)
 
+## Large machines
+
+For EU and magic. [How they all work](grand.md).
+
+- [Arcane Vacuum Sifter](arcane_vacuum_sifter.md)
+- [Alchemical Dissection Apparatus](alchemical_dissection_apparatus.md)
+- [Enchanted Brewery](enchanted_brewery.md)
+- [Magical Fluid Shaper](magical_fluid_shaper.md)
+- [Runic Polarizer](runic_polarizer.md)
+- [Runic Laser Engraver](runic_laser_engraver.md)
+- [Prismatic Fractionator](prismatic_fractionator.md)
+- [Runic Cryogenic Condenser](runic_cryogenic_condenser.md)
+- [Thaumic Solidification Chamber](thaumic_solidification_chamber.md)
+- [Arcane Molecular Assembler](arcane_molecular_assembler.md)
+- [Astral Material Scanner](astral_material_scanner.md)
+- [Alchemical Dissolution Tank](alchemical_dissolution_tank.md)
+- [Arcane Neutralization Basin](arcane_neutralization_basin.md)
+- [Arcane Particle Cyclotron](arcane_particle_cyclotron.md)
+- [Stellar Neutron Activator](stellar_neutron_activator.md)
+- [Void Matter Condenser](void_matter_condenser.md)
+- [Arcane Cleanroom](arcane_cleanroom.md)
+- [Thaumic Ore Drilling Rig](thaumic_ore_drilling_rig.md)
+- [Arcane Fluid Drilling Station](arcane_fluid_drilling_station.md)
+- [Enchanted Gas Collector](enchanted_gas_collector.md)
+- [Thaumic Heat Exchanger](thaumic_heat_exchanger.md)
+- [Crystal Data Bank](crystal_data_bank.md)
+- [Magical Purification Array](magical_purification_array.md)
+- [Celestial Beam Line](celestial_beam_line.md)
+
 ## One block
 
 - [Arcane single block machines](single_blocks.md)

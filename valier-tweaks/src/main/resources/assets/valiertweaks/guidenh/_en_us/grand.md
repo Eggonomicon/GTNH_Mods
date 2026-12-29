@@ -1,0 +1,62 @@
+---
+navigation:
+  title: "Large Machines"
+  parent: index.md
+  icon: valiertweaks:grand_machine:0
+  position: 21
+---
+
+# Large Machines
+
+Multiblocks that run on EU, on magic, or on both. Each has one size, and they are all built of the same five blocks.
+
+- **One controller for every tier.** It is LV as crafted. Put in a [Voltage Core](voltage_cores.md) for MV and up. Each core makes it do more at once.
+- **16 A**, and 16 more for each energy hatch. Without EU it runs on magical charge, 32 EU for each.
+- **No hatch is needed.** Any block takes and gives everything. A [hatch](grand_hatches.md) is for when you want only one thing to go through.
+- There is no maintenance, no pollution and no muffler, and nothing explodes.
+
+## Overclocking with magic
+
+| Level | Without magic | With magical charge |
+| --- | --- | --- |
+| x2 | 2.5 times the EU | No extra EU, byproducts 1.5 times as likely |
+| x3 | Not possible | No extra EU, byproducts twice as likely |
+| x4 | Not possible | No extra EU, byproducts three times as likely |
+
+Put blaze powder, Ember, shards or wisp essence in the machine, name a barrel of them in **Magic from**, or bring Ember or essentia by its own pipes. See [Magical fuel](magic.md).
+
+## All of them
+
+- <ItemImage id="valiertweaks:grand_machine:0"/> <ItemLink id="valiertweaks:grand_machine:0"/>
+- <ItemImage id="valiertweaks:grand_machine:1"/> <ItemLink id="valiertweaks:grand_machine:1"/>
+- <ItemImage id="valiertweaks:grand_machine:2"/> <ItemLink id="valiertweaks:grand_machine:2"/>
+- <ItemImage id="valiertweaks:grand_machine:3"/> <ItemLink id="valiertweaks:grand_machine:3"/>
+- <ItemImage id="valiertweaks:grand_machine:4"/> <ItemLink id="valiertweaks:grand_machine:4"/>
+- <ItemImage id="valiertweaks:grand_machine:5"/> <ItemLink id="valiertweaks:grand_machine:5"/>
+- <ItemImage id="valiertweaks:grand_machine:6"/> <ItemLink id="valiertweaks:grand_machine:6"/>
+- <ItemImage id="valiertweaks:grand_machine:7"/> <ItemLink id="valiertweaks:grand_machine:7"/>
+- <ItemImage id="valiertweaks:grand_machine:8"/> <ItemLink id="valiertweaks:grand_machine:8"/>
+- <ItemImage id="valiertweaks:grand_machine:9"/> <ItemLink id="valiertweaks:grand_machine:9"/>
+- <ItemImage id="valiertweaks:grand_machine:10"/> <ItemLink id="valiertweaks:grand_machine:10"/>
+- <ItemImage id="valiertweaks:grand_machine:11"/> <ItemLink id="valiertweaks:grand_machine:11"/>
+- <ItemImage id="valiertweaks:grand_machine:12"/> <ItemLink id="valiertweaks:grand_machine:12"/>
+- <ItemImage id="valiertweaks:grand_machine:13"/> <ItemLink id="valiertweaks:grand_machine:13"/>
+- <ItemImage id="valiertweaks:grand_machine:14"/> <ItemLink id="valiertweaks:grand_machine:14"/>
+- <ItemImage id="valiertweaks:grand_machine:15"/> <ItemLink id="valiertweaks:grand_machine:15"/>
+- <ItemImage id="valiertweaks:grand_machine_2:0"/> <ItemLink id="valiertweaks:grand_machine_2:0"/>
+- <ItemImage id="valiertweaks:grand_machine_2:1"/> <ItemLink id="valiertweaks:grand_machine_2:1"/>
+- <ItemImage id="valiertweaks:grand_machine_2:2"/> <ItemLink id="valiertweaks:grand_machine_2:2"/>
+- <ItemImage id="valiertweaks:grand_machine_2:3"/> <ItemLink id="valiertweaks:grand_machine_2:3"/>
+- <ItemImage id="valiertweaks:grand_machine_2:4"/> <ItemLink id="valiertweaks:grand_machine_2:4"/>
+- <ItemImage id="valiertweaks:grand_machine_2:5"/> <ItemLink id="valiertweaks:grand_machine_2:5"/>
+- <ItemImage id="valiertweaks:grand_machine_2:6"/> <ItemLink id="valiertweaks:grand_machine_2:6"/>
+- <ItemImage id="valiertweaks:grand_machine_2:7"/> <ItemLink id="valiertweaks:grand_machine_2:7"/>
+
+## The blocks
+
+- <ItemImage id="valiertweaks:grand_part:0"/> <ItemLink id="valiertweaks:grand_part:0"/>
+- <ItemImage id="valiertweaks:grand_part:1"/> <ItemLink id="valiertweaks:grand_part:1"/>
+- <ItemImage id="valiertweaks:grand_part:2"/> <ItemLink id="valiertweaks:grand_part:2"/>
+- <ItemImage id="valiertweaks:grand_part:3"/> <ItemLink id="valiertweaks:grand_part:3"/>
+- <ItemImage id="valiertweaks:grand_part:4"/> <ItemLink id="valiertweaks:grand_part:4"/>
+- [Hatches](grand_hatches.md)
