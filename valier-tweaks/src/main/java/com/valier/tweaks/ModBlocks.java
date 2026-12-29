@@ -24,6 +24,9 @@ public final class ModBlocks {
     /** 2.18.0: the Arcane Boiler, the blocks Valier machines are built of, and the Ember Well and Aetheric Condenser. */
     public static com.valier.tweaks.machine.BlockArcaneBoiler arcaneBoiler;
     public static com.valier.tweaks.machine.BlockSteamMachine steamMachine;
+    /** 2.20.0: the single block machines, sixteen to a block; and what raises their voltage. */
+    public static com.valier.tweaks.machine.BlockSoloMachine[] soloMachines;
+    public static net.minecraft.item.Item voltageCore;
     public static com.valier.tweaks.machine.BlockMachinePart machinePart;
     public static com.valier.tweaks.machine.BlockMagicSource magicSource;
     public static com.valier.tweaks.storage.ItemSatchel satchel, flask;
@@ -119,6 +122,16 @@ public final class ModBlocks {
         steamMachine.setCreativeTab(tab);
         GameRegistry.registerBlock(steamMachine, com.valier.tweaks.machine.ItemBlockSteamMachine.class, "steam_machine");
         GameRegistry.registerTileEntity(com.valier.tweaks.machine.TileSteamMachine.class, ValierTweaks.MODID + ".SteamMachine");
+        soloMachines = new com.valier.tweaks.machine.BlockSoloMachine[com.valier.tweaks.machine.SoloKind.PAGES]; // 2.20.0
+        for (int i = 0; i < soloMachines.length; i++) {
+            soloMachines[i] = new com.valier.tweaks.machine.BlockSoloMachine(i);
+            soloMachines[i].setCreativeTab(tab);
+            GameRegistry.registerBlock(soloMachines[i], com.valier.tweaks.machine.ItemBlockSoloMachine.class, com.valier.tweaks.machine.BlockSoloMachine.name(i));
+        }
+        GameRegistry.registerTileEntity(com.valier.tweaks.machine.TileSoloMachine.class, ValierTweaks.MODID + ".SoloMachine");
+        voltageCore = new com.valier.tweaks.machine.ItemVoltageCore();
+        voltageCore.setCreativeTab(tab);
+        GameRegistry.registerItem(voltageCore, "voltage_core");
         machinePart = new com.valier.tweaks.machine.BlockMachinePart();
         machinePart.setCreativeTab(tab);
         GameRegistry.registerBlock(machinePart, com.valier.tweaks.machine.ItemBlockMachinePart.class, "machine_part");

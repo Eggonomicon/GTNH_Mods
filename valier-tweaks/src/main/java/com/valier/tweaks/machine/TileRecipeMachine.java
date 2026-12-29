@@ -1,0 +1,464 @@
+package com.valier.tweaks.machine;
+
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidTankInfo;
+
+import com.valier.tweaks.pipe.PipeTags;
+import com.valier.tweaks.storage.ChannelAccess;
+
+/**
+ * 2.20.0: a Valier machine that runs GregTech's recipes ({@link SteamRecipes}), big or a single block: what goes in and
+ * comes out, what is being made, byproducts, circuit, sets of recipes and saving. How it is powered, and how much it does at
+ * once, is its own. Taken out of 2.19.0's steam machines; saved data is the same.
+ * <p>
+ * Recipes are looked up only when what is in it changed.
+ */
+public abstract class TileRecipeMachine extends TileMachine {
+
+    public static final int IN = 9, OUT = 9, MAGIC = 2, FILTERS = 6;
+    public static final int TAG_IN = 0, TAG_OUT = 1, TAG_FLUID_IN = 2, TAG_FLUID_OUT = 3;
+    public static final int UNFINISHED = 0, RUNNING = 1, IDLE = 2, NO_POWER = 3, FULL = 4, STOPPED = 5;
+    public static final int[] MULT = { 1, 2, 3, 4 };
+    /** How much likelier second, third... outputs are on magic, at each level. */
+    public static final double[] BONUS = { 1, 1.5, 2, 3 };
+    public static final int FLUID_CAP = 64_000, CHARGE_CAP = 20_000;
+
+    /** What is being made. Everything it used is gone already, so it is saved whole. */
+    static final class Job {
+
+        ItemStack[] out;
+        int[] chance;
+        FluidStack[] fluid;
+        int[] fluidChance;
+        int eut, parallel;
+        /** EU a tick of all of it, at no overclock (2.20.0: single blocks). */
+        double power;
+        /** Ticks at no overclock; those done; and those done times the bonus they were done with. */
+        double total, done, bonus;
+    }
+
+    int circuit, mode;
+    double carry;
+    public final FluidStack[] fluidIn = new FluidStack[2], fluidOut = new FluidStack[2];
+    Job job;
+    /** The recipe found last (GregTech's); why the next can't start (a status; 0: nothing to do). */
+    Object last;
+    int why;
+    boolean changed = true;
+    /** Power used last tick; recipes finished (for tests and its menu). */
+    double used;
+    public long finished;
+
+    TileRecipeMachine(int slots, int tags) {
+        super(slots, FILTERS, tags);
+    }
+
+    // ---- what a kind of machine says ------------------------------------------------------------------------------------
+
+    /** Its recipes take several different items, so one item may not fill every slot. */
+    abstract boolean mixes();
+
+    /** Fluids are part of its recipes. */
+    abstract boolean wet();
+
+    /** How many sets of recipes it can be switched between. */
+    abstract int modes();
+
+    /** The most recipes at once. */
+    public abstract int parallel();
+
+    /** The dearest recipe it runs, in volts. */
+    public abstract long volts();
+
+    /** How many of p recipes at once its power allows, for one of that voltage and amperage. */
+    abstract int atOnce(int eut, int amps, int p);
+
+    /** Sets how long a job takes and what it uses a tick. */
+    abstract void plan(Job j, int eut, int amps, int duration);
+
+    /** Magical charge a tick at an overclock level. */
+    abstract double drain(int lvl);
+
+    /** Pays for a tick of the job at a level; false: it can't, and nothing was used. */
+    abstract boolean pay(int lvl, boolean magic);
+
+    @Override
+    int chargeCap() {
+        return CHARGE_CAP;
+    }
+
+    @Override
+    int magicSlot() {
+        return IN + OUT;
+    }
+
+    @Override
+    public boolean working() {
+        return shownFire || status == RUNNING;
+    }
+
+    // ---- items --------------------------------------------------------------------------------------------------------
+
+    @Override
+    boolean valid(int slot, ItemStack s) {
+        if (s == null || slot >= IN && slot < IN + OUT) return false;
+        if (slot >= IN + OUT) return MagicFuels.of(s) != null;
+        return SteamRecipes.ON && passes(s) && SteamRecipes.takes(this, s) && (slots[slot] != null || holds(s) < most());
+    }
+
+    /** Slots one item may fill, so it can't shut the others out. */
+    int most() {
+        return mixes() ? 2 : IN;
+    }
+
+    private int holds(ItemStack s) {
+        int n = 0;
+        for (int i = 0; i < IN; i++) if (slots[i] != null && same(slots[i], s)) n++;
+        return n;
+    }
+
+    @Override
+    boolean gives(int slot, ItemStack s) {
+        return slot >= IN && slot < IN + OUT;
+    }
+
+    @Override
+    ItemStack take(int i, int n) {
+        changed = true;
+        return super.take(i, n);
+    }
+
+    @Override
+    void put(int i, ItemStack s) {
+        changed = true;
+        super.put(i, s);
+    }
+
+    @Override
+    public void markDirty() {
+        changed = true;
+        super.markDirty();
+    }
+
+    // ---- fluids -------------------------------------------------------------------------------------------------------
+
+    /** Puts n mB of f into the tank holding it, else an empty one; returns how much went. */
+    int add(FluidStack[] tanks, FluidStack f, int n, boolean real) {
+        int at = -1;
+        for (int i = 0; i < tanks.length; i++) {
+            if (tanks[i] != null && tanks[i].isFluidEqual(f)) {
+                at = i;
+                break;
+            }
+            if (at < 0 && (tanks[i] == null || tanks[i].amount <= 0)) at = i;
+        }
+        if (at < 0) return 0;
+        int has = tanks[at] == null ? 0 : tanks[at].amount;
+        n = Math.min(n, FLUID_CAP - has);
+        if (real && n > 0) {
+            FluidStack now = f.copy();
+            now.amount = has + n;
+            tanks[at] = now;
+            changed = true;
+        }
+        return Math.max(0, n);
+    }
+
+    @Override
+    boolean drains(Fluid f) {
+        if (f == null) return true;
+        for (FluidStack t : fluidOut) if (t != null && t.getFluid() == f) return true;
+        return false;
+    }
+
+    @Override
+    FluidStack drain(FluidStack f, int max, boolean real) {
+        for (int i = 0; i < fluidOut.length; i++) {
+            FluidStack t = fluidOut[i];
+            if (t == null || t.amount <= 0 || f != null && !t.isFluidEqual(f)) continue;
+            FluidStack got = t.copy();
+            got.amount = Math.min(max, t.amount);
+            if (real) {
+                t.amount -= got.amount;
+                if (t.amount <= 0) fluidOut[i] = null;
+                changed = true;
+            }
+            return got;
+        }
+        return null;
+    }
+
+    static FluidTankInfo tank(FluidStack f) {
+        return new FluidTankInfo(f == null ? null : f.copy(), FLUID_CAP);
+    }
+
+    // ---- its tags -----------------------------------------------------------------------------------------------------
+
+    /** Items and fluids from its tags; returns the team's scope when it had to be looked up. */
+    String pullGoods() {
+        String sc = null;
+        if (!tags[TAG_IN].isEmpty() && SteamRecipes.ON) {
+            sc = scope();
+            for (String n : names(tags[TAG_IN])) pullItem(sc, n);
+        }
+        if (!tags[TAG_FLUID_IN].isEmpty() && wet()) {
+            if (sc == null) sc = scope();
+            for (String n : names(tags[TAG_FLUID_IN])) {
+                FluidStack f = ChannelAccess.takeFluid(sc, n, x -> x.getFluid() != TileArcaneBoiler.steam() && pour(full(x), false) >= FLUID_CAP / 4, FLUID_CAP / 4);
+                if (f != null) pour(f, true);
+            }
+        }
+        return sc;
+    }
+
+    private static FluidStack full(FluidStack f) {
+        FluidStack q = f.copy();
+        q.amount = FLUID_CAP;
+        return q;
+    }
+
+    private void pullItem(String sc, String name) {
+        ItemStack p = ChannelAccess.peekItem(sc, name);
+        if (p == null || !passes(p) || !SteamRecipes.takes(this, p)) return;
+        int max = Math.min(64, p.getMaxStackSize()), may = Math.min(4, most()), seen = 0;
+        for (int i = 0; i < IN && seen < may; i++) if (slots[i] != null && same(slots[i], p)) {
+            seen++;
+            pullTo(i, sc, name, max - slots[i].stackSize);
+        }
+        for (int i = 0; i < IN && seen < may; i++) if (slots[i] == null) {
+            if (!pullTo(i, sc, name, max)) return;
+            seen++;
+        }
+    }
+
+    private boolean pullTo(int i, String sc, String name, int n) {
+        ItemStack got = n <= 0 ? null : ChannelAccess.takeItem(sc, name, n);
+        if (got == null || got.stackSize <= 0) return false;
+        if (slots[i] == null) slots[i] = got;
+        else slots[i].stackSize += got.stackSize;
+        changed = true;
+        return true;
+    }
+
+    /** What it made, to its tags. */
+    private void giveOut() {
+        String sc = null;
+        if (!tags[TAG_OUT].isEmpty()) for (int i = IN; i < IN + OUT; i++) {
+            if (slots[i] == null) continue;
+            if (sc == null) sc = scope();
+            for (String n : names(tags[TAG_OUT])) {
+                int went = ChannelAccess.putItem(sc, n, slots[i].copy());
+                if (went <= 0) continue;
+                changed = true;
+                slots[i].stackSize -= went;
+                if (slots[i].stackSize <= 0) {
+                    slots[i] = null;
+                    break;
+                }
+            }
+        }
+        if (!tags[TAG_FLUID_OUT].isEmpty()) for (int i = 0; i < fluidOut.length; i++) {
+            if (fluidOut[i] == null) continue;
+            if (sc == null) sc = scope();
+            for (String n : names(tags[TAG_FLUID_OUT])) {
+                int went = ChannelAccess.putFluid(sc, n, fluidOut[i].copy());
+                fluidOut[i].amount -= went;
+                if (fluidOut[i].amount > 0) {
+                    int more = PipeTags.push(worldObj, sc, n, fluidOut[i].copy());
+                    fluidOut[i].amount -= more;
+                    went += more;
+                }
+                if (went > 0) changed = true;
+                if (fluidOut[i].amount <= 0) {
+                    fluidOut[i] = null;
+                    break;
+                }
+            }
+        }
+    }
+
+    // ---- a tick -------------------------------------------------------------------------------------------------------
+
+    @Override
+    void work() {
+        used = 0;
+        level = 0;
+        if (clock % 5 == 0) giveOut();
+        boolean on = allowed();
+        if (job == null && on) next();
+        if (job == null || !on) {
+            status = !on ? STOPPED : why != 0 ? why : IDLE;
+            carry = 0;
+            return;
+        }
+        int lvl = overclock;
+        boolean magic = lvl > 0 && charge >= Math.max(1, drain(lvl));
+        if (!magic && lvl > 1) lvl = 1;
+        if (!pay(lvl, magic)) {
+            status = NO_POWER;
+            return;
+        }
+        status = RUNNING;
+        level = lvl;
+        double did = MULT[lvl] + carry;
+        carry = 0;
+        job.done += did;
+        job.bonus += did * (magic ? BONUS[lvl] : 1);
+        if (job.done < job.total) return;
+        carry = Math.min(MULT[lvl], job.done - job.total);
+        finish();
+        next();
+    }
+
+    private void next() {
+        if (!changed && clock % 100 != 0 || !SteamRecipes.ON) return;
+        changed = false;
+        job = SteamRecipes.start(this);
+    }
+
+    private void finish() {
+        Job j = job;
+        job = null;
+        changed = true;
+        finished += j.parallel;
+        double bonus = j.done <= 0 ? 1 : j.bonus / j.done;
+        int nth = 0;
+        for (int i = 0; i < j.out.length; i++) {
+            if (j.out[i] == null) continue;
+            int n = times(j.parallel, j.chance[i], nth++ == 0 ? 1 : bonus);
+            if (n > 0) stow(slots, j.out[i], n * j.out[i].stackSize);
+        }
+        for (int i = 0; i < j.fluid.length; i++) {
+            if (j.fluid[i] == null) continue;
+            int n = times(j.parallel, j.fluidChance[i], nth++ == 0 ? 1 : bonus);
+            if (n > 0) add(fluidOut, j.fluid[i], n * j.fluid[i].amount, true);
+        }
+    }
+
+    /** How many of p recipes give an output of that chance (of 10,000): the average, its fraction left to luck. */
+    int times(int p, int chance, double bonus) {
+        double n = p * Math.min(10_000, chance * bonus) / 10_000;
+        int whole = (int) (n + 1e-9);
+        return n - whole > 1e-6 && worldObj.rand.nextDouble() < n - whole ? whole + 1 : whole;
+    }
+
+    /** Puts n of an item into the output slots of a; returns what didn't fit. */
+    private static int stow(ItemStack[] a, ItemStack s, int n) {
+        int max = Math.min(64, s.getMaxStackSize());
+        for (int pass = 0; pass < 2; pass++) for (int i = IN; i < IN + OUT && n > 0; i++) {
+            if (pass == 0 ? a[i] == null || !same(a[i], s) : a[i] != null) continue;
+            int go = Math.min(n, max - (a[i] == null ? 0 : a[i].stackSize));
+            if (go <= 0) continue;
+            if (a[i] == null) {
+                a[i] = s.copy();
+                a[i].stackSize = go;
+            } else a[i].stackSize += go;
+            n -= go;
+        }
+        return n;
+    }
+
+    /** Whether all p recipes' outputs fit, even with every chance coming true. */
+    boolean fits(ItemStack[] out, FluidStack[] fluid, int p) {
+        ItemStack[] a = new ItemStack[IN + OUT];
+        for (int i = IN; i < IN + OUT; i++) a[i] = slots[i] == null ? null : slots[i].copy();
+        if (out != null) for (ItemStack s : out)
+            if (s != null && s.getItem() != null && s.stackSize > 0 && stow(a, s, s.stackSize * p) > 0) return false;
+        if (fluid == null) return true;
+        FluidStack[] f = new FluidStack[fluidOut.length];
+        for (int i = 0; i < f.length; i++) f[i] = fluidOut[i] == null ? null : fluidOut[i].copy();
+        boolean was = changed;
+        for (FluidStack s : fluid) if (s != null && add(f, s, s.amount * p, true) < s.amount * p) {
+            changed = was;
+            return false;
+        }
+        changed = was;
+        return true;
+    }
+
+    @Override
+    int comparator() {
+        return length > 0 && status == RUNNING ? 15 : 0;
+    }
+
+    // ---- its menu -----------------------------------------------------------------------------------------------------
+
+    public void setMode(int m) {
+        mode = Math.floorMod(m, Math.max(1, modes()));
+        last = null;
+        changed = true;
+    }
+
+    void setCircuit(int n) {
+        circuit = Math.floorMod(n, 25);
+        last = null;
+        changed = true;
+    }
+
+    // ---- saving -------------------------------------------------------------------------------------------------------
+
+    private static NBTTagList fluids(FluidStack[] a) {
+        NBTTagList l = new NBTTagList();
+        for (FluidStack f : a) l.appendTag(f == null ? new NBTTagCompound() : f.writeToNBT(new NBTTagCompound()));
+        return l;
+    }
+
+    private static void fluids(NBTTagList l, FluidStack[] a) {
+        for (int i = 0; i < a.length; i++) a[i] = i < l.tagCount() ? FluidStack.loadFluidStackFromNBT(l.getCompoundTagAt(i)) : null;
+    }
+
+    @Override
+    public void writeToNBT(NBTTagCompound t) {
+        super.writeToNBT(t);
+        t.setByte("Circuit", (byte) circuit);
+        t.setByte("Mode", (byte) mode);
+        t.setTag("FluidIn", fluids(fluidIn));
+        t.setTag("FluidOut", fluids(fluidOut));
+        if (job == null) return;
+        NBTTagCompound j = new NBTTagCompound();
+        j.setInteger("Items", job.out.length);
+        j.setTag("Out", stacks(job.out));
+        j.setIntArray("Chance", job.chance);
+        j.setInteger("Fluids", job.fluid.length);
+        j.setTag("Fluid", fluids(job.fluid));
+        j.setIntArray("FluidChance", job.fluidChance);
+        j.setInteger("EUt", job.eut);
+        j.setInteger("Parallel", job.parallel);
+        if (job.power > 0) j.setDouble("Power", job.power);
+        j.setDouble("Total", job.total);
+        j.setDouble("Done", job.done);
+        j.setDouble("Bonus", job.bonus);
+        t.setTag("Job", j);
+    }
+
+    @Override
+    public void readFromNBT(NBTTagCompound t) {
+        super.readFromNBT(t);
+        circuit = Math.max(0, Math.min(24, t.getByte("Circuit")));
+        mode = Math.max(0, t.getByte("Mode"));
+        fluids(t.getTagList("FluidIn", 10), fluidIn);
+        fluids(t.getTagList("FluidOut", 10), fluidOut);
+        job = null;
+        changed = true;
+        if (!t.hasKey("Job")) return;
+        NBTTagCompound j = t.getCompoundTag("Job");
+        Job n = new Job();
+        n.out = new ItemStack[Math.max(0, Math.min(32, j.getInteger("Items")))];
+        stacks(j.getTagList("Out", 10), n.out);
+        n.chance = java.util.Arrays.copyOf(j.getIntArray("Chance"), n.out.length);
+        n.fluid = new FluidStack[Math.max(0, Math.min(32, j.getInteger("Fluids")))];
+        fluids(j.getTagList("Fluid", 10), n.fluid);
+        n.fluidChance = java.util.Arrays.copyOf(j.getIntArray("FluidChance"), n.fluid.length);
+        n.eut = j.getInteger("EUt");
+        n.parallel = j.getInteger("Parallel");
+        n.power = j.getDouble("Power");
+        n.total = j.getDouble("Total");
+        n.done = j.getDouble("Done");
+        n.bonus = j.getDouble("Bonus");
+        job = n;
+    }
+}

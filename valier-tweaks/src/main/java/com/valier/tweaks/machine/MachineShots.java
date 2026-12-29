@@ -99,6 +99,45 @@ public final class MachineShots {
         b.job = j;
     }
 
+    /** A single block machine (2.20.0). */
+    public static void solo(World w, int x, int y, int z, SoloKind kind, int facing) {
+        w.setBlock(x, y, z, ModBlocks.soloMachines[kind.ordinal() / SoloKind.PAGE], kind.ordinal() % SoloKind.PAGE, 3);
+        ((TileSoloMachine) w.getTileEntity(x, y, z)).facing = facing;
+        w.markBlockForUpdate(x, y, z);
+    }
+
+    /** At work on made-up things, on EU or with magic at an overclock level, again and again. */
+    public static void keepSolo(World w, int x, int y, int z, int tier, int overclock) {
+        TileEntity te = w.getTileEntity(x, y, z);
+        if (!(te instanceof TileSoloMachine)) return;
+        TileSoloMachine b = (TileSoloMachine) te;
+        b.slots[TileSoloMachine.CORE] = tier < 2 ? null : new net.minecraft.item.ItemStack(ModBlocks.voltageCore, 1, tier);
+        b.eu = b.euCap() * .8;
+        b.overclock = overclock;
+        b.charge = overclock > 0 ? 14_000 : 0;
+        b.saving = overclock > 0 ? .3 : 0;
+        b.slots[0] = new net.minecraft.item.ItemStack(net.minecraft.init.Items.iron_ingot, 48);
+        b.slots[1] = new net.minecraft.item.ItemStack(net.minecraft.init.Items.redstone, 21);
+        b.slots[TileSoloMachine.IN] = new net.minecraft.item.ItemStack(net.minecraft.init.Items.compass, 32);
+        if (overclock > 0) b.slots[TileSoloMachine.IN + TileSoloMachine.OUT] = new net.minecraft.item.ItemStack(net.minecraft.init.Items.blaze_powder, 12);
+        if (b.wet()) b.fluidIn[0] = new net.minecraftforge.fluids.FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER, 40_000);
+        b.setTag(TileSoloMachine.TAG_IN, "iron, redstone");
+        b.setTag(TileSoloMachine.TAG_OUT, "compasses");
+        b.setTag(TileSoloMachine.TAG_MAGIC, "ember shards");
+        TileSoloMachine.Job j = new TileSoloMachine.Job();
+        j.out = new net.minecraft.item.ItemStack[] { new net.minecraft.item.ItemStack(net.minecraft.init.Items.compass, 1),
+            new net.minecraft.item.ItemStack(net.minecraft.init.Items.gold_nugget, 1) };
+        j.chance = new int[] { 10_000, 2000 };
+        j.fluid = new net.minecraftforge.fluids.FluidStack[0];
+        j.fluidChance = new int[0];
+        j.eut = 16;
+        j.power = 16 * .8 * b.parallel();
+        j.parallel = b.parallel();
+        j.total = 256;
+        j.done = 160;
+        b.job = j;
+    }
+
     /** Keeps a fuel maker at work (without the mod whose item it makes, it would stand full). */
     public static void work(World w, int x, int y, int z) {
         TileMagicSource s = (TileMagicSource) w.getTileEntity(x, y, z);

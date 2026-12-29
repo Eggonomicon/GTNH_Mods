@@ -645,10 +645,245 @@ m("workshop", "The Whole Workshop", 384, 216,
   [{"type": "choice", "items": [ingot(11300, 64), ingot(11301, 64), ingot(11305, 32), bag(2, 3)]}, coins("CoinTechnicianI", 10)],
   main=True)
 
+# 2.20.0: the guide (hold G), and the 37 single block machines with their Voltage Cores
+
+m("guide", "Hold That Thought", 0, 192,
+  "You are standing in front of a heap of blocks, and you can't remember which one goes in the middle.\n\n"
+  "Point at any Valier controller in your inventory or in NEI and §6hold G§r. The guide opens at that machine's page, with the "
+  "whole structure in front of you:\n\n"
+  "- Drag it to turn it around.\n"
+  "- One slider takes it apart §6layer by layer§r. The other changes its §6length§r.\n"
+  "- Point at a block to see what it is.\n"
+  "- A table lists how many of each block you need at every length, and what may go where.\n\n"
+  "The hologram projector works on Valier controllers as well. One in the stack shows it 3 long, and five show it 7 long.\n\n"
+  "[note]Pipes and hoppers can use any block, so there is no place where a hatch has to go.[/note]",
+  it("item.structurelib.constructableTrigger", 0, 1, "structurelib"), CHECK, ["machines.intro"])
+
+LVMETALS = {"type": "choice", "items": [ingot(11305, 16), ingot(11035, 32), ingot(11057, 32), bag(4)]}  # steel, copper, tin
+SOLO = [LVMETALS, coins("CoinTechnician", 75)]
+
+
+def solo(n, count=1):
+    return it("arcane_machine" + (f"_{n // 16 + 1}" if n >= 16 else ""), n % 16, count)
+
+
+m("solo", "One Block Wonders", 0, 384,
+  "The Low Voltage Age is thirty different grey boxes with thirty different fronts. Then comes Medium Voltage, and you build "
+  "them all again.\n\n"
+  "Valier's §6Arcane single block machines§r run the same GregTech recipes, and you build each one §6once§r:\n\n"
+  "- They run §62 recipes at once§r, in 80% of the time and on 80% of the EU a tick.\n"
+  "- A §6Voltage Core§r raises the machine you already have to MV, HV and beyond.\n"
+  "- Every side takes and gives items and fluids. There is no output side to set.\n"
+  "- Too high a voltage is refused. Nothing explodes.\n"
+  "- They have the same §6Tags§r page, filter and magical overclock as the multiblocks.\n\n"
+  "Each one is made from an LV hull, two basic circuits, brass plates, a §6Runic Brass Core§r and the parts of its trade. The "
+  "quests around this one are in no order.",
+  solo(12), [have(part(CORE, 1)), shopping({"id": "gregtech:gt.blockmachines", "damage": 11, "count": 1})],
+  ["machines.core", "gtnh:88"], SOLO, main=True, tier="lv")
+
+m("solo_power", "Plugged In, or Not", 48, 336,
+  "Your new machines eat EU. They are also perfectly happy without it.\n\n"
+  "- §6EU§r comes by GregTech cable on any side, or from the Valier Grid.\n"
+  "- With no EU, a machine runs on §6magical charge§r alone. Each charge does the work of 32 EU.\n\n"
+  "For the overclock you have two choices. §6x2§r without magic costs 2.5 times the EU a tick. With magic you can have §6x2, x3 "
+  "or x4§r for no more EU a tick than before, and the byproducts become more likely too.\n\n"
+  "[note]Better magic also saves some of the EU itself, up to 40%.[/note]",
+  {"id": "minecraft:blaze_powder", "damage": 0}, CHECK, ["machines.solo", "machines.magic"], MAGIC, tier="lv")
+
+m("solo_number", "No Circuit Required", 48, 432,
+  "Every GregTech engineer has a drawer full of programmed circuits, and the one they need is never in it.\n\n"
+  "An Arcane machine has a §6circuit button§r instead. Choose a number from 1 to 24 and it behaves as if that circuit were "
+  "inside. You don't need the item, and it takes up no slot.\n\n"
+  "Molds, shapes and lenses still go in like any other item. They are not used up, and pipes can bring them.",
+  {"id": "gregtech:gt.integrated_circuit", "damage": 1}, CHECK, ["machines.solo"], SOLO, tier="lv")
+
+SINGLE = [  # key, metadata, title, column, row, text
+    ("bender", 0, "Bend, Don't Break", 0, 0,
+     "Hammering plates by hand wastes your metal and all of your patience.\n\nThe §6Arcane Bending Machine§r makes one plate "
+     "from one ingot, two sheets at a time. The circuit number decides the shape: plates, double plates, foils and more."),
+    ("lathe", 2, "A Fair Turn", 1, 0,
+     "Rods are half of every recipe, and filing them by hand is nobody's idea of an industrial age.\n\nThe §6Arcane Lathe§r turns "
+     "ingots into rods and bolts into screws. It keeps the shavings as well, so take the small dust out along with the "
+     "rods."),
+    ("wiremill", 3, "Down to the Wire", 2, 0,
+     "Cables, coils and circuits all begin as wire.\n\nThe §6Arcane Wiremill§r pulls an ingot into two wires, where the wire "
+     "cutter gives you one. Set the circuit number for thicker wire or for fine wire."),
+    ("cutter", 4, "The Cutting Edge", 3, 0,
+     "A diamond saw blade goes a long way when it has something to cool it.\n\nThe §6Arcane Cutting Machine§r slices logs into "
+     "planks, rods into bolts and boules into wafers. It needs water, distilled water or lubricant. §6Lubricant§r is by far the "
+     "fastest, and you use the least of it."),
+    ("extruder", 1, "Play-Doh Physics", 4, 0,
+     "Push hot metal through a hole, and it comes out the shape of the hole. Civilisation has never found a better trick.\n\n"
+     "The §6Arcane Extruder§r needs an §6extruder shape§r, which it doesn't use up. Many of its recipes want more than LV, so this "
+     "is a good first home for a Voltage Core."),
+    ("press", 5, "Pressing Matters", 5, 0,
+     "Some things only fit together if you insist.\n\nThe §6Arcane Forming Press§r presses circuit parts and food into shape, "
+     "with molds that are not used up. One item fills two slots at most, so a full barrel can't push the mold "
+     "out."),
+    ("hammer1", 31, "If I Had a Hammer", 6, 0,
+     "The Runic Forge Hammer is a building. The §6Arcane Sledgehammer§r is the same idea for people with one spare block.\n\n"
+     "It makes plates, long rods and gravel, and crushes ore without a macerator."),
+    ("compressor", 21, "Peer Pressure", 7, 0,
+     "Dust to blocks, plants to balls, and air to something you can put in a cell.\n\nThe §6Arcane Compressor§r runs everything the "
+     "Runic Squasher does, and with a Voltage Core it goes past LV as well.\n\n[note]It can't do recipes that need a black "
+     "hole. Neither can you, yet.[/note]"),
+    ("macerator1", 20, "Dust to Dust", 0, 1,
+     "GregTech keeps byproducts from you until the HV Macerator. We don't see why you should wait.\n\nThe §6Arcane Macerator§r "
+     "in one block gives §6every output§r from the day you build it, at LV."),
+    ("thermal", 6, "Spin Cycle, Hot", 1, 1,
+     "Purified ore still has secrets, and heat is how you get them out.\n\nThe §6Arcane Thermal Centrifuge§r spins purified ore "
+     "red hot, into centrifuged ore and two byproducts. It is the slow step in most ore plants, so give it the overclock first."),
+    ("magnet", 7, "Attractive Prospects", 2, 1,
+     "Some dusts have a little iron, gold or neodymium in them. It comes out if you ask with a big enough magnet.\n\nThe "
+     "§6Arcane Electromagnetic Separator§r takes purified dusts. Its byproducts have small chances, and that is just what a "
+     "magical overclock is good for."),
+    ("furnace1", 19, "The Last Furnace", 3, 1,
+     "You have built a stone one, an iron one, a steam one and an electric one. Stop here.\n\nThe one-block §6Arcane Furnace§r "
+     "smelts everything a furnace does. It takes only what smelts, so you can feed it from a mixed barrel."),
+    ("alloy", 24, "Better Together", 4, 1,
+     "Bronze was the easy one. Red alloy, blue alloy and electrum all want the same thing: two ingredients and some heat.\n\n"
+     "The §6Arcane Alloy Smelter§r keeps room for both. One item fills two slots at most, however much of it you have."),
+    ("arc", 10, "Sparks Will Fly", 5, 1,
+     "Every machine you no longer need is a pile of ingots that hasn't been told yet.\n\nThe §6Arcane Arc Furnace§r melts hulls, "
+     "pipes and tools back to metal, and it makes §6wrought iron§r and annealed copper in seconds. It needs a little oxygen."),
+    ("polarizer", 8, "Opposites Attract", 6, 1,
+     "A motor is a magnet with ambitions, and motors are in everything.\n\nThe §6Arcane Polarizer§r magnetises rods of iron and "
+     "steel, and later neodymium and samarium, without redstone."),
+    ("recycler", 11, "Waste Not", 7, 1,
+     "You have eleven thousand cobblestone. You were saving it for something.\n\nThe §6Arcane Recycler§r turns about one item in "
+     "eight into §6scrap§r. Point its §6Items from§r tag at the barrel that is always full.\n\n[note]A few very cheap items "
+     "give nothing at all, as in GregTech's own.[/note]"),
+    ("mixer1", 23, "Shaken and Stirred", 0, 2,
+     "For small batches, a whole mixing hall is a bit much.\n\nThe §6Arcane Mixer§r in one block stirs dusts and fluids "
+     "together. When two recipes use the same things, the circuit number tells them apart."),
+    ("reactor", 9, "Better Living Through Chemistry", 1, 2,
+     "From here on, most of your problems are chemistry. So are most of your solutions.\n\nThe §6Arcane Chemical Reactor§r makes "
+     "plastics, acids and everything else that is on fire. One fluid comes by pipe. If a recipe wants a second one, bring it in "
+     "§6cells§r, and the empty cells come back out."),
+    ("electrolyzer", 27, "Splitting Hairs", 2, 2,
+     "Water is hydrogen and oxygen, holding hands. Clay is aluminium in disguise.\n\nThe §6Arcane Electrolyzer§r pulls them "
+     "apart. Set to §6Fluids by pipe§r, the gases come straight out by pipe or tag, and you don't need a stack "
+     "of empty cells. A few recipes give three gases or more. Those want the §6Fluids in cells§r setting."),
+    ("centrifuge", 28, "Round and Round Again", 3, 2,
+     "The Arcane Separator does this on steam, twenty-four at a time. This one fits in a corner.\n\nThe §6Arcane Centrifuge§r "
+     "spins dusts into up to six others, and gases into lighter gases. A button in its menu chooses whether fluids "
+     "come out by pipe or in cells."),
+    ("extractor", 22, "Extraction Point", 4, 2,
+     "Rubber from resin was how it all started.\n\nThe §6Arcane Extractor§r is two machines in one block. A button in its menu "
+     "switches between §6Extract§r and §6Fluid extraction§r, which melts glass, metals and dusts into fluid."),
+    ("bath", 25, "Bath Time", 5, 2,
+     "Paper, wood pulp, hot ingots and crushed ore. There is hardly a thing that isn't improved by a good soak.\n\nThe §6Arcane "
+     "Chemical Bath§r runs on whatever you pour in it: water, chlorine, mercury or sodium persulfate, for different byproducts "
+     "from the same ore."),
+    ("autoclave", 17, "Crystal Clear", 6, 2,
+     "Dust to crystals, with a little water and a lot of patience.\n\nThe §6Arcane Autoclave§r grows gems and quartz. With "
+     "§6distilled water§r it is a sure thing. With plain water it isn't always."),
+    ("distillery", 26, "Moonshine Ministry", 7, 2,
+     "Every engineer has a still. Yours has a permit.\n\nThe §6Arcane Distillery§r takes one fluid and gives you one part of it "
+     "at a time. The circuit number chooses which part. It is how you begin with distilled water and oil."),
+    ("brewer", 34, "Trouble Brewing", 0, 3,
+     "§6Lubricant§r from redstone or talc, and biomass from anything green. Your cutting machine will thank you for the first.\n\n"
+     "The §6Arcane Brewer§r keeps room for both the plant and the fluid, so it runs nicely from two barrels."),
+    ("fermenter", 33, "A Little Culture", 1, 3,
+     "Leave it alone for long enough, and biomass becomes fuel.\n\nThe §6Arcane Fermenter§r works with fluids only, and it is "
+     "slow by nature. Give it an overclock early."),
+    ("heater", 29, "Hot Stuff", 2, 3,
+     "Some recipes don't want water. They want hot water.\n\nThe §6Arcane Fluid Heater§r warms fluids for the recipes that ask "
+     "for them. Set the circuit number when a fluid can become two different things."),
+    ("cooler", 30, "Chill Out", 3, 3,
+     "Molten metal is only an ingot that hasn't made up its mind.\n\nThe §6Arcane Fluid Cooler§r pours fluids into a §6mold§r and "
+     "gives you plates, ingots, gears and more. The mold is not used up."),
+    ("canner", 15, "Yes You Can", 4, 3,
+     "Batteries, cells and lunch. All of them need something put into something else.\n\nThe §6Arcane Canner§r fills and empties "
+     "containers, for items and for fluids."),
+    ("assembler", 12, "Some Assembly Required", 5, 3,
+     "If you build a single machine from this page, build this one.\n\nThe §6Arcane Assembler§r makes hulls, pumps, motors and "
+     "nearly every part of nearly every other machine. It takes a fluid as well, and one item never fills more than one slot, so "
+     "recipes of many parts always fit.\n\nPut its number in with the circuit button and leave your circuits in the drawer."),
+    ("circuit", 13, "Board Meeting", 6, 3,
+     "Circuits are made of boards, chips and swearing. This machine takes care of the boards and chips.\n\nThe §6Arcane Circuit "
+     "Assembler§r needs molten solder. Soldering alloy goes further than tin, and tin goes further than lead."),
+    ("engraver", 14, "Laser Focus", 7, 3,
+     "Wafers become chips when you shine the right colour at them for long enough.\n\nThe §6Arcane Laser Engraver§r takes a "
+     "§6lens§r that is not used up. The better chips need a §6cleanroom§r, and the machine works in GregTech's just as GregTech's "
+     "own do."),
+    ("printer", 32, "Copy That", 0, 4,
+     "It prints things. Some of them are even books.\n\nThe §6Arcane 3D Printer§r colours and copies with dye, as GregTech's "
+     "printer does."),
+    ("packager", 16, "Pack It In", 1, 4,
+     "Tiny dust to dust, nuggets to ingots, ingots to blocks.\n\nThe §6Arcane Packaging Unit§r has a button with three settings: "
+     "§6Pack§r for GregTech's own packaging recipes, and §62x2§r and §63x3 crafting§r for everything else. The schematics are "
+     "built in."),
+    ("unpackager", 18, "Unboxing Video", 2, 4,
+     "What was packed can be unpacked, and no one will ask you to like and subscribe.\n\nThe §6Arcane Unpackager§r takes "
+     "wrapped goods, crates and dusts apart again."),
+]
+for key, meta, title, col, row, text in SINGLE:
+    m("solo_" + key, title, 96 + 40 * col, 336 + 40 * row, text, solo(meta), [have(solo(meta))], ["machines.solo"], SOLO,
+      main=key == "assembler", tier="lv")
+
+CORES = [
+    (2, "mv", "Medium Rare Voltage", 5, 25, bag(5),
+     "New voltage, new machines. That is how it has always been, and it has always been a pain.\n\n"
+     "This is the last time you will think about it. Hold a §6Voltage Core§r and right-click any Arcane machine. That machine is "
+     "now MV and runs §63 recipes at once§r. It keeps its tags, its filter and whatever is in it.\n\n"
+     "Put in a better core later, and the old one comes back to you for the next machine.\n\n"
+     "[note]Give it a cable of its new voltage. It still works on a lower one, but slowly.[/note]"),
+    (3, "hv", "High Hopes", 0, 5, bag(6),
+     "An HV core runs §64 recipes at once§r. At this voltage most LV recipes are over before you have closed the menu.\n\n"
+     "The machine makes room before it makes speed: it runs as many recipes together as two amps allow, and only then overclocks "
+     "them. That way you waste no EU."),
+    (4, "ev", "Extremely Useful", 0, 5, bag(7),
+     "Titanium, oil and a cleanroom. An EV core runs §65 recipes at once§r and does all of them in the same block you crafted back "
+     "in LV.\n\nWithout magic, that is. With it you are up to four times ahead of that."),
+    (5, "iv", "Insanely Convenient", 0, 5, bag(8),
+     "§66 recipes at once§r. GTNH gives you other multiblocks by now, and they are good. An IV core in a machine you already have "
+     "is still the quickest way to a new line that works today."),
+    (6, "luv", "All You Need Is LuV", 0, 5, bag(41),
+     "§67 recipes at once§r. Fusion on the horizon, and your little violet box still keeps up.\n\n"
+     "Voltage Cores go on up to §6UMV§r, each one for one more recipe at a time. There are no more quests for them. By then you "
+     "won't need us to tell you."),
+]
+before = "machines.solo"
+for i, (t, tier, title, _, _, prize, text) in enumerate(CORES):
+    key = f"core_{tier}"
+    m(key, title, 48 * i, 576, text, it("voltage_core", t), [have(it("voltage_core", t))],
+      [before, TIER[tier][0]] if i else ["machines.solo", TIER[tier][0]],
+      [{"type": "item", "items": [prize]}, coins("CoinTechnicianI", 5 + 5 * i)], main=i == 0, tier=tier)
+    before = "machines." + key
+
+m("solo_clean", "Spotless", 240, 576,
+  "Some recipes are fussy. They want a room with no dust in it, or no gravity.\n\n"
+  "Arcane machines follow the same rules as GregTech's. Put one inside a working §6cleanroom§r and it does cleanroom recipes. Take "
+  "it to a §6space station§r and it does low gravity recipes. If a recipe needs either, the menu says so, and nothing is lost.\n\n"
+  "[note]Tags reach through cleanroom walls, so you need fewer holes in them.[/note]",
+  solo(14), CHECK, ["machines.solo_engraver", "machines.core_mv"], SOLO, tier="hv")
+
+m("solo_freezer", "Cold Snap", 288, 576,
+  "GregTech's Vacuum Freezer is a room. This is the same cold in a jar.\n\n"
+  "The §6Arcane Void Freezer§r cools hot ingots and turns gases to liquid. Its recipe takes a real Vacuum Freezer controller, "
+  "because the cold has to come from somewhere.\n\n[note]Most of its recipes want MV or more. Give it a Voltage Core.[/note]",
+  solo(35), [have(solo(35))], ["machines.core_mv", "gtnh:160"], SOLO, tier="hv")
+
+m("solo_implosion", "Quiet Explosions", 336, 576,
+  "Industrial diamonds are made by putting dust next to dynamite. The neighbours have complained.\n\n"
+  "The §6Arcane Void Compressor§r runs the Implosion Compressor's recipes inside a very small nothing. It still wants the "
+  "explosives. You just won't hear them.\n\nIts recipe takes GregTech's own controller.",
+  solo(36), [have(solo(36))], ["machines.core_mv", "gtnh:160"], SOLO, tier="hv")
+
+m("solo_all", "Gotta Craft 'Em All", 384, 576,
+  "Thirty-seven machines. One block each, and not one of them ever has to be built again.\n\n"
+  "This quest wants to see §6ten§r of the ones a factory leans on the most. Bring them all at the same time. You can put them back "
+  "where they were straight after.",
+  solo(12), [have(*[solo(n) for n in (0, 2, 3, 4, 9, 12, 13, 20, 27, 28)])],
+  ["machines.solo_" + k for k in ("bender", "lathe", "wiremill", "cutter", "reactor", "assembler", "circuit", "macerator1", "electrolyzer",
+                                  "centrifuge")],
+  [{"type": "choice", "items": [ingot(11305, 64), ingot(11019, 32), bag(5, 3)]}, coins("CoinTechnicianI", 15)], main=True, tier="mv")
+
 LINES["lines"].append({
     "key": "valiermachines",
     "name": "Valier Machines",
-    "desc": "Valier's own multiblocks: the Arcane Boiler, eight steam machines, and the magic that drives them.",
+    "desc": "Valier's own multiblocks: the Arcane Boiler, eight steam machines, 37 machines in one block, and the magic that drives them.",
     "icon": it("arcane_boiler"),
     "visibility": "UNLOCKED",
     "after": "Valier Logistics",

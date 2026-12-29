@@ -279,6 +279,8 @@ def known_names(problems):
         names[n] = None
     for n in re.findall(r'\bgrid\([^;]*?"([a-z_]+)"\s*\)', text):
         names[n] = None
+    if "BlockSoloMachine.name(" in text:  # 2.20.0: arcane_machine, arcane_machine_2, ... sixteen machines each
+        names["arcane_machine*"] = None
     return names
 
 

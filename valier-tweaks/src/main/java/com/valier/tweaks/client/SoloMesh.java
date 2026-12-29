@@ -1,0 +1,911 @@
+package com.valier.tweaks.client;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.util.IIcon;
+
+import com.valier.tweaks.machine.BlockSoloMachine;
+import com.valier.tweaks.machine.SoloKind;
+
+/**
+ * 2.20.0: the single block machines' models, from the user's drawings, in sixteenths of a block with their front to the
+ * north. A model is a list of quads, made once: its body goes into the chunk's mesh ({@link RenderSoloMachine.InChunk}),
+ * so a standing machine costs nothing a frame; what moves, and what is hot while it works, are display lists.
+ */
+final class SoloMesh {
+
+    static final int BODY = 0, MOVER = 1, MOVER2 = 2, HOT = 3, PARTS = 4;
+    private static final int X = 0, Y = 1, Z = 2, LIT = 0xFFFFFF;
+    private static final int VIOLET = 0xB45CFF, ORANGE = 0xFF9A28, BLUE = 0x3A98FF, CYAN = 0x60E0FF, GREEN = 0x78E838;
+
+    static final class Quad {
+
+        final float[] p = new float[12], t = new float[8];
+        float nx, ny, nz;
+        int colour;
+        boolean glow;
+    }
+
+    private static SoloMesh[] made;
+    private static IIcon[] from;
+
+    @SuppressWarnings("unchecked")
+    final List<Quad>[] parts = new List[PARTS];
+    final SoloKind kind;
+    private int part, colour = LIT;
+    private boolean glow;
+    // A turn of what comes next, about an axis through a point
+    private int axis = -1;
+    private double px, py, pz, cos, sin;
+
+    static synchronized SoloMesh of(SoloKind k) {
+        if (made == null || from != BlockSoloMachine.skin) { // new textures: every place on them may have moved
+            made = new SoloMesh[SoloKind.ALL.length];
+            from = BlockSoloMachine.skin;
+        }
+        SoloMesh m = made[k.ordinal()];
+        return m != null ? m : (made[k.ordinal()] = new SoloMesh(k));
+    }
+
+    private SoloMesh(SoloKind k) {
+        kind = k;
+        for (int i = 0; i < PARTS; i++) parts[i] = new ArrayList<>();
+        build();
+    }
+
+    // ---- brushes --------------------------------------------------------------------------------------------------------
+
+    private void in(int p) {
+        part = p;
+    }
+
+    private void lit(int c) {
+        glow = true;
+        colour = c;
+    }
+
+    private void solid() {
+        glow = false;
+        colour = LIT;
+    }
+
+    private void turn(int a, double x, double y, double z, double degrees) {
+        axis = a;
+        px = x;
+        py = y;
+        pz = z;
+        cos = Math.cos(Math.toRadians(degrees));
+        sin = Math.sin(Math.toRadians(degrees));
+    }
+
+    private void still() {
+        axis = -1;
+    }
+
+    private static IIcon icon(String name) {
+        for (int i = 0; i < BlockSoloMachine.SKIN.length; i++) if (BlockSoloMachine.SKIN[i].equals(name)) return BlockSoloMachine.skin[i];
+        throw new IllegalArgumentException(name);
+    }
+
+    private IIcon glyph() {
+        return BlockSoloMachine.glyph[kind.ordinal()];
+    }
+
+    /** One quad: its corners {x, y, z, u, v}, u and v in sixteenths of the texture. */
+    private void quad(IIcon i, double... c) {
+        Quad q = new Quad();
+        for (int n = 0; n < 4; n++) {
+            double x = c[n * 5], y = c[n * 5 + 1], z = c[n * 5 + 2];
+            if (axis >= 0) {
+                double a = x - px, b = y - py, d = z - pz;
+                if (axis == X) {
+                    y = py + b * cos - d * sin;
+                    z = pz + b * sin + d * cos;
+                } else if (axis == Y) {
+                    x = px + a * cos + d * sin;
+                    z = pz - a * sin + d * cos;
+                } else {
+                    x = px + a * cos - b * sin;
+                    y = py + a * sin + b * cos;
+                }
+            }
+            q.p[n * 3] = (float) (x / 16);
+            q.p[n * 3 + 1] = (float) (y / 16);
+            q.p[n * 3 + 2] = (float) (z / 16);
+            q.t[n * 2] = i.getInterpolatedU(Math.max(0.02, Math.min(15.98, c[n * 5 + 3])));
+            q.t[n * 2 + 1] = i.getInterpolatedV(Math.max(0.02, Math.min(15.98, c[n * 5 + 4])));
+        }
+        // Its normal: across its diagonals
+        double ax = q.p[6] - q.p[0], ay = q.p[7] - q.p[1], az = q.p[8] - q.p[2], bx = q.p[9] - q.p[3], by = q.p[10] - q.p[4], bz = q.p[11] - q.p[5];
+        double nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx, l = Math.sqrt(nx * nx + ny * ny + nz * nz);
+        if (l < 1e-9) return;
+        q.nx = (float) (nx / l);
+        q.ny = (float) (ny / l);
+        q.nz = (float) (nz / l);
+        q.colour = colour;
+        q.glow = glow;
+        parts[part].add(q);
+    }
+
+    /** A box. Stone and light run on over its sides by where they are; metal shows its whole texture on each. */
+    private void box(String skin, double x0, double y0, double z0, double x1, double y1, double z1) {
+        IIcon i = icon(skin);
+        boolean fit = !skin.startsWith("hull") && !skin.equals("glow");
+        double a0 = fit ? 0 : 16 - x1, a1 = fit ? 16 : 16 - x0, b0 = fit ? 0 : x0, b1 = fit ? 16 : x1, t0 = fit ? 0 : 16 - y1, t1 = fit ? 16 : 16 - y0,
+            c0 = fit ? 0 : z0, c1 = fit ? 16 : z1, d0 = fit ? 0 : 16 - z1, d1 = fit ? 16 : 16 - z0;
+        quad(i, x1, y1, z0, a0, t0, x1, y0, z0, a0, t1, x0, y0, z0, a1, t1, x0, y1, z0, a1, t0); // north
+        quad(i, x0, y1, z1, b0, t0, x0, y0, z1, b0, t1, x1, y0, z1, b1, t1, x1, y1, z1, b1, t0); // south
+        quad(i, x0, y1, z0, c0, t0, x0, y0, z0, c0, t1, x0, y0, z1, c1, t1, x0, y1, z1, c1, t0); // west
+        quad(i, x1, y1, z1, d0, t0, x1, y0, z1, d0, t1, x1, y0, z0, d1, t1, x1, y1, z0, d1, t0); // east
+        quad(i, x0, y1, z0, b0, c0, x0, y1, z1, b0, c1, x1, y1, z1, b1, c1, x1, y1, z0, b1, c0); // top
+        quad(i, x0, y0, z1, b0, c1, x0, y0, z0, b0, c0, x1, y0, z0, b1, c0, x1, y0, z1, b1, c1); // bottom
+    }
+
+    /** The same on both sides of the middle. */
+    private void both(String skin, double x0, double y0, double z0, double x1, double y1, double z1) {
+        box(skin, x0, y0, z0, x1, y1, z1);
+        box(skin, 16 - x1, y0, z0, 16 - x0, y1, z1);
+    }
+
+    private static double[] at(int axis, double cx, double cy, double cz, double along, double r, double t) {
+        double c = r * Math.cos(t), s = r * Math.sin(t);
+        return axis == X ? new double[] { along, cy + c, cz + s } : axis == Y ? new double[] { cx + s, along, cz + c } : new double[] { cx + c, cy + s, along };
+    }
+
+    private void quad(IIcon i, double[] a, double au, double av, double[] b, double bu, double bv, double[] c, double cu, double cv, double[] d, double du, double dv) {
+        quad(i, a[0], a[1], a[2], au, av, b[0], b[1], b[2], bu, bv, c[0], c[1], c[2], cu, cv, d[0], d[1], d[2], du, dv);
+    }
+
+    /** A tube of n flat sides along an axis, its ends closed; r0 and r1 its corners' distance at each end. */
+    private void tube(String skin, int axis, double cx, double cy, double cz, double from, double to, double r0, double r1, int n) {
+        ring(skin, axis, cx, cy, cz, from, to, 0, 0, r0, r1, n);
+    }
+
+    /** A tube with a hole of radius h0 to h1. */
+    private void ring(String skin, int axis, double cx, double cy, double cz, double from, double to, double h0, double h1, double r0, double r1, int n) {
+        IIcon i = icon(skin);
+        double step = 2 * Math.PI / n;
+        for (int k = 0; k < n; k++) {
+            double t0 = step * (k - .5), t1 = step * (k + .5), u0 = 16.0 * k / n, u1 = 16.0 * (k + 1) / n;
+            double[] a = at(axis, cx, cy, cz, from, r0, t0), b = at(axis, cx, cy, cz, from, r0, t1), c = at(axis, cx, cy, cz, to, r1, t1), d = at(axis, cx, cy, cz, to, r1, t0);
+            quad(i, a, u0, 16, b, u1, 16, c, u1, 0, d, u0, 0);
+            double[] e = at(axis, cx, cy, cz, from, h0, t0), f = at(axis, cx, cy, cz, from, h0, t1), g = at(axis, cx, cy, cz, to, h1, t1), h = at(axis, cx, cy, cz, to, h1, t0);
+            if (h0 > 0) quad(i, h, u0, 0, g, u1, 0, f, u1, 16, e, u0, 16);
+            end(i, d, c, g, h, t0, t1, r1, h1);
+            end(i, b, a, e, f, t1, t0, r0, h0);
+        }
+    }
+
+    private void end(IIcon i, double[] a, double[] b, double[] c, double[] d, double t0, double t1, double r, double h) {
+        double k = 7.8, q = r <= 0 ? 0 : k * h / r;
+        quad(i, a, 8 + k * Math.cos(t0), 8 + k * Math.sin(t0), b, 8 + k * Math.cos(t1), 8 + k * Math.sin(t1), c, 8 + q * Math.cos(t1), 8 + q * Math.sin(t1), d,
+            8 + q * Math.cos(t0), 8 + q * Math.sin(t0));
+    }
+
+    /** A crystal: two points on a square belt. */
+    private void crystal(double x, double y0, double y1, double z, double r) {
+        IIcon i = icon("glow");
+        int was = colour;
+        double m = y0 + (y1 - y0) * .4;
+        for (int k = 0; k < 4; k++) {
+            double a = Math.PI / 2 * k, b = a + Math.PI / 2;
+            colour = k % 2 == 0 ? was : dim(was, .78);
+            double[] p = { x + r * Math.sin(a), m, z + r * Math.cos(a) }, q = { x + r * Math.sin(b), m, z + r * Math.cos(b) }, top = { x, y1, z }, low = { x, y0, z };
+            quad(i, p, 2, 12, q, 12, 12, top, 7, 1, top, 7, 1);
+            colour = dim(colour, .7);
+            quad(i, q, 12, 2, p, 2, 2, low, 7, 14, low, 7, 14);
+        }
+        colour = was;
+    }
+
+    private static int dim(int c, double k) {
+        return (int) ((c >> 16 & 255) * k) << 16 | (int) ((c >> 8 & 255) * k) << 8 | (int) ((c & 255) * k);
+    }
+
+    /** A picture facing the front, x from x0 (left as you look at it is higher x). */
+    private void front(IIcon i, double x0, double y0, double x1, double y1, double z) {
+        quad(i, x1, y1, z, 0, 0, x1, y0, z, 0, 16, x0, y0, z, 16, 16, x0, y1, z, 16, 0);
+    }
+
+    /** On both its sides, that far in from the block's. */
+    private void sides(IIcon i, double z0, double y0, double z1, double y1, double in) {
+        quad(i, in, y1, z0, 0, 0, in, y0, z0, 0, 16, in, y0, z1, 16, 16, in, y1, z1, 16, 0);
+        quad(i, 16 - in, y1, z1, 0, 0, 16 - in, y0, z1, 0, 16, 16 - in, y0, z0, 16, 16, 16 - in, y1, z0, 16, 0);
+    }
+
+    private void gear(String skin, int axis, double cx, double cy, double cz, double from, double to, double r, int teeth, double tooth) {
+        tube(skin, axis, cx, cy, cz, from, to, r, r, Math.max(8, teeth));
+        double w = r * .3;
+        for (int k = 0; k < teeth; k++) {
+            turn(axis, cx, cy, cz, 360.0 / teeth * k);
+            if (axis == X) box(skin, from, cy + r * .8, cz - w, to, cy + r + tooth, cz + w);
+            else if (axis == Y) box(skin, cx - w, from, cz + r * .8, cx + w, to, cz + r + tooth);
+            else box(skin, cx - w, cy + r * .8, from, cx + w, cy + r + tooth, to);
+        }
+        still();
+    }
+
+    private void flask(double x, double z, double r, double h, int c) {
+        lit(c);
+        tube("glow", Y, x, 0, z, 5.4, 5.4 + h * .55, r, r * .95, 8);
+        solid();
+        tube("steel", Y, x, 0, z, 5.4 + h * .55, 5.4 + h * .75, r * .95, r * .4, 8);
+        tube("gold", Y, x, 0, z, 5.4 + h * .75, 5.4 + h, r * .5, r * .5, 8);
+        tube("gold", Y, x, 0, z, 5, 5.4, r * 1.1, r * 1.1, 8);
+    }
+
+    private void bubbles(int p, int c, double x0, double y, double x1, double z0, double z1) {
+        in(p);
+        lit(c);
+        for (int k = 0; k < 6; k++) {
+            double x = x0 + (x1 - x0) * ((k * .37 + .1) % 1), z = z0 + (z1 - z0) * ((k * .61 + .2) % 1), r = .25 + .12 * (k % 3), h = y + (k * .43 % 1) * 1.6;
+            box("glow", x - r, h - r, z - r, x + r, h + r, z + r);
+        }
+        in(BODY);
+        solid();
+    }
+
+    // ---- frames ---------------------------------------------------------------------------------------------------------
+
+    private void corners(double size, boolean top) {
+        double s = size, h = 15.2;
+        for (int k = 0; k < (top ? 2 : 1); k++) {
+            double y0 = k == 0 ? 0 : h - s, y1 = k == 0 ? s : h;
+            both("stud", 0, y0, 0, s, y1, s);
+            both("stud", 0, y0, 16 - s, s, y1, 16);
+        }
+    }
+
+    /** Its sign: what it is, on a brass plate at the bottom of the front, between two vents. */
+    private void sign(int vents) {
+        solid();
+        box("gold", 5, .5, .2, 11, 5.3, 1);
+        lit(LIT);
+        front(glyph(), 5.7, 1, 10.3, 4.8, .15);
+        colour = vents;
+        front(icon("vent"), 3.35, 1.3, 4.85, 4.3, .72);
+        front(icon("vent"), 11.15, 1.3, 12.65, 4.3, .72);
+        solid();
+    }
+
+    /** What every one has. open: seen into from the sides too, with rune posts; else a cabinet with a porthole on each side. */
+    private void frame(boolean open) {
+        box("hull", .8, .6, .8, 15.2, 5, 15.2);
+        box("hull", .8, 12.6, .8, 15.2, 14.7, 15.2);
+        box("hull", .8, 5, 12, 15.2, 12.6, 15.2);
+        box("hull_dark", 3, 5, 11.8, 13, 12.6, 12);
+        corners(3.3, true);
+        sign(LIT);
+        both("gold", 6.8, 12.4, .4, 8, 14.95, 2.6); // the middle of the front's lintel
+        if (open) {
+            both("hull", .8, 5, .8, 3, 12.6, 3);
+            both("gold", .3, 4.2, .3, 3.2, 5.7, 3.2);
+            both("gold", .3, 4.2, 12.8, 3.2, 5.7, 15.7);
+            lit(LIT);
+            for (int s = 0; s < 2; s++) front(icon("rune"), s == 0 ? 1.2 : 13.4, 5.8, s == 0 ? 2.6 : 14.8, 11.8, .75);
+            sides(icon("rune"), 1.2, 5.8, 2.6, 11.8, .75);
+            sides(icon("rune"), 13.1, 5.8, 14.5, 11.8, .75);
+            sides(icon("side"), 5, 1, 11, 4.4, .75);
+            solid();
+            tube("gold", Y, 8, 0, 8, 14.7, 15.7, 3, 2.7, 8);
+            lit(VIOLET);
+            tube("glow", Y, 8, 0, 8, 15.7, 15.95, 1.7, 1.4, 8);
+        } else {
+            both("hull", .8, 5, .8, 3, 12.6, 12);
+            both("gold", .4, 7.6, .4, 2, 9.6, 1.4);
+            for (int s = 0; s < 2; s++) {
+                ring("gold", X, 0, 8.4, 8, s == 0 ? 0 : 15.2, s == 0 ? .8 : 16, 2.2, 2.2, 3.5, 3.5, 8);
+                lit(LIT);
+                tube("swirl", X, 0, 8.4, 8, s == 0 ? .4 : 15.2, s == 0 ? .8 : 15.6, 2.2, 2.2, 8);
+                solid();
+            }
+            lit(LIT);
+            sides(icon("rune"), 3.7, 5.2, 4.7, 11.8, .75);
+            sides(icon("rune"), 11.3, 5.2, 12.3, 11.8, .75);
+            quad(glyph(), 3.4, 14.75, 3.4, 16, 16, 3.4, 14.75, 12.6, 16, 0, 12.6, 14.75, 12.6, 0, 0, 12.6, 14.75, 3.4, 0, 16);
+            solid();
+            // The window's frame, cut at the corners
+            both("steel", 3, 5, .6, 3.5, 12.6, 1);
+            box("steel", 3.5, 12.1, .6, 12.5, 12.6, 1);
+        }
+        // The back: its glyph again
+        solid();
+        box("gold", 4.6, 4.8, 15.2, 11.4, 11.6, 15.5);
+        lit(LIT);
+        quad(glyph(), 5.2, 11, 15.55, 0, 0, 5.2, 5.4, 15.55, 0, 16, 10.8, 5.4, 15.55, 16, 16, 10.8, 11, 15.55, 16, 0);
+        solid();
+    }
+
+    private void rollers(double y, double z0, double z1) {
+        for (double z = z0; z <= z1; z += 1.7) tube("steel", X, 0, y, z, 3.4, 12.6, .75, .75, 6);
+    }
+
+    // ---- the machines ---------------------------------------------------------------------------------------------------
+
+    private void build() {
+        switch (kind) {
+            case EXTRUDER:
+                box("hull", .8, .6, .8, 15.2, 5, 15.2);
+                box("hull", .8, 5, 12.4, 15.2, 13.4, 15.2);
+                both("hull", .8, 5, 9, 3, 11, 12.4);
+                corners(3.3, false);
+                both("stud", 0, 10.6, 12.7, 3.3, 13.9, 16);
+                both("gold", .3, 4.2, .3, 3.2, 5.6, 3.2);
+                sign(ORANGE);
+                lit(LIT);
+                sides(icon("side"), 5, 1, 11, 4.4, .75);
+                sides(icon("rune"), 13, 5, 14.4, 10.4, .75);
+                quad(glyph(), 5, 12, 15.25, 0, 0, 5, 6, 15.25, 0, 16, 11, 6, 15.25, 16, 16, 11, 12, 15.25, 16, 0);
+                lit(VIOLET);
+                tube("glow", Z, 8, 8.6, 0, 4.6, 12.4, 2.6, 2.6, 8);
+                solid();
+                both("gold", 4.6, 5, 5, 6, 6.6, 11.5);
+                tube("gold", Z, 8, 8.6, 0, 4, 5.4, 3.5, 3.5, 8);
+                tube("gold", Z, 8, 8.6, 0, 11, 12.4, 3.5, 3.5, 8);
+                tube("steel", Z, 8, 8.6, 0, 2.2, 4, 3.9, 3.9, 8);
+                box("hull_dark", 6.6, 7.2, 2.1, 9.4, 10, 2.3);
+                tube("gold", Y, 8, 0, 8.4, 11, 13, 1.6, 2, 4);
+                ring("gold", Y, 8, 0, 8.4, 13, 15.9, 1.6, 4, 2.4, 4.8, 4);
+                for (int k = 0; k < 5; k++) box("steel", 6 + k * .9 % 3, 13.6 + k % 2 * .5, 6.6 + k * 1.3 % 3, 7.4 + k * .9 % 3, 15 + k % 2 * .5, 8 + k * 1.3 % 3);
+                in(MOVER);
+                gear("gold", Z, 8, 8.6, 0, 7.6, 8.8, 3.1, 8, .3);
+                in(HOT);
+                lit(ORANGE);
+                box("glow", 7, 7.6, .05, 9, 9.6, 2.4);
+                break;
+            case REACTOR:
+                box("hull", .8, .6, .8, 15.2, 5, 15.2);
+                corners(3.3, false);
+                sign(VIOLET);
+                lit(LIT);
+                sides(icon("side"), 5, 1, 11, 4.4, .75);
+                quad(glyph(), 5, 5, 15.25, 0, 0, 5, .6, 15.25, 0, 16, 11, .6, 15.25, 16, 16, 11, 5, 15.25, 16, 0);
+                solid();
+                tube("steel", Y, 8, 0, 8, 5, 5.7, 5.9, 5.9, 8);
+                lit(0x8A30D8);
+                tube("glow", Y, 8, 0, 8, 5.7, 8.8, 5.1, 5.1, 8);
+                lit(0xD890FF);
+                tube("glow", Y, 8, 0, 8, 8.8, 9, 5.1, 5.1, 8);
+                solid();
+                for (int k = 0; k < 4; k++) {
+                    turn(Y, 8, 0, 8, 90 * k + 45);
+                    box("gold", 7.2, 5.4, 2.1, 8.8, 13, 3.1);
+                }
+                still();
+                tube("steel", Y, 8, 0, 8, 12, 13.6, 5.9, 4.8, 8);
+                tube("gold", Y, 8, 0, 8, 13.6, 15.4, 2.6, 2.6, 8);
+                lit(VIOLET);
+                tube("glow", Y, 8, 0, 8, 15.4, 15.9, 1.7, 1.4, 8);
+                for (int s = 0; s < 2; s++) tube("glow", Y, s == 0 ? 1.4 : 14.6, 0, 8, 5, 13.4, .9, .9, 6);
+                both("glow", 1.4, 13.2, 7.3, 5, 14.6, 8.7);
+                solid();
+                for (int s = 0; s < 2; s++) for (int e = 0; e < 3; e++)
+                    tube("gold", Y, s == 0 ? 1.4 : 14.6, 0, 8, 5 + 4 * e, 6 + 4 * e, 1.35, 1.35, 6);
+                bubbles(MOVER, 0xE4A8FF, 5, 9.4, 11, 4.6, 11);
+                break;
+            case BENDER:
+                frame(true);
+                for (int s = 0; s < 2; s++) tube("steel", Z, s == 0 ? 4.9 : 11.1, 5.6, 0, 3.4, 9.6, 1.7, 1.7, 8);
+                box("steel", 6.4, 5, 3.8, 9.6, 5.9, 9.2);
+                in(MOVER);
+                box("steel", 4.9, 10.4, 3.6, 11.1, 12.4, 9.4);
+                box("steel", 6.4, 9.4, 4, 9.6, 10.4, 9);
+                both("gold", 5.4, 10.8, 3.4, 6.4, 13.2, 9.6);
+                in(HOT);
+                lit(ORANGE);
+                for (int k = -2; k <= 2; k++) {
+                    turn(Z, 8 + k * 1.75, 6.9 + k * k * .42, 0, k * 22);
+                    box("glow", 7 + k * 1.75, 6.5 + k * k * .42, 4.2, 9 + k * 1.75, 7.3 + k * k * .42, 8.8);
+                }
+                break;
+            case LATHE:
+                frame(true);
+                tube("gold", X, 0, 8.8, 6.4, 10.8, 13, 1.9, 1.9, 8);
+                box("steel", 7.4, 5, 2.8, 10.4, 6.4, 5.4);
+                box("gold", 8.2, 6.4, 3.4, 9.6, 7.6, 5);
+                ring("gold", X, 0, 6.6, 6, 0, .7, 2, 2, 2.9, 2.9, 10);
+                box("gold", 0, 6.2, 3.4, .6, 7, 8.6);
+                box("gold", 0, 4, 5.6, .6, 9.2, 6.4);
+                in(MOVER);
+                tube("steel", X, 0, 8.8, 6.4, 3, 5, 2.9, 2.9, 10);
+                tube("steel", X, 0, 8.8, 6.4, 5, 6.2, 2, 2, 8);
+                box("gold", 4.8, 10, 5.8, 5.6, 11.8, 7);
+                box("gold", 4.8, 5.8, 5.8, 5.6, 7.6, 7);
+                tube("steel", X, 0, 8.8, 6.4, 6.2, 10.8, .9, .9, 6);
+                in(HOT);
+                lit(ORANGE);
+                for (int k = 0; k < 6; k++) box("glow", 8 + k * .5, 7.6 + k * .7 % 1.9, 3.2 + k * .8 % 2, 8.25 + k * .5, 7.9 + k * .7 % 1.9, 3.5 + k * .8 % 2);
+                break;
+            case WIREMILL:
+                frame(true);
+                both("gold", 3.2, 6, 5.6, 4.4, 12.4, 7.4);
+                tube("steel", Y, 8, 0, 3, 5, 5.5, 2.5, 2.5, 8);
+                tube("copper", Y, 8, 0, 3, 5.5, 7, 1.8, 1.8, 8);
+                tube("steel", Y, 8, 0, 3, 7, 7.5, 2.5, 2.5, 8);
+                in(MOVER);
+                tube("steel", Z, 5.6, 10, 0, 4.4, 9, 2.3, 2.3, 10);
+                box("gold", 5, 9.4, 4, 6.2, 10.6, 9.4);
+                in(MOVER2);
+                tube("steel", Z, 10.4, 10, 0, 4.4, 9, 2.3, 2.3, 10);
+                box("gold", 9.8, 9.4, 4, 11, 10.6, 9.4);
+                in(HOT);
+                lit(0xFFC040);
+                box("glow", 7.8, 9.6, 3.2, 8.2, 10, 9);
+                box("glow", 7.8, 7.4, 3, 8.2, 10, 3.4);
+                break;
+            case CUTTER:
+                frame(true);
+                box("hull", 4.4, 5, 2.4, 11.6, 5.7, 11);
+                both("steel", 4.2, 5, 2.2, 5, 6.4, 11);
+                colour = 0xE8E0F0;
+                box("steel", 5.4, 5.7, 2.6, 10.6, 6.9, 5.6);
+                solid();
+                in(MOVER);
+                lit(CYAN);
+                gear("glow", Z, 8, 9, 0, 6.8, 7.2, 2.7, 12, .7);
+                solid();
+                tube("gold", Z, 8, 9, 0, 6.3, 7.7, 1, 1, 8);
+                in(HOT);
+                lit(0xB8F4FF);
+                for (int k = 0; k < 7; k++) box("glow", 4.4 + k * 1.1, 7.2 + k * 1.7 % 3.6, 4.4 + k % 3 * .7, 4.8 + k * 1.1, 7.6 + k * 1.7 % 3.6, 4.8 + k % 3 * .7);
+                break;
+            case PRESS:
+                frame(true);
+                for (int s = 0; s < 4; s++) {
+                    double x = s % 2 == 0 ? 4.2 : 11.8, z = s < 2 ? 3.8 : 10;
+                    tube("steel", Y, x, 0, z, 5, 12.6, .7, .7, 6);
+                    tube("gold", Y, x, 0, z, 5, 6, 1.1, 1.1, 6);
+                    tube("gold", Y, x, 0, z, 11.4, 12.6, 1.1, 1.1, 6);
+                }
+                box("steel", 5.2, 5, 4, 10.8, 6.2, 9.8);
+                in(MOVER);
+                tube("steel", Y, 8, 0, 7, 11, 13.6, 1.2, 1.2, 8);
+                box("steel", 4.9, 9.8, 3.8, 11.1, 11.1, 10);
+                in(HOT);
+                lit(ORANGE);
+                box("glow", 6.2, 6.2, 5, 9.8, 7.4, 8.8);
+                break;
+            case THERMAL:
+                frame(true);
+                tube("steel", Y, 8, 0, 7, 5, 6, 2.4, 1.8, 8);
+                tube("steel", Y, 8, 0, 7, 11.6, 12.6, 1.4, 1.8, 8);
+                lit(0xFF6818);
+                box("glow", 3.2, 5, 11.4, 12.8, 5.6, 11.8);
+                solid();
+                in(MOVER);
+                tube("steel", Y, 8, 0, 7, 6, 11.6, .8, .8, 6);
+                lit(0xFF7418);
+                tube("glow", Y, 8, 0, 7, 8, 9.3, 4.2, 4.2, 12);
+                lit(0xFFC050);
+                for (int k = 0; k < 4; k++) {
+                    turn(Y, 8, 0, 7, 90 * k);
+                    box("glow", 7.6, 9.3, 7.8, 8.4, 9.6, 10.9);
+                }
+                still();
+                solid();
+                tube("gold", Y, 8, 0, 7, 9.3, 10, 1.4, 1.2, 8);
+                break;
+            case MAGNET:
+                frame(true);
+                for (int s = 0; s < 2; s++) {
+                    double x = s == 0 ? 5.4 : 10.6;
+                    tube("steel", Y, x, 0, 5.8, 5, 6.2, 2.4, 2.4, 8);
+                    tube("steel", Y, x, 0, 5.8, 11.2, 12.6, 2.4, 2.4, 8);
+                    lit(s == 0 ? 0x1C4C90 : 0x502088);
+                    tube("glow", Y, x, 0, 5.8, 6.2, 11.2, 1.5, 1.5, 8);
+                    solid();
+                }
+                box("gold", 7.6, 5, 2.8, 8.4, 12.6, 3.6);
+                for (int s = 0; s < 2; s++) {
+                    in(s == 0 ? MOVER : MOVER2);
+                    lit(s == 0 ? CYAN : 0xD48CFF);
+                    for (int k = 0; k < 3; k++) tube("glow", Y, s == 0 ? 5.4 : 10.6, 0, 5.8, 6.9 + 1.4 * k, 7.6 + 1.4 * k, 1.95, 1.95, 8);
+                }
+                break;
+            case POLARIZER:
+                frame(true);
+                lit(VIOLET);
+                ring("glow", Z, 8, 8.8, 0, 3.2, 4.4, 2.7, 2.7, 3.5, 3.5, 12);
+                solid();
+                box("gold", 7.2, 11.6, 2.9, 8.8, 12.8, 4.7);
+                box("gold", 7.2, 5, 2.9, 8.8, 6.2, 4.7);
+                both("gold", 3.2, 8, 2.9, 5.2, 9.6, 4.7);
+                in(MOVER);
+                lit(0xC890FF);
+                crystal(8, 6.8, 10.9, 4.6, 1.2);
+                break;
+            case ARC:
+                frame(true);
+                rollers(5.3, 2.6, 10.6);
+                both("gold", 3, 9, 4, 5, 12.6, 9);
+                in(MOVER);
+                lit(0xD078FF);
+                box("glow", 7.6, 6.4, 4.4, 8.4, 12.6, 8);
+                for (int k = 0; k < 5; k++) box("glow", 7.7, 6.6 + k * 1.2, 3.7, 8.3, 7.2 + k * 1.2, 4.4);
+                solid();
+                box("gold", 6.8, 11.4, 3.8, 9.2, 12.8, 8.6);
+                in(HOT);
+                lit(0xF0C8FF);
+                for (int k = 0; k < 8; k++) box("glow", 5 + k * .8, 6.2 + k * 1.3 % 2.4, 3 + k * 1.9 % 5, 5.3 + k * .8, 6.5 + k * 1.3 % 2.4, 3.3 + k * 1.9 % 5);
+                break;
+            case RECYCLER:
+                frame(false);
+                lit(0x2C6E14);
+                box("glow", 3.2, 5, 9.6, 12.8, 12.4, 11.8);
+                lit(0x9CF050);
+                ring("glow", Z, 8, 8.7, 0, 8.8, 9.6, 3, 3, 3.6, 3.6, 12);
+                in(MOVER);
+                lit(LIT);
+                front(glyph(), 5.4, 6.1, 10.6, 11.3, 6.6);
+                quad(glyph(), 5.4, 11.3, 6.7, 0, 0, 5.4, 6.1, 6.7, 0, 16, 10.6, 6.1, 6.7, 16, 16, 10.6, 11.3, 6.7, 16, 0);
+                break;
+            case ASSEMBLER:
+                frame(false);
+                box("gold", 5, 5, 3.4, 11, 5.6, 9.4);
+                tube("gold", Y, 8, 0, 6.4, 11.2, 12.6, 1.8, 2.4, 8);
+                in(MOVER);
+                gear("gold", Y, 8, 0, 6.4, 8.2, 9.3, 1.9, 8, .7);
+                in(HOT);
+                lit(0xD890FF);
+                ring("glow", Y, 8, 0, 6.4, 6.2, 6.5, 2.5, 2.5, 3.1, 3.1, 12);
+                box("glow", 7.8, 9.3, 6.2, 8.2, 11.2, 6.6);
+                break;
+            case CIRCUIT:
+                frame(false);
+                both("gold", 6, 5, 2.4, 7, 6, 9);
+                turn(X, 0, 6.4, 6, -12);
+                box("board", 3.7, 6, 2.2, 12.3, 6.6, 9.8);
+                still();
+                in(MOVER);
+                for (int k = 0; k < 3; k++) {
+                    box("gold", 4.6 + 2.7 * k, 9.8, 5.2, 6 + 2.7 * k, 11, 6.8);
+                    box("steel", 5 + 2.7 * k, 11, 5.6, 5.6 + 2.7 * k, 12.6, 6.4);
+                }
+                in(HOT);
+                lit(0xE0A0FF);
+                for (int k = 0; k < 3; k++) box("glow", 5.15 + 2.7 * k, 6.6, 5.8, 5.45 + 2.7 * k, 9.8, 6.2);
+                break;
+            case ENGRAVER:
+                frame(false);
+                box("steel", 4.6, 5, 2.6, 11.4, 5.8, 9.6);
+                lit(LIT);
+                quad(glyph(), 5.2, 5.85, 3.2, 0, 0, 5.2, 5.85, 9, 0, 16, 10.8, 5.85, 9, 16, 16, 10.8, 5.85, 3.2, 16, 0);
+                solid();
+                both("steel", 3.6, 5, 5.4, 4.4, 12.4, 6.6);
+                in(MOVER);
+                tube("gold", Y, 8, 0, 6, 10.8, 12.5, 1.9, 1.9, 8);
+                tube("steel", Y, 8, 0, 6, 9.4, 10.8, 1, 1.2, 8);
+                in(HOT);
+                lit(0xF4C0FF);
+                box("glow", 7.75, 5.9, 5.75, 8.25, 9.4, 6.25);
+                box("glow", 7.2, 5.9, 5.2, 8.8, 6.1, 6.8);
+                break;
+            case CANNER:
+                frame(false);
+                for (int s = 0; s < 2; s++) {
+                    double x = s == 0 ? 4.2 : 11.8;
+                    lit(VIOLET);
+                    tube("glow", Y, x, 0, 4, 6, 11.6, .7, .7, 6);
+                    solid();
+                    tube("gold", Y, x, 0, 4, 5, 6, 1, 1, 6);
+                    tube("gold", Y, x, 0, 4, 11.6, 12.6, 1, 1, 6);
+                }
+                box("steel", 5.6, 5, 3.6, 10.4, 5.5, 8.4);
+                lit(0xC060FF);
+                tube("glow", Y, 8, 0, 6, 5.5, 7.4, 1.9, 1.9, 8);
+                solid();
+                tube("steel", Y, 8, 0, 6, 7.4, 8.4, 1.9, .9, 8);
+                tube("gold", Y, 8, 0, 6, 8.4, 9.2, .9, .9, 8);
+                in(MOVER);
+                tube("steel", Y, 8, 0, 6, 10.8, 12.5, 2.4, 2.4, 8);
+                tube("gold", Y, 8, 0, 6, 10, 10.8, .8, .8, 6);
+                break;
+            case PACKAGER:
+            case UNPACKAGER:
+                frame(false);
+                rollers(5.4, 2.4, 10.4);
+                if (kind == SoloKind.PACKAGER) {
+                    box("parcel", 5.4, 6.2, 3.4, 10.6, 9.4, 8.8);
+                    for (int s = 0; s < 2; s++) {
+                        in(s == 0 ? MOVER : MOVER2);
+                        double x = s == 0 ? 3.4 : 11.2;
+                        box("steel", x, 8, 5.2, x + 1.4, 11.4, 7);
+                        box("gold", x - (s == 0 ? 0 : 1), 11.2, 5, x + (s == 0 ? 2.4 : 1.4), 12.4, 7.2);
+                    }
+                } else {
+                    box("parcel", 5, 6.2, 3.2, 11, 6.7, 9);
+                    both("parcel", 5, 6.7, 3.2, 5.5, 8.8, 9);
+                    box("parcel", 5.5, 6.7, 8.5, 10.5, 8.8, 9);
+                    box("parcel", 5.5, 6.7, 3.2, 10.5, 8.8, 3.7);
+                    turn(X, 0, 8.8, 9, 62);
+                    box("parcel", 5, 8.8, 3.6, 11, 9.2, 9);
+                    still();
+                    in(MOVER);
+                    lit(0xC890FF);
+                    crystal(8, 7.6, 11.4, 6, 1.1);
+                }
+                break;
+            case AUTOCLAVE:
+                frame(false);
+                box("steel", 4.6, 5, 3, 11.4, 5.7, 9.4);
+                lit(CYAN);
+                crystal(8, 5.4, 11.4, 6.2, 1.3);
+                crystal(6.3, 5.4, 9, 5.4, .8);
+                crystal(9.7, 5.4, 9.4, 5.6, .9);
+                crystal(8.8, 5.4, 8, 4.2, .7);
+                in(MOVER);
+                lit(0xA8F4FF);
+                ring("glow", Y, 8, 0, 6.2, 7, 7.25, 3, 3, 3.4, 3.4, 12);
+                in(MOVER2);
+                ring("glow", Y, 8, 0, 6.2, 10.4, 10.65, 2.6, 2.6, 3, 3, 12);
+                break;
+            case FURNACE:
+                frame(false);
+                box("hull", 3, 10.6, 1.2, 13, 12.6, 4);
+                both("gold", 3.4, 5, .5, 4.4, 10.8, 1.4);
+                box("gold", 4.4, 9.8, .5, 11.6, 10.8, 1.4);
+                for (int k = 0; k < 4; k++) box("steel", 5 + k * 1.75, 5, 1.8, 5.6 + k * 1.75, 6.4, 2.4);
+                box("steel", 4.4, 6, 1.7, 11.6, 6.5, 2.5);
+                lit(0x702008);
+                box("glow", 4.4, 5, 4, 11.6, 5.6, 11);
+                in(HOT);
+                lit(LIT);
+                front(icon("fire"), 3.6, 5.2, 12.4, 12.2, 4.6);
+                front(icon("fire"), 4.4, 5.2, 11.6, 10, 3);
+                break;
+            case MACERATOR:
+                frame(false);
+                box("steel", 4, 5, 4, 12, 5.6, 9);
+                in(MOVER);
+                gear("steel", Z, 5.9, 8.8, 0, 3.4, 8.6, 1.6, 8, .7);
+                box("gold", 5.4, 8.3, 3, 6.4, 9.3, 9);
+                in(MOVER2);
+                gear("steel", Z, 10.1, 8.8, 0, 3.4, 8.6, 1.6, 8, .7);
+                box("gold", 9.6, 8.3, 3, 10.6, 9.3, 9);
+                in(HOT);
+                lit(VIOLET);
+                for (int k = 0; k < 5; k++) box("glow", 6.4 + k * .7, 5.6 + k * .9 % 1.6, 4.2 + k * 1.1 % 3, 6.8 + k * .7, 6 + k * .9 % 1.6, 4.6 + k * 1.1 % 3);
+                break;
+            case COMPRESSOR:
+                frame(false);
+                in(MOVER);
+                tube("gold", Y, 8, 0, 6, 11.6, 13, 1.6, 1.6, 8);
+                box("steel", 5, 10, 3.2, 11, 11.6, 8.8);
+                in(MOVER2);
+                tube("gold", Y, 8, 0, 6, 4.8, 6, 1.6, 1.6, 8);
+                box("steel", 5, 6, 3.2, 11, 7.4, 8.8);
+                in(HOT);
+                lit(0xD898FF);
+                box("glow", 6.8, 7.6, 4.8, 9.2, 9.8, 7.2);
+                break;
+            case EXTRACTOR:
+                frame(false);
+                lit(0xA050F0);
+                box("glow", 3.6, 5.6, 3.6, 7, 10.6, 8.4);
+                solid();
+                box("gold", 3.4, 5, 3.4, 7.2, 5.6, 8.6);
+                box("gold", 3.4, 10.6, 3.4, 7.2, 11.4, 8.6);
+                box("steel", 7.2, 10.8, 5.4, 10.8, 11.4, 6.6);
+                tube("steel", Y, 10.2, 0, 6, 10, 11.4, .9, .9, 6);
+                lit(0x2070D0);
+                tube("glow", Y, 10.2, 0, 6, 5, 5.5, 2.4, 2.4, 8);
+                in(MOVER);
+                lit(0x58C8FF);
+                tube("glow", Y, 10.2, 0, 6, 6.8, 8, .9, 1.3, 6);
+                tube("glow", Y, 10.2, 0, 6, 8, 9.8, 1.3, .1, 6);
+                break;
+            case MIXER:
+                frame(false);
+                ring("steel", Y, 8, 0, 6.4, 5, 8, 3.6, 3.9, 4.3, 4.5, 10);
+                lit(0xA848F0);
+                tube("glow", Y, 8, 0, 6.4, 5.2, 7.3, 3.7, 3.7, 10);
+                in(MOVER);
+                solid();
+                tube("gold", Y, 8, 0, 6.4, 7, 12.5, .5, .5, 6);
+                box("steel", 5, 7.2, 6, 11, 8.6, 6.8);
+                box("steel", 7.6, 7.2, 3.4, 8.4, 8.6, 9.4);
+                break;
+            case ALLOY:
+                frame(false);
+                box("steel", 4.4, 5, 3, 11.6, 5.6, 9);
+                box("gold", 5.4, 5.6, 4, 10.6, 7, 8);
+                in(MOVER);
+                tube("steel", Y, 8, 0, 6.4, 9.6, 11.8, 1.5, 2.4, 8);
+                tube("gold", Y, 8, 0, 6.4, 11.4, 11.9, 2.6, 2.6, 8);
+                in(HOT);
+                lit(ORANGE);
+                box("glow", 7.6, 7, 5.6, 8.4, 9.6, 6.4);
+                box("glow", 5.8, 7, 4.4, 10.2, 7.2, 7.6);
+                break;
+            case BATH:
+                frame(false);
+                lit(0x2C88E8);
+                box("glow", 3.1, 5, 1.6, 12.9, 8, 11.7);
+                lit(0x98DCFF);
+                box("glow", 3.1, 8, 1.6, 12.9, 8.2, 11.7);
+                in(MOVER);
+                solid();
+                box("steel", 5.4, 7.6, 4, 10.6, 9.4, 8.6);
+                both("gold", 5.6, 9.4, 6, 6.2, 12.4, 6.6);
+                break;
+            case DISTILLERY:
+                frame(false);
+                flask(5.6, 5.4, 1.9, 5.4, 0xB850FF);
+                flask(10.4, 5.4, 1.5, 4.2, 0xE090FF);
+                box("gold", 5.1, 10.6, 4.9, 10.9, 11.6, 5.9);
+                box("gold", 9.9, 9.6, 4.9, 10.9, 10.6, 5.9);
+                bubbles(MOVER, 0xF0C0FF, 4.6, 6, 6.6, 3.4, 3.6);
+                break;
+            case ELECTROLYZER:
+                frame(false);
+                lit(0x2C50A0);
+                box("glow", 3.1, 5, 1.6, 12.9, 7, 11.7);
+                solid();
+                tube("copper", Y, 5.2, 0, 5.6, 6, 12.6, .9, .9, 6);
+                tube("steel", Y, 10.8, 0, 5.6, 6, 12.6, .9, .9, 6);
+                bubbles(MOVER, 0xB8D8FF, 4.4, 7.4, 11.6, 3, 9);
+                in(HOT);
+                lit(0xE0B0FF);
+                for (int k = 0; k < 6; k++) {
+                    turn(Z, 6.4 + k * .65, 9.2 + (k % 2) * 1, 0, k % 2 == 0 ? 50 : -50);
+                    box("glow", 5.8 + k * .65, 9 + (k % 2), 5.4, 7 + k * .65, 9.4 + (k % 2), 5.8);
+                }
+                break;
+            case CENTRIFUGE:
+                frame(false);
+                tube("steel", Y, 8, 0, 6.4, 5, 5.8, 3.2, 3, 10);
+                in(MOVER);
+                tube("steel", Y, 8, 0, 6.4, 6, 11, 2.7, 2.7, 10);
+                tube("gold", Y, 8, 0, 6.4, 6.3, 7.1, 3, 3, 10);
+                tube("gold", Y, 8, 0, 6.4, 9.9, 10.7, 3, 3, 10);
+                tube("gold", Y, 8, 0, 6.4, 11, 12.4, .8, .8, 6);
+                lit(VIOLET);
+                for (int k = 0; k < 4; k++) {
+                    turn(Y, 8, 0, 6.4, 90 * k);
+                    box("glow", 7.3, 7.4, 8.8, 8.7, 9.6, 9.2);
+                }
+                break;
+            case HEATER:
+            case COOLER: {
+                boolean hot = kind == SoloKind.HEATER;
+                frame(false);
+                if (hot) {
+                    lit(0x7A2408);
+                    box("glow", 3.1, 5, 1.8, 12.9, 6, 11.7);
+                    for (int p = 0; p < 2; p++) {
+                        in(p == 0 ? BODY : HOT);
+                        if (p == 0) solid();
+                        else lit(ORANGE);
+                        double g = p == 0 ? 0 : .06;
+                        for (int k = 0; k < 4; k++) {
+                            box(p == 0 ? "copper" : "glow", 4.2 - g, 6.6 + 1.4 * k - g, 4.4 - g, 11.8 + g, 7.3 + 1.4 * k + g, 5.2 + g);
+                            if (k < 3) box(p == 0 ? "copper" : "glow", (k % 2 == 0 ? 11 : 4.2) - g, 7.3 + 1.4 * k, 4.4 - g, (k % 2 == 0 ? 11.8 : 5) + g, 8 + 1.4 * k, 5.2 + g);
+                        }
+                    }
+                    break;
+                }
+                box("steel", 4.4, 5, 3, 11.6, 6, 9.4);
+                lit(CYAN);
+                box("glow", 5.2, 6, 3.8, 10.8, 6.8, 8.6);
+                crystal(4.2, 9.6, 13.4, 3.4, .7);
+                crystal(11.8, 9.6, 13.4, 3.4, .7);
+                in(MOVER);
+                lit(LIT);
+                front(glyph(), 6, 7.5, 10, 11.5, 6);
+                quad(glyph(), 6, 11.5, 6.1, 0, 0, 6, 7.5, 6.1, 0, 16, 10, 7.5, 6.1, 16, 16, 10, 11.5, 6.1, 16, 0);
+                break;
+            }
+            case HAMMER:
+                frame(false);
+                box("steel", 6.4, 5, 4.4, 9.6, 6, 8.2);
+                box("steel", 4.8, 6, 3.8, 11.2, 7.2, 8.8);
+                in(MOVER);
+                box("steel", 5.4, 9.4, 4.2, 10.6, 11.6, 8.4);
+                both("gold", 4.8, 9.2, 4, 5.8, 11.8, 8.6);
+                box("gold", 7.4, 11.6, 5.6, 8.6, 13, 7);
+                in(HOT);
+                lit(ORANGE);
+                box("glow", 6.6, 7.2, 5.2, 9.4, 7.8, 7.4);
+                break;
+            case PRINTER:
+                frame(false);
+                for (int k = 0; k < 4; k++) {
+                    double x = k % 2 == 0 ? 4.2 : 11.2, z = k < 2 ? 2.6 : 9.4;
+                    box("gold", x, 5, z, x + .6, 12.5, z + .6);
+                }
+                box("steel", 4.6, 5, 3, 11.4, 5.5, 9.6);
+                lit(0x9040E0);
+                box("glow", 6.4, 5.5, 4.6, 9.6, 7.2, 7.8);
+                in(MOVER);
+                solid();
+                box("gold", 7, 9.4, 5.2, 9, 11, 7.2);
+                box("steel", 7.7, 8.4, 5.9, 8.3, 9.4, 6.5);
+                in(BODY);
+                box("steel", 4.4, 11, 5.8, 11.6, 11.6, 6.6);
+                in(HOT);
+                lit(0xE8B0FF);
+                box("glow", 6.4, 7.2, 4.6, 9.6, 7.5, 7.8);
+                break;
+            case FERMENTER:
+                frame(false);
+                lit(0x3C8418);
+                box("glow", 3.1, 5, 1.6, 12.9, 7.2, 11.7);
+                lit(0x8CE048);
+                box("glow", 7.7, 7.2, 5.6, 8.3, 9.6, 6.2);
+                for (int s = -1; s <= 1; s += 2) {
+                    turn(Z, 8, 9.4, 0, s * 32);
+                    box("glow", s < 0 ? 5.2 : 8, 9.2, 5.1, s < 0 ? 8 : 10.8, 9.8, 6.7);
+                }
+                still();
+                bubbles(MOVER, 0xC8FF90, 3.8, 7.4, 12.2, 2.6, 10);
+                break;
+            case BREWER:
+                frame(false);
+                flask(5.4, 5.6, 1.9, 5.8, 0xB050FF);
+                flask(10.6, 5.6, 1.9, 5.8, 0x50C8F0);
+                lit(0x7A2408);
+                box("glow", 3.4, 5, 9.4, 12.6, 5.8, 11.6);
+                bubbles(MOVER, 0xF0C8FF, 4.4, 9.4, 11.6, 5, 6.2);
+                break;
+            case FREEZER:
+                frame(false);
+                lit(0x58C4F4);
+                crystal(8, 4.6, 11.2, 8.4, 2);
+                crystal(5.4, 4.6, 9, 8.6, 1.2);
+                crystal(10.8, 4.6, 9.6, 8.8, 1.3);
+                solid();
+                box("steel", 4.4, 5, 2.4, 11.6, 5.6, 10.6);
+                in(MOVER);
+                lit(LIT);
+                front(glyph(), 5.6, 6.4, 10.4, 11.2, 4.4);
+                quad(glyph(), 5.6, 11.2, 4.5, 0, 0, 5.6, 6.4, 4.5, 0, 16, 10.4, 6.4, 4.5, 16, 16, 10.4, 11.2, 4.5, 16, 0);
+                break;
+            case IMPLOSION:
+                frame(false);
+                both("gold", 3.2, 8, 5.2, 4.8, 9.6, 6.8);
+                box("gold", 7.2, 5, 5.2, 8.8, 6, 6.8);
+                box("gold", 7.2, 11.6, 5.2, 8.8, 12.6, 6.8);
+                in(MOVER);
+                lit(0x7020C8);
+                crystal(8, 6.9, 10.9, 6, 1.3);
+                in(MOVER2);
+                lit(0xD080FF);
+                ring("glow", Z, 8, 8.8, 0, 5.8, 6.2, 2.5, 2.5, 2.9, 2.9, 12);
+                break;
+            default:
+                frame(false);
+        }
+        still();
+    }
+
+    // ---- drawing --------------------------------------------------------------------------------------------------------
+
+    /** As Minecraft shades blocks' sides. */
+    static float shade(float nx, float ny, float nz) {
+        double s = ny > 0 ? .80 + .20 * ny : .80 + .32 * ny;
+        return (float) (s - .16 * Math.abs(nx) * (1 - Math.abs(ny)));
+    }
+
+    /**
+     * Puts a part's quads into the tessellator, turned to a facing (2 to 5) at x, y, z. which: 0 those lit by the world, 1
+     * those with their own light, 2 both, with their brightness set.
+     */
+    void draw(int p, int facing, double x, double y, double z, int which, int brightness) {
+        Tessellator t = Tessellator.instance;
+        for (Quad q : parts[p]) {
+            if (which < 2 && q.glow != (which == 1)) continue;
+            float nx = facing == 4 ? q.nz : facing == 5 ? -q.nz : facing == 3 ? -q.nx : q.nx, nz = facing == 4 ? -q.nx : facing == 5 ? q.nx : facing == 3 ? -q.nz : q.nz;
+            float s = q.glow ? 1 : shade(nx, q.ny, nz);
+            if (which == 2) t.setBrightness(q.glow ? 0xF000F0 : brightness);
+            t.setColorOpaque_F((q.colour >> 16 & 255) / 255F * s, (q.colour >> 8 & 255) / 255F * s, (q.colour & 255) / 255F * s);
+            t.setNormal(nx, q.ny, nz);
+            for (int n = 0; n < 4; n++) {
+                float a = q.p[n * 3] - .5F, b = q.p[n * 3 + 2] - .5F;
+                float vx = facing == 4 ? b : facing == 5 ? -b : facing == 3 ? -a : a, vz = facing == 4 ? -a : facing == 5 ? a : facing == 3 ? -b : b;
+                t.addVertexWithUV(x + .5 + vx, y + q.p[n * 3 + 1], z + .5 + vz, q.t[n * 2], q.t[n * 2 + 1]);
+            }
+        }
+    }
+}

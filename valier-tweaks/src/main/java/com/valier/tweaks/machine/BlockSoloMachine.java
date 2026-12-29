@@ -1,0 +1,125 @@
+package com.valier.tweaks.machine;
+
+import java.util.List;
+
+import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.IIcon;
+import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
+import net.minecraftforge.common.util.ForgeDirection;
+
+import com.valier.tweaks.ModBlocks;
+import com.valier.tweaks.ValierTweaks;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
+/** 2.20.0: the single block machines, sixteen of {@link SoloKind} to a block. */
+public class BlockSoloMachine extends BlockArcaneBoiler {
+
+    /** Its look ({@code client/RenderSoloMachine}); set there. */
+    public static int renderId;
+    /** Textures of the models, by name; client only. */
+    public static final String[] SKIN = { "hull", "hull_dark", "gold", "stud", "steel", "copper", "belt", "glow", "rune", "vent", "board", "parcel", "swirl", "side",
+        "fire" };
+    @SideOnly(Side.CLIENT)
+    public static IIcon[] skin, glyph;
+
+    public final int page;
+
+    public BlockSoloMachine(int page) {
+        super(name(page));
+        this.page = page;
+    }
+
+    public static String name(int page) {
+        return "arcane_machine" + (page == 0 ? "" : "_" + (page + 1));
+    }
+
+    public static SoloKind kind(IBlockAccess w, int x, int y, int z) {
+        net.minecraft.block.Block b = w.getBlock(x, y, z);
+        SoloKind k = b instanceof BlockSoloMachine ? SoloKind.at(((BlockSoloMachine) b).page, w.getBlockMetadata(x, y, z)) : null;
+        return k == null ? SoloKind.BENDER : k;
+    }
+
+    public static ItemStack item(SoloKind k, int n) {
+        return new ItemStack(ModBlocks.soloMachines[k.ordinal() / SoloKind.PAGE], n, k.ordinal() % SoloKind.PAGE);
+    }
+
+    @Override
+    public TileEntity createNewTileEntity(World w, int meta) {
+        return new TileSoloMachine();
+    }
+
+    @Override
+    public int getRenderType() {
+        return renderId;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void registerBlockIcons(IIconRegister r) {
+        if (page == 0) {
+            skin = new IIcon[SKIN.length];
+            for (int i = 0; i < SKIN.length; i++) skin[i] = r.registerIcon(ValierTweaks.MODID + ":solo/" + SKIN[i]);
+            glyph = new IIcon[SoloKind.ALL.length];
+            for (SoloKind k : SoloKind.ALL) glyph[k.ordinal()] = r.registerIcon(ValierTweaks.MODID + ":solo/glyph_" + k.id);
+        }
+        blockIcon = skin[0];
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIcon(int s, int meta) {
+        return blockIcon;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIcon(IBlockAccess w, int x, int y, int z, int s) {
+        return blockIcon;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public boolean shouldSideBeRendered(IBlockAccess w, int x, int y, int z, int s) {
+        return true;
+    }
+
+    /** Always the same, so starting and stopping lights nothing anew. */
+    @Override
+    public int getLightValue(IBlockAccess w, int x, int y, int z) {
+        return 8;
+    }
+
+    @Override
+    public int damageDropped(int meta) {
+        return meta;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void getSubBlocks(Item item, CreativeTabs tab, List list) {
+        for (int i = 0; i < SoloKind.PAGE; i++) if (SoloKind.at(page, i) != null) list.add(new ItemStack(item, 1, i));
+    }
+
+    /** Wrenches turn it. */
+    @Override
+    public boolean rotateBlock(World w, int x, int y, int z, ForgeDirection axis) {
+        TileMachine b = at(w, x, y, z);
+        if (b == null || w.isRemote) return false;
+        b.facing = axis.offsetY == 0 && axis != ForgeDirection.UNKNOWN && axis.ordinal() != b.facing ? axis.ordinal() : new int[] { 0, 0, 5, 4, 2, 3 }[b.facing];
+        b.saveSoon();
+        w.markBlockForUpdate(x, y, z);
+        return true;
+    }
+
+    @Override
+    public ForgeDirection[] getValidRotations(World w, int x, int y, int z) {
+        return new ForgeDirection[] { ForgeDirection.NORTH, ForgeDirection.SOUTH, ForgeDirection.WEST, ForgeDirection.EAST };
+    }
+}

@@ -56,6 +56,10 @@ public class CommonProxy {
     }
 
     /** 2.19.0: the steam machines'. */
+    public Object soloGui(com.valier.tweaks.machine.SoloMenu container) {
+        return null;
+    }
+
     public Object steamGui(com.valier.tweaks.machine.SteamMenu container) {
         return null;
     }

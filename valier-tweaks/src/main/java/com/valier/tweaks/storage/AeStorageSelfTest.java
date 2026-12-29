@@ -156,6 +156,7 @@ public final class AeStorageSelfTest { // public: Forge calls its tick handler f
             boiler();
             steamMachine();
             pipedMachine();
+            soloMachines();
         } catch (Throwable e) {
             ValierTweaks.LOG.error("[ValierTweaks SelfTest] aestorage threw", e);
             SelfTest.check(false, "the ME networks were built without an exception (" + e + ")");
@@ -193,6 +194,7 @@ public final class AeStorageSelfTest { // public: Forge calls its tick handler f
                 gp.connect(ForgeDirection.EAST);
                 SelfTest.check(gp.isConnectedAtSide(ForgeDirection.EAST), "a GregTech fluid pipe connects to a finished steam machine");
             }
+            if (saw != null && ticks < END) soloFeed();
             if (ticks == 10) fillGregtech();
             else if (ticks == LOOK) for (Rig r : rigs) look(r);
             else if (ticks == AGAIN) {
@@ -469,6 +471,104 @@ public final class AeStorageSelfTest { // public: Forge calls its tick handler f
         return p;
     }
 
+    /** Two Arcane Cutting Machines (2.20.0, one block): one on ME buses alone, one on hoppers, pipes and a GregTech cable. */
+    com.valier.tweaks.machine.TileSoloMachine sawAe, saw;
+    TileBarrel sawLogs, sawPlanks, logs, planks;
+    TileFluidBarrel sawWater;
+    TilePipe logPipe, plankPipe;
+    IGregTechTileEntity sawPipe, sawCable;
+    net.minecraft.inventory.IInventory sawIn, sawOut;
+
+    private com.valier.tweaks.machine.TileSoloMachine cutter(int x, int z) {
+        com.valier.tweaks.machine.MachineShots.solo(world, x, y, z, com.valier.tweaks.machine.SoloKind.CUTTER, 2);
+        placed.add(new int[] { x, y, z });
+        com.valier.tweaks.machine.TileSoloMachine m = (com.valier.tweaks.machine.TileSoloMachine) world.getTileEntity(x, y, z);
+        return m;
+    }
+
+    void soloMachines() {
+        int x = bx + 40, z = bz + 38;
+        sawAe = cutter(x, z);
+        cable(x + 1, z, ForgeDirection.WEST, bus(ITEM, 2));
+        cable(x + 2, z, ForgeDirection.EAST, bus(ITEM, 0));
+        power(x + 1, z);
+        want(x + 1, z, ForgeDirection.WEST, appeng.util.item.AEItemStack.create(new ItemStack(Blocks.log)));
+        sawLogs = barrel(x + 3, z);
+        sawLogs.store()
+            .insert(new ItemStack(Blocks.log), 400, false);
+        cable(x - 1, z, ForgeDirection.EAST, bus(ITEM, 1));
+        cable(x - 2, z, ForgeDirection.WEST, bus(ITEM, 0));
+        power(x - 1, z);
+        sawPlanks = barrel(x - 3, z);
+        cable(x, z + 1, ForgeDirection.NORTH, bus(FLUID, 2));
+        cable(x, z + 2, ForgeDirection.SOUTH, bus(FLUID, 0));
+        power(x, z + 1);
+        want(x, z + 1, ForgeDirection.NORTH, appeng.util.item.AEFluidStack.create(new FluidStack(FluidRegistry.WATER, 1)));
+        put(x, y, z + 3, ModBlocks.fluidBarrel, 3);
+        sawWater = (TileFluidBarrel) world.getTileEntity(x, y, z + 3);
+        sawWater.owner = OWNER;
+        sawWater.fill(ForgeDirection.UP, new FluidStack(FluidRegistry.WATER, 100_000), true);
+
+        z = bz + 48;
+        logs = barrel(x + 2, z);
+        logs.store()
+            .insert(new ItemStack(Blocks.log), 400, false);
+        planks = barrel(x, z + 2);
+        saw = cutter(x, z);
+        put(x, y + 1, z, Blocks.hopper, 0);
+        put(x, y - 1, z, Blocks.hopper, 0);
+        sawIn = (net.minecraft.inventory.IInventory) world.getTileEntity(x, y + 1, z);
+        sawOut = (net.minecraft.inventory.IInventory) world.getTileEntity(x, y - 1, z);
+        sawIn.setInventorySlotContents(0, new ItemStack(Blocks.log, 5));
+        logPipe = itemPipe(x + 1, z);
+        plankPipe = itemPipe(x, z + 1);
+        sawPipe = machine(x - 1, z, gregtech.api.util.GTOreDictUnificator.get(gregtech.api.enums.OrePrefixes.pipeMedium, gregtech.api.enums.Materials.Bronze, 1));
+        sawCable = machine(x, z - 1, gregtech.api.util.GTOreDictUnificator.get(gregtech.api.enums.OrePrefixes.cableGt01, gregtech.api.enums.Materials.Tin, 1));
+    }
+
+    private void want(int x, int z, ForgeDirection side, IAEStack<?> s) {
+        Object p = ((IPartHost) world.getTileEntity(x, y, z)).getPart(side);
+        ((appeng.tile.inventory.IIAEStackInventory) p).getAEInventoryByName(StorageName.CONFIG)
+            .putAEStackInSlot(0, s);
+    }
+
+    private void soloFeed() {
+        sawAe.injectEnergyUnits(ForgeDirection.UP, 32, 4);
+        if (ticks == 20) {
+            face(logPipe, ForgeDirection.WEST, FaceMode.INSERT);
+            face(logPipe, ForgeDirection.EAST, FaceMode.EXTRACT);
+            face(plankPipe, ForgeDirection.NORTH, FaceMode.EXTRACT);
+            face(plankPipe, ForgeDirection.SOUTH, FaceMode.INSERT);
+            gregtech.api.metatileentity.MetaPipeEntity w = (gregtech.api.metatileentity.MetaPipeEntity) sawPipe.getMetaTileEntity(),
+                c = (gregtech.api.metatileentity.MetaPipeEntity) sawCable.getMetaTileEntity();
+            w.connect(ForgeDirection.EAST);
+            c.connect(ForgeDirection.SOUTH);
+            c.mConnections |= ForgeDirection.NORTH.flag; // where a generator would be
+            SelfTest.check(w.isConnectedAtSide(ForgeDirection.EAST) && c.isConnectedAtSide(ForgeDirection.SOUTH), "a GregTech fluid pipe and a GregTech cable connect to a single block machine");
+        }
+        if (ticks <= 20) return;
+        ((IFluidHandler) sawPipe).fill(ForgeDirection.UNKNOWN, new FluidStack(FluidRegistry.WATER, 200), true);
+        sawCable.injectEnergyUnits(ForgeDirection.NORTH, 32, 1);
+    }
+
+    private static long count(TileBarrel b) {
+        return b.store()
+            .count();
+    }
+
+    private void solos() {
+        SelfTest.check(count(sawLogs) < 400 && sawWater.amount() < 100_000 && sawAe.finished > 0 && count(sawPlanks) > 0, "export buses feed an Arcane Cutting Machine logs and water, and an import bus takes its planks ("
+            + count(sawLogs) + " of 400 logs and " + sawWater.amount() + " mB left, " + sawAe.finished + " recipes, " + count(sawPlanks) + " taken)");
+        int in = 0, out = 0;
+        for (int i = 0; i < 5; i++) {
+            if (sawIn.getStackInSlot(i) != null) in += sawIn.getStackInSlot(i).stackSize;
+            if (sawOut.getStackInSlot(i) != null) out += sawOut.getStackInSlot(i).stackSize;
+        }
+        SelfTest.check(in == 0 && count(logs) < 400 && saw.finished > 0, "one runs on a hopper and a Valier item pipe (logs), a GregTech pipe (water) and a GregTech tin cable (EU): " + saw.finished + " recipes, " + in
+            + " of 5 left in the hopper, " + count(logs) + " of 400 in the barrel");
+        SelfTest.check(count(planks) + out > 0 && out > 0, "an item pipe and a hopper below it take its planks (" + count(planks) + " in the barrel, " + out + " in the hopper)");
+    }
+
     private void piped() {
         int in = 0, out = 0;
         for (int i = 0; i < 5; i++) {
@@ -532,6 +632,7 @@ public final class AeStorageSelfTest { // public: Forge calls its tick handler f
 
     void machines() {
         piped();
+        solos();
         SelfTest.check(wellTo.store()
             .count() == 8, "an import bus takes what an Ember Well made (" + wellTo.store()
                 .count() + " of 8)");
@@ -764,7 +865,7 @@ public final class AeStorageSelfTest { // public: Forge calls its tick handler f
         for (int[] p : placed) if (!world.isAirBlock(p[0], p[1], p[2])) world.setBlockToAir(p[0], p[1], p[2]);
         placed.clear();
         for (Object o : world.getEntitiesWithinAABB(net.minecraft.entity.item.EntityItem.class,
-            net.minecraft.util.AxisAlignedBB.getBoundingBox(bx - 2, y - 6, bz - 2, bx + 52, y + 6, bz + 46)))
+            net.minecraft.util.AxisAlignedBB.getBoundingBox(bx - 2, y - 6, bz - 2, bx + 52, y + 6, bz + 54)))
             ((net.minecraft.entity.Entity) o).setDead();
     }
 

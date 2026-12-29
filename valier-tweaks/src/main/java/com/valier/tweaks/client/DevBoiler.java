@@ -31,8 +31,10 @@ public final class DevBoiler {
 
     /** 2.19.0: {@code -PvalierDevClient=steam} shows the steam machines instead. */
     static final boolean STEAM = "steam".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
-    public static final boolean ENABLED = STEAM || "boiler".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
-    private static final String PREFIX = STEAM ? "valier-steam-" : "valier-boiler-", WORLD = "valier-devboiler";
+    /** 2.20.0: {@code -PvalierDevClient=solo}: the single block machines. */
+    static final boolean SOLO = "solo".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
+    public static final boolean ENABLED = STEAM || SOLO || "boiler".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
+    private static final String PREFIX = SOLO ? "valier-solo-" : STEAM ? "valier-steam-" : "valier-boiler-", WORLD = "valier-devboiler";
     static volatile boolean built;
     static volatile int y0, ask, done;
     static volatile long clock = 6000;
@@ -68,6 +70,10 @@ public final class DevBoiler {
                 return;
             }
             w.setWorldTime(clock);
+            if (SOLO) {
+                solo(w, p);
+                return;
+            }
             if (STEAM) {
                 steam(w, p);
                 return;
@@ -85,6 +91,44 @@ public final class DevBoiler {
             else if (a == 3) p.openGui(ValierTweaks.instance, ValierGui.MAGIC_SOURCE, w, -9, y0, -4);
             else if (a == 4) p.inventory.setInventorySlotContents(p.inventory.currentItem, new ItemStack(ModBlocks.machinePart, 64, 1));
             done = a;
+        }
+
+        /** Every single block at work, 4 to a row, 6 blocks between rows; the first row again on magic behind them. */
+        void solo(WorldServer w, EntityPlayerMP p) {
+            for (com.valier.tweaks.machine.SoloKind k : com.valier.tweaks.machine.SoloKind.ALL)
+                MachineShots.keepSolo(w, k.ordinal() % 4 * 2, y0 + 1, k.ordinal() / 4 * 6, 1, 0);
+            for (int i = 0; i < 4; i++) MachineShots.keepSolo(w, 12 + 2 * i, y0 + 1, 0, 3 + i, i);
+            int a = ask;
+            if (a == done) return;
+            if (a == 1) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, 18, y0 + 1, 0);
+            else if (a == 2) p.displayGUIChest((net.minecraft.inventory.IInventory) w.getTileEntity(12, y0, 10));
+            done = a;
+        }
+
+        void buildSolo(WorldServer w) {
+            for (int cx = -1; cx <= 2; cx++) for (int cz = -1; cz <= 5; cz++) w.theChunkProviderServer.loadChunk(cx, cz);
+            for (com.valier.tweaks.machine.SoloKind k : com.valier.tweaks.machine.SoloKind.ALL) {
+                int x = k.ordinal() % 4 * 2, z = k.ordinal() / 4 * 6;
+                for (int h = -1; h < 2; h++) {
+                    w.setBlock(x + h, y0, z, Blocks.stonebrick);
+                    w.setBlock(x + h, y0, z + 1, Blocks.stonebrick);
+                }
+                MachineShots.solo(w, x, y0 + 1, z, k, 2);
+            }
+            for (int i = 0; i < 4; i++) {
+                w.setBlock(12 + 2 * i, y0, 0, Blocks.stonebrick);
+                MachineShots.solo(w, 12 + 2 * i, y0 + 1, 0, com.valier.tweaks.machine.SoloKind.ALL[new int[] { 5, 12, 14, 6 }[i]], i == 1 ? 4 : i == 2 ? 5 : 2);
+            }
+            w.setBlock(12, y0, 10, Blocks.chest);
+            w.setBlock(13, y0, 10, Blocks.chest);
+            for (int c = 0, n = 0; c < 2; c++) {
+                net.minecraft.inventory.IInventory v = (net.minecraft.inventory.IInventory) w.getTileEntity(12 + c, y0, 10);
+                for (int i = 0; i < 27 && n < com.valier.tweaks.machine.SoloKind.ALL.length + 11; i++, n++) {
+                    int k = n - com.valier.tweaks.machine.SoloKind.ALL.length;
+                    v.setInventorySlotContents(i, k < 0 ? com.valier.tweaks.machine.BlockSoloMachine.item(com.valier.tweaks.machine.SoloKind.ALL[n], 1)
+                        : new ItemStack(ModBlocks.voltageCore, 1, 2 + k));
+                }
+            }
         }
 
         /** The steam machines: 5 long at work along z 0, on magic along z 16, then a 3 and a 7 long, idle and unfinished ones. */
@@ -112,6 +156,10 @@ public final class DevBoiler {
                 .func_147139_a(net.minecraft.world.EnumDifficulty.PEACEFUL);
             y0 = w.getHeightValue(0, 0);
             for (int x = -16; x < 40; x++) for (int z = -14; z < 36; z++) if ((x * 7 + z * 13 & 3) != 0) w.setBlock(x, y0 - 1, z, Blocks.stonebrick, (x * 3 + z * 5 & 7) == 0 ? 2 : 0, 2);
+            if (SOLO) {
+                buildSolo(w);
+                return;
+            }
             if (STEAM) {
                 for (int cx = 0; cx <= 5; cx++) for (int cz = -2; cz <= 4; cz++) w.theChunkProviderServer.loadChunk(cx, cz);
                 for (int x = 40; x < 70; x++) for (int z = -14; z < 44; z++) if ((x * 7 + z * 13 & 3) != 0) w.setBlock(x, y0 - 1, z, Blocks.stonebrick, 0, 2);
@@ -150,7 +198,7 @@ public final class DevBoiler {
         private int ticks, t = -1, shot;
 
         /** {x, eye height, z, yaw, pitch, time of day, what to ask of the server (0 nothing)}; one a picture. */
-        static final double[][] VIEW = STEAM ? steamViews() : new double[][] { { -4.9, 3.3, -2.7, -50, 9, 5000, 0 }, // front and side, day
+        static final double[][] VIEW = SOLO ? soloViews() : STEAM ? steamViews() : new double[][] { { -4.9, 3.3, -2.7, -50, 9, 5000, 0 }, // front and side, day
             { 9.1, 3.3, -2.7, -50, 9, 13000, 0 }, // overclocked, dusk
             { 19.4, 4.4, 7.2, 126, 18, 13000, 0 }, // its back and tanks
             { .5, 2.6, -4.4, 0, 2, 5000, 0 }, // the front
@@ -159,9 +207,31 @@ public final class DevBoiler {
             { 23.6, 4.6, -2.6, -48, 18, 5000, 4 }, // outlines of what is missing
             { 8.0, 3.2, -5.2, -40, 10, 14500, 1 }, // menus
             { 8.0, 3.2, -5.2, -40, 10, 14500, 11 }, { 22.5, 5.0, -5.0, -40, 24, 5000, 2 }, { -10.5, 1.9, -8.3, 0, 8, 5000, 3 } };
-        static final String[] NAME = STEAM ? steamNames() : new String[] { "1-running", "2-overclocked", "3-overclocked-back", "4-front", "5-sizes", "6-blocks", "7-outlines", "8-menu", "9-menu-tags",
+        static final String[] NAME = SOLO ? soloNames() : STEAM ? steamNames() : new String[] { "1-running", "2-overclocked", "3-overclocked-back", "4-front", "5-sizes", "6-blocks", "7-outlines", "8-menu", "9-menu-tags",
             "10-menu-build", "11-menu-well" };
         static final int EACH = 34;
+
+        static double[][] soloViews() {
+            double[][] v = new double[15][];
+            for (int i = 0; i < 10; i++) v[i] = new double[] { 1.9, 3.35, i * 6 - 3.6, -20, 18, 5000, 0 };
+            v[10] = new double[] { 14, 3.5, -4.2, -16, 18, 13500, 0 }; // tiers and overclocks, at dusk
+            v[11] = new double[] { 5.5, 3.6, 5.0, 160, 20, 5000, 0 }; // their backs
+            v[12] = new double[] { 16, 3.5, -4.2, 0, 18, 14500, 1 };
+            v[13] = new double[] { 16, 3.5, -4.2, 0, 18, 14500, 11 };
+            v[14] = new double[] { 12, 3.5, 7, 0, 18, 5000, 2 };
+            return v;
+        }
+
+        static String[] soloNames() {
+            String[] n = new String[15];
+            for (int i = 0; i < 10; i++) n[i] = "row" + i;
+            n[10] = "overclocked";
+            n[11] = "backs";
+            n[12] = "menu";
+            n[13] = "menu-tags";
+            n[14] = "items";
+            return n;
+        }
 
         static double[][] steamViews() {
             double[][] v = new double[17][];

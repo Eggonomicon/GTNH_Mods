@@ -32,7 +32,7 @@ public final class ValierRecipes {
         return new Object[] { name, n };
     }
 
-    /** "circuitBasic" and so on: GregTech's ore name for a circuit of tier 1 (LV) to 8 (UV). */
+    /** "circuitBasic" and so on: GregTech's ore name for a circuit of tier 1 (LV) to 12 (UMV). */
     public static String circuit(int tier) {
         return Gt.circuit(tier);
     }
@@ -70,7 +70,7 @@ public final class ValierRecipes {
     private static final class Gt {
 
         private static final Materials[] TIERS = { Materials.ULV, Materials.LV, Materials.MV, Materials.HV, Materials.EV,
-            Materials.IV, Materials.LuV, Materials.ZPM, Materials.UV };
+            Materials.IV, Materials.LuV, Materials.ZPM, Materials.UV, Materials.UHV, Materials.UEV, Materials.UIV, Materials.UMV };
 
         static String circuit(int tier) {
             return OrePrefixes.circuit.get(TIERS[Math.max(0, Math.min(TIERS.length - 1, tier))])

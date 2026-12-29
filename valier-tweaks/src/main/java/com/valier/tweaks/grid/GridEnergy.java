@@ -199,6 +199,7 @@ public final class GridEnergy {
                 long a = Math.min(amps, Math.max(0, m.getInputAmperage()));
                 return Math.min(cap, Math.min(room + v, a * v));
             }
+            if (te instanceof com.valier.tweaks.machine.TileSoloMachine) return (long) Math.min(cap, ((com.valier.tweaks.machine.TileSoloMachine) te).room());
             return cap; // a cable: it says only by taking
         }
 
@@ -214,7 +215,8 @@ public final class GridEnergy {
                 gregtech.api.interfaces.tileentity.IBasicEnergyContainer m = (gregtech.api.interfaces.tileentity.IBasicEnergyContainer) te;
                 v = Math.min(m.getInputVoltage(), maxVolts); // never over what it takes: nothing explodes
                 amps = Math.min(amps, Math.max(0, m.getInputAmperage()));
-            } else v = fixedVolts > 0 ? Math.min(fixedVolts, maxVolts) : maxVolts;
+            } else if (te instanceof com.valier.tweaks.machine.TileSoloMachine) v = Math.min(((com.valier.tweaks.machine.TileSoloMachine) te).volts(), maxVolts);
+            else v = fixedVolts > 0 ? Math.min(fixedVolts, maxVolts) : maxVolts;
             if (v <= 0) return 0;
             long a = Math.min(amps, budget / v);
             if (a <= 0) return 0;

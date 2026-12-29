@@ -72,6 +72,7 @@ public final class MachineRecipes {
                 new ItemStack(shard, 1, OreDictionary.WILDCARD_VALUE), 'C', casing, 'H', hopper);
         }
         if (!gt) return;
+        SoloCrafting.register(); // 2.20.0
         if (Loader.isModLoaded("NotEnoughItems")) SteamRecipes.nei();
         ValierRecipes.assembler(part(BlockMachinePart.CASING, 1), 10, ValierRecipes.STEAM, new ItemStack(Blocks.brick_block, 2), ValierRecipes.ore(bronze, 3));
         ValierRecipes.assembler(part(BlockMachinePart.SHELL, 1), 20, 60, ValierRecipes.ore(steel, 4), ValierRecipes.ore(brass, 2));

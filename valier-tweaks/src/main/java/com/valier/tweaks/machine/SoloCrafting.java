@@ -1,0 +1,164 @@
+package com.valier.tweaks.machine;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
+import net.minecraftforge.oredict.OreDictionary;
+import net.minecraftforge.oredict.ShapedOreRecipe;
+
+import com.valier.tweaks.ModBlocks;
+import com.valier.tweaks.ValierRecipes;
+import com.valier.tweaks.ValierTweaks;
+
+import cpw.mods.fml.common.registry.GameRegistry;
+import gregtech.api.enums.ItemList;
+
+/**
+ * 2.20.0: how the single block machines and their voltage cores are made, about what GregTech's machine of the tier costs
+ * and a Runic Brass Core. Only used with GregTech there.
+ *
+ * <pre>
+ * Machine:       X T X   X and T: what it works with (motors, pistons, a saw blade...)
+ *                C H C   two basic circuits, an LV machine hull
+ *                B K B   brass plates, a Runic Brass Core
+ * Voltage Core:  C M C   circuits, motors and pistons of its tier
+ *                P H P   a machine hull of its tier
+ *                M K M
+ * </pre>
+ */
+final class SoloCrafting {
+
+    /** What couldn't be made (an item missing from GregTech); the self-test wants none. */
+    static final List<String> MISSING = new ArrayList<>();
+
+    private SoloCrafting() {}
+
+    private static final ItemList[] HULL = { null, ItemList.Hull_LV, ItemList.Hull_MV, ItemList.Hull_HV, ItemList.Hull_EV, ItemList.Hull_IV, ItemList.Hull_LuV,
+        ItemList.Hull_ZPM, ItemList.Hull_UV, ItemList.Hull_MAX, ItemList.Hull_UEV, ItemList.Hull_UIV, ItemList.Hull_UMV },
+        MOTOR = { null, ItemList.Electric_Motor_LV, ItemList.Electric_Motor_MV, ItemList.Electric_Motor_HV, ItemList.Electric_Motor_EV, ItemList.Electric_Motor_IV,
+            ItemList.Electric_Motor_LuV, ItemList.Electric_Motor_ZPM, ItemList.Electric_Motor_UV, ItemList.Electric_Motor_UHV, ItemList.Electric_Motor_UEV,
+            ItemList.Electric_Motor_UIV, ItemList.Electric_Motor_UMV },
+        PISTON = { null, ItemList.Electric_Piston_LV, ItemList.Electric_Piston_MV, ItemList.Electric_Piston_HV, ItemList.Electric_Piston_EV,
+            ItemList.Electric_Piston_IV, ItemList.Electric_Piston_LuV, ItemList.Electric_Piston_ZPM, ItemList.Electric_Piston_UV, ItemList.Electric_Piston_UHV,
+            ItemList.Electric_Piston_UEV, ItemList.Electric_Piston_UIV, ItemList.Electric_Piston_UMV };
+
+    /** {X, T} of a machine's recipe. */
+    private static Object[] works(SoloKind k) {
+        Object motor = ItemList.Electric_Motor_LV, piston = ItemList.Electric_Piston_LV, pump = ItemList.Electric_Pump_LV, conveyor = ItemList.Conveyor_Module_LV,
+            arm = ItemList.Robot_Arm_LV, emitter = ItemList.Emitter_LV, glass = "blockGlass", coil = "wireGt04Copper";
+        switch (k) {
+            case BENDER:
+                return new Object[] { piston, motor };
+            case EXTRUDER:
+                return new Object[] { piston, coil };
+            case LATHE:
+                return new Object[] { motor, "gemDiamond" };
+            case WIREMILL:
+                return new Object[] { motor, piston };
+            case CUTTER:
+                return new Object[] { motor, "toolHeadBuzzSawCobaltBrass" };
+            case PRESS:
+                return new Object[] { piston, piston };
+            case THERMAL:
+                return new Object[] { motor, coil };
+            case MAGNET:
+                return new Object[] { conveyor, "stickSteelMagnetic" };
+            case POLARIZER:
+                return new Object[] { "wireGt02Tin", "stickIronMagnetic" };
+            case REACTOR:
+                return new Object[] { motor, "rotorTin" };
+            case ARC:
+                return new Object[] { coil, pump };
+            case RECYCLER:
+                return new Object[] { piston, "dustGlowstone" };
+            case ASSEMBLER:
+                return new Object[] { arm, conveyor };
+            case CIRCUIT:
+                return new Object[] { arm, emitter };
+            case ENGRAVER:
+                return new Object[] { piston, emitter };
+            case CANNER:
+                return new Object[] { pump, glass };
+            case PACKAGER:
+                return new Object[] { arm, "chestWood" };
+            case AUTOCLAVE:
+                return new Object[] { glass, pump };
+            case UNPACKAGER:
+                return new Object[] { conveyor, arm };
+            case FURNACE:
+                return new Object[] { "wireGt02Copper", new ItemStack(Blocks.furnace) };
+            case MACERATOR:
+                return new Object[] { motor, ItemList.Component_Grinder_Diamond };
+            case COMPRESSOR:
+                return new Object[] { piston, "plateSteel" };
+            case EXTRACTOR:
+                return new Object[] { pump, piston };
+            case MIXER:
+                return new Object[] { "rotorTin", motor };
+            case ALLOY:
+                return new Object[] { coil, conveyor };
+            case BATH:
+                return new Object[] { conveyor, pump };
+            case DISTILLERY:
+                return new Object[] { new ItemStack(Items.blaze_rod), pump };
+            case ELECTROLYZER:
+                return new Object[] { "wireGt01Gold", glass };
+            case CENTRIFUGE:
+                return new Object[] { motor, motor };
+            case HEATER:
+                return new Object[] { coil, glass };
+            case COOLER:
+                return new Object[] { pump, "chestWood" };
+            case HAMMER:
+                return new Object[] { piston, new ItemStack(Blocks.anvil) };
+            case PRINTER:
+                return new Object[] { motor, conveyor };
+            case FERMENTER:
+                return new Object[] { pump, "treeSapling" };
+            case BREWER:
+                return new Object[] { pump, new ItemStack(Items.brewing_stand) };
+            case FREEZER: // GregTech's are multiblocks: their controller goes in, and two of their casings
+                return new Object[] { ItemList.Casing_FrostProof, ItemList.Machine_Multi_VacuumFreezer };
+            default:
+                return new Object[] { ItemList.Casing_SolidSteel, ItemList.Machine_Multi_ImplosionCompressor };
+        }
+    }
+
+    /** An item as recipes want it, or null when it isn't there. */
+    private static Object real(Object o) {
+        if (o instanceof ItemList) return ((ItemList) o).hasBeenSet() ? ((ItemList) o).get(1) : null;
+        if (o instanceof String) return OreDictionary.getOres((String) o)
+            .isEmpty() ? null : o;
+        return o;
+    }
+
+    private static void craft(ItemStack out, String a, String b, String c, Object... in) {
+        Object[] r = new Object[3 + in.length];
+        r[0] = a;
+        r[1] = b;
+        r[2] = c;
+        for (int i = 0; i < in.length; i++) {
+            r[3 + i] = i % 2 == 0 ? in[i] : real(in[i]);
+            if (r[3 + i] == null) {
+                MISSING.add(out.getUnlocalizedName() + ": " + in[i]);
+                ValierTweaks.LOG.warn("No recipe for {}: {} is missing", out.getUnlocalizedName(), in[i]);
+                return;
+            }
+        }
+        GameRegistry.addRecipe(new ShapedOreRecipe(out, r));
+    }
+
+    static void register() {
+        ItemStack core = new ItemStack(ModBlocks.machinePart, 1, BlockMachinePart.CORE);
+        for (SoloKind k : SoloKind.ALL) {
+            Object[] w = works(k);
+            craft(BlockSoloMachine.item(k, 1), "XTX", "CHC", "BKB", 'X', w[0], 'T', w[1], 'C', ValierRecipes.circuit(1), 'H', ItemList.Hull_LV, 'B', "plateBrass", 'K',
+                core);
+        }
+        for (int t = ItemVoltageCore.MIN; t <= ItemVoltageCore.MAX; t++) craft(new ItemStack(ModBlocks.voltageCore, 1, t), "CMC", "PHP", "MKM", 'C',
+            ValierRecipes.circuit(t), 'M', MOTOR[t], 'P', PISTON[t], 'H', HULL[t], 'K', core);
+    }
+}

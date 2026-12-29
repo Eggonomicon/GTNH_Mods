@@ -46,7 +46,7 @@ public abstract class MachineMenu extends Container implements ValierMenu {
 
                 @Override
                 public boolean isItemValid(ItemStack st) {
-                    return te != null ? inv.isItemValidForSlot(n, st) : mayGo(n, st);
+                    return te != null ? fits(n, st) : mayGo(n, st);
                 }
             });
         }
@@ -57,6 +57,11 @@ public abstract class MachineMenu extends Container implements ValierMenu {
 
     /** The player's side's guess of what a slot takes (the server decides). */
     abstract boolean mayGo(int slot, ItemStack st);
+
+    /** Whether a slot takes it: as pipes may, unless a menu says otherwise. */
+    boolean fits(int slot, ItemStack st) {
+        return inv.isItemValidForSlot(slot, st);
+    }
 
     abstract NBTTagCompound state();
 

@@ -186,7 +186,7 @@ public abstract class TileMachine extends TileMachineIO {
         if (scanIn > 3) scanIn = 3;
     }
 
-    private void check() {
+    void check() {
         int[] far = Shape.offset(facing, 0, 1, Shape.MAX - 1);
         if (!worldObj.checkChunksExist(Math.min(xCoord, xCoord + far[0]) - 1, yCoord, Math.min(zCoord, zCoord + far[2]) - 1,
             Math.max(xCoord, xCoord + far[0]) + 1, yCoord, Math.max(zCoord, zCoord + far[2]) + 1)) {
@@ -488,6 +488,11 @@ public abstract class TileMachine extends TileMachineIO {
         String s = shown().toString();
         if (s.equals(sent)) return;
         sent = s;
+        tell();
+    }
+
+    /** What players see of it changed. */
+    void tell() {
         worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
     }
 

@@ -85,7 +85,7 @@ public final class SelfTest {
      * before it, gridperf's points delivered nothing. pipebench is a benchmark and stays opt-in.
      */
     static final String[] ALL = { "grid", "lootspawner", "gtpipes", "pipes", "filterpages", "pipeperf", "filterperf", "mod", "barrels", "barrelperf",
-        "barrelcontroller", "barrelskins", "tankbarrels", "tankcontroller", "aestorage", "conduits", "conduitperf", "machines", "steammachines", "satchels", "quests", "xpcrafter", "gridperf", "gridbalance", "cost", "railboiler", "boilers",
+        "barrelcontroller", "barrelskins", "tankbarrels", "tankcontroller", "aestorage", "conduits", "conduitperf", "machines", "steammachines", "solomachines", "satchels", "quests", "xpcrafter", "gridperf", "gridbalance", "cost", "railboiler", "boilers",
         "trees", "peaceful", "oplock", "wand", "pdimreset", "pdimterrain", "spectate", "space", "prism", "essentia", "essentiaperf", "trades", "planettrades" }; // the order of the 2.4.4 run (2.5.0: filter pages after pipes)
 
     /** {@code selftest all}: the steps still to run, the totals so far, and a watchdog per step. */
@@ -159,13 +159,13 @@ public final class SelfTest {
         }
         if (!"trees".equals(step) && !"peaceful".equals(step) && !"boilers".equals(step) && !"lootspawner".equals(step)
             && !"xpcrafter".equals(step) && !"railboiler".equals(step) && !"mod".equals(step) && !"pipes".equals(step) && !"pipeperf".equals(step)
-            && !"barrels".equals(step) && !"barrelperf".equals(step) && !"barrelcontroller".equals(step) && !"barrelskins".equals(step) && !"tankbarrels".equals(step) && !"tankcontroller".equals(step) && !"aestorage".equals(step) && !"conduits".equals(step) && !"conduitperf".equals(step) && !"machines".equals(step) && !"steammachines".equals(step) && !"satchels".equals(step)
+            && !"barrels".equals(step) && !"barrelperf".equals(step) && !"barrelcontroller".equals(step) && !"barrelskins".equals(step) && !"tankbarrels".equals(step) && !"tankcontroller".equals(step) && !"aestorage".equals(step) && !"conduits".equals(step) && !"conduitperf".equals(step) && !"machines".equals(step) && !"steammachines".equals(step) && !"solomachines".equals(step) && !"satchels".equals(step)
             && !"grid".equals(step) && !"gridperf".equals(step) && !"gridbalance".equals(step) && !"gtpipes".equals(step) && !"cost".equals(step) && !"pipebench".equals(step)
             && !"oplock".equals(step) && !"quests".equals(step) && !"wand".equals(step) && !"pdimreset".equals(step) && !"pdimterrain".equals(step) && !"spectate".equals(step)
             && !"filterpages".equals(step) && !"filterperf".equals(step) && !"moon".equals(step) && !"space".equals(step)
             && !"prism".equals(step) && !"essentia".equals(step) && !"essentiaperf".equals(step) && !"trades".equals(step)
             && !"planets".equals(step) && !"planettrades".equals(step) && !"bosses".equals(step) && !"lamps".equals(step)) {
-            sender.addChatMessage(new ChatComponentText("Steps: trees, peaceful, boilers, lootspawner, xpcrafter, railboiler, mod, pipes, filterpages, pipeperf, filterperf, barrels, barrelperf, barrelcontroller, barrelskins, tankbarrels, tankcontroller, aestorage, conduits, conduitperf, machines, steammachines, satchels, grid, gridperf, gridbalance, gtpipes, cost, pipebench, oplock, quests, wand, pdimreset, pdimterrain, spectate, moon, space, prism, essentia, essentiaperf, trades, planets, planettrades, bosses, lamps"));
+            sender.addChatMessage(new ChatComponentText("Steps: trees, peaceful, boilers, lootspawner, xpcrafter, railboiler, mod, pipes, filterpages, pipeperf, filterperf, barrels, barrelperf, barrelcontroller, barrelskins, tankbarrels, tankcontroller, aestorage, conduits, conduitperf, machines, steammachines, solomachines, satchels, grid, gridperf, gridbalance, gtpipes, cost, pipebench, oplock, quests, wand, pdimreset, pdimterrain, spectate, moon, space, prism, essentia, essentiaperf, trades, planets, planettrades, bosses, lamps"));
             return;
         }
         passed = failed = 0;
@@ -191,6 +191,7 @@ public final class SelfTest {
             else if ("conduits".equals(step)) new com.valier.tweaks.pipe.ConduitSelfTest().start(); // 2.16.0
             else if ("conduitperf".equals(step)) new com.valier.tweaks.pipe.ConduitPerfTest().start(); // 2.16.0
             else if ("steammachines".equals(step)) new com.valier.tweaks.machine.SteamSelfTest().start(); // 2.19.0
+            else if ("solomachines".equals(step)) new com.valier.tweaks.machine.SoloSelfTest().start(); // 2.20.0
             else if ("machines".equals(step)) new com.valier.tweaks.machine.MachineSelfTest().start(); // 2.18.0
             else if ("satchels".equals(step)) new com.valier.tweaks.storage.SatchelSelfTest().start();
             else if ("grid".equals(step)) new com.valier.tweaks.grid.GridSelfTest().start();

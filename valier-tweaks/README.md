@@ -6,6 +6,38 @@ Gameplay additions for the Valier server. **Since 2.0.0 it is needed on the serv
 The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar
 (the same jar, named `valiertweaks.jar`; keep only one Valier Tweaks jar in `mods`).
 
+## 2.20.0: 37 machines in one block, Voltage Cores and the guide (every player needs 2.20.0)
+
+Valier's versions of GregTech's single block machines. They run GregTech's own recipes and have its rules for cleanrooms and low gravity.
+
+| Row | Machines |
+|---|---|
+| Metal | Bending Machine, Extruder, Lathe, Wiremill, Cutting Machine, Forming Press, Sledgehammer, Compressor |
+| Ore and heat | Macerator, Thermal Centrifuge, Electromagnetic Separator, Furnace, Alloy Smelter, Arc Furnace, Polarizer, Recycler |
+| Chemistry and fluids | Mixer, Chemical Reactor, Electrolyzer, Centrifuge, Extractor, Chemical Bath, Autoclave, Distillery, Brewer, Fermenter, Fluid Heater, Fluid Cooler, Canner |
+| Making | Assembler, Circuit Assembler, Laser Engraver, 3D Printer, Packaging Unit, Unpackager |
+| From HV multiblocks | Void Freezer (vacuum freezer), Void Compressor (implosion) |
+
+* **One block for every tier.** LV as crafted. A **Voltage Core** (MV to UMV; right-click, or its place in the menu) raises it. The old
+  core comes back.
+* **Beside GregTech's of the same tier**: 2 recipes at once at LV and one more each tier, 80% of the time, 80% of the EU a tick, never
+  over 2 A. About 2.5 times the speed at LV on 64% of the EU a recipe (`selftest solomachines` runs three of GregTech's beside ours).
+* **Power**: GregTech cable on any side, the Valier Grid, or magical charge alone (32 EU each). Too high a voltage is refused.
+* **Overclock**: x2 for 2.5 times the EU, or x2 to x4 on magic for no more EU a tick; byproducts 1.5, 2 or 3 times as likely.
+* **In and out**: every side, for pipes, Conduits, hoppers and AE2 buses; tags for items, fluids and magic; six filter slots; redstone.
+* **Programmed circuit** by number in the menu. Mixer, Electrolyzer and Centrifuge take fluids by pipe or in cells; the Extractor
+  switches to fluid extraction and the Packaging Unit to 2x2 or 3x3 crafting.
+* The body is part of the chunk's mesh; only moving parts and rune circles are drawn each frame, within 48 blocks.
+
+**The guide** (GuideNH, hold G): pages for the Arcane Boiler, the eight steam machines, their blocks, the single blocks, Voltage Cores
+and magical fuel. The multiblocks' pages show the structure, layer by layer and at each length, with what goes where. The hologram
+projector builds them too (1 to 5 in the stack: 3 to 7 long). `tools/guide_pages.py` writes the pages, `machine/StructurePreview`
+gives the structures, and `client/GuideLengths` the length slider, which GuideNH 1.3.60 can't work out with BlockRenderer6343 1.4.25.
+
+**Quests**: 48 more in Valier Machines: one for each machine, the Voltage Cores up to LuV, power, circuits, cleanrooms and the guide.
+
+Dev client: `runClient -PvalierDevClient=solo` (pictures of all machines) and `=guide` (the guide's pages).
+
 ## 2.19.0: eight steam machines and a quest line (every player needs 2.19.0)
 
 Valier's versions of GregTech's steam multiblocks. They run GregTech's own recipes, up to 32 EU/t, on steam.

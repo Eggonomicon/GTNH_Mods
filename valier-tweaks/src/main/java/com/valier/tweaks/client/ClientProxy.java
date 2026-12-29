@@ -14,6 +14,8 @@ public class ClientProxy extends CommonProxy {
     public void init(FMLInitializationEvent event) {
         BlockPipe.renderId = RenderingRegistry.getNextAvailableRenderId();
         RenderingRegistry.registerBlockHandler(new RenderPipe(BlockPipe.renderId));
+        com.valier.tweaks.machine.BlockSoloMachine.renderId = RenderingRegistry.getNextAvailableRenderId();
+        RenderingRegistry.registerBlockHandler(new RenderSoloMachine.InChunk());
         com.valier.tweaks.grid.BlockGrid.renderId = RenderingRegistry.getNextAvailableRenderId();
         RenderingRegistry.registerBlockHandler(new RenderGrid(com.valier.tweaks.grid.BlockGrid.renderId)); // network colours
         cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.storage.TileBarrel.class,
@@ -41,6 +43,8 @@ public class ClientProxy extends CommonProxy {
             .bindTileEntitySpecialRenderer(com.valier.tweaks.machine.TileArcaneBoiler.class, new RenderArcaneBoiler());
         cpw.mods.fml.client.registry.ClientRegistry // 2.19.0
             .bindTileEntitySpecialRenderer(com.valier.tweaks.machine.TileSteamMachine.class, new RenderSteamMachine());
+        cpw.mods.fml.client.registry.ClientRegistry // 2.20.0: the single blocks' moving parts
+            .bindTileEntitySpecialRenderer(com.valier.tweaks.machine.TileSoloMachine.class, new RenderSoloMachine());
         cpw.mods.fml.client.registry.ClientRegistry
             .bindTileEntitySpecialRenderer(com.valier.tweaks.machine.TileMagicSource.class, new RenderMagicSource());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new SatchelHud()); // sneak + wheel, the held satchel's slot
@@ -60,7 +64,9 @@ public class ClientProxy extends CommonProxy {
         else if (DevTanks.ENABLED) DevTanks.register(); // 2.14.0: -PvalierDevClient=tanks (fluid barrels)
         else if (DevControllers.ENABLED) DevControllers.register(); // 2.15.0: -PvalierDevClient=tankcontroller
         else if (DevConduits.ENABLED) DevConduits.register(); // 2.16.0: -PvalierDevClient=conduits
+        else if (DevGuide.ENABLED) DevGuide.register(); // 2.20.0: -PvalierDevClient=guide
         else if (DevBoiler.ENABLED) DevBoiler.register(); // 2.18.0: -PvalierDevClient=boiler
+        GuideLengths.register(); // 2.20.0: the length slider in the guide (hold G)
         if (cpw.mods.fml.common.Loader.isModLoaded("NotEnoughItems")) NeiPipes.register(); // drag items into pipe filters
     }
 
@@ -105,6 +111,11 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public Object soloGui(com.valier.tweaks.machine.SoloMenu container) {
+        return new GuiSoloMachine(container);
+    }
+
+    @Override
     public Object steamGui(com.valier.tweaks.machine.SteamMenu container) {
         return new GuiSteamMachine(container);
     }
@@ -118,6 +129,7 @@ public class ClientProxy extends CommonProxy {
     public void machineTick(com.valier.tweaks.machine.TileMachine machine) {
         if (machine instanceof com.valier.tweaks.machine.TileArcaneBoiler) RenderArcaneBoiler.tick((com.valier.tweaks.machine.TileArcaneBoiler) machine);
         else if (machine instanceof com.valier.tweaks.machine.TileSteamMachine) RenderSteamMachine.tick((com.valier.tweaks.machine.TileSteamMachine) machine);
+        else if (machine instanceof com.valier.tweaks.machine.TileSoloMachine) RenderSoloMachine.tick((com.valier.tweaks.machine.TileSoloMachine) machine);
     }
 
     @Override

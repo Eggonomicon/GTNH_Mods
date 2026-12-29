@@ -23,6 +23,9 @@ public final class MachineWaila implements IWailaDataProvider {
 
     static final String[] STEAM_STATUS = { STATUS[0], "Working", "Nothing to do", "Needs steam", "Output full", "Off (redstone)" };
 
+    static final String[] SOLO_STATUS = { STATUS[0], "Working", "Nothing to do", "Needs EU or magic", "Output full", "Off (redstone)", "Needs a cleanroom",
+        "Needs low gravity", "Voltage too high", "Too many fluids: use cells" };
+
     public static void callbackRegister(IWailaRegistrar registrar) {
         registrar.addConfig("Valier", OPTION, "option.valiertweaks.machine", true);
         MachineWaila w = new MachineWaila();
@@ -42,6 +45,22 @@ public final class MachineWaila implements IWailaDataProvider {
                 t.setInteger("SteamStatus", s.status);
                 t.setInteger("Steam", s.steam);
                 t.setInteger("Used", (int) Math.round(s.used));
+                t.setInteger("Charge", (int) s.charge);
+                t.setInteger("Level", s.level);
+                if (s.job != null) {
+                    t.setInteger("Percent", (int) Math.min(100, 100 * s.job.done / s.job.total));
+                    t.setInteger("At", s.job.parallel);
+                }
+                tag.setTag(KEY, t);
+                return tag;
+            }
+            if (m instanceof TileSoloMachine) { // 2.20.0
+                TileSoloMachine s = (TileSoloMachine) m;
+                t.setInteger("SoloStatus", s.status);
+                t.setInteger("Tier", s.tier());
+                t.setDouble("EU", s.eu);
+                t.setInteger("Used", (int) Math.round(s.used));
+                t.setBoolean("OnMagic", s.onMagic);
                 t.setInteger("Charge", (int) s.charge);
                 t.setInteger("Level", s.level);
                 if (s.job != null) {
@@ -81,6 +100,16 @@ public final class MachineWaila implements IWailaDataProvider {
         if (t.hasKey("Kind")) {
             tip.add(t.getBoolean("Blocked") ? EnumChatFormatting.RED + "No room for more" : w + t.getInteger("Progress") + "%" + g
                 + (t.getBoolean("Fast") ? " (on steam)" : ""));
+            return tip;
+        }
+        if (t.hasKey("SoloStatus")) {
+            int st = Math.max(0, Math.min(SOLO_STATUS.length - 1, t.getInteger("SoloStatus")));
+            tip.add((st == TileSoloMachine.NO_POWER || st == TileSoloMachine.FULL || st > TileSoloMachine.STOPPED ? EnumChatFormatting.RED : w) + SOLO_STATUS[st]
+                + (t.hasKey("At") ? g + ", " + t.getInteger("At") + " at once, " + t.getInteger("Percent") + "%" : ""));
+            tip.add(w + ItemVoltageCore.NAME[Math.max(1, t.getInteger("Tier")) % ItemVoltageCore.NAME.length] + g + String.format(", %,.0f EU", t.getDouble("EU"))
+                + (st != TileSoloMachine.RUNNING ? "" : t.getBoolean("OnMagic") ? p + ", on magic" : g + String.format(", uses %,d EU/t", t.getInteger("Used")))
+                + (t.getInteger("Level") > 0 ? p + ", x" + TileSoloMachine.MULT[t.getInteger("Level") & 3] : ""));
+            if (t.getInteger("Charge") > 0) tip.add(p + String.format("Magic %,d", t.getInteger("Charge")));
             return tip;
         }
         if (t.hasKey("SteamStatus")) {

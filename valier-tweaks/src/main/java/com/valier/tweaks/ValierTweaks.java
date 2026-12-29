@@ -194,6 +194,7 @@ public class ValierTweaks {
         com.valier.tweaks.storage.StorageRecipes.register();
         com.valier.tweaks.grid.GridRecipes.register();
         com.valier.tweaks.machine.MachineRecipes.register(); // 2.18.0
+        if (Loader.isModLoaded("structurelib")) com.valier.tweaks.machine.StructurePreview.register(); // 2.20.0: the hologram projector, the guide, NEI
         // 2.6.0: a Silverwood log makes two planks by hand, as GTNH's own logs do (saws give more)
         cpw.mods.fml.common.registry.GameRegistry.addShapelessRecipe(new net.minecraft.item.ItemStack(ModBlocks.silverPlanks, 2),
             new net.minecraft.item.ItemStack(ModBlocks.silverLog, 1, net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE));

@@ -45,11 +45,52 @@ to be checked against the pack's quests and recipes before each one is built.
 | LuV and later | Astral Fusion Reactor | Circuit and Component Assembly Lines, Industrial 3D Copying Machine |
 | Endgame | the four platforms: star forge bowl, portal ring, sky altar, crystal cube | |
 
-**Single blocks**, drawn 29 Dec (`2026-12-29_single_blocks_1..3.webp`, 18 of them; names read from the pictures): Bending Machine,
-Extruder, Lathe, Wiremill, Cutting Machine, Forming Press; Thermal Centrifuge, Polarizer, Electromagnetic Separator, Chemical Reactor,
-Plasma or Laser Cutter, Recycler; Assembler, Circuit Assembler, Laser Engraver, Canner or Bottler, Packager, Autoclave. All are one block, so
-one shared base (recipe map, tags, filter, EU or magic, tiers by upgrade) and a model each covers them. They could all come in one or
-two versions instead of one an era.
+**The single block catalogue** (`2026-12-29_single_block_catalog.webp`, 48 machines, the user's names). 37 machines are in 2.20.0: all of
+the first drawing's 18 and every one that runs a GregTech recipe map. The drawing with the violet blade became the Arc Furnace.
+
+| | Machines |
+|---|---|
+| In 2.20.0 | Furnace, Macerator, Compressor, Extractor (and fluid extractor), Cutter, Mixer, Alloy Smelter, Wiremill, Chemical Reactor, Chemical Bath, Distillery, Electrolyzer, Centrifuge, Fluid Heater, Fluid Cooler (fluid solidifier), Bending Machine, Forming Press, Extruder, Lathe, Sledgehammer, Assembler, Circuit Assembler, Laser Engraver, Packaging Unit, Unpackager, 3D Printer, Fermenter, Brewer, Recycler, Void Freezer, Void Compressor, Thermal Centrifuge, Electromagnetic Separator, Polarizer, Arc Furnace, Canner, Autoclave |
+| Already there | Fluid Tank (Fluid Barrel), Essentia Tank (Essentia Barrel) |
+| Next version, each with gameplay of its own | Apiary, Infuser, Essentia Transposer, Replicator, Analyzer, Arcane Charger, Maintenance Station, Worktable, Bacterial Vat, Algae Reactor, Rolling/Plating Machine, Material Press, Temperature Regulator |
+
+**Every multiblock from now on gets a guide page** (hold G): a `StructurePreview` for its shape, and a page from `tools/guide_pages.py` with the
+layered structure, block counts for each length and what may go where. The user asked for it on 29 Dec.
+
+**Art by Codex**: the prompt is `C:\Minecraft\GTNH_Server\tools\codex-art-prompt.md`; it writes to `C:\Minecraft\ValierMagic\Art\Codex\out`. A loader for
+its `model.json` is still to be written.
+By 29 Dec 14:08 it had 251 entries in `catalog.json`: 15 single block machines (the ones for the next version), the 24 multiblocks, the
+equipment and a set of casings and hatches. Seen only as its catalogue picture; each is to be checked in the game when its machine is built.
+
+**24 more multiblocks**, named by the user on 29 Dec, in the order of their sheets (left to right, top row first). "Stands for" is a
+first guess, to be checked against the pack before building:
+
+| Sheet | Machine | Stands for |
+|---|---|---|
+| `utility_production` | Arcane Cleanroom | Cleanroom |
+| | Runic Laser Engraver | Hyper-Intensity Laser Engraver (the single block's big version) |
+| | Thaumic Ore Drilling Rig | Ore Drilling Plant |
+| | Arcane Fluid Drilling Station | Fluid Drilling Rig |
+| | Alchemical Dissection Apparatus | Dissection Apparatus |
+| | Enchanted Brewery | Big Barrel Brewery |
+| `specialized_processing` | Arcane Vacuum Sifter | Large Sifter |
+| | Thaumic Solidification Chamber | Fluid Shaper (solidifier) |
+| | Runic Polarizer | Magnetic Flux Exhibitor (the single block's big version) |
+| | Arcane Molecular Assembler | Molecular Assembler; to be asked: AE2's or a replicator |
+| | Magical Fluid Shaper | Fluid Shaper; to be asked: how it differs from the Solidification Chamber |
+| | Astral Material Scanner | Scanner |
+| `advanced_alchemy` | Alchemical Dissolution Tank | Dissolution Tank |
+| | Thaumic Heat Exchanger | Large Heat Exchanger |
+| | Arcane Neutralization Basin | Neutralization / pH purification |
+| | Runic Cryogenic Condenser | Vacuum Freezer |
+| | Enchanted Gas Collector | Gas Collector |
+| | Prismatic Fractionator | Distillation Tower |
+| `high_tier_arcane` | Stellar Neutron Activator | Neutron Activator |
+| | Arcane Particle Cyclotron | COMET cyclotron |
+| | Crystal Data Bank | Data Bank |
+| | Celestial Beam Line | Beamline |
+| | Magical Purification Array | Water Purification Plant |
+| | Void Matter Condenser | Black hole or matter machine; to be asked |
 
 Quests come with every machine, in the way of the Valier Machines line: controller or block required, the parts as an optional
 shopping list, a reason to want it, a choice of rewards.
@@ -58,3 +99,26 @@ Machines that differ only in their recipe map (the metalworking row) share a sha
 
 New for these, beside what the steam machines have: EU in through any block, voltage tiers, coil heat. The sheets call them
 essentia-powered. Planned: they run on EU or on magical charge by themselves, and on both overclock as now.
+
+## Arcane Equipment, volumes 01 to 03 (its own project, not machines)
+
+The user's sheets of 29 Dec 2026 are in `C:\Minecraft\ValierMagic\Art\Equipment`. Nothing is built or decided yet.
+
+- **Armour, five sets of four:** Mage Robes, Enchanted Leather, Arcane Metal, Thaumium, Resonant Arcane Suit.
+- **Tool parts, 50:** ten each of tool heads, handles, bindings, blades and guards, and magic components.
+- **Finished:** Arcane Sword, Runic Warhammer, Enchanted Pickaxe, Thaumic Battle Axe, Sylvan Bow, Essentia Staff, Runic Wand, Spellblade.
+
+Volume 02 (same day, `2026-12-29_v2_*.webp`):
+
+- **Armour, five more sets:** Battlemage Regalia, Alchemist Vestments, Warden Plate, Voidweaver Armor, Celestial Raiment.
+- **Parts, 25:** five each of magical blades, ranged parts, staff and wand parts, armour components and advanced modifiers.
+- **Finished:** Flamebrand Greatsword, Frostbite Spear, Void Reaper, Arcane Crossbow, Golem Gauntlet, Alchemist Scepter, Stormcaller Staff, Astral Shield.
+
+Volume 03 (same day, `2026-12-29_v3_*.webp`):
+
+- **Armour, five more sets:** Druidic Wildbark, Chronomancer Vestments, Blood Rune Knight, Stormwarden Mail, Eldritch Astral.
+- **Parts, 25:** five each of elemental cores, weapon fittings, magical grips, armour infusions and rare catalysts.
+- **Finished:** Verdant Glaive, Chrono Saber, Bloodrune Flail, Thunder Maul, Moonlit Daggers, Phoenix Longbow, Eldritch Grimoire, Primal Totem.
+
+To be asked: parts added to the pack's own Tinkers' Construct, or a crafting system of our own; which mod it goes in (Valier Magic fits better than
+Valier Tweaks); how the Thaumium set stands beside Thaumcraft's own.

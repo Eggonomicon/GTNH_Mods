@@ -13,7 +13,10 @@ import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.util.GTRecipe;
 import gregtech.api.util.GTUtility;
 
-/** 2.19.0: the steam machines' recipes are GregTech's own, looked up in its recipe maps. Only used with GregTech there. */
+/**
+ * 2.19.0: Valier machines run GregTech's own recipes, looked up in its recipe maps: the steam machines' maps are here, the
+ * single blocks' (2.20.0) in {@link SoloRecipes}. Only used with GregTech there.
+ */
 final class SteamRecipes {
 
     static final boolean ON = Loader.isModLoaded("gregtech");
@@ -43,35 +46,46 @@ final class SteamRecipes {
         }
     }
 
+    static RecipeMap<?> map(TileRecipeMachine m) {
+        return m instanceof TileSoloMachine ? SoloRecipes.map(((TileSoloMachine) m).kind(), m.mode) : map(((TileSteamMachine) m).kind(), m.mode);
+    }
+
+    static boolean takes(TileRecipeMachine m, ItemStack s) {
+        return m instanceof TileSoloMachine ? SoloRecipes.takes(((TileSoloMachine) m).kind(), m.mode, s) : takes(((TileSteamMachine) m).kind(), m.mode, s);
+    }
+
+    static boolean takes(TileRecipeMachine m, Fluid f) {
+        RecipeMap<?> map = map(m);
+        return map != null && f != null && m.wet() && map.containsInput(f);
+    }
+
     static boolean takes(SteamKind k, int mode, ItemStack s) {
         RecipeMap<?> m = map(k, mode);
-        if (m == null || s == null || k != SteamKind.FURNACE) return m != null && s != null && m.containsInput(s);
-        // Furnace recipes are made when asked for, and these maps say yes to any item: ask once for each and remember
-        long key = (long) mode << 48 | (long) net.minecraft.item.Item.getIdFromItem(s.getItem()) << 16 | s.getItemDamage() & 0xFFFF;
+        return m != null && s != null && (k == SteamKind.FURNACE ? known(m, mode, s) : m.containsInput(s));
+    }
+
+    /** For maps whose recipes are made when asked for, and which say yes to any item: asks once for each and remembers. */
+    static boolean known(RecipeMap<?> m, int mode, ItemStack s) {
+        long key = (long) System.identityHashCode(m) << 34 ^ (long) mode << 32 ^ (long) net.minecraft.item.Item.getIdFromItem(s.getItem()) << 16 ^ s.getItemDamage() & 0xFFFF;
         Boolean known = SMELTS.get(key);
         if (known == null) {
             if (SMELTS.size() > 20_000) SMELTS.clear();
             ItemStack one = s.copy();
             one.stackSize = 64;
-            SMELTS.put(key, known = find(m, new ItemStack[] { one }, new FluidStack[0], null) != null);
+            SMELTS.put(key, known = find(m, new ItemStack[] { one }, new FluidStack[0], VOLTAGE, null) != null);
         }
         return known;
     }
 
     private static final java.util.Map<Long, Boolean> SMELTS = new java.util.HashMap<>();
 
-    private static GTRecipe find(RecipeMap<?> map, ItemStack[] in, FluidStack[] fl, Object last) {
+    private static GTRecipe find(RecipeMap<?> map, ItemStack[] in, FluidStack[] fl, long volts, Object last) {
         return map.findRecipeQuery()
             .items(in)
             .fluids(fl)
-            .voltage(VOLTAGE)
+            .voltage(volts)
             .cachedRecipe((GTRecipe) last)
             .find();
-    }
-
-    static boolean takes(SteamKind k, int mode, Fluid f) {
-        RecipeMap<?> m = map(k, mode);
-        return m != null && f != null && m.containsInput(f);
     }
 
     static ItemStack circuit(int n) {
@@ -79,14 +93,14 @@ final class SteamRecipes {
     }
 
     /** What is in the machine, as GregTech wants it: no empty entries, the circuit last. */
-    private static ItemStack[] items(TileSteamMachine m) {
-        List<ItemStack> l = new ArrayList<>(TileSteamMachine.IN + 1);
-        for (int i = 0; i < TileSteamMachine.IN; i++) if (m.slots[i] != null) l.add(m.slots[i]);
+    private static ItemStack[] items(TileRecipeMachine m) {
+        List<ItemStack> l = new ArrayList<>(TileRecipeMachine.IN + 1);
+        for (int i = 0; i < TileRecipeMachine.IN; i++) if (m.slots[i] != null) l.add(m.slots[i]);
         if (m.circuit > 0) l.add(circuit(m.circuit));
         return l.toArray(new ItemStack[0]);
     }
 
-    private static FluidStack[] fluids(TileSteamMachine m) {
+    private static FluidStack[] fluids(TileRecipeMachine m) {
         List<FluidStack> l = new ArrayList<>(2);
         for (FluidStack f : m.fluidIn) if (f != null && f.amount > 0) l.add(f);
         return l.toArray(new FluidStack[0]);
@@ -94,20 +108,20 @@ final class SteamRecipes {
 
     /**
      * Starts as many recipes at once as its size, what is in it and the room for every output allow: takes what they use
-     * and returns the job. Null: nothing to do, or {@code m.blocked} for want of room.
+     * and returns the job. Null: nothing to do, or {@code m.why} says why not.
      */
-    static TileSteamMachine.Job start(TileSteamMachine m) {
-        m.blocked = false;
-        RecipeMap<?> map = map(m.kind(), m.mode);
+    static TileRecipeMachine.Job start(TileRecipeMachine m) {
+        m.why = 0;
+        RecipeMap<?> map = map(m);
         ItemStack[] in = items(m);
         FluidStack[] fl = fluids(m);
         if (map == null || in.length == (m.circuit > 0 ? 1 : 0) && fl.length == 0) return null;
-        if (m.kind() == SteamKind.FURNACE) { // looks only at the first item it is given: offer each by itself
-            for (int i = 0; i < TileSteamMachine.IN; i++) {
-                if (m.slots[i] == null || !takes(m.kind(), m.mode, m.slots[i])) continue;
-                TileSteamMachine.Job j = start(m, map, new ItemStack[] { m.slots[i] }, fl);
+        if (alone(m)) { // looks only at the first item it is given: offer each by itself
+            for (int i = 0; i < TileRecipeMachine.IN; i++) {
+                if (m.slots[i] == null || !takes(m, m.slots[i])) continue;
+                TileRecipeMachine.Job j = start(m, map, new ItemStack[] { m.slots[i] }, fl);
                 if (j != null) {
-                    m.blocked = false;
+                    m.why = 0;
                     return j;
                 }
             }
@@ -116,29 +130,40 @@ final class SteamRecipes {
         return start(m, map, in, fl);
     }
 
-    private static TileSteamMachine.Job start(TileSteamMachine m, RecipeMap<?> map, ItemStack[] in, FluidStack[] fl) {
-        GTRecipe r = find(map, in, fl, m.kind() == SteamKind.FURNACE ? null : m.last);
+    /** Its recipes are made from one item when asked for. */
+    private static boolean alone(TileRecipeMachine m) {
+        return m instanceof TileSoloMachine ? SoloRecipes.alone(((TileSoloMachine) m).kind(), m.mode) : ((TileSteamMachine) m).kind() == SteamKind.FURNACE;
+    }
+
+    private static TileRecipeMachine.Job start(TileRecipeMachine m, RecipeMap<?> map, ItemStack[] in, FluidStack[] fl) {
+        TileSoloMachine solo = m instanceof TileSoloMachine ? (TileSoloMachine) m : null;
+        GTRecipe r = solo != null && SoloRecipes.crafts(solo.kind(), m.mode) ? SoloRecipes.craft(m.mode, in[0]) : find(map, in, fl, m.volts(), alone(m) ? null : m.last);
         if (r == null) return null;
+        int clean = 10_000;
+        if (solo != null) {
+            if ((m.why = SoloRecipes.refuses(solo, r)) != 0) return null;
+            clean = SoloRecipes.clean(solo, r);
+        }
         int p = (int) Math.min(m.parallel(), r.maxParallelCalculatedByInputs(m.parallel(), fl, in));
         if (p <= 0) return null;
+        p = m.atOnce(r.mEUt, map.getAmperage(), p);
         while (p > 0 && !m.fits(r.mOutputs, r.mFluidOutputs, p)) p--;
         if (p == 0) {
-            m.blocked = true;
+            m.why = TileRecipeMachine.FULL;
             return null;
         }
         m.last = r;
-        TileSteamMachine.Job j = new TileSteamMachine.Job();
+        TileRecipeMachine.Job j = new TileRecipeMachine.Job();
         j.out = copy(r.mOutputs);
         j.fluid = copy(r.mFluidOutputs);
         j.chance = new int[j.out.length];
-        for (int i = 0; i < j.out.length; i++) j.chance[i] = r.getOutputChance(i);
+        for (int i = 0; i < j.out.length; i++) j.chance[i] = (int) ((long) r.getOutputChance(i) * clean / 10_000);
         j.fluidChance = new int[j.fluid.length];
         for (int i = 0; i < j.fluid.length; i++) j.fluidChance[i] = r.getFluidOutputChance(i);
-        j.eut = Math.max(1, r.mEUt);
         j.parallel = p;
-        j.total = Math.max(1, r.mDuration * TileSteamMachine.TIME);
+        m.plan(j, r.mEUt, map.getAmperage(), r.mDuration);
         r.consumeInput(p, fl, in);
-        for (int i = 0; i < TileSteamMachine.IN; i++) if (m.slots[i] != null && m.slots[i].stackSize <= 0) m.slots[i] = null;
+        for (int i = 0; i < TileRecipeMachine.IN; i++) if (m.slots[i] != null && m.slots[i].stackSize <= 0) m.slots[i] = null;
         for (int i = 0; i < m.fluidIn.length; i++) if (m.fluidIn[i] != null && m.fluidIn[i].amount <= 0) m.fluidIn[i] = null;
         return j;
     }
@@ -157,15 +182,19 @@ final class SteamRecipes {
 
     /** At init: NEI shows the machines beside GregTech's own on their recipes' pages. */
     static void nei() {
+        SoloRecipes.nei();
         for (SteamKind k : SteamKind.ALL) for (int i = 0; i < Math.max(1, k.modes.length); i++) {
             RecipeMap<?> m = map(k, i);
             if (m == null) continue;
-            String id = m == RecipeMaps.furnaceRecipes ? "smelting" : m.unlocalizedName;
-            net.minecraft.nbt.NBTTagCompound t = new net.minecraft.nbt.NBTTagCompound();
-            t.setString("handlerID", id);
-            t.setString("itemName", "valiertweaks:steam_machine:" + k.ordinal());
-            t.setInteger("priority", -10);
-            cpw.mods.fml.common.event.FMLInterModComms.sendMessage("NotEnoughItems", "registerCatalystInfo", t);
+            nei(m == RecipeMaps.furnaceRecipes ? "smelting" : m.unlocalizedName, "valiertweaks:steam_machine:" + k.ordinal());
         }
+    }
+
+    static void nei(String handler, String item) {
+        net.minecraft.nbt.NBTTagCompound t = new net.minecraft.nbt.NBTTagCompound();
+        t.setString("handlerID", handler);
+        t.setString("itemName", item);
+        t.setInteger("priority", -10);
+        cpw.mods.fml.common.event.FMLInterModComms.sendMessage("NotEnoughItems", "registerCatalystInfo", t);
     }
 }

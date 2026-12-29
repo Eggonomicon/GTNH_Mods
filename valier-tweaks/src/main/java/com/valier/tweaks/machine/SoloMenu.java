@@ -1,0 +1,58 @@
+package com.valier.tweaks.machine;
+
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.world.World;
+
+/** 2.20.0: the single block machines' menu. */
+public class SoloMenu extends RecipeMenu {
+
+    private static final int[][] AT = places(237, 128);
+
+    private final TileSoloMachine m;
+    public final SoloKind kind;
+
+    SoloMenu(EntityPlayer p, TileSoloMachine b, World w, int x, int y, int z) {
+        super(p, b, w, x, y, z, AT);
+        m = b;
+        kind = BlockSoloMachine.kind(w, x, y, z);
+    }
+
+    public static int at(int slot, int xy) {
+        return AT[slot][xy];
+    }
+
+    @Override
+    boolean takes(int mode, ItemStack st) {
+        return SoloRecipes.takes(kind, mode, st);
+    }
+
+    @Override
+    void power(NBTTagCompound t) {
+        t.setDouble("EU", m.eu);
+        t.setDouble("Cap", m.euCap());
+        t.setInteger("Tier", m.tier());
+        t.setBoolean("OnMagic", m.onMagic);
+    }
+
+    @Override
+    boolean mayGo(int slot, ItemStack st) {
+        return slot == TileSoloMachine.CORE ? ItemVoltageCore.is(st) : super.mayGo(slot, st);
+    }
+
+    @Override
+    boolean fits(int slot, ItemStack st) {
+        return slot == TileSoloMachine.CORE ? ItemVoltageCore.is(st) : super.fits(slot, st);
+    }
+
+    public static Object server(EntityPlayer p, World w, int x, int y, int z) {
+        TileEntity te = w.getTileEntity(x, y, z);
+        return te instanceof TileSoloMachine ? new SoloMenu(p, (TileSoloMachine) te, w, x, y, z) : null;
+    }
+
+    public static SoloMenu client(EntityPlayer p, World w, int x, int y, int z) {
+        return new SoloMenu(p, null, w, x, y, z);
+    }
+}

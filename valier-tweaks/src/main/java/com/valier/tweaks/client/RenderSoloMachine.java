@@ -1,0 +1,343 @@
+package com.valier.tweaks.client;
+
+import java.util.Random;
+
+import net.minecraft.block.Block;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.GLAllocation;
+import net.minecraft.client.renderer.OpenGlHelper;
+import net.minecraft.client.renderer.RenderBlocks;
+import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.client.renderer.texture.TextureMap;
+import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.IIcon;
+import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
+
+import org.lwjgl.opengl.GL11;
+
+import com.valier.tweaks.machine.BlockSoloMachine;
+import com.valier.tweaks.machine.SoloKind;
+import com.valier.tweaks.machine.TileSoloMachine;
+
+import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
+
+/**
+ * 2.20.0: the single block machines. Their bodies are part of the chunk ({@link InChunk}); this draws only what moves and
+ * what is hot, from shared display lists, within 48 blocks (24 for a machine standing idle), and circles of runes over one
+ * that is overclocked with magic.
+ */
+public class RenderSoloMachine extends TileEntitySpecialRenderer {
+
+    /** {kind}{part}{0 lit by the world, 1 its own light}: a display list, 0 when there is nothing. */
+    private static int[][][] lists;
+    private static int[] items;
+    private static IIcon[] from;
+
+    private static void fresh() {
+        if (lists != null && from == BlockSoloMachine.skin) return;
+        if (lists != null) for (int[][] k : lists) if (k != null) for (int[] p : k) for (int l : p) if (l != 0) GLAllocation.deleteDisplayLists(l);
+        if (items != null) for (int l : items) if (l != 0) GLAllocation.deleteDisplayLists(l);
+        lists = new int[SoloKind.ALL.length][][];
+        items = new int[SoloKind.ALL.length];
+        from = BlockSoloMachine.skin;
+    }
+
+    private static int[][] lists(SoloKind k) {
+        fresh();
+        int[][] l = lists[k.ordinal()];
+        if (l != null) return l;
+        l = new int[SoloMesh.PARTS][2];
+        SoloMesh m = SoloMesh.of(k);
+        for (int p = 1; p < SoloMesh.PARTS; p++) for (int g = 0; g < 2; g++) {
+            boolean any = false;
+            for (SoloMesh.Quad q : m.parts[p]) any |= q.glow == (g == 1);
+            if (!any) continue;
+            l[p][g] = GLAllocation.generateDisplayLists(1);
+            GL11.glNewList(l[p][g], GL11.GL_COMPILE);
+            Tessellator.instance.startDrawingQuads();
+            m.draw(p, 2, 0, 0, 0, g, 0);
+            Tessellator.instance.draw();
+            GL11.glEndList();
+        }
+        return lists[k.ordinal()] = l;
+    }
+
+    // ---- what moves -----------------------------------------------------------------------------------------------------
+
+    private static void spin(double x, double y, double z, double degrees, int ax, int ay, int az) {
+        GL11.glTranslated(x / 16, y / 16, z / 16);
+        GL11.glRotated(degrees % 360, ax, ay, az);
+        GL11.glTranslated(-x / 16, -y / 16, -z / 16);
+    }
+
+    private static void move(double x, double y, double z) {
+        GL11.glTranslated(x / 16, y / 16, z / 16);
+    }
+
+    /** 0 up, 1 down: a slow lift and a fast blow. */
+    private static double blow(double t) {
+        t = t / 22 % 1;
+        return t < .65 ? 1 - t / .65 : t < .75 ? (t - .65) / .1 : 1;
+    }
+
+    /** Where a part is after t ticks at work. */
+    private static void place(SoloKind k, int p, double t) {
+        int s = p == SoloMesh.MOVER2 ? -1 : 1;
+        double wave = Math.sin(t * .12);
+        switch (k) {
+            case BENDER:
+                if (p == SoloMesh.MOVER) move(0, -1.9 * blow(t), 0);
+                break;
+            case PRESS:
+                if (p == SoloMesh.MOVER) move(0, -2.3 * blow(t), 0);
+                break;
+            case HAMMER:
+                if (p == SoloMesh.MOVER) move(0, -1.4 * blow(t), 0);
+                break;
+            case COMPRESSOR:
+                if (p != SoloMesh.HOT) move(0, -s * .9 * blow(t), 0);
+                break;
+            case EXTRUDER:
+                if (p == SoloMesh.MOVER) spin(8, 8.6, 0, t * 4, 0, 0, 1);
+                else move(0, 0, 1.9 * (1 - t / 30 % 1));
+                break;
+            case LATHE:
+                if (p == SoloMesh.MOVER) spin(0, 8.8, 6.4, t * 20, 1, 0, 0);
+                break;
+            case WIREMILL:
+                if (p != SoloMesh.HOT) spin(s > 0 ? 5.6 : 10.4, 10, 0, s * t * 9, 0, 0, 1);
+                break;
+            case MACERATOR:
+                if (p != SoloMesh.HOT) spin(s > 0 ? 5.9 : 10.1, 8.8, 0, s * t * 7 + (s > 0 ? 0 : 22.5), 0, 0, 1);
+                break;
+            case CUTTER:
+                if (p == SoloMesh.MOVER) spin(8, 9, 0, -t * 18, 0, 0, 1);
+                break;
+            case THERMAL:
+                spin(8, 0, 7, t * 16, 0, 1, 0);
+                break;
+            case MAGNET:
+                move(0, s * .7 * wave, 0);
+                break;
+            case POLARIZER:
+                move(0, .3 * wave, 0);
+                spin(8, 0, 4.6, t * 4, 0, 1, 0);
+                break;
+            case ARC:
+                if (p == SoloMesh.MOVER) move(0, -.45 + .45 * Math.sin(t * .5), 0);
+                break;
+            case RECYCLER:
+                spin(8, 8.7, 0, -t * 4, 0, 0, 1);
+                break;
+            case ASSEMBLER:
+                if (p == SoloMesh.MOVER) spin(8, 0, 6.4, t * 4, 0, 1, 0);
+                else move(0, 0, 0);
+                break;
+            case CIRCUIT:
+                if (p == SoloMesh.MOVER) move(0, -.8 * Math.max(0, Math.sin(t * .3)), 0);
+                break;
+            case ENGRAVER: // the beam goes with its head
+                move(1.6 * Math.sin(t * .09), 0, 1.4 * Math.sin(t * .23));
+                break;
+            case PRINTER:
+                if (p == SoloMesh.MOVER) move(1.4 * Math.sin(t * .15), 0, 0);
+                break;
+            case CANNER:
+                move(0, -.75 * blow(t), 0);
+                break;
+            case PACKAGER:
+                move(s * .55 * (1 + wave), 0, 0);
+                break;
+            case UNPACKAGER:
+                move(0, .5 * wave, 0);
+                spin(8, 0, 6, t * 3, 0, 1, 0);
+                break;
+            case AUTOCLAVE:
+                move(0, s * 1.3 * wave, 0);
+                break;
+            case EXTRACTOR:
+                move(0, -1.2 * (t / 20 % 1), 0);
+                break;
+            case MIXER:
+                spin(8, 0, 6.4, t * 11, 0, 1, 0);
+                break;
+            case ALLOY:
+                if (p == SoloMesh.MOVER) spin(8, 10.6, 6.4, 7 * wave, 0, 0, 1);
+                break;
+            case BATH:
+                move(0, .9 * wave, 0);
+                break;
+            case CENTRIFUGE:
+                spin(8, 0, 6.4, t * 22, 0, 1, 0);
+                break;
+            case COOLER:
+                spin(8, 9.5, 0, t * 2, 0, 0, 1);
+                break;
+            case FREEZER:
+                spin(8, 8.8, 0, t * 2, 0, 0, 1);
+                break;
+            case IMPLOSION:
+                if (p == SoloMesh.MOVER) spin(8, 0, 6, t * 9, 0, 1, 0);
+                else {
+                    double r = 1 - .35 * blow(t);
+                    move(8, 8.8, 0);
+                    GL11.glScaled(r, r, 1);
+                    move(-8, -8.8, 0);
+                }
+                break;
+            default: // bubbles
+                if (p == SoloMesh.MOVER) move(0, 1.3 * (t / 34 % 1) - .3, 0);
+        }
+    }
+
+    @Override
+    public void renderTileEntityAt(TileEntity te, double x, double y, double z, float partial) {
+        TileSoloMachine b = (TileSoloMachine) te;
+        World w = b.getWorldObj();
+        if (w == null || BlockSoloMachine.skin == null) return;
+        boolean on = b.shownFire;
+        double d2 = (x + .5) * (x + .5) + (y + .5) * (y + .5) + (z + .5) * (z + .5);
+        if (!on && d2 > 24 * 24) return;
+        SoloKind k = b.kind();
+        int f = b.facing(), level = b.shownLevel & 7;
+        boolean magic = on && (b.shownLevel & 8) != 0;
+        int[][] l = lists(k);
+        double time = w.getTotalWorldTime() % 24_000 + partial + (te.xCoord * 7 + te.zCoord * 13 & 63), t = on ? time * (1 + .4 * level) : 0;
+        GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_LIGHTING_BIT | GL11.GL_DEPTH_BUFFER_BIT);
+        GL11.glPushMatrix();
+        GL11.glTranslated(x + .5, y, z + .5);
+        GL11.glRotatef(f == 3 ? 180 : f == 4 ? 90 : f == 5 ? -90 : 0, 0, 1, 0);
+        GL11.glTranslated(-.5, 0, -.5);
+        bindTexture(TextureMap.locationBlocksTexture);
+        GL11.glDisable(GL11.GL_LIGHTING);
+        GL11.glDisable(GL11.GL_BLEND);
+        GL11.glDisable(GL11.GL_CULL_FACE);
+        GL11.glShadeModel(GL11.GL_FLAT);
+        GL11.glColor4f(1, 1, 1, 1);
+        int light = w.getLightBrightnessForSkyBlocks(te.xCoord, te.yCoord, te.zCoord, 8);
+        for (int g = 0; g < 2; g++) {
+            boolean any = false;
+            for (int p = 1; p < SoloMesh.PARTS; p++) any |= l[p][g] != 0 && (p != SoloMesh.HOT || on);
+            if (!any) continue;
+            int bright = g == 0 ? light : 0xF000F0;
+            OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, bright & 0xFFFF, bright >> 16);
+            for (int p = 1; p < SoloMesh.PARTS; p++) {
+                if (l[p][g] == 0 || p == SoloMesh.HOT && !on) continue;
+                GL11.glPushMatrix();
+                if (on) place(k, p, t);
+                GL11.glCallList(l[p][g]);
+                GL11.glPopMatrix();
+            }
+        }
+        if (magic && d2 < 32 * 32) circles(time, Math.max(1, Math.min(3, level)));
+        GL11.glPopMatrix();
+        GL11.glPopAttrib();
+        GL11.glColor4f(1, 1, 1, 1);
+    }
+
+    /** Magic at work: circles of runes turning over it, one more at each level. */
+    private static void circles(double time, int n) {
+        Tessellator t = Tessellator.instance;
+        OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240, 240);
+        GL11.glEnable(GL11.GL_BLEND);
+        OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE, 1, 0);
+        GL11.glAlphaFunc(GL11.GL_GREATER, 0.02F);
+        GL11.glDepthMask(false);
+        MachineMesh.bind(MachineMesh.CIRCLE);
+        for (int k = 0; k < n; k++) {
+            GL11.glPushMatrix();
+            GL11.glTranslated(.5, 1.06 + .12 * k, .5);
+            GL11.glRotated(90, 1, 0, 0);
+            GL11.glRotated(time * (1.4 + k) * (k % 2 == 0 ? 1 : -1) % 360, 0, 0, 1);
+            RenderArcaneBoiler.disc(t, .62 - .14 * k, (float) (.65 + .25 * Math.sin(time * .1 + k)));
+            GL11.glPopMatrix();
+        }
+        GL11.glDepthMask(true);
+        GL11.glAlphaFunc(GL11.GL_GREATER, 0.1F);
+        OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, 1, 0);
+    }
+
+    // ---- sparks ---------------------------------------------------------------------------------------------------------
+
+    static void tick(TileSoloMachine b) {
+        if (!b.shownFire) return;
+        Random r = b.getWorldObj().rand;
+        if (r.nextInt(12) != 0) return;
+        EntityPlayer p = Minecraft.getMinecraft().thePlayer;
+        if (p == null || p.getDistanceSq(b.xCoord, b.yCoord, b.zCoord) > 24 * 24) return;
+        double x = b.xCoord + .2 + .6 * r.nextDouble(), z = b.zCoord + .2 + .6 * r.nextDouble();
+        String what;
+        if ((b.shownLevel & 8) != 0) what = "witchMagic";
+        else switch (b.kind()) {
+            case FURNACE:
+            case HEATER:
+            case ALLOY:
+            case THERMAL:
+            case EXTRUDER:
+                what = "smoke";
+                break;
+            case REACTOR:
+            case BREWER:
+            case DISTILLERY:
+                what = "witchMagic";
+                break;
+            default:
+                return;
+        }
+        b.getWorldObj()
+            .spawnParticle(what, x, b.yCoord + 1.02, z, 0, .02, 0);
+    }
+
+    // ---- in the chunk, and as an item -------------------------------------------------------------------------------------
+
+    /** Its body, in the chunk's mesh. */
+    public static final class InChunk implements ISimpleBlockRenderingHandler {
+
+        @Override
+        public boolean renderWorldBlock(IBlockAccess w, int x, int y, int z, Block block, int id, RenderBlocks rb) {
+            if (rb.hasOverrideBlockTexture()) { // cracks while it is broken
+                rb.setRenderBounds(.02, .02, .02, .98, .94, .98);
+                return rb.renderStandardBlock(block, x, y, z);
+            }
+            TileEntity te = w.getTileEntity(x, y, z);
+            int f = te instanceof TileSoloMachine ? ((TileSoloMachine) te).facing() : 2;
+            SoloMesh.of(BlockSoloMachine.kind(w, x, y, z))
+                .draw(SoloMesh.BODY, f, x, y, z, 2, block.getMixedBrightnessForBlock(w, x, y, z));
+            return true;
+        }
+
+        @Override
+        public void renderInventoryBlock(Block block, int meta, int id, RenderBlocks rb) {
+            SoloKind k = SoloKind.at(((BlockSoloMachine) block).page, meta);
+            if (k == null) return;
+            fresh();
+            int n = k.ordinal();
+            if (items[n] == 0) {
+                items[n] = GLAllocation.generateDisplayLists(1);
+                GL11.glNewList(items[n], GL11.GL_COMPILE);
+                Tessellator.instance.startDrawingQuads();
+                for (int p = 0; p < SoloMesh.PARTS; p++) for (int g = 0; g < 2; g++) SoloMesh.of(k)
+                    .draw(p, 3, -.5, -.5, -.5, g, 0);
+                Tessellator.instance.draw();
+                GL11.glEndList();
+            }
+            GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_LIGHTING_BIT);
+            GL11.glDisable(GL11.GL_LIGHTING); // shaded already
+            GL11.glCallList(items[n]);
+            GL11.glPopAttrib();
+        }
+
+        @Override
+        public boolean shouldRender3DInInventory(int id) {
+            return true;
+        }
+
+        @Override
+        public int getRenderId() {
+            return BlockSoloMachine.renderId;
+        }
+    }
+}

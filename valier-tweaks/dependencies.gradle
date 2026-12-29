@@ -39,6 +39,7 @@ dependencies {
         // 2.3.7: real terrain for personal dimensions (only used when RWG2 is loaded too).
         "${gtnh}/mods/rwg2-2.0.9.jar",
         "${gtnh}/mods/BetterQuesting-3.8.94-GTNH.jar",
+        "${gtnh}/mods/structurelib-1.4.47.jar", // 2.20.0: our multiblocks in the hologram projector, the guide and NEI (only used when loaded)
         // 2.13.1: bosses give MobsInfo their drops (so NEI's Mob Drops map needn't try every roll; only used when loaded).
         "${gtnh}/mods/mobsinfo-0.6.2.jar"))
     // 2.6.0: Moon biomes extend Galacticraft's Moon generator (only used when Galacticraft is loaded). Deobfuscated,
@@ -56,6 +57,25 @@ if (project.findProperty("valierDevClient") == "essence") {
     dependencies {
         runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/Thaumcraft-1.7.10-4.2.3.5.jar")))
         runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/BaublesExpanded-2.2.29-GTNH.jar")))
+    }
+}
+
+// -PvalierDevClient=guide (2.20.0): the dev client runs with GuideNH and what draws its structures.
+if (project.findProperty("valierDevClient") == "guide") {
+    dependencies {
+        runtimeOnlyNonPublishable(files("${gtnh}/mods/+unimixins-all-1.7.10-0.3.1.jar"))
+        runtimeOnlyNonPublishable(fileTree("${gtnh}/falsepattern") { include("*.jar"); exclude("*downgraded-17.jar") }) // libraries the real client loads by itself
+        // GregTech's classes without its mod: the guide asks for a few
+        def gt = configurations.detachedConfiguration(dependencies.create("com.github.GTNewHorizons:GT5-Unofficial:5.09.54.277:dev") { transitive = false })
+        def gtClasses = tasks.register("gtClasses", Jar) {
+            archiveBaseName = "gt-classes"
+            destinationDirectory = layout.buildDirectory.dir("devlibs")
+            from({ zipTree(gt.singleFile) }) { include("gregtech/api/interfaces/**") }
+        }
+        runtimeOnlyNonPublishable(files(gtClasses))
+        runtimeOnlyNonPublishable("xyz.wagyourtail.jvmdowngrader:jvmdowngrader-java-api:2.0.1:downgraded-8")
+        for (j in ["CodeChickenCore-1.4.24", "NotEnoughItems-2.8.176-GTNH", "gtnhlib-0.11.58", "structurelib-1.4.47", "blockrenderer6343-1.4.25", "guidenh-1.3.60"])
+            runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/${j}.jar")))
     }
 }
 

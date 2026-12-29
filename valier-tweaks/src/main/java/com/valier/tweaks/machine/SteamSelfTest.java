@@ -79,6 +79,7 @@ public final class SteamSelfTest {
             .unregister(this);
         try {
             structure();
+            if (cpw.mods.fml.common.Loader.isModLoaded("structurelib")) Projector.check(this); // 2.20.0
             recipes();
             rates();
             byproducts();
@@ -143,7 +144,7 @@ public final class SteamSelfTest {
         b.last = null;
         b.finished = 0;
         b.changed = true;
-        b.blocked = false;
+        b.why = 0;
     }
 
     TileEntity part(TileSteamMachine b, int a, int h, int d) {
@@ -496,6 +497,60 @@ public final class SteamSelfTest {
         check(us < 10 && did > 0, String.format("20 steam machines on tags cost %.2f microseconds a tick each (%.3f ms a tick for all 20; %d recipes)", us, us * l.size() / 1000, did));
         clear();
         ChannelRig.clear(CH);
+    }
+
+    // ---- the hologram projector -------------------------------------------------------------------------------------------
+
+    /** What the projector, the guide and NEI build is what the machines want. */
+    private static final class Projector {
+
+        static com.gtnewhorizon.structurelib.alignment.constructable.ISurvivalConstructable of(TileMachine m) {
+            return com.gtnewhorizon.structurelib.alignment.constructable.IMultiblockInfoContainer.<TileMachine>get(m.getClass())
+                .toConstructable(m, com.gtnewhorizon.structurelib.alignment.enumerable.ExtendedFacing.DEFAULT);
+        }
+
+        static TileMachine place(SteamSelfTest t, boolean boiler, int f) {
+            if (!boiler) return t.controller(SteamKind.of(f), t.bx + 10, t.bz + 10, f);
+            t.world.setBlock(t.bx + 10, t.y + 1, t.bz + 10, ModBlocks.arcaneBoiler, 0, 3);
+            TileMachine b = (TileMachine) t.world.getTileEntity(t.bx + 10, t.y + 1, t.bz + 10);
+            b.facing = f;
+            return b;
+        }
+
+        static void check(SteamSelfTest t) {
+            String bad = "";
+            for (int boiler = 0; boiler < 2; boiler++) for (int f = 2; f <= 5; f++) for (int n = 1; n <= 5; n++) {
+                TileMachine b = place(t, boiler == 1, f);
+                of(b).construct(new ItemStack(Items.stick, n), false);
+                for (int i = 0; i < 12; i++) b.updateEntity();
+                if (b.length != n + 2) bad += (boiler == 1 ? "boiler" : "steam machine") + " facing " + f + ", " + n + " projectors: " + b.length + "; ";
+                t.clear();
+            }
+            SteamSelfTest.check(bad.isEmpty(), "the hologram projector builds boilers and steam machines whole, 3 to 7 long, facing any way (" + bad + ")");
+            for (int boiler = 0; boiler < 2; boiler++) {
+                TileMachine b = place(t, boiler == 1, 2);
+                for (int k = 0; k < 5; k++) t.player.inventory.setInventorySlotContents(k, new ItemStack(ModBlocks.machinePart, 64, k));
+                int put = 0, last = 0;
+                for (int i = 0; i < 60 && last >= 0; i++) {
+                    last = of(b).survivalConstruct(new ItemStack(Items.stick, 3), 25, com.gtnewhorizon.structurelib.structure.IItemSource.fromPlayer(t.player), t.player);
+                    put += Math.max(0, last);
+                }
+                for (int i = 0; i < 12; i++) b.updateEntity();
+                int[] want = b.shape()
+                    .count(5);
+                String used = "";
+                boolean ok = b.length == 5 && last == -1;
+                for (int k = 0; k < 5; k++) {
+                    ItemStack s = t.player.inventory.getStackInSlot(k);
+                    int u = 64 - (s == null ? 0 : s.stackSize);
+                    ok &= u == want[k];
+                    used += u + " ";
+                    t.player.inventory.setInventorySlotContents(k, null);
+                }
+                SteamSelfTest.check(ok, "and in survival from the player's own blocks, exactly what it needs (" + (boiler == 1 ? "boiler" : "steam machine") + ": " + used + "placed " + put + ", ended " + last + ", " + b.length + " long)");
+                t.clear();
+            }
+        }
     }
 
     // ---- GregTech's, beside ours -----------------------------------------------------------------------------------------

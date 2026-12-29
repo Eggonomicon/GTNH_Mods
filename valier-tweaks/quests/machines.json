@@ -2043,6 +2043,2940 @@
           ]
         }
       ]
+    },
+    {
+      "key": "machines.guide",
+      "name": "§c§lHold That Thought",
+      "desc": "You are standing in front of a heap of blocks, and you can't remember which one goes in the middle.\n\nPoint at any Valier controller in your inventory or in NEI and §6hold G§r. The guide opens at that machine's page, with the whole structure in front of you:\n\n- Drag it to turn it around.\n- One slider takes it apart §6layer by layer§r. The other changes its §6length§r.\n- Point at a block to see what it is.\n- A table lists how many of each block you need at every length, and what may go where.\n\nThe hologram projector works on Valier controllers as well. One in the stack shows it 3 long, and five show it 7 long.\n\n[note]Pipes and hoppers can use any block, so there is no place where a hatch has to go.[/note]",
+      "icon": {
+        "id": "structurelib:item.structurelib.constructableTrigger",
+        "damage": 0
+      },
+      "x": 0,
+      "y": 192,
+      "requires": [
+        "machines.intro"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11300,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11301,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 4
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 50
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo",
+      "name": "§2§lOne Block Wonders",
+      "desc": "The Low Voltage Age is thirty different grey boxes with thirty different fronts. Then comes Medium Voltage, and you build them all again.\n\nValier's §6Arcane single block machines§r run the same GregTech recipes, and you build each one §6once§r:\n\n- They run §62 recipes at once§r, in 80% of the time and on 80% of the EU a tick.\n- A §6Voltage Core§r raises the machine you already have to MV, HV and beyond.\n- Every side takes and gives items and fluids. There is no output side to set.\n- Too high a voltage is refused. Nothing explodes.\n- They have the same §6Tags§r page, filter and magical overclock as the multiblocks.\n\nEach one is made from an LV hull, two basic circuits, brass plates, a §6Runic Brass Core§r and the parts of its trade. The quests around this one are in no order.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine",
+        "damage": 12
+      },
+      "x": 0,
+      "y": 384,
+      "main": true,
+      "requires": [
+        "machines.core",
+        "gtnh:88"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:machine_part",
+              "damage": 4
+            }
+          ],
+          "consume": false
+        },
+        {
+          "type": "optional",
+          "items": [
+            {
+              "id": "gregtech:gt.blockmachines",
+              "damage": 11,
+              "count": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_power",
+      "name": "§2§lPlugged In, or Not",
+      "desc": "Your new machines eat EU. They are also perfectly happy without it.\n\n- §6EU§r comes by GregTech cable on any side, or from the Valier Grid.\n- With no EU, a machine runs on §6magical charge§r alone. Each charge does the work of 32 EU.\n\nFor the overclock you have two choices. §6x2§r without magic costs 2.5 times the EU a tick. With magic you can have §6x2, x3 or x4§r for no more EU a tick than before, and the byproducts become more likely too.\n\n[note]Better magic also saves some of the EU itself, up to 40%.[/note]",
+      "icon": {
+        "id": "minecraft:blaze_powder",
+        "damage": 0
+      },
+      "x": 48,
+      "y": 336,
+      "requires": [
+        "machines.solo",
+        "machines.magic"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "minecraft:blaze_powder",
+              "damage": 0,
+              "count": 8
+            },
+            {
+              "id": "Thaumcraft:ItemShard",
+              "damage": 4,
+              "count": 4
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_number",
+      "name": "§2§lNo Circuit Required",
+      "desc": "Every GregTech engineer has a drawer full of programmed circuits, and the one they need is never in it.\n\nAn Arcane machine has a §6circuit button§r instead. Choose a number from 1 to 24 and it behaves as if that circuit were inside. You don't need the item, and it takes up no slot.\n\nMolds, shapes and lenses still go in like any other item. They are not used up, and pipes can bring them.",
+      "icon": {
+        "id": "gregtech:gt.integrated_circuit",
+        "damage": 1
+      },
+      "x": 48,
+      "y": 432,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_bender",
+      "name": "§2§lBend, Don't Break",
+      "desc": "Hammering plates by hand wastes your metal and all of your patience.\n\nThe §6Arcane Bending Machine§r makes one plate from one ingot, two sheets at a time. The circuit number decides the shape: plates, double plates, foils and more.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine",
+        "damage": 0
+      },
+      "x": 96,
+      "y": 336,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_lathe",
+      "name": "§2§lA Fair Turn",
+      "desc": "Rods are half of every recipe, and filing them by hand is nobody's idea of an industrial age.\n\nThe §6Arcane Lathe§r turns ingots into rods and bolts into screws. It keeps the shavings as well, so take the small dust out along with the rods.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine",
+        "damage": 2
+      },
+      "x": 136,
+      "y": 336,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 2
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_wiremill",
+      "name": "§2§lDown to the Wire",
+      "desc": "Cables, coils and circuits all begin as wire.\n\nThe §6Arcane Wiremill§r pulls an ingot into two wires, where the wire cutter gives you one. Set the circuit number for thicker wire or for fine wire.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine",
+        "damage": 3
+      },
+      "x": 176,
+      "y": 336,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 3
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_cutter",
+      "name": "§2§lThe Cutting Edge",
+      "desc": "A diamond saw blade goes a long way when it has something to cool it.\n\nThe §6Arcane Cutting Machine§r slices logs into planks, rods into bolts and boules into wafers. It needs water, distilled water or lubricant. §6Lubricant§r is by far the fastest, and you use the least of it.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine",
+        "damage": 4
+      },
+      "x": 216,
+      "y": 336,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 4
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_extruder",
+      "name": "§2§lPlay-Doh Physics",
+      "desc": "Push hot metal through a hole, and it comes out the shape of the hole. Civilisation has never found a better trick.\n\nThe §6Arcane Extruder§r needs an §6extruder shape§r, which it doesn't use up. Many of its recipes want more than LV, so this is a good first home for a Voltage Core.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine",
+        "damage": 1
+      },
+      "x": 256,
+      "y": 336,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_press",
+      "name": "§2§lPressing Matters",
+      "desc": "Some things only fit together if you insist.\n\nThe §6Arcane Forming Press§r presses circuit parts and food into shape, with molds that are not used up. One item fills two slots at most, so a full barrel can't push the mold out.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine",
+        "damage": 5
+      },
+      "x": 296,
+      "y": 336,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 5
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_hammer1",
+      "name": "§2§lIf I Had a Hammer",
+      "desc": "The Runic Forge Hammer is a building. The §6Arcane Sledgehammer§r is the same idea for people with one spare block.\n\nIt makes plates, long rods and gravel, and crushes ore without a macerator.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_2",
+        "damage": 15
+      },
+      "x": 336,
+      "y": 336,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_2",
+              "damage": 15
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_compressor",
+      "name": "§2§lPeer Pressure",
+      "desc": "Dust to blocks, plants to balls, and air to something you can put in a cell.\n\nThe §6Arcane Compressor§r runs everything the Runic Squasher does, and with a Voltage Core it goes past LV as well.\n\n[note]It can't do recipes that need a black hole. Neither can you, yet.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_2",
+        "damage": 5
+      },
+      "x": 376,
+      "y": 336,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_2",
+              "damage": 5
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_macerator1",
+      "name": "§2§lDust to Dust",
+      "desc": "GregTech keeps byproducts from you until the HV Macerator. We don't see why you should wait.\n\nThe §6Arcane Macerator§r in one block gives §6every output§r from the day you build it, at LV.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_2",
+        "damage": 4
+      },
+      "x": 96,
+      "y": 376,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_2",
+              "damage": 4
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_thermal",
+      "name": "§2§lSpin Cycle, Hot",
+      "desc": "Purified ore still has secrets, and heat is how you get them out.\n\nThe §6Arcane Thermal Centrifuge§r spins purified ore red hot, into centrifuged ore and two byproducts. It is the slow step in most ore plants, so give it the overclock first.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine",
+        "damage": 6
+      },
+      "x": 136,
+      "y": 376,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 6
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_magnet",
+      "name": "§2§lAttractive Prospects",
+      "desc": "Some dusts have a little iron, gold or neodymium in them. It comes out if you ask with a big enough magnet.\n\nThe §6Arcane Electromagnetic Separator§r takes purified dusts. Its byproducts have small chances, and that is just what a magical overclock is good for.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine",
+        "damage": 7
+      },
+      "x": 176,
+      "y": 376,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 7
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_furnace1",
+      "name": "§2§lThe Last Furnace",
+      "desc": "You have built a stone one, an iron one, a steam one and an electric one. Stop here.\n\nThe one-block §6Arcane Furnace§r smelts everything a furnace does. It takes only what smelts, so you can feed it from a mixed barrel.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_2",
+        "damage": 3
+      },
+      "x": 216,
+      "y": 376,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_2",
+              "damage": 3
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_alloy",
+      "name": "§2§lBetter Together",
+      "desc": "Bronze was the easy one. Red alloy, blue alloy and electrum all want the same thing: two ingredients and some heat.\n\nThe §6Arcane Alloy Smelter§r keeps room for both. One item fills two slots at most, however much of it you have.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_2",
+        "damage": 8
+      },
+      "x": 256,
+      "y": 376,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_2",
+              "damage": 8
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_arc",
+      "name": "§2§lSparks Will Fly",
+      "desc": "Every machine you no longer need is a pile of ingots that hasn't been told yet.\n\nThe §6Arcane Arc Furnace§r melts hulls, pipes and tools back to metal, and it makes §6wrought iron§r and annealed copper in seconds. It needs a little oxygen.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine",
+        "damage": 10
+      },
+      "x": 296,
+      "y": 376,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 10
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_polarizer",
+      "name": "§2§lOpposites Attract",
+      "desc": "A motor is a magnet with ambitions, and motors are in everything.\n\nThe §6Arcane Polarizer§r magnetises rods of iron and steel, and later neodymium and samarium, without redstone.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine",
+        "damage": 8
+      },
+      "x": 336,
+      "y": 376,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 8
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_recycler",
+      "name": "§2§lWaste Not",
+      "desc": "You have eleven thousand cobblestone. You were saving it for something.\n\nThe §6Arcane Recycler§r turns about one item in eight into §6scrap§r. Point its §6Items from§r tag at the barrel that is always full.\n\n[note]A few very cheap items give nothing at all, as in GregTech's own.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine",
+        "damage": 11
+      },
+      "x": 376,
+      "y": 376,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 11
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_mixer1",
+      "name": "§2§lShaken and Stirred",
+      "desc": "For small batches, a whole mixing hall is a bit much.\n\nThe §6Arcane Mixer§r in one block stirs dusts and fluids together. When two recipes use the same things, the circuit number tells them apart.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_2",
+        "damage": 7
+      },
+      "x": 96,
+      "y": 416,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_2",
+              "damage": 7
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_reactor",
+      "name": "§2§lBetter Living Through Chemistry",
+      "desc": "From here on, most of your problems are chemistry. So are most of your solutions.\n\nThe §6Arcane Chemical Reactor§r makes plastics, acids and everything else that is on fire. One fluid comes by pipe. If a recipe wants a second one, bring it in §6cells§r, and the empty cells come back out.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine",
+        "damage": 9
+      },
+      "x": 136,
+      "y": 416,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 9
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_electrolyzer",
+      "name": "§2§lSplitting Hairs",
+      "desc": "Water is hydrogen and oxygen, holding hands. Clay is aluminium in disguise.\n\nThe §6Arcane Electrolyzer§r pulls them apart. Set to §6Fluids by pipe§r, the gases come straight out by pipe or tag, and you don't need a stack of empty cells. A few recipes give three gases or more. Those want the §6Fluids in cells§r setting.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_2",
+        "damage": 11
+      },
+      "x": 176,
+      "y": 416,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_2",
+              "damage": 11
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_centrifuge",
+      "name": "§2§lRound and Round Again",
+      "desc": "The Arcane Separator does this on steam, twenty-four at a time. This one fits in a corner.\n\nThe §6Arcane Centrifuge§r spins dusts into up to six others, and gases into lighter gases. A button in its menu chooses whether fluids come out by pipe or in cells.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_2",
+        "damage": 12
+      },
+      "x": 216,
+      "y": 416,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_2",
+              "damage": 12
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_extractor",
+      "name": "§2§lExtraction Point",
+      "desc": "Rubber from resin was how it all started.\n\nThe §6Arcane Extractor§r is two machines in one block. A button in its menu switches between §6Extract§r and §6Fluid extraction§r, which melts glass, metals and dusts into fluid.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_2",
+        "damage": 6
+      },
+      "x": 256,
+      "y": 416,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_2",
+              "damage": 6
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_bath",
+      "name": "§2§lBath Time",
+      "desc": "Paper, wood pulp, hot ingots and crushed ore. There is hardly a thing that isn't improved by a good soak.\n\nThe §6Arcane Chemical Bath§r runs on whatever you pour in it: water, chlorine, mercury or sodium persulfate, for different byproducts from the same ore.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_2",
+        "damage": 9
+      },
+      "x": 296,
+      "y": 416,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_2",
+              "damage": 9
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_autoclave",
+      "name": "§2§lCrystal Clear",
+      "desc": "Dust to crystals, with a little water and a lot of patience.\n\nThe §6Arcane Autoclave§r grows gems and quartz. With §6distilled water§r it is a sure thing. With plain water it isn't always.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_2",
+        "damage": 1
+      },
+      "x": 336,
+      "y": 416,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_2",
+              "damage": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_distillery",
+      "name": "§2§lMoonshine Ministry",
+      "desc": "Every engineer has a still. Yours has a permit.\n\nThe §6Arcane Distillery§r takes one fluid and gives you one part of it at a time. The circuit number chooses which part. It is how you begin with distilled water and oil.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_2",
+        "damage": 10
+      },
+      "x": 376,
+      "y": 416,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_2",
+              "damage": 10
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_brewer",
+      "name": "§2§lTrouble Brewing",
+      "desc": "§6Lubricant§r from redstone or talc, and biomass from anything green. Your cutting machine will thank you for the first.\n\nThe §6Arcane Brewer§r keeps room for both the plant and the fluid, so it runs nicely from two barrels.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_3",
+        "damage": 2
+      },
+      "x": 96,
+      "y": 456,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_3",
+              "damage": 2
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_fermenter",
+      "name": "§2§lA Little Culture",
+      "desc": "Leave it alone for long enough, and biomass becomes fuel.\n\nThe §6Arcane Fermenter§r works with fluids only, and it is slow by nature. Give it an overclock early.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_3",
+        "damage": 1
+      },
+      "x": 136,
+      "y": 456,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_3",
+              "damage": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_heater",
+      "name": "§2§lHot Stuff",
+      "desc": "Some recipes don't want water. They want hot water.\n\nThe §6Arcane Fluid Heater§r warms fluids for the recipes that ask for them. Set the circuit number when a fluid can become two different things.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_2",
+        "damage": 13
+      },
+      "x": 176,
+      "y": 456,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_2",
+              "damage": 13
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_cooler",
+      "name": "§2§lChill Out",
+      "desc": "Molten metal is only an ingot that hasn't made up its mind.\n\nThe §6Arcane Fluid Cooler§r pours fluids into a §6mold§r and gives you plates, ingots, gears and more. The mold is not used up.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_2",
+        "damage": 14
+      },
+      "x": 216,
+      "y": 456,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_2",
+              "damage": 14
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_canner",
+      "name": "§2§lYes You Can",
+      "desc": "Batteries, cells and lunch. All of them need something put into something else.\n\nThe §6Arcane Canner§r fills and empties containers, for items and for fluids.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine",
+        "damage": 15
+      },
+      "x": 256,
+      "y": 456,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 15
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_assembler",
+      "name": "§2§lSome Assembly Required",
+      "desc": "If you build a single machine from this page, build this one.\n\nThe §6Arcane Assembler§r makes hulls, pumps, motors and nearly every part of nearly every other machine. It takes a fluid as well, and one item never fills more than one slot, so recipes of many parts always fit.\n\nPut its number in with the circuit button and leave your circuits in the drawer.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine",
+        "damage": 12
+      },
+      "x": 296,
+      "y": 456,
+      "main": true,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 12
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_circuit",
+      "name": "§2§lBoard Meeting",
+      "desc": "Circuits are made of boards, chips and swearing. This machine takes care of the boards and chips.\n\nThe §6Arcane Circuit Assembler§r needs molten solder. Soldering alloy goes further than tin, and tin goes further than lead.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine",
+        "damage": 13
+      },
+      "x": 336,
+      "y": 456,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 13
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_engraver",
+      "name": "§2§lLaser Focus",
+      "desc": "Wafers become chips when you shine the right colour at them for long enough.\n\nThe §6Arcane Laser Engraver§r takes a §6lens§r that is not used up. The better chips need a §6cleanroom§r, and the machine works in GregTech's just as GregTech's own do.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine",
+        "damage": 14
+      },
+      "x": 376,
+      "y": 456,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 14
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_printer",
+      "name": "§2§lCopy That",
+      "desc": "It prints things. Some of them are even books.\n\nThe §6Arcane 3D Printer§r colours and copies with dye, as GregTech's printer does.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_3",
+        "damage": 0
+      },
+      "x": 96,
+      "y": 496,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_3",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_packager",
+      "name": "§2§lPack It In",
+      "desc": "Tiny dust to dust, nuggets to ingots, ingots to blocks.\n\nThe §6Arcane Packaging Unit§r has a button with three settings: §6Pack§r for GregTech's own packaging recipes, and §62x2§r and §63x3 crafting§r for everything else. The schematics are built in.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_2",
+        "damage": 0
+      },
+      "x": 136,
+      "y": 496,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_2",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_unpackager",
+      "name": "§2§lUnboxing Video",
+      "desc": "What was packed can be unpacked, and no one will ask you to like and subscribe.\n\nThe §6Arcane Unpackager§r takes wrapped goods, crates and dusts apart again.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_2",
+        "damage": 2
+      },
+      "x": 176,
+      "y": 496,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_2",
+              "damage": 2
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.core_mv",
+      "name": "§6§lMedium Rare Voltage",
+      "desc": "New voltage, new machines. That is how it has always been, and it has always been a pain.\n\nThis is the last time you will think about it. Hold a §6Voltage Core§r and right-click any Arcane machine. That machine is now MV and runs §63 recipes at once§r. It keeps its tags, its filter and whatever is in it.\n\nPut in a better core later, and the old one comes back to you for the next machine.\n\n[note]Give it a cable of its new voltage. It still works on a lower one, but slowly.[/note]",
+      "icon": {
+        "id": "valiertweaks:voltage_core",
+        "damage": 2
+      },
+      "x": 0,
+      "y": 576,
+      "main": true,
+      "requires": [
+        "machines.solo",
+        "gtnh:1148"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:voltage_core",
+              "damage": 2
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 5
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnicianI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.core_hv",
+      "name": "§5§lHigh Hopes",
+      "desc": "An HV core runs §64 recipes at once§r. At this voltage most LV recipes are over before you have closed the menu.\n\nThe machine makes room before it makes speed: it runs as many recipes together as two amps allow, and only then overclocks them. That way you waste no EU.",
+      "icon": {
+        "id": "valiertweaks:voltage_core",
+        "damage": 3
+      },
+      "x": 48,
+      "y": 576,
+      "requires": [
+        "machines.core_mv",
+        "gtnh:160"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:voltage_core",
+              "damage": 3
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnicianI",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.core_ev",
+      "name": "§8§lExtremely Useful",
+      "desc": "Titanium, oil and a cleanroom. An EV core runs §65 recipes at once§r and does all of them in the same block you crafted back in LV.\n\nWithout magic, that is. With it you are up to four times ahead of that.",
+      "icon": {
+        "id": "valiertweaks:voltage_core",
+        "damage": 4
+      },
+      "x": 96,
+      "y": 576,
+      "requires": [
+        "machines.core_hv",
+        "gtnh:176"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:voltage_core",
+              "damage": 4
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 7
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnicianI",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.core_iv",
+      "name": "§9§lInsanely Convenient",
+      "desc": "§66 recipes at once§r. GTNH gives you other multiblocks by now, and they are good. An IV core in a machine you already have is still the quickest way to a new line that works today.",
+      "icon": {
+        "id": "valiertweaks:voltage_core",
+        "damage": 5
+      },
+      "x": 144,
+      "y": 576,
+      "requires": [
+        "machines.core_ev",
+        "gtnh:213"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:voltage_core",
+              "damage": 5
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 8
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnicianI",
+              "damage": 0,
+              "count": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.core_luv",
+      "name": "§d§lAll You Need Is LuV",
+      "desc": "§67 recipes at once§r. Fusion on the horizon, and your little violet box still keeps up.\n\nVoltage Cores go on up to §6UMV§r, each one for one more recipe at a time. There are no more quests for them. By then you won't need us to tell you.",
+      "icon": {
+        "id": "valiertweaks:voltage_core",
+        "damage": 6
+      },
+      "x": 192,
+      "y": 576,
+      "requires": [
+        "machines.core_iv",
+        "gtnh:1493"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:voltage_core",
+              "damage": 6
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnicianI",
+              "damage": 0,
+              "count": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_clean",
+      "name": "§5§lSpotless",
+      "desc": "Some recipes are fussy. They want a room with no dust in it, or no gravity.\n\nArcane machines follow the same rules as GregTech's. Put one inside a working §6cleanroom§r and it does cleanroom recipes. Take it to a §6space station§r and it does low gravity recipes. If a recipe needs either, the menu says so, and nothing is lost.\n\n[note]Tags reach through cleanroom walls, so you need fewer holes in them.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine",
+        "damage": 14
+      },
+      "x": 240,
+      "y": 576,
+      "requires": [
+        "machines.solo_engraver",
+        "machines.core_mv"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_freezer",
+      "name": "§5§lCold Snap",
+      "desc": "GregTech's Vacuum Freezer is a room. This is the same cold in a jar.\n\nThe §6Arcane Void Freezer§r cools hot ingots and turns gases to liquid. Its recipe takes a real Vacuum Freezer controller, because the cold has to come from somewhere.\n\n[note]Most of its recipes want MV or more. Give it a Voltage Core.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_3",
+        "damage": 3
+      },
+      "x": 288,
+      "y": 576,
+      "requires": [
+        "machines.core_mv",
+        "gtnh:160"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_3",
+              "damage": 3
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_implosion",
+      "name": "§5§lQuiet Explosions",
+      "desc": "Industrial diamonds are made by putting dust next to dynamite. The neighbours have complained.\n\nThe §6Arcane Void Compressor§r runs the Implosion Compressor's recipes inside a very small nothing. It still wants the explosives. You just won't hear them.\n\nIts recipe takes GregTech's own controller.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_3",
+        "damage": 4
+      },
+      "x": 336,
+      "y": 576,
+      "requires": [
+        "machines.core_mv",
+        "gtnh:160"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_3",
+              "damage": 4
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 16
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11035,
+              "count": 32
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11057,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnician",
+              "damage": 0,
+              "count": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.solo_all",
+      "name": "§6§lGotta Craft 'Em All",
+      "desc": "Thirty-seven machines. One block each, and not one of them ever has to be built again.\n\nThis quest wants to see §6ten§r of the ones a factory leans on the most. Bring them all at the same time. You can put them back where they were straight after.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine",
+        "damage": 12
+      },
+      "x": 384,
+      "y": 576,
+      "main": true,
+      "requires": [
+        "machines.solo_bender",
+        "machines.solo_lathe",
+        "machines.solo_wiremill",
+        "machines.solo_cutter",
+        "machines.solo_reactor",
+        "machines.solo_assembler",
+        "machines.solo_circuit",
+        "machines.solo_macerator1",
+        "machines.solo_electrolyzer",
+        "machines.solo_centrifuge"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 0
+            },
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 2
+            },
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 3
+            },
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 4
+            },
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 9
+            },
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 12
+            },
+            {
+              "id": "valiertweaks:arcane_machine",
+              "damage": 13
+            },
+            {
+              "id": "valiertweaks:arcane_machine_2",
+              "damage": 4
+            },
+            {
+              "id": "valiertweaks:arcane_machine_2",
+              "damage": 11
+            },
+            {
+              "id": "valiertweaks:arcane_machine_2",
+              "damage": 12
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [
+        {
+          "type": "choice",
+          "items": [
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11305,
+              "count": 64
+            },
+            {
+              "id": "gregtech:gt.metaitem.01",
+              "damage": 11019,
+              "count": 32
+            },
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 5,
+              "count": 3
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinTechnicianI",
+              "damage": 0,
+              "count": 15
+            }
+          ]
+        }
+      ]
     }
   ]
 }
