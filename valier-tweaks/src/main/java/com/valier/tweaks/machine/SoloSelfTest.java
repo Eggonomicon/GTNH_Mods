@@ -634,6 +634,7 @@ public final class SoloSelfTest {
         world.setBlockToAir(bx + 10, y, bz + 10);
         for (Object o : world.getEntitiesWithinAABB(net.minecraft.entity.item.EntityItem.class,
             net.minecraft.util.AxisAlignedBB.getBoundingBox(bx + 8, y - 2, bz + 8, bx + 13, y + 3, bz + 13))) {
+            if (((net.minecraft.entity.Entity) o).isDead) continue; // what earlier checks cleared stays listed until the tick ends
             ItemStack s = ((net.minecraft.entity.item.EntityItem) o).getEntityItem();
             if (s.getItem() == net.minecraft.init.Items.iron_ingot) iron += s.stackSize;
             else if (s.getItem() == com.valier.tweaks.ModBlocks.voltageCore && s.getItemDamage() == 5) cores += s.stackSize;
