@@ -188,6 +188,48 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
                     move(-8, -8.8, 0);
                 }
                 break;
+            case ROLLER:
+                if (p != SoloMesh.HOT) spin(0, s > 0 ? 11 : 6.35, 5.4, s * t * 7, 1, 0, 0);
+                break;
+            case PLATER:
+                if (p == SoloMesh.MOVER) move(0, -.7 + .7 * wave, 0);
+                break;
+            case MOLDER:
+                if (p == SoloMesh.MOVER) move(0, -1.5 * blow(t), 0);
+                break;
+            case WORKTABLE:
+                move(0, .25 + .25 * wave, 0);
+                break;
+            case VAT:
+                if (p != SoloMesh.HOT) move(.3 * Math.sin(t * .05 * s), s * .35 * wave, 0);
+                break;
+            case ALGAE:
+                if (p != SoloMesh.HOT) spin(8, 6.2, 0, s * 3 * wave, 0, 0, 1);
+                break;
+            case APIARY:
+                if (p != SoloMesh.HOT) move(s * 1.5 * Math.sin(t * .07), .9 * Math.sin(t * .11 + s), .2 * Math.sin(t * .5));
+                break;
+            case REGULATOR:
+                if (p == SoloMesh.MOVER) move(0, 1.1 * Math.sin(t * .05), 0);
+                break;
+            case TRANSPOSER:
+                if (p != SoloMesh.HOT) spin(8, 8.8, 0, s * t * 4, 0, 0, 1);
+                break;
+            case INFUSER:
+                if (p != SoloMesh.HOT) spin(8, 0, 6, s * t * 5, 0, 1, 0);
+                break;
+            case ANALYZER:
+                if (p == SoloMesh.MOVER) move(0, 1.7 * wave, 0);
+                break;
+            case REPLICATOR:
+                if (p != SoloMesh.HOT) move(0, 0, -s * .8 * wave);
+                break;
+            case CHARGER:
+                if (p == SoloMesh.MOVER) spin(8, 0, 5.4, t * 6, 0, 1, 0);
+                break;
+            case STATION: // they swing on their rail
+                if (p != SoloMesh.HOT) move(s * .4 * wave, 0, 0);
+                break;
             default: // bubbles
                 if (p == SoloMesh.MOVER) move(0, 1.3 * (t / 34 % 1) - .3, 0);
         }

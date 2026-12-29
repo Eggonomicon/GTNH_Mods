@@ -25,7 +25,7 @@ public class BlockSoloMachine extends BlockArcaneBoiler {
     public static int renderId;
     /** Textures of the models, by name; client only. */
     public static final String[] SKIN = { "hull", "hull_dark", "gold", "stud", "steel", "copper", "belt", "glow", "rune", "vent", "board", "parcel", "swirl", "side",
-        "fire" };
+        "fire", "timber", "lens" };
     @SideOnly(Side.CLIENT)
     public static IIcon[] skin, glyph;
 

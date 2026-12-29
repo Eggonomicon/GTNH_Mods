@@ -259,11 +259,105 @@ def g_implosion(d, n):
         poly(d, n, [(.5 + c * .14, .5 + s * .14), (.5 + c * .27 - s * .07, .5 + s * .27 + c * .07), (.5 + c * .27 + s * .07, .5 + s * .27 - c * .07)])
 
 
+def g_roller(d, n):
+    for y in (.3, .7):
+        for x in (.3, .7):
+            ring(d, n, x, y, .17, .08)
+            dot(d, n, x, y, .05)
+
+
+def g_plater(d, n):
+    for y in (.3, .5, .7):
+        line(d, n, [(.14, y), (.5, y + .16), (.86, y)], .08)
+    poly(d, n, [(.14, .28), (.5, .1), (.86, .28), (.5, .44)])
+
+
+def g_molder(d, n):
+    line(d, n, [(.5, .06), (.5, .3)], .12)
+    poly(d, n, [(.24, .28), (.76, .28), (.76, .42), (.24, .42)])
+    poly(d, n, [(.34, .52), (.66, .52), (.72, .64), (.28, .64)])
+    poly(d, n, [(.22, .7), (.78, .7), (.86, .86), (.14, .86)])
+
+
+def g_worktable(d, n):
+    rect(d, n, .12, .12, .88, .88, .08)
+    for i in (.373, .627):
+        line(d, n, [(i, .12), (i, .88)], .055)
+        line(d, n, [(.12, i), (.88, i)], .055)
+    poly(d, n, [(.4, .4), (.6, .4), (.6, .6), (.4, .6)])
+
+
+def g_vat(d, n):
+    for x, y, r in ((.34, .36, .2), (.7, .3, .11), (.68, .66, .17), (.32, .76, .1)):
+        ring(d, n, x, y, r, .07)
+        dot(d, n, x, y, r * .3)
+
+
+def g_algae(d, n):
+    for x, y in ((.24, .4), (.5, .1), (.76, .3)):
+        line(d, n, [(x, .9), (x, y)], .08)
+        for k in range(2):
+            for s in (-1, 1):
+                line(d, n, [(x, y + .26 + .22 * k), (x + s * .11, y + .12 + .22 * k)], .06)
+
+
+def g_apiary(d, n):
+    for x, y in ((.5, .28), (.29, .66), (.71, .66)):
+        line(d, n, [(x + .22 * math.sin(math.pi / 3 * i), y + .22 * math.cos(math.pi / 3 * i)) for i in range(7)], .07)
+        dot(d, n, x, y, .07)
+
+
+def g_regulator(d, n):
+    line(d, n, [(.36, .66), (.36, .18)], .22)
+    line(d, n, [(.36, .66), (.36, .18)], .08)
+    dot(d, n, .36, .74, .19)
+    for y in (.16, .32, .48):
+        line(d, n, [(.6, y), (.82, y)], .07)
+
+
+def g_transposer(d, n):
+    for s in (-1, 1):
+        line(d, n, [(.5 - s * .34 * math.cos(math.pi * i / 10), .5 - s * .34 * math.sin(math.pi * i / 10)) for i in range(9)], .09)
+        x, y = .5 + s * .34, .5 + s * .02
+        poly(d, n, [(x - .15, y - s * .08), (x + .15, y - s * .08), (x, y + s * .16)])
+    line(d, n, [(.5, .32), (.61, .5), (.5, .68), (.39, .5), (.5, .32)], .06)
+
+
+def g_infuser(d, n):
+    pts = []
+    for i in range(8):
+        r = .44 if i % 2 == 0 else .13
+        pts.append((.5 + r * math.sin(math.pi / 4 * i), .5 - r * math.cos(math.pi / 4 * i)))
+    poly(d, n, pts)
+    for x, y in ((.2, .2), (.8, .2), (.2, .8), (.8, .8)):
+        dot(d, n, x, y, .07)
+
+
+def g_analyzer(d, n):
+    ring(d, n, .42, .4, .3, .09)
+    line(d, n, [(.64, .62), (.9, .88)], .13)
+    line(d, n, [(.28, .4), (.56, .4)], .06)
+
+
+def g_replicator(d, n):
+    rect(d, n, .1, .1, .54, .54, .08)
+    poly(d, n, [(.42, .42), (.9, .42), (.9, .9), (.42, .9)])
+    poly(d, n, [(.63, .52), (.69, .52), (.69, .8), (.63, .8)], 0)
+    poly(d, n, [(.52, .63), (.8, .63), (.8, .69), (.52, .69)], 0)
+
+
+def g_station(d, n):
+    line(d, n, [(.2, .84), (.62, .4)], .15)
+    ring(d, n, .7, .3, .19, .12)
+    poly(d, n, [(.7, .3), (.86, .02), (1, .16)], 0)
+
+
 # In SoloKind's order: {id, how to draw it, colours}
 VIOLET = b.VIOLET
 BLUE = [(6, 40, 90), (16, 90, 180), (50, 160, 250), (140, 220, 255), (230, 250, 255)]
 GREEN = [(10, 50, 8), (40, 120, 16), (100, 210, 40), (170, 250, 90), (235, 255, 200)]
 FIRE = [(90, 20, 6), (180, 60, 10), (250, 130, 30), (255, 200, 90), (255, 245, 210)]
+ROSE = [(80, 10, 60), (170, 40, 130), (240, 110, 210), (255, 180, 240), (255, 235, 252)]
 GLYPH = [('bender', g_bender), ('extruder', g_extruder), ('lathe', g_lathe), ('wiremill', g_wiremill), ('cutter', g_cutter), ('press', g_press),
          ('thermal_centrifuge', g_thermal, FIRE), ('electromagnetic_separator', g_magnet), ('polarizer', g_polarizer), ('chemical_reactor', flask),
          ('arc_furnace', g_arc), ('recycler', recycle, GREEN), ('assembler', gear), ('circuit_assembler', g_circuit), ('laser_engraver', g_engraver),
@@ -271,7 +365,11 @@ GLYPH = [('bender', g_bender), ('extruder', g_extruder), ('lathe', g_lathe), ('w
          ('grinder', g_macerator), ('compressor', g_compressor), ('extractor', g_extractor, BLUE), ('blender', g_mixer), ('alloy_smelter', g_alloy, FIRE),
          ('chemical_bath', g_bath, BLUE), ('distillery', g_distillery), ('electrolyzer', bolt), ('centrifuge', g_centrifuge), ('fluid_heater', g_heater, FIRE),
          ('fluid_cooler', snow, BLUE), ('sledgehammer', g_hammer), ('printer', lambda d, n: (cube(d, n), dot(d, n, .5, .5, .09))),
-         ('fermenter', g_fermenter, GREEN), ('brewer', g_brewer), ('void_freezer', snow, BLUE), ('void_compressor', g_implosion)]
+         ('fermenter', g_fermenter, GREEN), ('brewer', g_brewer), ('void_freezer', snow, BLUE), ('void_compressor', g_implosion),
+         ('rolling_machine', g_roller), ('plating_machine', g_plater, ROSE), ('material_press', g_molder), ('worktable', g_worktable),
+         ('bacterial_vat', g_vat, GREEN), ('algae_reactor', g_algae, GREEN), ('apiary', g_apiary, FIRE), ('temperature_regulator', g_regulator, FIRE),
+         ('essentia_transposer', g_transposer), ('infuser', g_infuser), ('analyzer', g_analyzer, ROSE), ('replicator', g_replicator),
+         ('charger', bolt), ('maintenance_station', g_station, ROSE)]
 
 
 def bevel(cols, seed, base=.5, stud=False, lines=0):

@@ -106,7 +106,7 @@ public final class DevBoiler {
         }
 
         void buildSolo(WorldServer w) {
-            for (int cx = -1; cx <= 2; cx++) for (int cz = -1; cz <= 5; cz++) w.theChunkProviderServer.loadChunk(cx, cz);
+            for (int cx = -1; cx <= 2; cx++) for (int cz = -1; cz <= 6; cz++) w.theChunkProviderServer.loadChunk(cx, cz);
             for (com.valier.tweaks.machine.SoloKind k : com.valier.tweaks.machine.SoloKind.ALL) {
                 int x = k.ordinal() % 4 * 2, z = k.ordinal() / 4 * 6;
                 for (int h = -1; h < 2; h++) {
@@ -212,24 +212,24 @@ public final class DevBoiler {
         static final int EACH = 34;
 
         static double[][] soloViews() {
-            double[][] v = new double[15][];
-            for (int i = 0; i < 10; i++) v[i] = new double[] { 1.9, 3.35, i * 6 - 3.6, -20, 18, 5000, 0 };
-            v[10] = new double[] { 14, 3.5, -4.2, -16, 18, 13500, 0 }; // tiers and overclocks, at dusk
-            v[11] = new double[] { 5.5, 3.6, 5.0, 160, 20, 5000, 0 }; // their backs
-            v[12] = new double[] { 16, 3.5, -4.2, 0, 18, 14500, 1 };
-            v[13] = new double[] { 16, 3.5, -4.2, 0, 18, 14500, 11 };
-            v[14] = new double[] { 12, 3.5, 7, 0, 18, 5000, 2 };
+            double[][] v = new double[18][];
+            for (int i = 0; i < 13; i++) v[i] = new double[] { 1.9, 3.35, i * 6 - 3.6, -20, 18, 5000, 0 };
+            v[13] = new double[] { 14, 3.5, -4.2, -16, 18, 13500, 0 }; // tiers and overclocks, at dusk
+            v[14] = new double[] { 5.5, 3.6, 5.0, 160, 20, 5000, 0 }; // their backs
+            v[15] = new double[] { 16, 3.5, -4.2, 0, 18, 14500, 1 };
+            v[16] = new double[] { 16, 3.5, -4.2, 0, 18, 14500, 11 };
+            v[17] = new double[] { 12, 3.5, 7, 0, 18, 5000, 2 };
             return v;
         }
 
         static String[] soloNames() {
-            String[] n = new String[15];
-            for (int i = 0; i < 10; i++) n[i] = "row" + i;
-            n[10] = "overclocked";
-            n[11] = "backs";
-            n[12] = "menu";
-            n[13] = "menu-tags";
-            n[14] = "items";
+            String[] n = new String[18];
+            for (int i = 0; i < 13; i++) n[i] = "row" + i;
+            n[13] = "overclocked";
+            n[14] = "backs";
+            n[15] = "menu";
+            n[16] = "menu-tags";
+            n[17] = "items";
             return n;
         }
 

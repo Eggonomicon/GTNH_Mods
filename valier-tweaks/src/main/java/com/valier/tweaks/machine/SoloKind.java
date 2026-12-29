@@ -43,7 +43,22 @@ public enum SoloKind {
     FERMENTER("fermenter", "Fermenter", 0x80E040, 2, true),
     BREWER("brewer", "Brewer", 0xD060FF, 2, true),
     FREEZER("void_freezer", "Void Freezer", 0x60D8FF, 2, true),
-    IMPLOSION("void_compressor", "Void Compressor", 0xA040FF, 2, false);
+    IMPLOSION("void_compressor", "Void Compressor", 0xA040FF, 2, false),
+    // 2.21.0: the rest of the catalogue. Those with work of their own say so in SoloWork
+    ROLLER("rolling_machine", "Rolling Machine", 0xC075FF, 1, false),
+    PLATER("plating_machine", "Plating Machine", 0xF9A2E7, 1, true),
+    MOLDER("material_press", "Material Press", 0xC275FF, 0, false),
+    WORKTABLE("worktable", "Worktable", 0xD289FF, 2, false),
+    VAT("bacterial_vat", "Bacterial Vat", 0xA8ED5B, 2, true),
+    ALGAE("algae_reactor", "Algae Reactor", 0x90E050, 0, true),
+    APIARY("apiary", "Apiary", 0xFFC567, 0, false),
+    REGULATOR("temperature_regulator", "Temperature Regulator", 0xF78D91, 0, true),
+    TRANSPOSER("essentia_transposer", "Essentia Transposer", 0xC275FF, 0, false),
+    INFUSER("infuser", "Infuser", 0xC860FF, 1, false),
+    ANALYZER("analyzer", "Analyzer", 0xF9A2E7, 0, true),
+    REPLICATOR("replicator", "Replicator", 0xB070FF, 0, true),
+    CHARGER("charger", "Charger", 0xD289FF, 0, false),
+    STATION("maintenance_station", "Maintenance Station", 0xF9A2E7, 0, false);
 
     public static final SoloKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
