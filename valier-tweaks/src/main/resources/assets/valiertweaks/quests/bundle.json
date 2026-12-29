@@ -314,6 +314,176 @@
      }
     }
    }
+  },
+  {
+   "key": "valiermachines",
+   "uuid": "d1e31f3a-fd75-5d49-8c55-e124f509d3f3",
+   "after": "Valier Logistics",
+   "line": {
+    "properties:10": {
+     "betterquesting:10": {
+      "bg_image:8": "",
+      "bg_size:3": 256,
+      "desc:8": "Valier's multiblocks: the Arcane Boiler, the steam machines and the magic that overclocks them.",
+      "icon:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_boiler"
+      },
+      "name:8": "Valier Machines",
+      "visibility:8": "UNLOCKED"
+     }
+    },
+    "questLineIDHigh:4": -3322777761848402615,
+    "questLineIDLow:4": -8334507986533100557,
+    "quests:9": {
+     "0:10": {
+      "questIDHigh:4": -7494299353716662345,
+      "questIDLow:4": -5629626227938377036,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 0,
+      "y:3": 96
+     },
+     "1:10": {
+      "questIDHigh:4": 3142043085469604270,
+      "questIDLow:4": -6189670249592435207,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 48,
+      "y:3": 96
+     },
+     "2:10": {
+      "questIDHigh:4": -9160631124543450112,
+      "questIDLow:4": -5333423113331871058,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 96,
+      "y:3": 48
+     },
+     "3:10": {
+      "questIDHigh:4": -6819429356918449371,
+      "questIDLow:4": -7588173602070164996,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 144,
+      "y:3": 48
+     },
+     "4:10": {
+      "questIDHigh:4": -3415199471438964945,
+      "questIDLow:4": -8885285318320329122,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 192,
+      "y:3": 48
+     },
+     "5:10": {
+      "questIDHigh:4": -8610255644154310178,
+      "questIDLow:4": -6370731421975298499,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 144,
+      "y:3": 0
+     },
+     "6:10": {
+      "questIDHigh:4": -4509780354962730350,
+      "questIDLow:4": -8037044219422919588,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 192,
+      "y:3": 0
+     },
+     "7:10": {
+      "questIDHigh:4": 9173665290975664818,
+      "questIDLow:4": -5172406144320055191,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 240,
+      "y:3": 0
+     },
+     "8:10": {
+      "questIDHigh:4": 8004112320642044336,
+      "questIDLow:4": -6328980097865471606,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 96,
+      "y:3": 144
+     },
+     "9:10": {
+      "questIDHigh:4": 8862287790965412543,
+      "questIDLow:4": -7445328277344023792,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 144,
+      "y:3": 144
+     },
+     "10:10": {
+      "questIDHigh:4": 2016907614079768007,
+      "questIDLow:4": -8560023286733493135,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 192,
+      "y:3": 144
+     },
+     "11:10": {
+      "questIDHigh:4": 4289442918971101910,
+      "questIDLow:4": -8443521806000561111,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 240,
+      "y:3": 144
+     },
+     "12:10": {
+      "questIDHigh:4": 4900833480264733498,
+      "questIDLow:4": -8969642350190595264,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 144,
+      "y:3": 192
+     },
+     "13:10": {
+      "questIDHigh:4": 1258927642649973975,
+      "questIDLow:4": -6343323804468255552,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 192,
+      "y:3": 192
+     },
+     "14:10": {
+      "questIDHigh:4": -8668141173647977724,
+      "questIDLow:4": -5759544195837385326,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 240,
+      "y:3": 192
+     },
+     "15:10": {
+      "questIDHigh:4": -6032406141441188103,
+      "questIDLow:4": -7185290959211041351,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 144,
+      "y:3": 240
+     },
+     "16:10": {
+      "questIDHigh:4": 5299224637024590170,
+      "questIDLow:4": -5737366426007242186,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 192,
+      "y:3": 240
+     },
+     "17:10": {
+      "questIDHigh:4": 167897081433313341,
+      "questIDLow:4": -6798961619151506516,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 288,
+      "y:3": 144
+     }
+    }
+   }
   }
  ],
  "quests": [
@@ -4258,7 +4428,1965 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 44
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Learn how Valier's multiblocks are built and fed.\n\n1. Each is one controller and a few kinds of block, 3 wide and §63 to 7 long§r. Longer does more.\n2. Place the controller and right-click it. Its menu lists the blocks it needs, shows them in the world, and §6Build it§r places the ones you carry.\n3. There are no hatches or buses. Pipes, hoppers and AE2 can use §6any block§r of a finished machine.\n4. Its §6Tags§r page takes from and gives to linked Valier barrels by name, with no pipes at all.\n5. Every machine can be §6overclocked§r, and magic makes that cheap.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_boiler"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 1,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lValier Machines",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -7494299353716662345,
+   "questIDLow:4": -5629626227938377036,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -7494299353716662345,
+     "questIDLow:4": -5629626227938377036
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Craft §620 Arcane Brick Casings§r.\n\n1. Recipe: 4 bricks, 4 bronze plates and an iron plate. The assembler needs only 2 bricks and 3 bronze plates.\n2. They are the walls of every Valier multiblock. A 5 long boiler takes 20, a 5 long steam machine 34.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:machine_part"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lArcane Brick Casings",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 3142043085469604270,
+   "questIDLow:4": -6189670249592435207,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 20,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:machine_part"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 3142043085469604270,
+     "questIDLow:4": -6189670249592435207
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Craft an §6Arcane Boiler Controller§r.\n\n1. Recipe: 4 steel plates, 2 Arcane Brick Casings, a cauldron, a furnace and a block of lapis.\n2. 5 long, it also takes 20 casings, 24 Brass-Bound Boiler Shells, 2 Arcane Chimneys and 3 Ember Glass Tanks.\n3. It makes 1.5 times the steam of Railcraft's largest boiler, with more from each piece of fuel, and it never explodes.\n4. It burns anything a furnace does, and GregTech's and Railcraft's liquid boiler fuels.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_boiler"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 1,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lArcane Boiler",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -9160631124543450112,
+   "questIDLow:4": -5333423113331871058,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_boiler"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -9160631124543450112,
+     "questIDLow:4": -5333423113331871058
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Finish the boiler and make steam.\n\n1. Give it water and fuel by pipe, hopper or hand.\n2. It heats up first; the hotter it is, the more steam it makes.\n3. It stores millions of mB of steam and stops burning when full.\n4. The six §6Burn only§r places in its menu choose its fuel.\n\n[note]Steam goes into any pipe or tank touching it. Pipes can pull it out too.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 1,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:machine_part"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lFirst Steam",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -6819429356918449371,
+   "questIDLow:4": -7588173602070164996,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -6819429356918449371,
+     "questIDLow:4": -7588173602070164996
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Run the boiler from barrels by tag.\n\n1. Link a barrel of charcoal and a fluid barrel of water: give each a channel name in its menu.\n2. On the boiler's §6Tags§r page, write those names in §6Fuel from§r and §6Water from§r.\n3. Write a fluid barrel's name in §6Steam to§r. A Wireless fluid pipe face on Push with the same tag gets steam too.\n4. Several names go in one box, with commas between.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:fluid_barrel"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lA Boiler Without Pipes",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -3415199471438964945,
+   "questIDLow:4": -8885285318320329122,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -9160631124543450112,
+     "questIDLow:4": -5333423113331871058
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Get blaze powder, an Ember Shard or a Thaumcraft shard to overclock with.\n\n1. §6x2§r works without magic, on 2.5 times the fuel or steam.\n2. With magical charge, §6x2, x3 and x4§r cost no extra, and good magic saves up to 40%.\n3. Charge comes from ember, Thaumcraft shards, wisp essence, blaze powder, essentia (by tube or barrel tag) or an ember receptor on the machine.\n4. §6Order§r saves the most. When the charge runs out, x3 and x4 fall back to x2.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 1,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:magic_source"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 1,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lFueled by Magic",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -8610255644154310178,
+   "questIDLow:4": -6370731421975298499,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "minecraft:blaze_powder"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiermagic:shard_ember"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "Thaumcraft:ItemShard"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "Thaumcraft:ItemShard"
+      },
+      "4:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "Thaumcraft:ItemShard"
+      },
+      "5:10": {
+       "Count:3": 1,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "Thaumcraft:ItemShard"
+      },
+      "6:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "Thaumcraft:ItemShard"
+      },
+      "7:10": {
+       "Count:3": 1,
+       "Damage:2": 5,
+       "OreDict:8": "",
+       "id:8": "Thaumcraft:ItemShard"
+      },
+      "8:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "Thaumcraft:ItemShard"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -8610255644154310178,
+     "questIDLow:4": -6370731421975298499
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Craft an §6Ember Well§r.\n\n1. Recipe: 2 Arcane Brick Casings, 2 steel plates, 2 pistons, a diamond, a hopper and an Ember Shard.\n2. It makes Ember Shards by itself, at any height and without fuel. Steam makes it faster.\n3. Its tag sends the shards to a barrel, and a machine's §6Magic from§r tag takes them there.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:magic_source"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lEmber Well",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -4509780354962730350,
+   "questIDLow:4": -8037044219422919588,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:magic_source"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -8610255644154310178,
+     "questIDLow:4": -6370731421975298499
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Craft an §6Aetheric Condenser§r.\n\n1. Recipe: 2 Arcane Brick Casings, 2 brass plates, 2 Ember Glass Tanks, a diamond, a hopper and any Thaumcraft shard.\n2. Choose a primal shard in its menu. It makes them by itself, without fuel, and faster on steam.\n3. Order shards are the best to overclock with.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 1,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:magic_source"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lAetheric Condenser",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 9173665290975664818,
+   "questIDLow:4": -5172406144320055191,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:magic_source"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 3142043085469604270,
+     "questIDLow:4": -6189670249592435207
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Craft §63 Runic Brass Cores§r.\n\n1. Recipe: 4 brass plates and 4 small bronze pipes. The assembler needs 2 of each.\n2. They run through the middle of a steam machine. 5 long, one takes 3 cores, 34 casings, 7 shells and 2 tanks.\n3. All eight steam machines are built the same way: only the controller differs.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 4,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:machine_part"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lRunic Brass Cores",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 8004112320642044336,
+   "questIDLow:4": -6328980097865471606,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 3,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:machine_part"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 8004112320642044336,
+     "questIDLow:4": -6328980097865471606
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Craft an §6Arcane Macerator Controller§r.\n\n1. It runs GregTech's Macerator recipes up to LV on steam, 8 to 24 at once. The controller takes 2 bronze and 2 brass plates, 2 casings, a Runic Brass Core, a block of lapis and a diamond.\n2. It gives §6every§r output of a recipe, byproducts too. GregTech's steam macerator gives only the first.\n\n[note]It is faster than GregTech's steel steam multiblock and uses less steam for each recipe.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 1,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:steam_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 1,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lArcane Macerator",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 8862287790965412543,
+   "questIDLow:4": -7445328277344023792,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:steam_machine"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 8004112320642044336,
+     "questIDLow:4": -6328980097865471606
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Craft an §6Alchemical Washer Controller§r.\n\n1. It runs GregTech's Ore Washing Plant recipes up to LV on steam, 8 to 24 at once. The controller takes 2 bronze and 2 brass plates, 2 casings, a Runic Brass Core, a block of lapis and a cauldron.\n2. It needs water: by pipe, bucket or the §6Fluid from§r tag.\n3. A button in its menu switches it to simple washing.\n\n[note]It is faster than GregTech's steel steam multiblock and uses less steam for each recipe.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 2,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:steam_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lAlchemical Washer",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 2016907614079768007,
+   "questIDLow:4": -8560023286733493135,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:steam_machine"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 8004112320642044336,
+     "questIDLow:4": -6328980097865471606
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Craft an §6Arcane Separator Controller§r.\n\n1. It runs GregTech's Centrifuge recipes up to LV on steam, 8 to 24 at once. The controller takes 2 bronze and 2 brass plates, 2 casings, a Runic Brass Core, a block of lapis and a bronze gear.\n2. Fluids it makes come out by pipe or its §6Fluid to§r tag.\n\n[note]It is faster than GregTech's steel steam multiblock and uses less steam for each recipe.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 3,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:steam_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lArcane Separator",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 4289442918971101910,
+   "questIDLow:4": -8443521806000561111,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:steam_machine"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 8004112320642044336,
+     "questIDLow:4": -6328980097865471606
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Craft a §6Runic Squasher Controller§r.\n\n1. It runs GregTech's Compressor recipes up to LV on steam, 8 to 24 at once. The controller takes 2 bronze and 2 brass plates, 2 casings, a Runic Brass Core, a block of lapis and a piston.\n\n[note]It is faster than GregTech's steel steam multiblock and uses less steam for each recipe.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:steam_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lRunic Squasher",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 4900833480264733498,
+   "questIDLow:4": -8969642350190595264,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:steam_machine"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 8004112320642044336,
+     "questIDLow:4": -6328980097865471606
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Craft a §6Runic Forge Hammer Controller§r.\n\n1. It runs GregTech's Forge Hammer recipes up to LV on steam, 8 to 24 at once. The controller takes 2 bronze and 2 brass plates, 2 casings, a Runic Brass Core, a block of lapis and an anvil.\n\n[note]It is faster than GregTech's steel steam multiblock and uses less steam for each recipe.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 4,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:steam_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lRunic Forge Hammer",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 1258927642649973975,
+   "questIDLow:4": -6343323804468255552,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:steam_machine"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 8004112320642044336,
+     "questIDLow:4": -6328980097865471606
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Craft an §6Arcane Alloy Fuser Controller§r.\n\n1. It runs GregTech's Alloy Smelter recipes up to LV on steam, 8 to 24 at once. The controller takes 2 bronze and 2 brass plates, 2 casings, a Runic Brass Core, a block of lapis and nether bricks.\n2. One item fills two of its slots at most, so a full barrel can't shut the other metal out.\n\n[note]It is faster than GregTech's steel steam multiblock and uses less steam for each recipe.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 5,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:steam_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lArcane Alloy Fuser",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -8668141173647977724,
+   "questIDLow:4": -5759544195837385326,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 5,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:steam_machine"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 8004112320642044336,
+     "questIDLow:4": -6328980097865471606
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Craft an §6Arcane Furnace Controller§r.\n\n1. It runs GregTech's Furnace recipes up to LV on steam, 8 to 24 at once. The controller takes 2 bronze and 2 brass plates, 2 casings, a Runic Brass Core, a block of lapis and a furnace.\n2. A button in its menu switches between smelting, smoking and blasting.\n\n[note]It is faster than GregTech's steel steam multiblock and uses less steam for each recipe.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 6,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:steam_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lArcane Furnace",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -6032406141441188103,
+   "questIDLow:4": -7185290959211041351,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:steam_machine"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 8004112320642044336,
+     "questIDLow:4": -6328980097865471606
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Craft an §6Arcane Mixer Controller§r.\n\n1. It runs GregTech's Mixer recipes up to LV on steam, 8 to 24 at once. The controller takes 2 bronze and 2 brass plates, 2 casings, a Runic Brass Core, a block of lapis and a tin rotor.\n2. Set the programmed circuit in its menu; no circuit item is needed.\n\n[note]It is faster than GregTech's steel steam multiblock and uses less steam for each recipe.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 7,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:steam_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lArcane Mixer",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 5299224637024590170,
+   "questIDLow:4": -5737366426007242186,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:steam_machine"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 8862287790965412543,
+     "questIDLow:4": -7445328277344023792
+    },
+    "1:10": {
+     "questIDHigh:4": -8610255644154310178,
+     "questIDLow:4": -6370731421975298499
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Overclock a steam machine with magic.\n\n1. On magic, each second, third and further output of a recipe is more likely: §61.5 times at x2, 2 times at x3 and 3 times at x4§r.\n2. An output can reach 100% and no more, so a recipe never gives more than it lists.\n3. Hover over the arrow in the menu to see each output's chance now.\n4. Ore run through an overclocked macerator, washer and separator gives the most.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 1,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:steam_machine"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 1,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lMore Byproducts",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 167897081433313341,
+   "questIDLow:4": -6798961619151506516,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
   }
  ],
- "version": "f6a33d8a42491f2b"
+ "version": "52b02e2dff28beb6"
 }

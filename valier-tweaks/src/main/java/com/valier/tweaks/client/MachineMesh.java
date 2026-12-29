@@ -14,14 +14,16 @@ import com.valier.tweaks.ValierTweaks;
 final class MachineMesh {
 
     static final int BRICK = 0, BRASS = 1, STAVES = 2, PANEL = 3, GLASS = 4, GLOW = 5, FIRE = 6, FIRE_VIOLET = 7, RUNE_FLAME = 8, RUNE_A = 9,
-        RUNE_B = 10, CIRCLE = 11;
-    private static final ResourceLocation[] TEX = new ResourceLocation[12];
+        RUNE_B = 10, CIRCLE = 11, SWIRL = 12, RUNES = 13; // + SteamKind ordinal
+    private static final ResourceLocation[] TEX = new ResourceLocation[RUNES + com.valier.tweaks.machine.SteamKind.ALL.length];
 
     static {
         String[] n = { "blocks/arcane_casing", "models/boiler_brass", "models/boiler_staves", "models/boiler_panel", "models/boiler_glass",
             "models/boiler_glow", "models/boiler_fire", "models/boiler_fire_violet", "models/boiler_rune_flame", "models/boiler_rune_a",
-            "models/boiler_rune_b", "models/boiler_circle" };
+            "models/boiler_rune_b", "models/boiler_circle", "models/boiler_swirl" };
         for (int i = 0; i < n.length; i++) TEX[i] = new ResourceLocation(ValierTweaks.MODID, "textures/" + n[i] + ".png");
+        for (com.valier.tweaks.machine.SteamKind k : com.valier.tweaks.machine.SteamKind.ALL)
+            TEX[RUNES + k.ordinal()] = new ResourceLocation(ValierTweaks.MODID, "textures/models/rune_" + k.id + ".png");
     }
 
     static final Tessellator T = Tessellator.instance;

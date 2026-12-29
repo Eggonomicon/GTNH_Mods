@@ -26,20 +26,25 @@ import com.valier.tweaks.ValierTweaks;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/** 2.18.0: the Arcane Boiler's controller block ({@link TileArcaneBoiler}); right-click for its menu, or with water. */
+/** 2.18.0: the Arcane Boiler's controller block ({@link TileArcaneBoiler}); right-click for its menu, or with water. Since 2.19.0 the
+ * steam machines' ({@link BlockSteamMachine}) builds on it. */
 public class BlockArcaneBoiler extends BlockContainer {
 
     @SideOnly(Side.CLIENT)
     private IIcon front, side;
 
     public BlockArcaneBoiler() {
+        this("arcane_boiler");
+    }
+
+    BlockArcaneBoiler(String name) {
         super(Material.rock);
         setHardness(3.0F);
         setResistance(15.0F);
         setStepSound(soundTypeStone);
         setHarvestLevel("pickaxe", 0);
         setLightOpacity(0);
-        setBlockName(ValierTweaks.MODID + ".arcane_boiler");
+        setBlockName(ValierTweaks.MODID + "." + name);
     }
 
     @Override
@@ -47,9 +52,9 @@ public class BlockArcaneBoiler extends BlockContainer {
         return new TileArcaneBoiler();
     }
 
-    static TileArcaneBoiler at(IBlockAccess w, int x, int y, int z) {
+    static TileMachine at(IBlockAccess w, int x, int y, int z) {
         TileEntity te = w.getTileEntity(x, y, z);
-        return te instanceof TileArcaneBoiler ? (TileArcaneBoiler) te : null;
+        return te instanceof TileMachine ? (TileMachine) te : null;
     }
 
     @Override
@@ -68,7 +73,7 @@ public class BlockArcaneBoiler extends BlockContainer {
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(IBlockAccess w, int x, int y, int z, int s) {
-        TileArcaneBoiler b = at(w, x, y, z);
+        TileMachine b = at(w, x, y, z);
         return b != null && s == b.facing ? front : side;
     }
 
@@ -86,7 +91,7 @@ public class BlockArcaneBoiler extends BlockContainer {
     @SideOnly(Side.CLIENT)
     public boolean shouldSideBeRendered(IBlockAccess w, int x, int y, int z, int s) {
         ForgeDirection d = ForgeDirection.getOrientation(s);
-        TileArcaneBoiler b = at(w, x - d.offsetX, y - d.offsetY, z - d.offsetZ);
+        TileMachine b = at(w, x - d.offsetX, y - d.offsetY, z - d.offsetZ);
         return (b == null || b.length <= 0) && !w.getBlock(x, y, z)
             .isOpaqueCube();
     }
@@ -98,13 +103,13 @@ public class BlockArcaneBoiler extends BlockContainer {
 
     @Override
     public int getLightValue(IBlockAccess w, int x, int y, int z) {
-        TileArcaneBoiler b = at(w, x, y, z);
-        return b != null && (b.shownFire || b.status == TileArcaneBoiler.RUNNING || b.status == TileArcaneBoiler.HEATING) ? 14 : 0;
+        TileMachine b = at(w, x, y, z);
+        return b != null && b.working() ? 14 : 0;
     }
 
     @Override
     public void onBlockPlacedBy(World w, int x, int y, int z, EntityLivingBase placer, ItemStack stack) {
-        TileArcaneBoiler b = at(w, x, y, z);
+        TileMachine b = at(w, x, y, z);
         if (b == null) return;
         b.facing = new int[] { 2, 5, 3, 4 }[MathHelper.floor_double(placer.rotationYaw * 4.0F / 360.0F + 0.5D) & 3];
         if (placer instanceof EntityPlayer) b.owner = placer.getUniqueID();
@@ -113,13 +118,13 @@ public class BlockArcaneBoiler extends BlockContainer {
 
     @Override
     public void onNeighborBlockChange(World w, int x, int y, int z, Block n) {
-        TileArcaneBoiler b = w.isRemote ? null : at(w, x, y, z);
+        TileMachine b = w.isRemote ? null : at(w, x, y, z);
         if (b != null) b.lookAround();
     }
 
     @Override
     public void breakBlock(World w, int x, int y, int z, Block block, int meta) {
-        TileArcaneBoiler b = at(w, x, y, z);
+        TileMachine b = at(w, x, y, z);
         if (b != null && !w.isRemote) {
             if (b.length > 0) b.unform();
             b.dropAll();
@@ -130,8 +135,8 @@ public class BlockArcaneBoiler extends BlockContainer {
     @Override
     public boolean onBlockActivated(World w, int x, int y, int z, EntityPlayer p, int s, float hx, float hy, float hz) {
         if (w.isRemote) return true;
-        TileArcaneBoiler b = at(w, x, y, z);
-        return b != null && click(b, p);
+        TileMachine b = at(w, x, y, z);
+        return b != null && b.click(p);
     }
 
     /** A water bucket empties into it; anything else opens the menu. */
@@ -141,23 +146,24 @@ public class BlockArcaneBoiler extends BlockContainer {
             p.addChatMessage(new ChatComponentText(EnumChatFormatting.RED + "You can't change this boiler: it's protected."));
             return true;
         }
+        if (!bucket(b, p)) p.openGui(ValierTweaks.instance, ValierGui.BOILER, w, b.xCoord, b.yCoord, b.zCoord);
+        return true;
+    }
+
+    /** Empties a held water bucket (or cell) into a finished machine that takes water; false when it isn't one. */
+    static boolean bucket(TileMachine b, EntityPlayer p) {
         ItemStack held = p.getHeldItem();
         FluidStack f = held == null ? null : FluidContainerRegistry.getFluidForFilledItem(held);
-        if (f != null && f.getFluid() == FluidRegistry.WATER && b.machine() != null) {
-            if (b.pour(f, false) >= f.amount) {
-                b.pour(f, true);
-                if (!p.capabilities.isCreativeMode) {
-                    ItemStack one = held.copy();
-                    one.stackSize = 1;
-                    ItemStack empty = FluidContainerRegistry.drainFluidContainer(one);
-                    p.inventory.decrStackSize(p.inventory.currentItem, 1);
-                    if (empty != null) LootSpawners.give(p, empty);
-                    p.inventoryContainer.detectAndSendChanges();
-                }
-            }
-            return true;
-        }
-        p.openGui(ValierTweaks.instance, ValierGui.BOILER, w, b.xCoord, b.yCoord, b.zCoord);
+        if (f == null || f.getFluid() != FluidRegistry.WATER || b.machine() == null || !b.pours(f.getFluid())) return false;
+        if (b.pour(f, false) < f.amount) return true;
+        b.pour(f, true);
+        if (p.capabilities.isCreativeMode) return true;
+        ItemStack one = held.copy();
+        one.stackSize = 1;
+        ItemStack empty = FluidContainerRegistry.drainFluidContainer(one);
+        p.inventory.decrStackSize(p.inventory.currentItem, 1);
+        if (empty != null) LootSpawners.give(p, empty);
+        p.inventoryContainer.detectAndSendChanges();
         return true;
     }
 
@@ -168,7 +174,7 @@ public class BlockArcaneBoiler extends BlockContainer {
 
     @Override
     public int getComparatorInputOverride(World w, int x, int y, int z, int s) {
-        TileArcaneBoiler b = at(w, x, y, z);
+        TileMachine b = at(w, x, y, z);
         return b == null ? 0 : b.comparator();
     }
 }

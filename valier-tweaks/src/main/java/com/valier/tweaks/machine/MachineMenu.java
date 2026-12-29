@@ -20,7 +20,7 @@ import com.valier.tweaks.pipe.ValierMenu;
 /** 2.18.0: a Valier machine's menu: its slots, the player's, and its state sent twice a second while it is open. */
 public abstract class MachineMenu extends Container implements ValierMenu {
 
-    public static final int OVERCLOCK = 40, REDSTONE = 41, FILTER = 42, TAG = 43, BUILD = 44, ASPECT = 45;
+    public static final int OVERCLOCK = 40, REDSTONE = 41, FILTER = 42, TAG = 43, BUILD = 44, ASPECT = 45, CIRCUIT = 46, MODE = 47;
 
     final World world;
     public final int x, y, z;
@@ -61,6 +61,62 @@ public abstract class MachineMenu extends Container implements ValierMenu {
     abstract NBTTagCompound state();
 
     abstract boolean act(EntityPlayer p, int action, int a, int b, ItemStack stack, String text);
+
+    /** The state every multiblock has (2.19.0). */
+    void common(NBTTagCompound t, TileMachine b) {
+        t.setInteger("Length", b.length);
+        t.setInteger("Status", b.status);
+        t.setInteger("Charge", (int) b.charge);
+        t.setInteger("Saving", (int) Math.round(b.saving * 100));
+        t.setInteger("Overclock", b.overclock);
+        t.setInteger("Level", b.level);
+        t.setInteger("Redstone", b.redstone);
+        for (int i = 0; i < b.tags.length; i++) t.setString("Tag" + i, b.tags[i]);
+        for (int i = 0; i < b.filter.length; i++) if (b.filter[i] != null) t.setTag("Filter" + i, b.filter[i].writeToNBT(new NBTTagCompound()));
+        if (b.length <= 0) for (int l = Shape.MIN; l <= Shape.MAX; l++) {
+            int[][] m = new int[Shape.MAX * 15][];
+            int n = b.shape()
+                .missing(world, x, y, z, b.facing, l, m);
+            int[] by = new int[BlockMachinePart.NAMES.length];
+            for (int i = 0; i < n && i < m.length; i++) by[m[i][3]]++;
+            t.setIntArray("Missing" + l, by);
+        }
+    }
+
+    /** The actions every multiblock has; {@code fits}: what its filter may hold. */
+    boolean common(TileMachine b, EntityPlayer p, int action, int a, int button, ItemStack stack, String text,
+        java.util.function.Predicate<ItemStack> fits) {
+        switch (action) {
+            case OVERCLOCK:
+                b.overclock = Math.max(0, Math.min(TileMachine.LEVELS - 1, a));
+                ValierTweaks.LOG.info("{} set the {} at {} {} {} to overclock {}", p.getCommandSenderName(), b.title(), x, y, z, b.overclock);
+                return true;
+            case REDSTONE:
+                b.redstone = (b.redstone + 1) % 3;
+                return true;
+            case FILTER:
+            case com.valier.tweaks.pipe.PipeActionMessage.SET_SLOT: {
+                if (a < 0 || a >= b.filter.length) return false;
+                ItemStack st = action == FILTER ? button == 1 ? null : p.inventory.getItemStack() : stack;
+                if (st != null) {
+                    if (!fits.test(st)) return false;
+                    st = st.copy();
+                    st.stackSize = 1;
+                }
+                b.filter[a] = st;
+                return true;
+            }
+            case TAG:
+                b.setTag(a, text);
+                return true;
+            case BUILD:
+                if (b.length > 0 || a < Shape.MIN || a > Shape.MAX) return false;
+                b.build(p, a);
+                return true;
+            default:
+                return false;
+        }
+    }
 
     @Override
     public boolean canInteractWith(EntityPlayer p) {

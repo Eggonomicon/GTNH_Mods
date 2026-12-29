@@ -28,8 +28,8 @@ import cpw.mods.fml.relauncher.SideOnly;
  */
 public class BlockMachinePart extends BlockContainer {
 
-    public static final int CASING = 0, SHELL = 1, CHIMNEY = 2, TANK = 3, FORMED = 8;
-    public static final String[] NAMES = { "arcane_casing", "boiler_shell", "arcane_chimney", "arcane_tank" };
+    public static final int CASING = 0, SHELL = 1, CHIMNEY = 2, TANK = 3, CORE = 4, FORMED = 8;
+    public static final String[] NAMES = { "arcane_casing", "boiler_shell", "arcane_chimney", "arcane_tank", "arcane_core" };
 
     @SideOnly(Side.CLIENT)
     private IIcon[] side, top;
@@ -114,7 +114,7 @@ public class BlockMachinePart extends BlockContainer {
         for (int i = 0; i < NAMES.length; i++) list.add(new ItemStack(item, 1, i));
     }
 
-    static TileArcaneBoiler machine(IBlockAccess w, int x, int y, int z) {
+    static TileMachine machine(IBlockAccess w, int x, int y, int z) {
         TileEntity te = w.getTileEntity(x, y, z);
         return te instanceof TileMachinePart ? ((TileMachinePart) te).machine() : null;
     }
@@ -123,19 +123,19 @@ public class BlockMachinePart extends BlockContainer {
     public boolean onBlockActivated(World w, int x, int y, int z, EntityPlayer p, int s, float hx, float hy, float hz) {
         if (!formed(w.getBlockMetadata(x, y, z))) return false;
         if (w.isRemote) return true;
-        TileArcaneBoiler b = machine(w, x, y, z);
-        return b != null && BlockArcaneBoiler.click(b, p);
+        TileMachine b = machine(w, x, y, z);
+        return b != null && b.click(p);
     }
 
     @Override
     public void onBlockAdded(World w, int x, int y, int z) {
         super.onBlockAdded(w, x, y, z);
-        TileArcaneBoiler.changedNear(w, x, y, z);
+        TileMachine.changedNear(w, x, y, z);
     }
 
     @Override
     public void breakBlock(World w, int x, int y, int z, Block b, int meta) {
-        TileArcaneBoiler m = machine(w, x, y, z);
+        TileMachine m = machine(w, x, y, z);
         super.breakBlock(w, x, y, z, b, meta);
         if (m != null) m.partGone();
     }
@@ -143,7 +143,7 @@ public class BlockMachinePart extends BlockContainer {
     @Override
     public void onNeighborBlockChange(World w, int x, int y, int z, Block b) {
         if (w.isRemote || !formed(w.getBlockMetadata(x, y, z))) return;
-        TileArcaneBoiler m = machine(w, x, y, z);
+        TileMachine m = machine(w, x, y, z);
         if (m != null) m.lookAround();
     }
 }

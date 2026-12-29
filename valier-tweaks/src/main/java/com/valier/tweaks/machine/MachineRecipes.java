@@ -23,6 +23,9 @@ import cpw.mods.fml.common.registry.GameRegistry;
  * Boiler Shell:          4 steel plates, 2 brass plates, 2 steel screws, hammer  (assembler: 4 steel, 2 brass plates; 60 EU/t, 20 s)
  * Arcane Chimney:        6 bricks, 2 brass plates                      (assembler: 4 bricks, 2 brass plates)
  * Ember Glass Tank:      4 glass, 4 brass plates                       (assembler: 3 glass, 3 brass plates)
+ * Runic Brass Core:      4 brass plates, 4 small bronze pipes          (assembler: 2 plates, 2 pipes) (2.19.0)
+ * Steam machines:        2 bronze and 2 brass plates, 2 casings, a core, a block of lapis, and what it works with: a
+ *                        piston, a diamond, a cauldron, a bronze gear, an anvil, nether bricks, a furnace or a tin rotor
  * Controller:            4 steel plates, 2 casings, a cauldron, a furnace, a block of lapis
  * Ember Well:            2 casings, 2 steel plates, 2 pistons, a diamond, a hopper, an Ember Shard
  * Aetheric Condenser:    2 casings, 2 brass plates, 2 Ember Glass Tanks, a diamond, a hopper, any Thaumcraft shard
@@ -53,6 +56,12 @@ public final class MachineRecipes {
         ItemStack boiler = new ItemStack(ModBlocks.arcaneBoiler);
         craft(boiler, "SCS", "BFB", "SLS", 'S', steel, 'C', new ItemStack(net.minecraft.init.Items.cauldron), 'B', casing, 'F',
             new ItemStack(Blocks.furnace), 'L', "blockLapis");
+        if (gt) craft(part(BlockMachinePart.CORE, 1), "PTP", "T T", "PTP", 'P', brass, 'T', "pipeSmallBronze");
+        else craft(part(BlockMachinePart.CORE, 1), "PTP", "T T", "PTP", 'P', brass, 'T', "ingotIron");
+        Object[] tool = { new ItemStack(Blocks.piston), "gemDiamond", new ItemStack(net.minecraft.init.Items.cauldron), gt ? "gearGtBronze" : "ingotGold",
+            new ItemStack(Blocks.anvil), new ItemStack(Blocks.nether_brick), new ItemStack(Blocks.furnace), gt ? "rotorTin" : "stickWood" };
+        for (SteamKind k : SteamKind.ALL) craft(new ItemStack(ModBlocks.steamMachine, 1, k.ordinal()), "SXS", "CKC", "BLB", 'S', bronze, 'X',
+            tool[k.ordinal()], 'C', casing, 'K', part(BlockMachinePart.CORE, 1), 'B', brass, 'L', "blockLapis");
         ItemStack ember = MagicFuels.emberShard();
         if (ember != null) craft(new ItemStack(ModBlocks.magicSource, 1, 0), "SDS", "PEP", "CHC", 'S', steel, 'D', "gemDiamond", 'P',
             new ItemStack(Blocks.piston), 'E', ember, 'C', casing, 'H', hopper);
@@ -63,8 +72,10 @@ public final class MachineRecipes {
                 new ItemStack(shard, 1, OreDictionary.WILDCARD_VALUE), 'C', casing, 'H', hopper);
         }
         if (!gt) return;
+        if (Loader.isModLoaded("NotEnoughItems")) SteamRecipes.nei();
         ValierRecipes.assembler(part(BlockMachinePart.CASING, 1), 10, ValierRecipes.STEAM, new ItemStack(Blocks.brick_block, 2), ValierRecipes.ore(bronze, 3));
         ValierRecipes.assembler(part(BlockMachinePart.SHELL, 1), 20, 60, ValierRecipes.ore(steel, 4), ValierRecipes.ore(brass, 2));
+        ValierRecipes.assembler(part(BlockMachinePart.CORE, 1), 10, ValierRecipes.STEAM, ValierRecipes.ore(brass, 2), ValierRecipes.ore("pipeSmallBronze", 2));
         ValierRecipes.assembler(part(BlockMachinePart.CHIMNEY, 1), 10, ValierRecipes.STEAM, new ItemStack(Blocks.brick_block, 4), ValierRecipes.ore(brass, 2));
         ValierRecipes.assembler(part(BlockMachinePart.TANK, 1), 10, ValierRecipes.STEAM, new ItemStack(Blocks.glass, 3), ValierRecipes.ore(brass, 3));
     }

@@ -72,10 +72,11 @@ public final class QuestSelfTest {
             SelfTest.check(start != null && start.error == null && !start.why.startsWith("self-test") && !start.why.startsWith("/valiertweaks"),
                 "quests: it ran by itself after BetterQuesting loaded (" + (start == null ? "no run" : start.summary()) + ")");
             SelfTest.check(present(ours) == ours.size() && linesPresent(lines) == lines.size(),
-                "quests: all " + ours.size() + " Valier Logistics quests and its line are in the live database");
+                "quests: all " + ours.size() + " Valier quests and their " + lines.size() + " lines are in the live database");
             int after = QuestInstaller.orderOf(AFTER);
             SelfTest.check(after >= 0 && ldb.getOrderIndex(lines.get(0)) == after + 1,
                 "quests: the line comes right after \"" + AFTER + "\" (" + ldb.getOrderIndex(lines.get(0)) + " after " + after + ")");
+            SelfTest.check(lines.size() == 2 && ldb.getOrderIndex(lines.get(1)) == after + 2, "quests: and Valier Machines right after that (" + ldb.getOrderIndex(lines.get(1)) + ")");
 
             // every item and prerequisite is real
             List<String> bad = new ArrayList<>();
@@ -216,6 +217,12 @@ public final class QuestSelfTest {
             case "grid_point":
             case "grid_cell":
                 return com.valier.tweaks.grid.GridTier.COUNT - 1;
+            case "machine_part":
+                return com.valier.tweaks.machine.BlockMachinePart.NAMES.length - 1;
+            case "magic_source":
+                return 1;
+            case "steam_machine":
+                return com.valier.tweaks.machine.SteamKind.ALL.length - 1;
             default:
                 return 0;
         }

@@ -200,7 +200,7 @@ public final class MachineSelfTest {
         run(b, 3);
         int[] used = new int[4];
         for (int k = 0; k < 4; k++) used[k] = 64 - (player.inventory.getStackInSlot(k) == null ? 0 : player.inventory.getStackInSlot(k).stackSize);
-        check(left == 0 && b.length == 5 && java.util.Arrays.equals(used, n5), "Build it: placed from the player's inventory, exactly the blocks it needs ("
+        check(left == 0 && b.length == 5 && java.util.Arrays.equals(used, java.util.Arrays.copyOf(n5, 4)), "Build it: placed from the player's inventory, exactly the blocks it needs ("
             + left + " missing, used " + java.util.Arrays.toString(used) + ")");
         player.capabilities.isCreativeMode = op;
         for (int k = 0; k < 4; k++) player.inventory.setInventorySlotContents(k, null);
@@ -439,7 +439,7 @@ public final class MachineSelfTest {
             for (gregtech.api.util.GTRecipe f : found) if (f != r && f.mOutputs.length > 0 && r.mOutputs.length > 0 && (mine || ours.contains(f)) && !(own(f.mOutputs[0]) && own(r.mOutputs[0])
                 && f.mOutputs[0].isItemEqual(r.mOutputs[0]))) clash += r.mOutputs[0].getDisplayName() + " / " + f.mOutputs[0].getDisplayName() + "; ";
         }
-        check(ours.size() >= 4 && clash.isEmpty(), ours.size() + " new assembler recipes clash with none of the " + near.size() + " that share an input (" + clash + ")");
+        check(ours.size() >= 5 && clash.isEmpty(), ours.size() + " new assembler recipes clash with none of the " + near.size() + " that share an input (" + clash + ")");
         int hand = 0;
         clash = "";
         for (Object o : net.minecraft.item.crafting.CraftingManager.getInstance()
@@ -465,12 +465,12 @@ public final class MachineSelfTest {
                 .findMatchingRecipe(grid, world);
             if (out == null || !out.isItemEqual(r.getRecipeOutput())) clash += r.getRecipeOutput().getDisplayName() + " gives " + (out == null ? "nothing" : out.getDisplayName()) + "; ";
         }
-        check(hand >= 7 && clash.isEmpty(), hand + " new crafting recipes give what they should (" + clash + ")");
+        check(hand >= 16 && clash.isEmpty(), hand + " new crafting recipes give what they should (" + clash + ")");
     }
 
     static boolean own(ItemStack s) {
         net.minecraft.block.Block b = s == null || s.getItem() == null ? null : net.minecraft.block.Block.getBlockFromItem(s.getItem());
-        return b != null && (b == ModBlocks.machinePart || b == ModBlocks.arcaneBoiler || b == ModBlocks.magicSource);
+        return b != null && (b == ModBlocks.machinePart || b == ModBlocks.steamMachine || b == ModBlocks.arcaneBoiler || b == ModBlocks.magicSource);
     }
 
     static String key(ItemStack s) {

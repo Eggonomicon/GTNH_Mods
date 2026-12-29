@@ -29,8 +29,10 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  */
 public final class DevBoiler {
 
-    public static final boolean ENABLED = "boiler".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
-    private static final String PREFIX = "valier-boiler-", WORLD = "valier-devboiler";
+    /** 2.19.0: {@code -PvalierDevClient=steam} shows the steam machines instead. */
+    static final boolean STEAM = "steam".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
+    public static final boolean ENABLED = STEAM || "boiler".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
+    private static final String PREFIX = STEAM ? "valier-steam-" : "valier-boiler-", WORLD = "valier-devboiler";
     static volatile boolean built;
     static volatile int y0, ask, done;
     static volatile long clock = 6000;
@@ -66,6 +68,10 @@ public final class DevBoiler {
                 return;
             }
             w.setWorldTime(clock);
+            if (STEAM) {
+                steam(w, p);
+                return;
+            }
             MachineShots.keep(w, PLAIN[0], y0, PLAIN[1], 0);
             MachineShots.keep(w, MAGIC[0], y0, MAGIC[1], 15_000);
             MachineShots.keep(w, SMALL[0], y0, SMALL[1], 0);
@@ -81,6 +87,21 @@ public final class DevBoiler {
             done = a;
         }
 
+        /** The steam machines: 5 long at work along z 0, on magic along z 16, then a 3 and a 7 long, idle and unfinished ones. */
+        void steam(WorldServer w, EntityPlayerMP p) {
+            for (int i = 0; i < 8; i++) {
+                MachineShots.keepSteam(w, i * 7, y0, 0, true, 0);
+                MachineShots.keepSteam(w, i * 7, y0, 16, true, 15_000);
+            }
+            MachineShots.keepSteam(w, 0, y0, 30, true, 0);
+            MachineShots.keepSteam(w, 7, y0, 30, false, 0);
+            int a = ask;
+            if (a == done) return;
+            if (a == 1) p.openGui(ValierTweaks.instance, ValierGui.STEAM_MACHINE, w, 14, y0 + 1, 16);
+            else if (a == 2) p.openGui(ValierTweaks.instance, ValierGui.STEAM_MACHINE, w, 21, y0 + 1, 30);
+            done = a;
+        }
+
         void build(WorldServer w) {
             for (int cx = -3; cx <= 4; cx++) for (int cz = -3; cz <= 4; cz++) w.theChunkProviderServer.loadChunk(cx, cz);
             w.getGameRules()
@@ -91,6 +112,20 @@ public final class DevBoiler {
                 .func_147139_a(net.minecraft.world.EnumDifficulty.PEACEFUL);
             y0 = w.getHeightValue(0, 0);
             for (int x = -16; x < 40; x++) for (int z = -14; z < 36; z++) if ((x * 7 + z * 13 & 3) != 0) w.setBlock(x, y0 - 1, z, Blocks.stonebrick, (x * 3 + z * 5 & 7) == 0 ? 2 : 0, 2);
+            if (STEAM) {
+                for (int cx = 0; cx <= 5; cx++) for (int cz = -2; cz <= 4; cz++) w.theChunkProviderServer.loadChunk(cx, cz);
+                for (int x = 40; x < 70; x++) for (int z = -14; z < 44; z++) if ((x * 7 + z * 13 & 3) != 0) w.setBlock(x, y0 - 1, z, Blocks.stonebrick, 0, 2);
+                for (com.valier.tweaks.machine.SteamKind k : com.valier.tweaks.machine.SteamKind.ALL) {
+                    MachineShots.steam(w, k.ordinal() * 7, y0, 0, k, 5, true, 0);
+                    MachineShots.steam(w, k.ordinal() * 7, y0, 16, k, 5, true, 3);
+                    w.setBlock(-12 + k.ordinal(), y0 + 1, -4, ModBlocks.steamMachine, k.ordinal(), 3);
+                    w.setBlock(-12 + k.ordinal(), y0, -4, ModBlocks.machinePart, k.ordinal() % 5, 3);
+                }
+                MachineShots.steam(w, 0, y0, 30, com.valier.tweaks.machine.SteamKind.HAMMER, 7, true, 0);
+                MachineShots.steam(w, 7, y0, 30, com.valier.tweaks.machine.SteamKind.MACERATOR, 3, true, 0);
+                MachineShots.steam(w, 21, y0, 30, com.valier.tweaks.machine.SteamKind.WASHER, 5, false, 0);
+                return;
+            }
             MachineShots.boiler(w, PLAIN[0], y0, PLAIN[1], 2, 5, true, 0, 0);
             MachineShots.boiler(w, MAGIC[0], y0, MAGIC[1], 2, 5, true, 3, 15_000);
             MachineShots.boiler(w, HALF[0], y0, HALF[1], 2, 5, false, 0, 0);
@@ -115,7 +150,7 @@ public final class DevBoiler {
         private int ticks, t = -1, shot;
 
         /** {x, eye height, z, yaw, pitch, time of day, what to ask of the server (0 nothing)}; one a picture. */
-        static final double[][] VIEW = { { -4.9, 3.3, -2.7, -50, 9, 5000, 0 }, // front and side, day
+        static final double[][] VIEW = STEAM ? steamViews() : new double[][] { { -4.9, 3.3, -2.7, -50, 9, 5000, 0 }, // front and side, day
             { 9.1, 3.3, -2.7, -50, 9, 13000, 0 }, // overclocked, dusk
             { 19.4, 4.4, 7.2, 126, 18, 13000, 0 }, // its back and tanks
             { .5, 2.6, -4.4, 0, 2, 5000, 0 }, // the front
@@ -124,9 +159,36 @@ public final class DevBoiler {
             { 23.6, 4.6, -2.6, -48, 18, 5000, 4 }, // outlines of what is missing
             { 8.0, 3.2, -5.2, -40, 10, 14500, 1 }, // menus
             { 8.0, 3.2, -5.2, -40, 10, 14500, 11 }, { 22.5, 5.0, -5.0, -40, 24, 5000, 2 }, { -10.5, 1.9, -8.3, 0, 8, 5000, 3 } };
-        static final String[] NAME = { "1-running", "2-overclocked", "3-overclocked-back", "4-front", "5-sizes", "6-blocks", "7-outlines", "8-menu", "9-menu-tags",
+        static final String[] NAME = STEAM ? steamNames() : new String[] { "1-running", "2-overclocked", "3-overclocked-back", "4-front", "5-sizes", "6-blocks", "7-outlines", "8-menu", "9-menu-tags",
             "10-menu-build", "11-menu-well" };
         static final int EACH = 34;
+
+        static double[][] steamViews() {
+            double[][] v = new double[17][];
+            for (int i = 0; i < 8; i++) {
+                v[i] = new double[] { i * 7 - 3.4, 3.7, -3.3, -42, 16, 5000, 0 };
+                v[8 + i] = v[i];
+            }
+            for (int i = 0; i < 4; i++) v[8 + i] = new double[] { i * 14 + 2.5, 5.2, 9.0, 0, 18, 13200, 0 }; // on magic, two at once
+            v[12] = new double[] { 3.5, 6.0, 23.5, 0, 26, 5000, 0 }; // sizes
+            v[13] = new double[] { -8.0, 2.4, -8.6, 0, 9, 5000, 0 }; // the blocks
+            v[14] = new double[] { 14.5, 3.2, 10, 0, 10, 14500, 1 };
+            v[15] = new double[] { 14.5, 3.2, 10, 0, 10, 14500, 11 };
+            v[16] = new double[] { 18, 4, 25, -30, 20, 5000, 2 };
+            return v;
+        }
+
+        static String[] steamNames() {
+            String[] n = new String[17];
+            for (com.valier.tweaks.machine.SteamKind k : com.valier.tweaks.machine.SteamKind.ALL) n[k.ordinal()] = "1" + k.ordinal() + "-" + k.id;
+            for (int i = 0; i < 4; i++) n[8 + i] = "2" + i + "-overclocked";
+            n[12] = "3-sizes";
+            n[13] = "4-blocks";
+            n[14] = "5-menu";
+            n[15] = "6-menu-tags";
+            n[16] = "7-menu-build";
+            return n;
+        }
 
         @SubscribeEvent
         public void onClientTick(TickEvent.ClientTickEvent event) {
@@ -170,7 +232,7 @@ public final class DevBoiler {
                 if (!menu && mc.currentScreen != null) mc.displayGuiScreen(null);
                 if (in < 0) return;
                 if (in == 2 && want > 0 && want != 11) ask = want;
-                if (in == 6 && want == 11 && mc.currentScreen instanceof GuiArcaneBoiler) ((GuiArcaneBoiler) mc.currentScreen).tagPage = true;
+                if (in == 6 && want == 11 && mc.currentScreen instanceof GuiMachine) ((GuiMachine) mc.currentScreen).tagPage = true;
                 if (menu && in > 4) org.lwjgl.input.Mouse.setCursorPosition(mc.displayWidth - 20, 20);
                 if (in == EACH - 4) {
                     ScreenShotHelper.saveScreenshot(mc.mcDataDir, PREFIX + NAME[shot] + ".png", mc.displayWidth, mc.displayHeight, mc.getFramebuffer());

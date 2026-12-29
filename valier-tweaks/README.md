@@ -6,6 +6,46 @@ Gameplay additions for the Valier server. **Since 2.0.0 it is needed on the serv
 The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar
 (the same jar, named `valiertweaks.jar`; keep only one Valier Tweaks jar in `mods`).
 
+## 2.19.0: eight steam machines and a quest line (every player needs 2.19.0)
+
+Valier's versions of GregTech's steam multiblocks. They run GregTech's own recipes, up to 32 EU/t, on steam.
+
+| Machine | Takes the place of | |
+|---|---|---|
+| Runic Squasher | Steam Squasher (compressor) | |
+| Arcane Macerator | Steam Grinder (macerator) | every byproduct |
+| Alchemical Washer | Steam Purifier | ore washing or simple washing |
+| Arcane Separator | Steam Separator (centrifuge) | fluids out too |
+| Runic Forge Hammer | Steam Presser (forge hammer) | |
+| Arcane Alloy Fuser | Steam Fuser (alloy smelter) | |
+| Arcane Furnace | Steam Oven | smelting, smoking or blasting |
+| Arcane Mixer | Steam Blender | programmed circuit chosen in its menu |
+
+| Macerating the same ore | GregTech, bronze | GregTech, steel | Ours, 5 long |
+|---|---|---|---|
+| Recipes a second | 0.24 | 0.49 | 1.23 |
+| Steam a recipe | 1,667 mB | 1,622 mB | 1,304 mB |
+| Byproducts | none | none | all of them |
+
+(Measured by `selftest steammachines`, which runs GregTech's and ours side by side.)
+
+* **Building**: 3 wide, 3 to 7 long, all of the same blocks (casings, boiler shells, tanks and the new Runic Brass Core); only the
+  controller differs. Four recipes at once for each block behind the front: 8 to 24.
+* **In and out**: any block of it, for pipes, Conduits, hoppers and AE2 buses
+  (`selftest aestorage` runs one on each). Tags for items, fluids, steam and magic, in and out; six
+  filter slots; a redstone setting; it holds 1,000,000 mB of steam.
+* **Overclock**: x2 costs 25% more steam a recipe, or runs on magic. x3 and x4 need magic and fall back to x2 without it. On magic
+  a recipe costs no more steam, less the magical fuel's saving.
+* **Byproducts on magic**: the second, third and later outputs of a recipe are 1.5, 2 or 3 times as likely at x2, x3 and x4, up to
+  100%. A recipe never gives more than it lists, and its first output stays as it is. The menu's arrow shows each chance.
+* With no room for everything a recipe could give, it waits and uses nothing.
+* NEI shows them beside GregTech's machines on the recipe pages.
+
+A machine costs the server about a microsecond a tick. Pictures: `docs/screenshots-2190`.
+
+**Quests**: a new line, **Valier Machines**, after Valier Logistics: 18 quests for building and feeding the Arcane Boiler, magical
+fuel, the Ember Well, the Aetheric Condenser, the eight steam machines and their byproducts. Nobody loses progress.
+
 ## 2.18.0: the Arcane Boiler, the Ember Well and the Aetheric Condenser (every player needs 2.18.0)
 
 The first Valier machine: a multiblock that takes the place of Railcraft's boilers.

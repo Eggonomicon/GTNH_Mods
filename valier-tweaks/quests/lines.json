@@ -10,6 +10,17 @@
       },
       "visibility": "UNLOCKED",
       "after": "Handle Logistics with Pipes"
+    },
+    {
+      "key": "valiermachines",
+      "name": "Valier Machines",
+      "desc": "Valier's multiblocks: the Arcane Boiler, the steam machines and the magic that overclocks them.",
+      "icon": {
+        "id": "valiertweaks:arcane_boiler",
+        "damage": 0
+      },
+      "visibility": "UNLOCKED",
+      "after": "Valier Logistics"
     }
   ]
 }

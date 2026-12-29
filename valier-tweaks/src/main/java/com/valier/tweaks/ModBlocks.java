@@ -23,6 +23,7 @@ public final class ModBlocks {
     public static com.valier.tweaks.storage.BlockTankController fluidController, essentiaController;
     /** 2.18.0: the Arcane Boiler, the blocks Valier machines are built of, and the Ember Well and Aetheric Condenser. */
     public static com.valier.tweaks.machine.BlockArcaneBoiler arcaneBoiler;
+    public static com.valier.tweaks.machine.BlockSteamMachine steamMachine;
     public static com.valier.tweaks.machine.BlockMachinePart machinePart;
     public static com.valier.tweaks.machine.BlockMagicSource magicSource;
     public static com.valier.tweaks.storage.ItemSatchel satchel, flask;
@@ -114,6 +115,10 @@ public final class ModBlocks {
         arcaneBoiler.setCreativeTab(tab);
         GameRegistry.registerBlock(arcaneBoiler, com.valier.tweaks.machine.ItemBlockMagic.class, "arcane_boiler");
         GameRegistry.registerTileEntity(com.valier.tweaks.machine.TileArcaneBoiler.class, ValierTweaks.MODID + ".ArcaneBoiler");
+        steamMachine = new com.valier.tweaks.machine.BlockSteamMachine(); // 2.19.0
+        steamMachine.setCreativeTab(tab);
+        GameRegistry.registerBlock(steamMachine, com.valier.tweaks.machine.ItemBlockSteamMachine.class, "steam_machine");
+        GameRegistry.registerTileEntity(com.valier.tweaks.machine.TileSteamMachine.class, ValierTweaks.MODID + ".SteamMachine");
         machinePart = new com.valier.tweaks.machine.BlockMachinePart();
         machinePart.setCreativeTab(tab);
         GameRegistry.registerBlock(machinePart, com.valier.tweaks.machine.ItemBlockMachinePart.class, "machine_part");

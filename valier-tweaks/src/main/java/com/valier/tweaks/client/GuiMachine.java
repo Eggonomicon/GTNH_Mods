@@ -1,0 +1,331 @@
+package com.valier.tweaks.client;
+
+import java.util.List;
+
+import net.minecraft.client.gui.GuiTextField;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.EnumChatFormatting;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidStack;
+
+import org.lwjgl.input.Keyboard;
+import org.lwjgl.opengl.GL11;
+
+import com.valier.tweaks.ModBlocks;
+import com.valier.tweaks.ValierTweaks;
+import com.valier.tweaks.machine.MachineMenu;
+import com.valier.tweaks.machine.Shape;
+import com.valier.tweaks.machine.TileMachine;
+import com.valier.tweaks.pipe.PipeActionMessage;
+
+/**
+ * 2.19.0: what the multiblocks' menus share: before it is finished, the blocks it needs; then its own page, with the
+ * overclock buttons, filter and redstone button, and a page of tags. Taken out of 2.18.0's Arcane Boiler menu.
+ */
+abstract class GuiMachine extends ValierScreen {
+
+    static final String[] LEVEL = { "Steady", "Stoked", "Kindled", "Ascendant" };
+    static final int GAUGE_Y = 20, GAUGE_H = 58, MULT[] = { 1, 2, 3, 4 };
+
+    final MachineMenu c;
+    private final String title, back;
+    private final String[] tag;
+    private final String[][] tagTip;
+    private final Shape shape;
+    private final int own, filterX, filterY;
+    private final GuiTextField[] fields;
+    private final String[] known;
+    boolean tagPage;
+    int size = 5;
+
+    /** own: its slots; back: the page button's name for its own page; the filter's 6 places start at filterX, filterY. */
+    GuiMachine(MachineMenu c, String title, String back, String[] tag, String[][] tagTip, Shape shape, int own, int filterX, int filterY) {
+        super(c);
+        this.c = c;
+        this.title = title;
+        this.back = back;
+        this.tag = tag;
+        this.tagTip = tagTip;
+        this.shape = shape;
+        this.own = own;
+        this.filterX = filterX;
+        this.filterY = filterY;
+        fields = new GuiTextField[tag.length];
+        known = new String[tag.length];
+    }
+
+    static final int FILTERS = 6;
+
+    /** Where one of its slots is, x or y. */
+    abstract int slotAt(int slot, int xy);
+
+    abstract boolean magicSlot(int slot);
+
+    /** Gauges and the like on its own page. */
+    abstract void drawMain(int mx, int my);
+
+    abstract void drawMainText();
+
+    abstract List<String> mainTip(int gx, int gy);
+
+    abstract List<String> levelTip(int k);
+
+    /** A line about what it would do, on the page before it is finished. */
+    abstract String promise(int length);
+
+    abstract List<String> filterTip(ItemStack f);
+
+    abstract List<String> pageTip();
+
+    int i(String key) {
+        return c.s.getInteger(key);
+    }
+
+    boolean formed() {
+        return i("Length") > 0;
+    }
+
+    boolean main() {
+        return formed() && !tagPage;
+    }
+
+    @Override
+    void send(int action, int a, int b) {
+        ValierTweaks.NET.sendToServer(new PipeActionMessage(c.windowId, action, a, b, null, null));
+    }
+
+    private void sendTag(int n) {
+        known[n] = fields[n].getText()
+            .trim();
+        ValierTweaks.NET.sendToServer(new PipeActionMessage(c.windowId, MachineMenu.TAG, n, 0, null, known[n]));
+    }
+
+    ItemStack filter(int n) {
+        NBTTagCompound t = c.s;
+        return t.hasKey("Filter" + n) ? ItemStack.loadItemStackFromNBT(t.getCompoundTag("Filter" + n)) : null;
+    }
+
+    /** The overclock buttons, from x. */
+    void levels(int x, int y) {
+        for (int n = 0; n < TileMachine.LEVELS; n++) {
+            int k = n;
+            Widget w = add(x + 36 * n, y, 34, 14, b -> send(MachineMenu.OVERCLOCK, k, 0));
+            w.visible = this::main;
+            w.text = () -> "x" + MULT[k];
+            w.on = () -> i("Overclock") == k;
+            w.colour = () -> i("Overclock") == k ? 0xFFE08CFF : 0xFFFFFFFF;
+            w.tip = () -> levelTip(k);
+        }
+    }
+
+    void redstone(int x, int y) {
+        Widget red = add(x, y, 18, 18, b -> send(MachineMenu.REDSTONE, 0, 0));
+        red.visible = this::main;
+        red.item = () -> new ItemStack(i("Redstone") == 0 ? net.minecraft.init.Items.gunpowder
+            : i("Redstone") == 1 ? net.minecraft.init.Items.redstone : net.minecraft.init.Items.glowstone_dust);
+        red.tip = () -> lines(EnumChatFormatting.WHITE + (i("Redstone") == 0 ? "Always on" : i("Redstone") == 1 ? "On with a redstone signal"
+            : "Off with a redstone signal"), EnumChatFormatting.GRAY + "Click to change.");
+    }
+
+    @Override
+    public void initGui() {
+        super.initGui();
+        widgets.clear();
+        Keyboard.enableRepeatEvents(true);
+        int gap = tag.length > 4 ? 19 : 24;
+        for (int n = 0; n < fields.length; n++) {
+            String was = fields[n] == null ? null : fields[n].getText();
+            fields[n] = new GuiTextField(fontRendererObj, guiLeft + 72, guiTop + 25 + gap * n, xSize - 84, 12);
+            fields[n].setMaxStringLength(TileMachine.MAX_TAGS_TEXT);
+            fields[n].setText(was != null ? was : c.s.getString("Tag" + n));
+        }
+        Widget page = add(xSize - 42, 4, 36, 13, b -> {
+            leaveFields();
+            tagPage = !tagPage;
+        });
+        page.visible = this::formed;
+        page.text = () -> tagPage ? back : "Tags";
+        page.tip = () -> tagPage ? lines("Back to the machine") : pageTip();
+        for (int n = 0; n < FILTERS; n++) {
+            int k = n;
+            Widget w = add(filterX + 19 * n, filterY, 18, 18, b -> send(MachineMenu.FILTER, k, b));
+            w.flat = true;
+            w.visible = this::main;
+            w.tip = () -> filterTip(filter(k));
+        }
+        // Before it is finished
+        Widget less = add(120, 24, 14, 14, b -> size = Math.max(Shape.MIN, size - 1));
+        Widget more = add(162, 24, 14, 14, b -> size = Math.min(Shape.MAX, size + 1));
+        less.text = () -> "-";
+        more.text = () -> "+";
+        less.visible = more.visible = () -> !formed();
+        Widget build = add(xSize - 92, 122, 84, 16, b -> send(MachineMenu.BUILD, size, 0));
+        build.visible = () -> !formed();
+        build.text = () -> "Build it";
+        build.tip = () -> lines(EnumChatFormatting.WHITE + "Build it", "Places the blocks you carry", "where they belong.");
+    }
+
+    private void leaveFields() {
+        for (int n = 0; n < fields.length; n++) {
+            fields[n].setFocused(false);
+            if (!fields[n].getText()
+                .trim()
+                .equals(c.s.getString("Tag" + n))) sendTag(n);
+        }
+    }
+
+    @Override
+    public void updateScreen() {
+        super.updateScreen();
+        if (c.s.hasKey("Length") && !formed()) RenderArcaneBoiler.plan(c.x, c.y, c.z, size); // its outlines in the world
+        for (int n = 0; n < fields.length; n++) {
+            fields[n].updateCursorCounter();
+            String now = c.s.getString("Tag" + n);
+            if (!fields[n].isFocused() && !now.equals(known[n])) {
+                known[n] = now;
+                fields[n].setText(now);
+            }
+        }
+    }
+
+    // ---- drawing ----------------------------------------------------------------------------------------------------
+
+    void gauge(int x, double full, Fluid f, int colour) {
+        int x0 = guiLeft + x, y0 = guiTop + GAUGE_Y, y1 = y0 + GAUGE_H;
+        drawRect(x0 - 1, y0 - 1, x0 + 15, y1 + 1, 0xFF373737);
+        drawRect(x0, y0, x0 + 15, y1 + 1, 0xFFFFFFFF);
+        drawRect(x0, y0, x0 + 14, y1, 0xFF1E1A26);
+        int h = (int) Math.round(GAUGE_H * Math.max(0, Math.min(1, full)));
+        if (h > 0) {
+            if (f != null && f.getStillIcon() != null) TankArt.fluid(new FluidStack(f, 1000), x0, y1 - h, x0 + 14, y1, 16, false, zLevel);
+            else drawGradientRect(x0, y1 - h, x0 + 14, y1, colour, 0xFF000000 | (colour & 0xFEFEFE) >> 1);
+        }
+        for (int q = 1; q < 4; q++) drawRect(x0, y1 - GAUGE_H * q / 4, x0 + 4, y1 - GAUGE_H * q / 4 + 1, 0x90FFFFFF);
+        GL11.glColor4f(1, 1, 1, 1);
+    }
+
+    /** The part kinds this machine needs at the size chosen. */
+    private int[] needs() {
+        return shape.count(size);
+    }
+
+    @Override
+    protected void drawGuiContainerBackgroundLayer(float partial, int mx, int my) {
+        GL11.glColor4f(1, 1, 1, 1);
+        panel(guiLeft, guiTop, xSize, ySize);
+        boolean m = main();
+        for (Object o : inventorySlots.inventorySlots) {
+            net.minecraft.inventory.Slot sl = (net.minecraft.inventory.Slot) o;
+            if (sl.slotNumber < own) { // hidden on the other pages
+                sl.xDisplayPosition = m ? slotAt(sl.slotNumber, 0) : -1000;
+                if (!m) continue;
+            }
+            slot(guiLeft + sl.xDisplayPosition, guiTop + sl.yDisplayPosition, sl.slotNumber < own && magicSlot(sl.slotNumber), false);
+        }
+        if (m) {
+            drawMain(mx, my);
+            for (int n = 0; n < FILTERS; n++) {
+                slot(guiLeft + filterX + 1 + 19 * n, guiTop + filterY + 1, false, true);
+                item(filter(n), guiLeft + filterX + 1 + 19 * n, guiTop + filterY + 1);
+            }
+        }
+        drawWidgets(mx, my);
+        if (formed() && tagPage) for (GuiTextField f : fields) f.drawTextBox();
+        if (!formed()) {
+            int[] miss = c.s.getIntArray("Missing" + size), all = needs();
+            for (int k = 0, row = 0; k < miss.length; k++) if (all[k] > 0) item(new ItemStack(ModBlocks.machinePart, 1, k), guiLeft + 10, guiTop + 46 + 18 * row++);
+        }
+    }
+
+    @Override
+    protected void drawGuiContainerForegroundLayer(int mx, int my) {
+        fontRendererObj.drawString(title, 8, 7, TEXT);
+        fontRendererObj.drawString("Inventory", (xSize - 160) / 2, 143, TEXT);
+        if (!formed()) {
+            fontRendererObj.drawString("Length to build", 10, 28, 0x303030);
+            fontRendererObj.drawString(String.valueOf(size), 145, 28, TEXT);
+            int[] miss = c.s.getIntArray("Missing" + size), all = needs();
+            for (int k = 0, row = 0; k < miss.length; k++) if (all[k] > 0)
+                fontRendererObj.drawString(miss[k] == 0 ? all[k] + ", all there" : miss[k] + " of " + all[k] + " missing", 32, 50 + 18 * row++,
+                    miss[k] == 0 ? 0x1E7A1E : 0x9A1A1A);
+            fontRendererObj.drawString(promise(size), 10, 127, 0x505050);
+        } else if (tagPage) {
+            int gap = tag.length > 4 ? 19 : 24;
+            for (int n = 0; n < tag.length; n++) fontRendererObj.drawString(tag[n], 8, 27 + gap * n, TEXT);
+            if (tag.length <= 4) {
+                fontRendererObj.drawString("Names of your team's barrel channels;", 8, 121, 0x606060);
+                fontRendererObj.drawString("commas between several.", 8, 131, 0x606060);
+            }
+        } else drawMainText();
+    }
+
+    @Override
+    public void drawScreen(int mx, int my, float partial) {
+        super.drawScreen(mx, my, partial);
+        int gx = mx - guiLeft, gy = my - guiTop, gap = tag.length > 4 ? 19 : 24;
+        List<String> tip = null;
+        if (main()) tip = mainTip(gx, gy);
+        else if (formed()) for (int n = 0; n < tag.length; n++) if (gx >= 6 && gx < xSize - 8 && gy >= 23 + gap * n && gy < 23 + gap * n + 17) {
+            tip = new java.util.ArrayList<>(java.util.Arrays.asList(tagTip[n]));
+            tip.add(0, EnumChatFormatting.WHITE + tag[n] + "...");
+            tip.add(EnumChatFormatting.GRAY + "Names of your team's barrel channels, with commas between.");
+        }
+        if (tip != null) drawHoveringText(tip, mx, my, fontRendererObj);
+        else widgetTip(mx, my);
+    }
+
+    static String mb(int n, int of) {
+        return String.format("%,d of %,d mB", n, of);
+    }
+
+    // ---- input ------------------------------------------------------------------------------------------------------
+
+    @Override
+    protected void mouseClicked(int mx, int my, int button) {
+        if (formed() && tagPage) for (int n = 0; n < fields.length; n++) {
+            boolean had = fields[n].isFocused();
+            fields[n].mouseClicked(mx, my, button);
+            if (had && !fields[n].isFocused()) sendTag(n);
+        }
+        super.mouseClicked(mx, my, button);
+    }
+
+    @Override
+    protected void keyTyped(char ch, int key) {
+        if (formed() && tagPage) for (int n = 0; n < fields.length; n++) if (fields[n].isFocused()) {
+            if (key == Keyboard.KEY_RETURN || key == Keyboard.KEY_NUMPADENTER || key == Keyboard.KEY_ESCAPE) {
+                fields[n].setFocused(false);
+                sendTag(n);
+            } else if (key == Keyboard.KEY_TAB) {
+                fields[n].setFocused(false);
+                sendTag(n);
+                fields[(n + 1) % fields.length].setFocused(true);
+            } else fields[n].textboxKeyTyped(ch, key);
+            return;
+        }
+        super.keyTyped(ch, key);
+    }
+
+    /** An item dragged from NEI onto the filter. */
+    @Override
+    public boolean dropped(int mx, int my, ItemStack stack) {
+        if (!main() || stack == null) return false;
+        for (int n = 0; n < FILTERS; n++) {
+            int x = guiLeft + filterX + 19 * n, y = guiTop + filterY;
+            if (mx < x || mx >= x + 18 || my < y || my >= y + 18) continue;
+            ItemStack one = stack.copy();
+            one.stackSize = 1;
+            ValierTweaks.NET.sendToServer(new PipeActionMessage(c.windowId, PipeActionMessage.SET_SLOT, n, 0, one, null));
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public void onGuiClosed() {
+        if (formed() && tagPage) leaveFields();
+        Keyboard.enableRepeatEvents(false);
+        super.onGuiClosed();
+    }
+}

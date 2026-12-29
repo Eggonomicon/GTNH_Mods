@@ -39,6 +39,8 @@ public class ClientProxy extends CommonProxy {
         }
         cpw.mods.fml.client.registry.ClientRegistry // 2.18.0: the finished boiler, and the fuel makers' crystals
             .bindTileEntitySpecialRenderer(com.valier.tweaks.machine.TileArcaneBoiler.class, new RenderArcaneBoiler());
+        cpw.mods.fml.client.registry.ClientRegistry // 2.19.0
+            .bindTileEntitySpecialRenderer(com.valier.tweaks.machine.TileSteamMachine.class, new RenderSteamMachine());
         cpw.mods.fml.client.registry.ClientRegistry
             .bindTileEntitySpecialRenderer(com.valier.tweaks.machine.TileMagicSource.class, new RenderMagicSource());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new SatchelHud()); // sneak + wheel, the held satchel's slot
@@ -103,13 +105,19 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public Object steamGui(com.valier.tweaks.machine.SteamMenu container) {
+        return new GuiSteamMachine(container);
+    }
+
+    @Override
     public Object sourceGui(com.valier.tweaks.machine.SourceMenu container) {
         return new GuiMagicSource(container);
     }
 
     @Override
-    public void boilerTick(com.valier.tweaks.machine.TileArcaneBoiler boiler) {
-        RenderArcaneBoiler.tick(boiler);
+    public void machineTick(com.valier.tweaks.machine.TileMachine machine) {
+        if (machine instanceof com.valier.tweaks.machine.TileArcaneBoiler) RenderArcaneBoiler.tick((com.valier.tweaks.machine.TileArcaneBoiler) machine);
+        else if (machine instanceof com.valier.tweaks.machine.TileSteamMachine) RenderSteamMachine.tick((com.valier.tweaks.machine.TileSteamMachine) machine);
     }
 
     @Override

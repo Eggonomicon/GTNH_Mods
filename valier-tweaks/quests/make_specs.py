@@ -346,3 +346,129 @@ LINES = {"lines": [{
 (HERE / "logistics.json").write_text(
     json.dumps({"line": "valierlogistics", "quests": QUESTS}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 print(len(QUESTS), "quests")
+
+# ---------------------------------------------------------------- 2.19.0: Valier Machines, a line of its own
+
+LOGISTICS, QUESTS = QUESTS, []
+
+q("machines.intro", "steam", "Valier Machines", 0, 96,
+  "§eGoal:§r Learn how Valier's multiblocks are built and fed.\n\n"
+  "1. Each is one controller and a few kinds of block, 3 wide and §63 to 7 long§r. Longer does more.\n"
+  "2. Place the controller and right-click it. Its menu lists the blocks it needs, shows them in the world, and §6Build "
+  "it§r places the ones you carry.\n"
+  "3. There are no hatches or buses. Pipes, hoppers and AE2 can use §6any block§r of a finished machine.\n"
+  "4. Its §6Tags§r page takes from and gives to linked Valier barrels by name, with no pipes at all.\n"
+  "5. Every machine can be §6overclocked§r, and magic makes that cheap.",
+  it("arcane_boiler"), CHECK, ["gtnh:44"], main=True)
+
+q("machines.casing", "steam", "Arcane Brick Casings", 48, 96,
+  "§eGoal:§r Craft §620 Arcane Brick Casings§r.\n\n"
+  "1. Recipe: 4 bricks, 4 bronze plates and an iron plate. The assembler needs only 2 bricks and 3 bronze plates.\n"
+  "2. They are the walls of every Valier multiblock. A 5 long boiler takes 20, a 5 long steam machine 34.",
+  it("machine_part", 0), crafting(it("machine_part", 0, 20)), ["machines.intro"])
+
+q("machines.boiler", "steam", "Arcane Boiler", 96, 48,
+  "§eGoal:§r Craft an §6Arcane Boiler Controller§r.\n\n"
+  "1. Recipe: 4 steel plates, 2 Arcane Brick Casings, a cauldron, a furnace and a block of lapis.\n"
+  "2. 5 long, it also takes 20 casings, 24 Brass-Bound Boiler Shells, 2 Arcane Chimneys and 3 Ember Glass Tanks.\n"
+  "3. It makes 1.5 times the steam of Railcraft's largest boiler, with more from each piece of fuel, and it never "
+  "explodes.\n"
+  "4. It burns anything a furnace does, and GregTech's and Railcraft's liquid boiler fuels.",
+  it("arcane_boiler"), crafting(it("arcane_boiler")), ["machines.casing"], main=True)
+
+q("machines.boiler.run", "steam", "First Steam", 144, 48,
+  "§eGoal:§r Finish the boiler and make steam.\n\n"
+  "1. Give it water and fuel by pipe, hopper or hand.\n"
+  "2. It heats up first; the hotter it is, the more steam it makes.\n"
+  "3. It stores millions of mB of steam and stops burning when full.\n"
+  "4. The six §6Burn only§r places in its menu choose its fuel.\n\n"
+  "[note]Steam goes into any pipe or tank touching it. Pipes can pull it out too.[/note]",
+  it("machine_part", 1), CHECK, ["machines.boiler"])
+
+q("machines.boiler.tags", "steam", "A Boiler Without Pipes", 192, 48,
+  "§eGoal:§r Run the boiler from barrels by tag.\n\n"
+  "1. Link a barrel of charcoal and a fluid barrel of water: give each a channel name in its menu.\n"
+  "2. On the boiler's §6Tags§r page, write those names in §6Fuel from§r and §6Water from§r.\n"
+  "3. Write a fluid barrel's name in §6Steam to§r. A Wireless fluid pipe face on Push with the same tag gets steam "
+  "too.\n"
+  "4. Several names go in one box, with commas between.",
+  it("fluid_barrel"), CHECK, ["machines.boiler.run"])
+
+q("machines.magic", "steam", "Fueled by Magic", 144, 0,
+  "§eGoal:§r Get blaze powder, an Ember Shard or a Thaumcraft shard to overclock with.\n\n"
+  "1. §6x2§r works without magic, on 2.5 times the fuel or steam.\n"
+  "2. With magical charge, §6x2, x3 and x4§r cost no extra, and good magic saves up to 40%.\n"
+  "3. Charge comes from ember, Thaumcraft shards, wisp essence, blaze powder, essentia (by tube or barrel tag) or an "
+  "ember receptor on the machine.\n"
+  "4. §6Order§r saves the most. When the charge runs out, x3 and x4 fall back to x2.",
+  it("magic_source", 1), have_any({"id": "minecraft:blaze_powder", "damage": 0}, it("shard_ember", 0, mod="valiermagic"),
+                                  *[{"id": "Thaumcraft:ItemShard", "damage": n} for n in range(7)]),
+  ["machines.boiler"], main=True)
+
+q("machines.well", "steam", "Ember Well", 192, 0,
+  "§eGoal:§r Craft an §6Ember Well§r.\n\n"
+  "1. Recipe: 2 Arcane Brick Casings, 2 steel plates, 2 pistons, a diamond, a hopper and an Ember Shard.\n"
+  "2. It makes Ember Shards by itself, at any height and without fuel. Steam makes it faster.\n"
+  "3. Its tag sends the shards to a barrel, and a machine's §6Magic from§r tag takes them there.",
+  it("magic_source", 0), crafting(it("magic_source", 0)), ["machines.magic"])
+
+q("machines.condenser", "steam", "Aetheric Condenser", 240, 0,
+  "§eGoal:§r Craft an §6Aetheric Condenser§r.\n\n"
+  "1. Recipe: 2 Arcane Brick Casings, 2 brass plates, 2 Ember Glass Tanks, a diamond, a hopper and any Thaumcraft "
+  "shard.\n"
+  "2. Choose a primal shard in its menu. It makes them by itself, without fuel, and faster on steam.\n"
+  "3. Order shards are the best to overclock with.",
+  it("magic_source", 1), crafting(it("magic_source", 1)), ["machines.magic"])
+
+q("machines.core", "steam", "Runic Brass Cores", 96, 144,
+  "§eGoal:§r Craft §63 Runic Brass Cores§r.\n\n"
+  "1. Recipe: 4 brass plates and 4 small bronze pipes. The assembler needs 2 of each.\n"
+  "2. They run through the middle of a steam machine. 5 long, one takes 3 cores, 34 casings, 7 shells and 2 tanks.\n"
+  "3. All eight steam machines are built the same way: only the controller differs.",
+  it("machine_part", 4), crafting(it("machine_part", 4, 3)), ["machines.casing"])
+
+STEAM = [
+    ("macerator", 1, "Arcane Macerator", 144, 144, "a diamond", "Macerator",
+     "2. It gives §6every§r output of a recipe, byproducts too. GregTech's steam macerator gives only the first.\n"),
+    ("washer", 2, "Alchemical Washer", 192, 144, "a cauldron", "Ore Washing Plant",
+     "2. It needs water: by pipe, bucket or the §6Fluid from§r tag.\n3. A button in its menu switches it to simple washing.\n"),
+    ("separator", 3, "Arcane Separator", 240, 144, "a bronze gear", "Centrifuge",
+     "2. Fluids it makes come out by pipe or its §6Fluid to§r tag.\n"),
+    ("squasher", 0, "Runic Squasher", 144, 192, "a piston", "Compressor", ""),
+    ("hammer", 4, "Runic Forge Hammer", 192, 192, "an anvil", "Forge Hammer", ""),
+    ("fuser", 5, "Arcane Alloy Fuser", 240, 192, "nether bricks", "Alloy Smelter",
+     "2. One item fills two of its slots at most, so a full barrel can't shut the other metal out.\n"),
+    ("furnace", 6, "Arcane Furnace", 144, 240, "a furnace", "Furnace",
+     "2. A button in its menu switches between smelting, smoking and blasting.\n"),
+    ("mixer", 7, "Arcane Mixer", 192, 240, "a tin rotor", "Mixer",
+     "2. Set the programmed circuit in its menu; no circuit item is needed.\n"),
+]
+for key, meta, name, x, y, tool, does, more in STEAM:
+    q(f"machines.{key}", "steam", name, x, y,
+      f"§eGoal:§r Craft an §6{name} Controller§r.\n\n".replace("an §6R", "a §6R")
+      + f"1. It runs GregTech's {does} recipes up to LV on steam, 8 to 24 at once. The controller takes 2 bronze and 2 brass "
+        f"plates, 2 casings, a Runic Brass Core, a block of lapis and {tool}.\n" + more
+      + "\n[note]It is faster than GregTech's steel steam multiblock and uses less steam for each recipe.[/note]",
+      it("steam_machine", meta), crafting(it("steam_machine", meta)), ["machines.core"], main=key == "macerator")
+
+q("machines.byproducts", "steam", "More Byproducts", 288, 144,
+  "§eGoal:§r Overclock a steam machine with magic.\n\n"
+  "1. On magic, each second, third and further output of a recipe is more likely: §61.5 times at x2, 2 times at x3 and 3 "
+  "times at x4§r.\n"
+  "2. An output can reach 100% and no more, so a recipe never gives more than it lists.\n"
+  "3. Hover over the arrow in the menu to see each output's chance now.\n"
+  "4. Ore run through an overclocked macerator, washer and separator gives the most.",
+  it("steam_machine", 1), CHECK, ["machines.macerator", "machines.magic"], main=True)
+
+LINES["lines"].append({
+    "key": "valiermachines",
+    "name": "Valier Machines",
+    "desc": "Valier's multiblocks: the Arcane Boiler, the steam machines and the magic that overclocks them.",
+    "icon": it("arcane_boiler"),
+    "visibility": "UNLOCKED",
+    "after": "Valier Logistics",
+})
+(HERE / "lines.json").write_text(json.dumps(LINES, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+(HERE / "machines.json").write_text(
+    json.dumps({"line": "valiermachines", "quests": QUESTS}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+print(len(QUESTS), "machine quests")

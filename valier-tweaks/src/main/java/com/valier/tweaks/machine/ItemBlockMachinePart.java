@@ -12,8 +12,9 @@ import com.valier.tweaks.ValierTweaks;
 
 public class ItemBlockMachinePart extends ItemBlock {
 
-    static final String[] TIPS = { "The Arcane Boiler's front and bottom row.", "The Arcane Boiler's two upper rows, behind the front.",
-        "Two, one on the other, on top of the Arcane Boiler's front.", "Three, side by side, on top of the Arcane Boiler's back." };
+    static final String[] TIPS = { "The walls of the Arcane Boiler and the steam machines.", "The Arcane Boiler's two upper rows; the steam machines' sides.",
+        "Two, one on the other, on top of the Arcane Boiler's front.", "On top of the Arcane Boiler's back and of the steam machines.",
+        "Through the middle of a steam machine, from front to back." };
 
     public ItemBlockMachinePart(Block b) {
         super(b);

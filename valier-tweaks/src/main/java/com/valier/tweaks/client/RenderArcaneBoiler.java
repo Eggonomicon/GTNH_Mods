@@ -18,6 +18,7 @@ import org.lwjgl.opengl.GL11;
 import com.valier.tweaks.ModBlocks;
 import com.valier.tweaks.machine.BoilerShape;
 import com.valier.tweaks.machine.TileArcaneBoiler;
+import com.valier.tweaks.machine.TileMachine;
 
 /**
  * 2.18.0: the finished Arcane Boiler, drawn whole by its controller: a brick firebox house with a chimney, a
@@ -80,7 +81,7 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
     }
 
     /** The light the whole boiler is drawn in: the brightest of a few spots round it. */
-    private static void light(World w, TileArcaneBoiler b, int l) {
+    static void light(World w, TileMachine b, int l) {
         int sky = 0, block = 0;
         int[][] at = { { -2, 1, l / 2 }, { 2, 1, l / 2 }, { 0, 2, -1 }, { 0, 4, l / 2 } };
         for (int[] p : at) {
@@ -250,7 +251,7 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
 
     // ---- what moves -----------------------------------------------------------------------------------------------------
 
-    private static void bright() {
+    static void bright() {
         OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240, 240);
     }
 
@@ -331,7 +332,7 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
         }
     }
 
-    private static void glow(int colour, float bright) {
+    static void glow(int colour, float bright) {
         MachineMesh.r = (colour >> 16 & 255) / 255F * bright;
         MachineMesh.g = (colour >> 8 & 255) / 255F * bright;
         MachineMesh.b = (colour & 255) / 255F * bright;
@@ -348,7 +349,7 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
         MachineMesh.q(x, y0, z0, .1, 0, x, y0, z1, .9, 0, x, y1, z1, .9, .7, x, y1, z0, .1, .7);
     }
 
-    private static void crystal(double x, double y, double z, double a, double h) {
+    static void crystal(double x, double y, double z, double a, double h) {
         MachineMesh.tube(1, x, 0, z, y, y + h * .25, a * .5, a, 6, false, false);
         MachineMesh.tube(1, x, 0, z, y + h * .25, y + h * .65, a, a * .9, 6, false, false);
         MachineMesh.tube(1, x, 0, z, y + h * .65, y + h, a * .9, .002, 6, false, false);
@@ -408,9 +409,9 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
 
     // ---- an unfinished one ----------------------------------------------------------------------------------------------
 
-    private static final int[] COLOURS = { 0x9A80C8, 0xE8A834, 0xC0C0D8, 0x60D8E8 };
+    private static final int[] COLOURS = { 0x9A80C8, 0xE8A834, 0xC0C0D8, 0x60D8E8, 0xFFE060 };
 
-    private static void ghosts(TileArcaneBoiler b, double x, double y, double z) {
+    static void ghosts(TileMachine b, double x, double y, double z) {
         EntityPlayer p = Minecraft.getMinecraft().thePlayer;
         if (p == null) return;
         ItemStack held = p.getHeldItem();
@@ -423,7 +424,8 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
             .getTotalWorldTime();
         if (plan == null || (Integer) plan[1] != l || Math.abs(now - (Long) plan[2]) > 10) {
             int[][] all = new int[BoilerShape.MAX * 15][];
-            int n = BoilerShape.missing(b.getWorldObj(), b.xCoord, b.yCoord, b.zCoord, b.facing(), l, all);
+            int n = b.shape()
+                .missing(b.getWorldObj(), b.xCoord, b.yCoord, b.zCoord, b.facing(), l, all);
             b.look = plan = new Object[] { java.util.Arrays.copyOf(all, Math.min(n, all.length)), l, now };
         }
         GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_LINE_BIT | GL11.GL_COLOR_BUFFER_BIT);
@@ -439,7 +441,7 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
         for (int[] m : (int[][]) plan[0]) {
             int[] o = BoilerShape.offset(b.facing(), m[0], m[1], m[2]);
             boolean now1 = holding && held.getItemDamage() == m[3];
-            int c = COLOURS[Math.min(3, m[3])];
+            int c = COLOURS[Math.min(4, m[3])];
             double a = .08, x0 = o[0] + a, y0 = o[1] + a, z0 = o[2] + a, x1 = o[0] + 1 - a, y1 = o[1] + 1 - a, z1 = o[2] + 1 - a;
             t.startDrawing(GL11.GL_LINES);
             t.setColorRGBA_I(c, now1 ? 255 : 120);
@@ -477,7 +479,7 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
         if (b.shownSteam > 90 && r.nextInt(8) == 0) at(b, "cloud", 0, 4.45, b.length() - .5, 0, .08, 0);
     }
 
-    private static void at(TileArcaneBoiler b, String kind, double x, double y, double z, double mx, double my, double mz) {
+    static void at(TileMachine b, String kind, double x, double y, double z, double mx, double my, double mz) {
         double cx = b.xCoord + .5, cz = b.zCoord + .5, dz = z - .5, wx, wz;
         switch (b.facing()) {
             case 3:

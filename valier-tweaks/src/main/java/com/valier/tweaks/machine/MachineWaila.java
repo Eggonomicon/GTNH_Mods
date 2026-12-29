@@ -21,6 +21,8 @@ public final class MachineWaila implements IWailaDataProvider {
     static final String[] STATUS = { "Not finished: right-click it for its blocks", "Making steam", "Heating up", "Needs fuel", "Needs water",
         "Steam tank full", "Off (redstone)" };
 
+    static final String[] STEAM_STATUS = { STATUS[0], "Working", "Nothing to do", "Needs steam", "Output full", "Off (redstone)" };
+
     public static void callbackRegister(IWailaRegistrar registrar) {
         registrar.addConfig("Valier", OPTION, "option.valiertweaks.machine", true);
         MachineWaila w = new MachineWaila();
@@ -34,8 +36,23 @@ public final class MachineWaila implements IWailaDataProvider {
     public NBTTagCompound getNBTData(EntityPlayerMP player, TileEntity te, NBTTagCompound tag, World world, int x, int y, int z) {
         NBTTagCompound t = new NBTTagCompound();
         if (te instanceof TileMachineIO) {
-            TileArcaneBoiler b = te instanceof TileArcaneBoiler ? (TileArcaneBoiler) te : ((TileMachineIO) te).machine();
-            if (b == null) return tag;
+            TileMachine m = te instanceof TileMachine ? (TileMachine) te : ((TileMachineIO) te).machine();
+            if (m instanceof TileSteamMachine) {
+                TileSteamMachine s = (TileSteamMachine) m;
+                t.setInteger("SteamStatus", s.status);
+                t.setInteger("Steam", s.steam);
+                t.setInteger("Used", (int) Math.round(s.used));
+                t.setInteger("Charge", (int) s.charge);
+                t.setInteger("Level", s.level);
+                if (s.job != null) {
+                    t.setInteger("Percent", (int) Math.min(100, 100 * s.job.done / s.job.total));
+                    t.setInteger("At", s.job.parallel);
+                }
+                tag.setTag(KEY, t);
+                return tag;
+            }
+            if (!(m instanceof TileArcaneBoiler)) return tag;
+            TileArcaneBoiler b = (TileArcaneBoiler) m;
             t.setInteger("Status", b.status);
             t.setInteger("Made", (int) b.made);
             t.setInteger("Heat", (int) b.heat);
@@ -64,6 +81,16 @@ public final class MachineWaila implements IWailaDataProvider {
         if (t.hasKey("Kind")) {
             tip.add(t.getBoolean("Blocked") ? EnumChatFormatting.RED + "No room for more" : w + t.getInteger("Progress") + "%" + g
                 + (t.getBoolean("Fast") ? " (on steam)" : ""));
+            return tip;
+        }
+        if (t.hasKey("SteamStatus")) {
+            int st = Math.max(0, Math.min(STEAM_STATUS.length - 1, t.getInteger("SteamStatus")));
+            tip.add((st == TileSteamMachine.NO_STEAM || st == TileSteamMachine.FULL ? EnumChatFormatting.RED : EnumChatFormatting.WHITE) + STEAM_STATUS[st]
+                + (t.hasKey("At") ? g + ", " + t.getInteger("At") + " at once, " + t.getInteger("Percent") + "%" : ""));
+            if (st == TileSteamMachine.UNFINISHED) return tip;
+            tip.add(g + String.format("Steam %,d mB, uses %,d mB/t", t.getInteger("Steam"), t.getInteger("Used"))
+                + (t.getInteger("Level") > 0 ? p + ", x" + TileSteamMachine.MULT[t.getInteger("Level") & 3] : ""));
+            if (t.getInteger("Charge") > 0) tip.add(p + String.format("Magic %,d", t.getInteger("Charge")));
             return tip;
         }
         int st = Math.max(0, Math.min(STATUS.length - 1, t.getInteger("Status")));

@@ -1,0 +1,851 @@
+{
+  "line": "valiermachines",
+  "quests": [
+    {
+      "key": "machines.intro",
+      "name": "§c§lValier Machines",
+      "desc": "§eGoal:§r Learn how Valier's multiblocks are built and fed.\n\n1. Each is one controller and a few kinds of block, 3 wide and §63 to 7 long§r. Longer does more.\n2. Place the controller and right-click it. Its menu lists the blocks it needs, shows them in the world, and §6Build it§r places the ones you carry.\n3. There are no hatches or buses. Pipes, hoppers and AE2 can use §6any block§r of a finished machine.\n4. Its §6Tags§r page takes from and gives to linked Valier barrels by name, with no pipes at all.\n5. Every machine can be §6overclocked§r, and magic makes that cheap.",
+      "icon": {
+        "id": "valiertweaks:arcane_boiler",
+        "damage": 0
+      },
+      "x": 0,
+      "y": 96,
+      "main": true,
+      "requires": [
+        "gtnh:44"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.casing",
+      "name": "§c§lArcane Brick Casings",
+      "desc": "§eGoal:§r Craft §620 Arcane Brick Casings§r.\n\n1. Recipe: 4 bricks, 4 bronze plates and an iron plate. The assembler needs only 2 bricks and 3 bronze plates.\n2. They are the walls of every Valier multiblock. A 5 long boiler takes 20, a 5 long steam machine 34.",
+      "icon": {
+        "id": "valiertweaks:machine_part",
+        "damage": 0
+      },
+      "x": 48,
+      "y": 96,
+      "requires": [
+        "machines.intro"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:machine_part",
+              "damage": 0,
+              "count": 20
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.boiler",
+      "name": "§c§lArcane Boiler",
+      "desc": "§eGoal:§r Craft an §6Arcane Boiler Controller§r.\n\n1. Recipe: 4 steel plates, 2 Arcane Brick Casings, a cauldron, a furnace and a block of lapis.\n2. 5 long, it also takes 20 casings, 24 Brass-Bound Boiler Shells, 2 Arcane Chimneys and 3 Ember Glass Tanks.\n3. It makes 1.5 times the steam of Railcraft's largest boiler, with more from each piece of fuel, and it never explodes.\n4. It burns anything a furnace does, and GregTech's and Railcraft's liquid boiler fuels.",
+      "icon": {
+        "id": "valiertweaks:arcane_boiler",
+        "damage": 0
+      },
+      "x": 96,
+      "y": 48,
+      "main": true,
+      "requires": [
+        "machines.casing"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_boiler",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.boiler.run",
+      "name": "§c§lFirst Steam",
+      "desc": "§eGoal:§r Finish the boiler and make steam.\n\n1. Give it water and fuel by pipe, hopper or hand.\n2. It heats up first; the hotter it is, the more steam it makes.\n3. It stores millions of mB of steam and stops burning when full.\n4. The six §6Burn only§r places in its menu choose its fuel.\n\n[note]Steam goes into any pipe or tank touching it. Pipes can pull it out too.[/note]",
+      "icon": {
+        "id": "valiertweaks:machine_part",
+        "damage": 1
+      },
+      "x": 144,
+      "y": 48,
+      "requires": [
+        "machines.boiler"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.boiler.tags",
+      "name": "§c§lA Boiler Without Pipes",
+      "desc": "§eGoal:§r Run the boiler from barrels by tag.\n\n1. Link a barrel of charcoal and a fluid barrel of water: give each a channel name in its menu.\n2. On the boiler's §6Tags§r page, write those names in §6Fuel from§r and §6Water from§r.\n3. Write a fluid barrel's name in §6Steam to§r. A Wireless fluid pipe face on Push with the same tag gets steam too.\n4. Several names go in one box, with commas between.",
+      "icon": {
+        "id": "valiertweaks:fluid_barrel",
+        "damage": 0
+      },
+      "x": 192,
+      "y": 48,
+      "requires": [
+        "machines.boiler.run"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.magic",
+      "name": "§c§lFueled by Magic",
+      "desc": "§eGoal:§r Get blaze powder, an Ember Shard or a Thaumcraft shard to overclock with.\n\n1. §6x2§r works without magic, on 2.5 times the fuel or steam.\n2. With magical charge, §6x2, x3 and x4§r cost no extra, and good magic saves up to 40%.\n3. Charge comes from ember, Thaumcraft shards, wisp essence, blaze powder, essentia (by tube or barrel tag) or an ember receptor on the machine.\n4. §6Order§r saves the most. When the charge runs out, x3 and x4 fall back to x2.",
+      "icon": {
+        "id": "valiertweaks:magic_source",
+        "damage": 1
+      },
+      "x": 144,
+      "y": 0,
+      "main": true,
+      "requires": [
+        "machines.boiler"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "minecraft:blaze_powder",
+              "damage": 0
+            },
+            {
+              "id": "valiermagic:shard_ember",
+              "damage": 0
+            },
+            {
+              "id": "Thaumcraft:ItemShard",
+              "damage": 0
+            },
+            {
+              "id": "Thaumcraft:ItemShard",
+              "damage": 1
+            },
+            {
+              "id": "Thaumcraft:ItemShard",
+              "damage": 2
+            },
+            {
+              "id": "Thaumcraft:ItemShard",
+              "damage": 3
+            },
+            {
+              "id": "Thaumcraft:ItemShard",
+              "damage": 4
+            },
+            {
+              "id": "Thaumcraft:ItemShard",
+              "damage": 5
+            },
+            {
+              "id": "Thaumcraft:ItemShard",
+              "damage": 6
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.well",
+      "name": "§c§lEmber Well",
+      "desc": "§eGoal:§r Craft an §6Ember Well§r.\n\n1. Recipe: 2 Arcane Brick Casings, 2 steel plates, 2 pistons, a diamond, a hopper and an Ember Shard.\n2. It makes Ember Shards by itself, at any height and without fuel. Steam makes it faster.\n3. Its tag sends the shards to a barrel, and a machine's §6Magic from§r tag takes them there.",
+      "icon": {
+        "id": "valiertweaks:magic_source",
+        "damage": 0
+      },
+      "x": 192,
+      "y": 0,
+      "requires": [
+        "machines.magic"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:magic_source",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.condenser",
+      "name": "§c§lAetheric Condenser",
+      "desc": "§eGoal:§r Craft an §6Aetheric Condenser§r.\n\n1. Recipe: 2 Arcane Brick Casings, 2 brass plates, 2 Ember Glass Tanks, a diamond, a hopper and any Thaumcraft shard.\n2. Choose a primal shard in its menu. It makes them by itself, without fuel, and faster on steam.\n3. Order shards are the best to overclock with.",
+      "icon": {
+        "id": "valiertweaks:magic_source",
+        "damage": 1
+      },
+      "x": 240,
+      "y": 0,
+      "requires": [
+        "machines.magic"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:magic_source",
+              "damage": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.core",
+      "name": "§c§lRunic Brass Cores",
+      "desc": "§eGoal:§r Craft §63 Runic Brass Cores§r.\n\n1. Recipe: 4 brass plates and 4 small bronze pipes. The assembler needs 2 of each.\n2. They run through the middle of a steam machine. 5 long, one takes 3 cores, 34 casings, 7 shells and 2 tanks.\n3. All eight steam machines are built the same way: only the controller differs.",
+      "icon": {
+        "id": "valiertweaks:machine_part",
+        "damage": 4
+      },
+      "x": 96,
+      "y": 144,
+      "requires": [
+        "machines.casing"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:machine_part",
+              "damage": 4,
+              "count": 3
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.macerator",
+      "name": "§c§lArcane Macerator",
+      "desc": "§eGoal:§r Craft an §6Arcane Macerator Controller§r.\n\n1. It runs GregTech's Macerator recipes up to LV on steam, 8 to 24 at once. The controller takes 2 bronze and 2 brass plates, 2 casings, a Runic Brass Core, a block of lapis and a diamond.\n2. It gives §6every§r output of a recipe, byproducts too. GregTech's steam macerator gives only the first.\n\n[note]It is faster than GregTech's steel steam multiblock and uses less steam for each recipe.[/note]",
+      "icon": {
+        "id": "valiertweaks:steam_machine",
+        "damage": 1
+      },
+      "x": 144,
+      "y": 144,
+      "main": true,
+      "requires": [
+        "machines.core"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:steam_machine",
+              "damage": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.washer",
+      "name": "§c§lAlchemical Washer",
+      "desc": "§eGoal:§r Craft an §6Alchemical Washer Controller§r.\n\n1. It runs GregTech's Ore Washing Plant recipes up to LV on steam, 8 to 24 at once. The controller takes 2 bronze and 2 brass plates, 2 casings, a Runic Brass Core, a block of lapis and a cauldron.\n2. It needs water: by pipe, bucket or the §6Fluid from§r tag.\n3. A button in its menu switches it to simple washing.\n\n[note]It is faster than GregTech's steel steam multiblock and uses less steam for each recipe.[/note]",
+      "icon": {
+        "id": "valiertweaks:steam_machine",
+        "damage": 2
+      },
+      "x": 192,
+      "y": 144,
+      "requires": [
+        "machines.core"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:steam_machine",
+              "damage": 2
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.separator",
+      "name": "§c§lArcane Separator",
+      "desc": "§eGoal:§r Craft an §6Arcane Separator Controller§r.\n\n1. It runs GregTech's Centrifuge recipes up to LV on steam, 8 to 24 at once. The controller takes 2 bronze and 2 brass plates, 2 casings, a Runic Brass Core, a block of lapis and a bronze gear.\n2. Fluids it makes come out by pipe or its §6Fluid to§r tag.\n\n[note]It is faster than GregTech's steel steam multiblock and uses less steam for each recipe.[/note]",
+      "icon": {
+        "id": "valiertweaks:steam_machine",
+        "damage": 3
+      },
+      "x": 240,
+      "y": 144,
+      "requires": [
+        "machines.core"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:steam_machine",
+              "damage": 3
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.squasher",
+      "name": "§c§lRunic Squasher",
+      "desc": "§eGoal:§r Craft a §6Runic Squasher Controller§r.\n\n1. It runs GregTech's Compressor recipes up to LV on steam, 8 to 24 at once. The controller takes 2 bronze and 2 brass plates, 2 casings, a Runic Brass Core, a block of lapis and a piston.\n\n[note]It is faster than GregTech's steel steam multiblock and uses less steam for each recipe.[/note]",
+      "icon": {
+        "id": "valiertweaks:steam_machine",
+        "damage": 0
+      },
+      "x": 144,
+      "y": 192,
+      "requires": [
+        "machines.core"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:steam_machine",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.hammer",
+      "name": "§c§lRunic Forge Hammer",
+      "desc": "§eGoal:§r Craft a §6Runic Forge Hammer Controller§r.\n\n1. It runs GregTech's Forge Hammer recipes up to LV on steam, 8 to 24 at once. The controller takes 2 bronze and 2 brass plates, 2 casings, a Runic Brass Core, a block of lapis and an anvil.\n\n[note]It is faster than GregTech's steel steam multiblock and uses less steam for each recipe.[/note]",
+      "icon": {
+        "id": "valiertweaks:steam_machine",
+        "damage": 4
+      },
+      "x": 192,
+      "y": 192,
+      "requires": [
+        "machines.core"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:steam_machine",
+              "damage": 4
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.fuser",
+      "name": "§c§lArcane Alloy Fuser",
+      "desc": "§eGoal:§r Craft an §6Arcane Alloy Fuser Controller§r.\n\n1. It runs GregTech's Alloy Smelter recipes up to LV on steam, 8 to 24 at once. The controller takes 2 bronze and 2 brass plates, 2 casings, a Runic Brass Core, a block of lapis and nether bricks.\n2. One item fills two of its slots at most, so a full barrel can't shut the other metal out.\n\n[note]It is faster than GregTech's steel steam multiblock and uses less steam for each recipe.[/note]",
+      "icon": {
+        "id": "valiertweaks:steam_machine",
+        "damage": 5
+      },
+      "x": 240,
+      "y": 192,
+      "requires": [
+        "machines.core"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:steam_machine",
+              "damage": 5
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.furnace",
+      "name": "§c§lArcane Furnace",
+      "desc": "§eGoal:§r Craft an §6Arcane Furnace Controller§r.\n\n1. It runs GregTech's Furnace recipes up to LV on steam, 8 to 24 at once. The controller takes 2 bronze and 2 brass plates, 2 casings, a Runic Brass Core, a block of lapis and a furnace.\n2. A button in its menu switches between smelting, smoking and blasting.\n\n[note]It is faster than GregTech's steel steam multiblock and uses less steam for each recipe.[/note]",
+      "icon": {
+        "id": "valiertweaks:steam_machine",
+        "damage": 6
+      },
+      "x": 144,
+      "y": 240,
+      "requires": [
+        "machines.core"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:steam_machine",
+              "damage": 6
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.mixer",
+      "name": "§c§lArcane Mixer",
+      "desc": "§eGoal:§r Craft an §6Arcane Mixer Controller§r.\n\n1. It runs GregTech's Mixer recipes up to LV on steam, 8 to 24 at once. The controller takes 2 bronze and 2 brass plates, 2 casings, a Runic Brass Core, a block of lapis and a tin rotor.\n2. Set the programmed circuit in its menu; no circuit item is needed.\n\n[note]It is faster than GregTech's steel steam multiblock and uses less steam for each recipe.[/note]",
+      "icon": {
+        "id": "valiertweaks:steam_machine",
+        "damage": 7
+      },
+      "x": 192,
+      "y": 240,
+      "requires": [
+        "machines.core"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:steam_machine",
+              "damage": 7
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines.byproducts",
+      "name": "§c§lMore Byproducts",
+      "desc": "§eGoal:§r Overclock a steam machine with magic.\n\n1. On magic, each second, third and further output of a recipe is more likely: §61.5 times at x2, 2 times at x3 and 3 times at x4§r.\n2. An output can reach 100% and no more, so a recipe never gives more than it lists.\n3. Hover over the arrow in the menu to see each output's chance now.\n4. Ore run through an overclocked macerator, washer and separator gives the most.",
+      "icon": {
+        "id": "valiertweaks:steam_machine",
+        "damage": 1
+      },
+      "x": 288,
+      "y": 144,
+      "main": true,
+      "requires": [
+        "machines.macerator",
+        "machines.magic"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

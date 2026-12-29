@@ -13,7 +13,7 @@ import net.minecraftforge.fluids.IFluidHandler;
 import cpw.mods.fml.common.Optional;
 
 /**
- * 2.18.0: every way into an Arcane Boiler (items, fluids, essentia from tubes, ember from a receptor), the same through
+ * 2.18.0: every way into a Valier multiblock (items, fluids, essentia from tubes, ember from a receptor), the same through
  * its controller and each of its blocks. Takes and gives nothing while the machine isn't finished.
  */
 @Optional.InterfaceList({ @Optional.Interface(iface = "thaumcraft.api.aspects.IEssentiaTransport", modid = "Thaumcraft"),
@@ -25,24 +25,25 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
     private static final FluidTankInfo[] NO_TANKS = {};
 
     /** The finished machine this belongs to, or null. */
-    abstract TileArcaneBoiler machine();
+    abstract TileMachine machine();
 
     // ---- items ------------------------------------------------------------------------------------------------------
 
     @Override
     public int getSizeInventory() {
-        return TileArcaneBoiler.SLOTS;
+        TileMachine m = this instanceof TileMachine ? (TileMachine) this : machine();
+        return m == null ? 0 : m.slots.length;
     }
 
     @Override
     public ItemStack getStackInSlot(int i) {
-        TileArcaneBoiler m = machine();
-        return m == null || i < 0 || i >= TileArcaneBoiler.SLOTS ? null : m.slots[i];
+        TileMachine m = machine();
+        return m == null || i < 0 || i >= m.slots.length ? null : m.slots[i];
     }
 
     @Override
     public ItemStack decrStackSize(int i, int n) {
-        TileArcaneBoiler m = machine();
+        TileMachine m = machine();
         return m == null ? null : m.take(i, n);
     }
 
@@ -53,13 +54,14 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
 
     @Override
     public void setInventorySlotContents(int i, ItemStack s) {
-        TileArcaneBoiler m = machine();
+        TileMachine m = machine();
         if (m != null) m.put(i, s);
     }
 
     @Override
     public String getInventoryName() {
-        return "Arcane Boiler";
+        TileMachine m = this instanceof TileMachine ? (TileMachine) this : machine();
+        return m == null ? "Valier machine" : m.title();
     }
 
     @Override
@@ -85,13 +87,19 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
 
     @Override
     public boolean isItemValidForSlot(int i, ItemStack s) {
-        TileArcaneBoiler m = machine();
+        TileMachine m = machine();
         return m != null && m.valid(i, s);
     }
 
     @Override
     public int[] getAccessibleSlotsFromSide(int side) {
-        return machine() == null ? NONE : TileArcaneBoiler.ALL;
+        TileMachine m = machine();
+        if (m == null) return NONE;
+        if (m.all == null) {
+            m.all = new int[m.slots.length];
+            for (int i = 0; i < m.all.length; i++) m.all[i] = i;
+        }
+        return m.all;
     }
 
     @Override
@@ -99,51 +107,51 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
         return isItemValidForSlot(i, s);
     }
 
-    /** Only what is left of a fuel (an empty bucket) comes out. */
     @Override
     public boolean canExtractItem(int i, ItemStack s, int side) {
-        TileArcaneBoiler m = machine();
-        return m != null && s != null && !m.valid(i, s);
+        TileMachine m = machine();
+        return m != null && s != null && m.gives(i, s);
     }
 
     // ---- fluids -----------------------------------------------------------------------------------------------------
 
     @Override
     public int fill(ForgeDirection from, FluidStack f, boolean doFill) {
-        TileArcaneBoiler m = machine();
+        TileMachine m = machine();
         return m == null ? 0 : m.pour(f, doFill);
     }
 
     @Override
     public FluidStack drain(ForgeDirection from, FluidStack f, boolean doDrain) {
-        TileArcaneBoiler m = machine();
-        return m == null || f == null || f.getFluid() != TileArcaneBoiler.steam() ? null : m.drainSteam(f.amount, doDrain);
+        TileMachine m = machine();
+        return m == null || f == null || f.getFluid() == null || f.amount <= 0 ? null : m.drain(f, f.amount, doDrain);
     }
 
     @Override
     public FluidStack drain(ForgeDirection from, int max, boolean doDrain) {
-        TileArcaneBoiler m = machine();
-        return m == null ? null : m.drainSteam(max, doDrain);
+        TileMachine m = machine();
+        return m == null || max <= 0 ? null : m.drain((FluidStack) null, max, doDrain);
     }
 
     @Override
     public boolean canFill(ForgeDirection from, Fluid f) {
-        TileArcaneBoiler m = machine();
-        return m != null && f != null && (TileArcaneBoiler.isWater(f) || TileArcaneBoiler.liquidFuel(f) > 0);
+        TileMachine m = machine();
+        return m != null && f != null && m.pours(f);
     }
 
     @Override
     public boolean canDrain(ForgeDirection from, Fluid f) {
-        return machine() != null && (f == null || f == TileArcaneBoiler.steam());
+        TileMachine m = machine();
+        return m != null && m.drains(f);
     }
 
     @Override
     public FluidTankInfo[] getTankInfo(ForgeDirection from) {
-        TileArcaneBoiler m = machine();
+        TileMachine m = machine();
         return m == null ? NO_TANKS : m.tanks();
     }
 
-    // ---- essentia (tubes; the boiler draws it, see TileArcaneBoiler.Tc) ------------------------------------------------
+    // ---- essentia (tubes; the machine draws it, see TileMachine.Tc) ------------------------------------------------
 
     @Override
     public boolean isConnectable(ForgeDirection face) {
@@ -167,13 +175,13 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
     @Override
     @Optional.Method(modid = "Thaumcraft")
     public thaumcraft.api.aspects.Aspect getSuctionType(ForgeDirection face) {
-        TileArcaneBoiler m = machine();
+        TileMachine m = machine();
         return m == null || m.lastAspect.isEmpty() ? null : thaumcraft.api.aspects.Aspect.getAspect(m.lastAspect);
     }
 
     @Override
     public int getSuctionAmount(ForgeDirection face) {
-        TileArcaneBoiler m = machine();
+        TileMachine m = machine();
         return m != null && m.wantsCharge(50) ? 64 : 0;
     }
 
@@ -186,7 +194,7 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
     @Override
     @Optional.Method(modid = "Thaumcraft")
     public int addEssentia(thaumcraft.api.aspects.Aspect aspect, int amount, ForgeDirection face) {
-        TileArcaneBoiler m = machine();
+        TileMachine m = machine();
         return m == null || aspect == null ? 0 : m.addEssentia(aspect.getTag(), amount);
     }
 
@@ -215,21 +223,21 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
 
     @Override
     public double getEmber() {
-        TileArcaneBoiler m = machine();
+        TileMachine m = machine();
         return m == null ? 0 : m.charge;
     }
 
     @Override
     public double getEmberCapacity() {
-        TileArcaneBoiler m = machine();
-        return m == null ? 0 : TileArcaneBoiler.CHARGE_CAP;
+        TileMachine m = machine();
+        return m == null ? 0 : m.chargeCap();
     }
 
     @Override
     public double addEmber(double amount, boolean simulate) {
-        TileArcaneBoiler m = machine();
+        TileMachine m = machine();
         if (m == null || amount <= 0) return 0;
-        double n = Math.min(amount, TileArcaneBoiler.CHARGE_CAP - m.charge);
+        double n = Math.min(amount, m.chargeCap() - m.charge);
         if (!simulate && n > 0) m.addCharge(n, MagicFuels.EMBER_SAVING);
         return Math.max(0, n);
     }

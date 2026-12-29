@@ -55,12 +55,17 @@ public class CommonProxy {
         return null;
     }
 
+    /** 2.19.0: the steam machines'. */
+    public Object steamGui(com.valier.tweaks.machine.SteamMenu container) {
+        return null;
+    }
+
     public Object sourceGui(com.valier.tweaks.machine.SourceMenu container) {
         return null;
     }
 
     /** 2.18.0: a tick of a boiler or a fuel maker on a player's computer: smoke and sparks. */
-    public void boilerTick(com.valier.tweaks.machine.TileArcaneBoiler boiler) {}
+    public void machineTick(com.valier.tweaks.machine.TileMachine machine) {}
 
     public void sourceTick(com.valier.tweaks.machine.TileMagicSource source) {}
 

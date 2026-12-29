@@ -154,6 +154,8 @@ public final class AeStorageSelfTest { // public: Forge calls its tick handler f
             gregtech();
             more();
             boiler();
+            steamMachine();
+            pipedMachine();
         } catch (Throwable e) {
             ValierTweaks.LOG.error("[ValierTweaks SelfTest] aestorage threw", e);
             SelfTest.check(false, "the ME networks were built without an exception (" + e + ")");
@@ -180,6 +182,17 @@ public final class AeStorageSelfTest { // public: Forge calls its tick handler f
         SelfTest.keepLoaded(world, (bx >> 4) - 1, (bz >> 4) - 1, (bx >> 4) + 3, (bz >> 4) + 4);
         ticks++;
         try {
+            if (washWater != null && ticks < END) ((IFluidHandler) washWater).fill(ForgeDirection.UNKNOWN, new FluidStack(FluidRegistry.WATER, 1000), true);
+            if (ticks == 20 && washOre != null) {
+                face(washOre, ForgeDirection.WEST, FaceMode.INSERT);
+                face(washOre, ForgeDirection.EAST, FaceMode.EXTRACT);
+                face(washVent, ForgeDirection.EAST, FaceMode.INSERT);
+                face(washVent, ForgeDirection.WEST, FaceMode.EXTRACT);
+                face(washGoods, ForgeDirection.WEST, FaceMode.EXTRACT);
+                gregtech.api.metatileentity.MetaPipeEntity gp = (gregtech.api.metatileentity.MetaPipeEntity) washWater.getMetaTileEntity();
+                gp.connect(ForgeDirection.EAST);
+                SelfTest.check(gp.isConnectedAtSide(ForgeDirection.EAST), "a GregTech fluid pipe connects to a finished steam machine");
+            }
             if (ticks == 10) fillGregtech();
             else if (ticks == LOOK) for (Rig r : rigs) look(r);
             else if (ticks == AGAIN) {
@@ -367,6 +380,109 @@ public final class AeStorageSelfTest { // public: Forge calls its tick handler f
             .insert(new ItemStack(Items.coal, 1, 1), 500, false);
     }
 
+    TileBarrel macOre, macOut;
+    TileFluidBarrel macSteam;
+    com.valier.tweaks.machine.TileSteamMachine mac;
+
+    /** An Arcane Macerator (2.19.0) that only ME buses serve: ore and steam brought by export buses, what it makes taken by an import bus. */
+    void steamMachine() {
+        int x = bx + 24, z = bz + 34;
+        com.valier.tweaks.machine.MachineShots.steam(world, x, y - 1, z, com.valier.tweaks.machine.SteamKind.of(1), 5, true, 0);
+        for (int xx = x - 1; xx <= x + 1; xx++) for (int yy = y - 1; yy <= y + 3; yy++) for (int zz = z; zz <= z + 4; zz++) placed.add(new int[] { xx, yy, zz });
+        mac = (com.valier.tweaks.machine.TileSteamMachine) world.getTileEntity(x, y, z);
+        int ex = x + 2;
+        for (int i = 0; i < 3; i++) {
+            int kind = i == 1 ? FLUID : ITEM, zz = z + 2 * i;
+            cable(ex, zz, ForgeDirection.WEST, bus(kind, i == 2 ? 1 : 2));
+            power(ex, zz);
+            if (i < 2) {
+                Object p = ((IPartHost) world.getTileEntity(ex, y, zz)).getPart(ForgeDirection.WEST);
+                IAEStack<?> want = i == 0 ? appeng.util.item.AEItemStack.create(new ItemStack(Blocks.iron_ore))
+                    : appeng.util.item.AEFluidStack.create(new FluidStack(FluidRegistry.getFluid("steam"), 1));
+                ((appeng.tile.inventory.IIAEStackInventory) p).getAEInventoryByName(StorageName.CONFIG)
+                    .putAEStackInSlot(0, want);
+            }
+            cable(ex + 1, zz, ForgeDirection.EAST, bus(kind, 0));
+            put(ex + 2, y, zz, i == 1 ? ModBlocks.fluidBarrel : ModBlocks.barrel, i == 1 ? 3 : 0);
+        }
+        macOre = (TileBarrel) world.getTileEntity(ex + 2, y, z);
+        macSteam = (TileFluidBarrel) world.getTileEntity(ex + 2, y, z + 2);
+        macOut = (TileBarrel) world.getTileEntity(ex + 2, y, z + 4);
+        macOre.owner = macSteam.owner = macOut.owner = OWNER;
+        macOre.store()
+            .insert(new ItemStack(Blocks.iron_ore), 400, false);
+        macSteam.fill(ForgeDirection.UP, new FluidStack(FluidRegistry.getFluid("steam"), 200_000), true);
+    }
+
+    com.valier.tweaks.machine.TileSteamMachine wash;
+    IGregTechTileEntity washWater;
+    TilePipe washOre, washVent, washGoods;
+    TileBarrel washFrom, washTo;
+    TileFluidBarrel washSteam;
+    net.minecraft.inventory.IInventory washIn, washOut;
+
+    /**
+     * An Alchemical Washer served by everything else at once: a hopper on top and a Valier item pipe bring crushed ore, a
+     * GregTech fluid pipe its water, a Valier Conduit its steam; an item pipe and a hopper below take what it makes.
+     */
+    void pipedMachine() {
+        int x = bx + 24, z = bz + 46;
+        com.valier.tweaks.machine.MachineShots.steam(world, x, y - 1, z, com.valier.tweaks.machine.SteamKind.of(2), 5, true, 0);
+        for (int xx = x - 1; xx <= x + 1; xx++) for (int yy = y - 1; yy <= y + 3; yy++) for (int zz = z; zz <= z + 4; zz++) placed.add(new int[] { xx, yy, zz });
+        wash = (com.valier.tweaks.machine.TileSteamMachine) world.getTileEntity(x, y, z);
+        wash.setMode(1);
+        ItemStack ore = gregtech.api.util.GTOreDictUnificator.get(gregtech.api.enums.OrePrefixes.crushed, gregtech.api.enums.Materials.Iron, 1);
+        put(x + 1, y + 2, z + 2, Blocks.hopper, 0);
+        washIn = (net.minecraft.inventory.IInventory) world.getTileEntity(x + 1, y + 2, z + 2);
+        ItemStack five = ore.copy();
+        five.stackSize = 5;
+        washIn.setInventorySlotContents(0, five);
+        put(x, y - 2, z + 2, Blocks.hopper, 0);
+        washOut = (net.minecraft.inventory.IInventory) world.getTileEntity(x, y - 2, z + 2);
+        washFrom = barrel(x + 3, z + 3);
+        washFrom.store()
+            .insert(ore, 1000, false);
+        washOre = itemPipe(x + 2, z + 3); // laid before the machine is finished: they must join it by themselves
+        washTo = barrel(x + 3, z + 1);
+        washGoods = itemPipe(x + 2, z + 1);
+        face(washGoods, ForgeDirection.EAST, FaceMode.INSERT);
+        put(x - 3, y, z + 4, ModBlocks.fluidBarrel, 3);
+        washSteam = (TileFluidBarrel) world.getTileEntity(x - 3, y, z + 4);
+        washSteam.owner = OWNER;
+        washSteam.fill(ForgeDirection.UP, new FluidStack(FluidRegistry.getFluid("steam"), 200_000), true);
+        washVent = pipe(x - 2, z + 4, true);
+        washWater = machine(x - 2, z + 1, gregtech.api.util.GTOreDictUnificator.get(gregtech.api.enums.OrePrefixes.pipeMedium, gregtech.api.enums.Materials.Bronze, 1));
+    }
+
+    private TileBarrel barrel(int x, int z) {
+        put(x, y, z, ModBlocks.barrel, 0);
+        TileBarrel b = (TileBarrel) world.getTileEntity(x, y, z);
+        b.owner = OWNER;
+        return b;
+    }
+
+    private TilePipe itemPipe(int x, int z) {
+        put(x, y, z, ModBlocks.itemPipe, 1);
+        TilePipe p = (TilePipe) world.getTileEntity(x, y, z);
+        BlockPipe.setOwner(p, OWNER, "TankTester");
+        p.updateConnections();
+        return p;
+    }
+
+    private void piped() {
+        int in = 0, out = 0;
+        for (int i = 0; i < 5; i++) {
+            if (washIn.getStackInSlot(i) != null) in += washIn.getStackInSlot(i).stackSize;
+            if (washOut.getStackInSlot(i) != null) out += washOut.getStackInSlot(i).stackSize;
+        }
+        long from = washFrom.store()
+            .count(), to = washTo.store()
+                .count();
+        SelfTest.check(in == 0 && from < 1000 && washSteam.amount() < 200_000 && wash.finished > 0, "an Alchemical Washer runs on a hopper and a Valier item pipe (ore), a GregTech pipe (water) and a Conduit (steam): "
+            + wash.finished + " recipes, " + in + " of 5 left in the hopper, " + from + " of 1000 in the barrel, " + washSteam.amount() + " mB of steam, " + (wash.fluidIn[0] == null ? 0 : wash.fluidIn[0].amount) + " mB of water in it");
+        SelfTest.check(to > 0 && out > 0, "an item pipe and a hopper below it take what it makes (" + to + " in the barrel, " + out + " in the hopper)");
+    }
+
     @SuppressWarnings({ "unchecked", "rawtypes" })
     void boilerSteam() {
         if (steam == null) return;
@@ -415,12 +531,19 @@ public final class AeStorageSelfTest { // public: Forge calls its tick handler f
     }
 
     void machines() {
+        piped();
         SelfTest.check(wellTo.store()
             .count() == 8, "an import bus takes what an Ember Well made (" + wellTo.store()
                 .count() + " of 8)");
         if (coal != null) SelfTest.check(coal.store()
             .count() < 500, "an export bus feeds an Arcane Boiler charcoal (" + coal.store()
                 .count() + " of 500 left in the barrel)");
+        SelfTest.check(macOre.store()
+            .count() < 400 && macSteam.amount() < 200_000 && mac.finished > 0 && macOut.store()
+                .count() > 0,
+            "export buses feed an Arcane Macerator ore and steam, and an import bus takes what it makes (" + macOre.store()
+                .count() + " of 400 ore and " + macSteam.amount() + " mB left, " + mac.finished + " recipes, " + macOut.store()
+                    .count() + " taken)");
     }
 
     // ---- GregTech -----------------------------------------------------------------------------------------------------
@@ -625,7 +748,7 @@ public final class AeStorageSelfTest { // public: Forge calls its tick handler f
     void face(TilePipe p, ForgeDirection side, FaceMode m) {
         FaceConfig f = p.face(side.ordinal());
         if (f == null) {
-            SelfTest.check(false, "the Valier fluid pipe touches the tank on its " + side + " side");
+            SelfTest.check(false, "the Valier pipe touches the tank or machine on its " + side + " side");
             return;
         }
         f.mode = m;
