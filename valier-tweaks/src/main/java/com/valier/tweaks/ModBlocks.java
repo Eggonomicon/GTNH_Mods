@@ -21,6 +21,10 @@ public final class ModBlocks {
     public static com.valier.tweaks.storage.BlockTankBarrel fluidBarrel, essentiaBarrel;
     /** 2.15.0; the essentia controller only with Thaumcraft (else null). */
     public static com.valier.tweaks.storage.BlockTankController fluidController, essentiaController;
+    /** 2.18.0: the Arcane Boiler, the blocks Valier machines are built of, and the Ember Well and Aetheric Condenser. */
+    public static com.valier.tweaks.machine.BlockArcaneBoiler arcaneBoiler;
+    public static com.valier.tweaks.machine.BlockMachinePart machinePart;
+    public static com.valier.tweaks.machine.BlockMagicSource magicSource;
     public static com.valier.tweaks.storage.ItemSatchel satchel, flask;
     public static com.valier.tweaks.storage.ItemSatchelUpgrade satchelUpgrade;
     public static com.valier.tweaks.storage.BlockSatchelDock satchelDock;
@@ -106,6 +110,18 @@ public final class ModBlocks {
             GameRegistry.registerTileEntity(com.valier.tweaks.storage.TileEssentiaController.class,
                 ValierTweaks.MODID + ".EssentiaController");
         }
+        arcaneBoiler = new com.valier.tweaks.machine.BlockArcaneBoiler(); // 2.18.0
+        arcaneBoiler.setCreativeTab(tab);
+        GameRegistry.registerBlock(arcaneBoiler, com.valier.tweaks.machine.ItemBlockMagic.class, "arcane_boiler");
+        GameRegistry.registerTileEntity(com.valier.tweaks.machine.TileArcaneBoiler.class, ValierTweaks.MODID + ".ArcaneBoiler");
+        machinePart = new com.valier.tweaks.machine.BlockMachinePart();
+        machinePart.setCreativeTab(tab);
+        GameRegistry.registerBlock(machinePart, com.valier.tweaks.machine.ItemBlockMachinePart.class, "machine_part");
+        GameRegistry.registerTileEntity(com.valier.tweaks.machine.TileMachinePart.class, ValierTweaks.MODID + ".MachinePart");
+        magicSource = new com.valier.tweaks.machine.BlockMagicSource();
+        magicSource.setCreativeTab(tab);
+        GameRegistry.registerBlock(magicSource, com.valier.tweaks.machine.ItemBlockMagic.class, "magic_source");
+        GameRegistry.registerTileEntity(com.valier.tweaks.machine.TileMagicSource.class, ValierTweaks.MODID + ".MagicSource");
         barrelUpgrade = new com.valier.tweaks.storage.ItemBarrelUpgrade();
         barrelUpgrade.setCreativeTab(tab);
         GameRegistry.registerItem(barrelUpgrade, "barrel_upgrade");

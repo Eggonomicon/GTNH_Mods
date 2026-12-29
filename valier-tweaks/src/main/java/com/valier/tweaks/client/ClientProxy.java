@@ -37,6 +37,10 @@ public class ClientProxy extends CommonProxy {
             net.minecraftforge.client.MinecraftForgeClient
                 .registerItemRenderer(net.minecraft.item.Item.getItemFromBlock(com.valier.tweaks.ModBlocks.essentiaBarrel), skinned);
         }
+        cpw.mods.fml.client.registry.ClientRegistry // 2.18.0: the finished boiler, and the fuel makers' crystals
+            .bindTileEntitySpecialRenderer(com.valier.tweaks.machine.TileArcaneBoiler.class, new RenderArcaneBoiler());
+        cpw.mods.fml.client.registry.ClientRegistry
+            .bindTileEntitySpecialRenderer(com.valier.tweaks.machine.TileMagicSource.class, new RenderMagicSource());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new SatchelHud()); // sneak + wheel, the held satchel's slot
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new SkinHud()); // 2.4.4: sneak + wheel, a held barrel's look
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new ClientSpectator.Events()); // spectator: hello, no overlay
@@ -54,6 +58,7 @@ public class ClientProxy extends CommonProxy {
         else if (DevTanks.ENABLED) DevTanks.register(); // 2.14.0: -PvalierDevClient=tanks (fluid barrels)
         else if (DevControllers.ENABLED) DevControllers.register(); // 2.15.0: -PvalierDevClient=tankcontroller
         else if (DevConduits.ENABLED) DevConduits.register(); // 2.16.0: -PvalierDevClient=conduits
+        else if (DevBoiler.ENABLED) DevBoiler.register(); // 2.18.0: -PvalierDevClient=boiler
         if (cpw.mods.fml.common.Loader.isModLoaded("NotEnoughItems")) NeiPipes.register(); // drag items into pipe filters
     }
 
@@ -90,6 +95,26 @@ public class ClientProxy extends CommonProxy {
     @Override
     public Object tankControllerGui(com.valier.tweaks.storage.TankControllerMenu container) {
         return new GuiTankController(container);
+    }
+
+    @Override
+    public Object boilerGui(com.valier.tweaks.machine.BoilerMenu container) {
+        return new GuiArcaneBoiler(container);
+    }
+
+    @Override
+    public Object sourceGui(com.valier.tweaks.machine.SourceMenu container) {
+        return new GuiMagicSource(container);
+    }
+
+    @Override
+    public void boilerTick(com.valier.tweaks.machine.TileArcaneBoiler boiler) {
+        RenderArcaneBoiler.tick(boiler);
+    }
+
+    @Override
+    public void sourceTick(com.valier.tweaks.machine.TileMagicSource source) {
+        RenderMagicSource.tick(source);
     }
 
     @Override

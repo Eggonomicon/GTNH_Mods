@@ -193,6 +193,7 @@ public class ValierTweaks {
         com.valier.tweaks.pipe.PipeRecipes.register();
         com.valier.tweaks.storage.StorageRecipes.register();
         com.valier.tweaks.grid.GridRecipes.register();
+        com.valier.tweaks.machine.MachineRecipes.register(); // 2.18.0
         // 2.6.0: a Silverwood log makes two planks by hand, as GTNH's own logs do (saws give more)
         cpw.mods.fml.common.registry.GameRegistry.addShapelessRecipe(new net.minecraft.item.ItemStack(ModBlocks.silverPlanks, 2),
             new net.minecraft.item.ItemStack(ModBlocks.silverLog, 1, net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE));
@@ -210,6 +211,8 @@ public class ValierTweaks {
                 "com.valier.tweaks.client.GridHud.callbackRegister");
             cpw.mods.fml.common.event.FMLInterModComms.sendMessage("Waila", "register",
                 "com.valier.tweaks.storage.BarrelWaila.callbackRegister");
+            cpw.mods.fml.common.event.FMLInterModComms.sendMessage("Waila", "register",
+                "com.valier.tweaks.machine.MachineWaila.callbackRegister");
         }
         // Holo Glasses show a barrel's whole count (the server reads it for them).
         if (Loader.isModLoaded("holoinventory")) com.valier.tweaks.storage.BarrelHolo.register();
@@ -220,6 +223,7 @@ public class ValierTweaks {
     /** After WAILA's and NEI's own postInit. */
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
+        com.valier.tweaks.machine.MagicFuels.register(); // 2.18.0
         com.valier.tweaks.moon.MoonBiomes.make(); // 2.6.0: after Galacticraft made its own Moon biome
         com.valier.tweaks.planet.PlanetBiomes.make(); // 2.9.0: Mars, Phobos and Deimos (after the Moon's, which set the village list)
         if (Loader.isModLoaded("ThaumicHorizons") && Loader.isModLoaded("GalacticraftCore")) { // 2.7.0: after Thaumic Horizons' recipes

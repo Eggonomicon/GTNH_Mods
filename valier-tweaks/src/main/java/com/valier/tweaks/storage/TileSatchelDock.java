@@ -21,7 +21,9 @@ import net.minecraftforge.fluids.IFluidHandler;
  * the tank asked for, or the selected one).</li>
  * </ul>
  */
-public class TileSatchelDock extends TileEntity implements ISidedInventory, IFluidHandler {
+@cpw.mods.fml.common.Optional.Interface(iface = "appeng.api.implementations.tiles.ITileStorageMonitorable", modid = "appliedenergistics2")
+public class TileSatchelDock extends TileEntity
+    implements ISidedInventory, IFluidHandler, LongTank, appeng.api.implementations.tiles.ITileStorageMonitorable {
 
     ItemStack docked;
     private ItemStack[] views = new ItemStack[0];
@@ -41,7 +43,7 @@ public class TileSatchelDock extends TileEntity implements ISidedInventory, IFlu
         return SatchelInventory.of(docked);
     }
 
-    private SatchelInventory items() {
+    SatchelInventory items() {
         SatchelInventory i = inv();
         return i != null && !i.fluid ? i : null;
     }
@@ -201,6 +203,58 @@ public class TileSatchelDock extends TileEntity implements ISidedInventory, IFlu
     public boolean canExtractItem(int slot, ItemStack s, int side) {
         SatchelInventory i = items();
         return i != null && slot < i.size;
+    }
+
+    // ---- AE2 (2.18.0): all of each item or fluid, not a stack a slot ----------------------------------------------------
+
+    @Override
+    @cpw.mods.fml.common.Optional.Method(modid = "appliedenergistics2")
+    public appeng.api.storage.IStorageMonitorable getMonitorable(ForgeDirection side, appeng.api.networking.security.BaseActionSource src) {
+        return worldObj == null || worldObj.isRemote ? null : new DockAe(this);
+    }
+
+    long put(ItemStack s, long n, boolean simulate) {
+        SatchelInventory i = items();
+        if (i == null || s == null || n <= 0) return 0;
+        int took = i.insert(s, (int) Math.min(n, Integer.MAX_VALUE), false, simulate);
+        if (!simulate && took > 0) {
+            views = new ItemStack[0]; // what the slots showed is out of date
+            changed();
+        }
+        return took;
+    }
+
+    long take(ItemStack s, long n, boolean simulate) {
+        SatchelInventory i = items();
+        int k = i == null || s == null || n <= 0 ? -1 : i.find(s);
+        if (k < 0 || !SatchelInventory.same(i.items[k], s)) return 0;
+        int out = (int) Math.min(n, i.available(k, true));
+        if (out <= 0 || simulate) return Math.max(0, out);
+        i.extract(k, out, true, false);
+        views = new ItemStack[0];
+        changed();
+        return out;
+    }
+
+    @Override
+    public long aePut(FluidStack f, long n, boolean simulate) {
+        FluidStack s = f.copy();
+        s.amount = (int) Math.min(n, Integer.MAX_VALUE);
+        return fill(ForgeDirection.UNKNOWN, s, !simulate);
+    }
+
+    @Override
+    public long aeTake(FluidStack f, long n, boolean simulate) {
+        FluidStack s = f.copy();
+        s.amount = (int) Math.min(n, Integer.MAX_VALUE);
+        FluidStack got = drain(ForgeDirection.UNKNOWN, s, !simulate);
+        return got == null ? 0 : got.amount;
+    }
+
+    @Override
+    public void aeEach(java.util.function.ObjLongConsumer<FluidStack> to) {
+        SatchelInventory t = tanks();
+        if (t != null) for (int k = 0; k < t.size; k++) if (t.fluids[k] != null && t.availableFluid(k, true) > 0) to.accept(t.fluids[k], t.availableFluid(k, true));
     }
 
     // ---- fluids --------------------------------------------------------------------------------------------------------

@@ -1,0 +1,93 @@
+package com.valier.tweaks.machine;
+
+import java.util.List;
+
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.world.World;
+
+import mcp.mobius.waila.api.IWailaConfigHandler;
+import mcp.mobius.waila.api.IWailaDataAccessor;
+import mcp.mobius.waila.api.IWailaDataProvider;
+import mcp.mobius.waila.api.IWailaRegistrar;
+
+/** 2.18.0: WAILA lines for Valier machines, asked of the server only while a player looks at one. */
+public final class MachineWaila implements IWailaDataProvider {
+
+    static final String OPTION = "valiertweaks.machine", KEY = "valierMachine";
+    static final String[] STATUS = { "Not finished: right-click it for its blocks", "Making steam", "Heating up", "Needs fuel", "Needs water",
+        "Steam tank full", "Off (redstone)" };
+
+    public static void callbackRegister(IWailaRegistrar registrar) {
+        registrar.addConfig("Valier", OPTION, "option.valiertweaks.machine", true);
+        MachineWaila w = new MachineWaila();
+        for (Class<?> c : new Class<?>[] { TileMachineIO.class, TileMagicSource.class }) {
+            registrar.registerBodyProvider(w, c);
+            registrar.registerNBTProvider(w, c);
+        }
+    }
+
+    @Override
+    public NBTTagCompound getNBTData(EntityPlayerMP player, TileEntity te, NBTTagCompound tag, World world, int x, int y, int z) {
+        NBTTagCompound t = new NBTTagCompound();
+        if (te instanceof TileMachineIO) {
+            TileArcaneBoiler b = te instanceof TileArcaneBoiler ? (TileArcaneBoiler) te : ((TileMachineIO) te).machine();
+            if (b == null) return tag;
+            t.setInteger("Status", b.status);
+            t.setInteger("Made", (int) b.made);
+            t.setInteger("Heat", (int) b.heat);
+            t.setInteger("Steam", b.steam);
+            t.setInteger("Water", b.water);
+            t.setInteger("Charge", (int) b.charge);
+            t.setInteger("Level", b.level);
+        } else if (te instanceof TileMagicSource) {
+            TileMagicSource s = (TileMagicSource) te;
+            t.setInteger("Kind", 1 + s.kind());
+            t.setBoolean("Fast", s.fast);
+            t.setBoolean("Blocked", s.blocked);
+            t.setInteger("Progress", (int) (100 * s.progress / TileMagicSource.PERIOD[s.kind()]));
+        }
+        tag.setTag(KEY, t);
+        return tag;
+    }
+
+    @Override
+    public List<String> getWailaBody(ItemStack stack, List<String> tip, IWailaDataAccessor accessor, IWailaConfigHandler config) {
+        if (tip == null || accessor == null || config != null && !config.getConfig(OPTION, true)) return tip;
+        NBTTagCompound all = accessor.getNBTData();
+        if (all == null || !all.hasKey(KEY)) return tip;
+        NBTTagCompound t = all.getCompoundTag(KEY);
+        String g = EnumChatFormatting.GRAY.toString(), w = EnumChatFormatting.WHITE.toString(), p = EnumChatFormatting.LIGHT_PURPLE.toString();
+        if (t.hasKey("Kind")) {
+            tip.add(t.getBoolean("Blocked") ? EnumChatFormatting.RED + "No room for more" : w + t.getInteger("Progress") + "%" + g
+                + (t.getBoolean("Fast") ? " (on steam)" : ""));
+            return tip;
+        }
+        int st = Math.max(0, Math.min(STATUS.length - 1, t.getInteger("Status")));
+        tip.add((st == TileArcaneBoiler.NO_FUEL || st == TileArcaneBoiler.NO_WATER ? EnumChatFormatting.RED : EnumChatFormatting.WHITE) + STATUS[st]);
+        if (st == TileArcaneBoiler.OFF) return tip;
+        tip.add(w + String.format("%,d mB/t", t.getInteger("Made")) + g + ", heat " + t.getInteger("Heat") / 10 + "%"
+            + (t.getInteger("Level") > 0 ? p + ", x" + TileArcaneBoiler.MULT[t.getInteger("Level") & 3] : ""));
+        tip.add(g + String.format("Steam %,d mB, water %,d mB", t.getInteger("Steam"), t.getInteger("Water")));
+        if (t.getInteger("Charge") > 0) tip.add(p + String.format("Magic %,d", t.getInteger("Charge")));
+        return tip;
+    }
+
+    @Override
+    public ItemStack getWailaStack(IWailaDataAccessor accessor, IWailaConfigHandler config) {
+        return null;
+    }
+
+    @Override
+    public List<String> getWailaHead(ItemStack stack, List<String> tip, IWailaDataAccessor accessor, IWailaConfigHandler config) {
+        return tip;
+    }
+
+    @Override
+    public List<String> getWailaTail(ItemStack stack, List<String> tip, IWailaDataAccessor accessor, IWailaConfigHandler config) {
+        return tip;
+    }
+}

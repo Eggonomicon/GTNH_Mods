@@ -55,7 +55,7 @@ public class PipeActionMessage implements IMessage {
         b = buf.readInt();
         stack = buf.readBoolean() ? ByteBufUtils.readItemStack(buf) : null;
         text = buf.readBoolean() ? ByteBufUtils.readUTF8String(buf) : null;
-        if (text != null && text.length() > 64) text = text.substring(0, 64);
+        if (text != null && text.length() > 160) text = text.substring(0, 160);
     }
 
     @Override

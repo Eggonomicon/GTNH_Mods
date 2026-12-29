@@ -6,6 +6,70 @@ Gameplay additions for the Valier server. **Since 2.0.0 it is needed on the serv
 The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar
 (the same jar, named `valiertweaks.jar`; keep only one Valier Tweaks jar in `mods`).
 
+## 2.18.0: the Arcane Boiler, the Ember Well and the Aetheric Condenser (every player needs 2.18.0)
+
+The first Valier machine: a multiblock that takes the place of Railcraft's boilers.
+
+| | Railcraft's largest (9 fireboxes, 36 high pressure tanks) | Arcane Boiler, 5 long (50 blocks) |
+|---|---|---|
+| Steam, hot | 1,440 mB/t | 2,160 mB/t |
+| Fuel | 19.8 burn ticks/t (73 mB of steam each) | 23.8 burn ticks/t (91 mB each) |
+| Cold to full heat | hours | 4 minutes |
+| Steam it holds | 1,152,000 mB | 16,000,000 mB (4,000,000 for each block behind the front) |
+| Steam tank full | keeps burning | burns nothing, stays hot a while |
+| Hot and out of water | explodes | stops |
+
+(Railcraft's numbers were measured in this pack by `selftest machines`, which runs both side by side.)
+
+* **Building**: 3 wide, 3 high, 3 to 7 long, 540 mB/t for each block behind the front. Place the controller and right-click it:
+  its menu lists the missing blocks for the length you choose, outlines them in the world, and **Build it** places what you carry.
+* **In and out**: pipes, hoppers and essentia tubes may use any block of it. Steam goes into whatever touches its upper rows.
+* **Tags** (its menu's second page): names of your team's barrel channels, commas between several. Fuel from item barrels (or
+  fluid barrels of a boiler fuel), water from fluid barrels, magic from item or essentia barrels; steam to fluid barrels and to
+  Wireless fluid pipe faces on Push with that tag. No pipes needed.
+* **Burn only**: six filter slots, for pipes, hoppers and tags alike. Any furnace fuel burns.
+* **Liquid and gas fuels**: Railcraft's boiler fuels, and every fuel of GregTech's diesel, gas turbine and semifluid generators,
+  worth as much steam as GregTech gives it EU (2 mB for 1 EU); a fluid on both lists has the better value. No plasma, naquadah or
+  rocket fuel.
+* **Overclock**: x2 costs 2.5 times the fuel, or runs on magic. x3 and x4 need magic, and fall back to x2 without it. On magic
+  the fuel grows only as the steam does, less the magical fuel's saving, and the fire turns violet with circles of runes.
+
+| Magical fuel | Charge | Saves |
+|---|---|---|
+| Blaze powder | 200 | 5% |
+| Ember Grit, Shard, Crystal | 100, 400, 2,400 | 10%, 20%, 25% |
+| Shards: Air, Fire, Water, Earth, Order, Entropy | 600, 800, 400, 400, 600, 500 | 20%, 25%, 15%, 15%, 40%, 15% |
+| Balanced Shard | 2,000 | 40% |
+| Ethereal Essence (wisps) | 1,200 | 30% |
+| Essentia: Ignis, Potentia, Praecantatio, Ordo, Aer, Lux, Auram | 20, 30, 40, 15, 15, 20, 50 | 25%, 25%, 35%, 40%, 20%, 20%, 40% |
+| Ember from a receptor on any block | as much as it holds | 20% |
+
+It holds 20,000 charge; a 5 long one uses 2, 4 or 8 a tick at x2, x3 and x4 (longer ones more).
+
+**Ember Well** and **Aetheric Condenser**: single blocks that make magical fuel from nothing, at any height, with no fuel and no
+chance in it: an Ember Shard every 20 seconds, or the primal shard you choose every 30. On 32 mB of steam a tick, four times as
+fast. Both have a steam tag and an output tag, so a Well can live off the boiler's steam barrel and fill the barrel it burns from.
+Two Wells on steam keep a 5 long boiler at x4.
+
+Recipes: `machine/MachineRecipes.java`, on par with Railcraft's boiler tanks and fireboxes in this pack. A boiler costs the server
+about a microsecond a tick. Pictures: `docs/screenshots-2180`. Next machines: `docs/valier-machines-roadmap.md`.
+
+**Fluid pipes and conduits are tanks**: whatever moves fluid by itself can use them: GregTech fluid regulators, pumps, automatic
+output and connected GregTech pipes, ME Fluid Export Buses.
+
+* **Into a pipe**: through a face on Provide (the default), Pull or Push + Pull; it goes on to the network's Push and Request
+  faces. **Out of a pipe**: through a face on Provide, Push or Request, from the network's Provide faces. Lists, tags, redstone
+  and the tier's speed count as always. A block that shows no tank on that side can still push in through a pipe's default faces.
+* A pipe now joins a machine side with a regulator, pump or limiter on it (such a side shows no tank, so it did not).
+* GregTech fluid pipes that only stand beside a Valier pipe, unconnected, work as before.
+
+**AE2**: tried in real ME networks (`selftest aestorage`): storage, import and export buses on item, fluid and essentia barrels
+and on their three controllers, each controller as external storage; a second network's storage bus on an ME Interface or ME Dual
+Interface with a controller behind it; an interface kept stocked from one; docks and the machines above.
+
+* A fluid storage bus shows a Fluid Barrel's or Fluid Controller's whole amount (it stopped at 2,147,483,647 mB).
+* A storage bus on a Satchel Dock shows all of each item, less what is kept (it showed a stack of each).
+
 ## 2.17.0: Channels for Fluid and Essentia Barrels (every player needs 2.17.0)
 
 - **Linked Fluid and Essentia Barrels**, as item barrels: in the menu (sneak + right-click, empty hand) type a channel

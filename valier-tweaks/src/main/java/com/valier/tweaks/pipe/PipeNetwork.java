@@ -110,6 +110,10 @@ public final class PipeNetwork {
         final CreativeSource source;
 
         Face(PipeNetwork net, TilePipe pipe, int side) {
+            this(net, pipe, side, pipe.face(side));
+        }
+
+        Face(PipeNetwork net, TilePipe pipe, int side, FaceConfig cfg) {
             this.net = net;
             this.pipe = pipe;
             this.side = side;
@@ -119,7 +123,7 @@ public final class PipeNetwork {
             this.tx = pipe.xCoord + d.offsetX;
             this.ty = pipe.yCoord + d.offsetY;
             this.tz = pipe.zCoord + d.offsetZ;
-            this.cfg = pipe.face(side);
+            this.cfg = cfg;
             this.tier = pipe.tier();
             this.owner = pipe.owner();
             this.source = side == TilePipe.SOURCE ? new CreativeSource(cfg, pipe.kind(), tier) : null;

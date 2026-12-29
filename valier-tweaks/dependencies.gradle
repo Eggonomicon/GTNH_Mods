@@ -47,6 +47,7 @@ dependencies {
     compileOnly(rfg.deobf(files("${gtnh}/mods/ThaumicHorizons-1.8.28.jar"))) // 2.7.0: space infusions
     compileOnly(rfg.deobf(files("${gtnh}/mods/GalaxySpace-1.1.144.4-GTNH.jar")))
     compileOnly(rfg.deobf(files("${gtnh}/mods/AmunRa-GC-0.8.14.jar"))) // 2.13.0: Amun-Ra worlds
+    compileOnly(files("${gtnh}/mods/valiermagic-1.9.1.jar")) // 2.18.0: ember receptors feed the Arcane Boiler
     compileOnly(rfg.deobf(files("${gtnh}/mods/valierloot-1.3.0.jar"))) // 2.13.0: planet chests are Valier Loot chests
 }
 

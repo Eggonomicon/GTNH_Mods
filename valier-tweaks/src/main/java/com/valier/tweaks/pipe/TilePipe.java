@@ -12,6 +12,7 @@ import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidTankInfo;
 import net.minecraftforge.fluids.IFluidHandler;
 
@@ -30,7 +31,7 @@ import cpw.mods.fml.common.Optional;
     @Optional.Interface(iface = "thaumcraft.api.aspects.IEssentiaTransport", modid = "Thaumcraft"),
     @Optional.Interface(iface = "thaumcraft.api.aspects.IAspectSource", modid = "Thaumcraft") })
 public class TilePipe extends TileEntity
-    implements cofh.api.transport.IItemDuct, thaumcraft.api.aspects.IEssentiaTransport, thaumcraft.api.aspects.IAspectSource {
+    implements cofh.api.transport.IItemDuct, thaumcraft.api.aspects.IEssentiaTransport, thaumcraft.api.aspects.IAspectSource, IFluidHandler {
 
     /** Sides shut with a wrench (bit per ForgeDirection ordinal). */
     int blocked;
@@ -47,6 +48,10 @@ public class TilePipe extends TileEntity
     long offerTick = -1;
     int offerSide;
     Object offer;
+    /** 2.18.0, fluid pipes: what its network offers a block that drains it, once a tick; when it last looked at its joins. */
+    long portTick = -1, joinedAt = -100;
+    int portSide;
+    java.util.List<FluidStack> portOffer;
     /** Players' computers: {@link #conn} plus three bits per side for the face modes, from bit 12. */
     public volatile int renderState;
 
@@ -124,6 +129,38 @@ public class TilePipe extends TileEntity
         if (y < 0 || y >= worldObj.getHeight() || !worldObj.blockExists(x, y, z) || !GtPipes.isItemPipe(worldObj.getTileEntity(x, y, z)))
             return item;
         return PipeNetworks.pushInto(worldObj, xCoord, yCoord, zCoord, from.ordinal(), item);
+    }
+
+    // ---- 2.18.0: blocks that push fluid into a fluid pipe, or pull it out, themselves ({@link FluidPort}) ----------------
+
+    @Override
+    public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {
+        return FluidPort.fill(this, from, resource, doFill);
+    }
+
+    @Override
+    public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
+        return resource == null ? null : FluidPort.drain(this, from, resource, resource.amount, doDrain);
+    }
+
+    @Override
+    public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
+        return FluidPort.drain(this, from, null, maxDrain, doDrain);
+    }
+
+    @Override
+    public boolean canFill(ForgeDirection from, net.minecraftforge.fluids.Fluid fluid) {
+        return FluidPort.canFill(this, from, fluid);
+    }
+
+    @Override
+    public boolean canDrain(ForgeDirection from, net.minecraftforge.fluids.Fluid fluid) {
+        return FluidPort.canDrain(this, from, fluid);
+    }
+
+    @Override
+    public FluidTankInfo[] getTankInfo(ForgeDirection from) {
+        return FluidPort.info(this, from);
     }
 
     // ---- 2.8.0: Thaumcraft blocks pulling from an Essentia Tube ------------------------------------------------------
@@ -344,7 +381,8 @@ public class TilePipe extends TileEntity
         if (!(te instanceof IFluidHandler)) return false;
         try {
             FluidTankInfo[] info = ((IFluidHandler) te).getTankInfo(from);
-            return info != null && info.length > 0;
+            // 2.18.0: a GregTech machine shows no tank through a side with a regulator or pump, which moves the fluid itself
+            return info != null && info.length > 0 || GtPipes.fluidCover(te, from);
         } catch (Throwable e) {
             return false;
         }

@@ -13,7 +13,39 @@ import net.minecraftforge.fluids.IFluidHandler;
  * GregTech pipes, covers and machines, AE2's storage buses and interfaces, EnderIO conduits and anything else with
  * fluids fill and drain it. A tank's numbers are ints: past 2,147,483,647 mB it says that much (it holds the rest).
  */
-public class TileFluidBarrel extends TileTankBarrel implements IFluidHandler {
+@cpw.mods.fml.common.Optional.Interface(iface = "appeng.api.implementations.tiles.ITileStorageMonitorable", modid = "appliedenergistics2")
+public class TileFluidBarrel extends TileTankBarrel
+    implements IFluidHandler, LongTank, appeng.api.implementations.tiles.ITileStorageMonitorable {
+
+    // ---- AE2 (2.18.0): its whole amount, a long ---------------------------------------------------------------------
+
+    @Override
+    @cpw.mods.fml.common.Optional.Method(modid = "appliedenergistics2")
+    public appeng.api.storage.IStorageMonitorable getMonitorable(ForgeDirection side, appeng.api.networking.security.BaseActionSource src) {
+        return worldObj == null || worldObj.isRemote ? null : new FluidAe(this);
+    }
+
+    @Override
+    public long aePut(FluidStack f, long n, boolean simulate) {
+        return insert(f, n, simulate);
+    }
+
+    @Override
+    public long aeTake(FluidStack f, long n, boolean simulate) {
+        TankStore st = store();
+        if (st.isEmpty() || n <= 0 || !((FluidStack) st.what).isFluidEqual(f)) return 0;
+        long out = Math.min(n, st.amount);
+        if (!simulate) {
+            st.amount -= out;
+            st.changed();
+        }
+        return out;
+    }
+
+    @Override
+    public void aeEach(java.util.function.ObjLongConsumer<FluidStack> to) {
+        if (fluid() != null && amount() > 0) to.accept(fluid(), amount());
+    }
 
     @Override
     public int kind() {

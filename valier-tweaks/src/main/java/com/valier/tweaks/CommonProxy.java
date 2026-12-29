@@ -50,6 +50,20 @@ public class CommonProxy {
         return null;
     }
 
+    /** 2.18.0: the Arcane Boiler's, and the Ember Well's and Aetheric Condenser's menu screens. */
+    public Object boilerGui(com.valier.tweaks.machine.BoilerMenu container) {
+        return null;
+    }
+
+    public Object sourceGui(com.valier.tweaks.machine.SourceMenu container) {
+        return null;
+    }
+
+    /** 2.18.0: a tick of a boiler or a fuel maker on a player's computer: smoke and sparks. */
+    public void boilerTick(com.valier.tweaks.machine.TileArcaneBoiler boiler) {}
+
+    public void sourceTick(com.valier.tweaks.machine.TileMagicSource source) {}
+
     /** A Barrel Controller's menu screen (players' computers only). */
     public Object barrelControllerGui(com.valier.tweaks.storage.BarrelControllerMenu container) {
         return null;

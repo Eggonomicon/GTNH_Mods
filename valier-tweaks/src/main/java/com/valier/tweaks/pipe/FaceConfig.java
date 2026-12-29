@@ -152,6 +152,9 @@ public final class FaceConfig {
 
     /** Not saved: whose turn it is (round robin), and what it moved lately (WAILA). */
     int turn;
+    /** Not saved, 2.18.0: what others pushed in and pulled out through it since when ({@link FluidPort}: the tier's speed). */
+    long inAt, outAt;
+    int inUsed, outUsed;
     /** Not saved, 2.5.0: where a Request face with a long list goes on next ({@link ItemMover#REQUEST_LOOK}). */
     int requestAt;
     public final Flow flow = new Flow();

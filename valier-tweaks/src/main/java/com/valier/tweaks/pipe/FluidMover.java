@@ -123,8 +123,8 @@ final class FluidMover {
      */
     static int accepts(PipeNetwork.Face d, IFluidHandler src, FluidStack s) {
         if (s == null || s.amount <= 0) return 0;
-        IFluidHandler t = tank(d.pipe.getWorldObj(), d.tx, d.ty, d.tz);
-        if (t == null || t == src) return 0;
+        IFluidHandler t = tank(d);
+        if (t == null || same(t, src)) return 0;
         ForgeDirection side = ForgeDirection.getOrientation(d.access);
         List<FluidStack> holds = contents(t, side);
         if (d.cfg.mode == FaceMode.REQUEST) {
@@ -203,7 +203,7 @@ final class FluidMover {
         FluidStack offer = Fluids.copy(s, Math.min(max, s.amount));
         int take = Math.min(offer == null ? 0 : offer.amount, accepts(d, src, offer));
         if (take <= 0) return 0;
-        IFluidHandler t = tank(d.pipe.getWorldObj(), d.tx, d.ty, d.tz);
+        IFluidHandler t = tank(d);
         ForgeDirection side = ForgeDirection.getOrientation(d.access);
         List<FluidStack> holds = contents(t, side);
         boolean voids = d.cfg.mode != FaceMode.REQUEST && d.cfg.in().voids(s, holds);
@@ -238,7 +238,7 @@ final class FluidMover {
             for (PipeNetwork.Face p : providers) {
                 if (need <= 0) break;
                 IFluidHandler src = own(p);
-                if (src == null || src == dst) continue;
+                if (src == null || same(src, dst)) continue;
                 ForgeDirection sside = ForgeDirection.getOrientation(p.access);
                 List<FluidStack> holds = contents(src, sside);
                 if (!p.cfg.passes(want, holds)) continue;
@@ -306,7 +306,18 @@ final class FluidMover {
 
     /** The tank a face works on: the block it touches, or a creative pipe's endless source. */
     static IFluidHandler own(PipeNetwork.Face f) {
-        return f.source != null ? f.source : tank(f.pipe.getWorldObj(), f.tx, f.ty, f.tz);
+        return f.source != null ? f.source : tank(f);
+    }
+
+    /** The tank in the block a face touches; a GregTech fluid pipe not connected on that side by {@link GtPipes#loose}. */
+    static IFluidHandler tank(PipeNetwork.Face f) {
+        IFluidHandler h = tank(f.pipe.getWorldObj(), f.tx, f.ty, f.tz);
+        return h == null ? null : GtPipes.loose(h, ForgeDirection.getOrientation(f.access));
+    }
+
+    /** Whether two tanks are the same block. */
+    static boolean same(IFluidHandler a, IFluidHandler b) {
+        return GtPipes.block(a) == GtPipes.block(b);
     }
 
     static IFluidHandler tank(World w, int x, int y, int z) {

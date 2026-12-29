@@ -29,7 +29,7 @@ import cpw.mods.fml.common.Optional;
     @Optional.Interface(iface = "thaumcraft.api.aspects.IEssentiaTransport", modid = "Thaumcraft"),
     @Optional.Interface(iface = "thaumcraft.api.aspects.IAspectSource", modid = "Thaumcraft") })
 public class TileConduit extends TileEntity
-    implements cofh.api.transport.IItemDuct, thaumcraft.api.aspects.IEssentiaTransport, thaumcraft.api.aspects.IAspectSource {
+    implements cofh.api.transport.IItemDuct, thaumcraft.api.aspects.IEssentiaTransport, thaumcraft.api.aspects.IAspectSource, net.minecraftforge.fluids.IFluidHandler {
 
     public static final PipeKind[] LANES = PipeKind.values();
     /** Menu and WAILA words for each lane. */
@@ -67,6 +67,38 @@ public class TileConduit extends TileEntity
         return lanes;
     }
 
+    // ---- 2.18.0: its fluids lane, for blocks that push or pull fluid themselves --------------------------------------
+
+    @Override
+    public int fill(ForgeDirection from, net.minecraftforge.fluids.FluidStack resource, boolean doFill) {
+        return lane(PipeKind.FLUID).fill(from, resource, doFill);
+    }
+
+    @Override
+    public net.minecraftforge.fluids.FluidStack drain(ForgeDirection from, net.minecraftforge.fluids.FluidStack resource, boolean doDrain) {
+        return lane(PipeKind.FLUID).drain(from, resource, doDrain);
+    }
+
+    @Override
+    public net.minecraftforge.fluids.FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
+        return lane(PipeKind.FLUID).drain(from, maxDrain, doDrain);
+    }
+
+    @Override
+    public boolean canFill(ForgeDirection from, net.minecraftforge.fluids.Fluid fluid) {
+        return lane(PipeKind.FLUID).canFill(from, fluid);
+    }
+
+    @Override
+    public boolean canDrain(ForgeDirection from, net.minecraftforge.fluids.Fluid fluid) {
+        return lane(PipeKind.FLUID).canDrain(from, fluid);
+    }
+
+    @Override
+    public net.minecraftforge.fluids.FluidTankInfo[] getTankInfo(ForgeDirection from) {
+        return lane(PipeKind.FLUID).getTankInfo(from);
+    }
+
     /** The lane a click on that side means: the first touching a block there (items, fluids, essentia), else items. */
     public TilePipe laneOn(int side) {
         sync();
@@ -89,7 +121,7 @@ public class TileConduit extends TileEntity
         return owner;
     }
 
-    void setOwner(UUID id, String name) {
+    public void setOwner(UUID id, String name) {
         owner = id;
         ownerName = name == null ? "" : name;
         sync();

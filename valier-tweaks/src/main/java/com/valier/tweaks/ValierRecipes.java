@@ -62,6 +62,7 @@ public final class ValierRecipes {
         if (i == net.minecraft.item.Item.getItemFromBlock(ModBlocks.gridPoint)) return 22;
         if (i == net.minecraft.item.Item.getItemFromBlock(ModBlocks.gridCell)) return 23;
         if (i == ModBlocks.satchelUpgrade) return 19;
+        if (i == net.minecraft.item.Item.getItemFromBlock(ModBlocks.machinePart)) return 18; // 2.18.0
         return 0;
     }
 

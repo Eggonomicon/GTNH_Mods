@@ -143,7 +143,7 @@ public class ItemSatchel extends Item {
             IFluidHandler rc = RailTanks.of(te);
             if (rc != null) return rc;
         }
-        if (!(te instanceof IFluidHandler)) return null;
+        if (!(te instanceof IFluidHandler) || com.valier.tweaks.pipe.TilePipe.isPipe(te)) return null; // a pipe holds nothing
         IFluidHandler h = (IFluidHandler) te;
         FluidTankInfo[] info = h.getTankInfo(ForgeDirection.getOrientation(side));
         return info == null || info.length == 0 ? null : h;
@@ -151,7 +151,7 @@ public class ItemSatchel extends Item {
 
     /** Any fluid handler or Railcraft tank block (formed or not): a Flask never places fluid against one. */
     static boolean tankish(TileEntity te) {
-        return te instanceof IFluidHandler || RAILCRAFT && RailTanks.is(te);
+        return te instanceof IFluidHandler && !com.valier.tweaks.pipe.TilePipe.isPipe(te) || RAILCRAFT && RailTanks.is(te);
     }
 
     /**

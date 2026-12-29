@@ -29,7 +29,9 @@ import net.minecraftforge.fluids.IFluidHandler;
  * know gets one pass over the network at most once a second, as do empty barrels.</li>
  * </ul>
  */
-public class TileFluidController extends TileTankController implements IFluidHandler {
+@cpw.mods.fml.common.Optional.Interface(iface = "appeng.api.implementations.tiles.ITileStorageMonitorable", modid = "appliedenergistics2")
+public class TileFluidController extends TileTankController
+    implements IFluidHandler, LongTank, appeng.api.implementations.tiles.ITileStorageMonitorable {
 
     private final Map<Fluid, List<TileFluidBarrel>> byFluid = new HashMap<>();
     private final List<TileFluidBarrel> empty = new ArrayList<>();
@@ -151,6 +153,7 @@ public class TileFluidController extends TileTankController implements IFluidHan
         network();
         Fluid k = f.getFluid();
         if (!byFluid.containsKey(k)) lookOver(k);
+        n = Math.min(n, Integer.MAX_VALUE); // what the stack returned can say
         long took = from(byFluid.get(k), k, f, n, simulate);
         if (took < n && lookOver(k)) took += from(byFluid.get(k), k, f, n - took, simulate);
         if (took <= 0) return null;
@@ -196,6 +199,41 @@ public class TileFluidController extends TileTankController implements IFluidHan
         long n = 0;
         if (l != null) for (TileFluidBarrel b : l) if (!b.isInvalid() && b.fluid() != null && b.fluid().isFluidEqual(f)) n += b.amount();
         return n;
+    }
+
+    // ---- AE2 (2.18.0): its whole amount, a long ---------------------------------------------------------------------
+
+    @Override
+    @cpw.mods.fml.common.Optional.Method(modid = "appliedenergistics2")
+    public appeng.api.storage.IStorageMonitorable getMonitorable(ForgeDirection side, appeng.api.networking.security.BaseActionSource src) {
+        return worldObj == null || worldObj.isRemote ? null : new FluidAe(this);
+    }
+
+    @Override
+    public long aePut(FluidStack f, long n, boolean simulate) {
+        return insert(f, n, simulate);
+    }
+
+    @Override
+    public long aeTake(FluidStack f, long n, boolean simulate) {
+        if (simulate) return Math.min(n, holds(f));
+        long got = 0;
+        while (got < n) { // a FluidStack counts in ints
+            FluidStack s = extract(f, Math.min(n - got, Integer.MAX_VALUE), false);
+            if (s == null || s.amount <= 0) break;
+            got += s.amount;
+        }
+        return got;
+    }
+
+    @Override
+    public void aeEach(java.util.function.ObjLongConsumer<FluidStack> to) {
+        if (!serverReady()) return;
+        network();
+        for (TileTankBarrel t : stores) {
+            TileFluidBarrel b = (TileFluidBarrel) t;
+            if (!b.isInvalid()) b.aeEach(to);
+        }
     }
 
     // ---- IFluidHandler ---------------------------------------------------------------------------------------------
