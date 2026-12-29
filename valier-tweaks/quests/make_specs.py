@@ -736,7 +736,7 @@ SINGLE = [  # key, metadata, title, column, row, text
      "in one block gives §6every output§r from the day you build it, at LV."),
     ("thermal", 6, "Spin Cycle, Hot", 1, 1,
      "Purified ore still has secrets, and heat is how you get them out.\n\nThe §6Arcane Thermal Centrifuge§r spins purified ore "
-     "red hot, into centrifuged ore and two byproducts. It is the slow step in most ore plants, so give it the overclock first."),
+     "red hot, into centrifuged ore and now and then a byproduct. It is the slow step in most ore plants, so give it the overclock first."),
     ("magnet", 7, "Attractive Prospects", 2, 1,
      "Some dusts have a little iron, gold or neodymium in them. It comes out if you ask with a big enough magnet.\n\nThe "
      "§6Arcane Electromagnetic Separator§r takes purified dusts. Its byproducts have small chances, and that is just what a "
@@ -749,7 +749,7 @@ SINGLE = [  # key, metadata, title, column, row, text
      "The §6Arcane Alloy Smelter§r keeps room for both. One item fills two slots at most, however much of it you have."),
     ("arc", 10, "Sparks Will Fly", 5, 1,
      "Every machine you no longer need is a pile of ingots that hasn't been told yet.\n\nThe §6Arcane Arc Furnace§r melts hulls, "
-     "pipes and tools back to metal, and it makes §6wrought iron§r and annealed copper in seconds. It needs a little oxygen."),
+     "pipes and tools back to metal, and with a little oxygen it makes §6annealed copper§r in seconds."),
     ("polarizer", 8, "Opposites Attract", 6, 1,
      "A motor is a magnet with ambitions, and motors are in everything.\n\nThe §6Arcane Polarizer§r magnetises rods of iron and "
      "steel, and later neodymium and samarium, without redstone."),
@@ -781,7 +781,7 @@ SINGLE = [  # key, metadata, title, column, row, text
      "from the same ore."),
     ("autoclave", 17, "Crystal Clear", 6, 2,
      "Dust to crystals, with a little water and a lot of patience.\n\nThe §6Arcane Autoclave§r grows gems and quartz. With "
-     "§6distilled water§r it is a sure thing. With plain water it isn't always."),
+     "§6distilled water§r it nearly always works. With plain water, not so often."),
     ("distillery", 26, "Moonshine Ministry", 7, 2,
      "Every engineer has a still. Yours has a permit.\n\nThe §6Arcane Distillery§r takes one fluid and gives you one part of it "
      "at a time. The circuit number chooses which part. It is how you begin with distilled water and oil."),
@@ -812,7 +812,7 @@ SINGLE = [  # key, metadata, title, column, row, text
      "§6lens§r that is not used up. The better chips need a §6cleanroom§r, and the machine works in GregTech's just as GregTech's "
      "own do."),
     ("printer", 32, "Copy That", 0, 4,
-     "It prints things. Some of them are even books.\n\nThe §6Arcane 3D Printer§r colours and copies with dye, as GregTech's "
+     "It prints things. Some of them are even books.\n\nThe §6Arcane 3D Printer§r prints pages, maps and punch cards with squid ink, as GregTech's "
      "printer does."),
     ("packager", 16, "Pack It In", 1, 4,
      "Tiny dust to dust, nuggets to ingots, ingots to blocks.\n\nThe §6Arcane Packaging Unit§r has a button with three settings: "

@@ -14,13 +14,13 @@ navigation:
   <ImportStructureLib controller="valiertweaks:grand_machine:15" />
 </GameScene>
 
-Neutronium and singularities take thousands of blocks each. A compressor that does one item an hour is a poor thing to hang the endgame on.
+An iron singularity is 7,296 blocks of iron. You will need dozens of kinds, and more than one of each.
 
 Drag the picture to turn it. The **Layer** slider takes it apart layer by layer. Point at a block to see what goes there.
 
 ## Running it
 
-1. **Condense** runs neutronium compressor recipes: singularities and eternal matter.
+1. **Condense** runs neutronium compressor recipes: singularities, from iron to eternal.
 2. **Compress** runs plain compressor recipes, by the stack.
 3. Name the block barrel in **Items from**. A singularity needs far more than one slot holds, and the machine draws from the barrel until it has enough.
 

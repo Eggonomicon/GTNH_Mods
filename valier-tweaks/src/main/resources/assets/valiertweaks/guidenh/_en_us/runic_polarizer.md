@@ -21,7 +21,7 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 ## Running it
 
 1. **Polarize** makes rods, ingots and dusts magnetic. At EV it does 120 at once.
-2. **Separate** pulls iron, neodymium and gold out of purified ore dust. Its second and third outputs are chances, so overclock it with magic.
+2. **Separate** pulls iron and neodymium out of purified ore dust and sluice sand. Those are chances, so overclock it with magic.
 3. For motors: name the steel rod barrel in **Items from** and send the magnetic rods to the barrel that feeds your assembler.
 
 | Core | None, LV | MV | HV | EV | IV | LuV | ZPM | UV |
@@ -32,7 +32,7 @@ One recipe takes 40% of the time and 60% of the EU a tick that GregTech lists.
 
 ## When it stops
 
-- Neodymium and samarium rods want EV. Give it the **Voltage Core** to match.
+- Neodymium rods want HV and samarium rods EV. Give it the **Voltage Core** to match.
 
 ## Blocks
 

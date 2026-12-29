@@ -9861,7 +9861,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "A bare wire is a cable that wants to meet you in person.\n\nThe §6Arcane Plating Machine§r covers wires in molten rubber, and in the better plastics that come later. It uses the same recipes as GregTech's cable machines.\n\n§eHow to use it:§r\n1. Bring §6molten rubber§r. The §6Arcane Extractor§r on fluid extraction makes it from rubber bars.\n2. Feed wire of any thickness. NEI shows how much rubber each takes.\n3. Later, silicone and styrene rubber cover high voltages for less.\n4. Bare wire loses more power over distance, and it hurts. Cover it.",
+     "desc:8": "A bare wire is a cable that wants to meet you in person.\n\nThe §6Arcane Plating Machine§r covers wires in molten rubber, and in the better plastics that come later. It uses the same recipes as GregTech's cable machines.\n\n§eHow to use it:§r\n1. Bring §6molten rubber§r. The §6Arcane Extractor§r on fluid extraction makes it from rubber bars.\n2. Set §624§r on the circuit button for 1x wire. NEI shows the number and the rubber for thicker ones.\n3. Later, silicone and styrene rubber cover high voltages for less.\n4. Bare wire loses more power over distance, and it hurts. Cover it.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -11524,7 +11524,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Rods are half of every recipe, and filing them by hand is nobody's idea of an industrial age.\n\nThe §6Arcane Lathe§r turns ingots into rods and bolts into screws. It keeps the shavings as well, so take the small dust out along with the rods.\n\n§eHow to use it:§r\n1. Ingots give two rods' worth. Bolts give screws. No circuit is needed.\n2. Give §6Items to§r two names: a barrel for the rods and one for the small dust.\n3. Stuck on §6Output full§r? It is nearly always the dust.",
+     "desc:8": "Rods are half of every recipe, and filing them by hand is nobody's idea of an industrial age.\n\nThe §6Arcane Lathe§r turns ingots into rods and bolts into screws. It keeps the shavings as well, so take the small dust out along with the rods.\n\n§eHow to use it:§r\n1. An ingot gives a rod and two small piles of dust. A bolt gives a screw. No circuit is needed.\n2. Give §6Items to§r two names: a barrel for the rods and one for the small dust.\n3. Stuck on §6Output full§r? It is nearly always the dust.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -11778,7 +11778,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "A diamond saw blade goes a long way when it has something to cool it.\n\nThe §6Arcane Cutting Machine§r slices logs into planks, rods into bolts and boules into wafers. It needs water, distilled water or lubricant. §6Lubricant§r is by far the fastest, and you use the least of it.\n\n§eHow to use it:§r\n1. Bring a fluid first: a pipe from your water, or a fluid barrel in §6Fluid from§r.\n2. Then the logs, rods or boules.\n3. Change to §6lubricant§r as soon as you have it. Recipes get several times shorter.\n4. Wafers from silicon boules need this machine, and there are a lot of wafers ahead of you.",
+     "desc:8": "A diamond saw blade goes a long way when it has something to cool it.\n\nThe §6Arcane Cutting Machine§r slices logs into planks, rods into bolts and boules into wafers. It needs water, distilled water or lubricant. §6Lubricant§r is by far the fastest, and you use the least of it.\n\n§eHow to use it:§r\n1. Bring a fluid first: a pipe from your water, or a fluid barrel in §6Fluid from§r.\n2. Then the logs, rods or boules.\n3. Change to §6lubricant§r as soon as you have it. It is twice as fast, and a log gives six planks and not four.\n4. Wafers from silicon boules need this machine, and there are a lot of wafers ahead of you.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -12540,7 +12540,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Purified ore still has secrets, and heat is how you get them out.\n\nThe §6Arcane Thermal Centrifuge§r spins purified ore red hot, into centrifuged ore and two byproducts. It is the slow step in most ore plants, so give it the overclock first.\n\n§eHow to use it:§r\n1. Put it after your ore washer. Purified ore in, centrifuged ore and two byproducts out.\n2. Macerate the centrifuged ore for the dust.\n3. Two of these keep pace with one washer. Overclock before you build a third.",
+     "desc:8": "Purified ore still has secrets, and heat is how you get them out.\n\nThe §6Arcane Thermal Centrifuge§r spins purified ore red hot, into centrifuged ore and now and then a byproduct. It is the slow step in most ore plants, so give it the overclock first.\n\n§eHow to use it:§r\n1. Put it after your ore washer. Purified ore in, centrifuged ore and a chance of a byproduct out.\n2. Macerate the centrifuged ore for the dust.\n3. Two of these keep pace with one washer. Overclock before you build a third.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -13048,7 +13048,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Every machine you no longer need is a pile of ingots that hasn't been told yet.\n\nThe §6Arcane Arc Furnace§r melts hulls, pipes and tools back to metal, and it makes §6wrought iron§r and annealed copper in seconds. It needs a little oxygen.\n\n§eHow to use it:§r\n1. Bring §6oxygen§r by pipe. An electrolyzer on water makes it.\n2. Iron ingots give wrought iron, copper gives annealed copper. Those two alone are worth it.\n3. Throw in old machines, pipes and armour. Name a scrap barrel in §6Items from§r and put everything you don't need there.\n4. Out come ingots, ash and slag. Give all of them a place.",
+     "desc:8": "Every machine you no longer need is a pile of ingots that hasn't been told yet.\n\nThe §6Arcane Arc Furnace§r melts hulls, pipes and tools back to metal, and with a little oxygen it makes §6annealed copper§r in seconds.\n\n§eHow to use it:§r\n1. For the oxygen recipes, bring §6oxygen§r by pipe. An electrolyzer on water makes it. The others need none.\n2. NEI has two numbers for most things. §61§r melts them as they are. §611§r burns oxygen with it and turns copper into §6annealed copper§r, which later cables and circuits want.\n3. Throw in old machines, pipes and armour. Name a scrap barrel in §6Items from§r and put everything you don't need there.\n4. Out come ingots, ash and slag. Give all of them a place.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -13175,7 +13175,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "A motor is a magnet with ambitions, and motors are in everything.\n\nThe §6Arcane Polarizer§r magnetises rods of iron and steel, and later neodymium and samarium, without redstone.\n\n§eHow to use it:§r\n1. Iron and steel rods work at LV. Neodymium wants HV, samarium IV: give it the core.\n2. Rods in from the lathe's barrel, magnetic rods out to the one your assembler takes from.\n3. Never put magnetic rods in a furnace or a macerator. They lose their magnetism.",
+     "desc:8": "A motor is a magnet with ambitions, and motors are in everything.\n\nThe §6Arcane Polarizer§r magnetises rods of iron and steel, and later neodymium and samarium, without redstone.\n\n§eHow to use it:§r\n1. Iron and steel rods work at LV. Neodymium wants HV, samarium EV: give it the core.\n2. Rods in from the lathe's barrel, magnetic rods out to the one your assembler takes from.\n3. Never put magnetic rods in a furnace or a macerator. They lose their magnetism.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -13683,7 +13683,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Water is hydrogen and oxygen, holding hands. Clay is aluminium in disguise.\n\nThe §6Arcane Electrolyzer§r pulls them apart. Set to §6Fluids by pipe§r, the gases come straight out by pipe or tag, and you don't need a stack of empty cells. A few recipes give three gases or more. Those want the §6Fluids in cells§r setting.\n\n§eHow to use it:§r\n1. Water in, hydrogen and oxygen out. Name a fluid barrel for each in §6Fluid to§r.\n2. Clay dust, bauxite and salts give metals you can't smelt.\n3. Set §6Fluids by pipe§r for one or two gases and §6Fluids in cells§r for three or more.\n4. It is hungry. Give it a cable of its own.",
+     "desc:8": "Water is hydrogen and oxygen, holding hands. Clay is aluminium in disguise.\n\nThe §6Arcane Electrolyzer§r pulls them apart. Set to §6Fluids by pipe§r, the gases come straight out by pipe or tag, and you don't need a stack of empty cells. A few recipes give three gases or more. Those want the §6Fluids in cells§r setting.\n\n§eHow to use it:§r\n1. Water with number §61§r gives hydrogen and oxygen. Name a fluid barrel for each in §6Fluid to§r.\n2. Clay dust, bauxite and salts give metals you can't smelt.\n3. Set §6Fluids by pipe§r for one or two gases and §6Fluids in cells§r for three or more.\n4. It is hungry. Give it a cable of its own.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -13810,7 +13810,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "The Arcane Separator does this on steam, twenty-four at a time. This one fits in a corner.\n\nThe §6Arcane Centrifuge§r spins dusts into up to six others, and gases into lighter gases. A button in its menu chooses whether fluids come out by pipe or in cells.\n\n§eHow to use it:§r\n1. Dusts in, up to six dusts out. Give §6Items to§r a name for each, or one to a §6Barrel Controller§r that sorts them.\n2. Choose with the button how fluids come: by pipe or in cells.\n3. Redstone, lapis and purified dusts are good things to begin with.",
+     "desc:8": "The Arcane Separator does this on steam, twenty-four at a time. This one fits in a corner.\n\nThe §6Arcane Centrifuge§r spins dusts into up to six others, and gases into lighter gases. A button in its menu chooses whether fluids come out by pipe or in cells.\n\n§eHow to use it:§r\n1. Dusts in, up to six dusts out. Give §6Items to§r a name for each, or one to a §6Barrel Controller§r that sorts them.\n2. Choose with the button how fluids come: by pipe or in cells.\n3. Redstone, lapis, glowstone and purified dusts are good things to begin with.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -14064,7 +14064,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Paper, wood pulp, hot ingots and crushed ore. There is hardly a thing that isn't improved by a good soak.\n\nThe §6Arcane Chemical Bath§r runs on whatever you pour in it: water, chlorine, mercury or sodium persulfate, for different byproducts from the same ore.\n\n§eHow to use it:§r\n1. Pour in water and feed crushed ore, dusted paper or wood pulp.\n2. §6Mercury§r gets gold, silver and platinum metals out of crushed ore. §6Sodium persulfate§r gets nickel, copper and cobalt.\n3. Use one bath for each fluid. It can't throw out a fluid by itself. Shift-click the tank to empty it.",
+     "desc:8": "Paper, wood pulp, hot ingots and crushed ore. There is hardly a thing that isn't improved by a good soak.\n\nThe §6Arcane Chemical Bath§r runs on whatever you pour in it: water, chlorine, mercury or sodium persulfate, for different byproducts from the same ore.\n\n§eHow to use it:§r\n1. Pour in water and feed crushed ore, dusted paper or wood pulp.\n2. §6Mercury§r gets more gold, silver and platinum metal out of crushed ore. §6Sodium persulfate§r does it for copper and its relatives.\n3. Use one bath for each fluid. It can't throw out a fluid by itself. Shift-click the tank to empty it.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -14191,7 +14191,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Dust to crystals, with a little water and a lot of patience.\n\nThe §6Arcane Autoclave§r grows gems and quartz. With §6distilled water§r it is a sure thing. With plain water it isn't always.\n\n§eHow to use it:§r\n1. Dust and §6distilled water§r in, a gem out. A distillery makes the water.\n2. It takes its time. Two or three with tags on the same barrels beat one that is watched.\n3. Certus and nether quartz seeds for AE2 grow here too.",
+     "desc:8": "Dust to crystals, with a little water and a lot of patience.\n\nThe §6Arcane Autoclave§r grows gems and quartz. With §6distilled water§r it nearly always works. With plain water, not so often.\n\n§eHow to use it:§r\n1. Purified gem dust and §6distilled water§r in, a gem out. A distillery makes the water. Plain water works too, slower and with a smaller chance.\n2. It takes its time. Two or three with tags on the same barrels beat one that is watched.\n3. Certus and nether quartz seeds for AE2 grow here too.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -14318,7 +14318,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Every engineer has a still. Yours has a permit.\n\nThe §6Arcane Distillery§r takes one fluid and gives you one part of it at a time. The circuit number chooses which part. It is how you begin with distilled water and oil.\n\n§eHow to use it:§r\n1. Set the number of the product on the §6circuit button§r. NEI lists them.\n2. Water with number 1 gives distilled water. Everyone needs that first.\n3. The rest of the fluid is gone. For all the parts at once, build the §6Prismatic Fractionator§r at HV.",
+     "desc:8": "Every engineer has a still. Yours has a permit.\n\nThe §6Arcane Distillery§r takes one fluid and gives you one part of it at a time. The circuit number chooses which part. It is how you begin with distilled water and oil.\n\n§eHow to use it:§r\n1. Water gives §6distilled water§r, with no number set. Everyone needs that first.\n2. For oils and tars, set the number of the product on the §6circuit button§r. NEI lists them.\n3. The rest of the fluid is gone. For all the parts at once, build the §6Prismatic Fractionator§r at HV.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -14445,7 +14445,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§6Lubricant§r from redstone or talc, and biomass from anything green. Your cutting machine will thank you for the first.\n\nThe §6Arcane Brewer§r keeps room for both the plant and the fluid, so it runs nicely from two barrels.\n\n§eHow to use it:§r\n1. §6Lubricant§r: oil or creosote with redstone or talc. Send it to your cutting machine.\n2. §6Biomass§r: water with plant balls, saplings or crops. Send it to a fermenter.\n3. Name the plant barrel in §6Items from§r and the fluid barrel in §6Fluid from§r.",
+     "desc:8": "§6Lubricant§r from redstone or talc, and biomass from anything green. Your cutting machine will thank you for the first.\n\nThe §6Arcane Brewer§r keeps room for both the plant and the fluid, so it runs nicely from two barrels.\n\n§eHow to use it:§r\n1. §6Lubricant§r: oil, seed oil or creosote with one redstone or talc for 750 L. Send it to your cutting machine.\n2. §6Biomass§r: water with plant balls, saplings, fruit or crops. Honey or fruit juice in place of the water gives half as much again. Send it to a fermenter.\n3. Name the plant barrel in §6Items from§r and the fluid barrel in §6Fluid from§r.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -14572,7 +14572,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Leave it alone for long enough, and biomass becomes fuel.\n\nThe §6Arcane Fermenter§r works with fluids only, and it is slow by nature. Give it an overclock early.\n\n§eHow to use it:§r\n1. Biomass in, fermented biomass out. Distil that for methane, acetic acid and fertilizer.\n2. It takes no items at all, so two fluid tags and a cable are the whole setup.\n3. Overclock it first of all your machines, or build several.",
+     "desc:8": "Leave it alone for long enough, and biomass becomes fuel.\n\nThe §6Arcane Fermenter§r works with fluids only, and it is slow by nature. Give it an overclock early.\n\n§eHow to use it:§r\n1. Biomass in, §6fermented biomass§r out. Distil that further.\n2. It takes no items at all, so two fluid tags and a cable are the whole setup.\n3. Overclock it first of all your machines, or build several.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -14699,7 +14699,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Some recipes don't want water. They want hot water.\n\nThe §6Arcane Fluid Heater§r warms fluids for the recipes that ask for them. Set the circuit number when a fluid can become two different things.\n\n§eHow to use it:§r\n1. Water to §6hot water§r or steam, oil to heated oil. NEI shows the circuit number for each.\n2. Put it right beside the machine that wants the fluid and join them with one pipe.",
+     "desc:8": "Some recipes don't want water. They want hot water.\n\nThe §6Arcane Fluid Heater§r warms fluids for the recipes that ask for them. Set the circuit number when a fluid can become two different things.\n\n§eHow to use it:§r\n1. Number §61§r turns water into steam, §620§r into hot spring water. NEI shows the rest, frying oil among them.\n2. Put it right beside the machine that wants the fluid and join them with one pipe.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -15207,7 +15207,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Circuits are made of boards, chips and swearing. This machine takes care of the boards and chips.\n\nThe §6Arcane Circuit Assembler§r needs molten solder. Soldering alloy goes further than tin, and tin goes further than lead.\n\n§eHow to use it:§r\n1. Give it §6soldering alloy§r in §6Fluid from§r. A circuit takes half as much of that as of tin.\n2. Bring the board, the chips and the small parts by tag. There are six of them at most, and all fit.\n3. Better circuits need a §6cleanroom§r. The menu tells you.",
+     "desc:8": "Circuits are made of boards, chips and swearing. This machine takes care of the boards and chips.\n\nThe §6Arcane Circuit Assembler§r needs molten solder. Soldering alloy goes further than tin, and tin goes further than lead.\n\n§eHow to use it:§r\n1. Give it §6soldering alloy§r in §6Fluid from§r. NEI shows how much less of it a circuit needs than of tin or lead.\n2. Bring the board, the chips and the small parts by tag. There are six of them at most, and all fit.\n3. Better circuits need a §6cleanroom§r. The menu tells you.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -15461,7 +15461,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "It prints things. Some of them are even books.\n\nThe §6Arcane 3D Printer§r colours and copies with dye, as GregTech's printer does.\n\n§eHow to use it:§r\n1. Bring a dye as fluid and something to print on.\n2. A written book or map in the slot is copied and not used up.\n3. It also colours wool, glass and cables by the stack.",
+     "desc:8": "It prints things. Some of them are even books.\n\nThe §6Arcane 3D Printer§r prints pages, maps and punch cards with squid ink, as GregTech's printer does.\n\n§eHow to use it:§r\n1. Bring §6squid ink§r by pipe, and paper, books or maps to print on.\n2. Printed pages are for GregTech's own books. Punch cards are made here too.\n3. NEI on the machine lists everything it prints.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -15588,7 +15588,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Tiny dust to dust, nuggets to ingots, ingots to blocks.\n\nThe §6Arcane Packaging Unit§r has a button with three settings: §6Pack§r for GregTech's own packaging recipes, and §62x2§r and §63x3 crafting§r for everything else. The schematics are built in.\n\n§eHow to use it:§r\n1. §6Pack§r: tiny dusts to dust, small dusts to dust.\n2. §62x2§r and §63x3§r do what a crafting table does with four or nine of one thing.\n3. Put one behind your centrifuge, with the tiny dust barrel in §6Items from§r.",
+     "desc:8": "Tiny dust to dust, nuggets to ingots, ingots to blocks.\n\nThe §6Arcane Packaging Unit§r has a button with three settings: §6Pack§r for GregTech's own packaging recipes, and §62x2§r and §63x3 crafting§r for everything else. The schematics are built in.\n\n§eHow to use it:§r\n1. §6Pack§r: put the §6Schematic (Dusts)§r in, and it makes small and tiny piles into dust. The schematic stays.\n2. §62x2§r and §63x3§r do what a crafting table does with four or nine of one thing.\n3. Put one behind your centrifuge, with the tiny dust barrel in §6Items from§r.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -15715,7 +15715,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "What was packed can be unpacked, and no one will ask you to like and subscribe.\n\nThe §6Arcane Unpackager§r takes wrapped goods, crates and dusts apart again.\n\n§eHow to use it:§r\n1. Crates, wrapped cables and packed dusts in, their parts out.\n2. It is handy when a bee or a quest pays you in crates.",
+     "desc:8": "What was packed can be unpacked, and no one will ask you to like and subscribe.\n\nThe §6Arcane Unpackager§r takes wrapped goods, crates and dusts apart again.\n\n§eHow to use it:§r\n1. Cables in, bare wire out. Packed cell blocks and crates come apart as well.\n2. Use it before you melt old cables down.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -16528,7 +16528,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "GregTech's Vacuum Freezer is a room. This is the same cold in a jar.\n\nThe §6Arcane Void Freezer§r cools hot ingots and turns gases to liquid. Its recipe takes a real Vacuum Freezer controller, because the cold has to come from somewhere.\n\n[note]Most of its recipes want MV or more. Give it a Voltage Core.[/note]\n\n§eHow to use it:§r\n1. Hot ingots in from your blast furnace, cold ones out. Name both barrels.\n2. Liquid oxygen and liquid air are made here as well.\n3. For a whole hall of blast furnaces, build the §6Runic Cryogenic Condenser§r.",
+     "desc:8": "GregTech's Vacuum Freezer is a room. This is the same cold in a jar.\n\nThe §6Arcane Void Freezer§r cools hot ingots and turns gases to liquid. Its recipe takes a real Vacuum Freezer controller, because the cold has to come from somewhere.\n\n[note]Most of its recipes want MV or more. Give it a Voltage Core.[/note]\n\n§eHow to use it:§r\n1. Hot ingots in from your blast furnace, cold ones out. Name both barrels.\n2. Air to §6liquid air§r and oxygen to §6liquid oxygen§r happen here as well, at HV.\n3. For a whole hall of blast furnaces, build the §6Runic Cryogenic Condenser§r.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -16659,7 +16659,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Industrial diamonds are made by putting dust next to dynamite. The neighbours have complained.\n\nThe §6Arcane Void Compressor§r runs the Implosion Compressor's recipes inside a very small nothing. It still wants the explosives. You just won't hear them.\n\nIts recipe takes GregTech's own controller.\n\n§eHow to use it:§r\n1. Dust and §6industrial TNT§r in, or any other explosive that NEI shows. A gem and some dark ash come out.\n2. Give each its own barrel: gems and ash.\n3. Keep the explosives in a barrel, never in a chest next to it. You know why.",
+     "desc:8": "Industrial diamonds are made by putting dust next to dynamite. The neighbours have complained.\n\nThe §6Arcane Void Compressor§r runs the Implosion Compressor's recipes inside a very small nothing. It still wants the explosives. You just won't hear them.\n\nIts recipe takes GregTech's own controller.\n\n§eHow to use it:§r\n1. Gem dust and §6industrial TNT§r in, or any other explosive that NEI shows. A gem and a little ash come out.\n2. Give each its own barrel: gems and ash.\n3. Keep the explosives in a barrel, never in a chest next to it. You know why.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -17811,7 +17811,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Rubber, resin, dyes, plant oils and what is locked in crates: taking things apart is dull, and you need thousands of them.\n\n§eHow to use it:§r\n1. The §6Mode§r button chooses. §6Extract§r runs GregTech's extractor recipes. §6Unpack§r opens crates, tiny dust piles and packs.\n2. Extract: name your §6Sticky Resin§r barrel in §6Items from§r and your raw rubber barrel in §6Items to§r. That settles rubber for good.\n3. It does 64 at once at HV.\n\n§eIf it stops:§r\n- §6Nothing to do§r with items in it: it is in the other mode.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "desc:8": "Rubber, resin, dyes, plant oils and what is locked in crates: taking things apart is dull, and you need thousands of them.\n\n§eHow to use it:§r\n1. The §6Mode§r button chooses. §6Extract§r runs GregTech's extractor recipes. §6Unpack§r opens crates, cell blocks, and takes the insulation off cables.\n2. Extract: name your §6Sticky Resin§r barrel in §6Items from§r and your raw rubber barrel in §6Items to§r. That settles rubber for good.\n3. It does 64 at once at HV.\n\n§eIf it stops:§r\n- §6Nothing to do§r with items in it: it is in the other mode.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -17966,7 +17966,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Brewing, fermenting and heating are the slow steps of oil, fertilizer and potion lines. One brewery does the work of 64 single blocks at HV.\n\n§eHow to use it:§r\n1. Choose a §6Mode§r. §6Brew§r makes biomass, lubricant and seed oils out of an item and a fluid. §6Ferment§r turns biomass to fermented biomass, the start of methane and acetic acid. §6Heat§r warms a fluid with nothing added.\n2. Give it the fluid by pipe or from a fluid barrel in §6Fluid from§r, and the item from a barrel in §6Items from§r.\n3. Two breweries in a row, one on Brew and one on Ferment, make a whole biomass line out of plant balls and water.\n\n§eIf it stops:§r\n- Several recipes use the same fluid. Set the §6circuit number§r in its menu if NEI shows one.\n- Ferment is slow by nature. Overclock this one first.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "desc:8": "Brewing, fermenting and heating are the slow steps of oil, fertilizer and potion lines. One brewery does the work of 64 single blocks at HV.\n\n§eHow to use it:§r\n1. Choose a §6Mode§r. §6Brew§r makes biomass, lubricant and seed oils out of an item and a fluid. §6Ferment§r turns biomass to fermented biomass. §6Heat§r warms a fluid with nothing added: steam, frying oil, and at IV superheated steam.\n2. Give it the fluid by pipe or from a fluid barrel in §6Fluid from§r, and the item from a barrel in §6Items from§r.\n3. Two breweries in a row, one on Brew and one on Ferment, make a whole biomass line out of plant balls and water.\n\n§eIf it stops:§r\n- Several recipes use the same fluid. Set the §6circuit number§r in its menu if NEI shows one.\n- Ferment is slow by nature. Overclock this one first.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -18288,7 +18288,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Every motor in the game starts with a magnetic rod, and every rare earth line ends at a magnetic separator. Here both are one machine.\n\n§eHow to use it:§r\n1. §6Polarize§r makes rods, ingots and dusts magnetic. At EV it does 120 at once.\n2. §6Separate§r pulls iron, neodymium and gold out of purified ore dust. Its second and third outputs are chances, so overclock it with magic.\n3. For motors: name the steel rod barrel in §6Items from§r and send the magnetic rods to the barrel that feeds your assembler.\n\n§eIf it stops:§r\n- Neodymium and samarium rods want EV. Give it the §6Voltage Core§r to match.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "desc:8": "Every motor in the game starts with a magnetic rod, and every rare earth line ends at a magnetic separator. Here both are one machine.\n\n§eHow to use it:§r\n1. §6Polarize§r makes rods, ingots and dusts magnetic. At EV it does 120 at once.\n2. §6Separate§r pulls iron and neodymium out of purified ore dust and sluice sand. Those are chances, so overclock it with magic.\n3. For motors: name the steel rod barrel in §6Items from§r and send the magnetic rods to the barrel that feeds your assembler.\n\n§eIf it stops:§r\n- Neodymium rods want HV and samarium rods EV. Give it the §6Voltage Core§r to match.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -18622,7 +18622,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Oil is no use raw. A distillation tower splits it into everything at once, and GregTech's needs an output hatch on the right floor for each. This one has no floors.\n\n§eHow to use it:§r\n1. §6Tower§r runs distillation tower recipes: charcoal byproducts, crude oil, fermented biomass, liquid air. §6Distillery§r makes only one product at a time and picks it by circuit number.\n2. Name one fluid barrel for each product in §6Fluid to§r. It has twelve tanks for them.\n3. At HV it runs 80 at once.\n\n§eIf it stops:§r\n- §6Output full§r: one product has nowhere to go. All of them stop for it. Send what you don't need to a fluid barrel set to §6Void overflow§r.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "desc:8": "Oil is no use raw. A distillation tower splits it into everything at once, and GregTech's needs an output hatch on the right floor for each. This one has no floors.\n\n§eHow to use it:§r\n1. §6Tower§r runs distillation tower recipes: charcoal byproducts, coal tar, oils, liquid air. §6Distillery§r makes only one product at a time and picks it by circuit number.\n2. Name one fluid barrel for each product in §6Fluid to§r. It has twelve tanks for them.\n3. At HV it runs 80 at once.\n\n§eIf it stops:§r\n- §6Output full§r: one product has nowhere to go. All of them stop for it. Send what you don't need to a fluid barrel set to §6Void overflow§r.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -18777,7 +18777,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Tungstensteel and everything after it leave the blast furnace too hot to hold. A vacuum freezer cools one ingot at a time, for minutes.\n\n§eHow to use it:§r\n1. Send §6hot ingots§r in from the blast furnace by pipe or tag.\n2. It cools 80 at once at HV, and it makes liquid oxygen, liquid nitrogen and super coolant as well.\n3. Keep hot ingots and the coolant recipes in two machines, so neither waits for the other.\n\n§eIf it stops:§r\n- Hot ingots burn you when you carry them. Tags don't have hands.\n- Some recipes want a fluid with the ingot, molten helium for example. NEI shows it.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "desc:8": "Titanium, tungstensteel and everything after them leave the blast furnace too hot to hold. A vacuum freezer cools one ingot at a time, for minutes.\n\n§eHow to use it:§r\n1. Send §6hot ingots§r in from the blast furnace by pipe or tag.\n2. It cools 80 at once at HV, and it makes liquid oxygen, liquid nitrogen and super coolant as well.\n3. Keep hot ingots and the coolant recipes in two machines, so neither waits for the other.\n\n§eIf it stops:§r\n- Hot ingots burn you when you carry them. Tags don't have hands.\n- Some recipes want a fluid with the ingot, molten helium for example. NEI shows it.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -19427,7 +19427,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Lanthanides are what stand between you and the better circuits. Their line begins by dissolving ore dust in just the right amount of acid.\n\n§eHow to use it:§r\n1. GregTech's tank watches the ratio of two fluids and voids the batch if it is off. This one measures by itself.\n2. Bring both fluids and the dust. NEI shows them on GregTech's Dissolution Tank page.\n3. Send the solution on to your §6Prismatic Fractionator§r or an §6Arcane Reactor§r.\n\n§eIf it stops:§r\n- It keeps what it can't use yet. If it stops, look which of the two fluids ran out.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "desc:8": "Lanthanides are what stand between you and the better circuits. Their line thins rare earth mud with water, saltpeter and acid, in just the right amounts.\n\n§eHow to use it:§r\n1. GregTech's tank watches the ratio of two fluids and voids the batch if it is off. This one measures by itself.\n2. Bring both fluids, and the saltpeter where it is asked for. NEI shows them on GregTech's Dissolution Tank page. Set its circuit number.\n3. Send the solution on to your §6Prismatic Fractionator§r or an §6Arcane Reactor§r.\n\n§eIf it stops:§r\n- It keeps what it can't use yet. If it stops, look which of the two fluids ran out.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -20071,7 +20071,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Neutronium and singularities take thousands of blocks each. A compressor that does one item an hour is a poor thing to hang the endgame on.\n\n§eHow to use it:§r\n1. §6Condense§r runs neutronium compressor recipes: singularities and eternal matter.\n2. §6Compress§r runs plain compressor recipes, by the stack.\n3. Name the block barrel in §6Items from§r. A singularity needs far more than one slot holds, and the machine draws from the barrel until it has enough.\n\n§eIf it stops:§r\n- It keeps what it has so far and waits. Nothing is lost when the barrel runs dry.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "desc:8": "An iron singularity is 7,296 blocks of iron. You will need dozens of kinds, and more than one of each.\n\n§eHow to use it:§r\n1. §6Condense§r runs neutronium compressor recipes: singularities, from iron to eternal.\n2. §6Compress§r runs plain compressor recipes, by the stack.\n3. Name the block barrel in §6Items from§r. A singularity needs far more than one slot holds, and the machine draws from the barrel until it has enough.\n\n§eIf it stops:§r\n- It keeps what it has so far and waits. Nothing is lost when the barrel runs dry.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -20729,7 +20729,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Nitrogen, oxygen, argon and the noble gases are all in the air. You only need a lot of air.\n\n§eHow to use it:§r\n1. Give it EU. That is all it wants. It takes in 80,000 L a second at HV, and twice that with each tier.\n2. It gives §6compressed air§r in the Overworld, §6nether air§r in the Nether and §6toxic air§r in the Everglades.\n3. Send the air to an §6Arcane Separator§r or a §6Runic Cryogenic Condenser§r, then to a §6Prismatic Fractionator§r for the noble gases.\n\n§eIf it stops:§r\n- §6Output full§r means it is ahead of you. That is good. It uses no power while it waits.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+     "desc:8": "Nitrogen, oxygen, argon and the noble gases are all in the air. You only need a lot of air.\n\n§eHow to use it:§r\n1. Give it EU. That is all it wants. It takes in 80,000 L a second at HV, and twice that with each tier.\n2. It gives §6air§r in the Overworld, §6nether air§r in the Nether and §6toxic air§r in the Everglades.\n3. A centrifuge splits air into §6nitrogen§r and §6oxygen§r. For the noble gases, make it §6liquid air§r in a §6Runic Cryogenic Condenser§r and send that to a §6Prismatic Fractionator§r.\n\n§eIf it stops:§r\n- §6Output full§r means it is ahead of you. That is good. It uses no power while it waits.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -21633,5 +21633,5 @@
    }
   }
  ],
- "version": "7b1b5c113196925c"
+ "version": "8f3bdcb473ab8060"
 }

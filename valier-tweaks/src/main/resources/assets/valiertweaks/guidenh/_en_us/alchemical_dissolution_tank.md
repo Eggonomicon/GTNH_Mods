@@ -14,14 +14,14 @@ navigation:
   <ImportStructureLib controller="valiertweaks:grand_machine:11" />
 </GameScene>
 
-Lanthanides are what stand between you and the better circuits. Their line begins by dissolving ore dust in just the right amount of acid.
+Lanthanides are what stand between you and the better circuits. Their line thins rare earth mud with water, saltpeter and acid, in just the right amounts.
 
 Drag the picture to turn it. The **Layer** slider takes it apart layer by layer. Point at a block to see what goes there.
 
 ## Running it
 
 1. GregTech's tank watches the ratio of two fluids and voids the batch if it is off. This one measures by itself.
-2. Bring both fluids and the dust. NEI shows them on GregTech's Dissolution Tank page.
+2. Bring both fluids, and the saltpeter where it is asked for. NEI shows them on GregTech's Dissolution Tank page. Set its circuit number.
 3. Send the solution on to your **Prismatic Fractionator** or an **Arcane Reactor**.
 
 | Core | None, LV | MV | HV | EV | IV | LuV | ZPM | UV |

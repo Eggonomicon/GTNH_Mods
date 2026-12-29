@@ -20,7 +20,7 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 
 ## Running it
 
-1. **Tower** runs distillation tower recipes: charcoal byproducts, crude oil, fermented biomass, liquid air. **Distillery** makes only one product at a time and picks it by circuit number.
+1. **Tower** runs distillation tower recipes: charcoal byproducts, coal tar, oils, liquid air. **Distillery** makes only one product at a time and picks it by circuit number.
 2. Name one fluid barrel for each product in **Fluid to**. It has twelve tanks for them.
 3. At HV it runs 80 at once.
 

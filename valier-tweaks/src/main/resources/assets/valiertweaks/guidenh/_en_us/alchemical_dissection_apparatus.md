@@ -20,7 +20,7 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 
 ## Running it
 
-1. The **Mode** button chooses. **Extract** runs GregTech's extractor recipes. **Unpack** opens crates, tiny dust piles and packs.
+1. The **Mode** button chooses. **Extract** runs GregTech's extractor recipes. **Unpack** opens crates, cell blocks, and takes the insulation off cables.
 2. Extract: name your **Sticky Resin** barrel in **Items from** and your raw rubber barrel in **Items to**. That settles rubber for good.
 3. It does 64 at once at HV.
 

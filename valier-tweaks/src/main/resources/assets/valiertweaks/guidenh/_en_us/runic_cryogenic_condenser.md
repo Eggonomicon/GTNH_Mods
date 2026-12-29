@@ -14,7 +14,7 @@ navigation:
   <ImportStructureLib controller="valiertweaks:grand_machine:7" />
 </GameScene>
 
-Tungstensteel and everything after it leave the blast furnace too hot to hold. A vacuum freezer cools one ingot at a time, for minutes.
+Titanium, tungstensteel and everything after them leave the blast furnace too hot to hold. A vacuum freezer cools one ingot at a time, for minutes.
 
 Drag the picture to turn it. The **Layer** slider takes it apart layer by layer. Point at a block to see what goes there.
 

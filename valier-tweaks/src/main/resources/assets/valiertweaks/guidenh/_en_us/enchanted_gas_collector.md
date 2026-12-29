@@ -21,8 +21,8 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 ## Running it
 
 1. Give it EU. That is all it wants. It takes in 80,000 L a second at HV, and twice that with each tier.
-2. It gives **compressed air** in the Overworld, **nether air** in the Nether and **toxic air** in the Everglades.
-3. Send the air to an **Arcane Separator** or a **Runic Cryogenic Condenser**, then to a **Prismatic Fractionator** for the noble gases.
+2. It gives **air** in the Overworld, **nether air** in the Nether and **toxic air** in the Everglades.
+3. A centrifuge splits air into **nitrogen** and **oxygen**. For the noble gases, make it **liquid air** in a **Runic Cryogenic Condenser** and send that to a **Prismatic Fractionator**.
 
 ## When it stops
 

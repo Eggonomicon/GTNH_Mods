@@ -20,7 +20,7 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 
 ## Running it
 
-1. Choose a **Mode**. **Brew** makes biomass, lubricant and seed oils out of an item and a fluid. **Ferment** turns biomass to fermented biomass, the start of methane and acetic acid. **Heat** warms a fluid with nothing added.
+1. Choose a **Mode**. **Brew** makes biomass, lubricant and seed oils out of an item and a fluid. **Ferment** turns biomass to fermented biomass. **Heat** warms a fluid with nothing added: steam, frying oil, and at IV superheated steam.
 2. Give it the fluid by pipe or from a fluid barrel in **Fluid from**, and the item from a barrel in **Items from**.
 3. Two breweries in a row, one on Brew and one on Ferment, make a whole biomass line out of plant balls and water.
 
