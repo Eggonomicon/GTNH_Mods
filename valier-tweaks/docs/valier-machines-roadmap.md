@@ -28,21 +28,24 @@ Built on `machine/TileMachine` (any controller: tags, magic, overclock, saving),
 recipe maps). A machine that runs a recipe map is a line in SteamKind, a model in `client/RenderSteamMachine` and a recipe.
 `selftest steammachines` measures GregTech's own beside ours: set numbers from that, not from its code.
 
-## 2. One multiblock and one single block an era (proposal of 29 Dec 2026, not yet approved)
+## 2. By era (proposal of 29 Dec 2026, not yet approved)
 
-Every one of these has a drawing in the art folder. Order: what an era needs most comes first.
+Drawn by the user: the sheets in the art folder, with "Arcane GTNH Multiblock Machine Library (Part 2)" (30 named machines) and four endgame
+platforms added 29 Dec; more are coming. One multiblock and one single block machine an era first, then the rest of the era. Eras are
+to be checked against the pack's quests and recipes before each one is built.
 
-| Era | Multiblock (takes the place of) | Single block |
+| Era | First | Then |
 |---|---|---|
-| Steam, left over | Arcane Water Pump (steam water pump) | |
-| LV | Infernal Furnace (Electric Blast Furnace) | Arcane Assembler |
-| MV | Alchemical Bath (chemical bath, ore washing plant); Arcane Pyrolyser (Pyrolyse Oven) | Arcane Lathe and Cutter |
-| HV | Alchemical Distillation Tower; Frost Spire (Vacuum Freezer) | Arcane Extruder |
-| EV | Alchemical Reactor (Large Chemical Reactor); Implosion Chamber | Arcane Electrolyzer |
-| IV | Arcane Assembly Line; Essentia Cracking Unit | Arcane Autoclave |
-| LuV | Astral Fusion Reactor | Rune Engraver (laser engraver) |
+| Steam, left over | Arcane Water Pump | |
+| LV | Infernal Furnace (Electric Blast Furnace) + Arcane Assembler, single block | Bending Machine, Forming Press, Material Press, Precision Lathe, Cutting Factory, Wire Factory |
+| MV | Pyrolysis Oven + Arcane Extruder, single block | Chemical Bath, Fluid Extractor, Arcane Sifter, Fermentation Vat |
+| HV | Alchemical Distillation Tower + Arcane Electrolyzer, single block | Cryogenic Freezer, Implosion Compressor, Autoclave, Essentia Cracking Unit, Industrial Greenhouse, Alveary / Apiary |
+| EV | Large Chemical Reactor | Ore Processing Plant, Large Heat Exchanger, Coolant Tower, Algae Farm, Bacterial Vat |
+| IV | Arcane Assembly Line | Flotation Cell, IsaMill, Clarifier / Purification Unit |
+| LuV and later | Astral Fusion Reactor | Circuit and Component Assembly Lines, Industrial 3D Copying Machine |
+| Endgame | the four platforms: star forge bowl, portal ring, sky altar, crystal cube | |
 
-Also drawn, for later: a brewery and a bacterial vat, two greenhouses, a sifter, a circuit works, a portal and three endgame platforms.
+Machines that differ only in their recipe map (the metalworking row) share a shape and the code, as the steam machines do.
 
-New for these, beside what the steam machines have: EU in (energy hatches or cables on any block), voltage tiers and coil heat. To
-decide with the user: whether magic only overclocks them, as now, or can also power them by itself, as the drawings show.
+New for these, beside what the steam machines have: EU in through any block, voltage tiers, coil heat. The sheets call them
+essentia-powered. Planned: they run on EU or on magical charge by themselves, and on both overclock as now.
