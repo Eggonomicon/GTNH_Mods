@@ -259,7 +259,10 @@ public final class DevBoiler {
             for (int i = 0; i < 4; i++) v[48 + i] = new double[] { i * 28 / 2 + 6.6, 5.6, 10.8, 139, 19, 5000, 0 }; // backs
             v[52] = new double[] { -5.0, 5.0, 51, -41, 19, 5000, 0 }; // unfinished
             v[53] = new double[] { 18.5, 3.6, 51.5, 0, 18, 5000, 0 }; // blocks and hatches
-            for (int i = 0; i < 4; i++) v[54 + i] = new double[] { 14, 5, 7, 0, 25, 5000, i < 3 ? i + 1 : 11 };
+            for (int i = 0; i < 4; i++) { // by machines 7, 22 and 9, near enough for their menus
+                int k = new int[] { 7, 22, 9, 9 }[i];
+                v[54 + i] = new double[] { k % 6 * 14, 5, k / 6 * 14 - 7, 0, 25, 5000, i < 3 ? i + 1 : 11 };
+            }
             v[58] = new double[] { 35, 30, -22, 0, 38, 5000, 0 }; // all of them
             v[59] = new double[] { 35, 26, -20, 0, 34, 14500, 0 };
             return v;
@@ -387,7 +390,7 @@ public final class DevBoiler {
                 if (in == EACH - 4) {
                     ScreenShotHelper.saveScreenshot(mc.mcDataDir, PREFIX + NAME[shot] + ".png", mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
                     ValierTweaks.LOG.info("[DevBoiler] screenshot " + NAME[shot]);
-                    if (menu && want != 1 && want != 5 && mc.currentScreen != null) mc.thePlayer.closeScreen();
+                    if (menu && want != 1 && want != 5 && !(GRAND && want == 3) && mc.currentScreen != null) mc.thePlayer.closeScreen();
                     shot++;
                 }
                 return;

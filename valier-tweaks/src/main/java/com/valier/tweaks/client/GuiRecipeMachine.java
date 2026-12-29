@@ -44,7 +44,7 @@ abstract class GuiRecipeMachine extends GuiMachine {
     void tanks(int in, int out) {
         tanks.clear();
         if (in <= 2) for (int i = 0; i < in; i++) tanks.add(new Gauge(FLUID_X[i], GAUGE_Y, 14, GAUGE_H, "In" + i));
-        else for (int i = 0; i < in; i++) tanks.add(new Gauge(46 + 8 * i, GAUGE_Y, 6, GAUGE_H, "In" + i));
+        else for (int i = 0; i < in; i++) tanks.add(new Gauge(46 + 11 * (i % 3), GAUGE_Y + i / 3 * 30, 9, 28, "In" + i));
         if (out <= 2) for (int i = 0; i < out; i++) tanks.add(new Gauge(FLUID_X[2 + i], GAUGE_Y, 14, GAUGE_H, "Out" + i));
         else for (int i = 0; i < out; i++) tanks.add(new Gauge(222 + i % 3 * 10, GAUGE_Y + i / 3 * 15, 8, 13, "Out" + i));
     }
@@ -154,8 +154,8 @@ abstract class GuiRecipeMachine extends GuiMachine {
         String[] names = statusNames();
         int st = Math.max(0, Math.min(names.length - 1, i("Status")));
         String s = names[st] + (st == TileRecipeMachine.RUNNING ? ", " + i("At") + " of " + i("Max") + " at once" : "");
-        fontRendererObj.drawString("Magic", 219, 78, 0x7A2AA0);
-        fontRendererObj.drawString(s, 80, 77, statusColour(st));
+        fontRendererObj.drawString("Magic", 219, 80, 0x7A2AA0);
+        fontRendererObj.drawString(s, Math.min(80, 214 - fontRendererObj.getStringWidth(s)), 77, statusColour(st));
         fontRendererObj.drawString("Overclock", 8, 89, TEXT);
         fontRendererObj.drawString(filterName(), 8, 111, TEXT);
         if (i("Overclock") > i("Level") && st == TileRecipeMachine.RUNNING)
