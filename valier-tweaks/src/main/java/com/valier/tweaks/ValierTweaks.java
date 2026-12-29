@@ -197,7 +197,7 @@ public class ValierTweaks {
         if (Loader.isModLoaded("structurelib")) com.valier.tweaks.machine.StructurePreview.register(); // 2.20.0: the hologram projector, the guide, NEI
         // 2.6.0: a Silverwood log makes two planks by hand, as GTNH's own logs do (saws give more)
         cpw.mods.fml.common.registry.GameRegistry.addShapelessRecipe(new net.minecraft.item.ItemStack(ModBlocks.silverPlanks, 2),
-            new net.minecraft.item.ItemStack(ModBlocks.silverLog, 1, net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE));
+            new net.minecraft.item.ItemStack(ModBlocks.silverLog)); // only damage 0: for any damage, GregTech adds 131,068 saw recipes
         net.minecraftforge.oredict.RecipeSorter.register(MODID + ":satchel_upgrade", com.valier.tweaks.storage.ItemSatchelUpgrade.Recipe.class,
             net.minecraftforge.oredict.RecipeSorter.Category.SHAPELESS, "after:minecraft:shapeless");
         cpw.mods.fml.common.registry.GameRegistry.addRecipe(new com.valier.tweaks.storage.ItemSatchelUpgrade.Recipe());
