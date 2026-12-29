@@ -43,8 +43,10 @@ Valier's versions of GregTech's steam multiblocks. They run GregTech's own recip
 
 A machine costs the server about a microsecond a tick. Pictures: `docs/screenshots-2190`.
 
-**Quests**: a new line, **Valier Machines**, after Valier Logistics: 18 quests for building and feeding the Arcane Boiler, magical
-fuel, the Ember Well, the Aetheric Condenser, the eight steam machines and their byproducts. Nobody loses progress.
+**Quests**: a new line, **Valier Machines**, after Valier Logistics: 28 quests, built like GTNH's Mass Processing
+ones: the controller is required, its blocks are an optional shopping list, and the reward is a choice plus 50 coins. They cover the
+Arcane Boiler, magical fuel, the Ember Well, the Aetheric Condenser, the eight steam machines, ore processing, byproducts, tags and
+AE2. Nobody loses progress.
 
 ## 2.18.0: the Arcane Boiler, the Ember Well and the Aetheric Condenser (every player needs 2.18.0)
 

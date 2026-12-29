@@ -14,7 +14,7 @@
     {
       "key": "valiermachines",
       "name": "Valier Machines",
-      "desc": "Valier's multiblocks: the Arcane Boiler, the steam machines and the magic that overclocks them.",
+      "desc": "Valier's own multiblocks: the Arcane Boiler, eight steam machines, and the magic that drives them.",
       "icon": {
         "id": "valiertweaks:arcane_boiler",
         "damage": 0

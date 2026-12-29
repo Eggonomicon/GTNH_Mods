@@ -154,6 +154,9 @@ public final class SteamSelfTest {
     void structure() {
         int[] n = LongShape.SHAPE.count(5);
         check(Arrays.equals(n, new int[] { 34, 7, 0, 2, 3 }), "a 5 long steam machine: 34 casings, 7 shells, 2 tanks, 3 cores (" + Arrays.toString(n) + ")");
+        int[] n3 = LongShape.SHAPE.count(3), n7 = LongShape.SHAPE.count(7);
+        check(Arrays.equals(n3, new int[] { 22, 3, 0, 1, 1 }) && Arrays.equals(n7, new int[] { 46, 11, 0, 3, 5 }), "the quests' shopping lists are right: 3 long " + Arrays.toString(n3) + ", 7 long "
+            + Arrays.toString(n7));
         String bad = "";
         for (int l = Shape.MIN; l <= Shape.MAX; l++) for (int f = 2; f <= 5; f++) {
             SteamKind k = SteamKind.of((l + f) % SteamKind.ALL.length);

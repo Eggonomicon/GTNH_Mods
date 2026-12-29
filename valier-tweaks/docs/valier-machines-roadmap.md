@@ -45,6 +45,15 @@ to be checked against the pack's quests and recipes before each one is built.
 | LuV and later | Astral Fusion Reactor | Circuit and Component Assembly Lines, Industrial 3D Copying Machine |
 | Endgame | the four platforms: star forge bowl, portal ring, sky altar, crystal cube | |
 
+**Single blocks**, drawn 29 Dec (`2026-12-29_single_blocks_1..3.webp`, 18 of them; names read from the pictures): Bending Machine,
+Extruder, Lathe, Wiremill, Cutting Machine, Forming Press; Thermal Centrifuge, Polarizer, Electromagnetic Separator, Chemical Reactor,
+Plasma or Laser Cutter, Recycler; Assembler, Circuit Assembler, Laser Engraver, Canner or Bottler, Packager, Autoclave. All are one block, so
+one shared base (recipe map, tags, filter, EU or magic, tiers by upgrade) and a model each covers them. They could all come in one or
+two versions instead of one an era.
+
+Quests come with every machine, in the way of the Valier Machines line: controller or block required, the parts as an optional
+shopping list, a reason to want it, a choice of rewards.
+
 Machines that differ only in their recipe map (the metalworking row) share a shape and the code, as the steam machines do.
 
 New for these, beside what the steam machines have: EU in through any block, voltage tiers, coil heat. The sheets call them

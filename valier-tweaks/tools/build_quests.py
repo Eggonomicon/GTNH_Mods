@@ -415,7 +415,7 @@ def check_quest(q, where, problems, items_used):
         if kind == "checkbox":
             if t.get("items"):
                 problems.error(f"{tw}: a checkbox has no items")
-        elif kind in ("retrieval", "crafting"):
+        elif kind in ("retrieval", "optional", "crafting"):
             if not t.get("items"):
                 problems.error(f"{tw}: needs items")
             if kind == "crafting" and ("consume" in t or "anyOne" in t):
@@ -423,7 +423,7 @@ def check_quest(q, where, problems, items_used):
             for j, it in enumerate(t.get("items", [])):
                 check_item(it, f"{tw} item {j}", problems, items_used)
         else:
-            problems.error(f"{tw}: type must be retrieval, crafting or checkbox, got {kind!r}")
+            problems.error(f"{tw}: type must be retrieval, optional, crafting or checkbox, got {kind!r}")
     for i, r in enumerate(q.get("rewards", [])):
         rw = f"{where} reward {i}"
         kind = r.get("type")
@@ -580,7 +580,7 @@ def bq_task(t, index):
         return {"index:3": index, "taskID:8": "bq_standard:checkbox"}
     items = t["items"]
     ignore_nbt = 0 if any("nbt" in it for it in items) else 1
-    if kind == "retrieval":
+    if kind in ("retrieval", "optional"):  # optional: a shopping list, as GTNH's multiblock quests have
         return {
             "autoConsume:1": 0,
             "consume:1": 1 if t.get("consume") else 0,
@@ -590,7 +590,7 @@ def bq_task(t, index):
             "partialMatch:1": 1,
             "requireOnlyOneItem:1": 1 if t.get("anyOne") else 0,
             "requiredItems:9": bq_list([bq_item(it) for it in items]),
-            "taskID:8": "bq_standard:retrieval",
+            "taskID:8": "bq_standard:optional_retrieval" if kind == "optional" else "bq_standard:retrieval",
         }
     return {  # crafting
         "allowAnvil:1": 0,
