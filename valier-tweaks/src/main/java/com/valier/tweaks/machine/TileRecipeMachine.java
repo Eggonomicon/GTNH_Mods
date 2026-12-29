@@ -50,7 +50,7 @@ public abstract class TileRecipeMachine extends TileMachine {
 
     int circuit, mode;
     double carry;
-    public final FluidStack[] fluidIn = new FluidStack[2], fluidOut = new FluidStack[2];
+    public final FluidStack[] fluidIn, fluidOut;
     Job job;
     /** The recipe found last (GregTech's); why the next can't start (a status; 0: nothing to do). */
     Object last;
@@ -61,7 +61,18 @@ public abstract class TileRecipeMachine extends TileMachine {
     public long finished;
 
     TileRecipeMachine(int slots, int tags) {
+        this(slots, tags, 2, 2);
+    }
+
+    TileRecipeMachine(int slots, int tags, int tanksIn, int tanksOut) {
         super(slots, FILTERS, tags);
+        fluidIn = new FluidStack[tanksIn];
+        fluidOut = new FluidStack[tanksOut];
+    }
+
+    /** What each of its tanks holds. */
+    int fluidCap() {
+        return FLUID_CAP;
     }
 
     // ---- what a kind of machine says ------------------------------------------------------------------------------------
@@ -169,7 +180,7 @@ public abstract class TileRecipeMachine extends TileMachine {
         }
         if (at < 0) return 0;
         int has = tanks[at] == null ? 0 : tanks[at].amount;
-        n = Math.min(n, FLUID_CAP - has);
+        n = Math.min(n, fluidCap() - has);
         if (real && n > 0) {
             FluidStack now = f.copy();
             now.amount = has + n;
@@ -203,8 +214,8 @@ public abstract class TileRecipeMachine extends TileMachine {
         return null;
     }
 
-    static FluidTankInfo tank(FluidStack f) {
-        return new FluidTankInfo(f == null ? null : f.copy(), FLUID_CAP);
+    FluidTankInfo tank(FluidStack f) {
+        return new FluidTankInfo(f == null ? null : f.copy(), fluidCap());
     }
 
     // ---- its tags -----------------------------------------------------------------------------------------------------
@@ -219,16 +230,16 @@ public abstract class TileRecipeMachine extends TileMachine {
         if (!tags[TAG_FLUID_IN].isEmpty() && wet()) {
             if (sc == null) sc = scope();
             for (String n : names(tags[TAG_FLUID_IN])) {
-                FluidStack f = ChannelAccess.takeFluid(sc, n, x -> x.getFluid() != TileArcaneBoiler.steam() && pour(full(x), false) >= FLUID_CAP / 4, FLUID_CAP / 4);
+                FluidStack f = ChannelAccess.takeFluid(sc, n, x -> x.getFluid() != TileArcaneBoiler.steam() && pour(full(x), false) >= fluidCap() / 4, fluidCap() / 4);
                 if (f != null) pour(f, true);
             }
         }
         return sc;
     }
 
-    private static FluidStack full(FluidStack f) {
+    private FluidStack full(FluidStack f) {
         FluidStack q = f.copy();
-        q.amount = FLUID_CAP;
+        q.amount = fluidCap();
         return q;
     }
 
@@ -403,7 +414,7 @@ public abstract class TileRecipeMachine extends TileMachine {
         FluidStack[] f = new FluidStack[fluidOut.length];
         for (int i = 0; i < f.length; i++) f[i] = fluidOut[i] == null ? null : fluidOut[i].copy();
         boolean was = changed;
-        for (FluidStack s : fluid) if (s != null && add(f, s, s.amount * p, true) < s.amount * p) {
+        for (FluidStack s : fluid) if (s != null && add(f, s, (int) Math.min(Integer.MAX_VALUE, (long) s.amount * p), true) < (long) s.amount * p) {
             changed = was;
             return false;
         }

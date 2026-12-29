@@ -11,11 +11,21 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 public class ClientProxy extends CommonProxy {
 
     @Override
+    public void preInit(cpw.mods.fml.common.event.FMLPreInitializationEvent event) {
+        super.preInit(event);
+        com.valier.tweaks.client.art.ArtModel.load(); // 2.22.0: before the textures are stitched
+    }
+
+    @Override
     public void init(FMLInitializationEvent event) {
         BlockPipe.renderId = RenderingRegistry.getNextAvailableRenderId();
         RenderingRegistry.registerBlockHandler(new RenderPipe(BlockPipe.renderId));
         com.valier.tweaks.machine.BlockSoloMachine.renderId = RenderingRegistry.getNextAvailableRenderId();
         RenderingRegistry.registerBlockHandler(new RenderSoloMachine.InChunk());
+        RenderGrandMachine grand = new RenderGrandMachine(); // 2.22.0
+        com.valier.tweaks.machine.BlockGrandPart.renderId = RenderingRegistry.getNextAvailableRenderId();
+        RenderingRegistry.registerBlockHandler(grand);
+        cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.machine.TileGrandMachine.class, grand);
         com.valier.tweaks.grid.BlockGrid.renderId = RenderingRegistry.getNextAvailableRenderId();
         RenderingRegistry.registerBlockHandler(new RenderGrid(com.valier.tweaks.grid.BlockGrid.renderId)); // network colours
         cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.storage.TileBarrel.class,

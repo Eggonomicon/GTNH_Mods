@@ -1,0 +1,54 @@
+package com.valier.tweaks.machine;
+
+import goodgenerator.api.recipe.GoodGeneratorRecipeMaps;
+import gregtech.api.recipe.RecipeMap;
+import gregtech.api.recipe.RecipeMaps;
+import gtnhlanth.api.recipe.LanthanidesRecipeMaps;
+
+/** 2.22.0: the large machines' recipes: GregTech's own maps. Only used with GregTech there. */
+final class GrandRecipes {
+
+    private GrandRecipes() {}
+
+    static RecipeMap<?> map(GrandKind k, int mode) {
+        switch (k) {
+            case SIFTER:
+                return RecipeMaps.sifterRecipes;
+            case DISSECTOR:
+                return RecipeMaps.unpackagerRecipes;
+            case BREWERY:
+                return mode == 1 ? RecipeMaps.fermentingRecipes : mode == 2 ? RecipeMaps.fluidHeaterRecipes : RecipeMaps.brewingRecipes;
+            case SHAPER:
+                return mode == 1 ? RecipeMaps.fluidExtractionRecipes : RecipeMaps.extruderRecipes;
+            case POLARIZER:
+                return mode == 1 ? RecipeMaps.electroMagneticSeparatorRecipes : RecipeMaps.polarizerRecipes;
+            case ENGRAVER:
+                return RecipeMaps.laserEngraverRecipes;
+            case FRACTIONATOR:
+                return mode == 1 ? RecipeMaps.distilleryRecipes : RecipeMaps.distillationTowerRecipes;
+            case CRYO:
+                return RecipeMaps.vacuumFreezerRecipes;
+            case SOLIDIFIER:
+                return RecipeMaps.fluidSolidifierRecipes;
+            case DISSOLVER:
+                return LanthanidesRecipeMaps.dissolutionTankRecipes;
+            case CYCLOTRON:
+                return RecipeMaps.cyclotronRecipes;
+            case ACTIVATOR:
+                return GoodGeneratorRecipeMaps.neutronActivatorRecipes;
+            case CONDENSER:
+                return RecipeMaps.neutroniumCompressorRecipes;
+            default:
+                return null;
+        }
+    }
+
+    static void nei() {
+        for (GrandKind k : GrandKind.ALL) {
+            String item = "valiertweaks:" + BlockGrandMachine.name(k.ordinal() / GrandKind.PAGE) + ":" + k.ordinal() % GrandKind.PAGE;
+            SoloWork w = GrandWork.of(k);
+            if (w != null) for (String p : w.pages()) SteamRecipes.nei(p, item);
+            else for (int i = 0; i < Math.max(1, k.modes().length); i++) if (map(k, i) != null) SteamRecipes.nei(map(k, i).unlocalizedName, item);
+        }
+    }
+}

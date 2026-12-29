@@ -26,6 +26,9 @@ public final class ModBlocks {
     public static com.valier.tweaks.machine.BlockSteamMachine steamMachine;
     /** 2.20.0: the single block machines, sixteen to a block; and what raises their voltage. */
     public static com.valier.tweaks.machine.BlockSoloMachine[] soloMachines;
+    /** 2.22.0: the large machines' controllers; what they are built of; their hatches. */
+    public static com.valier.tweaks.machine.BlockGrandMachine[] grandMachines;
+    public static com.valier.tweaks.machine.BlockGrandPart grandPart, grandHatch;
     public static net.minecraft.item.Item voltageCore;
     public static com.valier.tweaks.machine.BlockMachinePart machinePart;
     public static com.valier.tweaks.machine.BlockMagicSource magicSource;
@@ -129,6 +132,20 @@ public final class ModBlocks {
             GameRegistry.registerBlock(soloMachines[i], com.valier.tweaks.machine.ItemBlockSoloMachine.class, com.valier.tweaks.machine.BlockSoloMachine.name(i));
         }
         GameRegistry.registerTileEntity(com.valier.tweaks.machine.TileSoloMachine.class, ValierTweaks.MODID + ".SoloMachine");
+        grandMachines = new com.valier.tweaks.machine.BlockGrandMachine[com.valier.tweaks.machine.GrandKind.PAGES]; // 2.22.0
+        for (int i = 0; i < grandMachines.length; i++) {
+            grandMachines[i] = new com.valier.tweaks.machine.BlockGrandMachine(i);
+            grandMachines[i].setCreativeTab(tab);
+            GameRegistry.registerBlock(grandMachines[i], com.valier.tweaks.machine.ItemBlockGrand.class, com.valier.tweaks.machine.BlockGrandMachine.name(i));
+        }
+        GameRegistry.registerTileEntity(com.valier.tweaks.machine.TileGrandMachine.class, ValierTweaks.MODID + ".GrandMachine");
+        grandPart = new com.valier.tweaks.machine.BlockGrandPart(false);
+        grandPart.setCreativeTab(tab);
+        GameRegistry.registerBlock(grandPart, com.valier.tweaks.machine.ItemBlockGrand.class, "grand_part");
+        grandHatch = new com.valier.tweaks.machine.BlockGrandPart(true);
+        grandHatch.setCreativeTab(tab);
+        GameRegistry.registerBlock(grandHatch, com.valier.tweaks.machine.ItemBlockGrand.class, "grand_hatch");
+        GameRegistry.registerTileEntity(com.valier.tweaks.machine.TileMachineHatch.class, ValierTweaks.MODID + ".MachineHatch");
         voltageCore = new com.valier.tweaks.machine.ItemVoltageCore();
         voltageCore.setCreativeTab(tab);
         GameRegistry.registerItem(voltageCore, "voltage_core");

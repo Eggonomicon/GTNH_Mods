@@ -7,9 +7,13 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.fluids.Fluid;
 
 import com.valier.tweaks.machine.ItemVoltageCore;
+import com.valier.tweaks.machine.GrandKind;
+import com.valier.tweaks.machine.GrandShape;
 import com.valier.tweaks.machine.LongShape;
+import com.valier.tweaks.machine.MachineKind;
 import com.valier.tweaks.machine.SoloKind;
 import com.valier.tweaks.machine.SoloMenu;
+import com.valier.tweaks.machine.TileGrandMachine;
 import com.valier.tweaks.machine.TileSoloMachine;
 
 /** 2.20.0: the single block machines' menu: {@link GuiRecipeMachine} on EU, or magic alone, with a slot for its voltage core. */
@@ -24,22 +28,33 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         { "Fluid barrels, and Wireless fluid pipe", "faces on Push with this tag." }, { "Item barrels with ember, shards or wisp", "essence, or essentia barrels." } };
 
     public GuiSoloMachine(SoloMenu c) {
-        super(c, c.kind.title, tags(c.kind), tips(c.kind), LongShape.SHAPE, TileSoloMachine.SLOTS, c.kind.modes, c.kind.colour);
+        super(c, c.kind.title(), tags(c.kind), tips(c.kind), c.kind instanceof GrandKind ? ((GrandKind) c.kind).shape : LongShape.SHAPE, TileSoloMachine.SLOTS,
+            c.kind.modes(), c.kind.colour());
+        if (large()) tanks(TileGrandMachine.TANKS_IN, TileGrandMachine.TANKS_OUT);
     }
 
-    private static boolean uses(SoloKind k) {
+    private boolean large() {
+        return ((SoloMenu) c).kind instanceof GrandKind;
+    }
+
+    @Override
+    String also(int kind) {
+        return large() && kind == GrandShape.SERVICE ? " (or any hatch)" : "";
+    }
+
+    private static boolean uses(MachineKind k) {
         return k == SoloKind.INFUSER;
     }
 
     /** Two of them deal in essentia rather than fluids. */
-    private static String[] tags(SoloKind k) {
+    private static String[] tags(MachineKind k) {
         String[] t = TAG.clone();
         if (uses(k)) t[2] = "Essentia from";
         if (k == SoloKind.TRANSPOSER) t[3] = "Essentia to";
         return t;
     }
 
-    private static String[][] tips(SoloKind k) {
+    private static String[][] tips(MachineKind k) {
         String[][] t = TAG_TIP.clone();
         if (uses(k)) t[2] = new String[] { "Essentia barrels, one for each aspect:", "\"ignis, ordo, vitreus\"." };
         if (uses(k)) t[0] = new String[] { "Barrels its parts are in. It takes them straight", "from there, so an infusion may have any number." };
@@ -75,7 +90,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     boolean formed() {
-        return true;
+        return !large() || super.formed();
     }
 
     @Override
@@ -111,7 +126,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
     List<String> powerTip() {
         String g = EnumChatFormatting.GRAY.toString();
         return lines(EnumChatFormatting.WHITE + "Power", String.format("%,.0f of %,.0f EU", c.s.getDouble("EU"), c.s.getDouble("Cap")),
-            String.format("Takes up to %,d V (%s), and lower.", ItemVoltageCore.volts(tier()), tierName()), g + "Too high a voltage is refused: it can't explode.",
+            String.format("Takes up to %,d V (%s), and lower.", ItemVoltageCore.volts(tier()), tierName()), "Works with up to " + i("Amps") + " A.", g + "Too high a voltage is refused: it can't explode.",
             EnumChatFormatting.LIGHT_PURPLE + "Without EU it runs on magic: " + (int) TileSoloMachine.EU_PER_CHARGE + " EU a charge.");
     }
 
@@ -141,7 +156,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         String w = EnumChatFormatting.WHITE.toString(), p = EnumChatFormatting.LIGHT_PURPLE.toString(), g = EnumChatFormatting.GRAY.toString();
         String head = w + LEVEL[k] + ": " + TileSoloMachine.MULT[k] + "x speed";
         if (k == 0) return lines(head, "On EU, or on magic without any.");
-        String magic = p + "On magic: " + times(TileSoloMachine.DRAIN[k] * tier()) + " charge a tick,", saves = p + "no more EU a tick (up to 40% less), and",
+        String magic = p + "On magic: " + times((large() ? TileGrandMachine.DRAIN : TileSoloMachine.DRAIN)[k] * tier()) + " charge a tick,", saves = p + "no more EU a tick (up to 40% less), and",
             more = p + "byproducts " + times(TileSoloMachine.BONUS[k]) + "x as likely (up to 100%).";
         if (k == 1) return lines(head, "Without magic: 2.5x the EU.", magic, saves, more);
         return lines(head, magic, saves, more, g + "Out of magic, it falls back to x2.");

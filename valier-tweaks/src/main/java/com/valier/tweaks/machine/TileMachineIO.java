@@ -27,6 +27,17 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
     /** The finished machine this belongs to, or null. */
     abstract TileMachine machine();
 
+    /** What may go through a block of a machine (2.22.0: a hatch lets only its own through). */
+    static final int ITEM_IN = 0, ITEM_OUT = 1, FLUID_IN = 2, FLUID_OUT = 3, ESSENTIA = 4, POWER = 5;
+
+    boolean lets(int what) {
+        return true;
+    }
+
+    private TileMachine machine(int what) {
+        return lets(what) ? machine() : null;
+    }
+
     // ---- items ------------------------------------------------------------------------------------------------------
 
     @Override
@@ -87,7 +98,7 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
 
     @Override
     public boolean isItemValidForSlot(int i, ItemStack s) {
-        TileMachine m = machine();
+        TileMachine m = machine(ITEM_IN);
         return m != null && m.valid(i, s);
     }
 
@@ -109,7 +120,7 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
 
     @Override
     public boolean canExtractItem(int i, ItemStack s, int side) {
-        TileMachine m = machine();
+        TileMachine m = machine(ITEM_OUT);
         return m != null && s != null && m.gives(i, s);
     }
 
@@ -117,37 +128,37 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
 
     @Override
     public int fill(ForgeDirection from, FluidStack f, boolean doFill) {
-        TileMachine m = machine();
+        TileMachine m = machine(FLUID_IN);
         return m == null ? 0 : m.pour(f, doFill);
     }
 
     @Override
     public FluidStack drain(ForgeDirection from, FluidStack f, boolean doDrain) {
-        TileMachine m = machine();
+        TileMachine m = machine(FLUID_OUT);
         return m == null || f == null || f.getFluid() == null || f.amount <= 0 ? null : m.drain(f, f.amount, doDrain);
     }
 
     @Override
     public FluidStack drain(ForgeDirection from, int max, boolean doDrain) {
-        TileMachine m = machine();
+        TileMachine m = machine(FLUID_OUT);
         return m == null || max <= 0 ? null : m.drain((FluidStack) null, max, doDrain);
     }
 
     @Override
     public boolean canFill(ForgeDirection from, Fluid f) {
-        TileMachine m = machine();
+        TileMachine m = machine(FLUID_IN);
         return m != null && f != null && m.pours(f);
     }
 
     @Override
     public boolean canDrain(ForgeDirection from, Fluid f) {
-        TileMachine m = machine();
+        TileMachine m = machine(FLUID_OUT);
         return m != null && m.drains(f);
     }
 
     @Override
     public FluidTankInfo[] getTankInfo(ForgeDirection from) {
-        TileMachine m = machine();
+        TileMachine m = lets(FLUID_IN) || lets(FLUID_OUT) ? machine() : null;
         return m == null ? NO_TANKS : m.tanks();
     }
 
@@ -155,18 +166,18 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
 
     @Override
     public boolean isConnectable(ForgeDirection face) {
-        return machine() != null;
+        return machine(ESSENTIA) != null;
     }
 
     @Override
     public boolean canInputFrom(ForgeDirection face) {
-        TileMachine m = machine();
+        TileMachine m = machine(ESSENTIA);
         return m != null && m.burnsEssentia();
     }
 
     @Override
     public boolean canOutputTo(ForgeDirection face) {
-        TileMachine m = machine();
+        TileMachine m = machine(ESSENTIA);
         return m != null && !m.burnsEssentia();
     }
 
@@ -177,41 +188,41 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
     @Override
     @Optional.Method(modid = "Thaumcraft")
     public thaumcraft.api.aspects.Aspect getSuctionType(ForgeDirection face) {
-        TileMachine m = machine();
+        TileMachine m = machine(ESSENTIA);
         return m == null || m.lastAspect.isEmpty() ? null : thaumcraft.api.aspects.Aspect.getAspect(m.lastAspect);
     }
 
     @Override
     public int getSuctionAmount(ForgeDirection face) {
-        TileMachine m = machine();
+        TileMachine m = machine(ESSENTIA);
         return m != null && m.burnsEssentia() && m.wantsCharge(50) ? 64 : 0;
     }
 
     @Override
     @Optional.Method(modid = "Thaumcraft")
     public int takeEssentia(thaumcraft.api.aspects.Aspect aspect, int amount, ForgeDirection face) {
-        TileMachine m = machine();
+        TileMachine m = machine(ESSENTIA);
         return m == null || aspect == null ? 0 : m.takeEssentia(aspect.getTag(), amount);
     }
 
     @Override
     @Optional.Method(modid = "Thaumcraft")
     public int addEssentia(thaumcraft.api.aspects.Aspect aspect, int amount, ForgeDirection face) {
-        TileMachine m = machine();
+        TileMachine m = machine(ESSENTIA);
         return m == null || aspect == null || !m.burnsEssentia() ? 0 : m.addEssentia(aspect.getTag(), amount);
     }
 
     @Override
     @Optional.Method(modid = "Thaumcraft")
     public thaumcraft.api.aspects.Aspect getEssentiaType(ForgeDirection face) {
-        TileMachine m = machine();
+        TileMachine m = machine(ESSENTIA);
         String a = m == null ? null : m.givesEssentia();
         return a == null ? null : thaumcraft.api.aspects.Aspect.getAspect(a);
     }
 
     @Override
     public int getEssentiaAmount(ForgeDirection face) {
-        TileMachine m = machine();
+        TileMachine m = machine(ESSENTIA);
         return m instanceof TileSoloMachine ? ((TileSoloMachine) m).essentiaFirst() : 0;
     }
 
@@ -241,7 +252,7 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
 
     @Override
     public double addEmber(double amount, boolean simulate) {
-        TileMachine m = machine();
+        TileMachine m = machine(POWER);
         if (m == null || amount <= 0) return 0;
         double n = Math.min(amount, m.chargeCap() - m.charge);
         if (!simulate && n > 0) m.addCharge(n, MagicFuels.EMBER_SAVING);
@@ -255,7 +266,7 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
 
     @Override
     public boolean acceptsEmberFrom(int side) {
-        return machine() != null;
+        return machine(POWER) != null;
     }
 
     @Override

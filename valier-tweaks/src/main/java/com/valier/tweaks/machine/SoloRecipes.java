@@ -27,7 +27,9 @@ final class SoloRecipes {
 
     private SoloRecipes() {}
 
-    static RecipeMap<?> map(SoloKind k, int mode) {
+    static RecipeMap<?> map(MachineKind any, int mode) {
+        if (any instanceof GrandKind) return GrandRecipes.map((GrandKind) any, mode);
+        SoloKind k = (SoloKind) any;
         switch (k) {
             case BENDER:
                 return RecipeMaps.benderRecipes;
@@ -111,7 +113,7 @@ final class SoloRecipes {
     }
 
     /** {@code make}: its filter, for those told what to make. */
-    static boolean takes(SoloKind k, ItemStack[] make, int mode, ItemStack s) {
+    static boolean takes(MachineKind k, ItemStack[] make, int mode, ItemStack s) {
         if (s == null || s.getItem() == null) return false;
         SoloWork w = SoloWork.of(k);
         if (w != null) return w.takes(make, mode, s);
@@ -121,11 +123,11 @@ final class SoloRecipes {
         return alone(k, mode) ? SteamRecipes.known(m, mode, s) : m.containsInput(s);
     }
 
-    static boolean alone(SoloKind k, int mode) {
+    static boolean alone(MachineKind k, int mode) {
         return k == SoloKind.RECYCLER || k == SoloKind.FURNACE || crafts(k, mode);
     }
 
-    static boolean crafts(SoloKind k, int mode) {
+    static boolean crafts(MachineKind k, int mode) {
         return k == SoloKind.PACKAGER && mode >= 1;
     }
 
@@ -158,7 +160,7 @@ final class SoloRecipes {
 
     /** Why GregTech's own machine wouldn't run it here (a status of {@link TileSoloMachine}), or 0. */
     static int refuses(TileSoloMachine m, GTRecipe r) {
-        if (r.getMetadataOrDefault(GTRecipeConstants.COMPRESSION_TIER, 0) > 0) return TileRecipeMachine.IDLE;
+        if (r.getMetadataOrDefault(GTRecipeConstants.COMPRESSION_TIER, 0) > 0 && m.kind() != GrandKind.CONDENSER) return TileRecipeMachine.IDLE;
         if (r.mFluidOutputs.length > m.fluidOut.length) return TileSoloMachine.TOO_MANY; // a few by pipe; in cells they fit
         int v = r.mSpecialValue;
         if (GTMod.proxy.mLowGravProcessing && (v == -100 || v == -300) && !MTEBasicMachine.isValidForLowGravity(r, m.getWorldObj().provider.dimensionId))
@@ -177,6 +179,7 @@ final class SoloRecipes {
     }
 
     static void nei() {
+        GrandRecipes.nei();
         for (SoloKind k : SoloKind.ALL) {
             String item = "valiertweaks:" + BlockSoloMachine.name(k.ordinal() / SoloKind.PAGE) + ":" + k.ordinal() % SoloKind.PAGE;
             SoloWork w = SoloWork.of(k);

@@ -22,7 +22,6 @@ import net.minecraftforge.fluids.FluidTankInfo;
 import net.minecraftforge.fluids.IFluidHandler;
 
 import com.valier.tweaks.LootSpawners;
-import com.valier.tweaks.ModBlocks;
 import com.valier.tweaks.pipe.FaceConfig;
 import com.valier.tweaks.pipe.TeamScope;
 import com.valier.tweaks.storage.ChannelAccess;
@@ -164,13 +163,13 @@ public abstract class TileMachine extends TileMachineIO {
     /** A machine block was placed at x, y, z: unfinished machines near it look again. */
     static void changedNear(World w, int x, int y, int z) {
         if (w.isRemote) return;
-        int r = Shape.MAX;
+        int r = Shape.REACH;
         for (int cx = x - r >> 4; cx <= x + r >> 4; cx++) for (int cz = z - r >> 4; cz <= z + r >> 4; cz++) {
             if (!w.blockExists(cx << 4, 0, cz << 4)) continue;
             for (Object o : w.getChunkFromChunkCoords(cx, cz).chunkTileEntityMap.values()) {
                 if (!(o instanceof TileMachine)) continue;
                 TileMachine b = (TileMachine) o;
-                if (Math.abs(b.xCoord - x) <= r && Math.abs(b.zCoord - z) <= r && Math.abs(b.yCoord - y) <= 4) b.checkIn = 2;
+                if (Math.abs(b.xCoord - x) <= r && Math.abs(b.zCoord - z) <= r && Math.abs(b.yCoord - y) <= r) b.checkIn = 2;
             }
         }
     }
@@ -187,9 +186,13 @@ public abstract class TileMachine extends TileMachineIO {
     }
 
     void check() {
-        int[] far = Shape.offset(facing, 0, 1, Shape.MAX - 1);
-        if (!worldObj.checkChunksExist(Math.min(xCoord, xCoord + far[0]) - 1, yCoord, Math.min(zCoord, zCoord + far[2]) - 1,
-            Math.max(xCoord, xCoord + far[0]) + 1, yCoord, Math.max(zCoord, zCoord + far[2]) + 1)) {
+        find();
+    }
+
+    /** Looks at its blocks. */
+    final void find() {
+        int[] c = shape().corners(facing, shape().max());
+        if (!worldObj.checkChunksExist(xCoord + c[0], yCoord, zCoord + c[2], xCoord + c[3], yCoord, zCoord + c[5])) {
             checkIn = 40;
             return;
         }
@@ -217,7 +220,7 @@ public abstract class TileMachine extends TileMachineIO {
 
     void unform() {
         each((x, y, z) -> {
-            if (worldObj.getBlock(x, y, z) != ModBlocks.machinePart) return;
+            if (!(worldObj.getBlock(x, y, z) instanceof BlockMachinePart)) return;
             TileEntity te = worldObj.getTileEntity(x, y, z);
             if (te instanceof TileMachinePart) ((TileMachinePart) te).owner = null;
             worldObj.setBlockMetadataWithNotify(x, y, z, worldObj.getBlockMetadata(x, y, z) & 7, 3);
@@ -236,8 +239,9 @@ public abstract class TileMachine extends TileMachineIO {
 
     void each(At f) {
         int l = length;
-        for (int h = 0; h <= 4; h++) for (int d = 0; d < l; d++) for (int a = -1; a <= 1; a++) {
-            if (shape().part(a, h, d, l) < 0) continue;
+        Shape shape = shape();
+        for (int h = shape.bottom(); h <= shape.top(); h++) for (int d = 0; d < l; d++) for (int a = shape.low(); a <= shape.high(); a++) {
+            if (shape.part(a, h, d, l) < 0) continue;
             int[] o = Shape.offset(facing, a, h, d);
             f.go(xCoord + o[0], yCoord + o[1], zCoord + o[2]);
         }
@@ -248,31 +252,30 @@ public abstract class TileMachine extends TileMachineIO {
      * many are still missing.
      */
     int build(EntityPlayer p, int l) {
-        for (int h = 0; h <= 4; h++) for (int d = 0; d < l; d++) for (int a = -1; a <= 1; a++) {
-            int k = shape().part(a, h, d, l);
+        Shape shape = shape();
+        for (int h = shape.bottom(); h <= shape.top(); h++) for (int d = 0; d < l; d++) for (int a = shape.low(); a <= shape.high(); a++) {
+            int k = shape.part(a, h, d, l);
             if (k < 0) continue;
             int[] o = Shape.offset(facing, a, h, d);
             int x = xCoord + o[0], y = yCoord + o[1], z = zCoord + o[2];
-            if (Shape.is(worldObj, x, y, z, k) || y < 1 || y > 254 || !worldObj.blockExists(x, y, z)) continue;
+            if (shape.fits(worldObj, x, y, z, k) || y < 1 || y > 254 || !worldObj.blockExists(x, y, z)) continue;
             if (!worldObj.getBlock(x, y, z)
                 .isReplaceable(worldObj, x, y, z) || !LootSpawners.mayChange(p, worldObj, x, y, z)) continue;
             if (!worldObj.checkNoEntityCollision(AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1))) continue;
-            if (!p.capabilities.isCreativeMode && !takeFrom(p, k)) continue;
-            worldObj.setBlock(x, y, z, ModBlocks.machinePart, k, 3);
+            ItemStack s = p.capabilities.isCreativeMode ? shape.item(k) : takeFrom(p, shape, k);
+            if (s != null) worldObj.setBlock(x, y, z, net.minecraft.block.Block.getBlockFromItem(s.getItem()), s.getItemDamage(), 3);
         }
         p.inventoryContainer.detectAndSendChanges();
         checkIn = 1;
-        return shape().missing(worldObj, xCoord, yCoord, zCoord, facing, l, null);
+        return shape.missing(worldObj, xCoord, yCoord, zCoord, facing, l, null);
     }
 
-    private static boolean takeFrom(EntityPlayer p, int kind) {
+    private static ItemStack takeFrom(EntityPlayer p, Shape shape, int kind) {
         for (int i = 0; i < p.inventory.mainInventory.length; i++) {
             ItemStack s = p.inventory.mainInventory[i];
-            if (s == null || s.getItem() != net.minecraft.item.Item.getItemFromBlock(ModBlocks.machinePart) || s.getItemDamage() != kind) continue;
-            p.inventory.decrStackSize(i, 1);
-            return true;
+            if (shape.fits(s, kind)) return p.inventory.decrStackSize(i, 1);
         }
-        return false;
+        return null;
     }
 
     // ---- items --------------------------------------------------------------------------------------------------------
@@ -388,8 +391,9 @@ public abstract class TileMachine extends TileMachineIO {
     private void scan() {
         around.clear();
         int l = length;
-        for (int h = 0; h <= 4; h++) for (int d = 0; d < l; d++) for (int a = -1; a <= 1; a++) {
-            if (shape().part(a, h, d, l) == -2) continue;
+        Shape shape = shape();
+        for (int h = shape.bottom(); h <= shape.top(); h++) for (int d = 0; d < l; d++) for (int a = shape.low(); a <= shape.high(); a++) {
+            if (shape.part(a, h, d, l) == -2) continue;
             int[] o = Shape.offset(facing, a, h, d);
             for (ForgeDirection s : ForgeDirection.VALID_DIRECTIONS) {
                 int x = xCoord + o[0] + s.offsetX, y = yCoord + o[1] + s.offsetY, z = zCoord + o[2] + s.offsetZ;
@@ -538,8 +542,13 @@ public abstract class TileMachine extends TileMachineIO {
     @Override
     @SideOnly(Side.CLIENT)
     public AxisAlignedBB getRenderBoundingBox() {
-        int r = Shape.MAX + 1;
-        return AxisAlignedBB.getBoundingBox(xCoord - r, yCoord - 1, zCoord - r, xCoord + r + 1, yCoord + 6, zCoord + r + 1);
+        return bounds();
+    }
+
+    /** All of it, and a block around. */
+    final AxisAlignedBB bounds() {
+        int[] c = shape().corners(facing, shape().max());
+        return AxisAlignedBB.getBoundingBox(xCoord + c[0] - 1, yCoord + c[1] - 1, zCoord + c[2] - 1, xCoord + c[3] + 2, yCoord + c[4] + 2, zCoord + c[5] + 2);
     }
 
     @Override
@@ -596,7 +605,7 @@ public abstract class TileMachine extends TileMachineIO {
         super.readFromNBT(t);
         facing = t.getByte("Facing");
         if (facing < 2 || facing > 5) facing = 2;
-        length = Math.max(0, Math.min(Shape.MAX, t.getByte("Length")));
+        length = Math.max(0, Math.min(Shape.REACH, t.getByte("Length")));
         stacks(t.getTagList("Items", 10), slots);
         stacks(t.getTagList("Filter", 10), filter);
         for (int i = 0; i < tags.length; i++) tags[i] = t.getString("Tag" + i);

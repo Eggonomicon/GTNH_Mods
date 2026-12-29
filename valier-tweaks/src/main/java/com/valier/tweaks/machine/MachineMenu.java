@@ -78,11 +78,11 @@ public abstract class MachineMenu extends Container implements ValierMenu {
         t.setInteger("Redstone", b.redstone);
         for (int i = 0; i < b.tags.length; i++) t.setString("Tag" + i, b.tags[i]);
         for (int i = 0; i < b.filter.length; i++) if (b.filter[i] != null) t.setTag("Filter" + i, b.filter[i].writeToNBT(new NBTTagCompound()));
-        if (b.length <= 0) for (int l = Shape.MIN; l <= Shape.MAX; l++) {
-            int[][] m = new int[Shape.MAX * 15][];
+        if (b.length <= 0) for (int l = b.shape().min(); l <= b.shape().max(); l++) {
+            int[][] m = new int[320][];
             int n = b.shape()
                 .missing(world, x, y, z, b.facing, l, m);
-            int[] by = new int[BlockMachinePart.NAMES.length];
+            int[] by = new int[b.shape().kinds()];
             for (int i = 0; i < n && i < m.length; i++) by[m[i][3]]++;
             t.setIntArray("Missing" + l, by);
         }
@@ -115,7 +115,7 @@ public abstract class MachineMenu extends Container implements ValierMenu {
                 b.setTag(a, text);
                 return true;
             case BUILD:
-                if (b.length > 0 || a < Shape.MIN || a > Shape.MAX) return false;
+                if (b.length > 0 || a < b.shape().min() || a > b.shape().max()) return false;
                 b.build(p, a);
                 return true;
             default:

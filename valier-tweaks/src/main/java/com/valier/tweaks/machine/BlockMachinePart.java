@@ -35,13 +35,17 @@ public class BlockMachinePart extends BlockContainer {
     private IIcon[] side, top;
 
     public BlockMachinePart() {
+        this("machine_part");
+    }
+
+    BlockMachinePart(String name) {
         super(Material.rock);
         setHardness(3.0F);
         setResistance(15.0F);
         setStepSound(soundTypeStone);
         setHarvestLevel("pickaxe", 0);
         setLightOpacity(0);
-        setBlockName(ValierTweaks.MODID + ".machine_part");
+        setBlockName(ValierTweaks.MODID + "." + name);
     }
 
     public static boolean formed(int meta) {

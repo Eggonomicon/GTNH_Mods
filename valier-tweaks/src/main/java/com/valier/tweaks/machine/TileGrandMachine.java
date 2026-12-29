@@ -1,0 +1,211 @@
+package com.valier.tweaks.machine;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.block.Block;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.NetworkManager;
+import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
+import net.minecraft.util.AxisAlignedBB;
+
+import com.valier.tweaks.ModBlocks;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
+/**
+ * 2.22.0: Valier's large machines ({@link GrandKind}): multiblocks that work as the single blocks do (EU or magic alone, a
+ * voltage core for each tier, overclock, tags, filter), many more recipes at once, on up to 16 amps, and 16 more for each
+ * energy hatch in it. Every block of one takes pipes, hoppers, AE2 and cables; hatches are for those who want one way only.
+ * <p>
+ * The finished one is drawn whole by its controller.
+ */
+public class TileGrandMachine extends TileSoloMachine {
+
+    public static final int TANKS_IN = 4, TANKS_OUT = 12, FLUID_CAP = 4_000_000, CHARGE_CAP = 200_000;
+    public static final int AMPS = 16;
+    /** Magical charge a tick at each overclock level, for each tier. */
+    public static final double[] DRAIN = { 0, 2, 4, 8 };
+
+    private GrandKind kind;
+    private int energyHatches;
+    /** Its maintenance hatches; whether they give their signal. */
+    private final List<int[]> alarms = new ArrayList<>(2);
+    private boolean alarm;
+    /** What a machine with work of its own keeps, saved with it (see {@link GrandWork}). */
+    NBTTagCompound own = new NBTTagCompound();
+    /** The same while it is loaded: anything, not saved. */
+    Object live;
+
+    public TileGrandMachine() {
+        super(TANKS_IN, TANKS_OUT);
+    }
+
+    @Override
+    public GrandKind kind() {
+        if (worldObj != null) {
+            Block b = getBlockType();
+            GrandKind k = b instanceof BlockGrandMachine ? GrandKind.at(((BlockGrandMachine) b).page, getBlockMetadata()) : null;
+            if (k != null) kind = k;
+        }
+        return kind == null ? GrandKind.SIFTER : kind;
+    }
+
+    @Override
+    public Shape shape() {
+        return kind().shape;
+    }
+
+    @Override
+    void check() {
+        find();
+    }
+
+    @Override
+    public int parallel() {
+        return Math.max(1, kind().each * (1 + tier()));
+    }
+
+    @Override
+    double time() {
+        return kind().time;
+    }
+
+    @Override
+    double power() {
+        return kind().power;
+    }
+
+    @Override
+    int amps() {
+        return AMPS * (1 + energyHatches);
+    }
+
+    @Override
+    double euCap() {
+        return volts() * (double) STORE * AMPS / 2;
+    }
+
+    @Override
+    double drain(int lvl) {
+        return DRAIN[lvl] * tier();
+    }
+
+    @Override
+    int fluidCap() {
+        return FLUID_CAP;
+    }
+
+    @Override
+    int chargeCap() {
+        return CHARGE_CAP;
+    }
+
+    // ---- its blocks -----------------------------------------------------------------------------------------------------
+
+    @Override
+    void formed() {
+        energyHatches = 0;
+        alarms.clear();
+        alarm = false;
+        each((x, y, z) -> {
+            if (worldObj.getBlock(x, y, z) != ModBlocks.grandHatch) return;
+            int k = worldObj.getBlockMetadata(x, y, z) & 7;
+            if (k == BlockGrandPart.ENERGY) energyHatches++;
+            if (k == BlockGrandPart.MAINTENANCE) alarms.add(new int[] { x, y, z });
+        });
+        changed = true;
+    }
+
+    @Override
+    void unform() {
+        super.unform();
+        SoloWork w = SoloWork.of(kind());
+        if (w != null) w.stopped(this);
+        live = null;
+    }
+
+    @Override
+    public void invalidate() {
+        super.invalidate();
+        gone();
+    }
+
+    @Override
+    public void onChunkUnload() {
+        super.onChunkUnload();
+        gone();
+    }
+
+    private void gone() {
+        if (worldObj == null || worldObj.isRemote || length <= 0) return;
+        SoloWork w = SoloWork.of(kind());
+        if (w != null) w.stopped(this);
+        live = null;
+    }
+
+    /** Something keeps it from working. */
+    boolean stuck() {
+        return length > 0 && (status == NO_POWER || status == FULL || status > STOPPED);
+    }
+
+    @Override
+    void work() {
+        super.work();
+        if (alarms.isEmpty() || clock % 10 != 0 || stuck() == alarm) return;
+        alarm = !alarm;
+        for (int[] p : alarms) worldObj.notifyBlocksOfNeighborChange(p[0], p[1], p[2], ModBlocks.grandHatch);
+    }
+
+    /** Its light is out until it is whole again. */
+    @Override
+    void idle() {
+        status = UNFINISHED;
+        level = 0;
+    }
+
+    // ---- players see it ------------------------------------------------------------------------------------------------
+
+    @Override
+    void show(NBTTagCompound t) {
+        super.show(t);
+        if (status != RUNNING) t.setByte("O", (byte) 0);
+    }
+
+    @Override
+    public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
+        int was = length;
+        super.onDataPacket(net, pkt);
+        if (was != length && worldObj != null) {
+            worldObj.func_147479_m(xCoord, yCoord, zCoord);
+            worldObj.func_147451_t(xCoord, yCoord, zCoord);
+        }
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public AxisAlignedBB getRenderBoundingBox() {
+        return bounds();
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public double getMaxRenderDistanceSquared() {
+        return 160 * 160;
+    }
+
+    // ---- saving -------------------------------------------------------------------------------------------------------
+
+    @Override
+    public void writeToNBT(NBTTagCompound t) {
+        super.writeToNBT(t);
+        if (!own.hasNoTags()) t.setTag("Own", own);
+    }
+
+    @Override
+    public void readFromNBT(NBTTagCompound t) {
+        super.readFromNBT(t);
+        own = t.getCompoundTag("Own");
+    }
+}

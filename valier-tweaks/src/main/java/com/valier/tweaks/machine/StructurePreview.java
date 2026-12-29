@@ -22,26 +22,25 @@ import com.valier.tweaks.ModBlocks;
  */
 public final class StructurePreview implements IMultiblockInfoContainer<TileMachine> {
 
-    /** Rows from the top (height 4) down to the controller's. */
-    private static final int TOP = 4;
-
     private final IStructureDefinition<TileMachine> how;
+    private final Shape shape;
 
     private StructurePreview(Shape shape) {
+        this.shape = shape;
         StructureDefinition.Builder<TileMachine> b = StructureDefinition.builder();
-        for (int l = Shape.MIN; l <= Shape.MAX; l++) {
-            String[][] rows = new String[l][TOP + 1];
-            for (int d = 0; d < l; d++) for (int h = 0; h <= TOP; h++) {
+        for (int l = shape.min(); l <= shape.max(); l++) {
+            String[][] rows = new String[l][shape.top() - shape.bottom() + 1];
+            for (int d = 0; d < l; d++) for (int h = shape.bottom(); h <= shape.top(); h++) { // rows from the top down
                 StringBuilder s = new StringBuilder();
-                for (int a = -1; a <= 1; a++) {
+                for (int a = shape.high(); a >= shape.low(); a--) { // left to right for who stands before it
                     int k = shape.part(a, h, d, l);
                     s.append(k == -1 ? '~' : k < 0 ? ' ' : (char) ('0' + k));
                 }
-                rows[d][TOP - h] = s.toString();
+                rows[d][shape.top() - h] = s.toString();
             }
             b.addShape(String.valueOf(l), rows);
         }
-        for (int k = 0; k < BlockMachinePart.NAMES.length; k++) b.addElement((char) ('0' + k), (IStructureElement<TileMachine>) (IStructureElement<?>) new Part(k));
+        for (int k = 0; k < shape.kinds(); k++) b.addElement((char) ('0' + k), (IStructureElement<TileMachine>) (IStructureElement<?>) new Part(shape, k));
         how = b.build();
     }
 
@@ -57,11 +56,39 @@ public final class StructurePreview implements IMultiblockInfoContainer<TileMach
         IMultiblockInfoContainer.registerTileClass(SteamPreview5.class, steam);
         IMultiblockInfoContainer.registerTileClass(SteamPreview6.class, steam);
         IMultiblockInfoContainer.registerTileClass(SteamPreview7.class, steam);
+        for (GrandKind k : GrandKind.ALL) IMultiblockInfoContainer.registerTileClass(GrandPreview.ALL[k.ordinal()], new StructurePreview(k.shape)); // 2.22.0
+        IMultiblockInfoContainer.registerTileClass(TileGrandMachine.class, new Grand());
     }
 
+    static StructurePreview of(GrandKind k) {
+        return (StructurePreview) (IMultiblockInfoContainer<?>) IMultiblockInfoContainer.get(GrandPreview.ALL[k.ordinal()]);
+    }
+
+    /** In the world they are all of one class: by its kind. */
+    private static final class Grand implements IMultiblockInfoContainer<TileGrandMachine> {
+
+        @Override
+        public void construct(ItemStack trigger, boolean hints, TileGrandMachine t, ExtendedFacing side) {
+            of(t.kind()).construct(trigger, hints, t, side);
+        }
+
+        @Override
+        public int survivalConstruct(ItemStack trigger, int budget, ISurvivalBuildEnvironment env, TileGrandMachine t, ExtendedFacing side) {
+            return of(t.kind()).survivalConstruct(trigger, budget, env, t, side);
+        }
+
+        @Override
+        public String[] getDescription(ItemStack trigger) {
+            return GRAND;
+        }
+    }
+
+    private static final String[] GRAND = { "One size. The two service casings at the back may be hatches.",
+        "Hatches are optional: pipes, hoppers, AE2 and cables can use any block of it.", "Hold G on its controller in your inventory for the guide." };
+
     /** How long it is built with that many projectors in the stack. */
-    static int length(ItemStack trigger) {
-        return Math.max(Shape.MIN, Math.min(Shape.MAX, (trigger == null ? 1 : trigger.stackSize) + Shape.MIN - 1));
+    private int length(ItemStack trigger) {
+        return Math.max(shape.min(), Math.min(shape.max(), (trigger == null ? 1 : trigger.stackSize) + shape.min() - 1));
     }
 
     private static ExtendedFacing facing(TileMachine t) {
@@ -76,10 +103,13 @@ public final class StructurePreview implements IMultiblockInfoContainer<TileMach
         if (!hints && w.getBlock(t.xCoord, t.yCoord, t.zCoord)
             .isAir(w, t.xCoord, t.yCoord, t.zCoord)) { // NEI's and the guide's empty worlds
             boolean steam = t instanceof TileSteamMachine;
-            w.setBlock(t.xCoord, t.yCoord, t.zCoord, steam ? ModBlocks.steamMachine : ModBlocks.arcaneBoiler, steam ? ((TileSteamMachine) t).kind()
+            if (t instanceof TileGrandMachine) {
+                ItemStack c = BlockGrandMachine.item(((TileGrandMachine) t).kind(), 1);
+                w.setBlock(t.xCoord, t.yCoord, t.zCoord, Block.getBlockFromItem(c.getItem()), c.getItemDamage(), 2);
+            } else w.setBlock(t.xCoord, t.yCoord, t.zCoord, steam ? ModBlocks.steamMachine : ModBlocks.arcaneBoiler, steam ? ((TileSteamMachine) t).kind()
                 .ordinal() : 0, 2);
         }
-        how.buildOrHints(t, trigger, String.valueOf(length(trigger)), w, f, t.xCoord, t.yCoord, t.zCoord, 1, TOP - 1, 0, hints);
+        how.buildOrHints(t, trigger, String.valueOf(length(trigger)), w, f, t.xCoord, t.yCoord, t.zCoord, shape.high(), shape.top() - 1, 0, hints);
         t.checkIn = 2;
     }
 
@@ -87,13 +117,14 @@ public final class StructurePreview implements IMultiblockInfoContainer<TileMach
     public int survivalConstruct(ItemStack trigger, int budget, ISurvivalBuildEnvironment env, TileMachine t, ExtendedFacing side) {
         int l = length(trigger);
         if (t.length >= l) return -1;
-        int n = how.survivalBuild(t, trigger, String.valueOf(l), t.getWorldObj(), facing(t), t.xCoord, t.yCoord, t.zCoord, 1, TOP - 1, 0, budget, env, false);
+        int n = how.survivalBuild(t, trigger, String.valueOf(l), t.getWorldObj(), facing(t), t.xCoord, t.yCoord, t.zCoord, shape.high(), shape.top() - 1, 0, budget, env, false);
         t.checkIn = 2;
         return n;
     }
 
     @Override
     public String[] getDescription(ItemStack trigger) {
+        if (shape instanceof GrandShape) return GRAND;
         return new String[] { "3 wide and 3 to 7 long: hold 1 to 5 projectors for the length.",
             "No hatches or buses: pipes, hoppers and AE2 can use any block of it.", "Hold G on its controller in your inventory for the guide." };
     }
@@ -102,17 +133,22 @@ public final class StructurePreview implements IMultiblockInfoContainer<TileMach
     /** Of anything: NEI and the guide ask with what they have, not always the controller. */
     private static final class Part implements IStructureElement<Object> {
 
+        private final Shape shape;
         private final int kind;
+        private final Block block;
         private final IStructureElement<Object> plain;
 
-        Part(int kind) {
+        Part(Shape shape, int kind) {
+            this.shape = shape;
             this.kind = kind;
-            plain = StructureUtility.ofBlock(ModBlocks.machinePart, kind);
+            block = Block.getBlockFromItem(shape.item(kind)
+                .getItem());
+            plain = StructureUtility.ofBlock(block, kind);
         }
 
         @Override
         public boolean check(Object t, World w, int x, int y, int z) {
-            return Shape.is(w, x, y, z, kind);
+            return shape.fits(w, x, y, z, kind);
         }
 
         @Override
@@ -129,13 +165,13 @@ public final class StructurePreview implements IMultiblockInfoContainer<TileMach
         public boolean placeBlock(Object t, World w, int x, int y, int z, ItemStack trigger) {
             if (check(t, w, x, y, z)) return true;
             Block b = w.getBlock(x, y, z);
-            if (b != ModBlocks.machinePart && !b.isAir(w, x, y, z) && !b.isReplaceable(w, x, y, z)) return false; // never over a build
+            if (!(b instanceof BlockMachinePart) && !b.isAir(w, x, y, z) && !b.isReplaceable(w, x, y, z)) return false; // never over a build
             return plain.placeBlock(t, w, x, y, z, trigger);
         }
 
         @Override
         public BlocksToPlace getBlocksToPlace(Object t, World w, int x, int y, int z, ItemStack trigger, AutoPlaceEnvironment env) {
-            return BlocksToPlace.create(ModBlocks.machinePart, kind);
+            return BlocksToPlace.create(block, kind);
         }
 
         @Override

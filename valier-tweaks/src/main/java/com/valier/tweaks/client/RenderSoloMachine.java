@@ -243,7 +243,7 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
         boolean on = b.shownFire;
         double d2 = (x + .5) * (x + .5) + (y + .5) * (y + .5) + (z + .5) * (z + .5);
         if (!on && d2 > 24 * 24) return;
-        SoloKind k = b.kind();
+        SoloKind k = (SoloKind) b.kind();
         int f = b.facing(), level = b.shownLevel & 7;
         boolean magic = on && (b.shownLevel & 8) != 0;
         int[][] l = lists(k);
@@ -313,7 +313,7 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
         double x = b.xCoord + .2 + .6 * r.nextDouble(), z = b.zCoord + .2 + .6 * r.nextDouble();
         String what;
         if ((b.shownLevel & 8) != 0) what = "witchMagic";
-        else switch (b.kind()) {
+        else switch ((SoloKind) b.kind()) {
             case FURNACE:
             case HEATER:
             case ALLOY:

@@ -1,0 +1,145 @@
+package com.valier.tweaks.machine;
+
+/**
+ * 2.22.0: the large machines, multiblocks on EU or magic, sixteen to a block ({@link BlockGrandMachine}), in the order of
+ * their metadata: only ever add at the end. Their names are their models' too.
+ */
+public enum GrandKind implements MachineKind {
+
+    // name, what it does, its light, slots one item may fill (0: all), fluids, recipes at once for each tier, time, EU a tick
+    SIFTER("arcane_vacuum_sifter", "Arcane Vacuum Sifter", 0xD289FF, 0, true, 8, .2, .75),
+    DISSECTOR("alchemical_dissection_apparatus", "Alchemical Dissection Apparatus", 0xC275FF, 0, false, 16, .33, .85),
+    BREWERY("enchanted_brewery", "Enchanted Brewery", 0xFFB030, 2, true, 16, .4, .7, "Brew", "Ferment", "Heat"),
+    SHAPER("magical_fluid_shaper", "Magical Fluid Shaper", 0x50D0FF, 2, true, 8, .3, .8, "Extrude", "Melt"),
+    POLARIZER("runic_polarizer", "Runic Polarizer", 0xB070FF, 0, false, 8, .4, .7, "Polarize", "Separate"),
+    ENGRAVER("runic_laser_engraver", "Runic Laser Engraver", 0xE060FF, 2, true, 8, .3, .8),
+    FRACTIONATOR("prismatic_fractionator", "Prismatic Fractionator", 0xC860FF, 2, true, 8, .4, .8, "Tower", "Distillery"),
+    CRYO("runic_cryogenic_condenser", "Runic Cryogenic Condenser", 0x60D8FF, 2, true, 8, .4, .8),
+    SOLIDIFIER("thaumic_solidification_chamber", "Thaumic Solidification Chamber", 0xFFA040, 2, true, 8, .3, .8),
+    CRAFTER("arcane_molecular_assembler", "Arcane Molecular Assembler", 0xD289FF, 2, false, 32, .5, .8),
+    SCANNER("astral_material_scanner", "Astral Material Scanner", 0xF9A2E7, 4, true, 8, .3, .8),
+    DISSOLVER("alchemical_dissolution_tank", "Alchemical Dissolution Tank", 0x80E040, 2, true, 8, .4, .8),
+    BASIN("arcane_neutralization_basin", "Arcane Neutralization Basin", 0x70E0A0, 2, true, 8, .4, .8),
+    CYCLOTRON("arcane_particle_cyclotron", "Arcane Particle Cyclotron", 0xC860FF, 2, true, 4, .4, .8),
+    ACTIVATOR("stellar_neutron_activator", "Stellar Neutron Activator", 0xFFC567, 2, true, 4, .5, .8),
+    CONDENSER("void_matter_condenser", "Void Matter Condenser", 0xA040FF, 0, true, 4, .5, .8),
+    // The rest have work of their own (GrandWork)
+    CLEANROOM("arcane_cleanroom", "Arcane Cleanroom", 0xA0F0FF, 0, false, 0, 1, 1),
+    ORE_RIG("thaumic_ore_drilling_rig", "Thaumic Ore Drilling Rig", 0xFFB030, 0, true, 0, 1, 1),
+    FLUID_RIG("arcane_fluid_drilling_station", "Arcane Fluid Drilling Station", 0x40A0FF, 0, false, 0, 1, 1),
+    COLLECTOR("enchanted_gas_collector", "Enchanted Gas Collector", 0x70E8D0, 0, false, 0, 1, 1),
+    EXCHANGER("thaumic_heat_exchanger", "Thaumic Heat Exchanger", 0xFF8040, 0, true, 0, 1, 1),
+    DATA_BANK("crystal_data_bank", "Crystal Data Bank", 0xB060FF, 0, false, 0, 1, 1),
+    PURIFIER("magical_purification_array", "Magical Purification Array", 0x60C0FF, 0, true, 0, 1, 1),
+    BEAM("celestial_beam_line", "Celestial Beam Line", 0xE0A0FF, 2, true, 0, 1, 1);
+
+    public static final GrandKind[] ALL = values();
+    public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
+
+    public final String id, title;
+    public final int colour;
+    public final GrandShape shape;
+    private final int most;
+    private final boolean wet;
+    /** Recipes at once for each tier, LV being 2 of them; how long one takes and the EU a tick it uses, beside GregTech's. */
+    final int each;
+    final double time, power;
+    private final String[] modes;
+
+    GrandKind(String id, String title, int colour, int most, boolean wet, int each, double time, double power, String... modes) {
+        this.id = id;
+        this.title = title;
+        this.colour = colour;
+        this.most = most;
+        this.wet = wet;
+        this.each = each;
+        this.time = time;
+        this.power = power;
+        this.modes = modes;
+        shape = new GrandShape(GrandLayouts.of(id));
+    }
+
+    /** Null when there is none of that number. */
+    public static GrandKind at(int page, int meta) {
+        int n = page * PAGE + (meta & PAGE - 1);
+        return n < ALL.length ? ALL[n] : null;
+    }
+
+    @Override
+    public String id() {
+        return id;
+    }
+
+    @Override
+    public String title() {
+        return title;
+    }
+
+    @Override
+    public int colour() {
+        return colour;
+    }
+
+    @Override
+    public int most() {
+        return most;
+    }
+
+    @Override
+    public boolean wet() {
+        return wet;
+    }
+
+    @Override
+    public boolean makes() {
+        return this == CRAFTER;
+    }
+
+    @Override
+    public String[] modes() {
+        return modes;
+    }
+
+    /** What it does, for its tooltip and the guide. */
+    public String tip() {
+        switch (this) {
+            case SIFTER:
+                return "GregTech's sifter recipes, by the stack.";
+            case DISSECTOR:
+                return "GregTech's unpackager recipes: takes crates and packs apart.";
+            case BREWERY:
+                return "GregTech's brewing, fermenting and fluid heating recipes.";
+            case SHAPER:
+                return "GregTech's extruder and fluid extractor recipes.";
+            case POLARIZER:
+                return "GregTech's polarizer and magnetic separator recipes.";
+            case ENGRAVER:
+                return "GregTech's laser engraver recipes.";
+            case FRACTIONATOR:
+                return "GregTech's distillation tower and distillery recipes.";
+            case CRYO:
+                return "GregTech's vacuum freezer recipes.";
+            case SOLIDIFIER:
+                return "GregTech's fluid solidifier recipes: casts molten metal.";
+            case CRAFTER:
+                return "Crafts what you set, up to hundreds at a time.";
+            case SCANNER:
+                return "GregTech's scanner: elements, data orbs, bees, plants and maps.";
+            case DISSOLVER:
+                return "GregTech's dissolution tank recipes.";
+            case CYCLOTRON:
+                return "GregTech's cyclotron recipes.";
+            case ACTIVATOR:
+                return "GregTech's neutron activator recipes.";
+            case CONDENSER:
+                return "GregTech's neutronium compressor recipes: singularities.";
+            default:
+                return "";
+        }
+    }
+
+    /** It runs recipes, more at once with each core; the rest work in their own way. */
+    public boolean batches() {
+        return each > 0;
+    }
+}

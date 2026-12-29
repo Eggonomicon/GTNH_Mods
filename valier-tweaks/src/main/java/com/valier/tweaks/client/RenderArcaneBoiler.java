@@ -411,19 +411,26 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
 
     private static final int[] COLOURS = { 0x9A80C8, 0xE8A834, 0xC0C0D8, 0x60D8E8, 0xFFE060 };
 
+    /** Which kind of its blocks an item is, or -1. */
+    private static int kind(TileMachine b, ItemStack s) {
+        for (int k = 0; k < b.shape().kinds(); k++) if (b.shape().fits(s, k)) return k;
+        return -1;
+    }
+
     static void ghosts(TileMachine b, double x, double y, double z) {
         EntityPlayer p = Minecraft.getMinecraft().thePlayer;
         if (p == null) return;
         ItemStack held = p.getHeldItem();
         boolean asked = planX == b.xCoord && planY == b.yCoord && planZ == b.zCoord && System.currentTimeMillis() < planUntil;
-        boolean holding = held != null && held.getItem() == Item.getItemFromBlock(ModBlocks.machinePart);
+        boolean holding = held != null && kind(b, held) >= 0;
         if (!asked && !holding) return;
         int l = planX == b.xCoord && planY == b.yCoord && planZ == b.zCoord ? planLength : 5;
+        l = Math.max(b.shape().min(), Math.min(b.shape().max(), l));
         Object[] plan = b.look instanceof Object[] ? (Object[]) b.look : null;
         long now = b.getWorldObj()
             .getTotalWorldTime();
         if (plan == null || (Integer) plan[1] != l || Math.abs(now - (Long) plan[2]) > 10) {
-            int[][] all = new int[BoilerShape.MAX * 15][];
+            int[][] all = new int[320][];
             int n = b.shape()
                 .missing(b.getWorldObj(), b.xCoord, b.yCoord, b.zCoord, b.facing(), l, all);
             b.look = plan = new Object[] { java.util.Arrays.copyOf(all, Math.min(n, all.length)), l, now };
@@ -440,7 +447,7 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
         Tessellator t = Tessellator.instance;
         for (int[] m : (int[][]) plan[0]) {
             int[] o = BoilerShape.offset(b.facing(), m[0], m[1], m[2]);
-            boolean now1 = holding && held.getItemDamage() == m[3];
+            boolean now1 = holding && b.shape().fits(held, m[3]);
             int c = COLOURS[Math.min(4, m[3])];
             double a = .08, x0 = o[0] + a, y0 = o[1] + a, z0 = o[2] + a, x1 = o[0] + 1 - a, y1 = o[1] + 1 - a, z1 = o[2] + 1 - a;
             t.startDrawing(GL11.GL_LINES);

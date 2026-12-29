@@ -1,0 +1,69 @@
+package com.valier.tweaks.machine;
+
+import java.util.List;
+
+import net.minecraft.block.Block;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemBlock;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.EnumChatFormatting;
+
+import com.valier.tweaks.ValierTweaks;
+
+/** 2.22.0: the items of the large machines' controllers, blocks and hatches, with what they do. */
+public class ItemBlockGrand extends ItemBlock {
+
+    private static final String[] PART = { "The floor and walls of a large machine.", "Its brass frame: where things turn or stand.",
+        "Its windows.", "Its shafts, drums and coils.", "At a large machine's back. Any hatch may take its place." },
+        HATCH = { "Only items go in through it.", "Only items come out of it.", "Only fluids go in through it.", "Only fluids come out of it.",
+            "Only essentia and other magic go in through it.", "Takes EU; each lets its machine use 16 more amps.",
+            "Gives a redstone signal while something stops its machine." };
+
+    public ItemBlockGrand(Block b) {
+        super(b);
+        setHasSubtypes(true);
+    }
+
+    /** Null for a part or hatch. */
+    public GrandKind kind(int damage) {
+        if (!(field_150939_a instanceof BlockGrandMachine)) return null;
+        int page = ((BlockGrandMachine) field_150939_a).page;
+        GrandKind k = GrandKind.at(page, damage);
+        return k == null ? GrandKind.at(page, 0) : k;
+    }
+
+    private int part(int damage) {
+        return Math.min(((BlockGrandPart) field_150939_a).names().length - 1, damage & 7);
+    }
+
+    @Override
+    public int getMetadata(int damage) {
+        GrandKind k = kind(damage);
+        return k != null ? k.ordinal() % GrandKind.PAGE : part(damage);
+    }
+
+    @Override
+    public String getUnlocalizedName(ItemStack s) {
+        GrandKind k = kind(s.getItemDamage());
+        return "tile." + ValierTweaks.MODID + "." + (k != null ? k.id : ((BlockGrandPart) field_150939_a).names()[part(s.getItemDamage())]);
+    }
+
+    @Override
+    public void addInformation(ItemStack s, EntityPlayer p, List tip, boolean adv) {
+        String g = EnumChatFormatting.GRAY.toString(), l = EnumChatFormatting.LIGHT_PURPLE.toString(), d = EnumChatFormatting.DARK_GRAY.toString();
+        GrandKind k = kind(s.getItemDamage());
+        if (k == null) {
+            boolean hatch = ((BlockGrandPart) field_150939_a).hatches;
+            tip.add(g + (hatch ? HATCH : PART)[part(s.getItemDamage())]);
+            tip.add(d + (hatch ? "Optional: takes the place of a Service Casing." : "Hold G on a controller to see where it goes."));
+            return;
+        }
+        tip.add(EnumChatFormatting.WHITE + k.tip());
+        tip.add(g + "Controller, " + k.shape.width() + " wide, " + k.shape.top() + " high, " + k.shape.min() + " deep.");
+        if (k.batches()) tip.add(g + String.valueOf(2 * k.each) + " recipes at once at LV, " + k.each + " more each tier.");
+        tip.add(g + "A Voltage Core raises it, up to UMV.");
+        tip.add(g + "Takes EU, items and fluids through any block, or by tag.");
+        tip.add(l + "Runs on magic alone too, and overclocks on it, up to x4.");
+        tip.add(d + "Hold G for how to build it.");
+    }
+}

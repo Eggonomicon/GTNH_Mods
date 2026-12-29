@@ -22,7 +22,32 @@ import com.valier.tweaks.machine.TileRecipeMachine;
 abstract class GuiRecipeMachine extends GuiMachine {
 
     static final int[] FLUID_X = { 46, 61, 222, 237 };
-    private static final String[] FLUID = { "In0", "In1", "Out0", "Out1" };
+
+    /** A tank's gauge: where it is, and its name in the state. */
+    private static final class Gauge {
+
+        final int x, y, w, h;
+        final String key;
+
+        Gauge(int x, int y, int w, int h, String key) {
+            this.x = x;
+            this.y = y;
+            this.w = w;
+            this.h = h;
+            this.key = key;
+        }
+    }
+
+    private final List<Gauge> tanks = new ArrayList<>();
+
+    /** Its tanks; without this, two each way. */
+    void tanks(int in, int out) {
+        tanks.clear();
+        if (in <= 2) for (int i = 0; i < in; i++) tanks.add(new Gauge(FLUID_X[i], GAUGE_Y, 14, GAUGE_H, "In" + i));
+        else for (int i = 0; i < in; i++) tanks.add(new Gauge(46 + 8 * i, GAUGE_Y, 6, GAUGE_H, "In" + i));
+        if (out <= 2) for (int i = 0; i < out; i++) tanks.add(new Gauge(FLUID_X[2 + i], GAUGE_Y, 14, GAUGE_H, "Out" + i));
+        else for (int i = 0; i < out; i++) tanks.add(new Gauge(222 + i % 3 * 10, GAUGE_Y + i / 3 * 15, 8, 13, "Out" + i));
+    }
 
     private final String[] modes;
     private final int colour;
@@ -31,6 +56,7 @@ abstract class GuiRecipeMachine extends GuiMachine {
         super(c, title, "Back", tag, tagTip, shape, own, 62, 106);
         this.modes = modes;
         this.colour = colour;
+        tanks(2, 2);
         xSize = 260;
         ySize = 236;
     }
@@ -102,17 +128,17 @@ abstract class GuiRecipeMachine extends GuiMachine {
         return d == (int) d ? String.valueOf((int) d) : String.valueOf(d);
     }
 
-    private FluidStack fluid(int n) {
-        return c.s.hasKey(FLUID[n]) ? FluidStack.loadFluidStackFromNBT(c.s.getCompoundTag(FLUID[n])) : null;
+    private FluidStack fluid(String key) {
+        return c.s.hasKey(key) ? FluidStack.loadFluidStackFromNBT(c.s.getCompoundTag(key)) : null;
     }
 
     @Override
     void drawMain(int mx, int my) {
         gauge(8, power(), powerFluid(), powerColour());
-        gauge(27, i("Charge") / (double) TileRecipeMachine.CHARGE_CAP, null, 0xFFC860FF);
-        for (int n = 0; n < 4; n++) {
-            FluidStack f = fluid(n);
-            gauge(FLUID_X[n], f == null ? 0 : f.amount / (double) TileRecipeMachine.FLUID_CAP, f == null ? null : f.getFluid(), 0xFF3A6AE0);
+        gauge(27, i("Charge") / (double) Math.max(1, i("ChargeCap")), null, 0xFFC860FF);
+        for (Gauge g : tanks) {
+            FluidStack f = fluid(g.key);
+            gauge(g.x, g.y, g.w, g.h, f == null ? 0 : f.amount / (double) Math.max(1, i("FluidCap")), f == null ? null : f.getFluid(), 0xFF3A6AE0);
         }
         // How far it is: an arrow from what goes in to what comes out
         int x = guiLeft + 137, y = guiTop + 44, done = i("Done") * 21 / 1000;
@@ -136,7 +162,10 @@ abstract class GuiRecipeMachine extends GuiMachine {
             fontRendererObj.drawString("No magic left: running at x" + TileRecipeMachine.MULT[i("Level")], 8, 130, 0x9A1A1A);
         else if (st == TileRecipeMachine.RUNNING)
             fontRendererObj.drawString(using(), 8, 130, 0x606060);
-        else fontRendererObj.drawString("Up to " + i("Max") + " recipes at once", 8, 130, 0x606060);
+        else {
+            String note = c.s.getString("Note");
+            fontRendererObj.drawString(note.isEmpty() ? "Up to " + i("Max") + " recipes at once" : note, 8, 130, 0x606060);
+        }
     }
 
     private static String percent(int chance) {
@@ -159,11 +188,11 @@ abstract class GuiRecipeMachine extends GuiMachine {
         }
         if (gy < GAUGE_Y || gy >= GAUGE_Y + GAUGE_H) return null;
         if (gx >= 8 && gx < 22) return powerTip();
-        if (gx >= 27 && gx < 41) return lines(w + "Magical charge", String.format("%,d of %,d", i("Charge"), TileRecipeMachine.CHARGE_CAP),
+        if (gx >= 27 && gx < 41) return lines(w + "Magical charge", String.format("%,d of %,d", i("Charge"), i("ChargeCap")),
             p + "Saves " + i("Saving") + "% of the " + fuel() + " when overclocked", g + "Ember, shards, wisp essence, blaze powder,", g + "essentia tubes, or an ember receptor on it.");
-        for (int n = 0; n < 4; n++) if (gx >= FLUID_X[n] && gx < FLUID_X[n] + 14) {
-            FluidStack f = fluid(n);
-            return lines(w + (f == null ? n < 2 ? "Fluid in" : "Fluid out" : f.getLocalizedName()), mb(f == null ? 0 : f.amount, TileRecipeMachine.FLUID_CAP));
+        for (Gauge t : tanks) if (gx >= t.x && gx < t.x + t.w + 1 && gy >= t.y && gy < t.y + t.h + 1) {
+            FluidStack f = fluid(t.key);
+            return lines(w + (f == null ? t.key.startsWith("In") ? "Fluid in" : "Fluid out" : f.getLocalizedName()), mb(f == null ? 0 : f.amount, i("FluidCap")));
         }
         return null;
     }

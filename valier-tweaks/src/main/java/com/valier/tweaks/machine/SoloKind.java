@@ -4,7 +4,7 @@ package com.valier.tweaks.machine;
  * 2.20.0: the single block machines, sixteen to a block ({@link BlockSoloMachine}), in the order of their metadata: only ever
  * add at the end.
  */
-public enum SoloKind {
+public enum SoloKind implements MachineKind {
 
     BENDER("bender", "Bending Machine", 0xFF8A20, 0, false),
     EXTRUDER("extruder", "Extruder", 0xFF8A20, 2, false),
@@ -81,12 +81,39 @@ public enum SoloKind {
         this.modes = modes;
     }
 
+    @Override
+    public String id() {
+        return id;
+    }
+
+    @Override
+    public String title() {
+        return title;
+    }
+
+    @Override
+    public int colour() {
+        return colour;
+    }
+
+    @Override
+    public int most() {
+        return most;
+    }
+
+    @Override
+    public String[] modes() {
+        return modes;
+    }
+
     /** Fluids are part of its recipes. */
+    @Override
     public boolean wet() {
         return wet;
     }
 
     /** It is told what to make: its filter holds that instead. */
+    @Override
     public boolean makes() {
         return this == WORKTABLE || this == ROLLER || this == MOLDER || this == INFUSER;
     }

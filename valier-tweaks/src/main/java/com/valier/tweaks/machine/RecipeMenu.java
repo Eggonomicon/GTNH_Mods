@@ -55,10 +55,10 @@ public abstract class RecipeMenu extends MachineMenu {
         t.setInteger("Mode", b.mode);
         t.setInteger("Used", (int) Math.round(b.used));
         t.setInteger("Max", b.parallel());
-        for (int i = 0; i < 2; i++) {
-            fluid(t, "In" + i, b.fluidIn[i]);
-            fluid(t, "Out" + i, b.fluidOut[i]);
-        }
+        t.setInteger("ChargeCap", b.chargeCap());
+        t.setInteger("FluidCap", b.fluidCap());
+        for (int i = 0; i < b.fluidIn.length; i++) fluid(t, "In" + i, b.fluidIn[i]);
+        for (int i = 0; i < b.fluidOut.length; i++) fluid(t, "Out" + i, b.fluidOut[i]);
         TileRecipeMachine.Job j = b.job;
         if (j == null) return t;
         t.setInteger("At", j.count());
@@ -73,6 +73,13 @@ public abstract class RecipeMenu extends MachineMenu {
             o.setString("Name", j.out[i].stackSize + " " + j.out[i].getDisplayName());
             o.setInteger("Chance", j.chance[i]);
             o.setInteger("Now", (int) Math.min(10_000, j.chance[i] * (nth++ == 0 ? 1 : bonus)));
+            l.appendTag(o);
+        }
+        for (int i = 0; i < j.fluid.length && l.tagCount() < 16; i++) if (j.fluid[i] != null) {
+            NBTTagCompound o = new NBTTagCompound();
+            o.setString("Name", String.format("%,d mB %s", j.fluid[i].amount, j.fluid[i].getLocalizedName()));
+            o.setInteger("Chance", j.fluidChance[i]);
+            o.setInteger("Now", (int) Math.min(10_000, j.fluidChance[i] * (nth++ == 0 ? 1 : bonus)));
             l.appendTag(o);
         }
         t.setTag("Making", l);

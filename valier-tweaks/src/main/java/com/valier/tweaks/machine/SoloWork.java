@@ -22,7 +22,9 @@ abstract class SoloWork {
     private static final boolean[] ASKED = new boolean[OF.length];
 
     /** Null: it runs a recipe map, or the mod it is for isn't there. */
-    static SoloWork of(SoloKind k) {
+    static SoloWork of(MachineKind any) {
+        if (any instanceof GrandKind) return GrandWork.of((GrandKind) any);
+        SoloKind k = (SoloKind) any;
         int i = k.ordinal();
         if (!ASKED[i]) {
             ASKED[i] = true;
@@ -94,6 +96,14 @@ abstract class SoloWork {
 
     /** Its job is done, before what it made goes to the output slots: an entry set to null is left out. */
     void done(TileSoloMachine m, TileRecipeMachine.Job j) {}
+
+    /** It isn't whole any more, or its chunk goes: what it holds on to outside itself is let go. */
+    void stopped(TileSoloMachine m) {}
+
+    /** A line for its menu about what it is at; null: how much it does at once. */
+    String note(TileSoloMachine m) {
+        return null;
+    }
 
     /** NEI pages it is shown on. */
     String[] pages() {

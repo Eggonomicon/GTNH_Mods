@@ -12,12 +12,12 @@ public class SoloMenu extends RecipeMenu {
     private static final int[][] AT = places(237, 128);
 
     private final TileSoloMachine m;
-    public final SoloKind kind;
+    public final MachineKind kind;
 
     SoloMenu(EntityPlayer p, TileSoloMachine b, World w, int x, int y, int z) {
         super(p, b, w, x, y, z, AT);
         m = b;
-        kind = BlockSoloMachine.kind(w, x, y, z);
+        kind = w.getBlock(x, y, z) instanceof BlockGrandMachine ? BlockGrandMachine.kind(w, x, y, z) : BlockSoloMachine.kind(w, x, y, z);
     }
 
     public static int at(int slot, int xy) {
@@ -44,10 +44,15 @@ public class SoloMenu extends RecipeMenu {
 
     @Override
     void power(NBTTagCompound t) {
+        t.setLong("Volts", m.volts());
+        t.setInteger("Amps", m.amps());
         t.setDouble("EU", m.eu);
         t.setDouble("Cap", m.euCap());
         t.setInteger("Tier", m.tier());
         t.setBoolean("OnMagic", m.onMagic);
+        SoloWork w = SoloWork.of(kind);
+        String note = w == null || m.length <= 0 ? null : w.note(m);
+        if (note != null) t.setString("Note", note);
         if (m.essentia.isEmpty()) return;
         NBTTagCompound e = new NBTTagCompound();
         for (java.util.Map.Entry<String, Integer> a : m.essentia.entrySet()) e.setInteger(a.getKey(), a.getValue());

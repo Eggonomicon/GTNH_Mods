@@ -7,6 +7,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.EnumChatFormatting;
@@ -77,7 +78,18 @@ public class TileSoloMachine extends TileRecipeMachine
         length = 1;
     }
 
-    public SoloKind kind() {
+    /** 2.22.0: for the multiblocks that work as these do ({@link TileGrandMachine}). */
+    TileSoloMachine(int tanksIn, int tanksOut) {
+        super(SLOTS, TAGS, tanksIn, tanksOut);
+    }
+
+    /** The machine on EU that a block is, or belongs to; null for anything else. */
+    public static TileSoloMachine of(TileEntity te) {
+        TileMachine m = te instanceof TileMachineIO ? ((TileMachineIO) te).machine() : null;
+        return m instanceof TileSoloMachine ? (TileSoloMachine) m : null;
+    }
+
+    public MachineKind kind() {
         if (worldObj != null) {
             Block b = getBlockType();
             SoloKind k = b instanceof BlockSoloMachine ? SoloKind.at(((BlockSoloMachine) b).page, getBlockMetadata()) : null;
@@ -102,17 +114,17 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     public String title() {
-        return kind().title;
+        return kind().title();
     }
 
     @Override
     boolean mixes() {
-        return kind().most > 0;
+        return kind().most() > 0;
     }
 
     @Override
     int most() {
-        return kind().most > 0 ? kind().most : IN;
+        return kind().most() > 0 ? kind().most() : IN;
     }
 
     @Override
@@ -122,7 +134,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     int modes() {
-        return kind().modes.length;
+        return kind().modes().length;
     }
 
     @Override
@@ -166,16 +178,29 @@ public class TileSoloMachine extends TileRecipeMachine
         return volts() * (double) STORE * (kind() == SoloKind.CHARGER ? 4 : 1);
     }
 
+    /** How long a recipe takes and the EU a tick it uses, beside GregTech's machines; the most amps it works with. */
+    double time() {
+        return TIME;
+    }
+
+    double power() {
+        return POWER;
+    }
+
+    int amps() {
+        return AMPS;
+    }
+
     @Override
     int atOnce(int eut, int amps, int p) {
-        double each = Math.max(1, eut) * POWER, may = AMPS * volts();
+        double each = Math.max(1, eut) * power(), may = amps() * (double) volts();
         return Math.min(p, Math.max(1, (int) (may / each)));
     }
 
     @Override
     void plan(Job j, int eut, int amps, int duration) {
         eut = Math.max(1, eut);
-        double power = eut * POWER * j.count(), may = AMPS * volts(), time = Math.max(1, duration * TIME);
+        double power = eut * power() * j.count(), may = amps() * (double) volts(), time = Math.max(1, duration * time());
         // As GregTech overclocks: four times the EU for half the time, and nothing counts as less than LV
         for (long v = Math.max(eut, ItemVoltageCore.volts(1)) * 4; v <= volts() && power * 4 <= may && time >= 2; v *= 4) {
             power *= 4;
@@ -294,7 +319,7 @@ public class TileSoloMachine extends TileRecipeMachine
     long ampsWanted(long volts) {
         double need = needs(charge < Math.max(1, drain(overclock)) ? Math.min(1, overclock) : overclock, charge >= Math.max(1, drain(overclock)) && overclock > 0);
         if (kind() == SoloKind.CHARGER) return SoloAid.Charger.AMPS_IN * MULT[overclock];
-        return Math.min(32, 1 + (long) Math.ceil(need / volts));
+        return Math.min(32 * amps() / AMPS, 1 + (long) Math.ceil(need / volts));
     }
 
     @Override
@@ -370,7 +395,9 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     FluidTankInfo[] tanks() {
-        return new FluidTankInfo[] { tank(fluidIn[0]), tank(fluidIn[1]), tank(fluidOut[0]), tank(fluidOut[1]) };
+        FluidTankInfo[] t = new FluidTankInfo[fluidIn.length + fluidOut.length];
+        for (int i = 0; i < t.length; i++) t[i] = tank(i < fluidIn.length ? fluidIn[i] : fluidOut[i - fluidIn.length]);
+        return t;
     }
 
     @Override
@@ -460,7 +487,7 @@ public class TileSoloMachine extends TileRecipeMachine
     @Override
     public void readFromNBT(NBTTagCompound t) {
         super.readFromNBT(t);
-        length = 1;
+        if (shape() == ONE) length = 1;
         eu = Math.max(0, t.getDouble("EU"));
         essentia.clear();
         NBTTagCompound e = t.getCompoundTag("Essentia");

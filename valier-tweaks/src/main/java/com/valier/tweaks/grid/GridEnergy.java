@@ -197,6 +197,11 @@ public final class GridEnergy {
             return c.connect(side) > 0 && c.isConnectedAtSide(side);
         }
 
+        /** The Valier machine a block is or belongs to, when that block takes EU. */
+        private static com.valier.tweaks.machine.TileSoloMachine valier(TileEntity te, ForgeDirection side) {
+            return ((gregtech.api.interfaces.tileentity.IEnergyConnected) te).inputEnergyFrom(side) ? com.valier.tweaks.machine.TileSoloMachine.of(te) : null;
+        }
+
         static long demand(TileEntity te, ForgeDirection side, long cap, long maxVolts, long amps) {
             gregtech.api.metatileentity.implementations.MTECable c = cable(te);
             if (c != null) return c.isConnectedAtSide(side) ? cap : 0; // a cable says only by taking; unconnected, it takes nothing
@@ -209,7 +214,10 @@ public final class GridEnergy {
                 long a = Math.min(amps, Math.max(0, m.getInputAmperage()));
                 return Math.min(cap, Math.min(room + v, a * v));
             }
-            if (te instanceof com.valier.tweaks.machine.TileSoloMachine) return (long) Math.min(cap, ((com.valier.tweaks.machine.TileSoloMachine) te).room());
+            if (te instanceof com.valier.tweaks.machine.TileMachineIO) { // 2.22.0: any block of a multiblock
+                com.valier.tweaks.machine.TileSoloMachine m = valier(te, side);
+                return m == null ? 0 : (long) Math.min(cap, m.room());
+            }
             return cap; // a cable: it says only by taking
         }
 
@@ -225,7 +233,7 @@ public final class GridEnergy {
                 gregtech.api.interfaces.tileentity.IBasicEnergyContainer m = (gregtech.api.interfaces.tileentity.IBasicEnergyContainer) te;
                 v = Math.min(m.getInputVoltage(), maxVolts); // never over what it takes: nothing explodes
                 amps = Math.min(amps, Math.max(0, m.getInputAmperage()));
-            } else if (te instanceof com.valier.tweaks.machine.TileSoloMachine) v = Math.min(((com.valier.tweaks.machine.TileSoloMachine) te).volts(), maxVolts);
+            } else if (te instanceof com.valier.tweaks.machine.TileMachineIO) v = Math.min(valier(te, side).volts(), maxVolts);
             else v = fixedVolts > 0 ? Math.min(fixedVolts, maxVolts) : maxVolts;
             if (v <= 0) return 0;
             long a = Math.min(amps, budget / v);

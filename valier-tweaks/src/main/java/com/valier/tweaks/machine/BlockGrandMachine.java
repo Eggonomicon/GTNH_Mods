@@ -1,0 +1,96 @@
+package com.valier.tweaks.machine;
+
+import java.util.List;
+
+import net.minecraft.block.Block;
+import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.IIcon;
+import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
+
+import com.valier.tweaks.ModBlocks;
+import com.valier.tweaks.ValierTweaks;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
+/** 2.22.0: the large machines' controllers, sixteen of {@link GrandKind} to a block. */
+public class BlockGrandMachine extends BlockArcaneBoiler {
+
+    public final int page;
+
+    public BlockGrandMachine(int page) {
+        super(name(page));
+        this.page = page;
+    }
+
+    public static String name(int page) {
+        return "grand_machine" + (page == 0 ? "" : "_" + (page + 1));
+    }
+
+    public static GrandKind kind(IBlockAccess w, int x, int y, int z) {
+        Block b = w.getBlock(x, y, z);
+        GrandKind k = b instanceof BlockGrandMachine ? GrandKind.at(((BlockGrandMachine) b).page, w.getBlockMetadata(x, y, z)) : null;
+        return k == null ? GrandKind.SIFTER : k;
+    }
+
+    public static ItemStack item(GrandKind k, int n) {
+        return new ItemStack(ModBlocks.grandMachines[k.ordinal() / GrandKind.PAGE], n, k.ordinal() % GrandKind.PAGE);
+    }
+
+    @Override
+    public TileEntity createNewTileEntity(World w, int meta) {
+        return new TileGrandMachine();
+    }
+
+    @Override
+    public int getRenderType() {
+        return BlockGrandPart.renderId;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void registerBlockIcons(IIconRegister r) {
+        blockIcon = r.registerIcon(ValierTweaks.MODID + ":solo/hull");
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIcon(int s, int meta) {
+        return blockIcon;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIcon(IBlockAccess w, int x, int y, int z, int s) {
+        return blockIcon;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public boolean shouldSideBeRendered(IBlockAccess w, int x, int y, int z, int s) {
+        return true;
+    }
+
+    /** The same at work or not, so starting and stopping lights nothing anew. */
+    @Override
+    public int getLightValue(IBlockAccess w, int x, int y, int z) {
+        TileMachine b = at(w, x, y, z);
+        return b != null && b.length > 0 ? 12 : 6;
+    }
+
+    @Override
+    public int damageDropped(int meta) {
+        return meta;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void getSubBlocks(Item item, CreativeTabs tab, List list) {
+        for (int i = 0; i < GrandKind.PAGE; i++) if (GrandKind.at(page, i) != null) list.add(new ItemStack(item, 1, i));
+    }
+}

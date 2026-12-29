@@ -48,6 +48,7 @@ abstract class GuiMachine extends ValierScreen {
         this.tag = tag;
         this.tagTip = tagTip;
         this.shape = shape;
+        size = Math.max(shape.min(), Math.min(shape.max(), size));
         this.own = own;
         this.filterX = filterX;
         this.filterY = filterY;
@@ -75,6 +76,11 @@ abstract class GuiMachine extends ValierScreen {
     abstract String promise(int length);
 
     abstract List<String> filterTip(ItemStack f);
+
+    /** What else may go where a kind of block does. */
+    String also(int kind) {
+        return "";
+    }
 
     abstract List<String> pageTip();
 
@@ -104,6 +110,16 @@ abstract class GuiMachine extends ValierScreen {
     ItemStack filter(int n) {
         NBTTagCompound t = c.s;
         return t.hasKey("Filter" + n) ? ItemStack.loadItemStackFromNBT(t.getCompoundTag("Filter" + n)) : null;
+    }
+
+    /** It comes in one size. */
+    private boolean fixed() {
+        return shape.min() == shape.max();
+    }
+
+    /** Where the first of the blocks it needs is listed. */
+    private int listY() {
+        return fixed() ? 26 : 46;
     }
 
     /** The overclock buttons, from x. */
@@ -155,11 +171,11 @@ abstract class GuiMachine extends ValierScreen {
             w.tip = () -> filterTip(filter(k));
         }
         // Before it is finished
-        Widget less = add(120, 24, 14, 14, b -> size = Math.max(Shape.MIN, size - 1));
-        Widget more = add(162, 24, 14, 14, b -> size = Math.min(Shape.MAX, size + 1));
+        Widget less = add(120, 24, 14, 14, b -> size = Math.max(shape.min(), size - 1));
+        Widget more = add(162, 24, 14, 14, b -> size = Math.min(shape.max(), size + 1));
         less.text = () -> "-";
         more.text = () -> "+";
-        less.visible = more.visible = () -> !formed();
+        less.visible = more.visible = () -> !formed() && !fixed();
         Widget build = add(xSize - 92, 122, 84, 16, b -> send(MachineMenu.BUILD, size, 0));
         build.visible = () -> !formed();
         build.text = () -> "Build it";
@@ -192,16 +208,20 @@ abstract class GuiMachine extends ValierScreen {
     // ---- drawing ----------------------------------------------------------------------------------------------------
 
     void gauge(int x, double full, Fluid f, int colour) {
-        int x0 = guiLeft + x, y0 = guiTop + GAUGE_Y, y1 = y0 + GAUGE_H;
-        drawRect(x0 - 1, y0 - 1, x0 + 15, y1 + 1, 0xFF373737);
-        drawRect(x0, y0, x0 + 15, y1 + 1, 0xFFFFFFFF);
-        drawRect(x0, y0, x0 + 14, y1, 0xFF1E1A26);
-        int h = (int) Math.round(GAUGE_H * Math.max(0, Math.min(1, full)));
+        gauge(x, GAUGE_Y, 14, GAUGE_H, full, f, colour);
+    }
+
+    void gauge(int x, int y, int wide, int high, double full, Fluid f, int colour) {
+        int x0 = guiLeft + x, y0 = guiTop + y, y1 = y0 + high;
+        drawRect(x0 - 1, y0 - 1, x0 + wide + 1, y1 + 1, 0xFF373737);
+        drawRect(x0, y0, x0 + wide + 1, y1 + 1, 0xFFFFFFFF);
+        drawRect(x0, y0, x0 + wide, y1, 0xFF1E1A26);
+        int h = (int) Math.round(high * Math.max(0, Math.min(1, full)));
         if (h > 0) {
-            if (f != null && f.getStillIcon() != null) TankArt.fluid(new FluidStack(f, 1000), x0, y1 - h, x0 + 14, y1, 16, false, zLevel);
-            else drawGradientRect(x0, y1 - h, x0 + 14, y1, colour, 0xFF000000 | (colour & 0xFEFEFE) >> 1);
+            if (f != null && f.getStillIcon() != null) TankArt.fluid(new FluidStack(f, 1000), x0, y1 - h, x0 + wide, y1, 16, false, zLevel);
+            else drawGradientRect(x0, y1 - h, x0 + wide, y1, colour, 0xFF000000 | (colour & 0xFEFEFE) >> 1);
         }
-        for (int q = 1; q < 4; q++) drawRect(x0, y1 - GAUGE_H * q / 4, x0 + 4, y1 - GAUGE_H * q / 4 + 1, 0x90FFFFFF);
+        if (high >= 40) for (int q = 1; q < 4; q++) drawRect(x0, y1 - high * q / 4, x0 + Math.min(4, wide / 2), y1 - high * q / 4 + 1, 0x90FFFFFF);
         GL11.glColor4f(1, 1, 1, 1);
     }
 
@@ -234,7 +254,7 @@ abstract class GuiMachine extends ValierScreen {
         if (formed() && tagPage) for (GuiTextField f : fields) f.drawTextBox();
         if (!formed()) {
             int[] miss = c.s.getIntArray("Missing" + size), all = needs();
-            for (int k = 0, row = 0; k < miss.length; k++) if (all[k] > 0) item(new ItemStack(ModBlocks.machinePart, 1, k), guiLeft + 10, guiTop + 46 + 18 * row++);
+            for (int k = 0, row = 0; k < miss.length; k++) if (all[k] > 0) item(shape.item(k), guiLeft + 10, guiTop + listY() + 18 * row++);
         }
     }
 
@@ -243,11 +263,13 @@ abstract class GuiMachine extends ValierScreen {
         fontRendererObj.drawString(title, 8, 7, TEXT);
         fontRendererObj.drawString("Inventory", (xSize - 160) / 2, 143, TEXT);
         if (!formed()) {
-            fontRendererObj.drawString("Length to build", 10, 28, 0x303030);
-            fontRendererObj.drawString(String.valueOf(size), 145, 28, TEXT);
+            if (!fixed()) {
+                fontRendererObj.drawString("Length to build", 10, 28, 0x303030);
+                fontRendererObj.drawString(String.valueOf(size), 145, 28, TEXT);
+            }
             int[] miss = c.s.getIntArray("Missing" + size), all = needs();
             for (int k = 0, row = 0; k < miss.length; k++) if (all[k] > 0)
-                fontRendererObj.drawString(miss[k] == 0 ? all[k] + ", all there" : miss[k] + " of " + all[k] + " missing", 32, 50 + 18 * row++,
+                fontRendererObj.drawString((miss[k] == 0 ? all[k] + ", all there" : miss[k] + " of " + all[k] + " missing") + also(k), 32, listY() + 4 + 18 * row++,
                     miss[k] == 0 ? 0x1E7A1E : 0x9A1A1A);
             fontRendererObj.drawString(promise(size), 10, 127, 0x505050);
         } else if (tagPage) {
