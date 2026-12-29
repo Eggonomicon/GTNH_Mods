@@ -313,6 +313,7 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
         double x = b.xCoord + .2 + .6 * r.nextDouble(), z = b.zCoord + .2 + .6 * r.nextDouble();
         String what;
         if ((b.shownLevel & 8) != 0) what = "witchMagic";
+        else if (!(b.kind() instanceof SoloKind)) return; // the large ones' models move by themselves
         else switch ((SoloKind) b.kind()) {
             case FURNACE:
             case HEATER:
