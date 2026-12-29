@@ -225,8 +225,9 @@ public final class QuestSelfTest {
                 return com.valier.tweaks.machine.ItemVoltageCore.MAX;
             case "arcane_machine":
             case "arcane_machine_2":
-                return com.valier.tweaks.machine.SoloKind.PAGE - 1;
             case "arcane_machine_3":
+                return com.valier.tweaks.machine.SoloKind.PAGE - 1;
+            case "arcane_machine_4":
                 return (com.valier.tweaks.machine.SoloKind.ALL.length - 1) % com.valier.tweaks.machine.SoloKind.PAGE;
             case "steam_machine":
                 return com.valier.tweaks.machine.SteamKind.ALL.length - 1;

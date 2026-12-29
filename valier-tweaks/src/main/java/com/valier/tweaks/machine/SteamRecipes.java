@@ -51,10 +51,12 @@ final class SteamRecipes {
     }
 
     static boolean takes(TileRecipeMachine m, ItemStack s) {
-        return m instanceof TileSoloMachine ? SoloRecipes.takes(((TileSoloMachine) m).kind(), m.mode, s) : takes(((TileSteamMachine) m).kind(), m.mode, s);
+        return m instanceof TileSoloMachine ? SoloRecipes.takes(((TileSoloMachine) m).kind(), m.filter, m.mode, s) : takes(((TileSteamMachine) m).kind(), m.mode, s);
     }
 
     static boolean takes(TileRecipeMachine m, Fluid f) {
+        SoloWork w = m instanceof TileSoloMachine ? SoloWork.of(((TileSoloMachine) m).kind()) : null;
+        if (w != null) return f != null && m.wet() && w.takes(f);
         RecipeMap<?> map = map(m);
         return map != null && f != null && m.wet() && map.containsInput(f);
     }
@@ -93,14 +95,14 @@ final class SteamRecipes {
     }
 
     /** What is in the machine, as GregTech wants it: no empty entries, the circuit last. */
-    private static ItemStack[] items(TileRecipeMachine m) {
+    static ItemStack[] items(TileRecipeMachine m) {
         List<ItemStack> l = new ArrayList<>(TileRecipeMachine.IN + 1);
         for (int i = 0; i < TileRecipeMachine.IN; i++) if (m.slots[i] != null) l.add(m.slots[i]);
         if (m.circuit > 0) l.add(circuit(m.circuit));
         return l.toArray(new ItemStack[0]);
     }
 
-    private static FluidStack[] fluids(TileRecipeMachine m) {
+    static FluidStack[] fluids(TileRecipeMachine m) {
         List<FluidStack> l = new ArrayList<>(2);
         for (FluidStack f : m.fluidIn) if (f != null && f.amount > 0) l.add(f);
         return l.toArray(new FluidStack[0]);
@@ -112,6 +114,8 @@ final class SteamRecipes {
      */
     static TileRecipeMachine.Job start(TileRecipeMachine m) {
         m.why = 0;
+        SoloWork w = m instanceof TileSoloMachine ? SoloWork.of(((TileSoloMachine) m).kind()) : null;
+        if (w != null) return w.start((TileSoloMachine) m);
         RecipeMap<?> map = map(m);
         ItemStack[] in = items(m);
         FluidStack[] fl = fluids(m);
@@ -138,7 +142,12 @@ final class SteamRecipes {
     private static TileRecipeMachine.Job start(TileRecipeMachine m, RecipeMap<?> map, ItemStack[] in, FluidStack[] fl) {
         TileSoloMachine solo = m instanceof TileSoloMachine ? (TileSoloMachine) m : null;
         GTRecipe r = solo != null && SoloRecipes.crafts(solo.kind(), m.mode) ? SoloRecipes.craft(m.mode, in[0]) : find(map, in, fl, m.volts(), alone(m) ? null : m.last);
-        if (r == null) return null;
+        return r == null ? null : run(m, r, map.getAmperage(), in, fl);
+    }
+
+    /** Starts a recipe that was found, as many at once as it can. */
+    static TileRecipeMachine.Job run(TileRecipeMachine m, GTRecipe r, int amps, ItemStack[] in, FluidStack[] fl) {
+        TileSoloMachine solo = m instanceof TileSoloMachine ? (TileSoloMachine) m : null;
         int clean = 10_000;
         if (solo != null) {
             if ((m.why = SoloRecipes.refuses(solo, r)) != 0) return null;
@@ -146,7 +155,7 @@ final class SteamRecipes {
         }
         int p = (int) Math.min(m.parallel(), r.maxParallelCalculatedByInputs(m.parallel(), fl, in));
         if (p <= 0) return null;
-        p = m.atOnce(r.mEUt, map.getAmperage(), p);
+        p = m.atOnce(r.mEUt, amps, p);
         while (p > 0 && !m.fits(r.mOutputs, r.mFluidOutputs, p)) p--;
         if (p == 0) {
             m.why = TileRecipeMachine.FULL;
@@ -161,7 +170,7 @@ final class SteamRecipes {
         j.fluidChance = new int[j.fluid.length];
         for (int i = 0; i < j.fluid.length; i++) j.fluidChance[i] = r.getFluidOutputChance(i);
         j.parallel = p;
-        m.plan(j, r.mEUt, map.getAmperage(), r.mDuration);
+        m.plan(j, r.mEUt, amps, r.mDuration);
         r.consumeInput(p, fl, in);
         for (int i = 0; i < TileRecipeMachine.IN; i++) if (m.slots[i] != null && m.slots[i].stackSize <= 0) m.slots[i] = null;
         for (int i = 0; i < m.fluidIn.length; i++) if (m.fluidIn[i] != null && m.fluidIn[i].amount <= 0) m.fluidIn[i] = null;

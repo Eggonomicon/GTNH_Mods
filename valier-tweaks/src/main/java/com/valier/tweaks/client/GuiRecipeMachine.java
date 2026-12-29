@@ -21,7 +21,7 @@ import com.valier.tweaks.machine.TileRecipeMachine;
  */
 abstract class GuiRecipeMachine extends GuiMachine {
 
-    private static final int[] FLUID_X = { 46, 61, 222, 237 };
+    static final int[] FLUID_X = { 46, 61, 222, 237 };
     private static final String[] FLUID = { "In0", "In1", "Out0", "Out1" };
 
     private final String[] modes;
@@ -93,6 +93,11 @@ abstract class GuiRecipeMachine extends GuiMachine {
             : lines(EnumChatFormatting.WHITE + f.getDisplayName(), EnumChatFormatting.GRAY + "Right-click to clear.");
     }
 
+    /** What its row of set items is called. */
+    String filterName() {
+        return "Take only";
+    }
+
     static String times(double d) {
         return d == (int) d ? String.valueOf((int) d) : String.valueOf(d);
     }
@@ -126,7 +131,7 @@ abstract class GuiRecipeMachine extends GuiMachine {
         fontRendererObj.drawString("Magic", 219, 78, 0x7A2AA0);
         fontRendererObj.drawString(s, 80, 77, statusColour(st));
         fontRendererObj.drawString("Overclock", 8, 89, TEXT);
-        fontRendererObj.drawString("Take only", 8, 111, TEXT);
+        fontRendererObj.drawString(filterName(), 8, 111, TEXT);
         if (i("Overclock") > i("Level") && st == TileRecipeMachine.RUNNING)
             fontRendererObj.drawString("No magic left: running at x" + TileRecipeMachine.MULT[i("Level")], 8, 130, 0x9A1A1A);
         else if (st == TileRecipeMachine.RUNNING)

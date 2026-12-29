@@ -26,7 +26,20 @@ public class SoloMenu extends RecipeMenu {
 
     @Override
     boolean takes(int mode, ItemStack st) {
-        return SoloRecipes.takes(kind, mode, st);
+        return SoloRecipes.takes(kind, m != null ? m.filter : make(), mode, st);
+    }
+
+    /** On the player's side: what it was told to make. */
+    private ItemStack[] make() {
+        ItemStack[] a = new ItemStack[TileRecipeMachine.FILTERS];
+        for (int i = 0; i < a.length; i++) if (s.hasKey("Filter" + i)) a[i] = ItemStack.loadItemStackFromNBT(s.getCompoundTag("Filter" + i));
+        return a;
+    }
+
+    @Override
+    boolean filters(ItemStack st) {
+        SoloWork w = kind.makes() ? SoloWork.of(kind) : null;
+        return kind.makes() ? w != null && w.makes(st) : super.filters(st);
     }
 
     @Override
@@ -35,6 +48,10 @@ public class SoloMenu extends RecipeMenu {
         t.setDouble("Cap", m.euCap());
         t.setInteger("Tier", m.tier());
         t.setBoolean("OnMagic", m.onMagic);
+        if (m.essentia.isEmpty()) return;
+        NBTTagCompound e = new NBTTagCompound();
+        for (java.util.Map.Entry<String, Integer> a : m.essentia.entrySet()) e.setInteger(a.getKey(), a.getValue());
+        t.setTag("Essentia", e);
     }
 
     @Override

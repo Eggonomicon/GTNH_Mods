@@ -41,7 +41,7 @@ public class TileSoloMachine extends TileRecipeMachine
     implements gregtech.api.interfaces.tileentity.IEnergyConnected, gregtech.api.interfaces.ICleanroomReceiver {
 
     public static final int CORE = IN + OUT + MAGIC, SLOTS = CORE + 1, TAG_MAGIC = 4, TAGS = 5;
-    public static final int NO_CLEANROOM = 6, NO_LOW_GRAVITY = 7, TOO_HIGH = 8, TOO_MANY = 9;
+    public static final int NO_CLEANROOM = 6, NO_LOW_GRAVITY = 7, TOO_HIGH = 8, TOO_MANY = 9, PICK = 10, NO_ESSENTIA = 11, NO_RESEARCH = 12, BETTER_CORE = 13, NO_MAGIC = 14;
     /** Length of a recipe, and its EU a tick, beside GregTech's machines. */
     public static final double TIME = 0.8, POWER = 0.8;
     public static final double STOKED_EU = 2.5;
@@ -69,6 +69,8 @@ public class TileSoloMachine extends TileRecipeMachine
     /** The GregTech cleanroom it stands in. */
     Object cleanroom;
     private SoloKind kind;
+    /** Essentia it made that is still in it (the Transposer), by aspect. */
+    final java.util.Map<String, Integer> essentia = new java.util.LinkedHashMap<>();
 
     public TileSoloMachine() {
         super(SLOTS, TAGS);
@@ -125,7 +127,27 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     boolean valid(int slot, ItemStack s) {
-        return slot != CORE && super.valid(slot, s); // pipes leave its core alone
+        if (slot == CORE || !super.valid(slot, s)) return false; // pipes leave its core alone
+        if (kind() != SoloKind.APIARY || slot >= IN || slots[slot] != null || s.getMaxStackSize() == 1) return true;
+        int free = 0; // drones leave room for a queen
+        for (int i = 0; i < IN; i++) if (slots[i] == null) free++;
+        return free > 2;
+    }
+
+    /** An infusion may have more parts than it has slots: it takes those straight from the barrels. */
+    @Override
+    boolean pulls() {
+        return kind() != SoloKind.INFUSER;
+    }
+
+    @Override
+    boolean passes(ItemStack s) {
+        return kind().makes() || super.passes(s); // those hold what to make there
+    }
+
+    @Override
+    int most(ItemStack s) {
+        return kind().makes() && s.getMaxStackSize() == 1 ? Math.max(kind() == SoloKind.INFUSER ? 6 : 3, most()) : most();
     }
 
     // ---- power --------------------------------------------------------------------------------------------------------
@@ -141,7 +163,7 @@ public class TileSoloMachine extends TileRecipeMachine
     }
 
     double euCap() {
-        return volts() * (double) STORE;
+        return volts() * (double) STORE * (kind() == SoloKind.CHARGER ? 4 : 1);
     }
 
     @Override
@@ -153,7 +175,7 @@ public class TileSoloMachine extends TileRecipeMachine
     @Override
     void plan(Job j, int eut, int amps, int duration) {
         eut = Math.max(1, eut);
-        double power = eut * POWER * j.parallel, may = AMPS * volts(), time = Math.max(1, duration * TIME);
+        double power = eut * POWER * j.count(), may = AMPS * volts(), time = Math.max(1, duration * TIME);
         // As GregTech overclocks: four times the EU for half the time, and nothing counts as less than LV
         for (long v = Math.max(eut, ItemVoltageCore.volts(1)) * 4; v <= volts() && power * 4 <= may && time >= 2; v *= 4) {
             power *= 4;
@@ -176,7 +198,16 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     boolean pay(int lvl, boolean magic) {
-        double need = needs(lvl, magic), drain = magic ? drain(lvl) : 0;
+        return pay(needs(lvl, magic), magic ? drain(lvl) : 0);
+    }
+
+    /** Its overclock has the magic for it. */
+    boolean stoked() {
+        return overclock > 0 && charge >= Math.max(1, drain(overclock));
+    }
+
+    /** Pays that much EU, or its worth in charge without any; and the charge an overclock takes. */
+    boolean pay(double need, double drain) {
         if (eu >= need) {
             eu -= need;
             onMagic = false;
@@ -192,13 +223,77 @@ public class TileSoloMachine extends TileRecipeMachine
     @Override
     void work() {
         if (tooHigh > 0) tooHigh--;
-        super.work();
+        SoloWork w = SoloWork.of(kind());
+        if (w != null && w.ticks()) {
+            if (clock % 5 == 0) {
+                level = 0;
+                used = 0;
+                giveOut();
+            }
+            if (!allowed()) status = STOPPED;
+            else w.tick(this);
+        } else super.work();
         if (status == NO_POWER && tooHigh > 0) status = TOO_HIGH;
+    }
+
+    /** Between the ticks its work is done on. */
+    void keep() {
+        if (status == STOPPED) status = IDLE;
+    }
+
+    @Override
+    void done(Job j) {
+        SoloWork w = SoloWork.of(kind());
+        if (w != null) w.done(this, j);
+    }
+
+    @Override
+    void giveOut() {
+        super.giveOut();
+        if (!essentia.isEmpty() && SoloWork.of(SoloKind.TRANSPOSER) != null) SoloThaum.Transposer.push(this);
+    }
+
+    int essentiaHeld() {
+        int n = 0;
+        for (int k : essentia.values()) n += k;
+        return n;
+    }
+
+    /** The two that work with essentia don't burn it as magical fuel. */
+    @Override
+    boolean burnsEssentia() {
+        return kind() != SoloKind.TRANSPOSER && kind() != SoloKind.INFUSER;
+    }
+
+    @Override
+    String givesEssentia() {
+        return essentia.isEmpty() ? null
+            : essentia.keySet()
+                .iterator()
+                .next();
+    }
+
+    /** How much of {@link #givesEssentia}. */
+    int essentiaFirst() {
+        String a = givesEssentia();
+        return a == null ? 0 : essentia.get(a);
+    }
+
+    @Override
+    int takeEssentia(String tag, int n) {
+        Integer has = essentia.get(tag);
+        if (has == null || n <= 0) return 0;
+        n = Math.min(n, has);
+        if (n == has) essentia.remove(tag);
+        else essentia.put(tag, has - n);
+        changed = true;
+        return n;
     }
 
     /** Amps it asks for at a voltage: what it uses, and one more to fill up. */
     long ampsWanted(long volts) {
         double need = needs(charge < Math.max(1, drain(overclock)) ? Math.min(1, overclock) : overclock, charge >= Math.max(1, drain(overclock)) && overclock > 0);
+        if (kind() == SoloKind.CHARGER) return SoloAid.Charger.AMPS_IN * MULT[overclock];
         return Math.min(32, 1 + (long) Math.ceil(need / volts));
     }
 
@@ -356,6 +451,10 @@ public class TileSoloMachine extends TileRecipeMachine
     public void writeToNBT(NBTTagCompound t) {
         super.writeToNBT(t);
         t.setDouble("EU", eu);
+        if (essentia.isEmpty()) return;
+        NBTTagCompound e = new NBTTagCompound();
+        for (java.util.Map.Entry<String, Integer> a : essentia.entrySet()) e.setInteger(a.getKey(), a.getValue());
+        t.setTag("Essentia", e);
     }
 
     @Override
@@ -363,5 +462,8 @@ public class TileSoloMachine extends TileRecipeMachine
         super.readFromNBT(t);
         length = 1;
         eu = Math.max(0, t.getDouble("EU"));
+        essentia.clear();
+        NBTTagCompound e = t.getCompoundTag("Essentia");
+        for (Object k : e.func_150296_c()) if (e.getInteger((String) k) > 0) essentia.put((String) k, e.getInteger((String) k));
     }
 }

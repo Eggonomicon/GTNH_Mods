@@ -106,6 +106,10 @@ public final class MachineShots {
         w.markBlockForUpdate(x, y, z);
     }
 
+    private static net.minecraft.item.Item found(String thaumcraft) {
+        return cpw.mods.fml.common.registry.GameRegistry.findItem("Thaumcraft", thaumcraft);
+    }
+
     /** At work on made-up things, on EU or with magic at an overclock level, again and again. */
     public static void keepSolo(World w, int x, int y, int z, int tier, int overclock) {
         TileEntity te = w.getTileEntity(x, y, z);
@@ -124,6 +128,21 @@ public final class MachineShots {
         b.setTag(TileSoloMachine.TAG_IN, "iron, redstone");
         b.setTag(TileSoloMachine.TAG_OUT, "compasses");
         b.setTag(TileSoloMachine.TAG_MAGIC, "ember shards");
+        if (b.kind().makes()) {
+            net.minecraft.item.Item[] of = b.kind() == SoloKind.INFUSER ? new net.minecraft.item.Item[] { found("BootsTraveller"), found("FocusPortableHole") }
+                : new net.minecraft.item.Item[] { net.minecraft.init.Items.compass, net.minecraft.init.Items.clock, net.minecraft.init.Items.bucket };
+            for (int i = 0; i < of.length; i++) b.filter[i] = of[i] == null ? null : new net.minecraft.item.ItemStack(of[i]);
+        }
+        if (b.kind() == SoloKind.INFUSER) {
+            b.setTag(TileSoloMachine.TAG_IN, "leather, phials, feathers");
+            b.setTag(TileSoloMachine.TAG_OUT, "infused");
+            b.setTag(TileSoloMachine.TAG_FLUID_IN, "volatus, iter, praecantatio");
+        }
+        if (b.kind() == SoloKind.TRANSPOSER) {
+            b.essentia.put("metallum", 900);
+            b.essentia.put("ignis", 460);
+            b.setTag(TileSoloMachine.TAG_FLUID_OUT, "metallum, ignis, vacuos");
+        }
         TileSoloMachine.Job j = new TileSoloMachine.Job();
         j.out = new net.minecraft.item.ItemStack[] { new net.minecraft.item.ItemStack(net.minecraft.init.Items.compass, 1),
             new net.minecraft.item.ItemStack(net.minecraft.init.Items.gold_nugget, 1) };

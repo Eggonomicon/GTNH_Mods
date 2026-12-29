@@ -160,12 +160,14 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
 
     @Override
     public boolean canInputFrom(ForgeDirection face) {
-        return machine() != null;
+        TileMachine m = machine();
+        return m != null && m.burnsEssentia();
     }
 
     @Override
     public boolean canOutputTo(ForgeDirection face) {
-        return false;
+        TileMachine m = machine();
+        return m != null && !m.burnsEssentia();
     }
 
     @Override
@@ -182,31 +184,35 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
     @Override
     public int getSuctionAmount(ForgeDirection face) {
         TileMachine m = machine();
-        return m != null && m.wantsCharge(50) ? 64 : 0;
+        return m != null && m.burnsEssentia() && m.wantsCharge(50) ? 64 : 0;
     }
 
     @Override
     @Optional.Method(modid = "Thaumcraft")
     public int takeEssentia(thaumcraft.api.aspects.Aspect aspect, int amount, ForgeDirection face) {
-        return 0;
+        TileMachine m = machine();
+        return m == null || aspect == null ? 0 : m.takeEssentia(aspect.getTag(), amount);
     }
 
     @Override
     @Optional.Method(modid = "Thaumcraft")
     public int addEssentia(thaumcraft.api.aspects.Aspect aspect, int amount, ForgeDirection face) {
         TileMachine m = machine();
-        return m == null || aspect == null ? 0 : m.addEssentia(aspect.getTag(), amount);
+        return m == null || aspect == null || !m.burnsEssentia() ? 0 : m.addEssentia(aspect.getTag(), amount);
     }
 
     @Override
     @Optional.Method(modid = "Thaumcraft")
     public thaumcraft.api.aspects.Aspect getEssentiaType(ForgeDirection face) {
-        return null;
+        TileMachine m = machine();
+        String a = m == null ? null : m.givesEssentia();
+        return a == null ? null : thaumcraft.api.aspects.Aspect.getAspect(a);
     }
 
     @Override
     public int getEssentiaAmount(ForgeDirection face) {
-        return 0;
+        TileMachine m = machine();
+        return m instanceof TileSoloMachine ? ((TileSoloMachine) m).essentiaFirst() : 0;
     }
 
     @Override

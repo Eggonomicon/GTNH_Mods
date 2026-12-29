@@ -47,15 +47,15 @@ public enum SoloKind {
     // 2.21.0: the rest of the catalogue. Those with work of their own say so in SoloWork
     ROLLER("rolling_machine", "Rolling Machine", 0xC075FF, 1, false),
     PLATER("plating_machine", "Plating Machine", 0xF9A2E7, 1, true),
-    MOLDER("material_press", "Material Press", 0xC275FF, 0, false),
+    MOLDER("material_press", "Material Press", 0xC275FF, 2, false),
     WORKTABLE("worktable", "Worktable", 0xD289FF, 2, false),
     VAT("bacterial_vat", "Bacterial Vat", 0xA8ED5B, 2, true),
-    ALGAE("algae_reactor", "Algae Reactor", 0x90E050, 0, true),
-    APIARY("apiary", "Apiary", 0xFFC567, 0, false),
-    REGULATOR("temperature_regulator", "Temperature Regulator", 0xF78D91, 0, true),
+    ALGAE("algae_reactor", "Algae Reactor", 0x90E050, 0, false),
+    APIARY("apiary", "Apiary", 0xFFC567, 0, false, "Keep breeding", "Give all the bees"),
+    REGULATOR("temperature_regulator", "Temperature Regulator", 0xF78D91, 0, false),
     TRANSPOSER("essentia_transposer", "Essentia Transposer", 0xC275FF, 0, false),
     INFUSER("infuser", "Infuser", 0xC860FF, 1, false),
-    ANALYZER("analyzer", "Analyzer", 0xF9A2E7, 0, true),
+    ANALYZER("analyzer", "Analyzer", 0xF9A2E7, 4, true),
     REPLICATOR("replicator", "Replicator", 0xB070FF, 0, true),
     CHARGER("charger", "Charger", 0xD289FF, 0, false),
     STATION("maintenance_station", "Maintenance Station", 0xF9A2E7, 0, false);
@@ -84,6 +84,52 @@ public enum SoloKind {
     /** Fluids are part of its recipes. */
     public boolean wet() {
         return wet;
+    }
+
+    /** It is told what to make: its filter holds that instead. */
+    public boolean makes() {
+        return this == WORKTABLE || this == ROLLER || this == MOLDER || this == INFUSER;
+    }
+
+    /** What it does, for its tooltip and the guide. */
+    public String tip() {
+        switch (this) {
+            case ROLLER:
+                return "Railcraft's rolling recipes. Set one to make, or let it roll what it can.";
+            case PLATER:
+                return "GregTech's cable recipes: covers wires in rubber and plastics.";
+            case MOLDER:
+                return "GregTech's extruder recipes with no shapes: set what to make.";
+            case WORKTABLE:
+                return "Crafts what you set, tools and buckets included.";
+            case VAT:
+                return "GregTech's bacterial vat recipes. The culture stays in it.";
+            case ALGAE:
+                return "Grows algae on power alone, and more of it on compost.";
+            case APIARY:
+                return "Keeps Forestry's bees, whatever the weather, light or flowers.";
+            case REGULATOR:
+                return "Valier machines touching it work 20% faster, up to 50% on magic.";
+            case TRANSPOSER:
+                return "Breaks items down into all their essentia.";
+            case INFUSER:
+                return "Thaumcraft's infusions with no altar and no instability.";
+            case ANALYZER:
+                return "GregTech's scanner: elements, data orbs, bees, plants and maps.";
+            case REPLICATOR:
+                return "Copies the element on a data orb out of UU-Matter.";
+            case CHARGER:
+                return "Charges batteries, tools and armour, and wands from magic.";
+            case STATION:
+                return "Repairs tools and armour: put in it, or on players near it.";
+            default:
+                return "GregTech's " + does + " recipes.";
+        }
+    }
+
+    /** It does its work a few at a time, more with each core; the rest work in their own way. */
+    public boolean batches() {
+        return this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
     }
 
     /** Null when there is none of that number. */

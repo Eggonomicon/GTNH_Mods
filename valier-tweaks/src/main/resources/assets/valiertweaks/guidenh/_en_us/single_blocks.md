@@ -37,6 +37,7 @@ item_ids:
   - valiertweaks:arcane_machine_3:2
   - valiertweaks:arcane_machine_3:3
   - valiertweaks:arcane_machine_3:4
+  - valiertweaks:arcane_machine_3:6
 navigation:
   title: "Arcane Single Block Machines"
   parent: index.md
@@ -46,7 +47,7 @@ navigation:
 
 # Arcane Single Block Machines
 
-Each one runs GregTech's own recipes, and looks for them in the same NEI pages.
+Most of them run GregTech's own recipes, and you find those in the same NEI pages. [The rest](special_blocks.md) have work of their own.
 
 | Beside GregTech's machine of the same tier | |
 | --- | --- |
@@ -119,3 +120,17 @@ Put blaze powder, Ember, shards or wisp essence in the machine, name a barrel of
 | <ItemImage id="valiertweaks:arcane_machine_3:2"/> <ItemLink id="valiertweaks:arcane_machine_3:2"/> | Brewer |
 | <ItemImage id="valiertweaks:arcane_machine_3:3"/> <ItemLink id="valiertweaks:arcane_machine_3:3"/> | Void Freezer |
 | <ItemImage id="valiertweaks:arcane_machine_3:4"/> <ItemLink id="valiertweaks:arcane_machine_3:4"/> | Void Compressor |
+| <ItemImage id="valiertweaks:arcane_machine_3:5"/> <ItemLink id="valiertweaks:arcane_machine_3:5"/> | Rolling Machine |
+| <ItemImage id="valiertweaks:arcane_machine_3:6"/> <ItemLink id="valiertweaks:arcane_machine_3:6"/> | Plating Machine |
+| <ItemImage id="valiertweaks:arcane_machine_3:7"/> <ItemLink id="valiertweaks:arcane_machine_3:7"/> | Material Press |
+| <ItemImage id="valiertweaks:arcane_machine_3:8"/> <ItemLink id="valiertweaks:arcane_machine_3:8"/> | Worktable |
+| <ItemImage id="valiertweaks:arcane_machine_3:9"/> <ItemLink id="valiertweaks:arcane_machine_3:9"/> | Bacterial Vat |
+| <ItemImage id="valiertweaks:arcane_machine_3:10"/> <ItemLink id="valiertweaks:arcane_machine_3:10"/> | Algae Reactor |
+| <ItemImage id="valiertweaks:arcane_machine_3:11"/> <ItemLink id="valiertweaks:arcane_machine_3:11"/> | Apiary |
+| <ItemImage id="valiertweaks:arcane_machine_3:12"/> <ItemLink id="valiertweaks:arcane_machine_3:12"/> | Temperature Regulator |
+| <ItemImage id="valiertweaks:arcane_machine_3:13"/> <ItemLink id="valiertweaks:arcane_machine_3:13"/> | Essentia Transposer |
+| <ItemImage id="valiertweaks:arcane_machine_3:14"/> <ItemLink id="valiertweaks:arcane_machine_3:14"/> | Infuser |
+| <ItemImage id="valiertweaks:arcane_machine_3:15"/> <ItemLink id="valiertweaks:arcane_machine_3:15"/> | Analyzer |
+| <ItemImage id="valiertweaks:arcane_machine_4:0"/> <ItemLink id="valiertweaks:arcane_machine_4:0"/> | Replicator |
+| <ItemImage id="valiertweaks:arcane_machine_4:1"/> <ItemLink id="valiertweaks:arcane_machine_4:1"/> | Charger |
+| <ItemImage id="valiertweaks:arcane_machine_4:2"/> <ItemLink id="valiertweaks:arcane_machine_4:2"/> | Maintenance Station |

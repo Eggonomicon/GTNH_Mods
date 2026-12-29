@@ -316,6 +316,20 @@ public abstract class TileMachine extends TileMachineIO {
         charge = Math.min(chargeCap(), total);
     }
 
+    /** 2.21.0: essentia brought by tubes is magical fuel to it. */
+    boolean burnsEssentia() {
+        return true;
+    }
+
+    /** Essentia tubes may take from it, or null; and taking it. */
+    String givesEssentia() {
+        return null;
+    }
+
+    int takeEssentia(String tag, int n) {
+        return 0;
+    }
+
     int addEssentia(String tag, int n) {
         MagicFuels.Fuel f = MagicFuels.ofAspect(tag);
         if (f == null) return 0;
@@ -428,7 +442,7 @@ public abstract class TileMachine extends TileMachineIO {
             if (clock % 10 == 0) {
                 pullTags();
                 eatMagicNow();
-                if (wantsCharge(50) && Loader.isModLoaded("Thaumcraft")) Tc.draw(this);
+                if (burnsEssentia() && wantsCharge(50) && Loader.isModLoaded("Thaumcraft")) Tc.draw(this);
             }
             work();
         } else idle();
@@ -456,7 +470,7 @@ public abstract class TileMachine extends TileMachineIO {
         saveSoon();
     }
 
-    public static final int MAX_TAGS_TEXT = 120;
+    public static final int MAX_TAGS_TEXT = 240;
 
     /** Several names with commas between, each cleaned as any tag. */
     static String cleanTags(String text) {

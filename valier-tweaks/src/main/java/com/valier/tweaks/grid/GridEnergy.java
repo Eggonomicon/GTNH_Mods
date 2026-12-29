@@ -153,6 +153,16 @@ public final class GridEnergy {
         return 0;
     }
 
+    /** 2.21.0, for the Arcane Charger: charges an item by up to eu; returns EU used. */
+    public static long chargeItem(ItemStack s, long eu) {
+        return chargeOne(s, eu);
+    }
+
+    /** Whether EU or RF is kept in an item. */
+    public static boolean chargeable(ItemStack s) {
+        return IC2 && Ic2.holds(s) || RF && Rf.holds(s);
+    }
+
     /** IC2's energy net: a plug joins it as a sink (so IC2 generators and cables feed it). */
     static void ic2Load(TileEntity te, boolean load) {
         if (IC2) Ic2.post(te, load);
@@ -259,6 +269,10 @@ public final class GridEnergy {
             return used;
         }
 
+        static boolean holds(ItemStack s) {
+            return s.getItem() instanceof ic2.api.item.IElectricItem && ((ic2.api.item.IElectricItem) s.getItem()).getMaxCharge(s) > 0;
+        }
+
         static long charge(ItemStack s, long eu) {
             if (!(s.getItem() instanceof ic2.api.item.IElectricItem)) return -1;
             return (long) Math.ceil(ic2.api.item.ElectricItem.manager.charge(s, eu, Integer.MAX_VALUE, true, false));
@@ -290,6 +304,10 @@ public final class GridEnergy {
         static int push(TileEntity te, ForgeDirection side, int rf) {
             if (rf <= 0) return 0;
             return Math.max(0, ((cofh.api.energy.IEnergyReceiver) te).receiveEnergy(side, rf, false));
+        }
+
+        static boolean holds(ItemStack s) {
+            return s.getItem() instanceof cofh.api.energy.IEnergyContainerItem && ((cofh.api.energy.IEnergyContainerItem) s.getItem()).getMaxEnergyStored(s) > 0;
         }
 
         static int chargeItem(ItemStack s, int rf) {

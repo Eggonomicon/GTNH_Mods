@@ -36,6 +36,10 @@ dependencies {
         "${gtnh}/mods/thaumicenergistics-1.8.0-GTNH.jar", // 2.14.0: essentia barrels as aspect storages
         // 2.3.6: /pdim reset (only used when Personal Space is loaded).
         "${gtnh}/mods/personalspace-1.0.42.jar",
+        "${gtnh}/mods/Forestry-4.11.42.jar", // 2.21.0: the Arcane Apiary (only used when Forestry is loaded)
+        "${gtnh}/mods/buildcraft-7.1.66.jar", // 2.21.0: GregTech's tools implement their interfaces
+        "${gtnh}/mods/EnderIO-2.10.55.jar",
+        "${gtnh}/mods/ProjRed-4.12.51-GTNH.jar",
         // 2.3.7: real terrain for personal dimensions (only used when RWG2 is loaded too).
         "${gtnh}/mods/rwg2-2.0.9.jar",
         "${gtnh}/mods/BetterQuesting-3.8.94-GTNH.jar",

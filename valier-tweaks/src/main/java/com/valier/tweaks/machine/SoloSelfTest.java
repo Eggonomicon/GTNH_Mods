@@ -43,7 +43,7 @@ import gregtech.api.util.GTRecipe;
  * their crafting, GregTech recipes run whole on each, tiers, time and EU, magic, voltage, cables, the cleanroom, ways in and
  * out, tags, saving, their cost a tick, and GregTech's own LV machines beside them.
  */
-public final class SoloSelfTest {
+public class SoloSelfTest {
 
     static final UUID OWNER = UUID.nameUUIDFromBytes("vtweaks-solo".getBytes());
     static final String CH = "selftest-solo-";
@@ -83,19 +83,7 @@ public final class SoloSelfTest {
             .bus()
             .unregister(this);
         try {
-            blocks();
-            recipes();
-            special();
-            tiers();
-            magic();
-            power();
-            cleanroom();
-            io();
-            tags();
-            saving();
-            breaking();
-            speed();
-            compare();
+            tests();
         } catch (Throwable t) {
             com.valier.tweaks.ValierTweaks.LOG.error("[ValierTweaks SelfTest] solomachines threw", t);
             check(false, "the single block machine checks ran without an exception (" + t + ")");
@@ -103,6 +91,22 @@ public final class SoloSelfTest {
         clear();
         ChannelRig.clear(CH);
         SelfTest.summary();
+    }
+
+    void tests() {
+        blocks();
+        recipes();
+        special();
+        tiers();
+        magic();
+        power();
+        cleanroom();
+        io();
+        tags();
+        saving();
+        breaking();
+        speed();
+        compare();
     }
 
     void clear() {
@@ -167,14 +171,17 @@ public final class SoloSelfTest {
         check(bad.isEmpty(), SoloKind.ALL.length + " machines: each placed as itself, LV with 2 recipes at once, drops itself, and has its name (" + bad + ")");
         clear();
         int made = 0, cores = 0;
+        String none = "";
         for (Object o : CraftingManager.getInstance()
             .getRecipeList()) {
             ItemStack out = ((IRecipe) o).getRecipeOutput();
             if (out == null) continue;
             if (net.minecraft.block.Block.getBlockFromItem(out.getItem()) instanceof BlockSoloMachine) made++;
             if (out.getItem() == ModBlocks.voltageCore) cores++;
+            else if (!(net.minecraft.block.Block.getBlockFromItem(out.getItem()) instanceof BlockSoloMachine)) continue;
+            for (Object in : ((net.minecraftforge.oredict.ShapedOreRecipe) o).getInput()) if (in instanceof List && ((List<?>) in).isEmpty()) none += out.getDisplayName() + "; ";
         }
-        check(SoloCrafting.MISSING.isEmpty() && made == SoloKind.ALL.length && cores == 11, "every machine and voltage core can be crafted (" + made + ", " + cores + "; missing " + SoloCrafting.MISSING + ")");
+        check(SoloCrafting.MISSING.isEmpty() && made == SoloKind.ALL.length && cores == 11 && none.isEmpty(), "every machine and voltage core can be crafted (" + made + ", " + cores + "; missing " + SoloCrafting.MISSING + "; with a part nothing is " + none + ")");
     }
 
     // ---- recipes ------------------------------------------------------------------------------------------------------------
@@ -263,10 +270,10 @@ public final class SoloSelfTest {
     }
 
     void recipes() {
-        for (SoloKind k : SoloKind.ALL) for (int mode = 0; mode < Math.max(1, k.modes.length); mode++) if (!SoloRecipes.crafts(k, mode)) rooms(k.title + " " + mode, SoloRecipes.map(k, mode));
+        for (SoloKind k : SoloKind.ALL) for (int mode = 0; mode < Math.max(1, k.modes.length); mode++) if (SoloRecipes.map(k, mode) != null && !SoloRecipes.crafts(k, mode)) rooms(k.title + " " + mode, SoloRecipes.map(k, mode));
         int all = 0;
         for (SoloKind k : SoloKind.ALL) for (int mode = 0; mode < Math.max(1, k.modes.length); mode++) {
-            if (SoloRecipes.crafts(k, mode) || k == SoloKind.FURNACE || k == SoloKind.RECYCLER) continue;
+            if (SoloRecipes.crafts(k, mode) || SoloRecipes.map(k, mode) == null || k == SoloKind.FURNACE || k == SoloKind.RECYCLER) continue;
             RecipeMap<?> map = SoloRecipes.map(k, mode);
             String name = k.title + (k.modes.length > 0 ? " (" + k.modes[mode] + ")" : "");
             TileSoloMachine b = machine(k, bx + 10, bz + 10);

@@ -24,7 +24,8 @@ public final class MachineWaila implements IWailaDataProvider {
     static final String[] STEAM_STATUS = { STATUS[0], "Working", "Nothing to do", "Needs steam", "Output full", "Off (redstone)" };
 
     static final String[] SOLO_STATUS = { STATUS[0], "Working", "Nothing to do", "Needs EU or magic", "Output full", "Off (redstone)", "Needs a cleanroom",
-        "Needs low gravity", "Voltage too high", "Too many fluids: use cells" };
+        "Needs low gravity", "Voltage too high", "Too many fluids: use cells", "Choose what to make", "Needs essentia",
+        "Not researched yet", "Needs a better core", "Needs magic: radiation" };
 
     public static void callbackRegister(IWailaRegistrar registrar) {
         registrar.addConfig("Valier", OPTION, "option.valiertweaks.machine", true);
@@ -65,7 +66,7 @@ public final class MachineWaila implements IWailaDataProvider {
                 t.setInteger("Level", s.level);
                 if (s.job != null) {
                     t.setInteger("Percent", (int) Math.min(100, 100 * s.job.done / s.job.total));
-                    t.setInteger("At", s.job.parallel);
+                    t.setInteger("At", s.job.count());
                 }
                 tag.setTag(KEY, t);
                 return tag;

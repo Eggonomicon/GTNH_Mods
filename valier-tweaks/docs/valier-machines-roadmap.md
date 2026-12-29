@@ -52,13 +52,13 @@ the first drawing's 18 and every one that runs a GregTech recipe map. The drawin
 |---|---|
 | In 2.20.0 | Furnace, Macerator, Compressor, Extractor (and fluid extractor), Cutter, Mixer, Alloy Smelter, Wiremill, Chemical Reactor, Chemical Bath, Distillery, Electrolyzer, Centrifuge, Fluid Heater, Fluid Cooler (fluid solidifier), Bending Machine, Forming Press, Extruder, Lathe, Sledgehammer, Assembler, Circuit Assembler, Laser Engraver, Packaging Unit, Unpackager, 3D Printer, Fermenter, Brewer, Recycler, Void Freezer, Void Compressor, Thermal Centrifuge, Electromagnetic Separator, Polarizer, Arc Furnace, Canner, Autoclave |
 | Already there | Fluid Tank (Fluid Barrel), Essentia Tank (Essentia Barrel) |
-| Next version, each with gameplay of its own | Apiary, Infuser, Essentia Transposer, Replicator, Analyzer, Arcane Charger, Maintenance Station, Worktable, Bacterial Vat, Algae Reactor, Rolling/Plating Machine, Material Press, Temperature Regulator |
+| In 2.21.0, each with work of its own (`SoloWork`) | Apiary, Infuser, Essentia Transposer, Replicator, Analyzer, Arcane Charger, Maintenance Station, Worktable, Bacterial Vat, Algae Reactor, Rolling Machine, Plating Machine, Material Press, Temperature Regulator |
 
 **Every multiblock from now on gets a guide page** (hold G): a `StructurePreview` for its shape, and a page from `tools/guide_pages.py` with the
 layered structure, block counts for each length and what may go where. The user asked for it on 29 Dec.
 
-**Art by Codex**: the prompt is `C:\Minecraft\GTNH_Server\tools\codex-art-prompt.md`; it writes to `C:\Minecraft\ValierMagic\Art\Codex\out`. A loader for
-its `model.json` is still to be written.
+**Art by Codex**: the prompt is `C:\Minecraft\GTNH_Server\tools\codex-art-prompt.md`; it writes to `C:\Minecraft\ValierMagic\Art\Codex\out`. Its single
+blocks were rebuilt in our own mesh code for 2.21.0 (`client/SoloMesh`), so there is no loader for its `model.json`.
 By 29 Dec 14:08 it had 251 entries in `catalog.json`: 15 single block machines (the ones for the next version), the 24 multiblocks, the
 equipment and a set of casings and hatches. Seen only as its catalogue picture; each is to be checked in the game when its machine is built.
 
@@ -122,3 +122,18 @@ Volume 03 (same day, `2026-12-29_v3_*.webp`):
 
 To be asked: parts added to the pack's own Tinkers' Construct, or a crafting system of our own; which mod it goes in (Valier Magic fits better than
 Valier Tweaks); how the Thaumium set stands beside Thaumcraft's own.
+
+## What GTNH has and we don't (Codex's gap report, 29 Dec 2026)
+
+`C:\Minecraft\ValierMagic\Art\Codex\out\gap` (`index.html`, `comparison.csv`: 565 rows, 137 single block families and 227 multiblocks). Its
+verdicts are first guesses from GregTech's registry; each is to be checked before building.
+
+- **Single blocks with nothing of ours yet, worth a machine:** Sifter and Ore Washing Plant (we have only multiblocks or drawings), Rock Breaker,
+  Mass Fabricator and Amplifabricator (go with the Replicator), Fluid Canner (check ours covers it), Dehydrator, Crop machines (Crops++), Pump,
+  Miner, World Accelerator, Pollution Scrubber.
+- **Generators, a set of its own:** combustion, gas, semifluid, steam, plasma, naquadah, solar, RTG; with transformers, battery buffers and
+  chargers. The magic mod's Ember power is only near to them.
+- **Multiblocks with a drawing** already: 24, the sheets above. **Proposed** with a name but no drawing: 14, the eras above.
+- **Multiblocks with neither**, 133: mostly power (turbines, reactors, supercapacitor), space, beamline, nanochip and purification parts, and
+  the late game ones (Forge of the Gods, Eye of Harmony). Coke Oven, Bricked Blast Furnace, Alloy Blast Smelter and Industrial Coke Oven belong
+  to the early eras and should come with them.

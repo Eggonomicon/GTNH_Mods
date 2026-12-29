@@ -43,6 +43,11 @@ public final class ChannelAccess {
         return s == null || s.item == null || s.available(true) <= 0 ? null : s.item.copy();
     }
 
+    public static long count(String scope, String name) {
+        BarrelStore s = items(scope, name);
+        return s == null || s.item == null ? 0 : s.available(true);
+    }
+
     public static ItemStack takeItem(String scope, String name, int n) {
         BarrelStore s = items(scope, name);
         return s == null ? null : s.extract(n, true, false);
@@ -97,7 +102,31 @@ public final class ChannelAccess {
         return n;
     }
 
+    public static long essentia(String scope, String name) {
+        TankStore t = tank(BlockTankBarrel.ESSENTIA, scope, name);
+        return t == null || t.isEmpty() ? 0 : t.amount;
+    }
+
+    /** Puts essentia into the barrel that holds it already, or ({@code empty}) one with nothing in it; returns how much went. */
+    public static int putEssentia(String scope, String name, String aspect, int n, boolean empty) {
+        TankStore t = tank(BlockTankBarrel.ESSENTIA, scope, name);
+        Object a = t == null || n <= 0 ? null : Tc.of(aspect);
+        if (a == null || (t.what == null ? !empty : !TankStore.same(t.what, a))) return 0;
+        int fits = (int) Math.min(n, t.room());
+        if (fits > 0) {
+            t.what = a;
+            t.amount += fits;
+            t.changed();
+        }
+        return t.voidOverflow ? n : fits;
+    }
+
     private static final class Tc {
+
+        static Object of(String tag) {
+            return thaumcraft.api.aspects.Aspect.getAspect(tag);
+        }
+
 
         static String tag(Object aspect) {
             return ((thaumcraft.api.aspects.Aspect) aspect).getTag();

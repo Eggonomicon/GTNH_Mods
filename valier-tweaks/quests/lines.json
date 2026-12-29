@@ -14,7 +14,7 @@
     {
       "key": "valiermachines",
       "name": "Valier Machines",
-      "desc": "Valier's own multiblocks: the Arcane Boiler, eight steam machines, 37 machines in one block, and the magic that drives them.",
+      "desc": "Valier's own multiblocks: the Arcane Boiler, eight steam machines, 51 machines in one block, and the magic that drives them.",
       "icon": {
         "id": "valiertweaks:arcane_boiler",
         "damage": 0

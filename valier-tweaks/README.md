@@ -6,6 +6,29 @@ Gameplay additions for the Valier server. **Since 2.0.0 it is needed on the serv
 The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/releases/latest/download/valiertweaks.jar
 (the same jar, named `valiertweaks.jar`; keep only one Valier Tweaks jar in `mods`).
 
+## 2.21.0: 14 more machines in one block (every player needs 2.21.0)
+
+The rest of the single block catalogue. Same power, Voltage Cores, tags, filter and magic as those of 2.20.0, with work of their own (`SoloWork`):
+
+| Machine | What it does |
+|---|---|
+| Rolling Machine | Railcraft's rolling recipes, set or whatever it has the parts for |
+| Plating Machine | GregTech's cable recipes |
+| Material Press | GregTech's extruder recipes with no shapes; told what to make |
+| Worktable | crafts up to six things it is told to; tools stay in it, buckets come out |
+| Bacterial Vat | GregTech's vat recipes, up to 100 times at once; the culture stays, the core counts as the glass, magic stands in for radiation |
+| Algae Reactor | GT++'s algae pond recipes by core tier; compost gives those of the next tier |
+| Apiary | Forestry's bees by the sums of GregTech's industrial apiary; a queen's life is one job; can keep breeding |
+| Temperature Regulator | Valier machines touching it are 20% faster, 30 to 50% overclocked |
+| Essentia Transposer | items into all their essentia, to barrels by tag, jars beside it or tubes |
+| Infuser | Thaumcraft's infusions by the owner's research; exact essentia by tag or from jars beside it, parts from its slots or straight from tagged barrels; a better core for unstable ones |
+| Analyzer | GregTech's scanner |
+| Replicator | GregTech's replicator: data orb and UU-Matter |
+| Charger | batteries, tools and armour (EU and RF), and wands out of magical charge |
+| Maintenance Station | repairs tools and armour (GregTech's too, no turbine rotors) for 200 EU a point: put in it, or worn or on the hotbar of players within 6 + 2 blocks a tier. Does GregTech maintenance where a pack has it on; GTNH 2.9.2 as we run it has it off |
+
+`selftest soloworks` has each of them do its work. 14 more quests, and a guide page for them (hold G).
+
 ## 2.20.0: 37 machines in one block, Voltage Cores and the guide (every player needs 2.20.0)
 
 Valier's versions of GregTech's single block machines. They run GregTech's own recipes and have its rules for cleanrooms and low gravity.

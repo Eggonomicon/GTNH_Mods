@@ -25,6 +25,7 @@ Valier's own machines. They are faster than the ones they replace, they need no 
 ## One block
 
 - [Arcane single block machines](single_blocks.md)
+- [The ones with work of their own](special_blocks.md)
 - [Voltage Cores](voltage_cores.md)
 
 ## Magic

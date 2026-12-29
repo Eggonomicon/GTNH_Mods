@@ -324,7 +324,7 @@
      "betterquesting:10": {
       "bg_image:8": "",
       "bg_size:3": 256,
-      "desc:8": "Valier's own multiblocks: the Arcane Boiler, eight steam machines, 37 machines in one block, and the magic that drives them.",
+      "desc:8": "Valier's own multiblocks: the Arcane Boiler, eight steam machines, 51 machines in one block, and the magic that drives them.",
       "icon:10": {
        "Count:3": 1,
        "Damage:2": 0,
@@ -595,6 +595,110 @@
       "y:3": 432
      },
      "32:10": {
+      "questIDHigh:4": -700047060956260781,
+      "questIDLow:4": -6842686267337335401,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 216,
+      "y:3": 496
+     },
+     "33:10": {
+      "questIDHigh:4": 8428870321989246894,
+      "questIDLow:4": -5661756108154933425,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 256,
+      "y:3": 496
+     },
+     "34:10": {
+      "questIDHigh:4": 378181181297678497,
+      "questIDLow:4": -9119884696199183489,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 296,
+      "y:3": 496
+     },
+     "35:10": {
+      "questIDHigh:4": 8623287474685172985,
+      "questIDLow:4": -6117739753723587100,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 336,
+      "y:3": 496
+     },
+     "36:10": {
+      "questIDHigh:4": -6663971057253590973,
+      "questIDLow:4": -8152427182132389956,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 376,
+      "y:3": 496
+     },
+     "37:10": {
+      "questIDHigh:4": 2943570518711424846,
+      "questIDLow:4": -5311243355300979115,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 96,
+      "y:3": 536
+     },
+     "38:10": {
+      "questIDHigh:4": -3583666001349422222,
+      "questIDLow:4": -8377556437140305457,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 136,
+      "y:3": 536
+     },
+     "39:10": {
+      "questIDHigh:4": 8305514624352935784,
+      "questIDLow:4": -6726483724276886760,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 176,
+      "y:3": 536
+     },
+     "40:10": {
+      "questIDHigh:4": -6143983082770374780,
+      "questIDLow:4": -5277130625001660317,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 216,
+      "y:3": 536
+     },
+     "41:10": {
+      "questIDHigh:4": -1757606093556654539,
+      "questIDLow:4": -8173471267095571446,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 256,
+      "y:3": 536
+     },
+     "42:10": {
+      "questIDHigh:4": -2809797238595562111,
+      "questIDLow:4": -6849969394925653683,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 296,
+      "y:3": 536
+     },
+     "43:10": {
+      "questIDHigh:4": 6312542321548547139,
+      "questIDLow:4": -8542636143353115445,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 336,
+      "y:3": 536
+     },
+     "44:10": {
+      "questIDHigh:4": -916491362293228576,
+      "questIDLow:4": -4998702179955231928,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 376,
+      "y:3": 536
+     },
+     "45:10": {
       "questIDHigh:4": -3508281453936029564,
       "questIDLow:4": -6708419536361517030,
       "sizeX:3": 24,
@@ -602,7 +706,7 @@
       "x:3": 96,
       "y:3": 336
      },
-     "33:10": {
+     "46:10": {
       "questIDHigh:4": 9048724351699080046,
       "questIDLow:4": -5170359245609636121,
       "sizeX:3": 24,
@@ -610,7 +714,7 @@
       "x:3": 136,
       "y:3": 336
      },
-     "34:10": {
+     "47:10": {
       "questIDHigh:4": -6019717196832418892,
       "questIDLow:4": -8036766447424055260,
       "sizeX:3": 24,
@@ -618,7 +722,7 @@
       "x:3": 176,
       "y:3": 336
      },
-     "35:10": {
+     "48:10": {
       "questIDHigh:4": 5665058191528579542,
       "questIDLow:4": -6185088732404866797,
       "sizeX:3": 24,
@@ -626,7 +730,7 @@
       "x:3": 216,
       "y:3": 336
      },
-     "36:10": {
+     "49:10": {
       "questIDHigh:4": -5317465176756431841,
       "questIDLow:4": -7040880086943904848,
       "sizeX:3": 24,
@@ -634,7 +738,7 @@
       "x:3": 256,
       "y:3": 336
      },
-     "37:10": {
+     "50:10": {
       "questIDHigh:4": -7307069432630126807,
       "questIDLow:4": -5937614059289043383,
       "sizeX:3": 24,
@@ -642,7 +746,7 @@
       "x:3": 296,
       "y:3": 336
      },
-     "38:10": {
+     "51:10": {
       "questIDHigh:4": -2738798989580280520,
       "questIDLow:4": -7055859306201262684,
       "sizeX:3": 24,
@@ -650,7 +754,7 @@
       "x:3": 336,
       "y:3": 336
      },
-     "39:10": {
+     "52:10": {
       "questIDHigh:4": -3509962707716908762,
       "questIDLow:4": -7041600436597384934,
       "sizeX:3": 24,
@@ -658,7 +762,7 @@
       "x:3": 376,
       "y:3": 336
      },
-     "40:10": {
+     "53:10": {
       "questIDHigh:4": 3230163005950549720,
       "questIDLow:4": -6332296623504581847,
       "sizeX:3": 24,
@@ -666,7 +770,7 @@
       "x:3": 96,
       "y:3": 376
      },
-     "41:10": {
+     "54:10": {
       "questIDHigh:4": 3544977055166058808,
       "questIDLow:4": -7911225152358770736,
       "sizeX:3": 24,
@@ -674,7 +778,7 @@
       "x:3": 136,
       "y:3": 376
      },
-     "42:10": {
+     "55:10": {
       "questIDHigh:4": 3180287033749166342,
       "questIDLow:4": -6620367089121572231,
       "sizeX:3": 24,
@@ -682,7 +786,7 @@
       "x:3": 176,
       "y:3": 376
      },
-     "43:10": {
+     "56:10": {
       "questIDHigh:4": -7362646943316029210,
       "questIDLow:4": -4893014750008410316,
       "sizeX:3": 24,
@@ -690,7 +794,7 @@
       "x:3": 216,
       "y:3": 376
      },
-     "44:10": {
+     "57:10": {
       "questIDHigh:4": 106071768983361971,
       "questIDLow:4": -6157834087829538034,
       "sizeX:3": 24,
@@ -698,7 +802,7 @@
       "x:3": 256,
       "y:3": 376
      },
-     "45:10": {
+     "58:10": {
       "questIDHigh:4": -5379928095745158260,
       "questIDLow:4": -6453073605733231429,
       "sizeX:3": 24,
@@ -706,7 +810,7 @@
       "x:3": 296,
       "y:3": 376
      },
-     "46:10": {
+     "59:10": {
       "questIDHigh:4": 1088917104044235169,
       "questIDLow:4": -7763638240474903616,
       "sizeX:3": 24,
@@ -714,7 +818,7 @@
       "x:3": 336,
       "y:3": 376
      },
-     "47:10": {
+     "60:10": {
       "questIDHigh:4": 8140849533737197567,
       "questIDLow:4": -7405573734041306555,
       "sizeX:3": 24,
@@ -722,7 +826,7 @@
       "x:3": 376,
       "y:3": 376
      },
-     "48:10": {
+     "61:10": {
       "questIDHigh:4": 1224242006201621572,
       "questIDLow:4": -7304143754482644537,
       "sizeX:3": 24,
@@ -730,7 +834,7 @@
       "x:3": 96,
       "y:3": 416
      },
-     "49:10": {
+     "62:10": {
       "questIDHigh:4": 8478164843211937314,
       "questIDLow:4": -7208654358957430323,
       "sizeX:3": 24,
@@ -738,7 +842,7 @@
       "x:3": 136,
       "y:3": 416
      },
-     "50:10": {
+     "63:10": {
       "questIDHigh:4": -5639111408217269732,
       "questIDLow:4": -8135150430313685815,
       "sizeX:3": 24,
@@ -746,7 +850,7 @@
       "x:3": 176,
       "y:3": 416
      },
-     "51:10": {
+     "64:10": {
       "questIDHigh:4": 1857349543261461205,
       "questIDLow:4": -8809461014332313429,
       "sizeX:3": 24,
@@ -754,7 +858,7 @@
       "x:3": 216,
       "y:3": 416
      },
-     "52:10": {
+     "65:10": {
       "questIDHigh:4": -9075694606808296124,
       "questIDLow:4": -6923726229606583065,
       "sizeX:3": 24,
@@ -762,7 +866,7 @@
       "x:3": 256,
       "y:3": 416
      },
-     "53:10": {
+     "66:10": {
       "questIDHigh:4": 469610818126500590,
       "questIDLow:4": -5735369077663136449,
       "sizeX:3": 24,
@@ -770,7 +874,7 @@
       "x:3": 296,
       "y:3": 416
      },
-     "54:10": {
+     "67:10": {
       "questIDHigh:4": -2599077958089616657,
       "questIDLow:4": -7561551529158751491,
       "sizeX:3": 24,
@@ -778,7 +882,7 @@
       "x:3": 336,
       "y:3": 416
      },
-     "55:10": {
+     "68:10": {
       "questIDHigh:4": 476546003192012515,
       "questIDLow:4": -7944230240559063154,
       "sizeX:3": 24,
@@ -786,7 +890,7 @@
       "x:3": 376,
       "y:3": 416
      },
-     "56:10": {
+     "69:10": {
       "questIDHigh:4": -4362792585133335036,
       "questIDLow:4": -7745018234447414219,
       "sizeX:3": 24,
@@ -794,7 +898,7 @@
       "x:3": 96,
       "y:3": 456
      },
-     "57:10": {
+     "70:10": {
       "questIDHigh:4": 5633446536207292203,
       "questIDLow:4": -7209901087799916328,
       "sizeX:3": 24,
@@ -802,7 +906,7 @@
       "x:3": 136,
       "y:3": 456
      },
-     "58:10": {
+     "71:10": {
       "questIDHigh:4": 7427840189921320305,
       "questIDLow:4": -6596497027359584261,
       "sizeX:3": 24,
@@ -810,7 +914,7 @@
       "x:3": 176,
       "y:3": 456
      },
-     "59:10": {
+     "72:10": {
       "questIDHigh:4": -6256741288022548599,
       "questIDLow:4": -4749343833742021940,
       "sizeX:3": 24,
@@ -818,7 +922,7 @@
       "x:3": 216,
       "y:3": 456
      },
-     "60:10": {
+     "73:10": {
       "questIDHigh:4": 2777456245579797543,
       "questIDLow:4": -4684128580202905695,
       "sizeX:3": 24,
@@ -826,7 +930,7 @@
       "x:3": 256,
       "y:3": 456
      },
-     "61:10": {
+     "74:10": {
       "questIDHigh:4": -2655379103983706279,
       "questIDLow:4": -6971806570740336358,
       "sizeX:3": 24,
@@ -834,7 +938,7 @@
       "x:3": 296,
       "y:3": 456
      },
-     "62:10": {
+     "75:10": {
       "questIDHigh:4": 1890456376727525258,
       "questIDLow:4": -7622466809892811184,
       "sizeX:3": 24,
@@ -842,7 +946,7 @@
       "x:3": 336,
       "y:3": 456
      },
-     "63:10": {
+     "76:10": {
       "questIDHigh:4": -1676648595318614682,
       "questIDLow:4": -4923756767605083332,
       "sizeX:3": 24,
@@ -850,7 +954,7 @@
       "x:3": 376,
       "y:3": 456
      },
-     "64:10": {
+     "77:10": {
       "questIDHigh:4": -3927343170257267554,
       "questIDLow:4": -7977183642560013000,
       "sizeX:3": 24,
@@ -858,7 +962,7 @@
       "x:3": 96,
       "y:3": 496
      },
-     "65:10": {
+     "78:10": {
       "questIDHigh:4": 1189964607921871277,
       "questIDLow:4": -8649483800009305473,
       "sizeX:3": 24,
@@ -866,7 +970,7 @@
       "x:3": 136,
       "y:3": 496
      },
-     "66:10": {
+     "79:10": {
       "questIDHigh:4": 1434525250842415715,
       "questIDLow:4": -8540953878317240888,
       "sizeX:3": 24,
@@ -874,7 +978,7 @@
       "x:3": 176,
       "y:3": 496
      },
-     "67:10": {
+     "80:10": {
       "questIDHigh:4": -6026066687932738805,
       "questIDLow:4": -7106250899783070877,
       "sizeX:3": 24,
@@ -882,7 +986,7 @@
       "x:3": 0,
       "y:3": 576
      },
-     "68:10": {
+     "81:10": {
       "questIDHigh:4": -6620809385830362782,
       "questIDLow:4": -6041867688182322278,
       "sizeX:3": 24,
@@ -890,7 +994,7 @@
       "x:3": 48,
       "y:3": 576
      },
-     "69:10": {
+     "82:10": {
       "questIDHigh:4": 6206588324264632302,
       "questIDLow:4": -7235763486233491840,
       "sizeX:3": 24,
@@ -898,7 +1002,7 @@
       "x:3": 96,
       "y:3": 576
      },
-     "70:10": {
+     "83:10": {
       "questIDHigh:4": 8890548198443143926,
       "questIDLow:4": -5783336493201444722,
       "sizeX:3": 24,
@@ -906,7 +1010,7 @@
       "x:3": 144,
       "y:3": 576
      },
-     "71:10": {
+     "84:10": {
       "questIDHigh:4": 6875415669092668156,
       "questIDLow:4": -8457518170086124654,
       "sizeX:3": 24,
@@ -914,7 +1018,7 @@
       "x:3": 192,
       "y:3": 576
      },
-     "72:10": {
+     "85:10": {
       "questIDHigh:4": 896114478222627087,
       "questIDLow:4": -5126456146453424287,
       "sizeX:3": 24,
@@ -922,7 +1026,7 @@
       "x:3": 240,
       "y:3": 576
      },
-     "73:10": {
+     "86:10": {
       "questIDHigh:4": 1149452434808197875,
       "questIDLow:4": -8018871988956029597,
       "sizeX:3": 24,
@@ -930,7 +1034,7 @@
       "x:3": 288,
       "y:3": 576
      },
-     "74:10": {
+     "87:10": {
       "questIDHigh:4": -4572716425885363764,
       "questIDLow:4": -8512017474535971233,
       "sizeX:3": 24,
@@ -938,12 +1042,20 @@
       "x:3": 336,
       "y:3": 576
      },
-     "75:10": {
+     "88:10": {
+      "questIDHigh:4": 5403628053100974460,
+      "questIDLow:4": -6070857228128068397,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 384,
+      "y:3": 576
+     },
+     "89:10": {
       "questIDHigh:4": 8279413644753328159,
       "questIDLow:4": -8482283846029246434,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 384,
+      "x:3": 432,
       "y:3": 576
      }
     }
@@ -9390,6 +9502,1669 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
+     "desc:8": "Railways are nine parts rolled steel and one part patience.\n\nThe §6Arcane Rolling Machine§r runs Railcraft's rolling recipes: rails, plates and rebar. Put what you want in its §6Make§r row, or leave the row empty and it rolls whatever it has the parts for.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 5,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_3"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§2§lHow We Roll",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -700047060956260781,
+   "questIDLow:4": -6842686267337335401,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11035,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 32,
+       "Damage:2": 11057,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 75,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnician"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 5,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_3"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "A bare wire is a cable that wants to meet you in person.\n\nThe §6Arcane Plating Machine§r covers wires in molten rubber, and in the better plastics that come later. It uses the same recipes as GregTech's cable machines.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 6,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_3"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§2§lRubber Side Down",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 8428870321989246894,
+   "questIDLow:4": -5661756108154933425,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11035,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 32,
+       "Damage:2": 11057,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 75,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnician"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_3"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    },
+    "1:10": {
+     "questIDHigh:4": -5317465176756431841,
+     "questIDLow:4": -7040880086943904848
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "You own nineteen extruder shapes. You can find four.\n\nThe §6Arcane Material Press§r runs the extruder's recipes with §6no shape at all§r. Put the thing you want in its §6Make§r row. It takes only the metal for that, so it can share a barrel with everything else.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 7,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_3"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§2§lShape Up",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 378181181297678497,
+   "questIDLow:4": -9119884696199183489,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11035,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 32,
+       "Damage:2": 11057,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 75,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnician"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_3"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Nine slots. You have clicked them a hundred thousand times.\n\nThe §6Arcane Worktable§r crafts for you. Put up to six things in its §6Make§r row, and it makes the first one it has the parts for. So put parts first, and what is made of them after.\n\nTools stay in it and wear down as they would in your hands. Empty buckets come back out.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 8,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_3"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§2§lIdle Hands",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 8623287474685172985,
+   "questIDLow:4": -6117739753723587100,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11035,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 32,
+       "Damage:2": 11057,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 75,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnician"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 8,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_3"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Batteries, drills, jetpacks, and a wand that has been empty since Tuesday.\n\nThe §6Arcane Charger§r fills anything that holds power, one after the other, and sends the full ones on by pipe or tag. §6Wands§r it fills with vis, out of magical charge.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 1,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_4"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§2§lTake Charge",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -6663971057253590973,
+   "questIDLow:4": -8152427182132389956,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11035,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 32,
+       "Damage:2": 11057,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 75,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnician"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_4"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Your wrench is one good knock away from being two halves of a wrench.\n\nThe §6Arcane Maintenance Station§r repairs tools and armour for 200 EU a point. Put them in, or just walk past: it takes care of what you §6wear§r and what is on your §6hotbar§r within 8 blocks. Each tier of Voltage Core adds 2 blocks.\n\n[note]Tinkers' tools, powered tools and turbine rotors are not its line of work.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 2,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_4"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§2§lPercussive Maintenance",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 2943570518711424846,
+   "questIDLow:4": -5311243355300979115,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11035,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 32,
+       "Damage:2": 11057,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 75,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnician"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_4"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Your bees don't like the rain. Or the night. Or the desert, or those flowers.\n\nThe §6Arcane Apiary§r doesn't ask them. Put in a princess and a drone, and it runs the queen's whole life as one job. Set to §6Keep breeding§r, it puts the new princess and a drone back in by itself.\n\n[note]Mutations keep the chances they have in an apiary. For breeding you can plan, there are fairies.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 11,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_3"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§2§lTo Bee or Not to Bee",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -3583666001349422222,
+   "questIDLow:4": -8377556437140305457,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11035,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 32,
+       "Damage:2": 11057,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 75,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnician"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 11,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_3"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "An alchemical furnace loses some of what it burns. You have been breathing it in.\n\nThe §6Arcane Essentia Transposer§r breaks an item into §6all§r of its essentia. Name your §6Essentia Barrels§r in its tag, and each aspect finds the barrel that holds it already. Jars beside it and essentia tubes work too.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 13,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_3"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§2§lEssential Services",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 8305514624352935784,
+   "questIDLow:4": -6726483724276886760,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11035,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 32,
+       "Damage:2": 11057,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 75,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnician"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 13,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_3"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    },
+    "1:10": {
+     "questIDHigh:4": 8305514624352935784,
+     "questIDLow:4": -6726483724276886760
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Twelve pedestals, four candles, and a bolt of flux through your best chestplate.\n\nThe §6Arcane Infuser§r does infusions in one block, and §6nothing goes wrong§r. Choose what to make, name the barrels its essentia is in, and bring the parts. If there are more than nine, name their barrels as well.\n\n- You must have done the research yourself.\n- It takes exactly the essentia of the recipe.\n- Unstable infusions need a better §6Voltage Core§r.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 14,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_3"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lNo Altar Required",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -6143983082770374780,
+   "questIDLow:4": -5277130625001660317,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11035,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 32,
+       "Damage:2": 11057,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 75,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnician"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 14,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_3"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "What is this made of? Whose bee is that? Where is the oil?\n\nThe §6Arcane Analyzer§r answers all three. It scans elements to data orbs, copies orbs and data sticks, and reads bees, trees, plants and prospecting data. Living things want a little honey first.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 15,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_3"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lScan Artist",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -1757606093556654539,
+   "questIDLow:4": -8173471267095571446,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11035,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 32,
+       "Damage:2": 11057,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 75,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnician"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 15,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_3"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "It's green, it's slimy, and half of chemistry is made of it.\n\nThe §6Arcane Algae Reactor§r grows algae on §6power alone§r. Give it §6compost§r, and the next harvest is as good as one tier up.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 10,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_3"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lPond Life",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -2809797238595562111,
+   "questIDLow:4": -6849969394925653683,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11035,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 32,
+       "Damage:2": 11057,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 75,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnician"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 10,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_3"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Too hot, and it warps. Too cold, and it cracks. Machines are as fussy as bears.\n\nEvery Valier machine that touches an §6Arcane Temperature Regulator§r works §620% faster§r, and up to 50% when you overclock it with magic. Put it in the middle: it has six sides. Multiblocks count too.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 12,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_3"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lGoldilocks",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 6312542321548547139,
+   "questIDLow:4": -8542636143353115445,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11035,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 32,
+       "Damage:2": 11057,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 75,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnician"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 12,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_3"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    },
+    "1:10": {
+     "questIDHigh:4": -6026066687932738805,
+     "questIDLow:4": -7106250899783070877
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Somewhere in this jar are nine billion workers, and none of them has asked for a day off.\n\nThe §6Arcane Bacterial Vat§r runs GregTech's vat recipes in one block, §6up to 100 times at once§r. The culture stays in it. Its Voltage Core counts as the glass, and where a recipe wants radiation it takes §6magical charge§r.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 9,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_3"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lCultural Exchange",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -916491362293228576,
+   "questIDLow:4": -4998702179955231928,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11035,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 32,
+       "Damage:2": 11057,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 75,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnician"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 9,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_3"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
      "desc:8": "Hammering plates by hand wastes your metal and all of your patience.\n\nThe §6Arcane Bending Machine§r makes one plate from one ingot, two sheets at a time. The circuit number decides the shape: plates, double plates, foils and more.",
      "globalShare:1": 1,
      "icon:10": {
@@ -14763,6 +16538,137 @@
   {
    "preRequisites:9": {
     "0:10": {
+     "questIDHigh:4": -6026066687932738805,
+     "questIDLow:4": -7106250899783070877
+    },
+    "1:10": {
+     "questIDHigh:4": -1757606093556654539,
+     "questIDLow:4": -8173471267095571446
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "Matter is only information that takes up room. This machine deals with the second half.\n\nThe §6Arcane Replicator§r makes an element out of §6UU-Matter§r. It wants a data orb with that element on it, which your §6Arcane Analyzer§r writes. The orb is not used up.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_4"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§8§lCtrl+C, Ctrl+V",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 5403628053100974460,
+   "questIDLow:4": -6070857228128068397,
+   "rewards:9": {
+    "0:10": {
+     "choices:9": {
+      "0:10": {
+       "Count:3": 16,
+       "Damage:2": 11305,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "1:10": {
+       "Count:3": 32,
+       "Damage:2": 11035,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "2:10": {
+       "Count:3": 32,
+       "Damage:2": 11057,
+       "OreDict:8": "",
+       "id:8": "gregtech:gt.metaitem.01"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     },
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:choice"
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 75,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinTechnician"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_4"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
      "questIDHigh:4": -3508281453936029564,
      "questIDLow:4": -6708419536361517030
     },
@@ -14815,7 +16721,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Thirty-seven machines. One block each, and not one of them ever has to be built again.\n\nThis quest wants to see §6ten§r of the ones a factory leans on the most. Bring them all at the same time. You can put them back where they were straight after.",
+     "desc:8": "Fifty-one machines. One block each, and not one of them ever has to be built again.\n\nThis quest wants to see §6ten§r of the ones a factory leans on the most. Bring them all at the same time. You can put them back where they were straight after.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -14972,5 +16878,5 @@
    }
   }
  ],
- "version": "d878b97fc8b3c1c8"
+ "version": "05f2f85e9b8f1344"
 }

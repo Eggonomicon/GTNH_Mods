@@ -1,0 +1,146 @@
+package com.valier.tweaks.machine;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.item.ItemStack;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidStack;
+
+import com.valier.tweaks.ValierTweaks;
+
+import cpw.mods.fml.common.Loader;
+
+/**
+ * 2.21.0: what a single block machine does when that isn't simply running one of GregTech's recipe maps: what it takes, and
+ * how its next job starts; or, for those that help what is around them, a tick of it. One of these for each such
+ * {@link SoloKind}, made when first asked for, so another mod's classes are only touched with that mod there.
+ */
+abstract class SoloWork {
+
+    private static final SoloWork[] OF = new SoloWork[SoloKind.ALL.length];
+    private static final boolean[] ASKED = new boolean[OF.length];
+
+    /** Null: it runs a recipe map, or the mod it is for isn't there. */
+    static SoloWork of(SoloKind k) {
+        int i = k.ordinal();
+        if (!ASKED[i]) {
+            ASKED[i] = true;
+            try {
+                OF[i] = make(k);
+            } catch (Throwable e) {
+                ValierTweaks.LOG.error("The {} can't work", k.title, e);
+            }
+        }
+        return OF[i];
+    }
+
+    private static SoloWork make(SoloKind k) {
+        switch (k) {
+            case WORKTABLE:
+                return new SoloCrafts(false);
+            case ROLLER:
+                return Loader.isModLoaded("Railcraft") ? new SoloCrafts(true) : null;
+            case MOLDER:
+                return new SoloGreg.Molder();
+            case VAT:
+                return new SoloGreg.Vat();
+            case ALGAE:
+                return new SoloGreg.Algae();
+            case ANALYZER:
+                return new SoloGreg.Analyzer();
+            case REPLICATOR:
+                return new SoloGreg.Replicator();
+            case APIARY:
+                return Loader.isModLoaded("Forestry") ? new SoloBees() : null;
+            case TRANSPOSER:
+                return Loader.isModLoaded("Thaumcraft") ? new SoloThaum.Transposer() : null;
+            case INFUSER:
+                return Loader.isModLoaded("Thaumcraft") ? new SoloThaum.Infuser() : null;
+            case REGULATOR:
+                return new SoloAid.Regulator();
+            case CHARGER:
+                return new SoloAid.Charger();
+            case STATION:
+                return new SoloAid.Station();
+            default:
+                return null;
+        }
+    }
+
+    /** Whether it uses an item. {@code make}: what it was told to make (its filter). */
+    abstract boolean takes(ItemStack[] make, int mode, ItemStack s);
+
+    boolean takes(Fluid f) {
+        return false;
+    }
+
+    /** Whether it can be told to make an item. */
+    boolean makes(ItemStack s) {
+        return false;
+    }
+
+    /** Uses up what its next job needs and returns it; null: nothing to do, or {@code m.why}. */
+    TileRecipeMachine.Job start(TileSoloMachine m) {
+        return null;
+    }
+
+    /** It has no jobs: {@link #tick} is all it does. */
+    boolean ticks() {
+        return false;
+    }
+
+    void tick(TileSoloMachine m) {}
+
+    /** Its job is done, before what it made goes to the output slots: an entry set to null is left out. */
+    void done(TileSoloMachine m, TileRecipeMachine.Job j) {}
+
+    /** NEI pages it is shown on. */
+    String[] pages() {
+        return new String[0];
+    }
+
+    // ---- shared -------------------------------------------------------------------------------------------------------
+
+    static boolean told(ItemStack[] make) {
+        for (ItemStack s : make) if (s != null) return true;
+        return false;
+    }
+
+    static long key(ItemStack s) {
+        return (long) net.minecraft.item.Item.getIdFromItem(s.getItem()) << 16 | s.getItemDamage() & 0xFFFF;
+    }
+
+    /** A job that gives these, each whole, made of so many at once. */
+    static TileRecipeMachine.Job job(TileSoloMachine m, List<ItemStack> out, int made, int eut, int duration) {
+        TileRecipeMachine.Job j = new TileRecipeMachine.Job();
+        List<ItemStack> l = new ArrayList<>();
+        for (ItemStack s : out) for (int left = s.stackSize; left > 0; left -= 64) { // saved stacks hold 127 at most
+            ItemStack q = s.copy();
+            q.stackSize = Math.min(64, left);
+            l.add(q);
+        }
+        j.out = l.toArray(new ItemStack[0]);
+        j.chance = new int[j.out.length];
+        java.util.Arrays.fill(j.chance, 10_000);
+        j.fluid = new FluidStack[0];
+        j.fluidChance = new int[0];
+        j.parallel = 1;
+        j.made = made;
+        m.plan(j, eut, 1, duration);
+        return j;
+    }
+
+    static void merge(List<ItemStack> l, ItemStack s) {
+        for (ItemStack q : l) if (TileMachine.same(q, s)) {
+            q.stackSize += s.stackSize;
+            return;
+        }
+        l.add(s.copy());
+    }
+
+    static void tidy(TileSoloMachine m) {
+        for (int i = 0; i < TileSoloMachine.IN; i++) if (m.slots[i] != null && m.slots[i].stackSize <= 0) m.slots[i] = null;
+        for (int i = 0; i < m.fluidIn.length; i++) if (m.fluidIn[i] != null && m.fluidIn[i].amount <= 0) m.fluidIn[i] = null;
+    }
+}

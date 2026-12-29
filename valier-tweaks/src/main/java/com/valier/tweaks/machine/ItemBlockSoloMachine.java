@@ -40,8 +40,8 @@ public class ItemBlockSoloMachine extends ItemBlock {
     public void addInformation(ItemStack s, EntityPlayer p, List tip, boolean adv) {
         String g = EnumChatFormatting.GRAY.toString(), l = EnumChatFormatting.LIGHT_PURPLE.toString();
         SoloKind k = kind(s.getItemDamage());
-        tip.add(EnumChatFormatting.WHITE + "GregTech's " + k.does + " recipes.");
-        tip.add(g + "LV: 2 recipes at once, each faster and on less EU.");
+        tip.add(EnumChatFormatting.WHITE + k.tip());
+        if (k.batches()) tip.add(g + "LV: 2 recipes at once, each faster and on less EU.");
         tip.add(g + "A Voltage Core raises it, up to UMV.");
         tip.add(g + "Takes EU, items and fluids through any side, or by tag.");
         tip.add(l + "Runs on magic alone too: ember, shards, essentia.");

@@ -147,6 +147,40 @@ STEAM_WORDS = {
 }
 
 
+# 2.21.0: the ones that don't only run a GregTech recipe map
+SPECIAL = {
+    'rolling_machine': 'Railcraft\'s rolling recipes: tracks, plates, rebar. Put what you want in the **Make** row, or leave the row empty and it rolls whatever it has the parts for.',
+    'material_press': 'GregTech\'s extruder recipes, without the shapes. Put what you want in the **Make** row. It takes only what that needs.',
+    'worktable': 'Crafts by itself. Put up to six things in the **Make** row. It makes the first one it has the parts for, so put parts before what is made of them. '
+                 'Tools stay in it and wear down, and empty buckets come out.',
+    'bacterial_vat': 'GregTech\'s Bacterial Vat recipes in one block, up to 100 times at once.\n\n- The **culture** goes in one slot and is never used up.\n'
+                     '- There is no glass to choose. Its [Voltage Core](voltage_cores.md) counts as the glass of that tier.\n- Recipes that want **radiation** take magical charge in its place.\n- It needs no half-full tank to keep.',
+    'algae_reactor': 'Grows algae out of nothing but power. A better core grows better kinds. **Compost** makes the next harvest as good as one tier up.',
+    'apiary': 'Keeps bees. Put in a princess and a drone, or a queen.\n\n- Climate, rain, night and flowers don\'t matter.\n- One queen\'s life is one job, and all she makes comes out at its end.\n'
+              '- **Keep breeding** puts the new princess and one drone back in. **Give all the bees** sends them out.\n- A better core makes her work more, in less time.\n- Mutations have the same chances as in an apiary.',
+    'temperature_regulator': 'Every Valier machine that touches it works faster: 20%, or 30%, 40% and 50% when it is overclocked. That counts for multiblocks as well, by any of their blocks. Two of them don\'t add up.',
+    'essentia_transposer': 'Breaks items down into **all** the essentia in them, with none lost.\n\n- **Essentia to** names essentia barrels. Each aspect goes to the barrel that has it, or to an empty one.\n'
+                           '- Jars and essentia barrels touching it are filled too.\n- Essentia tubes can take from any side.\n- It holds 4,096 and stops when it is full.',
+    'infuser': 'Thaumcraft\'s infusions in one block: no altar, no pedestals, and nothing goes wrong.\n\n- Put what you want in the **Make** row.\n'
+               '- **Essentia from** names the essentia barrels it may use, with commas between them. Jars touching it count as well.\n- Parts come by pipe, or straight from the barrels in **Items from**. An infusion of more than nine different parts needs some of them from barrels.\n- Whoever placed it needs to have done the **research**.\n'
+               '- Unstable infusions need a better core:\n\n| Instability | Core |\n| --- | --- |\n| 0 to 2 | None, LV |\n| 3 to 5 | MV |\n| 6 to 8 | HV |\n| 9 to 11 | EV |\n| 12 and up | IV |',
+    'analyzer': 'GregTech\'s Scanner. It scans elements to data orbs, copies orbs and sticks, and reads bees, plants, maps and prospecting data. Bees, trees and plants need honey.',
+    'replicator': 'Makes an element out of UU-Matter, by a data orb that the [Analyzer](#arcane-analyzer) scanned. The orb is not used up.',
+    'charger': 'Charges anything that holds power, one after the other: batteries, tools, armour, jetpacks. Full ones come out by pipe or tag. **Wands** and staves are filled with vis, out of magical charge.',
+    'maintenance_station': 'Repairs worn tools and armour, GregTech\'s hand tools included, for 200 EU a point.\n\n- Put them in by hand, pipe or tag. They come out whole.\n- Or only stand near it. It repairs the armour you wear and what is on your hotbar.\n'
+                           '- It reaches 8 blocks at LV, and 2 more with each tier.\n- Tinkers\' tools, powered tools and turbine rotors are left alone.\n\nGregTech\'s own maintenance is switched off on this server. Where it is on, this machine takes care of that as well.',
+}
+
+
+def special(solo, sid):
+    at = [(n, i, d) for n, (i, d) in enumerate(solo) if i in SPECIAL]
+    assert len(at) == len(SPECIAL), at
+    write('special_blocks.md', head('Machines With Work of Their Own', [sid(n) for n, _, _ in at], 'index.md', at[2][0] and sid(at[2][0]), 32)
+          + 'These are [Arcane single block machines](single_blocks.md) like the others: the same power, cores, tags and magic. What they do is their own.\n\n'
+          'Some are told what to make. Their filter row is called **Make**: click it with an item, or drag one there from NEI. They then take only the parts for it.\n\n'
+          + ''.join('## Arcane %s\n\n%s\n\n%s\n\n<RecipesFor id="%s" />\n\n' % (d, item(sid(n)), SPECIAL[i], sid(n)) for n, i, d in at))
+
+
 def main():
     steam = kinds('SteamKind.java', r'^    [A-Z]+\("([a-z_]+)", "([^"]+)", "([^"]+)"')
     solo = kinds('SoloKind.java', r'^    [A-Z]+\("([a-z_]+)", "([^"]+)"')
@@ -154,7 +188,7 @@ def main():
     write('index.md', head('Valier Machines', [], None, 'valiertweaks:arcane_boiler', 45)
           + 'Valier\'s own machines. They are faster than the ones they replace, they need no hatches, and they run very well on magic.\n\n'
           '## Multiblocks\n\n- [Arcane Boiler](arcane_boiler.md)\n' + ''.join('- [%s](%s.md)\n' % (t, i) for i, t, _ in steam)
-          + '- [The blocks they are built of](blocks.md)\n\n## One block\n\n- [Arcane single block machines](single_blocks.md)\n- [Voltage Cores](voltage_cores.md)\n\n'
+          + '- [The blocks they are built of](blocks.md)\n\n## One block\n\n- [Arcane single block machines](single_blocks.md)\n- [The ones with work of their own](special_blocks.md)\n- [Voltage Cores](voltage_cores.md)\n\n'
           '## Magic\n\n- [Magical fuel](magic.md)\n')
     b = lambda n: ' %s | %d million L |' % (format(540 * (n - 1), ','), 4 * (n - 1))
     write('arcane_boiler.md', head('Arcane Boiler', ['valiertweaks:arcane_boiler'], 'index.md', 'valiertweaks:arcane_boiler', 1) + scene('valiertweaks:arcane_boiler')
@@ -174,8 +208,8 @@ def main():
           + 'What our multiblocks are built of. They can be taken down and used again.\n\n| Block | Where it goes |\n| --- | --- |\n'
           + '| %s | Floors and walls of everything |\n| %s | The boiler\'s round body, and the sides of steam machines |\n| %s | The front of the boiler, two high |\n| %s | On top: the back of the boiler, and every second row of a steam machine |\n| %s | The middle of a steam machine, and in the recipe of every Arcane machine |\n\n'
           % tuple(part(k) for k in range(5)) + SWAP + '## Recipes\n\n' + ''.join('<RecipesFor id="valiertweaks:machine_part:%d" />\n\n' % k for k in range(5)))
-    write('single_blocks.md', head('Arcane Single Block Machines', [sid(n) for n in range(len(solo))], 'index.md', sid(12), 30)
-          + 'Each one runs GregTech\'s own recipes, and looks for them in the same NEI pages.\n\n'
+    write('single_blocks.md', head('Arcane Single Block Machines', [sid(n) for n, (i, _) in enumerate(solo) if i not in SPECIAL], 'index.md', sid(12), 30)
+          + 'Most of them run GregTech\'s own recipes, and you find those in the same NEI pages. [The rest](special_blocks.md) have work of their own.\n\n'
           '| Beside GregTech\'s machine of the same tier | |\n| --- | --- |\n| Recipes at once | 2 at LV, and one more each tier |\n| Time | 80% |\n| EU a tick | 80% |\n| Voltage too high | Refused. Nothing explodes |\n\n'
           '- **One block for every tier.** It is LV as crafted. Put in a [Voltage Core](voltage_cores.md) for MV and up.\n'
           '- **EU** comes by GregTech cable or the Valier Grid. Without EU it runs on magical charge, 32 EU for each.\n'
@@ -184,6 +218,7 @@ def main():
           '- **Cleanroom and low gravity** recipes need the same things as in GregTech\'s machines.\n\n'
           + OC % '| x2 | 2.5 times the EU | No extra EU, byproducts 1.5 times as likely |\n| x3 | Not possible | No extra EU, byproducts twice as likely |\n| x4 | Not possible | No extra EU, byproducts three times as likely |\n'
           + TAGS + '## All of them\n\n| Machine | Does what |\n| --- | --- |\n' + ''.join('| %s | %s |\n' % (item(sid(n)), d) for n, (_, d) in enumerate(solo)))
+    special(solo, sid)
     tiers = ['MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV', 'UHV', 'UEV', 'UIV', 'UMV']
     write('voltage_cores.md', head('Voltage Cores', ['valiertweaks:voltage_core:%d' % t for t in range(2, 13)], 'index.md', 'valiertweaks:voltage_core:2', 31)
           + 'Raises any Arcane single block machine to its tier. Right-click a machine with it, or put it in the menu\'s core place. The old core comes back to you.\n\n'

@@ -39,6 +39,13 @@ public abstract class TileRecipeMachine extends TileMachine {
         double power;
         /** Ticks at no overclock; those done; and those done times the bonus they were done with. */
         double total, done, bonus;
+        /** 2.21.0: how many it made at once when {@link #out} is already all of it (0: {@link #parallel} says); more to give. */
+        int made;
+        NBTTagCompound extra;
+
+        int count() {
+            return made > 0 ? made : parallel;
+        }
     }
 
     int circuit, mode;
@@ -107,12 +114,16 @@ public abstract class TileRecipeMachine extends TileMachine {
     boolean valid(int slot, ItemStack s) {
         if (s == null || slot >= IN && slot < IN + OUT) return false;
         if (slot >= IN + OUT) return MagicFuels.of(s) != null;
-        return SteamRecipes.ON && passes(s) && SteamRecipes.takes(this, s) && (slots[slot] != null || holds(s) < most());
+        return SteamRecipes.ON && passes(s) && SteamRecipes.takes(this, s) && (slots[slot] != null || holds(s) < most(s));
     }
 
     /** Slots one item may fill, so it can't shut the others out. */
     int most() {
         return mixes() ? 2 : IN;
+    }
+
+    int most(ItemStack s) {
+        return most();
     }
 
     private int holds(ItemStack s) {
@@ -221,10 +232,16 @@ public abstract class TileRecipeMachine extends TileMachine {
         return q;
     }
 
+    /** Its job starts from what is in its slots, so its tags fill them. */
+    boolean pulls() {
+        return true;
+    }
+
     private void pullItem(String sc, String name) {
+        if (!pulls()) return;
         ItemStack p = ChannelAccess.peekItem(sc, name);
         if (p == null || !passes(p) || !SteamRecipes.takes(this, p)) return;
-        int max = Math.min(64, p.getMaxStackSize()), may = Math.min(4, most()), seen = 0;
+        int max = Math.min(64, p.getMaxStackSize()), may = Math.min(4, most(p)), seen = 0;
         for (int i = 0; i < IN && seen < may; i++) if (slots[i] != null && same(slots[i], p)) {
             seen++;
             pullTo(i, sc, name, max - slots[i].stackSize);
@@ -245,7 +262,7 @@ public abstract class TileRecipeMachine extends TileMachine {
     }
 
     /** What it made, to its tags. */
-    private void giveOut() {
+    void giveOut() {
         String sc = null;
         if (!tags[TAG_OUT].isEmpty()) for (int i = IN; i < IN + OUT; i++) {
             if (slots[i] == null) continue;
@@ -304,7 +321,7 @@ public abstract class TileRecipeMachine extends TileMachine {
         }
         status = RUNNING;
         level = lvl;
-        double did = MULT[lvl] + carry;
+        double did = MULT[lvl] * (clock < helpUntil ? 1 + help : 1) + carry;
         carry = 0;
         job.done += did;
         job.bonus += did * (magic ? BONUS[lvl] : 1);
@@ -313,6 +330,19 @@ public abstract class TileRecipeMachine extends TileMachine {
         finish();
         next();
     }
+
+    /** 2.21.0, a Temperature Regulator beside it: so much faster, for so many ticks. */
+    private double help;
+    /** By its own {@link #clock}. */
+    private int helpUntil;
+
+    void help(double faster, int ticks) {
+        help = clock < helpUntil ? Math.max(help, faster) : faster;
+        helpUntil = clock + ticks;
+    }
+
+    /** A job is done, before what it made is put away. */
+    void done(Job j) {}
 
     private void next() {
         if (!changed && clock % 100 != 0 || !SteamRecipes.ON) return;
@@ -324,7 +354,8 @@ public abstract class TileRecipeMachine extends TileMachine {
         Job j = job;
         job = null;
         changed = true;
-        finished += j.parallel;
+        finished += j.count();
+        done(j);
         double bonus = j.done <= 0 ? 1 : j.bonus / j.done;
         int nth = 0;
         for (int i = 0; i < j.out.length; i++) {
@@ -429,6 +460,8 @@ public abstract class TileRecipeMachine extends TileMachine {
         j.setInteger("EUt", job.eut);
         j.setInteger("Parallel", job.parallel);
         if (job.power > 0) j.setDouble("Power", job.power);
+        if (job.made > 0) j.setInteger("Made", job.made);
+        if (job.extra != null) j.setTag("Extra", job.extra);
         j.setDouble("Total", job.total);
         j.setDouble("Done", job.done);
         j.setDouble("Bonus", job.bonus);
@@ -456,6 +489,8 @@ public abstract class TileRecipeMachine extends TileMachine {
         n.eut = j.getInteger("EUt");
         n.parallel = j.getInteger("Parallel");
         n.power = j.getDouble("Power");
+        n.made = j.getInteger("Made");
+        if (j.hasKey("Extra")) n.extra = j.getCompoundTag("Extra");
         n.total = j.getDouble("Total");
         n.done = j.getDouble("Done");
         n.bonus = j.getDouble("Bonus");

@@ -101,15 +101,23 @@ final class SoloRecipes {
                 return RecipeMaps.vacuumFreezerRecipes;
             case IMPLOSION:
                 return RecipeMaps.implosionRecipes;
-            default:
+            case PLATER:
+                return RecipeMaps.cableRecipes;
+            case AUTOCLAVE:
                 return RecipeMaps.autoclaveRecipes;
+            default: // 2.21.0: SoloWork
+                return null;
         }
     }
 
-    static boolean takes(SoloKind k, int mode, ItemStack s) {
+    /** {@code make}: its filter, for those told what to make. */
+    static boolean takes(SoloKind k, ItemStack[] make, int mode, ItemStack s) {
         if (s == null || s.getItem() == null) return false;
+        SoloWork w = SoloWork.of(k);
+        if (w != null) return w.takes(make, mode, s);
         if (crafts(k, mode)) return craft(mode, s) != null;
         RecipeMap<?> m = map(k, mode);
+        if (m == null) return false;
         return alone(k, mode) ? SteamRecipes.known(m, mode, s) : m.containsInput(s);
     }
 
@@ -169,7 +177,12 @@ final class SoloRecipes {
     }
 
     static void nei() {
-        for (SoloKind k : SoloKind.ALL) for (int i = 0; i < Math.max(1, k.modes.length); i++) if (i == 0 || !crafts(k, i))
-            SteamRecipes.nei(k == SoloKind.FURNACE ? "smelting" : map(k, i).unlocalizedName, "valiertweaks:" + BlockSoloMachine.name(k.ordinal() / SoloKind.PAGE) + ":" + k.ordinal() % SoloKind.PAGE);
+        for (SoloKind k : SoloKind.ALL) {
+            String item = "valiertweaks:" + BlockSoloMachine.name(k.ordinal() / SoloKind.PAGE) + ":" + k.ordinal() % SoloKind.PAGE;
+            SoloWork w = SoloWork.of(k);
+            if (w != null) for (String p : w.pages()) SteamRecipes.nei(p, item);
+            else for (int i = 0; i < Math.max(1, k.modes.length); i++) if ((i == 0 || !crafts(k, i)) && map(k, i) != null)
+                SteamRecipes.nei(k == SoloKind.FURNACE ? "smelting" : map(k, i).unlocalizedName, item);
+        }
     }
 }

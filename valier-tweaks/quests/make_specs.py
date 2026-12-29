@@ -818,6 +818,62 @@ SINGLE = [  # key, metadata, title, column, row, text
      "What was packed can be unpacked, and no one will ask you to like and subscribe.\n\nThe §6Arcane Unpackager§r takes "
      "wrapped goods, crates and dusts apart again."),
 ]
+# 2.21.0: the 14 with work of their own
+WORKS = [  # key, metadata, tier, title, x, y, text, asked for before it
+    ("roller", 37, "lv", "How We Roll", 3, 4,
+     "Railways are nine parts rolled steel and one part patience.\n\nThe §6Arcane Rolling Machine§r runs Railcraft's rolling "
+     "recipes: rails, plates and rebar. Put what you want in its §6Make§r row, or leave the row empty and it rolls whatever it has the parts "
+     "for.", ()),
+    ("plater", 38, "lv", "Rubber Side Down", 4, 4,
+     "A bare wire is a cable that wants to meet you in person.\n\nThe §6Arcane Plating Machine§r covers wires in molten rubber, and in the "
+     "better plastics that come later. It uses the same recipes as GregTech's cable machines.", ()),
+    ("molder", 39, "lv", "Shape Up", 5, 4,
+     "You own nineteen extruder shapes. You can find four.\n\nThe §6Arcane Material Press§r runs the extruder's recipes with "
+     "§6no shape at all§r. Put the thing you want in its §6Make§r row. It takes only the metal for that, so it can share a barrel "
+     "with everything else.", ("machines.solo_extruder",)),
+    ("worktable", 40, "lv", "Idle Hands", 6, 4,
+     "Nine slots. You have clicked them a hundred thousand times.\n\nThe §6Arcane Worktable§r crafts for you. Put up to six things in its "
+     "§6Make§r row, and it makes the first one it has the parts for. So put parts first, and what is made of them after.\n\n"
+     "Tools stay in it and wear down as they would in your hands. Empty buckets come back out.", ()),
+    ("charger", 49, "lv", "Take Charge", 7, 4,
+     "Batteries, drills, jetpacks, and a wand that has been empty since Tuesday.\n\nThe §6Arcane Charger§r fills anything that holds "
+     "power, one after the other, and sends the full ones on by pipe or tag. §6Wands§r it fills with vis, out of magical charge.", ()),
+    ("station", 50, "lv", "Percussive Maintenance", 0, 5,
+     "Your wrench is one good knock away from being two halves of a wrench.\n\nThe §6Arcane Maintenance Station§r repairs tools and "
+     "armour for 200 EU a point. Put them in, or just walk past: it takes care of what you §6wear§r and what is on your "
+     "§6hotbar§r within 8 blocks. Each tier of Voltage Core adds 2 blocks.\n\n[note]Tinkers' tools, powered tools and "
+     "turbine rotors are not its line of work.[/note]", ()),
+    ("apiary", 43, "lv", "To Bee or Not to Bee", 1, 5,
+     "Your bees don't like the rain. Or the night. Or the desert, or those flowers.\n\nThe §6Arcane Apiary§r doesn't ask them. Put in a "
+     "princess and a drone, and it runs the queen's whole life as one job. Set to §6Keep breeding§r, it puts the new princess and a drone "
+     "back in by itself.\n\n[note]Mutations keep the chances they have in an apiary. For breeding you can plan, there are fairies.[/note]", ()),
+    ("transposer", 45, "lv", "Essential Services", 2, 5,
+     "An alchemical furnace loses some of what it burns. You have been breathing it in.\n\nThe §6Arcane Essentia Transposer§r breaks an "
+     "item into §6all§r of its essentia. Name your §6Essentia Barrels§r in its tag, and each aspect finds the barrel that holds it already. "
+     "Jars beside it and essentia tubes work too.", ()),
+    ("infuser", 46, "mv", "No Altar Required", 3, 5,
+     "Twelve pedestals, four candles, and a bolt of flux through your best chestplate.\n\nThe §6Arcane Infuser§r does infusions in one "
+     "block, and §6nothing goes wrong§r. Choose what to make, name the barrels its essentia is in, and bring the parts. If there are more than nine, name their barrels as well.\n\n"
+     "- You must have done the research yourself.\n- It takes exactly the essentia of the recipe.\n"
+     "- Unstable infusions need a better §6Voltage Core§r.", ("machines.solo_transposer",)),
+    ("analyzer", 47, "mv", "Scan Artist", 4, 5,
+     "What is this made of? Whose bee is that? Where is the oil?\n\nThe §6Arcane Analyzer§r answers all three. It scans elements to data "
+     "orbs, copies orbs and data sticks, and reads bees, trees, plants and prospecting data. Living things want a little honey first.", ()),
+    ("algae", 42, "mv", "Pond Life", 5, 5,
+     "It's green, it's slimy, and half of chemistry is made of it.\n\nThe §6Arcane Algae Reactor§r grows algae on §6power alone§r. Give it "
+     "§6compost§r, and the next harvest is as good as one tier up.", ()),
+    ("regulator", 44, "mv", "Goldilocks", 6, 5,
+     "Too hot, and it warps. Too cold, and it cracks. Machines are as fussy as bears.\n\nEvery Valier machine that touches an "
+     "§6Arcane Temperature Regulator§r works §620% faster§r, and up to 50% when you overclock it with magic. Put it in the middle: it has six "
+     "sides. Multiblocks count too.", ()),
+    ("vat", 41, "hv", "Cultural Exchange", 7, 5,
+     "Somewhere in this jar are nine billion workers, and none of them has asked for a day off.\n\nThe §6Arcane Bacterial Vat§r runs "
+     "GregTech's vat recipes in one block, §6up to 100 times at once§r. The culture stays in it. Its Voltage Core counts as the glass, and where a "
+     "recipe wants radiation it takes §6magical charge§r.", ("machines.core_mv",)),
+]
+for key, meta, tier, title, col, row, text, before in WORKS:
+    m("solo_" + key, title, 96 + 40 * col, 336 + 40 * row, text, solo(meta), [have(solo(meta))], ["machines.solo", *before], SOLO, tier=tier)
+
 for key, meta, title, col, row, text in SINGLE:
     m("solo_" + key, title, 96 + 40 * col, 336 + 40 * row, text, solo(meta), [have(solo(meta))], ["machines.solo"], SOLO,
       main=key == "assembler", tier="lv")
@@ -871,8 +927,14 @@ m("solo_implosion", "Quiet Explosions", 336, 576,
   "explosives. You just won't hear them.\n\nIts recipe takes GregTech's own controller.",
   solo(36), [have(solo(36))], ["machines.core_mv", "gtnh:160"], SOLO, tier="hv")
 
-m("solo_all", "Gotta Craft 'Em All", 384, 576,
-  "Thirty-seven machines. One block each, and not one of them ever has to be built again.\n\n"
+m("solo_replicator", "Ctrl+C, Ctrl+V", 384, 576,
+  "Matter is only information that takes up room. This machine deals with the second half.\n\n"
+  "The §6Arcane Replicator§r makes an element out of §6UU-Matter§r. It wants a data orb with that element on it, which your "
+  "§6Arcane Analyzer§r writes. The orb is not used up.",
+  solo(48), [have(solo(48))], ["machines.core_mv", "machines.solo_analyzer"], SOLO, tier="ev")
+
+m("solo_all", "Gotta Craft 'Em All", 432, 576,
+  "Fifty-one machines. One block each, and not one of them ever has to be built again.\n\n"
   "This quest wants to see §6ten§r of the ones a factory leans on the most. Bring them all at the same time. You can put them back "
   "where they were straight after.",
   solo(12), [have(*[solo(n) for n in (0, 2, 3, 4, 9, 12, 13, 20, 27, 28)])],
@@ -883,7 +945,7 @@ m("solo_all", "Gotta Craft 'Em All", 384, 576,
 LINES["lines"].append({
     "key": "valiermachines",
     "name": "Valier Machines",
-    "desc": "Valier's own multiblocks: the Arcane Boiler, eight steam machines, 37 machines in one block, and the magic that drives them.",
+    "desc": "Valier's own multiblocks: the Arcane Boiler, eight steam machines, 51 machines in one block, and the magic that drives them.",
     "icon": it("arcane_boiler"),
     "visibility": "UNLOCKED",
     "after": "Valier Logistics",

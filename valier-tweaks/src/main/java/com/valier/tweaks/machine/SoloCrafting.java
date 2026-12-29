@@ -120,11 +120,45 @@ final class SoloCrafting {
                 return new Object[] { pump, "treeSapling" };
             case BREWER:
                 return new Object[] { pump, new ItemStack(Items.brewing_stand) };
+            case ROLLER:
+                return new Object[] { motor, "plateSteel" };
+            case PLATER:
+                return new Object[] { pump, "plateRubber" };
+            case MOLDER:
+                return new Object[] { piston, ItemList.Shape_Empty };
+            case WORKTABLE:
+                return new Object[] { arm, new ItemStack(Blocks.crafting_table) };
+            case VAT:
+                return new Object[] { glass, motor };
+            case ALGAE:
+                return new Object[] { glass, "treeSapling" };
+            case APIARY:
+                return new Object[] { conveyor, found("Forestry", "apiculture", 0) };
+            case REGULATOR:
+                return new Object[] { pump, coil };
+            case TRANSPOSER:
+                return new Object[] { pump, found("Thaumcraft", "blockJar", 0) };
+            case INFUSER: // a pedestal each side of a runic matrix
+                return new Object[] { found("Thaumcraft", "blockStoneDevice", 1), found("Thaumcraft", "blockStoneDevice", 2) };
+            case ANALYZER:
+                return new Object[] { emitter, ItemList.Sensor_LV };
+            case REPLICATOR:
+                return new Object[] { emitter, ItemList.Field_Generator_LV };
+            case CHARGER:
+                return new Object[] { "wireGt04Tin", "batteryBasic" };
+            case STATION:
+                return new Object[] { arm, ItemList.Hatch_Maintenance };
             case FREEZER: // GregTech's are multiblocks: their controller goes in, and two of their casings
                 return new Object[] { ItemList.Casing_FrostProof, ItemList.Machine_Multi_VacuumFreezer };
             default:
                 return new Object[] { ItemList.Casing_SolidSteel, ItemList.Machine_Multi_ImplosionCompressor };
         }
+    }
+
+    /** Another mod's block; null without it. */
+    private static ItemStack found(String mod, String name, int meta) {
+        net.minecraft.item.Item i = GameRegistry.findItem(mod, name);
+        return i == null ? null : new ItemStack(i, 1, meta);
     }
 
     /** An item as recipes want it, or null when it isn't there. */

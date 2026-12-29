@@ -8,6 +8,7 @@ import net.minecraftforge.fluids.Fluid;
 
 import com.valier.tweaks.machine.ItemVoltageCore;
 import com.valier.tweaks.machine.LongShape;
+import com.valier.tweaks.machine.SoloKind;
 import com.valier.tweaks.machine.SoloMenu;
 import com.valier.tweaks.machine.TileSoloMachine;
 
@@ -15,14 +16,61 @@ import com.valier.tweaks.machine.TileSoloMachine;
 public class GuiSoloMachine extends GuiRecipeMachine {
 
     static final String[] STATUS = { "Not finished", "Working", "Nothing to do", "Needs EU or magic", "Output full", "Off (redstone)", "Needs a cleanroom",
-        "Needs low gravity", "Voltage too high", "Needs the cell setting" };
+        "Needs low gravity", "Voltage too high", "Needs the cell setting", "Choose what to make", "Needs essentia",
+        "Not researched yet", "Needs a better core", "Needs magic: radiation" };
     static final String[] TAG = { "Items from", "Items to", "Fluid from", "Fluid to", "Magic from" };
     static final String[][] TAG_TIP = { { "Item barrels holding what it works on." },
         { "Item barrels: each output goes to the barrel", "holding it, or to an empty unlocked one." }, { "Fluid barrels its recipes use." },
         { "Fluid barrels, and Wireless fluid pipe", "faces on Push with this tag." }, { "Item barrels with ember, shards or wisp", "essence, or essentia barrels." } };
 
     public GuiSoloMachine(SoloMenu c) {
-        super(c, c.kind.title, TAG, TAG_TIP, LongShape.SHAPE, TileSoloMachine.SLOTS, c.kind.modes, c.kind.colour);
+        super(c, c.kind.title, tags(c.kind), tips(c.kind), LongShape.SHAPE, TileSoloMachine.SLOTS, c.kind.modes, c.kind.colour);
+    }
+
+    private static boolean uses(SoloKind k) {
+        return k == SoloKind.INFUSER;
+    }
+
+    /** Two of them deal in essentia rather than fluids. */
+    private static String[] tags(SoloKind k) {
+        String[] t = TAG.clone();
+        if (uses(k)) t[2] = "Essentia from";
+        if (k == SoloKind.TRANSPOSER) t[3] = "Essentia to";
+        return t;
+    }
+
+    private static String[][] tips(SoloKind k) {
+        String[][] t = TAG_TIP.clone();
+        if (uses(k)) t[2] = new String[] { "Essentia barrels, one for each aspect:", "\"ignis, ordo, vitreus\"." };
+        if (uses(k)) t[0] = new String[] { "Barrels its parts are in. It takes them straight", "from there, so an infusion may have any number." };
+        if (k == SoloKind.TRANSPOSER) t[3] = new String[] { "Essentia barrels: each aspect goes to the one", "holding it, or to an empty one." };
+        return t;
+    }
+
+    @Override
+    String filterName() {
+        return ((SoloMenu) c).kind.makes() ? "Make" : super.filterName();
+    }
+
+    @Override
+    List<String> filterTip(ItemStack f) {
+        if (!((SoloMenu) c).kind.makes()) return super.filterTip(f);
+        return f == null
+            ? lines(EnumChatFormatting.WHITE + "What to make", "Click with an item, or drag one from NEI.", "It makes whichever it has the parts for,", "the first in this row first.")
+            : lines(EnumChatFormatting.WHITE + "Makes " + f.getDisplayName(), EnumChatFormatting.GRAY + "Right-click to clear.");
+    }
+
+    private int essentia() {
+        int n = 0;
+        net.minecraft.nbt.NBTTagCompound e = c.s.getCompoundTag("Essentia");
+        for (Object k : e.func_150296_c()) n += e.getInteger((String) k);
+        return n;
+    }
+
+    @Override
+    void drawMain(int mx, int my) {
+        super.drawMain(mx, my);
+        if (((SoloMenu) c).kind == SoloKind.TRANSPOSER) gauge(FLUID_X[2], essentia() / 4096.0, null, 0xFFB050FF);
     }
 
     @Override
@@ -115,6 +163,12 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         ItemStack core = ((net.minecraft.inventory.Slot) inventorySlots.inventorySlots.get(TileSoloMachine.CORE)).getStack();
         if (core == null && gx >= 236 && gx < 254 && gy >= 127 && gy < 145) return lines(EnumChatFormatting.WHITE + "Voltage Core", "None: it is LV.",
             EnumChatFormatting.GRAY + "One in here makes it MV to UMV.");
+        if (((SoloMenu) c).kind == SoloKind.TRANSPOSER && gx >= FLUID_X[2] && gx < FLUID_X[2] + 14 && gy >= GAUGE_Y && gy < GAUGE_Y + GAUGE_H) {
+            List<String> l = lines(EnumChatFormatting.WHITE + "Essentia", String.format("%,d of 4,096", essentia()));
+            net.minecraft.nbt.NBTTagCompound e = c.s.getCompoundTag("Essentia");
+            for (Object k : e.func_150296_c()) if (l.size() < 14) l.add(EnumChatFormatting.GRAY + Character.toString(Character.toUpperCase(((String) k).charAt(0))) + ((String) k).substring(1) + " " + e.getInteger((String) k));
+            return l;
+        }
         return super.mainTip(gx, gy);
     }
 }

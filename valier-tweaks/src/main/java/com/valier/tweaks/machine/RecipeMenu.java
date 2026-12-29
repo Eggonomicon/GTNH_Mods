@@ -32,6 +32,11 @@ public abstract class RecipeMenu extends MachineMenu {
     /** Whether its recipes, in a mode, use an item. */
     abstract boolean takes(int mode, ItemStack st);
 
+    /** Whether its filter may hold an item. */
+    boolean filters(ItemStack st) {
+        return takes(b.mode, st);
+    }
+
     /** What powers it. */
     abstract void power(NBTTagCompound t);
 
@@ -56,7 +61,7 @@ public abstract class RecipeMenu extends MachineMenu {
         }
         TileRecipeMachine.Job j = b.job;
         if (j == null) return t;
-        t.setInteger("At", j.parallel);
+        t.setInteger("At", j.count());
         t.setInteger("Done", (int) Math.min(1000, 1000 * j.done / j.total));
         t.setInteger("Ticks", (int) Math.ceil(j.total / TileRecipeMachine.MULT[b.level]));
         // The first output, then the rest with how likely each is now
@@ -84,7 +89,7 @@ public abstract class RecipeMenu extends MachineMenu {
         else if (action == MODE) b.setMode(b.mode + 1);
         else {
             b.changed = true;
-            return common(b, p, action, a, button, stack, text, st -> SteamRecipes.ON && takes(b.mode, st));
+            return common(b, p, action, a, button, stack, text, st -> SteamRecipes.ON && filters(st));
         }
         return true;
     }

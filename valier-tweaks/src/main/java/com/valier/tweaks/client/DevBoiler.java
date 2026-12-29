@@ -101,7 +101,10 @@ public final class DevBoiler {
             int a = ask;
             if (a == done) return;
             if (a == 1) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, 18, y0 + 1, 0);
-            else if (a == 2) p.displayGUIChest((net.minecraft.inventory.IInventory) w.getTileEntity(12, y0, 10));
+            else if (a >= 5 && a <= 7) { // 2.21.0: told what to make, and essentia
+                int k = a == 5 ? com.valier.tweaks.machine.SoloKind.INFUSER.ordinal() : a == 6 ? com.valier.tweaks.machine.SoloKind.WORKTABLE.ordinal() : com.valier.tweaks.machine.SoloKind.TRANSPOSER.ordinal();
+                p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, k % 4 * 2, y0 + 1, k / 4 * 6);
+            } else if (a == 2) p.displayGUIChest((net.minecraft.inventory.IInventory) w.getTileEntity(12, y0, 10));
             done = a;
         }
 
@@ -212,24 +215,32 @@ public final class DevBoiler {
         static final int EACH = 34;
 
         static double[][] soloViews() {
-            double[][] v = new double[18][];
+            double[][] v = new double[22][];
             for (int i = 0; i < 13; i++) v[i] = new double[] { 1.9, 3.35, i * 6 - 3.6, -20, 18, 5000, 0 };
             v[13] = new double[] { 14, 3.5, -4.2, -16, 18, 13500, 0 }; // tiers and overclocks, at dusk
             v[14] = new double[] { 5.5, 3.6, 5.0, 160, 20, 5000, 0 }; // their backs
             v[15] = new double[] { 16, 3.5, -4.2, 0, 18, 14500, 1 };
             v[16] = new double[] { 16, 3.5, -4.2, 0, 18, 14500, 11 };
             v[17] = new double[] { 12, 3.5, 7, 0, 18, 5000, 2 };
+            v[18] = new double[] { 2, 3.5, 63, 0, 18, 5000, 5 };
+            v[19] = new double[] { 2, 3.5, 63, 0, 18, 5000, 11 };
+            v[20] = new double[] { 2, 3.5, 57, 0, 18, 5000, 6 };
+            v[21] = new double[] { 2, 3.5, 63, 0, 18, 5000, 7 };
             return v;
         }
 
         static String[] soloNames() {
-            String[] n = new String[18];
+            String[] n = new String[22];
             for (int i = 0; i < 13; i++) n[i] = "row" + i;
             n[13] = "overclocked";
             n[14] = "backs";
             n[15] = "menu";
             n[16] = "menu-tags";
             n[17] = "items";
+            n[18] = "menu-infuser";
+            n[19] = "menu-infuser-tags";
+            n[20] = "menu-worktable";
+            n[21] = "menu-transposer";
             return n;
         }
 
@@ -307,7 +318,7 @@ public final class DevBoiler {
                 if (in == EACH - 4) {
                     ScreenShotHelper.saveScreenshot(mc.mcDataDir, PREFIX + NAME[shot] + ".png", mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
                     ValierTweaks.LOG.info("[DevBoiler] screenshot " + NAME[shot]);
-                    if (menu && want != 1 && mc.currentScreen != null) mc.thePlayer.closeScreen();
+                    if (menu && want != 1 && want != 5 && mc.currentScreen != null) mc.thePlayer.closeScreen();
                     shot++;
                 }
                 return;
