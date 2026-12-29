@@ -207,7 +207,7 @@
     {
       "key": "machines.boiler",
       "name": "§c§lOut With the Old Boiler",
-      "desc": "Meet the §6Arcane Boiler§r. Five blocks long and hot, it makes §62,160 L of steam a tick§r. Railcraft's largest boiler, 36 high pressure tanks and all, makes 1,440.\n\nIt gets a quarter more steam out of each piece of fuel, it reaches full heat in four minutes instead of hours, and it holds §616,000,000 L§r of steam. When the tank is full it stops burning fuel. When it runs out of water it simply stops. Railcraft's has other ideas about that.\n\nThe optional task lists the blocks for a 5 long boiler. Each block more behind the front adds 540 L a tick and 4,000,000 L of room.",
+      "desc": "Meet the §6Arcane Boiler§r. Five blocks long and hot, it makes §62,160 L of steam a tick§r. Railcraft's largest boiler, 36 high pressure tanks and all, makes 1,440.\n\nIt gets a quarter more steam out of each piece of fuel, it reaches full heat in four minutes instead of hours, and it holds §616,000,000 L§r of steam. When the tank is full it stops burning fuel. When it runs out of water it simply stops. Railcraft's has other ideas about that.\n\nThe optional task lists the blocks for a 5 long boiler. Each block more behind the front adds 540 L a tick and 4,000,000 L of room.\n\n§eHow to use it:§r\n1. Craft the §6controller§r, then the blocks the optional task lists.\n2. Place the controller where the front should be. Leave five blocks behind it free, and room for the chimneys above.\n3. Right-click it. The menu lists what is missing. §6Build it§r places what you carry.\n4. Give it water first and fuel second. The next quest shows how.\n\n§eIf it stops:§r\n- §6Not finished§r: the outline in the world shows the block that is wrong.\n- You want it longer: set §6Length to build§r, carry the extra blocks and press §6Build it§r again.",
       "icon": {
         "id": "valiertweaks:arcane_boiler",
         "damage": 0
@@ -296,7 +296,7 @@
     {
       "key": "machines.run",
       "name": "§c§lFour Minutes to Full Steam",
-      "desc": "Now give it something to do. The boiler needs water and anything a furnace would burn, by pipe, by hopper or by hand.\n\nIt has to heat up first. The hotter it is, the more steam it makes, so it is happiest when it is left running. The menu shows water, steam, heat and magical charge. Hover over a gauge to see the exact amount.\n\nThe six §6Burn only§r places choose its fuel. Put charcoal in one and it will leave your logs alone.\n\nSteam goes by itself into any pipe or tank touching the upper part of the boiler. A pipe can also pull it out.\n\n[note]One L of water makes 160 L of steam, so one good water source is plenty.[/note]",
+      "desc": "Now give it something to do. The boiler needs water and anything a furnace would burn, by pipe, by hopper or by hand.\n\nIt has to heat up first. The hotter it is, the more steam it makes, so it is happiest when it is left running. The menu shows water, steam, heat and magical charge. Hover over a gauge to see the exact amount.\n\nThe six §6Burn only§r places choose its fuel. Put charcoal in one and it will leave your logs alone.\n\nSteam goes by itself into any pipe or tank touching the upper part of the boiler. A pipe can also pull it out.\n\n§eHow to use it:§r\n1. Join a water pipe to any block of it.\n2. Fuel by hopper or pipe to any block, or click it into the menu.\n3. Wait four minutes for full heat. Steam comes long before that.\n4. Put a steam pipe on the upper half, or a tank.\n\n§eIf it stops:§r\n- §6Needs fuel§r: what you gave it does not burn, or §6Burn only§r forbids it.\n- §6Needs water§r: it stops safely. Give it water and it goes on.\n- §6Steam tank full§r: nothing uses the steam. That is no fault. It burns nothing meanwhile.\n\n[note]One L of water makes 160 L of steam, so one good water source is plenty.[/note]",
       "icon": {
         "id": "valiertweaks:machine_part",
         "damage": 1
@@ -624,7 +624,7 @@
     {
       "key": "machines.well",
       "name": "§c§lWell, Well, Well",
-      "desc": "Ember is hard to come by, and digging for it gets old. The §6Ember Well§r is a single block that draws Ember Shards out of the ground by itself: one every 20 seconds, at any height, with no fuel.\n\nGive it 32 L of steam a tick and it works §64 times as fast§r. Two Wells on steam keep a 5 long boiler at x4 for good.\n\nWrite a barrel's name in its §6Send to§r box and the same name in the boiler's §6Magic from§r, and you will never carry a shard again. The Well can live off the boiler's own steam barrel.",
+      "desc": "Ember is hard to come by, and digging for it gets old. The §6Ember Well§r is a single block that draws Ember Shards out of the ground by itself: one every 20 seconds, at any height, with no fuel.\n\nGive it 32 L of steam a tick and it works §64 times as fast§r. Two Wells on steam keep a 5 long boiler at x4 for good.\n\nWrite a barrel's name in its §6Send to§r box and the same name in the boiler's §6Magic from§r, and you will never carry a shard again. The Well can live off the boiler's own steam barrel.\n\n§eHow to use it:§r\n1. Place it anywhere, underground or not. It starts by itself.\n2. Join a steam pipe, or write your steam barrel's name in §6Steam from§r.\n3. Name a barrel in §6Send to§r, or put a hopper below it.\n\n§eIf it stops:§r\n- Slow: it is short of steam and works at its own pace.\n- Nothing comes: its slots are full. Give the shards somewhere to go.",
       "icon": {
         "id": "valiertweaks:magic_source",
         "damage": 0
@@ -682,7 +682,7 @@
     {
       "key": "machines.condenser",
       "name": "§c§lSomething From Nothing",
-      "desc": "Thaumaturges say that vis is everywhere. The §6Aetheric Condenser§r takes them at their word.\n\nPick one of the six primal shards in its menu, and it makes one every 30 seconds out of thin air. As with the Ember Well, 32 L of steam a tick makes it 4 times as fast.\n\n§6Order§r is the one to pick for your machines: 600 charge a shard, and 40% of the ordinary fuel saved. If you only want charge, Fire gives 800.\n\n[note]Your thaumaturge will also be glad of a barrel that fills itself with shards.[/note]",
+      "desc": "Thaumaturges say that vis is everywhere. The §6Aetheric Condenser§r takes them at their word.\n\nPick one of the six primal shards in its menu, and it makes one every 30 seconds out of thin air. As with the Ember Well, 32 L of steam a tick makes it 4 times as fast.\n\n§6Order§r is the one to pick for your machines: 600 charge a shard, and 40% of the ordinary fuel saved. If you only want charge, Fire gives 800.\n\n§eHow to use it:§r\n1. Place it and choose a shard in the menu.\n2. Join steam by pipe or tag to make it four times as fast.\n3. Name a barrel in §6Send to§r and the same one in a machine's §6Magic from§r.\n\n§eIf it stops:§r\n- You get the wrong shard: look at the choice in the menu. Each Condenser makes one kind.\n- It stands still: it is full.\n\n[note]Your thaumaturge will also be glad of a barrel that fills itself with shards.[/note]",
       "icon": {
         "id": "valiertweaks:magic_source",
         "damage": 1
@@ -950,7 +950,7 @@
     {
       "key": "machines.macerator",
       "name": "§c§lThe Daily Grind",
-      "desc": "You know the Steam Grinder. It is quick, and it throws away everything but the first output. That was the price of not having an HV Macerator.\n\nThe §6Arcane Macerator§r does not charge that price. It gives you §6all the byproducts§r of every recipe, in the Steam Age, and a 5 long one grinds two and a half times as fast as the steel Steam Grinder on four fifths of the steam.\n\nIf you only build one of these machines, build this one.\n\n[note]The optional task lists the smallest one, 3 long. It runs recipes up to LV.[/note]",
+      "desc": "You know the Steam Grinder. It is quick, and it throws away everything but the first output. That was the price of not having an HV Macerator.\n\nThe §6Arcane Macerator§r does not charge that price. It gives you §6all the byproducts§r of every recipe, in the Steam Age, and a 5 long one grinds two and a half times as fast as the steel Steam Grinder on four fifths of the steam.\n\nIf you only build one of these machines, build this one.\n\n§eHow to use it:§r\n1. Build it and give it steam, by pipe or with §6Steam from§r.\n2. Name your ore barrels in §6Items from§r.\n3. Name a crushed ore barrel and one for each byproduct in §6Items to§r. A Barrel Controller sorts them for you.\n4. Macerate everything twice: once as ore, once as washed ore. The ore quest later on shows the whole chain.\n\n§eIf it stops:§r\n- §6Output full§r: it is nearly always stone dust. Give that a barrel too.\n\n[note]The optional task lists the smallest one, 3 long. It runs recipes up to LV.[/note]",
       "icon": {
         "id": "valiertweaks:steam_machine",
         "damage": 1
@@ -1037,7 +1037,7 @@
     {
       "key": "machines.washer",
       "name": "§c§lRinse and Repeat",
-      "desc": "Crushed ore is filthy, and there is good metal in the dirt. The §6Alchemical Washer§r scrubs up to 24 ores at once behind its blue windows, and keeps what comes off.\n\nIt needs water as well as steam: by pipe, by bucket, or from a fluid barrel named in §6Fluid from§r.\n\nA button in the menu switches between §6ore washing§r, which gives byproducts, and §6simple washing§r, which is much faster and does not.\n\n[note]The optional task lists the smallest one, 3 long. It runs recipes up to LV.[/note]",
+      "desc": "Crushed ore is filthy, and there is good metal in the dirt. The §6Alchemical Washer§r scrubs up to 24 ores at once behind its blue windows, and keeps what comes off.\n\nIt needs water as well as steam: by pipe, by bucket, or from a fluid barrel named in §6Fluid from§r.\n\nA button in the menu switches between §6ore washing§r, which gives byproducts, and §6simple washing§r, which is much faster and does not.\n\n§eHow to use it:§r\n1. Bring water: a pipe on any block, or a fluid barrel in §6Fluid from§r.\n2. Choose §6ore washing§r in the menu for byproducts.\n3. Name the macerator's crushed ore barrel in §6Items from§r, and one for purified ore in §6Items to§r.\n\n§eIf it stops:§r\n- §6Nothing to do§r with ore in it: it has no water. Raw ore can't be washed either. Macerate it first.\n- §6Output full§r: stone dust again.\n\n[note]The optional task lists the smallest one, 3 long. It runs recipes up to LV.[/note]",
       "icon": {
         "id": "valiertweaks:steam_machine",
         "damage": 2
@@ -1123,7 +1123,7 @@
     {
       "key": "machines.separator",
       "name": "§c§lYou Spin Me Round",
-      "desc": "Some dusts are really two or three dusts that have not been introduced to a centrifuge yet.\n\nThe §6Arcane Separator§r spins them apart. Many of its recipes have four, five or six outputs, which makes it the machine that gains the most from overclocking with magic.\n\nSome recipes give fluids or gases as well. Take those out by pipe, or name a fluid barrel in §6Fluid to§r.\n\n[note]The optional task lists the smallest one, 3 long. It runs recipes up to LV.[/note]",
+      "desc": "Some dusts are really two or three dusts that have not been introduced to a centrifuge yet.\n\nThe §6Arcane Separator§r spins them apart. Many of its recipes have four, five or six outputs, which makes it the machine that gains the most from overclocking with magic.\n\nSome recipes give fluids or gases as well. Take those out by pipe, or name a fluid barrel in §6Fluid to§r.\n\n§eHow to use it:§r\n1. Name the barrels of the dusts you want taken apart in §6Items from§r.\n2. Give §6Items to§r a name for each thing NEI shows, or one Barrel Controller for all.\n3. Name a fluid barrel in §6Fluid to§r if the recipe gives gas or fluid.\n4. Overclock it with magic: most of what it makes is a chance.\n\n§eIf it stops:§r\n- §6Nothing to do§r: some recipes want several of a dust at once. Redstone, for example, goes in tens.\n- §6Output full§r: one product of many has no place. The others wait for it.\n\n[note]The optional task lists the smallest one, 3 long. It runs recipes up to LV.[/note]",
       "icon": {
         "id": "valiertweaks:steam_machine",
         "damage": 3
@@ -1209,7 +1209,7 @@
     {
       "key": "machines.squasher",
       "name": "§c§lUnder Pressure",
-      "desc": "Nine of something is untidy. One block of it is storage.\n\nThe §6Runic Squasher§r runs every compressor recipe up to LV: ingots and gems into blocks, and the odd plant ball. The brass flanges on top are not only for show. They come down.\n\nUse the §6Take only§r places if you feed it from a mixed chest. A squasher will squash whatever it is given.\n\n[note]The optional task lists the smallest one, 3 long. It runs recipes up to LV.[/note]",
+      "desc": "Nine of something is untidy. One block of it is storage.\n\nThe §6Runic Squasher§r runs every compressor recipe up to LV: ingots and gems into blocks, and the odd plant ball. The brass flanges on top are not only for show. They come down.\n\nUse the §6Take only§r places if you feed it from a mixed chest. A squasher will squash whatever it is given.\n\n§eHow to use it:§r\n1. Name the barrels to pack away in §6Items from§r.\n2. Name the barrel for the blocks in §6Items to§r.\n3. For a mixed chest, set §6Take only§r to what may be squashed.\n\n§eIf it stops:§r\n- It ate something you needed: that is what §6Take only§r is for.\n- §6Nothing to do§r: it needs all nine for a block.\n\n[note]The optional task lists the smallest one, 3 long. It runs recipes up to LV.[/note]",
       "icon": {
         "id": "valiertweaks:steam_machine",
         "damage": 0
@@ -1295,7 +1295,7 @@
     {
       "key": "machines.hammer",
       "name": "§c§lHammer Time",
-      "desc": "Ingots in, plates out, and your ears ringing: the forge hammer was never a subtle machine. This one is the same, eight to twenty-four times over.\n\nThe §6Runic Forge Hammer§r swings its rune hammers between open arches, so you can see it work. It makes plates and long rods, and breaks stone into cobblestone, gravel and sand.\n\nThe recipe asks for a whole anvil. It is going to need it.\n\n[note]The optional task lists the smallest one, 3 long. It runs recipes up to LV.[/note]",
+      "desc": "Ingots in, plates out, and your ears ringing: the forge hammer was never a subtle machine. This one is the same, eight to twenty-four times over.\n\nThe §6Runic Forge Hammer§r swings its rune hammers between open arches, so you can see it work. It makes plates and long rods, and breaks stone into cobblestone, gravel and sand.\n\nThe recipe asks for a whole anvil. It is going to need it.\n\n§eHow to use it:§r\n1. Three ingots go in, two plates come out. That is what it is for until you have a bending machine.\n2. For sand, let cobblestone in and send gravel back to the same barrel name. It goes round until it is sand.\n3. Send the plates to the barrel your crafting takes from.\n\n§eIf it stops:§r\n- You get gravel and wanted sand: §6Items from§r must name the gravel barrel too.\n\n[note]The optional task lists the smallest one, 3 long. It runs recipes up to LV.[/note]",
       "icon": {
         "id": "valiertweaks:steam_machine",
         "damage": 4
@@ -1381,7 +1381,7 @@
     {
       "key": "machines.fuser",
       "name": "§c§lTwo Into One",
-      "desc": "Bronze, red alloy, electrum, cupronickel: the Steam Age runs on two metals becoming one.\n\nThe §6Arcane Alloy Fuser§r pours them together from a pair of crucibles. It is made to run from barrels, so one metal can fill at most two of its slots. A full barrel of copper will not keep the tin out.\n\nIt also does everything else an alloy smelter does, such as casting with molds.\n\n[note]The optional task lists the smallest one, 3 long. It runs recipes up to LV.[/note]",
+      "desc": "Bronze, red alloy, electrum, cupronickel: the Steam Age runs on two metals becoming one.\n\nThe §6Arcane Alloy Fuser§r pours them together from a pair of crucibles. It is made to run from barrels, so one metal can fill at most two of its slots. A full barrel of copper will not keep the tin out.\n\nIt also does everything else an alloy smelter does, such as casting with molds.\n\n§eHow to use it:§r\n1. Name both metals' barrels in §6Items from§r. Three copper and one tin make four bronze.\n2. Name the alloy's barrel in §6Items to§r.\n3. To cast, put a §6mold§r in by hand. It is not used up. Then feed one metal.\n\n§eIf it stops:§r\n- §6Nothing to do§r: NEI shows the ratio. One metal may have run out.\n- It casts and you wanted an alloy: take the mold out.\n\n[note]The optional task lists the smallest one, 3 long. It runs recipes up to LV.[/note]",
       "icon": {
         "id": "valiertweaks:steam_machine",
         "damage": 5
@@ -1467,7 +1467,7 @@
     {
       "key": "machines.furnace",
       "name": "§c§lSmelt, Smoke, Blast",
-      "desc": "The §6Arcane Furnace§r is a furnace, eight to twenty-four times over. It needs no coal, just steam.\n\nA button in its menu picks one of three ways to work. §6Smelt§r does everything a furnace does. §6Smoke§r cooks only food, and §6Blast§r smelts only what a blast furnace would.\n\nSeveral different items can wait in it at once, and it smelts them one kind after another.\n\n[note]The optional task lists the smallest one, 3 long. It runs recipes up to LV.[/note]",
+      "desc": "The §6Arcane Furnace§r is a furnace, eight to twenty-four times over. It needs no coal, just steam.\n\nA button in its menu picks one of three ways to work. §6Smelt§r does everything a furnace does. §6Smoke§r cooks only food, and §6Blast§r smelts only what a blast furnace would.\n\nSeveral different items can wait in it at once, and it smelts them one kind after another.\n\n§eHow to use it:§r\n1. Pick §6Smelt§r, §6Smoke§r or §6Blast§r in the menu. §6Smelt§r is right for nearly everything.\n2. Name ore, sand, clay and food barrels in §6Items from§r. All in one box, with commas.\n3. Name one barrel for each product in §6Items to§r.\n\n§eIf it stops:§r\n- §6Nothing to do§r: §6Smoke§r leaves ore alone and §6Blast§r leaves food alone. Go back to §6Smelt§r.\n\n[note]The optional task lists the smallest one, 3 long. It runs recipes up to LV.[/note]",
       "icon": {
         "id": "valiertweaks:steam_machine",
         "damage": 6
@@ -1553,7 +1553,7 @@
     {
       "key": "machines.mixer",
       "name": "§c§lStir Crazy",
-      "desc": "A bowl, a brass ring and something purple going round and round. The §6Arcane Mixer§r stirs dusts and fluids together, and it takes fluids straight from the pipe with no cells to fill.\n\nSome mixer recipes differ only in the §6programmed circuit§r they ask for. You choose the circuit's number in the menu, and no circuit item is needed.\n\nAs in the Alloy Fuser, one item fills two slots at most, so there is always room for the rest of the recipe.\n\n[note]The optional task lists the smallest one, 3 long. It runs recipes up to LV.[/note]",
+      "desc": "A bowl, a brass ring and something purple going round and round. The §6Arcane Mixer§r stirs dusts and fluids together, and it takes fluids straight from the pipe with no cells to fill.\n\nSome mixer recipes differ only in the §6programmed circuit§r they ask for. You choose the circuit's number in the menu, and no circuit item is needed.\n\nAs in the Alloy Fuser, one item fills two slots at most, so there is always room for the rest of the recipe.\n\n§eHow to use it:§r\n1. Look the recipe up in NEI. If it shows a circuit, set the same number in the menu.\n2. Name each dust's barrel in §6Items from§r. It takes only as much as fits the recipe.\n3. Bring fluids by pipe, or from a fluid barrel in §6Fluid from§r.\n\n§eIf it stops:§r\n- It makes the wrong thing, or nothing: check the circuit number.\n- §6Output full§r: name a barrel in §6Items to§r, or a fluid barrel in §6Fluid to§r.\n\n[note]The optional task lists the smallest one, 3 long. It runs recipes up to LV.[/note]",
       "icon": {
         "id": "valiertweaks:steam_machine",
         "damage": 7

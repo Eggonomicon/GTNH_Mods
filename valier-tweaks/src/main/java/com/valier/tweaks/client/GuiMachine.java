@@ -150,9 +150,11 @@ abstract class GuiMachine extends ValierScreen {
         widgets.clear();
         Keyboard.enableRepeatEvents(true);
         int gap = tag.length > 4 ? 19 : 24;
+        int from = 72; // beside the longest name
+        for (String t : tag) from = Math.max(from, 8 + fontRendererObj.getStringWidth(t) + 4);
         for (int n = 0; n < fields.length; n++) {
             String was = fields[n] == null ? null : fields[n].getText();
-            fields[n] = new GuiTextField(fontRendererObj, guiLeft + 72, guiTop + 25 + gap * n, xSize - 84, 12);
+            fields[n] = new GuiTextField(fontRendererObj, guiLeft + from, guiTop + 25 + gap * n, xSize - 12 - from, 12);
             fields[n].setMaxStringLength(TileMachine.MAX_TAGS_TEXT);
             fields[n].setText(was != null ? was : c.s.getString("Tag" + n));
         }

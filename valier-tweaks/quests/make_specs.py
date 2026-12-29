@@ -10,7 +10,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "tools")]
 from grand_words import WORDS  # noqa: E402
-from howto import FREEZER, IMPLOSION, REPLICATOR, SOLO as HOWTO, gold, steps, trouble  # noqa: E402
+from howto import FREEZER, IMPLOSION, REPLICATOR, SOLO as HOWTO, STEAM as STEAMHOW, gold, steps, trouble  # noqa: E402
 M = "valiertweaks"
 
 # GTNH's tier milestone quests (legacy ids) and the rewards GTNH pays per tier (as Valier Magic's quests do)
@@ -385,6 +385,10 @@ MAGIC = [{"type": "choice", "items": [{"id": "minecraft:blaze_powder", "damage":
 
 
 def m(key, title, x, y, desc, icon, tasks, requires, pay=MACHINE, main=False, tier="steam"):
+    if key in STEAMHOW:
+        how, wrong = STEAMHOW.pop(key)
+        text, note, rest = desc.partition("\n\n[note]")
+        desc = text + steps(how) + trouble(wrong) + note + rest
     q("machines." + key, tier, title, x, y, desc, icon, tasks, requires, main)
     QUESTS[-1]["rewards"] = pay
 
@@ -1053,3 +1057,4 @@ LINES["lines"].append({
 (HERE / "machines.json").write_text(
     json.dumps({"line": "valiermachines", "quests": QUESTS}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 print(len(QUESTS), "machine quests")
+assert not STEAMHOW, "how-to texts without a quest: " + ", ".join(STEAMHOW)
