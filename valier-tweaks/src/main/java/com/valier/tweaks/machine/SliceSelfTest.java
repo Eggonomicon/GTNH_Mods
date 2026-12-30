@@ -581,6 +581,16 @@ final class SliceSelfTest {
     }
 
     private void zephyr() {
+        boolean smog = gregtech.GTMod.proxy.mPollution;
+        gregtech.GTMod.proxy.mPollution = true; // the pack has it off
+        try {
+            air();
+        } finally {
+            gregtech.GTMod.proxy.mPollution = smog;
+        }
+    }
+
+    private void air() {
         TileGrandMachine m = grand(GrandKind.AIR_FILTER, t.bx + 16, t.bz + 16, 3, 1);
         ItemStack rotor = gregtech.common.items.MetaGeneratedTool01.INSTANCE.getToolWithStats(174, 1, gregtech.api.enums.Materials.Steel, gregtech.api.enums.Materials.Steel, null);
         ItemStack clean = gregtech.api.util.GTModHandler.getModItem("dreamcraft", "AdsorptionFilter", 1);

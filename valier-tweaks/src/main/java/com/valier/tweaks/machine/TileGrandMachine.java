@@ -87,6 +87,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     boolean valid(int slot, net.minecraft.item.ItemStack s) {
+        if (slot >= 0 && slot < IN && PowerRules.engine(kind())) return EngineWork.slot(kind(), slot, s);
         if (kind() == GrandKind.ASSEMBLY && slot >= 0 && slot < IN + OUT)
             return s != null && MachineProfile.canRun(this) && passes(s) && AssemblyWork.slot(this, slot, s);
         if (!super.valid(slot, s)) return false;
@@ -107,7 +108,7 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     public int parallel() {
         GrandKind k = kind();
-        if (k == GrandKind.RESEARCH || k == GrandKind.SIPHON || k == GrandKind.ELEVATOR || k == GrandKind.FUSION || k == GrandKind.STAR_FORGE || k == GrandKind.HARMONY || PowerRules.rotating(k) || k == GrandKind.AIR_FILTER || k == GrandKind.THERMAL_BOILER || k == GrandKind.COOLING || k == GrandKind.EXTREME) return 1;
+        if (k == GrandKind.RESEARCH || k == GrandKind.SIPHON || k == GrandKind.ELEVATOR || k == GrandKind.FUSION || k == GrandKind.STAR_FORGE || k == GrandKind.HARMONY || PowerRules.rotating(k) || PowerRules.engine(k) || k == GrandKind.AIR_FILTER || k == GrandKind.THERMAL_BOILER || k == GrandKind.COOLING || k == GrandKind.EXTREME) return 1;
         if (k == GrandKind.MOLECULAR) return MachineProfile.patterns() ? MolecularBridge.parallel(tier()) : 1;
         int base = Math.max(1, k.each * (1 + tier()));
         return base + base / 4 * k.shape.sections(length);
@@ -151,6 +152,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     double euCap() {
+        if (PowerRules.engine(kind())) return volts() * 130.0; // two ticks at x4
         if (PowerRules.source(kind())) return volts() * 256.0;
         if (kind().kiln() || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN) return 0;
         return volts() * (double) STORE * AMPS / 2;
@@ -348,12 +350,19 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     public void writeToNBT(NBTTagCompound t) {
         super.writeToNBT(t);
+        if (length == 10) t.setString("LongEngine", "wyrmheart_engine");
+        else t.removeTag("LongEngine");
         if (!own.hasNoTags()) t.setTag("Own", own);
     }
 
     @Override
     public void readFromNBT(NBTTagCompound t) {
         super.readFromNBT(t);
+        // The last occupied depth of a 10-block body is offset nine. Recheck before use.
+        if (t.getByte("Length") == 10 && "wyrmheart_engine".equals(t.getString("LongEngine"))) {
+            length = 10;
+            checkIn = 1;
+        }
         own = t.getCompoundTag("Own");
     }
 }

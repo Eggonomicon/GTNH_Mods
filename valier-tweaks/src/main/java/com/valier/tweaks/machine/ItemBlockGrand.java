@@ -119,6 +119,11 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "Fixed 5 x 7 x 5. It needs no EU: only its magic overclock costs charge.");
             return;
         }
+        if (PowerRules.engine(k)) {
+            tip.add(g + k.tip());
+            tip.add(l + "Up to three more of its GregTech controller in its slots, each as good as another engine.");
+            return;
+        }
         if (k == GrandKind.AIR_FILTER) {
             tip.add(g + k.tip());
             tip.add(l + "Cleans the 9 loaded chunks around it; 25 or 49 with a better air filter controller inside.");

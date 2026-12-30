@@ -47,7 +47,7 @@ final class PowerSelfTest {
 
     static void run(SoloWorkSelfTest t) {
         PowerSelfTest p = new PowerSelfTest(t);
-        for (Part q : new Part[] { p::generators, p::fuelled, p::isotopes, p::turbines, p::trains, p::rotors, p::kept, p::water, p::cables, p::transformer, p::cells, p::air, p::cost }) {
+        for (Part q : new Part[] { p::generators, p::fuelled, p::isotopes, p::turbines, p::trains, p::engines, p::rotors, p::kept, p::water, p::cables, p::transformer, p::cells, p::air, p::cost }) {
             try {
                 q.go();
             } catch (Throwable e) {
@@ -276,7 +276,7 @@ final class PowerSelfTest {
                 double eff = plasma ? loose == 1 ? c.getLoosePlasmaEfficiency() : c.getPlasmaEfficiency() : loose == 1 ? c.getLooseSteamEfficiency() : c.getSteamEfficiency();
                 out = eff * (plasma ? loose == 1 ? c.getOptimalLoosePlasmaFlow() : c.getOptimalPlasmaFlow() : loose == 1 ? c.getOptimalLooseSteamFlow() : c.getOptimalSteamFlow());
                 per = value * eff;
-                int fed = b.fluidCap();
+                int fed = b.fluidCap(), used = 0, returned = 0;
                 b.fluidIn[0] = new FluidStack(f, fed);
                 long now = w.getTotalWorldTime(), sent = 0, all = 0;
                 int n = 0;
@@ -286,7 +286,14 @@ final class PowerSelfTest {
                     b.changed = true;
                     b.charge = i > 0 ? 10_000 : 0;
                     ((TileGrandMachine) b).own.setLong("TurbineLast", now - 1);
-                    if (b.fluidIn[0] == null) break;
+                    if (n % 100 == 0) {
+                        used += fed - b.fluidIn[0].amount;
+                        b.fluidIn[0].amount = fed;
+                        for (int q = 0; q < b.fluidOut.length; q++) {
+                            if (b.fluidOut[q] != null && b.fluidOut[q].getFluid() == back) returned += b.fluidOut[q].amount;
+                            b.fluidOut[q] = null;
+                        }
+                    }
                     long from = System.nanoTime();
                     GrandWork.of(k).tick(b);
                     nanos += n < 700 ? 0 : System.nanoTime() - from;
@@ -294,7 +301,7 @@ final class PowerSelfTest {
                     if (n >= 1200) sent += b.ledger().sent;
                 }
                 rate[i] = sent / 500.0;
-                int used = fed - (b.fluidIn[0] == null ? 0 : b.fluidIn[0].amount), returned = 0;
+                used += fed - b.fluidIn[0].amount;
                 for (FluidStack o : b.fluidOut) if (o != null && o.getFluid() == back) returned += o.amount;
                 each[i] = (all / (1.0 + 3 * i) + b.ledger().milli / 1000.0) / Math.max(1, used);
                 if (used == 0 || returned != used || n < 1700) s += name + " gave back " + returned + " of " + used + " (" + n + " ticks, " + b.status + "); ";
@@ -330,6 +337,91 @@ final class PowerSelfTest {
 
     private static double b16(int tier) {
         return 8L << 2 * tier;
+    }
+
+    /** The three engine halls beside GregTech's: EU, fuel, oxygen and lubricant, hot. */
+    private void engines() {
+        String s = "";
+        for (GrandKind k : new GrandKind[] { GrandKind.LARGE_ENGINE, GrandKind.EXTREME_ENGINE, GrandKind.SEMI_BURNER }) for (int oxy = 0; oxy < 2; oxy++) for (int more = 0; more < 2; more++) {
+            boolean semi = k == GrandKind.SEMI_BURNER, extreme = k == GrandKind.EXTREME_ENGINE;
+            FluidStack fuel = null;
+            int value = 0;
+            for (gregtech.api.util.GTRecipe r : (semi ? gregtech.api.recipe.RecipeMaps.semiFluidFuels : gregtech.api.recipe.RecipeMaps.dieselFuels).getAllRecipes()) {
+                FluidStack f = r.mFluidInputs != null && r.mFluidInputs.length > 0 ? r.mFluidInputs[0] : r.mInputs != null && r.mInputs.length > 0 ? gregtech.api.util.GTUtility.getFluidForFilledItem(r.mInputs[0], true) : null;
+                if (f != null && r.mEnabled && r.mSpecialValue > value && GrandWork.of(k).takes(f.getFluid())) {
+                    fuel = f;
+                    value = r.mSpecialValue;
+                }
+            }
+            String name = k.title + (more == 1 ? " with three more" : "") + (oxy == 1 ? ", oxygen" : "");
+            if (fuel == null) {
+                s += name + " has no fuel; ";
+                continue;
+            }
+            int banks = 1 + 3 * more, nominal = extreme ? 10_900 : 2048;
+            double[] rate = new double[2], each = new double[2];
+            int[] air = new int[2], oil = new int[2];
+            long nanos = 0;
+            for (int i = 0; i < 2; i++) {
+                TileSoloMachine b = large(k, 7), sink = ready(t.machine(SoloKind.ACCUMULATOR, x, z - 1), 7);
+                sink.mode = 1;
+                for (int n = 0; n < 3 * more; n++) b.slots[n] = EngineWork.donor(k);
+                b.overclock = 3 * i;
+                b.fluidIn[0] = new FluidStack(fuel.getFluid(), b.fluidCap());
+                b.fluidIn[1] = gregtech.api.enums.Materials.Lubricant.getFluid(100_000);
+                if (oxy == 1) b.fluidIn[2] = extreme ? gregtech.api.enums.Materials.LiquidOxygen.getFluid(1_000_000) : gregtech.api.enums.Materials.Oxygen.getGas(1_000_000);
+                ((TileGrandMachine) b).own.setInteger("EngineHeat", 30_000);
+                ((TileGrandMachine) b).own.setInteger("EngineBanks", banks);
+                long sent = 0;
+                double had = b.eu;
+                for (int n = 0; n < 720; n++) {
+                    sink.eu = 0;
+                    sink.ampTick = -1;
+                    b.changed = true;
+                    b.charge = i > 0 ? 10_000 : 0;
+                    long from = System.nanoTime();
+                    GrandWork.of(k).tick(b);
+                    nanos += System.nanoTime() - from;
+                    sent += b.ledger().sent;
+                }
+                double made = sent + b.eu - had;
+                rate[i] = made / 720;
+                each[i] = made / Math.max(1, b.fluidCap() - b.fluidIn[0].amount - b.ledger().milli / 1000.0 / value);
+                air[i] = oxy == 0 ? 0 : 1_000_000 - b.fluidIn[2].amount;
+                oil[i] = 100_000 - b.fluidIn[1].amount;
+                if (b.status != TileRecipeMachine.RUNNING) s += name + " stands at " + b.status + "; ";
+            }
+            double out = nominal * banks * (oxy == 1 ? 3 : 1), per = value * (oxy == 1 ? 1.5 : 1);
+            SelfTest.log(String.format("RIVAL %s on %s: %,.0f EU a tick, %,.0f at x4, GregTech's %,.0f; %,.0f EU a mB, theirs %,.0f; oxygen %d mB, lubricant %d mB in 720 ticks; %.2f us a tick", name, fuel.getFluid().getName(), rate[0], rate[1], out, each[0], per, air[0], oil[0], nanos / 1440e3));
+            if (Math.abs(rate[0] / out - 2) > .05 || Math.abs(rate[1] / rate[0] - 4) > .1 || Math.abs(each[0] / per - 1.1) > .02 || Math.abs(each[1] / per - 4.4) > .08 || air[0] != air[1] || oil[0] != oil[1])
+                s += name + " " + (long) rate[0] + " " + (long) rate[1] + " for " + (long) out + ", " + each[0] + " " + each[1] + " for " + per + ", " + air[0] + "/" + air[1] + ", " + oil[0] + "/" + oil[1] + "; ";
+            t.clear();
+        }
+        check(s.isEmpty(), "the three engines: twice the power of GregTech's, a tenth more from each mB, and four times that at x4 on the same fuel, oxygen and lubricant (" + s + ")");
+        TileSoloMachine b = large(GrandKind.LARGE_ENGINE, 4);
+        for (gregtech.api.util.GTRecipe r : gregtech.api.recipe.RecipeMaps.dieselFuels.getAllRecipes()) {
+            FluidStack f = r.mFluidInputs != null && r.mFluidInputs.length > 0 ? r.mFluidInputs[0] : r.mInputs != null && r.mInputs.length > 0 ? gregtech.api.util.GTUtility.getFluidForFilledItem(r.mInputs[0], true) : null;
+            if (f != null && GrandWork.of(b.kind()).takes(f.getFluid())) b.fluidIn[0] = new FluidStack(f.getFluid(), 100_000);
+        }
+        b.changed = true;
+        GrandWork.of(b.kind()).tick(b);
+        boolean dry = b.status == TileSoloMachine.LACKS && b.fluidIn[0].amount == 100_000;
+        b.fluidIn[1] = gregtech.api.enums.Materials.Lubricant.getFluid(1000);
+        w.setBlock(x, y + 3, z + 6, net.minecraft.init.Blocks.stone);
+        b.changed = true;
+        GrandWork.of(b.kind()).tick(b);
+        boolean smoke = b.status == TileSoloMachine.LACKS && b.fluidIn[0].amount == 100_000;
+        w.setBlockToAir(x, y + 3, z + 6);
+        for (int i = 0; i < 5000; i++) {
+            b.changed = true;
+            GrandWork.of(b.kind()).tick(b);
+        }
+        int left = b.fluidIn[0] == null ? 0 : b.fluidIn[0].amount;
+        for (int i = 0; i < 100; i++) {
+            b.changed = true;
+            GrandWork.of(b.kind()).tick(b);
+        }
+        check(dry && smoke && b.eu > b.euCap() * .9 && b.eu <= b.euCap() && b.fluidIn[0].amount == left, "Cinderheart: without lubricant or with its chimney blocked it burns nothing, and neither when nobody takes the EU (" + dry + smoke + ", " + (long) b.eu + " of " + (long) b.euCap() + ")");
     }
 
     private void rotors() {
@@ -478,10 +570,16 @@ final class PowerSelfTest {
     }
 
     private void air() {
-        if (!gregtech.GTMod.proxy.mPollution) {
-            SelfTest.log("pollution is off here: the air machines were not tried");
-            return;
+        boolean smog = gregtech.GTMod.proxy.mPollution;
+        gregtech.GTMod.proxy.mPollution = true; // the pack has it off
+        try {
+            smog();
+        } finally {
+            gregtech.GTMod.proxy.mPollution = smog;
         }
+    }
+
+    private void smog() {
         int cx = x >> 4, cz = z >> 4;
         String s = "";
         for (int tier = 1; tier <= 3; tier++) for (int level = 0; level <= 3; level += 3) {

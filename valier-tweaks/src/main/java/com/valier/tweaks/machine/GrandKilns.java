@@ -40,6 +40,9 @@ final class GrandKilns {
         if ("gale_turbine".equals(id)) return "BCB/.F./.F./BHB/BHB/F.F|BKB/FKF/FKF/HKH/HKH/FKF|BBB/.F./.F./BGB/BGB/F.F";
         if ("sunspire_turbine".equals(id)) return "BCB/.F./.F./BHB/BHB/F.F|BKB/FKF/FKF/HKH/HKH/FKF|BBB/.F./.F./BGB/BGB/F.F";
         if ("astral_turbine".equals(id)) return "BCB/.F./.F./BHB/BHB/F.F|BKB/FKF/FKF/HKH/HKH/FKF|BBB/.F./.F./BGB/BGB/F.F";
+        if ("cinderheart_engine".equals(id)) return "BCB/HBH/BBB/BBB/BBB/BBB/BBB/HBH|FKF/GKG/FKF/GKG/FKF/GKG/FKF/FKF|BBB/FBF/BBB/FBF/BBB/FBF/BKB/FBF";
+        if ("wyrmheart_engine".equals(id)) return "BBCBB/HBBBH/BBBBB/BBBBB/BBBBB/BBBBB/BBBBB/BBBBB/BBBBB/HBBBH|FBKBF/GBKBG/FBKBF/GBKBG/FBKBF/GBKBG/FBKBF/GBKBG/FBKBF/FBKBF|FBKBF/GBKBG/FBKBF/GBKBG/FBKBF/GBKBG/FBKBF/GBKBG/FBKBF/FBKBF|FBKBF/GBKBG/FBKBF/GBKBG/FBKBF/GBKBG/FBKBF/GBKBG/FBKBF/FBKBF|BBBBB/FBBBF/BBBBB/FBBBF/BBBBB/FBBBF/BBBBB/FBBBF/BBKBB/FBBBF";
+        if ("pitchfire_burner".equals(id)) return "BCB/HBH/BBB/HBH|FKF/GKG/FKF/FKF|BBB/FBF/BKB/FBF";
         return GrandLayouts.of(id);
     }
 

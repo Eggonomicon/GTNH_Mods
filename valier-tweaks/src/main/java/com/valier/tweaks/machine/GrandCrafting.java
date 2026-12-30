@@ -42,6 +42,13 @@ final class GrandCrafting {
                 return new Object[] { 5, TurbineWork.donor(k), ItemList.Electric_Motor_IV };
             case PLASMA_TURBINE:
                 return new Object[] { 8, TurbineWork.donor(k), ItemList.Electric_Motor_UV };
+            case LARGE_ENGINE:
+                return new Object[] { 4, ItemList.LargeCombustionEngine, ItemList.Electric_Motor_EV };
+            case EXTREME_ENGINE:
+                return new Object[] { 5, ItemList.ExtremeCombustionEngine, ItemList.Electric_Motor_IV };
+            case SEMI_BURNER:
+                return new Object[] { 4, gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Controller_LargeSemifluidGenerator,
+                    ItemList.Electric_Pump_EV };
             case HARMONY:
                 return new Object[] { 8, tectech.thing.CustomItemList.TimeAccelerationFieldGeneratorTier0.get(1), ItemList.Electric_Pump_UV };
             case STAR_FORGE:
@@ -210,6 +217,7 @@ final class GrandCrafting {
             }
             if (k == GrandKind.HARMONY && !HarmonyWork.available()) continue;
             if (PowerRules.rotating(k) && TurbineWork.donor(k)==null) continue;
+            if (PowerRules.engine(k) && (!MachineProfile.gregTech() || !EngineWork.available(k))) continue;
             Object[] o = of(k);
             int t = (Integer) o[0];
             SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THT", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'H', SoloCrafting.HULL[t], 'B',

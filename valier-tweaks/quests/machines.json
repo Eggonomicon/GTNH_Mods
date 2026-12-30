@@ -8657,7 +8657,7 @@
     {
       "key": "machines.solo_pollution_detector",
       "name": "§b§lArcane Pollution Detector",
-      "desc": "§eWhy§r\nPollution brings sickness, dead plants and acid rain. Measure it before it does, and let the signal start a Scrubber.\n\n§eTry it§r\nPlace the Detector in the chunk you want to measure. Attach a comparator and start on the most sensitive range. It needs no EU.\n\n§eCheck the result§r\nRecord the signal before and after a cleanup pass. A charged overclock shortens the interval between readings.\n\n§eIf it stalls§r\nIf the signal stays at maximum, choose a wider range. A disabled pollution system reports its own status.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "desc": "§eWhy§r\nPollution brings sickness, dead plants and acid rain. Measure it before it does, and let the signal start a Scrubber.\n\n§eTry it§r\nPlace the Detector in the chunk you want to measure. Attach a comparator and start on the most sensitive range. It needs no EU.\n\n§eCheck the result§r\nRecord the signal before and after a cleanup pass. A charged overclock shortens the interval between readings.\n\n§eIf it stalls§r\nIf the signal stays at maximum, choose a wider range. A disabled pollution system reports its own status.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note] If its menu says that pollution is off, this world has none and you can do without it.",
       "icon": {
         "id": "valiertweaks:arcane_machine_4",
         "damage": 14
@@ -8684,7 +8684,7 @@
     {
       "key": "machines.solo_pollution_scrubber",
       "name": "§b§lArcane Pollution Scrubber",
-      "desc": "§eWhy§r\nBoilers and big furnaces foul their chunk. One Scrubber beside them keeps it clean, and sleeps when it is.\n\n§eTry it§r\nPlace the Scrubber in the affected chunk and install a serviceable air filter. Supply EU or magical charge and leave the Detector nearby.\n\n§eCheck the result§r\nWatch local pollution decline and filter wear increase. Test a paid boost only while the chunk needs cleaning.\n\n§eIf it stalls§r\nClean air requires no work. Check the filter, power and pollution setting if a dirty chunk stays unchanged.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "desc": "§eWhy§r\nBoilers and big furnaces foul their chunk. One Scrubber beside them keeps it clean, and sleeps when it is.\n\n§eTry it§r\nPlace the Scrubber in the affected chunk and install a serviceable air filter. Supply EU or magical charge and leave the Detector nearby.\n\n§eCheck the result§r\nWatch local pollution decline and filter wear increase. Test a paid boost only while the chunk needs cleaning.\n\n§eIf it stalls§r\nClean air requires no work. Check the filter, power and pollution setting if a dirty chunk stays unchanged.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note] If its menu says that pollution is off, this world has none and you can do without it.",
       "icon": {
         "id": "valiertweaks:arcane_machine_4",
         "damage": 15
@@ -10176,7 +10176,7 @@
     {
       "key": "machines.grand_zephyr_sanctum",
       "name": "§b§lZephyr Sanctum",
-      "desc": "§eWhy§r\nSmog makes you ill and kills the trees. This tower takes it out of nine chunks at once, with 2.5 times the air of an Electric Air Filter for the same EU.\n\n§eTry it§r\nFit an LV core and give it power. Put a turbine rotor and eight LV muffler hatches in its slots. Leave the two blocks inside the tower empty.\n\n§eCheck the result§r\nAs soon as there are 10,000 pollution around it, the green columns rise and a Pollution Detector shows less every second. An Adsorption Filter doubles that for five minutes.\n\n§eIf it stalls§r\nBelow 10,000 it rests and costs nothing. It needs room for the used filter. For 25 or 49 chunks, put a better air filter controller in a slot; those need an HV or an IV core.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "desc": "§eWhy§r\nSmog makes you ill and kills the trees. This tower takes it out of nine chunks at once, with 2.5 times the air of an Electric Air Filter for the same EU.\n\n§eTry it§r\nFit an LV core and give it power. Put a turbine rotor and eight LV muffler hatches in its slots. Leave the two blocks inside the tower empty.\n\n§eCheck the result§r\nAs soon as there are 10,000 pollution around it, the green columns rise and a Pollution Detector shows less every second. An Adsorption Filter doubles that for five minutes.\n\n§eIf it stalls§r\nBelow 10,000 it rests and costs nothing. It needs room for the used filter. For 25 or 49 chunks, put a better air filter controller in a slot; those need an HV or an IV core.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note] If its menu says that pollution is off, this world has none and you can do without it.",
       "icon": {
         "id": "valiertweaks:grand_machine_4",
         "damage": 7
@@ -10329,6 +10329,90 @@
             {
               "id": "valiertweaks:grand_machine_4",
               "damage": 10
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_cinderheart_engine",
+      "name": "§b§lCinderheart Engine",
+      "desc": "§eWhy§r\nOne hall instead of a row of diesel generators: twice the EU of GregTech's Large Combustion Engine, and a tenth more from every mB of fuel.\n\n§eTry it§r\nFit an EV core. Pipe in a diesel fuel and lubricant. Put an EV cable at the front of the controller, and leave the block over the chimney empty.\n\n§eCheck the result§r\nIt warms up for half a minute, then makes 4,096 EU a tick. Now add oxygen gas: 12,288 EU a tick for twice the fuel.\n\n§eIf it stalls§r\nNo lubricant or a blocked chimney stops it. Three more of GregTech's controllers in its slots make it four engines in one. Magic multiplies the EU, not the fuel.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_4",
+        "damage": 11
+      },
+      "x": 672,
+      "y": 1296,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_4",
+              "damage": 11
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_wyrmheart_engine",
+      "name": "§b§lWyrmheart Engine",
+      "desc": "§eWhy§r\nThe best diesel fuels deserve a better engine. This one makes as much as five Cinderhearts, and a tenth more from each mB than GregTech's Extreme Combustion Engine.\n\n§eTry it§r\nFit an IV core. Pipe in high octane gasoline or another diesel fuel, and lubricant. Put an IV cable at the front of the controller.\n\n§eCheck the result§r\nAfter 25 seconds it makes 21,800 EU a tick, and with liquid oxygen 65,400.\n\n§eIf it stalls§r\nIt wants its oxygen liquid: the gas does nothing here. It is 5 wide, 5 high and 10 long, so use the hologram. For four engines with oxygen fit a LuV core or better.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_4",
+        "damage": 12
+      },
+      "x": 576,
+      "y": 1344,
+      "requires": [
+        "machines.grand_cinderheart_engine",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_4",
+              "damage": 12
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_pitchfire_burner",
+      "name": "§b§lPitchfire Burner",
+      "desc": "§eWhy§r\nCreosote and biomass pile up in every base. The Pitchfire turns those thick fuels into serious EU, with twice the power of GregTech's large burner.\n\n§eTry it§r\nFit an EV core. Pipe in creosote or another semifluid fuel, and lubricant. Put an EV cable at the front of the controller.\n\n§eCheck the result§r\nIt warms up, then makes 4,096 EU a tick. With oxygen gas it makes 12,288 for twice the fuel.\n\n§eIf it stalls§r\nNEI lists its fuels under the semifluid generator. Thin fuels go fast: feed it from a large tank. Keep the block over its chimney free.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_4",
+        "damage": 13
+      },
+      "x": 624,
+      "y": 1344,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_4",
+              "damage": 13
             }
           ],
           "consume": false

@@ -76,6 +76,7 @@ public class GrandSelfTest {
         step("geothermal25", this::geothermal25);
         step("air30", this::air30);
         step("turbines32", this::turbines32);
+        step("engines33", this::engines33);
         step("thermal24", this::thermal24);
         step("harmony18", this::harmony18);
         step("starforge17", this::starforge17);
@@ -260,6 +261,26 @@ public class GrandSelfTest {
             check(b.length==6 && b.parallel()==1 && k.shape.width()==3, "3 x 3 x 6");
             check(PowerRules.output(k,0,2,2) && PowerRules.packets(k,0,false)==16 && !PowerRules.input(k,0,2,3), "front EU only");
             check(ArcaneDrive.minimum(k)==TurbineWork.tier(k) && k.modes().length==2, "gate and fit");
+            clear();
+        }
+    }
+
+    private void engines33() {
+        for (GrandKind k : new GrandKind[]{GrandKind.LARGE_ENGINE,GrandKind.EXTREME_ENGINE,GrandKind.SEMI_BURNER}) {
+            TileGrandMachine b=machine(k,3);
+            int depth=k==GrandKind.EXTREME_ENGINE?10:k==GrandKind.LARGE_ENGINE?8:4;
+            check(EngineWork.available(k) && GrandWork.of(k) instanceof EngineWork, "engine installed");
+            check(b.length==depth && !b.pulls() && b.parallel()==1, "engine dimensions and reserved slots");
+            SoloSelfTest.tier(b,8);
+            check(b.volts()==524288 && b.euCap()==130.0*b.volts(), "the core's voltage, and room for two ticks");
+            check(b.valid(0,EngineWork.donor(k)) && b.valid(2,EngineWork.donor(k)) && !b.valid(3,EngineWork.donor(k)) && !b.valid(0,new ItemStack(net.minecraft.init.Items.stick)), "three places for more engines");
+            if (depth==10) {
+                net.minecraft.nbt.NBTTagCompound t=new net.minecraft.nbt.NBTTagCompound();
+                b.writeToNBT(t);
+                TileGrandMachine restored=new TileGrandMachine();
+                restored.readFromNBT(t);
+                check(restored.length==10 && restored.checkIn==1, "deep controller reload");
+            }
             clear();
         }
     }
@@ -543,7 +564,7 @@ public class GrandSelfTest {
             b.each((x, yy, z) -> {
                 if (GrandShape.port(world.getBlockMetadata(x, yy, z) & 7)) at.add(new int[] { x, yy, z });
             });
-            if (at.size() != (k == GrandKind.FUSION ? 21 : k == GrandKind.EXTREME ? 5 : k == GrandKind.THERMAL_BOILER ? 7 : 2)) bad += k + " has " + at.size() + " places for hatches; ";
+            if (at.size() != (k == GrandKind.FUSION ? 21 : k == GrandKind.EXTREME ? 5 : k == GrandKind.THERMAL_BOILER ? 7 : PowerRules.rotating(k) ? 6 : PowerRules.engine(k) ? 4 : 2)) bad += k + " has " + at.size() + " places for hatches; ";
             for (int h = 0; h < BlockGrandPart.HATCHES.length; h++) for (int[] p : at) {
                 world.setBlock(p[0], p[1], p[2], ModBlocks.grandHatch, h, 3);
                 b.check();

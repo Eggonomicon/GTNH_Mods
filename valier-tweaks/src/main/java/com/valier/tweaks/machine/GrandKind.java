@@ -67,7 +67,10 @@ public enum GrandKind implements MachineKind {
     AIR_FILTER("zephyr_sanctum", "Zephyr Sanctum", 0x74E9D4, 1, false, 0, 1, 1),
     HP_TURBINE("gale_turbine", "Gale Turbine", 0x6BE8EF, 1, true, 0, 1, 0, "Tight", "Loose"),
     SC_TURBINE("sunspire_turbine", "Sunspire Turbine", 0xFF934C, 1, true, 0, 1, 0, "Tight", "Loose"),
-    PLASMA_TURBINE("astral_turbine", "Astral Turbine", 0xC5ABFF, 1, true, 0, 1, 0, "Tight", "Loose");
+    PLASMA_TURBINE("astral_turbine", "Astral Turbine", 0xC5ABFF, 1, true, 0, 1, 0, "Tight", "Loose"),
+    LARGE_ENGINE("cinderheart_engine", "Cinderheart Engine", 0xFFA75B, 0, true, 0, 1, 0),
+    EXTREME_ENGINE("wyrmheart_engine", "Wyrmheart Engine", 0xFF6D48, 0, true, 0, 1, 0),
+    SEMI_BURNER("pitchfire_burner", "Pitchfire Burner", 0x83D8BB, 0, true, 0, 1, 0);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -155,6 +158,12 @@ public enum GrandKind implements MachineKind {
                 return "UV. Face a same-owner PCB controller eight blocks ahead. Cool with distilled water or Super Coolant.";
             case EXTREME:
                 return "UV. Pipe in a supported hot fluid and distilled water. Separate the products and leave steam space.";
+            case LARGE_ENGINE:
+                return "EU from the diesel generator's fuels, with lubricant. Oxygen gives three times the EU for twice the fuel.";
+            case EXTREME_ENGINE:
+                return "EU from the best diesel fuels, with lubricant. Liquid oxygen gives three times the EU for twice the fuel.";
+            case SEMI_BURNER:
+                return "EU from creosote, biomass and other thick fuels, with lubricant. Oxygen gives three times the EU for twice the fuel.";
             case HP_TURBINE:
                 return "EU from superheated steam, which leaves it as ordinary steam for a Tempest.";
             case SC_TURBINE:

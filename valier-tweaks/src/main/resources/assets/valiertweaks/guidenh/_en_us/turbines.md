@@ -29,7 +29,7 @@ They are 3 wide, 3 high and 6 long. The cable goes to the front of the controlle
 
 ## Tight and Loose
 
-The rotor can sit in two ways; the button in its menu changes it. **Tight** gets more EU from each mB. **Loose** takes more steam at once and gets less from each mB. Which makes more power depends on the rotor, so try both.
+The rotor can sit in two ways; the button in its menu changes it. **Tight** gets the most EU from each mB. **Loose** takes much more at once and makes more EU a tick, but gets a third less from each mB.
 
 ## Cable
 

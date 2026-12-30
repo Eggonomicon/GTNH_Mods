@@ -8,7 +8,7 @@ navigation:
 
 # Clean air
 
-Three machines take care of pollution:
+Three machines take care of pollution. If their menu says that pollution is off, this world has none, and you can do without them.
 
 | | Cleans |
 | --- | --- |

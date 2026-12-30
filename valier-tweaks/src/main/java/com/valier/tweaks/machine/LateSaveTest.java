@@ -58,7 +58,7 @@ final class LateSaveTest {
             n++;
         }
         n = 0;
-        for (SoloKind k : SoloKind.values()) if (k.ordinal() >= SoloKind.STEAM_TURBINE.ordinal()) {
+        for (SoloKind k : SoloKind.values()) if (k.ordinal() >= SoloKind.STEAM_TURBINE.ordinal() && !TileEngraving.handles(k)) { // the benches hold nothing
             int x = x0 + n % 28 * 4, z = z0 + 64 + n / 28 * 4;
             MachineShots.solo(w, x, y0, z, k, 2 + n % 4);
             all.add((TileSoloMachine) w.getTileEntity(x, y0, z));

@@ -60,6 +60,10 @@ abstract class GrandWork extends SoloWork {
             case SC_TURBINE:
             case PLASMA_TURBINE:
                 return new TurbineWork(k);
+            case LARGE_ENGINE:
+            case EXTREME_ENGINE:
+            case SEMI_BURNER:
+                return new EngineWork(k);
             case HARMONY:
                 return HarmonyWork.available() ? new HarmonyWork() : null;
             case STAR_FORGE:

@@ -189,6 +189,7 @@ public class TileSoloMachine extends TileRecipeMachine
     /** An infusion may have more parts than it has slots: it takes those straight from the barrels. */
     @Override
     boolean pulls() {
+        if (PowerRules.engine(kind())) return false; // spare controllers go in by hand
         if (RoutingWork.handles(kind()) || kind() == SoloKind.DRAWER_FRAMER) return false; // each of its slots has its own part
         return !SoloKind.genetics(kind()) && !GridWork.managed(kind()) && !PowerRules.solar(kind()) && kind() != SoloKind.INFUSER && kind() != GrandKind.CIRCUIT_LINE
             && kind() != GrandKind.RESEARCH && kind() != GrandKind.ASSEMBLY && kind() != GrandKind.MOLECULAR && kind() != GrandKind.ELEVATOR && kind() != GrandKind.FUSION && kind() != GrandKind.STAR_FORGE && kind() != GrandKind.HARMONY && kind() != GrandKind.COOLING && kind() != GrandKind.EXTREME;
@@ -551,6 +552,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     int pour(FluidStack f, boolean real) {
+        if (PowerRules.engine(kind()) && f != null && f.tag != null) return 0;
         return f == null || f.amount <= 0 || !pours(f.getFluid()) ? 0 : add(fluidIn, f, f.amount, real);
     }
 

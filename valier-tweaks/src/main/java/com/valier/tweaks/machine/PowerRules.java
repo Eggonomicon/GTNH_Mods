@@ -32,8 +32,13 @@ public final class PowerRules {
         return k == GrandKind.HP_TURBINE || k == GrandKind.SC_TURBINE || k == GrandKind.PLASMA_TURBINE;
     }
 
+    /** 2.24.0: the large engines. */
+    public static boolean engine(MachineKind k) {
+        return k == GrandKind.LARGE_ENGINE || k == GrandKind.EXTREME_ENGINE || k == GrandKind.SEMI_BURNER;
+    }
+
     public static boolean source(MachineKind k) {
-        return rotating(k) || fuelled(k) || isotope(k) || k == SoloKind.SOLAR_PANEL || k == SoloKind.STEAM_TURBINE || k == SoloKind.COMBUSTION || k == SoloKind.GAS_TURBINE
+        return engine(k) || rotating(k) || fuelled(k) || isotope(k) || k == SoloKind.SOLAR_PANEL || k == SoloKind.STEAM_TURBINE || k == SoloKind.COMBUSTION || k == SoloKind.GAS_TURBINE
             || k == SoloKind.SEMIFLUID || k == GrandKind.TEMPEST || k == GrandKind.STARFIRE;
     }
 

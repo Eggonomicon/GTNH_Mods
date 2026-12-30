@@ -63,6 +63,7 @@ For EU and magic. [How they all work](grand.md).
 - [Solid generators](isotopes.md)
 - [Liquid generators](fuels.md)
 - [Cleaning the air](air.md)
+- [Combustion halls](engines.md)
 - [Turbine trains](turbines.md)
 - [Geothermal power](geothermal.md)
 - [Cooling and heat recovery](thermal.md)

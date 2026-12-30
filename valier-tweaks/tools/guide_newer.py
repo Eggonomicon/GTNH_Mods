@@ -116,12 +116,21 @@ PAGES = {
     'astral_turbine': ('turbines', None, 'EU from plasma, and the cooled fluid back.',
         [CORE % 'UV', 'Put a turbine rotor in, and spare ones beside it.', 'Pipe plasma in, and the cooled fluid out.', 'Put the cable at the **front** of the controller. The eight blocks around the cable stay empty.'],
         ['The cooled fluid or the EU has nowhere to go.', 'Something stands before its front.', 'It takes about half a minute to reach full speed.'], None),
+    'cinderheart_engine': ('engines', None, 'EU from the diesel generator\'s fuels, by the ten thousand.',
+        [CORE % 'EV', 'Pipe in a fuel of the diesel generator, and lubricant.', 'If you like, pipe in oxygen gas: three times the EU for twice the fuel.', 'Take the EU from the **front** of the controller.', 'Leave the block over its chimney empty. That is in the middle, in the second row from the back.'],
+        ['No lubricant, or something on the chimney.', 'Nothing takes the EU.', 'It warms up for half a minute before it gives full power.'], None),
+    'wyrmheart_engine': ('engines', None, 'The largest engine: five times the Cinderheart, for the best fuels.',
+        [CORE % 'IV', 'Pipe in a fuel of the diesel generator, and lubricant.', 'If you like, pipe in **liquid** oxygen: three times the EU for twice the fuel.', 'Take the EU from the **front** of the controller.', 'Leave the block over its chimney empty. That is in the middle, in the second row from the back.'],
+        ['No lubricant, or something on the chimney.', 'Oxygen gas doesn\'t help it: it has to be liquid.', 'It warms up for 25 seconds before it gives full power.'], None),
+    'pitchfire_burner': ('engines', None, 'EU from creosote, biomass and other thick fuels.',
+        [CORE % 'EV', 'Pipe in a fuel of the semifluid generator, and lubricant.', 'If you like, pipe in oxygen gas: three times the EU for twice the fuel.', 'Take the EU from the **front** of the controller.', 'Leave the block over its chimney empty. That is in the middle, in the second row from the back.'],
+        ['No lubricant, or something on the chimney.', 'Nothing takes the EU.', 'It warms up for half a minute before it gives full power.'], None),
 }
 OC = '| x2, x3, x4 | Not possible | That many times the speed, for no more EU, steam or fuel |\n'
 MORE = {'astral_research_station': 'Each unit of computation counts that many times', 'aether_elevator_relay': 'Sends that many times as much. The extra EU is made of magic: one charge for every 32 EU',
         'stellar_fuel_chalice': 'Brings that many burns at a time', 'aether_harmony_feeder': 'Sends that many times as much',
         'rime_condenser': 'That many times the help', 'emberfall_exchanger': 'That many times the speed, and 10% more steam for each level',
-        **{i: 'That many times the EU, from the same fuel' for i in ('gale_turbine', 'sunspire_turbine', 'astral_turbine')},
+        **{i: 'That many times the EU, from the same fuel' for i in ('gale_turbine', 'sunspire_turbine', 'astral_turbine', 'cinderheart_engine', 'wyrmheart_engine', 'pitchfire_burner')},
         'zephyr_sanctum': 'Cleans that many times as much, for no more EU',
         'brimstone_boiler': 'That many times the steam, with as much more water, from the same hot fluid'}
 
