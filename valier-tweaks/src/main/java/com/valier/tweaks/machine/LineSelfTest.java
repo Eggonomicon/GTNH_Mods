@@ -361,12 +361,58 @@ final class LineSelfTest {
                 }
             }
             marks += (mk == 1 ? "" : ", ") + n;
+            large(mk, store);
         }
         SelfTest.log(String.format("RIVAL Aether Fusion Ring: %d fusions (Mark I to V: %s), at least %.2f times as fast as GregTech's on the same power. Cold: %s", all, marks, faster, first));
         SelfTest.check(all > 0 && s.isEmpty(), "all " + all + " fusions run on their mark, pay the ignition, and go cold without power, keeping their fuel (" + (s.length() > 600 ? s.substring(0, 600) : s) + ")");
     }
 
     private int hatches;
+
+    /** The ring of that mark with a Compact Fusion Computer in it, beside GregTech's own: 64 fusions, more for easy ones. */
+    private void large(int mk, long[] store) {
+        String s = "";
+        int[] extra = { 4, 3, 2, 1 };
+        int n = 0;
+        double least = 1e9;
+        for (GTRecipe r : RecipeMaps.fusionRecipes.getAllRecipes()) {
+            long start = r.getMetadataOrDefault(GTRecipeConstants.FUSION_THRESHOLD, 0L), volts = ItemVoltageCore.volts(mk + 5);
+            if (!r.mEnabled || r.mFakeRecipe || start <= 0 || start > store[mk] || r.mEUt > volts || r.mFluidInputs.length != 2) continue;
+            if (++n % (mk < 4 ? 5 : 9) != 1 && start <= store[mk - 1]) continue;
+            fresh(Math.min(ItemVoltageCore.MAX, mk + 7));
+            m.check();
+            m.slots[0] = FusionWork.large(mk);
+            if (!m.valid(0, m.slots[0])) s += "no place for a compact computer; ";
+            m.own.setLong("FusionCapacitor", start);
+            for (int i = 0; i < 2; i++) m.fluidIn[i] = new FluidStack(r.mFluidInputs[i], m.fluidCap());
+            eu = ticks = 0;
+            nanos = steps = 0;
+            long first = 0, from = 0;
+            double paid = 0;
+            while (ticks < 60_000 && (first == 0 || m.finished < first * 6)) {
+                boolean had = first > 0;
+                step();
+                for (int i = 0; i < 2; i++) if (m.fluidIn[i] == null || m.fluidIn[i].amount < m.fluidCap() / 2) m.fluidIn[i] = new FluidStack(r.mFluidInputs[i], m.fluidCap());
+                java.util.Arrays.fill(m.fluidOut, null);
+                if (!had && m.finished > 0) {
+                    first = m.finished;
+                    from = (long) ticks;
+                }
+                if (had) paid += m.used;
+            }
+            int most = 1;
+            for (int low = mk; low > 1 && start < store[low - 1]; low--) most++;
+            gregtech.api.objects.overclockdescriber.FusionOverclockDescriber od = mk <= 3 ? new gregtech.api.objects.overclockdescriber.FusionOverclockDescriber((byte) (mk + 5), store[mk])
+                : new gregtech.api.util.AdvancedFusionOverclockDescriber((byte) (mk + 5), store[mk]);
+            gregtech.api.util.OverclockCalculator oc = od.createCalculator(new gregtech.api.util.OverclockCalculator().setRecipeEUt(r.mEUt).setDuration(r.mDuration).setEUt(volts).setAmperage(1).setAmperageOC(false).setUnlimitedTierSkips(), r).calculate();
+            double rate = (m.finished - first) / (double) (ticks - from), theirs = 64.0 * most / oc.getDuration(), each = paid / (m.finished - first), bill = (double) oc.getConsumption() * oc.getDuration();
+            least = Math.min(least, rate / theirs);
+            if (first == 0 || rate < 1.95 * theirs || each > .77 * bill) s += r.mFluidOutputs[0].getLocalizedName() + ": " + rate + " a tick against " + theirs + ", " + each + " EU against " + bill + ", status " + m.status + "; ";
+            if (n == 1 || start > store[mk - 1]) SelfTest.log(String.format("RIVAL Aether Fusion Ring, compact mark %d, %s: %.1f fusions a tick for %.3g EU each; GregTech's %.1f for %.3g; %.2f us a tick", mk, r.mFluidOutputs[0].getLocalizedName(), rate, each, theirs, bill,
+                nanos / 1000.0 / steps));
+        }
+        SelfTest.check(n > 0 && s.isEmpty(), String.format("a compact fusion computer of mark %d in the ring: at least %.2f times GregTech's fusions for 75%% of the EU (%s)", mk, least, s.length() > 600 ? s.substring(0, 600) : s));
+    }
 
     /** The planets' tables, with this world told that it is a station over each of them. */
     private void siphon() {

@@ -67,6 +67,10 @@ final class GrandCrafting {
                 return new Object[] { 9, goodgenerator.loader.Loaders.CompAssline.copy(), ItemList.Robot_Arm_UHV };
             case MOLECULAR:
                 return new Object[] { 5, ItemList.LargeMolecularAssembler, ItemList.Emitter_IV };
+            case DECAY:
+                return new Object[] { 4, DecayWork.donor(), ItemList.Conveyor_Module_EV };
+            case PLASMA:
+                return new Object[] { 11, PlasmaWork.donor(), ItemList.Electric_Pump_UIV };
             case ARENA:
                 return new Object[] { 4, ArenaWork.donor(), ItemList.Robot_Arm_EV };
             case QUANTUM:
@@ -974,9 +978,15 @@ final class GrandCrafting {
                 ValierRecipes.assembler(BlockGrandMachine.item(k, 1), 60, gregtech.api.enums.TierEU.RECIPE_HV, parts);
                 continue;
             }
-            if (k == GrandKind.QUANTUM && !QuantumWork.available() || k == GrandKind.ARENA && !ArenaWork.available()) continue;
+            if (k == GrandKind.QUANTUM && !QuantumWork.available() || k == GrandKind.ARENA && !ArenaWork.available() || k == GrandKind.DECAY && !DecayWork.available()
+                || k == GrandKind.PLASMA && !PlasmaWork.available()) continue;
             Object[] o = of(k);
             int t = (Integer) o[0];
+            if (k == GrandKind.PLASMA) { // from both of GregTech's
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THM", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'M',
+                    ItemList.Machine_Multi_TranscendentPlasmaMixer, 'H', SoloCrafting.HULL[t], 'B', brass, 'K', core);
+                continue;
+            }
             SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THT", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'H', SoloCrafting.HULL[t], 'B',
                 brass, 'K', core);
         }

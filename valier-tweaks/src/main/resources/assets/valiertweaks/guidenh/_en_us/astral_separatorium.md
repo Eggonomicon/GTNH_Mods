@@ -35,6 +35,8 @@ Takes things apart and puts them together: spins, electrolyzes, mixes, bathes, w
 
 One recipe takes 12% of the time and 80% of the EU a tick that GregTech lists.
 
+**Centrifuge** is better still: 65% of the EU, and from a **ZPM core** up three times as many at once. From UIV on each core also doubles the speed. That is more than twice what a Spinmatron-2737 does with the best rotors there are. It needs no rotors, no spin fluid and no coils, and it does the Spinmatron's heavy recipes as well. At that size send its goods to tagged barrels: its nine slots alone pass on 576 items a tick.
+
 **Items from** and **Fluid from** fill it from barrels you tag, **Items to** and **Fluid to** empty it. The filter says what it may take. Pipes, hoppers and ME interfaces work too.
 
 ## On magic

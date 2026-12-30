@@ -131,7 +131,9 @@ public enum GrandKind implements MachineKind {
     SEPARATORIUM("astral_separatorium", "Astral Separatorium", 0x5CE0FF, 2, true, 24, .12, .8, "Centrifuge", "Electrolyze", "Mix", "Bathe", "Wash", "Simple wash", "Autoclave",
         "Thermal spin"),
     MANUFACTORY("cinder_manufactory", "Cinder Manufactory", 0xFF7A3C, 2, true, 32, .16, .8, "Assemble", "Can", "Arc smelt", "Smelt", "Alloy", "Insulate"),
-    ARENA("duskbell_arena", "Duskbell Arena", 0xC79BFF, 0, true, 1, .4, .8, "All drops", "No gear", "Infernal", "Altar");
+    ARENA("duskbell_arena", "Duskbell Arena", 0xC79BFF, 0, true, 1, .4, .8, "All drops", "No gear", "Infernal", "Altar"),
+    DECAY("waning_vault", "Waning Vault", 0x9CF05A, 0, true, 1, 1, 1),
+    PLASMA("astral_worldheart", "Astral Worldheart", 0xFF6AD5, 2, true, 1, .4, .8, "Mix plasma", "Forge", "Converge");
 
     /** The Cinder Manufactory's furnace. */
     static final int SMELT = 3;
@@ -351,6 +353,10 @@ public enum GrandKind implements MachineKind {
                 return "UV+. Retain the recipe schematic and the two tiers of fusion hardware. Keep liquids separate.";
             case QUANTUM:
                 return "ZPM+. The circuits of a computer rack, in stacks. Its computation goes to your team.";
+            case DECAY:
+                return "EV+. Dusts that decay, whole loads in seconds. Alpha decay leaves helium.";
+            case PLASMA:
+                return "UIV+. Mixes plasma and forges with it. 16 heating coils in the middle tray to forge.";
             case ARENA:
                 return "EV+. Powered Spawners and a weapon. Whole rounds of kills, and no mob in the world.";
             case SCRIPTORIUM:

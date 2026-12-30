@@ -9,8 +9,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 0
       },
-      "x": 0,
-      "y": 144,
+      "x": 156,
+      "y": 72,
       "main": true,
       "requires": [],
       "tasks": [
@@ -48,8 +48,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 0
       },
-      "x": 48,
-      "y": 48,
+      "x": 156,
+      "y": 30,
       "main": true,
       "requires": [
         "logistics.intro",
@@ -97,8 +97,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 0
       },
-      "x": 96,
-      "y": 48,
+      "x": 114,
+      "y": 30,
       "requires": [
         "logistics.pipes"
       ],
@@ -137,8 +137,8 @@
         "id": "valiertweaks:fluid_pipe",
         "damage": 0
       },
-      "x": 96,
-      "y": 96,
+      "x": 156,
+      "y": -12,
       "requires": [
         "logistics.pipes"
       ],
@@ -183,8 +183,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 1
       },
-      "x": 144,
-      "y": 48,
+      "x": 72,
+      "y": 30,
       "requires": [
         "logistics.pipes.faces"
       ],
@@ -223,8 +223,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 2
       },
-      "x": 144,
-      "y": 96,
+      "x": 114,
+      "y": 72,
       "requires": [
         "logistics.pipes.faces"
       ],
@@ -263,8 +263,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 2
       },
-      "x": 144,
-      "y": 144,
+      "x": 72,
+      "y": 72,
       "requires": [
         "logistics.pipes.filters"
       ],
@@ -303,8 +303,8 @@
         "id": "valiertweaks:pipe_configurator",
         "damage": 0
       },
-      "x": 48,
-      "y": 96,
+      "x": 114,
+      "y": -12,
       "requires": [
         "logistics.pipes.fluid"
       ],
@@ -349,8 +349,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 1
       },
-      "x": 216,
-      "y": 48,
+      "x": 72,
+      "y": -12,
       "requires": [
         "logistics.pipes.request",
         "gtnh:88"
@@ -402,8 +402,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 2
       },
-      "x": 336,
-      "y": 48,
+      "x": 30,
+      "y": -12,
       "requires": [
         "logistics.pipes.advanced",
         "gtnh:1148"
@@ -455,8 +455,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 3
       },
-      "x": 336,
-      "y": 96,
+      "x": -12,
+      "y": -12,
       "requires": [
         "logistics.pipes.elite"
       ],
@@ -507,8 +507,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 4
       },
-      "x": 456,
-      "y": 48,
+      "x": 30,
+      "y": 30,
       "requires": [
         "logistics.pipes.elite",
         "gtnh:160"
@@ -560,8 +560,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 5
       },
-      "x": 528,
-      "y": 48,
+      "x": -12,
+      "y": 30,
       "requires": [
         "logistics.pipes.superior",
         "gtnh:176"
@@ -613,8 +613,8 @@
         "id": "valiertweaks:barrel",
         "damage": 0
       },
-      "x": 48,
-      "y": 192,
+      "x": 198,
+      "y": 72,
       "main": true,
       "requires": [
         "logistics.intro"
@@ -660,8 +660,8 @@
         "id": "valiertweaks:barrel",
         "damage": 0
       },
-      "x": 96,
-      "y": 192,
+      "x": 198,
+      "y": 30,
       "requires": [
         "logistics.barrels"
       ],
@@ -700,8 +700,8 @@
         "id": "valiertweaks:barrel",
         "damage": 1
       },
-      "x": 144,
-      "y": 192,
+      "x": 198,
+      "y": -12,
       "requires": [
         "logistics.barrels.settings"
       ],
@@ -740,8 +740,8 @@
         "id": "valiertweaks:barrel_controller",
         "damage": 0
       },
-      "x": 96,
-      "y": 240,
+      "x": 240,
+      "y": 72,
       "requires": [
         "logistics.barrels"
       ],
@@ -786,13 +786,13 @@
         "id": "valiertweaks:barrel_controller",
         "damage": 0
       },
-      "x": 144,
-      "y": 240,
+      "x": 282,
+      "y": 72,
       "requires": [
         "logistics.barrels.controller",
         {
           "key": "logistics.pipes.request",
-          "type": "hidden"
+          "type": "implicit"
         }
       ],
       "tasks": [
@@ -830,8 +830,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 1
       },
-      "x": 216,
-      "y": 192,
+      "x": 240,
+      "y": -12,
       "requires": [
         "logistics.barrels.linked",
         "gtnh:88"
@@ -877,8 +877,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 2
       },
-      "x": 336,
-      "y": 192,
+      "x": 240,
+      "y": 30,
       "requires": [
         "logistics.barrels.lv",
         "gtnh:1148"
@@ -924,8 +924,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 3
       },
-      "x": 456,
-      "y": 192,
+      "x": 282,
+      "y": 30,
       "requires": [
         "logistics.barrels.mv",
         "gtnh:160"
@@ -971,8 +971,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 4
       },
-      "x": 528,
-      "y": 192,
+      "x": 282,
+      "y": -12,
       "requires": [
         "logistics.barrels.hv",
         "gtnh:176"
@@ -1018,8 +1018,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 5
       },
-      "x": 600,
-      "y": 192,
+      "x": 324,
+      "y": -12,
       "requires": [
         "logistics.barrels.ev",
         "gtnh:213"
@@ -1065,8 +1065,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 6
       },
-      "x": 672,
-      "y": 192,
+      "x": 324,
+      "y": 30,
       "requires": [
         "logistics.barrels.iv",
         "gtnh:1493"
@@ -1112,8 +1112,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 0
       },
-      "x": 216,
-      "y": 336,
+      "x": 198,
+      "y": 156,
       "main": true,
       "requires": [
         "logistics.intro",
@@ -1164,8 +1164,8 @@
         "id": "valiertweaks:grid_point",
         "damage": 0
       },
-      "x": 264,
-      "y": 336,
+      "x": 198,
+      "y": 198,
       "requires": [
         "logistics.grid"
       ],
@@ -1204,8 +1204,8 @@
         "id": "valiertweaks:grid_point",
         "damage": 0
       },
-      "x": 264,
-      "y": 288,
+      "x": 198,
+      "y": 114,
       "requires": [
         "logistics.grid"
       ],
@@ -1244,8 +1244,8 @@
         "id": "valiertweaks:grid_cell",
         "damage": 0
       },
-      "x": 264,
-      "y": 384,
+      "x": 156,
+      "y": 156,
       "requires": [
         "logistics.grid"
       ],
@@ -1290,8 +1290,8 @@
         "id": "valiertweaks:grid_controller",
         "damage": 0
       },
-      "x": 336,
-      "y": 336,
+      "x": 156,
+      "y": 198,
       "requires": [
         "logistics.grid.networks",
         "gtnh:1148"
@@ -1337,8 +1337,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 1
       },
-      "x": 384,
-      "y": 384,
+      "x": 156,
+      "y": 114,
       "requires": [
         "logistics.grid",
         "gtnh:1148"
@@ -1390,8 +1390,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 2
       },
-      "x": 456,
-      "y": 336,
+      "x": 114,
+      "y": 114,
       "requires": [
         "logistics.grid.mv",
         "gtnh:160"
@@ -1443,8 +1443,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 3
       },
-      "x": 528,
-      "y": 336,
+      "x": 114,
+      "y": 156,
       "requires": [
         "logistics.grid.hv",
         "gtnh:176"
@@ -1496,8 +1496,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 4
       },
-      "x": 600,
-      "y": 336,
+      "x": 72,
+      "y": 156,
       "requires": [
         "logistics.grid.ev",
         "gtnh:213"
@@ -1549,8 +1549,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 5
       },
-      "x": 672,
-      "y": 336,
+      "x": 72,
+      "y": 114,
       "requires": [
         "logistics.grid.iv",
         "gtnh:1493"
@@ -1602,8 +1602,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 6
       },
-      "x": 744,
-      "y": 336,
+      "x": 30,
+      "y": 114,
       "requires": [
         "logistics.grid.luv",
         "gtnh:2610"
@@ -1655,8 +1655,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 7
       },
-      "x": 816,
-      "y": 336,
+      "x": 30,
+      "y": 156,
       "requires": [
         "logistics.grid.zpm",
         "gtnh:2613"

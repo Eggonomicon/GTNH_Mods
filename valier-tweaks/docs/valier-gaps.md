@@ -10,6 +10,10 @@ Sorted 30 Dec 2026 from Codex's `gap-status.csv` (53 open, 5 partial, 1 staged, 
 | Quantum Computer (15311) | Astral Mnemonic Engine | `soloworks`: twice the computation of GregTech's |
 | Research Completer (13001) | Sable Scriptorium | `grandmachines`, `soloworks` |
 | L.E.S.U. (12600), Entropic Processor (15750), Space Project Manager (14012), Space Research Module (14013) | none needed | GregTech's cannot be made in this pack |
+| Decay Warehouse (15751) | Waning Vault | `soloworks`: a full load in 40 ticks or less, half the EU |
+| Transcendent Plasma Mixer (1006), Plasma Forge (1004) | Astral Worldheart | `soloworks`: 9 mixes, 81 forgings; at least 4.9 times the forge's speed |
+| Spinmatron-2737 (1033) | Astral Separatorium, **Centrifuge** | `soloworks`: its heavy recipes too |
+| Compact Fusion Computers (32019 and up), FusionTech (965) | Aether Fusion Ring with compact computers in it | `soloworks`: twice the speed, 75% of the EU |
 | Volcanus (963) | Infernal Furnace, Skyfire Foundry | same recipes (blast furnace) |
 | Hi-Amp Transformer (877), Naquadah Reactor (1188), Modification Table (12071), Name Remover (12070) | Transformer, Resonance Reactors I to V, Aegis Bench, Name Eraser | `soloworks` |
 
@@ -47,15 +51,6 @@ Each recipe is run in our machine and must give GregTech's goods and chances, in
 ## Recheck: nothing of ours
 
 Monster Repellator, Large Essentia Smeltery, Wireless Charger. The first two are small jobs; the third needs a look at how it finds players, for TPS.
-
-## Open: worth building next, in this order
-
-| GregTech's | Made at | Why |
-|---|---|---|
-| Decay Warehouse (15751) | EV | one recipe list, passive |
-| Spinmatron-2737 (1033) | ZPM | centrifuge at a scale the Separatorium does not reach |
-| Compact Fusion Computer (32019), FusionTech (965) | LuV, UHV | more tiers for the Aether Fusion Ring rather than a new machine |
-| Transcendent Plasma Mixer (1006), Plasma Forge (1004) | UIV | two recipe lists, gate the endgame |
 
 ## Open: groups to plan as one project each
 

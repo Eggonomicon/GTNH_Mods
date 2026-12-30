@@ -186,6 +186,7 @@ public class ItemBlockGrand extends ItemBlock {
         if (k == GrandKind.FUSION) {
             tip.add(g + "LuV core or better, 1 to 16 energy hatches, matching coils.");
             tip.add(l + "Fills its EU store before the first ignition.");
+            tip.add(l + "A Compact Fusion Computer in place one: 96 fusions at once or more.");
             return;
         }
         if (k == GrandKind.STAR_FORGE) {
@@ -342,6 +343,18 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(g + "ZPM+ | Computation for your team's wireless network, from the circuits of a computer rack.");
             tip.add(l + "Twice what each gives in a Quantum Computer. No vents, no heat, nothing wears.");
             tip.add(l + "On magic 2, 3 or 4 times the computation for the same EU.");
+            return;
+        }
+        if (k == GrandKind.DECAY) {
+            tip.add(g + "EV+ | Neptunium, protactinium and radium dusts decay in loads of 576, in seconds.");
+            tip.add(l + "512 EU a dust, half of what a Decay Warehouse takes, and no store to fill first.");
+            tip.add(l + "Radium leaves 25 mB of helium a dust, and up to 3 times that on magic.");
+            return;
+        }
+        if (k == GrandKind.PLASMA) {
+            tip.add(g + "UIV+ | The recipes of the Transcendent Plasma Mixer and the Plasma Forge, for 80% of the EU in 40% of the time.");
+            tip.add(l + "Catalyst at half price from the first recipe on. 16 heating coils go in the middle tray to forge.");
+            tip.add(l + "Pays from your team's wireless EU network if that holds enough, and from cables if not.");
             return;
         }
         if (k == GrandKind.ARENA) {

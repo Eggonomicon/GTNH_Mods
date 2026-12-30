@@ -47,7 +47,7 @@ FOREIGN_MODS = ("gregtech", "minecraft", "enhancedlootbags", "dreamcraft", "bart
 NAME_MAX = 16  # BetterQuesting's FILE_NAME_MAX_LENGTH
 VISIBILITIES = {"NORMAL", "CHAIN", "UNLOCKED", "SECRET", "HIDDEN"}
 LOGICS = {"AND", "OR", "XOR", "NAND", "NOR", "XNOR"}
-PREREQ_TYPES = {"normal": None, "implicit": 1, "hidden": 2}
+PREREQ_TYPES = {"normal": None, "beside": None, "implicit": 1, "hidden": 2}  # beside: from tools/quest_layout.py
 
 SELF_CHECK_KEY = "test.quest"
 SELF_CHECK_UUID = "0964dcb2-dcb3-5831-9e1c-ba5e6fe50dde"
@@ -369,7 +369,7 @@ def load_specs(problems, folder=QUESTS):
         for i, q in enumerate(doc.get("quests", [])):
             where = f"{path.name} quest {q.get('key', '#' + str(i))}"
             q = dict(q)
-            q["_line"], q["_file"], q["_where"] = line, path.name, where
+            q["_line"], q["_file"], q["_where"] = q.get("line", line), path.name, where
             check_quest(q, where, problems, items_used)
             quests.append(q)
     for key, ln in lines.items():
@@ -378,7 +378,7 @@ def load_specs(problems, folder=QUESTS):
 
 
 QUEST_FIELDS = {"key", "name", "desc", "icon", "x", "y", "size", "requires", "tasks", "rewards", "main", "visibility",
-                "taskLogic", "questLogic"}
+                "taskLogic", "questLogic", "line", "also"}  # line: another page than its file's; also: {page: place} shown there too
 
 
 def check_quest(q, where, problems, items_used):
@@ -513,6 +513,10 @@ def check_graph(lines, quests, problems, gtnh_ids):
     for q in quests:
         if isinstance(q.get("x"), int) and isinstance(q.get("y"), int):
             per_line[q["_line"]].append(q)
+        for line, place in q.get("also", {}).items():
+            if line not in lines:
+                problems.error(f"{q['_where']}: also on unknown line {line!r}")
+            per_line[line].append({**q, "size": 24, **place})
     for line, qs in per_line.items():
         for i, a in enumerate(qs):
             sa = a.get("size", 24)
@@ -762,7 +766,8 @@ def build(lines, quests, out):
             bundle["quests"].append(bq_quest(q))
         # the line as the live database holds it: its properties and ids, and its entries (positions)
         live_line = bq_line(key, ln)
-        live_line["quests:9"] = bq_list([bq_entry(q) for q in quests if q["_line"] == key])
+        live_line["quests:9"] = bq_list([bq_entry(q) for q in quests if q["_line"] == key]
+                                        + [bq_entry({**q, "size": 24, **q["also"][key]}) for q in quests if key in q.get("also", {})])
         bundle["lines"].append({"key": key, "uuid": str(line_uuid(key)), "after": ln["after"], "line": live_line})
         order_line = f"{suffix}: {ln['name']}"
         order.append(order_line)

@@ -3,6 +3,9 @@ package com.valier.tweaks.machine;
 import java.lang.reflect.Proxy;
 import java.util.Arrays;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentData;
@@ -11,6 +14,8 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityChest;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -51,7 +56,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::arena }) {
+        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma }) {
             l.nanos = l.steps = 0;
             try {
                 q.go();
@@ -2808,6 +2813,286 @@ final class LateSelfTest {
             SelfTest.log(String.format("RIVAL Duskbell Arena, altar: %.0f LP a tick at EV (GregTech's ritual 40)", (a.getCurrentBlood() - before) / (double) ticks));
             put(5, 0, 2, net.minecraft.init.Blocks.air, 0);
         } else check(false, "Blood Magic's altar is there");
+    }
+
+    /** The Separatorium's centrifuge beside a Spinmatron with eight huge rotors of the best material there is, and its heavy recipes. */
+    private void spin() {
+        TileGrandMachine g = stand(GrandKind.SEPARATORIUM);
+        String s = "";
+        int heavy = 0;
+        gregtech.api.util.GTRecipe plain = null;
+        List<gregtech.api.util.GTRecipe> l = new ArrayList<>();
+        for (gregtech.api.util.GTRecipe r : gregtech.api.recipe.RecipeMaps.centrifugeNonCellRecipes.getAllRecipes()) {
+            if (!r.mEnabled || r.mFakeRecipe) continue;
+            if (r.getMetadataOrDefault(gregtech.api.recipe.metadata.CentrifugeRecipeKey.INSTANCE, Boolean.FALSE)) l.add(r);
+            else if (plain == null && r.mInputs.length == 0 && r.mFluidInputs.length == 1 && r.mFluidInputs[0].amount <= 1000 && r.mDuration >= 100 && r.mDuration <= 900 && r.mEUt >= 100) plain = r;
+        }
+        heavy = l.size();
+        for (int tier = 7; tier <= 13; tier++) l.add(plain);
+        int tier = 7;
+        serverutils.lib.data.Universe u = serverutils.lib.data.Universe.get();
+        boolean mine = u.getPlayer(SoloSelfTest.OWNER) == null;
+        if (mine) u.players.put(SoloSelfTest.OWNER, new serverutils.lib.data.ForgePlayer(u, SoloSelfTest.OWNER, "vtlate"));
+        String sc = String.valueOf(com.valier.tweaks.pipe.TeamScope.of(SoloSelfTest.OWNER)), tag = "";
+        com.valier.tweaks.storage.ChannelRig.clear("vtspin_");
+        for (int k = 0; k < plain.mOutputs.length; k++) if (plain.mOutputs[k] != null) {
+            String err = com.valier.tweaks.storage.ChannelRig.items(t.world, g.xCoord + 8 + k, g.yCoord, g.zCoord + 12, SoloSelfTest.OWNER, "vtspin_" + k, plain.mOutputs[k], 1);
+            if (err != null) s += err + "; ";
+            tag += (tag.isEmpty() ? "" : ",") + "vtspin_" + k;
+        }
+        for (int i = 0; i < l.size(); i++) {
+            gregtech.api.util.GTRecipe r = l.get(i);
+            boolean hard = i < heavy;
+            int core = hard ? Math.min(ItemVoltageCore.MAX, ItemVoltageCore.requiredTier(r.mEUt)) : tier++, q = core < 9 ? 12 : 22;
+            fresh(core);
+            g.mode = 0;
+            int put = hard ? 16 : 100_000;
+            boolean barrels = !hard && core >= 11; // more than nine slots can pass on in a tick
+            if (barrels) g.setTag(TileRecipeMachine.TAG_OUT, tag);
+            eu = ticks = 0;
+            while (g.finished < put && ticks < 4000) {
+                int slot = 0;
+                for (ItemStack in : r.mInputs) if (SoloSelfTest.circuit(in)) g.circuit = in.getItemDamage();
+                else g.slots[slot++] = many(in.copy(), Math.max(1, Math.min(64, in.getMaxStackSize())));
+                for (int k = 0; k < r.mFluidInputs.length; k++) g.fluidIn[k] = new FluidStack(r.mFluidInputs[k], g.fluidCap());
+                if (!barrels) java.util.Arrays.fill(g.slots, TileRecipeMachine.IN, TileRecipeMachine.IN + TileRecipeMachine.OUT, null);
+                else for (int k = 0; k < r.mOutputs.length; k++) if (r.mOutputs[k] != null) {
+                    com.valier.tweaks.storage.BarrelStore b = com.valier.tweaks.storage.BarrelChannels.get()
+                        .find(sc, "vtspin_" + k).store;
+                    b.extract(b.count() - 1, false, false);
+                }
+                java.util.Arrays.fill(g.fluidOut, null);
+                g.changed = true;
+                step(0);
+            }
+            double volts = ItemVoltageCore.volts(core), price = hard ? .7 * 16 : .7, may = volts * g.amps(), rate = g.finished / (double) ticks;
+            int at = (int) Math.max(1, Math.min(8 * q * 5 / (hard ? 32 : 1), may / (r.mEUt * price)));
+            gregtech.api.util.OverclockCalculator oc = new gregtech.api.util.OverclockCalculator().setRecipeEUt(r.mEUt).setDuration(r.mDuration).setDurationModifier(1 / 3.0).setEUtDiscount(price)
+                .setEUt((long) volts).setAmperage(g.amps()).setAmperageOC(true).setUnlimitedTierSkips().setParallel(at).calculate();
+            double theirs = at / (double) oc.getDuration(), bill = (double) oc.getConsumption() * oc.getDuration() / at;
+            String line = String.format("%s, core %d: %.2f a tick for %,.0f EU each; the Spinmatron %.2f for %,.0f", hard ? "heavy " + (r.mFluidOutputs.length > 0 ? r.mFluidOutputs[0].getLocalizedName() : r.mOutputs[0]) : "plain", core, rate,
+                eu / g.finished, theirs, bill);
+            double items = 0;
+            for (int k = 0; k < r.mOutputs.length; k++) if (r.mOutputs[k] != null) items += r.mOutputs[k].stackSize * r.getOutputChance(k) / 10_000.0;
+            SelfTest.log("RIVAL Astral Separatorium " + line + String.format("; %.0f items a tick%s", rate * items, barrels ? " to tagged barrels" : ""));
+            if (g.finished < put || core < 13 && rate < 2 * theirs || eu / g.finished > bill) s += line + " (" + g.finished + ", status " + g.status + "/" + g.why + "); ";
+        }
+        check(heavy >= 3 && plain != null && s.isEmpty(), "Astral Separatorium: at least twice the Spinmatron's speed up to core 12, for less EU, its " + heavy + " heavy recipes too (" + s + ")");
+        com.valier.tweaks.storage.ChannelRig.clear("vtspin_");
+        if (mine) u.players.remove(SoloSelfTest.OWNER);
+    }
+
+    /** Every dust that decays, a full load of it, beside GregTech's warehouse with the same load; then helium, room and weak cores. */
+    private void decay() {
+        TileGrandMachine g = stand(GrandKind.DECAY);
+        String s = "";
+        java.util.Map<Long, DecayWork.Rot> all = DecayWork.table();
+        check(all.size() >= 4 && all.size() == gregtech.api.recipe.RecipeMaps.isotopeDecay.getAllRecipes().size(), all.size() + " dusts decay in the vault, as in GregTech's");
+        nanos = steps = 0;
+        for (DecayWork.Rot o : all.values()) for (int tier = 4; tier <= 8; tier++) for (int level = 0; level < 4; level += 3) {
+            fresh(tier);
+            for (int i = 0; i < 9; i++) g.slots[i] = many(o.in.copy(), 64);
+            if (!g.valid(0, g.slots[0])) s += "no place for " + o.in.getDisplayName() + "; ";
+            int got = run(o.out.copy(), level, 400), took = (int) ticks;
+            int gas = g.fluidOut[0] == null ? 0 : g.fluidOut[0].amount;
+            // half of what is left goes each half-life; 512 EU to put one in and 512 to take it out
+            double theirs = o.half * 20 * Math.log(576) / Math.log(2);
+            String line = String.format("%s, core %d x%d: %d in %d ticks for %.0f EU each, %d mB of helium; a Decay Warehouse has one left of them after %,.0f ticks, 1,024 EU each", o.in.getDisplayName(), tier, level + 1, got, took,
+                eu / Math.max(1, got), gas, theirs);
+            SelfTest.log("RIVAL Waning Vault " + line);
+            if (got != 576 * o.out.stackSize || took > theirs / 2 || eu > 576 * 512 * 1.01 || gas != (o.alpha ? 576 * DecayWork.HELIUM * (level == 0 ? 1 : 3) : 0) || g.slots[0] != null) s += line + "; ";
+        }
+        check(s.isEmpty(), "Waning Vault: every dust whole, for half the EU and without the half-lives (" + s + ")");
+        check(nanos / 1000.0 / steps < 100, String.format("Waning Vault: %.2f us a tick", nanos / 1000.0 / steps));
+        DecayWork.Rot o = all.values().iterator().next();
+        fresh(3);
+        g.slots[0] = many(o.in.copy(), 64);
+        step(0);
+        check(g.job == null && g.why == TileSoloMachine.BETTER_CORE, "Waning Vault: an HV core is too weak");
+        fresh(4);
+        g.slots[0] = many(o.in.copy(), 3);
+        for (int i = 0; i < 5; i++) step(0);
+        reload();
+        check(run(o.out.copy(), 0, 100) == 3 * o.out.stackSize, "Waning Vault: three dusts, and a reload while they decay");
+        check(!g.valid(0, new ItemStack(Items.redstone)), "Waning Vault: only dusts that decay");
+    }
+
+    private ItemStack coil(int kelvin) {
+        ItemStack best = null;
+        for (int i = 0; i < 16; i++) {
+            ItemStack c = new ItemStack(gregtech.api.GregTechAPI.sBlockCasings5, 16, i);
+            if (PlasmaWork.heat(c) >= kelvin && (best == null || PlasmaWork.heat(c) < PlasmaWork.heat(best))) best = c;
+        }
+        return best;
+    }
+
+    /** What a recipe uses, n times; its circuit is set. */
+    private void lay(TileGrandMachine g, gregtech.api.util.GTRecipe r, int n) {
+        int slot = 0;
+        for (ItemStack in : r.mInputs) if (SoloSelfTest.circuit(in)) g.circuit = in.getItemDamage();
+        else if (in.stackSize == 0) g.slots[slot++] = many(in.copy(), 1);
+        else for (int left = in.stackSize * n; left > 0; left -= Math.min(64, in.getMaxStackSize())) g.slots[slot++] = many(in.copy(), Math.min(left, Math.min(64, in.getMaxStackSize())));
+        for (int i = 0; i < r.mFluidInputs.length; i++) g.fluidIn[i] = new FluidStack(r.mFluidInputs[i], r.mFluidInputs[i].amount * n);
+    }
+
+    /** What came out of n recipes, and that nothing is left over; empty when right. */
+    private String gave(TileGrandMachine g, gregtech.api.util.GTRecipe r, int n, double residue) {
+        String s = "";
+        for (FluidStack f : r.mFluidOutputs) {
+            int got = 0, want = f.amount * n;
+            if (f.getFluid() == gregtech.api.enums.Materials.DTR.mFluid) want = (int) (want * residue);
+            for (FluidStack o : g.fluidOut) if (o != null && o.isFluidEqual(f)) got += o.amount;
+            if (Math.abs(got - want) > n) s += got + " of " + want + " " + f.getLocalizedName() + ", ";
+        }
+        for (ItemStack f : r.mOutputs) {
+            int got = 0;
+            for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + TileRecipeMachine.OUT; i++) if (g.slots[i] != null && TileMachine.same(g.slots[i], f)) got += g.slots[i].stackSize;
+            if (got != f.stackSize * n) s += got + " of " + f.stackSize * n + " " + f.getDisplayName() + ", ";
+        }
+        for (FluidStack f : g.fluidIn) if (f != null) s += f.amount + " " + f.getLocalizedName() + " left, ";
+        return s;
+    }
+
+    private void finish(TileGrandMachine g, int n, int level) {
+        eu = ticks = 0;
+        while (g.finished < n && ticks < 1_600_000 && (ticks < 40 || g.job != null)) step(level);
+    }
+
+    /** Every recipe of both of GregTech's plasma machines: from cables, from the wireless network, on magic and in convergence. */
+    private void plasma() {
+        TileGrandMachine g = stand(GrandKind.PLASMA);
+        java.util.UUID team = new java.util.UUID(0x5645L, 122);
+        String s = "", net = "";
+        int mixed = 0, forged = 0;
+        nanos = steps = 0;
+        for (gregtech.api.util.GTRecipe r : gregtech.api.recipe.RecipeMaps.transcendentPlasmaMixerRecipes.getAllRecipes()) {
+            mixed++;
+            double bill = r.getMetadataOrDefault(gregtech.api.util.GTRecipeConstants.EU_MULTIPLIER, 10) * (double) r.mEUt * r.mDuration;
+            fresh(13);
+            g.owner = null;
+            g.setMode(PlasmaWork.MIX);
+            lay(g, r, 4);
+            finish(g, 4, 0);
+            String bad = gave(g, r, 4, 1);
+            SelfTest.log(String.format("RIVAL Astral Worldheart mixes 4 x %s from cables in %d ticks for %.3f of the EU", r.mFluidOutputs[0].getLocalizedName(), ticks, eu / bill / 4));
+            if (!bad.isEmpty() || eu > .803 * 4 * bill) s += r.mFluidOutputs[0].getLocalizedName() + ": " + bad + eu / bill / 4 + " of the EU, status " + g.status + "/" + g.why + "; ";
+            fresh(11);
+            g.owner = team;
+            g.setMode(PlasmaWork.MIX);
+            lay(g, r, 1000);
+            java.math.BigInteger was = new java.math.BigDecimal(bill * 1000).toBigInteger();
+            gregtech.common.misc.WirelessNetworkManager.setUserEU(team, was);
+            finish(g, 1000, 0);
+            double took = was.subtract(PlasmaWork.stored(team)).doubleValue() / bill / 1000;
+            bad = gave(g, r, 1000, 1);
+            if (!bad.isEmpty() || eu != 0 || took < .799 || took > .801 || ticks > 90) net += r.mFluidOutputs[0].getLocalizedName() + ": " + bad + took + " of the EU, " + eu + " from cables, " + ticks + " ticks; ";
+        }
+        check(mixed == 9 && s.isEmpty(), "Astral Worldheart: all " + mixed + " mixes whole, for 80% of the mixer's EU (" + s + ")");
+        check(net.isEmpty(), "a thousand of each from the wireless network in under 5 seconds, GregTech's taking 5 (" + net + ")");
+        gregtech.common.misc.WirelessNetworkManager.setUserEU(team, java.math.BigInteger.ZERO);
+
+        s = "";
+        String more = "", turn = "";
+        double least = 99;
+        for (PlasmaWork.Row o : PlasmaWork.rows()) {
+            forged++;
+            String name = o.r.mOutputs.length > 0 ? o.r.mOutputs[0].getDisplayName() : "";
+            for (int i = 0; i < o.r.mFluidOutputs.length; i++) if (i != o.dtr && name.isEmpty()) name = o.r.mFluidOutputs[i].getLocalizedName();
+            boolean trophy = o.r.mDuration > 100_000;
+            int core = Math.max(11, Math.min(13, ItemVoltageCore.requiredTier(o.r.mEUt)));
+            for (int level = 0; level < 4; level += 3) {
+                fresh(core);
+                g.owner = null;
+                g.setMode(PlasmaWork.FORGE);
+                g.slots[PlasmaWork.COIL] = coil(o.heat);
+                lay(g, o.r, 1);
+                finish(g, 1, level);
+                String bad = gave(g, o.r, 1, level == 0 ? 1 : 1.5);
+                double volts = ItemVoltageCore.volts(core);
+                gregtech.api.util.OverclockCalculator oc = new gregtech.api.util.OverclockCalculator().setRecipeEUt(o.r.mEUt).setDuration(o.r.mDuration).setEUt((long) volts).setAmperage(1).setUnlimitedTierSkips()
+                    .setRecipeHeat(o.heat).setMachineHeat(PlasmaWork.heat(g.slots[PlasmaWork.COIL])).setHeatOC(true).setHeatDiscount(true).calculate();
+                double bill = (double) oc.getConsumption() * oc.getDuration();
+                SelfTest.log(String.format("RIVAL Astral Worldheart forges %s, %,d K, core %d x%d: %d ticks, %.3g EU; GregTech's %d ticks, %.3g EU and twice the catalyst for its first hours", name, o.heat, core, level + 1, ticks, eu, oc.getDuration(), bill));
+                least = Math.min(least, level == 0 && oc.getDuration() > 20 ? oc.getDuration() / (double) ticks : 99);
+                if (!bad.isEmpty() || eu > bill * .81 || ticks > oc.getDuration() / (level == 0 ? 2.0 : 6) + 2) s += name + " x" + (level + 1) + ": " + bad + ticks + " ticks, " + eu + " EU against " + oc.getDuration() + " and " + bill + ", status " + g.status + "/" + g.why + "; ";
+            }
+            // On the network: as many as its lanes hold
+            if (!trophy && o.r.mInputs.length == 0) {
+                fresh(core);
+                g.owner = team;
+                g.setMode(PlasmaWork.FORGE);
+                g.slots[PlasmaWork.COIL] = coil(o.heat);
+                lay(g, o.r, 64);
+                gregtech.common.misc.WirelessNetworkManager.setUserEU(team, java.math.BigInteger.TEN.pow(24));
+                finish(g, 64, 0);
+                String bad = gave(g, o.r, 64, 1);
+                if (!bad.isEmpty() || ticks > o.r.mDuration * .41 + 2) more += name + ": " + bad + ticks + " ticks; ";
+            }
+            // Convergence: catalyst for speed and residue
+            if (trophy) continue;
+            fresh(13);
+            g.owner = null;
+            g.setMode(PlasmaWork.CONVERGE);
+            g.slots[PlasmaWork.COIL] = coil(13_500);
+            g.slots[PlasmaWork.MATRIX] = gregtech.api.enums.ItemList.Transdimensional_Alignment_Matrix.get(1);
+            lay(g, o.r, 1);
+            int at = o.cat >= 0 ? o.cat : o.r.mFluidInputs.length;
+            Fluid with = o.cat >= 0 ? o.r.mFluidInputs[at].getFluid() : gregtech.api.enums.Materials.ExcitedDTSC.mFluid;
+            g.fluidIn[at] = new FluidStack(with, 100_000_000);
+            int n = PlasmaWork.steps(g, o.r.mEUt);
+            gregtech.api.util.GTRecipe want = PlasmaWork.converged(o, n, SteamRecipes.fluids(g));
+            finish(g, 1, 0);
+            int burnt = 100_000_000 - (g.fluidIn[at] == null ? 0 : g.fluidIn[at].amount), left = 0;
+            for (FluidStack f : g.fluidOut) if (f != null && f.getFluid() == gregtech.api.enums.Materials.DTR.mFluid) left += f.amount;
+            SelfTest.log(String.format("RIVAL Astral Worldheart converges %s: %d perfect overclocks, %d ticks, %,d mB of catalyst, %,d mB of residue", name, n, ticks, burnt, left));
+            if (n < 1 || want == null || g.finished != 1 || burnt != want.mFluidInputs[at].amount || o.dtr >= 0 && left != want.mFluidOutputs[o.dtr].amount || ticks > Math.max(o.r.mDuration * .4 / Math.pow(4, n), .8 * o.r.mEUt * o.r.mDuration / g.amps() / g.volts()) + 3)
+                turn += name + ": " + n + " overclocks, " + burnt + " catalyst, " + left + " residue in " + ticks + " ticks, status " + g.status + "/" + g.why + "; ";
+        }
+        check(forged >= 60 && s.isEmpty(), "Astral Worldheart: all " + forged + " forgings whole, twice as fast for 80% of the EU, on half the catalyst (" + s + ")");
+        SelfTest.log(String.format("Astral Worldheart: at least %.2f times the forge's speed on one recipe at a time", least));
+        check(more.isEmpty(), "64 at once from the network (" + more + ")");
+        check(turn.isEmpty(), "convergence burns catalyst by GregTech's own sum and leaves its residue (" + turn + ")");
+        SelfTest.log(String.format("Astral Worldheart: %.2f us a tick", nanos / 1000.0 / steps));
+        check(nanos / 1000.0 / steps < 50, "a worldheart is light on the server");
+
+        // Coils, matrix, core; what is kept over a reload
+        PlasmaWork.Row o = null;
+        for (PlasmaWork.Row q : PlasmaWork.rows()) if (q.heat == 12_600 && q.r.mInputs.length == 0) o = q;
+        fresh(12);
+        g.owner = null;
+        g.setMode(PlasmaWork.FORGE);
+        lay(g, o.r, 1);
+        step(0);
+        boolean none = g.job == null && g.why == TileSoloMachine.COILS;
+        g.slots[PlasmaWork.COIL] = coil(9_000);
+        g.changed = true;
+        for (int i = 0; i < 25; i++) step(0);
+        boolean cold = g.job == null && g.why == TileSoloMachine.COLD;
+        g.setMode(PlasmaWork.CONVERGE);
+        g.slots[PlasmaWork.COIL] = coil(12_600);
+        g.changed = true;
+        for (int i = 0; i < 25; i++) step(0);
+        boolean bare = g.job == null && g.why == TileSoloMachine.LACKS;
+        check(none && cold && bare, "it says when coils are missing, too cold, or the matrix is not there: " + none + cold + bare);
+        fresh(10);
+        g.setMode(PlasmaWork.MIX);
+        g.fluidIn[0] = new FluidStack(o.r.mFluidInputs[0], 1000);
+        step(0);
+        check(g.job == null && g.why == TileSoloMachine.BETTER_CORE, "Astral Worldheart: a UEV core is too weak");
+        fresh(12);
+        g.setMode(PlasmaWork.FORGE);
+        g.slots[PlasmaWork.COIL] = coil(12_600);
+        lay(g, o.r, 1);
+        for (int i = 0; i < 10; i++) step(0);
+        g.fluidIn[19] = new FluidStack(o.r.mFluidInputs[0], 777);
+        NBTTagCompound tag = new NBTTagCompound();
+        g.writeToNBT(tag);
+        TileGrandMachine twin = new TileGrandMachine();
+        twin.readFromNBT(tag);
+        check(twin.fluidIn.length == 20 && twin.fluidIn[19] != null && twin.fluidIn[19].amount == 777 && twin.slots.length > PlasmaWork.MATRIX && twin.slots[PlasmaWork.COIL] != null && twin.job != null,
+            "twenty tanks, the middle tray and the work in hand are saved");
+        check(!g.valid(PlasmaWork.COIL, new ItemStack(Items.redstone)) && g.valid(PlasmaWork.COIL, coil(1_801)) && g.valid(PlasmaWork.MATRIX, gregtech.api.enums.ItemList.Transdimensional_Alignment_Matrix.get(1))
+            && !g.valid(PlasmaWork.MATRIX + 1, coil(1_801)), "coils and the matrix go in their places only");
     }
 
     private void halls() {

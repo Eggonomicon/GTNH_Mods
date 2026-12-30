@@ -44,8 +44,10 @@ abstract class GuiRecipeMachine extends GuiMachine {
     /** Its tanks; without this, two each way. */
     void tanks(int in, int out) {
         tanks.clear();
-        componentGrid = in == com.valier.tweaks.machine.TileGrandMachine.COMPONENT_TANKS;
-        if (componentGrid) for (int i = 0; i < in; i++) tanks.add(new Gauge(43 + i % 2 * 8, GAUGE_Y + i / 2 * 14, 6, 12, "In" + i));
+        boolean wide = in == com.valier.tweaks.machine.TileGrandMachine.WIDE_TANKS;
+        componentGrid = wide || in == com.valier.tweaks.machine.TileGrandMachine.COMPONENT_TANKS;
+        if (wide) for (int i = 8; i < in; i++) tanks.add(new Gauge(116 + (i - 8) % 6 * 9, GAUGE_Y + 1 + (i - 8) / 6 * 18, 7, 16, "In" + i));
+        if (componentGrid) for (int i = 0; i < Math.min(8, in); i++) tanks.add(new Gauge(43 + i % 2 * 8, GAUGE_Y + i / 2 * 14, 6, 12, "In" + i));
         else if (in <= 2) for (int i = 0; i < in; i++) tanks.add(new Gauge(FLUID_X[i], GAUGE_Y, 14, GAUGE_H, "In" + i));
         else for (int i = 0; i < in; i++) tanks.add(new Gauge(46 + 11 * (i % 3), GAUGE_Y + i / 3 * 30, 9, 28, "In" + i));
         if (out <= 2) for (int i = 0; i < out; i++) tanks.add(new Gauge(FLUID_X[2 + i], GAUGE_Y, 14, GAUGE_H - 4, "Out" + i));

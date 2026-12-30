@@ -76,7 +76,9 @@ public final class QuestSelfTest {
             int after = QuestInstaller.orderOf(AFTER);
             SelfTest.check(after >= 0 && ldb.getOrderIndex(lines.get(0)) == after + 1,
                 "quests: the line comes right after \"" + AFTER + "\" (" + ldb.getOrderIndex(lines.get(0)) + " after " + after + ")");
-            SelfTest.check(lines.size() == 2 && ldb.getOrderIndex(lines.get(1)) == after + 2, "quests: and Valier Machines right after that (" + ldb.getOrderIndex(lines.get(1)) + ")");
+            boolean inOrder = lines.size() == 4;
+            for (int i = 0; i < lines.size(); i++) inOrder &= ldb.getOrderIndex(lines.get(i)) == after + 1 + i;
+            SelfTest.check(inOrder, "quests: and Valier Machines, Single Machines and Multiblocks right after that, in order");
 
             // every item and prerequisite is real
             List<String> bad = new ArrayList<>();

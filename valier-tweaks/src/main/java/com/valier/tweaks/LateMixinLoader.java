@@ -46,6 +46,7 @@ public class LateMixinLoader implements ILateMixinLoader {
             if (loadedMods.contains("GalaxySpace")) mixins.add("MixinGSEventHandler");
             if (cpw.mods.fml.relauncher.FMLLaunchHandler.side().isClient()) mixins.add("MixinGuiVat");
         }
+        if (loadedMods.contains("hodgepodge") && cpw.mods.fml.relauncher.FMLLaunchHandler.side().isServer()) mixins.add("MixinPlayerManager"); // 2.25.0: land comes in without a hitch
         return mixins;
     }
 }

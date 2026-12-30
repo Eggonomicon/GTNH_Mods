@@ -1,4 +1,4 @@
-"""2.25.0: the three halls' own models (Runic Metalworks, Astral Separatorium, Cinder Manufactory) and the Duskbell Arena's, written straight in the form that
+"""2.25.0: the three halls' own models (Runic Metalworks, Astral Separatorium, Cinder Manufactory) the Duskbell Arena's, the Waning Vault's and the Astral Worldheart's, written straight in the form that
 client.art.ArtModel reads; see tools/pack_art.py for the form. Run from the repository's folder: python -I tools/art_halls.py
 """
 import json
@@ -432,7 +432,183 @@ def arena():
                    '..############..', '..############..', '.##############.', '################', '................', '......####......', '.......##.......', '................'])
 
 
+def vault():
+    """An hourglass as high as the hall, green dust in it, between four caskets."""
+    m = Model('waning_vault', 5, 5, 5, 0x9CF05A)
+    c = 40
+    m.plate(80, 80)
+    m.panel(c)
+    # the cradle under the glass and the yoke over it
+    m.tube('hull_dark', Y, c, 0, c, 9, 14, 23, 20, sides=20)
+    m.tube('gold', Y, c, 0, c, 13.4, 15, 20.8, sides=20)
+    m.tube('hull_dark', Y, c, 0, c, 66, 71, 20, 23, sides=20)
+    m.tube('gold', Y, c, 0, c, 65, 66.6, 20.8, sides=20)
+    m.tube('hull', Y, c, 0, c, 71, 74, 19, 12, sides=20)
+    m.tube('gold', Y, c, 0, c, 73.4, 75, 12.8, sides=20)
+    # the glass: two bells that meet in a throat
+    bells = ((15, 22, 15, 16.4), (22, 29, 16.4, 13.4), (29, 35, 13.4, 7.4), (35, 38.6, 7.4, 3.2))
+    for y0, y1, r0, r1 in bells:
+        m.tube('chamber_green', Y, c, 0, c, y0, y1, r0, r1, sides=16)
+        m.tube('chamber_green', Y, c, 0, c, 80 - y1, 80 - y0, r1, r0, sides=16)
+    m.tube('gold', Y, c, 0, c, 38.2, 41.8, 5, sides=12)
+    m.tube('steel', Y, c, 0, c, 39.2, 40.8, 6, sides=12)
+    # six rods round it, ringed at the throat
+    for k in range(6):
+        a = (k + .5) * math.pi / 3
+        x, z = c + 19 * math.cos(a), c + 19 * math.sin(a)
+        m.tube('steel', Y, x, 0, z, 14, 66, 1.5, sides=8)
+        for y in (17, 39, 61):
+            m.tube('gold', Y, x, 0, z, y, y + 2, 2.3, sides=8)
+    # the caskets in the corners, each with a window and a pipe to the cradle
+    for x in (13, 67):
+        for z in (13, 67):
+            dx, dz = (1 if x < c else -1), (1 if z < c else -1)
+            m.box('hull_dark', x - 8.5, 9, z - 8.5, x + 8.5, 13, z + 8.5)
+            m.box('hull', x - 7.5, 13, z - 7.5, x + 7.5, 31, z + 7.5)
+            m.box('gold', x - 8.1, 29.6, z - 8.1, x + 8.1, 31.4, z + 8.1)
+            m.tube('hull_dark', Y, x, 0, z, 31.4, 37, 8, 4, sides=8)
+            m.tube('gold', Y, x, 0, z, 36.6, 38, 4.6, sides=8)
+            for q in (-1, 1):
+                m.box('chamber_green', x + q * 7.5 - .5, 16, z - 4, x + q * 7.5 + .5, 26, z + 4)
+                m.box('chamber_green', x - 4, 16, z + q * 7.5 - .5, x + 4, 26, z + q * 7.5 + .5)
+                m.box('gold', x + q * 7.8 - .5, 26, z - 5, x + q * 7.8 + .5, 27.4, z + 5)
+                m.box('gold', x - 5, 26, z + q * 7.8 - .5, x + 5, 27.4, z + q * 7.8 + .5)
+            m.box('copper', min(x, x + 12 * dx), 32, z - 1.3, max(x, x + 12 * dx), 34.6, z + 1.3)
+            m.tube('copper', Y, x + 12 * dx, 0, z, 11, 34.6, 1.7, sides=8)
+            m.tube('gold', Y, x + 12 * dx, 0, z, 33.8, 35.4, 2.4, sides=8)
+    # the moons round the throat: full to new
+    m.part = 1
+    m.m[1] = [0, Y, c, 0, c, 2]
+    m.tube('steel', Y, c, 0, c, 47.4, 49, 28, inner=26.4, sides=28)
+    m.tube('gold', Y, c, 0, c, 46.8, 49.6, 26.6, inner=25.8, sides=28)
+    for k in range(8):
+        a = k * math.pi / 4
+        x, z = c + 27.4 * math.cos(a), c + 27.4 * math.sin(a)
+        m.tube('chamber_void', Y, x, 0, z, 45.6, 50.8, 4, sides=12)
+        r = abs(4 - k) / 4 * 3.4
+        if r > .3:
+            m.tube('lens', Y, x, 0, z, 50.8, 51.6, r, sides=12)
+            m.tube('lens', Y, x, 0, z, 44.8, 45.6, r, sides=12)
+    # a hand on the yoke that sweeps back
+    m.part = 2
+    m.m[2] = [0, Y, c, 0, c, -6]
+    m.box('gold', c - 1, 75.4, c - 17, c + 1, 76.6, c + 6)
+    m.tube('gold', Y, c, 0, c - 14, 75, 77, 2.6, inner=1.4, sides=10)
+    m.tube('steel', Y, c, 0, c, 75, 78.4, 2.6, 1.6, sides=10)
+    m.part = 3
+    m.tube('glow', Y, c, 0, c, 15.2, 16.2, 17.4, inner=15.6, sides=16)
+    m.tube('glow', Y, c, 0, c, 63.8, 64.8, 17.4, inner=15.6, sides=16)
+    m.tube('glow', Y, c, 0, c, 18, 62, .9, sides=6)
+    m.crown([(13, 38, 13, 1.7), (67, 38, 13, 1.7), (13, 38, 67, 1.7), (67, 38, 67, 1.7), (24, 72, 40, 1.4), (56, 72, 40, 1.4), (40, 72, 24, 1.4), (40, 72, 56, 1.4)])
+    m.save()
+    glyph(m.name, ['.##############.', '..############..', '...#........#...', '...#.######.#...', '...##.####.##...', '....##.##.##....', '.....##..##.....', '......####......',
+                   '......####......', '.....##..##.....', '....##.##.##....', '...##..##..##...', '...#..####..#...', '...#.######.#...', '..############..', '.##############.'])
+
+
+def ball(m, skin, x, y, z, r, n=8, sides=20):
+    """A ball of rings, one over the other."""
+    for k in range(n):
+        a, b = math.pi * (k / n - .5), math.pi * ((k + 1) / n - .5)
+        m.tube(skin, Y, x, 0, z, y + r * math.sin(a), y + r * math.sin(b), max(.4, r * math.cos(a)), max(.4, r * math.cos(b)), sides=sides)
+
+
+def worldheart():
+    """A small star held between two crowns, rings turning round it, on four horned pylons."""
+    m = Model('astral_worldheart', 7, 7, 7, 0xFF6AD5)
+    W = 112
+    c, h = 56, 58
+    m.plate(W, W)
+    m.panel(c)
+    # the lower crown
+    m.tube('hull_dark', Y, c, 0, c, 9, 15, 32, 28, sides=24)
+    m.tube('gold', Y, c, 0, c, 14.4, 16, 28.8, sides=24)
+    m.tube('hull', Y, c, 0, c, 16, 22, 21, 15, sides=20)
+    m.tube('gold', Y, c, 0, c, 21.4, 23, 15.8, sides=20)
+    m.tube('steel', Y, c, 0, c, 23, 30, 9, 6, sides=12)
+    m.tube('gold', Y, c, 0, c, 29.4, 31, 7, sides=12)
+    m.tube('lens', Y, c, 0, c, 31, 36, 4.6, .6, sides=10)
+    # the upper one
+    m.tube('lens', Y, c, 0, c, 80, 85, .6, 4.6, sides=10)
+    m.tube('gold', Y, c, 0, c, 85, 86.6, 7, sides=12)
+    m.tube('steel', Y, c, 0, c, 86, 93, 6, 9, sides=12)
+    m.tube('hull', Y, c, 0, c, 93, 98, 15, 20, sides=20)
+    m.tube('gold', Y, c, 0, c, 92.4, 94, 15.8, sides=20)
+    m.tube('hull_dark', Y, c, 0, c, 98, 104, 24, 20, sides=24)
+    m.tube('gold', Y, c, 0, c, 97.4, 99, 24.8, sides=24)
+    m.tube('gold', Y, c, 0, c, 103.4, 105, 20.6, sides=24)
+    m.tube('hull', Y, c, 0, c, 105, 109, 12, 6, sides=16)
+    m.tube('gold', Y, c, 0, c, 108.4, 110, 6.8, sides=16)
+    # vessels for the plasmas round the foot, each another colour
+    for k, (s, light) in enumerate((('chamber_rose', 0xFF6C9C), ('chamber_ice', 0x9CE8FF), ('chamber_amber', 0xFFB040), ('chamber_cyan', 0x5CE0FF), ('chamber_green', 0x6CF08C), ('chamber_rose', 0xFF6C9C), ('chamber_ice', 0x9CE8FF),
+                                    ('chamber_amber', 0xFFB040))):
+        a = (k + .5) * math.pi / 4
+        x, z = c + 41 * math.cos(a), c + 41 * math.sin(a)
+        if abs(x - c) < 18 and z < c:
+            z += 3
+        m.tube('hull_dark', Y, x, 0, z, 9, 13, 6, sides=10)
+        m.tube(s, Y, x, 0, z, 13, 25, 4.4, sides=10)
+        m.tube('gold', Y, x, 0, z, 25, 28, 5.6, 2, sides=10)
+        m.box('steel', min(x, c + 28 * math.cos(a)) - .8, 26, min(z, c + 28 * math.sin(a)) - .8, min(x, c + 28 * math.cos(a)) + .8, 27.6, max(z, c + 28 * math.sin(a)) + .8)
+        m.part = 3
+        m.tube('glow', Y, x, 0, z, 12.6, 13.6, 6.2, inner=5, sides=10, light=light)
+        m.part = 0
+    # four pylons that lean in and hold the upper crown
+    for x in (10, 102):
+        for z in (10, 102):
+            dx, dz = (1 if x < c else -1), (1 if z < c else -1)
+            m.box('hull_dark', x - 8.5, 9, z - 8.5, x + 8.5, 20, z + 8.5)
+            m.box('gold', x - 9, 18.6, z - 9, x + 9, 20.4, z + 9)
+            m.tube('hull_dark', Y, x, 0, z, 20, 74, 7, 5, sides=8)
+            for y in (32, 48, 62):
+                m.tube('gold', Y, x, 0, z, y, y + 2, 7.6, 7, sides=8)
+            for q in (0, 1):
+                ex, ez = (x + dx * 6.4, z) if q == 0 else (x, z + dz * 6.4)
+                m.box('rune', ex - (.4 if q == 0 else 1.1), 35, ez - (1.1 if q == 0 else .4), ex + (.4 if q == 0 else 1.1), 47, ez + (1.1 if q == 0 else .4))
+            m.tube('steel', Y, x, 0, z, 73, 78, 6.6, 8, sides=8)
+            px, py, pz = x, 78, z
+            for o, y, r in ((4, 87, 5.8), (11, 94, 5), (19, 99, 4.4), (27, 102, 3.8), (33, 103, 3.4)):
+                qx, qz = x + dx * o, z + dz * o
+                m.box('hull_dark', min(px, qx) - r, py - 1.5, min(pz, qz) - r, max(px, qx) + r, y, max(pz, qz) + r)
+                m.box('gold', min(px, qx) - r - .3, y - 1.3, min(pz, qz) - r - .3, max(px, qx) + r + .3, y, max(pz, qz) + r + .3)
+                px, py, pz = qx, y, qz
+            m.tube('hull_dark', Y, x, 0, z, 87, 97, 3.4, 1.6, sides=8)
+            m.tube('gold', Y, x, 0, z, 96.4, 98, 2.2, sides=8)
+            # a lance towards the star
+            m.box('copper', min(x, x + dx * 14), h - 2, min(z, z + dz * 5) - 0, max(x, x + dx * 14), h + 2, max(z, z + dz * 5))
+            m.crystal('lens', x + dx * 15, h - 5, h + 5, z + dz * 5, 2.6)
+    # the star, and what shows while it burns
+    ball(m, 'chamber_rose', c, h, c, 13)
+    m.part = 3
+    for r, y in ((13.6, 0), (12.2, 6), (12.2, -6)):
+        m.tube('glow', Y, c, 0, c, h + y - .8, h + y + .8, r, inner=r - 2, sides=20)
+    m.tube('glow', Y, c, 0, c, 34, h - 12.6, 1.3, sides=8)
+    m.tube('glow', Y, c, 0, c, h + 12.6, 82, 1.3, sides=8)
+    m.crystal('glow', c, 110, 112, c, 1.4)
+    # its rings
+    m.part = 1
+    m.m[1] = [0, Y, c, 0, c, 4]
+    m.tube('gold', X, 0, h, c, c - 1.6, c + 1.6, 21, inner=18.6, sides=28)
+    m.tube('steel', X, 0, h, c, c - 2.4, c + 2.4, 20.2, inner=19.4, sides=28)
+    m.tube('steel', Y, c, 0, c, h - 1.2, h + 1.2, 23.4, inner=21, sides=28)
+    for k in range(4):
+        a = k * math.pi / 2 + math.pi / 4
+        m.tube('gold', Y, c + 22.2 * math.cos(a), 0, c + 22.2 * math.sin(a), h - 3, h + 3, 2.2, sides=8)
+    m.part = 2
+    m.m[2] = [0, Y, c, 0, c, -2.4]
+    m.tube('gold', Z, c, h, 0, c - 1.5, c + 1.5, 27.6, inner=25.4, sides=32)
+    m.tube('hull_dark', Z, c, h, 0, c - 2.2, c + 2.2, 26.9, inner=26.1, sides=32)
+    for k in range(8):
+        a = k * math.pi / 4
+        m.tube('steel', Z, c + 26.5 * math.cos(a), h + 26.5 * math.sin(a), 0, c - 3, c + 3, 2, sides=8)
+    m.crown([(10, 98, 10, 2), (102, 98, 10, 2), (10, 98, 102, 2), (102, 98, 102, 2), (34, 104, 56, 1.6), (78, 104, 56, 1.6), (56, 104, 34, 1.6), (56, 104, 78, 1.6)])
+    m.save()
+    glyph(m.name, ['......####......', '....##....##....', '...#...##...#...', '..#....##....#..', '.#.....##.....#.', '.#...######...#.', '#...########...#', '#.############.#',
+                   '#.############.#', '#...########...#', '.#...######...#.', '.#.....##.....#.', '..#....##....#..', '...#...##...#...', '....##....##....', '......####......'])
+
+
 metalworks()
 separatorium()
 manufactory()
 arena()
+vault()
+worldheart()

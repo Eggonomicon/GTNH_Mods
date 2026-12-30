@@ -9,8 +9,8 @@
         "id": "valiertweaks:arcane_boiler",
         "damage": 0
       },
-      "x": 0,
-      "y": 144,
+      "x": 24,
+      "y": 108,
       "main": true,
       "requires": [
         "gtnh:44"
@@ -55,7 +55,8 @@
             }
           ]
         }
-      ]
+      ],
+      "size": 36
     },
     {
       "key": "machines.casing",
@@ -65,8 +66,8 @@
         "id": "valiertweaks:machine_part",
         "damage": 0
       },
-      "x": 48,
-      "y": 144,
+      "x": 72,
+      "y": 114,
       "requires": [
         "machines.intro"
       ],
@@ -128,8 +129,8 @@
         "id": "valiertweaks:machine_part",
         "damage": 1
       },
-      "x": 96,
-      "y": 96,
+      "x": 72,
+      "y": 72,
       "requires": [
         "machines.casing"
       ],
@@ -212,8 +213,8 @@
         "id": "valiertweaks:arcane_boiler",
         "damage": 0
       },
-      "x": 144,
-      "y": 96,
+      "x": 72,
+      "y": 30,
       "main": true,
       "requires": [
         "machines.shell"
@@ -301,8 +302,8 @@
         "id": "valiertweaks:machine_part",
         "damage": 1
       },
-      "x": 192,
-      "y": 96,
+      "x": 114,
+      "y": 30,
       "requires": [
         "machines.boiler"
       ],
@@ -356,8 +357,8 @@
         "id": "minecraft:lava_bucket",
         "damage": 0
       },
-      "x": 192,
-      "y": 144,
+      "x": 114,
+      "y": -12,
       "requires": [
         "machines.run"
       ],
@@ -411,8 +412,8 @@
         "id": "valiertweaks:fluid_barrel",
         "damage": 0
       },
-      "x": 240,
-      "y": 96,
+      "x": 114,
+      "y": 72,
       "requires": [
         "machines.run"
       ],
@@ -488,8 +489,8 @@
         "id": "minecraft:blaze_powder",
         "damage": 0
       },
-      "x": 192,
-      "y": 48,
+      "x": 156,
+      "y": 30,
       "main": true,
       "requires": [
         "machines.run"
@@ -579,8 +580,8 @@
         "id": "valiertweaks:arcane_boiler",
         "damage": 0
       },
-      "x": 240,
-      "y": 48,
+      "x": 198,
+      "y": 30,
       "requires": [
         "machines.magic"
       ],
@@ -629,8 +630,8 @@
         "id": "valiertweaks:magic_source",
         "damage": 0
       },
-      "x": 240,
-      "y": 0,
+      "x": 198,
+      "y": -12,
       "main": true,
       "requires": [
         "machines.magic"
@@ -687,8 +688,8 @@
         "id": "valiertweaks:magic_source",
         "damage": 1
       },
-      "x": 288,
-      "y": 0,
+      "x": 240,
+      "y": -12,
       "requires": [
         "machines.well"
       ],
@@ -744,8 +745,8 @@
         "id": "valiertweaks:essentia_barrel",
         "damage": 0
       },
-      "x": 192,
-      "y": 0,
+      "x": 156,
+      "y": -12,
       "requires": [
         "machines.magic"
       ],
@@ -801,8 +802,8 @@
         "id": "valiertweaks:machine_part",
         "damage": 4
       },
-      "x": 96,
-      "y": 192,
+      "x": 156,
+      "y": 114,
       "requires": [
         "machines.casing"
       ],
@@ -875,8 +876,8 @@
         "id": "valiertweaks:machine_part",
         "damage": 4
       },
-      "x": 144,
-      "y": 192,
+      "x": 192,
+      "y": 108,
       "main": true,
       "requires": [
         "machines.core"
@@ -945,7 +946,8 @@
             }
           ]
         }
-      ]
+      ],
+      "size": 36
     },
     {
       "key": "machines.macerator",
@@ -955,8 +957,8 @@
         "id": "valiertweaks:steam_machine",
         "damage": 1
       },
-      "x": 192,
-      "y": 192,
+      "x": 240,
+      "y": 114,
       "main": true,
       "requires": [
         "machines.pattern"
@@ -1042,8 +1044,8 @@
         "id": "valiertweaks:steam_machine",
         "damage": 2
       },
-      "x": 240,
-      "y": 192,
+      "x": 198,
+      "y": 156,
       "requires": [
         "machines.pattern"
       ],
@@ -1128,8 +1130,8 @@
         "id": "valiertweaks:steam_machine",
         "damage": 3
       },
-      "x": 288,
-      "y": 192,
+      "x": 114,
+      "y": 156,
       "requires": [
         "machines.pattern"
       ],
@@ -1214,8 +1216,8 @@
         "id": "valiertweaks:steam_machine",
         "damage": 0
       },
-      "x": 336,
-      "y": 192,
+      "x": 240,
+      "y": 156,
       "requires": [
         "machines.pattern"
       ],
@@ -1300,8 +1302,8 @@
         "id": "valiertweaks:steam_machine",
         "damage": 4
       },
-      "x": 192,
-      "y": 240,
+      "x": 156,
+      "y": 156,
       "requires": [
         "machines.pattern"
       ],
@@ -1386,8 +1388,8 @@
         "id": "valiertweaks:steam_machine",
         "damage": 5
       },
-      "x": 240,
-      "y": 240,
+      "x": 198,
+      "y": 72,
       "requires": [
         "machines.pattern"
       ],
@@ -1472,8 +1474,8 @@
         "id": "valiertweaks:steam_machine",
         "damage": 6
       },
-      "x": 288,
-      "y": 240,
+      "x": 240,
+      "y": 72,
       "requires": [
         "machines.pattern"
       ],
@@ -1558,8 +1560,8 @@
         "id": "valiertweaks:steam_machine",
         "damage": 7
       },
-      "x": 336,
-      "y": 240,
+      "x": 282,
+      "y": 72,
       "requires": [
         "machines.pattern"
       ],
@@ -1644,12 +1646,18 @@
         "id": "gregtech:gt.metaitem.01",
         "damage": 6032
       },
-      "x": 240,
-      "y": 144,
+      "x": 72,
+      "y": 156,
       "main": true,
       "requires": [
-        "machines.macerator",
-        "machines.washer",
+        {
+          "key": "machines.macerator",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.washer",
+          "type": "implicit"
+        },
         "machines.separator"
       ],
       "tasks": [
@@ -1710,12 +1718,15 @@
         "id": "valiertweaks:steam_machine",
         "damage": 3
       },
-      "x": 336,
-      "y": 144,
+      "x": 72,
+      "y": 198,
       "main": true,
       "requires": [
         "machines.orechain",
-        "machines.magic"
+        {
+          "key": "machines.magic",
+          "type": "implicit"
+        }
       ],
       "tasks": [
         {
@@ -1762,8 +1773,8 @@
         "id": "valiertweaks:machine_part",
         "damage": 0
       },
-      "x": 144,
-      "y": 240,
+      "x": 156,
+      "y": 72,
       "requires": [
         "machines.pattern"
       ],
@@ -1843,8 +1854,8 @@
         "id": "valiertweaks:conduit",
         "damage": 0
       },
-      "x": 144,
-      "y": 288,
+      "x": 240,
+      "y": 198,
       "requires": [
         "machines.pattern"
       ],
@@ -1898,8 +1909,8 @@
         "id": "valiertweaks:steam_machine",
         "damage": 1
       },
-      "x": 192,
-      "y": 288,
+      "x": 282,
+      "y": 198,
       "requires": [
         "machines.feeding"
       ],
@@ -1953,17 +1964,35 @@
         "id": "valiertweaks:steam_machine",
         "damage": 7
       },
-      "x": 384,
-      "y": 216,
+      "x": 282,
+      "y": 114,
       "main": true,
       "requires": [
         "machines.macerator",
-        "machines.washer",
-        "machines.separator",
-        "machines.squasher",
-        "machines.hammer",
-        "machines.fuser",
-        "machines.furnace",
+        {
+          "key": "machines.washer",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.separator",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.squasher",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.hammer",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.fuser",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.furnace",
+          "type": "implicit"
+        },
         "machines.mixer"
       ],
       "tasks": [
@@ -2052,8 +2081,8 @@
         "id": "structurelib:item.structurelib.constructableTrigger",
         "damage": 0
       },
-      "x": 0,
-      "y": 192,
+      "x": -12,
+      "y": 114,
       "requires": [
         "machines.intro"
       ],
@@ -2107,8 +2136,8 @@
         "id": "valiertweaks:arcane_machine",
         "damage": 12
       },
-      "x": 0,
-      "y": 384,
+      "x": 150,
+      "y": 360,
       "main": true,
       "requires": [
         "machines.core",
@@ -2172,7 +2201,9 @@
             }
           ]
         }
-      ]
+      ],
+      "size": 36,
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_power",
@@ -2182,8 +2213,8 @@
         "id": "minecraft:blaze_powder",
         "damage": 0
       },
-      "x": 48,
-      "y": 336,
+      "x": 114,
+      "y": 366,
       "requires": [
         "machines.solo",
         "machines.magic"
@@ -2223,7 +2254,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_number",
@@ -2233,10 +2265,17 @@
         "id": "gregtech:gt.integrated_circuit",
         "damage": 1
       },
-      "x": 48,
-      "y": 432,
+      "x": 324,
+      "y": 660,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_assembler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -2278,7 +2317,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_roller",
@@ -2288,10 +2329,17 @@
         "id": "valiertweaks:arcane_machine_3",
         "damage": 5
       },
-      "x": 216,
-      "y": 496,
+      "x": 198,
+      "y": 156,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_bender",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -2340,7 +2388,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_plater",
@@ -2350,10 +2400,17 @@
         "id": "valiertweaks:arcane_machine_3",
         "damage": 6
       },
-      "x": 256,
-      "y": 496,
+      "x": 198,
+      "y": 114,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_bender",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -2402,7 +2459,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_molder",
@@ -2412,10 +2471,13 @@
         "id": "valiertweaks:arcane_machine_3",
         "damage": 7
       },
-      "x": 296,
-      "y": 496,
+      "x": 324,
+      "y": 240,
       "requires": [
-        "machines.solo",
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
         "machines.solo_extruder"
       ],
       "tasks": [
@@ -2465,7 +2527,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_worktable",
@@ -2475,10 +2538,17 @@
         "id": "valiertweaks:arcane_machine_3",
         "damage": 8
       },
-      "x": 336,
-      "y": 496,
+      "x": 282,
+      "y": 702,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_assembler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -2527,7 +2597,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_charger",
@@ -2537,10 +2609,17 @@
         "id": "valiertweaks:arcane_machine_4",
         "damage": 1
       },
-      "x": 376,
-      "y": 496,
+      "x": 324,
+      "y": 702,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_assembler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -2589,7 +2668,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_station",
@@ -2599,10 +2680,17 @@
         "id": "valiertweaks:arcane_machine_4",
         "damage": 2
       },
-      "x": 96,
-      "y": 536,
+      "x": 240,
+      "y": 702,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_assembler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -2651,7 +2739,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_apiary",
@@ -2661,10 +2751,17 @@
         "id": "valiertweaks:arcane_machine_3",
         "damage": 11
       },
-      "x": 136,
-      "y": 536,
+      "x": 324,
+      "y": 492,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_crop_manager",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -2713,7 +2810,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_transposer",
@@ -2723,10 +2822,17 @@
         "id": "valiertweaks:arcane_machine_3",
         "damage": 13
       },
-      "x": 176,
-      "y": 536,
+      "x": 198,
+      "y": 702,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_assembler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -2775,7 +2881,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_infuser",
@@ -2785,10 +2893,13 @@
         "id": "valiertweaks:arcane_machine_3",
         "damage": 14
       },
-      "x": 216,
-      "y": 536,
+      "x": 198,
+      "y": 744,
       "requires": [
-        "machines.solo",
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
         "machines.solo_transposer"
       ],
       "tasks": [
@@ -2838,7 +2949,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_analyzer",
@@ -2848,10 +2960,17 @@
         "id": "valiertweaks:arcane_machine_3",
         "damage": 15
       },
-      "x": 256,
-      "y": 536,
+      "x": 324,
+      "y": 450,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_crop_manager",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -2900,7 +3019,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_algae",
@@ -2910,10 +3031,17 @@
         "id": "valiertweaks:arcane_machine_3",
         "damage": 10
       },
-      "x": 296,
-      "y": 536,
+      "x": 324,
+      "y": 534,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_crop_manager",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -2962,7 +3090,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_regulator",
@@ -2972,10 +3102,17 @@
         "id": "valiertweaks:arcane_machine_3",
         "damage": 12
       },
-      "x": 336,
-      "y": 536,
+      "x": 156,
+      "y": 702,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_transposer",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -3024,7 +3161,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_vat",
@@ -3034,10 +3173,13 @@
         "id": "valiertweaks:arcane_machine_3",
         "damage": 9
       },
-      "x": 376,
-      "y": 536,
+      "x": 492,
+      "y": 324,
       "requires": [
-        "machines.solo",
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
         "machines.core_mv"
       ],
       "tasks": [
@@ -3087,7 +3229,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_bender",
@@ -3097,8 +3240,8 @@
         "id": "valiertweaks:arcane_machine",
         "damage": 0
       },
-      "x": 96,
-      "y": 336,
+      "x": 240,
+      "y": 198,
       "requires": [
         "machines.solo"
       ],
@@ -3149,7 +3292,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_lathe",
@@ -3159,10 +3303,17 @@
         "id": "valiertweaks:arcane_machine",
         "damage": 2
       },
-      "x": 136,
-      "y": 336,
+      "x": 198,
+      "y": 240,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_bender",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -3211,7 +3362,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_wiremill",
@@ -3221,10 +3374,17 @@
         "id": "valiertweaks:arcane_machine",
         "damage": 3
       },
-      "x": 176,
-      "y": 336,
+      "x": 198,
+      "y": 198,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_bender",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -3273,7 +3433,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_cutter",
@@ -3283,10 +3445,17 @@
         "id": "valiertweaks:arcane_machine",
         "damage": 4
       },
-      "x": 216,
-      "y": 336,
+      "x": 240,
+      "y": 240,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_bender",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -3335,7 +3504,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_extruder",
@@ -3345,10 +3516,17 @@
         "id": "valiertweaks:arcane_machine",
         "damage": 1
       },
-      "x": 256,
-      "y": 336,
+      "x": 282,
+      "y": 240,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_bender",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -3397,7 +3575,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_press",
@@ -3407,10 +3587,17 @@
         "id": "valiertweaks:arcane_machine",
         "damage": 5
       },
-      "x": 296,
-      "y": 336,
+      "x": 282,
+      "y": 156,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_bender",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -3459,7 +3646,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_hammer1",
@@ -3469,10 +3658,17 @@
         "id": "valiertweaks:arcane_machine_2",
         "damage": 15
       },
-      "x": 336,
-      "y": 336,
+      "x": 240,
+      "y": 156,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_bender",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -3521,7 +3717,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_compressor",
@@ -3531,10 +3729,17 @@
         "id": "valiertweaks:arcane_machine_2",
         "damage": 5
       },
-      "x": 376,
-      "y": 336,
+      "x": 324,
+      "y": 156,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_bender",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -3583,7 +3788,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_macerator1",
@@ -3593,10 +3800,17 @@
         "id": "valiertweaks:arcane_machine_2",
         "damage": 4
       },
-      "x": 96,
-      "y": 376,
+      "x": 72,
+      "y": 114,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_bender",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -3645,7 +3859,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_thermal",
@@ -3655,10 +3871,17 @@
         "id": "valiertweaks:arcane_machine",
         "damage": 6
       },
-      "x": 136,
-      "y": 376,
+      "x": 114,
+      "y": 156,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_macerator1",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -3707,7 +3930,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_magnet",
@@ -3717,10 +3942,17 @@
         "id": "valiertweaks:arcane_machine",
         "damage": 7
       },
-      "x": 176,
-      "y": 376,
+      "x": 114,
+      "y": 198,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_macerator1",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -3769,7 +4001,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_furnace1",
@@ -3779,10 +4013,17 @@
         "id": "valiertweaks:arcane_machine_2",
         "damage": 3
       },
-      "x": 216,
-      "y": 376,
+      "x": 30,
+      "y": 30,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_macerator1",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -3831,7 +4072,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_alloy",
@@ -3841,10 +4084,17 @@
         "id": "valiertweaks:arcane_machine_2",
         "damage": 8
       },
-      "x": 256,
-      "y": 376,
+      "x": 30,
+      "y": -12,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_furnace1",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -3893,7 +4143,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_arc",
@@ -3903,10 +4155,17 @@
         "id": "valiertweaks:arcane_machine",
         "damage": 10
       },
-      "x": 296,
-      "y": 376,
+      "x": -12,
+      "y": 30,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_furnace1",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -3955,7 +4214,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_polarizer",
@@ -3965,10 +4226,17 @@
         "id": "valiertweaks:arcane_machine",
         "damage": 8
       },
-      "x": 336,
-      "y": 376,
+      "x": 30,
+      "y": 114,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_macerator1",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -4017,7 +4285,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_recycler",
@@ -4027,10 +4297,17 @@
         "id": "valiertweaks:arcane_machine",
         "damage": 11
       },
-      "x": 376,
-      "y": 376,
+      "x": 30,
+      "y": 198,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_macerator1",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -4079,7 +4356,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_mixer1",
@@ -4089,10 +4368,17 @@
         "id": "valiertweaks:arcane_machine_2",
         "damage": 7
       },
-      "x": 96,
-      "y": 416,
+      "x": 72,
+      "y": 576,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_reactor",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -4141,7 +4427,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_reactor",
@@ -4151,10 +4439,17 @@
         "id": "valiertweaks:arcane_machine",
         "damage": 9
       },
-      "x": 136,
-      "y": 416,
+      "x": 114,
+      "y": 576,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_assembler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -4203,7 +4498,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_electrolyzer",
@@ -4213,10 +4510,17 @@
         "id": "valiertweaks:arcane_machine_2",
         "damage": 11
       },
-      "x": 176,
-      "y": 416,
+      "x": 114,
+      "y": 618,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_reactor",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -4265,7 +4569,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_centrifuge",
@@ -4275,10 +4581,17 @@
         "id": "valiertweaks:arcane_machine_2",
         "damage": 12
       },
-      "x": 216,
-      "y": 416,
+      "x": 72,
+      "y": 618,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_reactor",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -4327,7 +4640,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_extractor",
@@ -4337,10 +4652,17 @@
         "id": "valiertweaks:arcane_machine_2",
         "damage": 6
       },
-      "x": 256,
-      "y": 416,
+      "x": 156,
+      "y": 618,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_reactor",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -4389,7 +4711,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_bath",
@@ -4399,10 +4723,17 @@
         "id": "valiertweaks:arcane_machine_2",
         "damage": 9
       },
-      "x": 296,
-      "y": 416,
+      "x": 114,
+      "y": 534,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_reactor",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -4451,7 +4782,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_autoclave",
@@ -4461,10 +4794,17 @@
         "id": "valiertweaks:arcane_machine_2",
         "damage": 1
       },
-      "x": 336,
-      "y": 416,
+      "x": 72,
+      "y": 534,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_reactor",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -4513,7 +4853,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_distillery",
@@ -4523,10 +4865,17 @@
         "id": "valiertweaks:arcane_machine_2",
         "damage": 10
       },
-      "x": 376,
-      "y": 416,
+      "x": 156,
+      "y": 534,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_reactor",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -4575,7 +4924,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_brewer",
@@ -4585,10 +4936,17 @@
         "id": "valiertweaks:arcane_machine_3",
         "damage": 2
       },
-      "x": 96,
-      "y": 456,
+      "x": 30,
+      "y": 618,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_reactor",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -4637,7 +4995,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_fermenter",
@@ -4647,10 +5007,17 @@
         "id": "valiertweaks:arcane_machine_3",
         "damage": 1
       },
-      "x": 136,
-      "y": 456,
+      "x": 30,
+      "y": 534,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_reactor",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -4699,7 +5066,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_heater",
@@ -4709,10 +5078,17 @@
         "id": "valiertweaks:arcane_machine_2",
         "damage": 13
       },
-      "x": 176,
-      "y": 456,
+      "x": -12,
+      "y": -12,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_furnace1",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -4761,7 +5137,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_cooler",
@@ -4771,10 +5149,17 @@
         "id": "valiertweaks:arcane_machine_2",
         "damage": 14
       },
-      "x": 216,
-      "y": 456,
+      "x": -12,
+      "y": 72,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_furnace1",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -4823,7 +5208,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_canner",
@@ -4833,10 +5220,17 @@
         "id": "valiertweaks:arcane_machine",
         "damage": 15
       },
-      "x": 256,
-      "y": 456,
+      "x": 282,
+      "y": 618,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_assembler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -4885,7 +5279,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_assembler",
@@ -4895,8 +5291,8 @@
         "id": "valiertweaks:arcane_machine",
         "damage": 12
       },
-      "x": 296,
-      "y": 456,
+      "x": 282,
+      "y": 660,
       "main": true,
       "requires": [
         "machines.solo"
@@ -4948,7 +5344,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_circuit",
@@ -4958,10 +5355,17 @@
         "id": "valiertweaks:arcane_machine",
         "damage": 13
       },
-      "x": 336,
-      "y": 456,
+      "x": 324,
+      "y": 744,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_assembler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -5010,7 +5414,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_engraver",
@@ -5020,10 +5426,17 @@
         "id": "valiertweaks:arcane_machine",
         "damage": 14
       },
-      "x": 376,
-      "y": 456,
+      "x": 324,
+      "y": 618,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_assembler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -5072,7 +5485,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_printer",
@@ -5082,10 +5497,17 @@
         "id": "valiertweaks:arcane_machine_3",
         "damage": 0
       },
-      "x": 96,
-      "y": 496,
+      "x": 240,
+      "y": 618,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_assembler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -5134,7 +5556,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_packager",
@@ -5144,10 +5568,17 @@
         "id": "valiertweaks:arcane_machine_2",
         "damage": 0
       },
-      "x": 136,
-      "y": 496,
+      "x": 366,
+      "y": 702,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_assembler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -5196,7 +5627,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_unpackager",
@@ -5206,10 +5639,17 @@
         "id": "valiertweaks:arcane_machine_2",
         "damage": 2
       },
-      "x": 176,
-      "y": 496,
+      "x": 366,
+      "y": 618,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_assembler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -5258,7 +5698,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.core_mv",
@@ -5268,8 +5710,8 @@
         "id": "valiertweaks:voltage_core",
         "damage": 2
       },
-      "x": 0,
-      "y": 576,
+      "x": 486,
+      "y": 360,
       "main": true,
       "requires": [
         "machines.solo",
@@ -5307,7 +5749,16 @@
             }
           ]
         }
-      ]
+      ],
+      "size": 36,
+      "also": {
+        "valiermultiblocks": {
+          "x": 66,
+          "y": 150,
+          "size": 36
+        }
+      },
+      "line": "valiersingles"
     },
     {
       "key": "machines.core_hv",
@@ -5317,8 +5768,8 @@
         "id": "valiertweaks:voltage_core",
         "damage": 3
       },
-      "x": 48,
-      "y": 576,
+      "x": 654,
+      "y": 360,
       "requires": [
         "machines.core_mv",
         "gtnh:160"
@@ -5355,7 +5806,16 @@
             }
           ]
         }
-      ]
+      ],
+      "size": 36,
+      "also": {
+        "valiermultiblocks": {
+          "x": 276,
+          "y": 150,
+          "size": 36
+        }
+      },
+      "line": "valiersingles"
     },
     {
       "key": "machines.core_ev",
@@ -5365,8 +5825,8 @@
         "id": "valiertweaks:voltage_core",
         "damage": 4
       },
-      "x": 96,
-      "y": 576,
+      "x": 780,
+      "y": 360,
       "requires": [
         "machines.core_hv",
         "gtnh:176"
@@ -5403,7 +5863,16 @@
             }
           ]
         }
-      ]
+      ],
+      "size": 36,
+      "also": {
+        "valiermultiblocks": {
+          "x": 486,
+          "y": 150,
+          "size": 36
+        }
+      },
+      "line": "valiersingles"
     },
     {
       "key": "machines.core_iv",
@@ -5413,8 +5882,8 @@
         "id": "valiertweaks:voltage_core",
         "damage": 5
       },
-      "x": 144,
-      "y": 576,
+      "x": 948,
+      "y": 360,
       "requires": [
         "machines.core_ev",
         "gtnh:213"
@@ -5451,7 +5920,16 @@
             }
           ]
         }
-      ]
+      ],
+      "size": 36,
+      "also": {
+        "valiermultiblocks": {
+          "x": 696,
+          "y": 150,
+          "size": 36
+        }
+      },
+      "line": "valiersingles"
     },
     {
       "key": "machines.core_luv",
@@ -5461,8 +5939,8 @@
         "id": "valiertweaks:voltage_core",
         "damage": 6
       },
-      "x": 192,
-      "y": 576,
+      "x": 990,
+      "y": 360,
       "requires": [
         "machines.core_iv",
         "gtnh:1493"
@@ -5499,7 +5977,16 @@
             }
           ]
         }
-      ]
+      ],
+      "size": 36,
+      "also": {
+        "valiermultiblocks": {
+          "x": 906,
+          "y": 150,
+          "size": 36
+        }
+      },
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_clean",
@@ -5509,10 +5996,13 @@
         "id": "valiertweaks:arcane_machine",
         "damage": 14
       },
-      "x": 240,
-      "y": 576,
+      "x": 534,
+      "y": 324,
       "requires": [
-        "machines.solo_engraver",
+        {
+          "key": "machines.solo_engraver",
+          "type": "implicit"
+        },
         "machines.core_mv"
       ],
       "tasks": [
@@ -5555,7 +6045,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_freezer",
@@ -5565,8 +6056,8 @@
         "id": "valiertweaks:arcane_machine_3",
         "damage": 3
       },
-      "x": 288,
-      "y": 576,
+      "x": 450,
+      "y": 324,
       "requires": [
         "machines.core_mv",
         "gtnh:160"
@@ -5618,7 +6109,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_implosion",
@@ -5628,8 +6120,8 @@
         "id": "valiertweaks:arcane_machine_3",
         "damage": 4
       },
-      "x": 336,
-      "y": 576,
+      "x": 492,
+      "y": 408,
       "requires": [
         "machines.core_mv",
         "gtnh:160"
@@ -5681,7 +6173,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_replicator",
@@ -5691,11 +6184,14 @@
         "id": "valiertweaks:arcane_machine_4",
         "damage": 0
       },
-      "x": 384,
-      "y": 576,
+      "x": 534,
+      "y": 408,
       "requires": [
         "machines.core_mv",
-        "machines.solo_analyzer"
+        {
+          "key": "machines.solo_analyzer",
+          "type": "implicit"
+        }
       ],
       "tasks": [
         {
@@ -5744,7 +6240,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_all",
@@ -5754,20 +6251,47 @@
         "id": "valiertweaks:arcane_machine",
         "damage": 12
       },
-      "x": 432,
-      "y": 576,
+      "x": 366,
+      "y": 744,
       "main": true,
       "requires": [
-        "machines.solo_bender",
-        "machines.solo_lathe",
-        "machines.solo_wiremill",
-        "machines.solo_cutter",
-        "machines.solo_reactor",
-        "machines.solo_assembler",
+        {
+          "key": "machines.solo_bender",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_lathe",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_wiremill",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_cutter",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_reactor",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_assembler",
+          "type": "implicit"
+        },
         "machines.solo_circuit",
-        "machines.solo_macerator1",
-        "machines.solo_electrolyzer",
-        "machines.solo_centrifuge"
+        {
+          "key": "machines.solo_macerator1",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_electrolyzer",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_centrifuge",
+          "type": "implicit"
+        }
       ],
       "tasks": [
         {
@@ -5848,7 +6372,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiersingles"
     },
     {
       "key": "machines.grand",
@@ -5858,8 +6383,8 @@
         "id": "valiertweaks:grand_machine",
         "damage": 0
       },
-      "x": 0,
-      "y": 672,
+      "x": 72,
+      "y": 240,
       "main": true,
       "requires": [
         "machines.core_mv",
@@ -5905,7 +6430,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_blocks",
@@ -5915,8 +6441,8 @@
         "id": "valiertweaks:grand_part",
         "damage": 0
       },
-      "x": 48,
-      "y": 672,
+      "x": 66,
+      "y": 276,
       "main": true,
       "requires": [
         "machines.grand"
@@ -5995,7 +6521,9 @@
             }
           ]
         }
-      ]
+      ],
+      "size": 36,
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_hatches",
@@ -6005,8 +6533,8 @@
         "id": "valiertweaks:grand_hatch",
         "damage": 5
       },
-      "x": 48,
-      "y": 712,
+      "x": 72,
+      "y": 324,
       "requires": [
         "machines.grand_blocks"
       ],
@@ -6057,7 +6585,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_power",
@@ -6067,8 +6596,8 @@
         "id": "valiertweaks:voltage_core",
         "damage": 2
       },
-      "x": 96,
-      "y": 712,
+      "x": 114,
+      "y": 282,
       "requires": [
         "machines.grand_blocks",
         "machines.magic"
@@ -6108,7 +6637,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_arcane_vacuum_sifter",
@@ -6118,10 +6648,13 @@
         "id": "valiertweaks:grand_machine",
         "damage": 0
       },
-      "x": 144,
-      "y": 672,
+      "x": 324,
+      "y": 198,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_hv"
       ],
       "tasks": [
@@ -6192,7 +6725,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_alchemical_dissection_apparatus",
@@ -6202,11 +6736,14 @@
         "id": "valiertweaks:grand_machine",
         "damage": 1
       },
-      "x": 192,
-      "y": 672,
+      "x": 366,
+      "y": 198,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_hv"
+        "machines.core_hv",
+        {
+          "key": "machines.grand_arcane_vacuum_sifter",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -6271,7 +6808,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_enchanted_brewery",
@@ -6281,11 +6820,14 @@
         "id": "valiertweaks:grand_machine",
         "damage": 2
       },
-      "x": 240,
-      "y": 672,
+      "x": 324,
+      "y": 240,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_hv"
+        "machines.core_hv",
+        {
+          "key": "machines.grand_arcane_vacuum_sifter",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -6355,7 +6897,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_magical_fluid_shaper",
@@ -6365,11 +6909,14 @@
         "id": "valiertweaks:grand_machine",
         "damage": 3
       },
-      "x": 288,
-      "y": 672,
+      "x": 450,
+      "y": 198,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_ev"
+        "machines.core_ev",
+        {
+          "key": "machines.grand_crucible_of_alloys",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -6438,7 +6985,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_runic_polarizer",
@@ -6448,11 +6997,17 @@
         "id": "valiertweaks:grand_machine",
         "damage": 4
       },
-      "x": 336,
-      "y": 672,
+      "x": 408,
+      "y": 240,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_ev"
+        {
+          "key": "machines.core_ev",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_crucible_of_alloys",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -6526,7 +7081,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_runic_laser_engraver",
@@ -6536,11 +7093,17 @@
         "id": "valiertweaks:grand_machine",
         "damage": 5
       },
-      "x": 384,
-      "y": 672,
+      "x": 408,
+      "y": 72,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_ev"
+        {
+          "key": "machines.core_ev",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_lapidary_works",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -6614,7 +7177,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_prismatic_fractionator",
@@ -6624,10 +7189,13 @@
         "id": "valiertweaks:grand_machine",
         "damage": 6
       },
-      "x": 432,
-      "y": 672,
+      "x": 198,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_hv"
       ],
       "tasks": [
@@ -6693,7 +7261,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_runic_cryogenic_condenser",
@@ -6703,10 +7272,13 @@
         "id": "valiertweaks:grand_machine",
         "damage": 7
       },
-      "x": 480,
-      "y": 672,
+      "x": 240,
+      "y": 72,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_hv"
       ],
       "tasks": [
@@ -6777,7 +7349,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_thaumic_solidification_chamber",
@@ -6787,11 +7360,14 @@
         "id": "valiertweaks:grand_machine",
         "damage": 8
       },
-      "x": 144,
-      "y": 720,
+      "x": 408,
+      "y": 198,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_ev"
+        "machines.core_ev",
+        {
+          "key": "machines.grand_crucible_of_alloys",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -6865,7 +7441,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_arcane_molecular_assembler",
@@ -6875,11 +7453,17 @@
         "id": "valiertweaks:grand_machine",
         "damage": 9
       },
-      "x": 192,
-      "y": 720,
+      "x": 450,
+      "y": 30,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_ev"
+        {
+          "key": "machines.core_ev",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_lapidary_works",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -6949,7 +7533,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_astral_material_scanner",
@@ -6959,11 +7545,17 @@
         "id": "valiertweaks:grand_machine",
         "damage": 10
       },
-      "x": 240,
-      "y": 720,
+      "x": 408,
+      "y": 30,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_ev"
+        {
+          "key": "machines.core_ev",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_lapidary_works",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -7033,7 +7625,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_alchemical_dissolution_tank",
@@ -7043,10 +7637,13 @@
         "id": "valiertweaks:grand_machine",
         "damage": 11
       },
-      "x": 288,
-      "y": 720,
+      "x": 492,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_ev"
       ],
       "tasks": [
@@ -7117,7 +7714,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_arcane_neutralization_basin",
@@ -7127,10 +7725,13 @@
         "id": "valiertweaks:grand_machine",
         "damage": 12
       },
-      "x": 336,
-      "y": 720,
+      "x": 282,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_hv"
       ],
       "tasks": [
@@ -7201,7 +7802,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_arcane_particle_cyclotron",
@@ -7211,10 +7813,13 @@
         "id": "valiertweaks:grand_machine",
         "damage": 13
       },
-      "x": 384,
-      "y": 720,
+      "x": 660,
+      "y": 198,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_iv"
       ],
       "tasks": [
@@ -7285,7 +7890,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_stellar_neutron_activator",
@@ -7295,11 +7901,14 @@
         "id": "valiertweaks:grand_machine",
         "damage": 14
       },
-      "x": 432,
-      "y": 720,
+      "x": 618,
+      "y": 198,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_iv"
+        "machines.core_iv",
+        {
+          "key": "machines.grand_arcane_particle_cyclotron",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -7369,7 +7978,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_void_matter_condenser",
@@ -7379,8 +7990,8 @@
         "id": "valiertweaks:grand_machine",
         "damage": 15
       },
-      "x": 480,
-      "y": 720,
+      "x": 114,
+      "y": 324,
       "requires": [
         "machines.grand_blocks",
         "gtnh:2613"
@@ -7458,7 +8069,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_arcane_cleanroom",
@@ -7468,10 +8080,13 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 0
       },
-      "x": 144,
-      "y": 768,
+      "x": 366,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_hv"
       ],
       "tasks": [
@@ -7546,7 +8161,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_thaumic_ore_drilling_rig",
@@ -7556,10 +8172,13 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 1
       },
-      "x": 192,
-      "y": 768,
+      "x": 324,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_hv"
       ],
       "tasks": [
@@ -7635,7 +8254,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_arcane_fluid_drilling_station",
@@ -7645,8 +8265,8 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 2
       },
-      "x": 240,
-      "y": 768,
+      "x": 156,
+      "y": 240,
       "requires": [
         "machines.grand_blocks"
       ],
@@ -7718,7 +8338,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_enchanted_gas_collector",
@@ -7728,11 +8349,17 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 3
       },
-      "x": 288,
-      "y": 768,
+      "x": 240,
+      "y": 30,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_hv"
+        {
+          "key": "machines.core_hv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_runic_cryogenic_condenser",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -7797,7 +8424,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_thaumic_heat_exchanger",
@@ -7807,11 +8436,17 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 4
       },
-      "x": 336,
-      "y": 768,
+      "x": 576,
+      "y": 240,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_ev"
+        {
+          "key": "machines.core_ev",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_brimstone_boiler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -7881,7 +8516,9 @@
             }
           ]
         }
-      ]
+      ],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_crystal_data_bank",
@@ -7891,10 +8528,13 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 5
       },
-      "x": 384,
-      "y": 768,
+      "x": 912,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_luv"
       ],
       "tasks": [
@@ -7969,7 +8609,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_magical_purification_array",
@@ -7979,10 +8620,13 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 6
       },
-      "x": 432,
-      "y": 768,
+      "x": 954,
+      "y": 156,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_luv"
       ],
       "tasks": [
@@ -8048,7 +8692,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_celestial_beam_line",
@@ -8058,10 +8703,13 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 7
       },
-      "x": 480,
-      "y": 768,
+      "x": 870,
+      "y": 198,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_luv"
       ],
       "tasks": [
@@ -8132,7 +8780,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_line",
@@ -8142,16 +8791,31 @@
         "id": "valiertweaks:grand_machine",
         "damage": 6
       },
-      "x": 528,
-      "y": 720,
+      "x": 156,
+      "y": 282,
       "main": true,
       "requires": [
         "machines.grand_arcane_fluid_drilling_station",
-        "machines.grand_prismatic_fractionator",
-        "machines.grand_arcane_neutralization_basin",
-        "machines.grand_runic_cryogenic_condenser",
-        "machines.grand_runic_laser_engraver",
-        "machines.grand_thaumic_ore_drilling_rig"
+        {
+          "key": "machines.grand_prismatic_fractionator",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_arcane_neutralization_basin",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_runic_cryogenic_condenser",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_runic_laser_engraver",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_thaumic_ore_drilling_rig",
+          "type": "implicit"
+        }
       ],
       "tasks": [
         {
@@ -8188,7 +8852,8 @@
             }
           ]
         }
-      ]
+      ],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.water_pump",
@@ -8198,11 +8863,14 @@
         "id": "valiertweaks:steam_machine",
         "damage": 8
       },
-      "x": 144,
-      "y": 144,
+      "x": 282,
+      "y": 156,
       "requires": [
         "machines.pattern",
-        "machines.run"
+        {
+          "key": "machines.run",
+          "type": "implicit"
+        }
       ],
       "tasks": [
         {
@@ -8226,10 +8894,14 @@
         "id": "valiertweaks:arcane_machine_4",
         "damage": 3
       },
-      "x": 456,
-      "y": 336,
+      "x": 156,
+      "y": 324,
       "requires": [
-        "machines.solo"
+        "machines.solo",
+        {
+          "key": "machines.solo_power",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -8243,7 +8915,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_siphon",
@@ -8253,10 +8927,17 @@
         "id": "valiertweaks:arcane_machine_4",
         "damage": 4
       },
-      "x": 456,
-      "y": 376,
+      "x": 114,
+      "y": 114,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_macerator1",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -8270,7 +8951,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_rock_breaker",
@@ -8280,10 +8963,17 @@
         "id": "valiertweaks:arcane_machine_4",
         "damage": 5
       },
-      "x": 496,
-      "y": 376,
+      "x": 72,
+      "y": 72,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_macerator1",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -8297,7 +8987,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_sifter",
@@ -8307,8 +8999,8 @@
         "id": "valiertweaks:arcane_machine_4",
         "damage": 6
       },
-      "x": 576,
-      "y": 376,
+      "x": -12,
+      "y": 156,
       "requires": [
         "machines.solo_ore_washer"
       ],
@@ -8324,7 +9016,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_ore_washer",
@@ -8334,10 +9027,17 @@
         "id": "valiertweaks:arcane_machine_4",
         "damage": 7
       },
-      "x": 536,
-      "y": 376,
+      "x": 30,
+      "y": 156,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_macerator1",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -8351,7 +9051,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.grand_ember_cokery",
@@ -8361,8 +9063,8 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 8
       },
-      "x": 576,
-      "y": 192,
+      "x": 156,
+      "y": 198,
       "requires": [
         "machines.pattern"
       ],
@@ -8388,8 +9090,8 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 9
       },
-      "x": 624,
-      "y": 192,
+      "x": 198,
+      "y": 198,
       "requires": [
         "machines.grand_ember_cokery"
       ],
@@ -8415,10 +9117,13 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 10
       },
-      "x": 576,
-      "y": 672,
+      "x": 114,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_mv"
       ],
       "tasks": [
@@ -8433,7 +9138,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_arcane_coke_retort",
@@ -8443,10 +9149,13 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 11
       },
-      "x": 624,
-      "y": 672,
+      "x": 240,
+      "y": 240,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_hv"
       ],
       "tasks": [
@@ -8461,7 +9170,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_crucible_of_alloys",
@@ -8471,10 +9181,13 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 12
       },
-      "x": 672,
-      "y": 672,
+      "x": 450,
+      "y": 240,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_ev"
       ],
       "tasks": [
@@ -8489,7 +9202,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.solo_steam_turbine",
@@ -8499,8 +9213,8 @@
         "id": "valiertweaks:arcane_machine_4",
         "damage": 8
       },
-      "x": 456,
-      "y": 416,
+      "x": 198,
+      "y": 324,
       "requires": [
         "machines.solo",
         "machines.run"
@@ -8517,7 +9231,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_combustion_generator",
@@ -8527,10 +9242,14 @@
         "id": "valiertweaks:arcane_machine_4",
         "damage": 9
       },
-      "x": 496,
-      "y": 416,
+      "x": 156,
+      "y": 408,
       "requires": [
-        "machines.solo"
+        "machines.solo",
+        {
+          "key": "machines.solo_power",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -8544,7 +9263,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_gas_turbine",
@@ -8554,10 +9275,17 @@
         "id": "valiertweaks:arcane_machine_4",
         "damage": 10
       },
-      "x": 536,
-      "y": 416,
+      "x": 72,
+      "y": 324,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_power",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -8571,7 +9299,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_semifluid_generator",
@@ -8581,10 +9311,17 @@
         "id": "valiertweaks:arcane_machine_4",
         "damage": 11
       },
-      "x": 576,
-      "y": 416,
+      "x": 114,
+      "y": 408,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_power",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -8598,7 +9335,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_transformer",
@@ -8608,8 +9347,8 @@
         "id": "valiertweaks:arcane_machine_4",
         "damage": 12
       },
-      "x": 456,
-      "y": 456,
+      "x": 30,
+      "y": 324,
       "requires": [
         "machines.solo_power"
       ],
@@ -8625,7 +9364,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_battery_buffer",
@@ -8635,8 +9375,8 @@
         "id": "valiertweaks:arcane_machine_4",
         "damage": 13
       },
-      "x": 496,
-      "y": 456,
+      "x": 114,
+      "y": 324,
       "requires": [
         "machines.solo_power"
       ],
@@ -8652,7 +9392,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_pollution_detector",
@@ -8662,10 +9403,17 @@
         "id": "valiertweaks:arcane_machine_4",
         "damage": 14
       },
-      "x": 536,
-      "y": 456,
+      "x": 114,
+      "y": 72,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_macerator1",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -8679,7 +9427,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_pollution_scrubber",
@@ -8689,8 +9439,8 @@
         "id": "valiertweaks:arcane_machine_4",
         "damage": 15
       },
-      "x": 576,
-      "y": 456,
+      "x": 114,
+      "y": 30,
       "requires": [
         "machines.solo_pollution_detector"
       ],
@@ -8706,7 +9456,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.grand_tempest_steam_turbine",
@@ -8716,10 +9467,13 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 13
       },
-      "x": 576,
-      "y": 720,
+      "x": 324,
+      "y": 72,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_hv"
       ],
       "tasks": [
@@ -8734,7 +9488,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_starfire_gas_turbine",
@@ -8744,11 +9499,17 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 14
       },
-      "x": 624,
-      "y": 720,
+      "x": 282,
+      "y": 72,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_hv"
+        {
+          "key": "machines.core_hv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_tempest_steam_turbine",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -8762,7 +9523,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_duskwood_pyrolyser",
@@ -8772,10 +9535,13 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 15
       },
-      "x": 576,
-      "y": 768,
+      "x": -12,
+      "y": 198,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_mv"
       ],
       "tasks": [
@@ -8790,7 +9556,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_oil_cracker",
@@ -8800,10 +9567,13 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 0
       },
-      "x": 624,
-      "y": 768,
+      "x": 240,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_hv"
       ],
       "tasks": [
@@ -8818,7 +9588,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.solo_dehydrator",
@@ -8828,8 +9599,8 @@
         "id": "valiertweaks:arcane_machine_5",
         "damage": 0
       },
-      "x": 456,
-      "y": 496,
+      "x": 450,
+      "y": 408,
       "requires": [
         "machines.core_mv"
       ],
@@ -8845,7 +9616,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.grand_rainspire_coolant_tower",
@@ -8855,11 +9627,17 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 1
       },
-      "x": 672,
-      "y": 768,
+      "x": 198,
+      "y": 72,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_hv"
+        {
+          "key": "machines.core_hv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_runic_cryogenic_condenser",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -8873,7 +9651,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.solo_prospector",
@@ -8883,10 +9663,17 @@
         "id": "valiertweaks:arcane_machine_5",
         "damage": 1
       },
-      "x": 496,
-      "y": 496,
+      "x": 30,
+      "y": 72,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_macerator1",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -8900,7 +9687,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.grand_lapidary_works",
@@ -8910,10 +9699,13 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 2
       },
-      "x": 576,
-      "y": 816,
+      "x": 450,
+      "y": 72,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_ev"
       ],
       "tasks": [
@@ -8928,7 +9720,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_moonfall_mill",
@@ -8938,11 +9731,14 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 3
       },
-      "x": 624,
-      "y": 816,
+      "x": 450,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_ev"
+        "machines.core_ev",
+        {
+          "key": "machines.grand_lapidary_works",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -8956,7 +9752,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_foamglass_cell",
@@ -8966,8 +9764,8 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 4
       },
-      "x": 672,
-      "y": 816,
+      "x": 408,
+      "y": 114,
       "requires": [
         "machines.grand_moonfall_mill"
       ],
@@ -8983,7 +9781,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.solo_crop_manager",
@@ -8993,10 +9792,17 @@
         "id": "valiertweaks:arcane_machine_5",
         "damage": 2
       },
-      "x": 536,
-      "y": 496,
+      "x": 366,
+      "y": 492,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_assembler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -9010,7 +9816,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.grand_arcane_farm",
@@ -9020,10 +9828,13 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 5
       },
-      "x": 576,
-      "y": 864,
+      "x": 72,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_mv"
       ],
       "tasks": [
@@ -9038,7 +9849,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_arcane_greenhouse",
@@ -9048,10 +9860,13 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 6
       },
-      "x": 624,
-      "y": 864,
+      "x": 576,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_ev"
       ],
       "tasks": [
@@ -9066,7 +9881,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_verdant_arboretum",
@@ -9076,11 +9892,17 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 7
       },
-      "x": 672,
-      "y": 864,
+      "x": 576,
+      "y": 72,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_ev"
+        {
+          "key": "machines.core_ev",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_arcane_greenhouse",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -9094,7 +9916,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.solo_amplifabricator",
@@ -9104,8 +9928,8 @@
         "id": "valiertweaks:arcane_machine_5",
         "damage": 3
       },
-      "x": 456,
-      "y": 536,
+      "x": 30,
+      "y": 240,
       "requires": [
         "machines.solo_recycler"
       ],
@@ -9121,7 +9945,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_mass_fabricator",
@@ -9131,8 +9956,8 @@
         "id": "valiertweaks:arcane_machine_5",
         "damage": 4
       },
-      "x": 496,
-      "y": 536,
+      "x": -12,
+      "y": 240,
       "requires": [
         "machines.solo_amplifabricator"
       ],
@@ -9148,7 +9973,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.grand_arcane_copier",
@@ -9158,11 +9984,17 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 8
       },
-      "x": 576,
-      "y": 912,
+      "x": 492,
+      "y": 30,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_ev"
+        {
+          "key": "machines.core_ev",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_lapidary_works",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -9176,7 +10008,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_runic_pcb_factory",
@@ -9186,10 +10020,13 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 9
       },
-      "x": 576,
-      "y": 960,
+      "x": 744,
+      "y": 240,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_iv"
       ],
       "tasks": [
@@ -9204,7 +10041,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_arcane_circuit_line",
@@ -9214,11 +10052,17 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 10
       },
-      "x": 624,
-      "y": 960,
+      "x": 786,
+      "y": 240,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_iv"
+        {
+          "key": "machines.core_iv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_runic_pcb_factory",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -9232,7 +10076,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_astral_research_station",
@@ -9242,10 +10088,13 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 11
       },
-      "x": 576,
-      "y": 1008,
+      "x": 744,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_iv"
       ],
       "tasks": [
@@ -9260,7 +10109,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_arcane_assembly_line",
@@ -9270,11 +10120,17 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 12
       },
-      "x": 624,
-      "y": 1008,
+      "x": 702,
+      "y": 282,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_iv"
+        {
+          "key": "machines.core_iv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_runic_pcb_factory",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -9288,7 +10144,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_lumen_component_line",
@@ -9298,11 +10156,14 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 13
       },
-      "x": 576,
-      "y": 1056,
+      "x": 744,
+      "y": 198,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_iv"
+        "machines.core_iv",
+        {
+          "key": "machines.grand_runic_pcb_factory",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -9316,7 +10177,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_astral_pattern_loom",
@@ -9326,10 +10189,13 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 14
       },
-      "x": 624,
-      "y": 1056,
+      "x": -12,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_mv"
       ],
       "tasks": [
@@ -9344,7 +10210,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_astral_gas_siphon",
@@ -9354,11 +10221,14 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 15
       },
-      "x": 576,
-      "y": 1104,
+      "x": 534,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_ev"
+        "machines.core_ev",
+        {
+          "key": "machines.grand_alchemical_dissolution_tank",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -9372,7 +10242,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_elevator_relay",
@@ -9382,11 +10254,14 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 0
       },
-      "x": 624,
-      "y": 1104,
+      "x": 660,
+      "y": 72,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_iv"
+        "machines.core_iv",
+        {
+          "key": "machines.grand_aether_fusion_ring",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -9400,20 +10275,25 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_fusion_ring",
       "name": "§b§lAether Fusion Ring",
-      "desc": "§eWhy§r\nFusion makes plasma, for power and for the metals that come from nothing else.\n\n§eTry it§r\nUse the fusion guide for the two internal rings, 98 casings and 32 coils. Build Mark I, fit a LuV core and four energy hatches. Keep input one empty and the circuit off.\n\n§eCheck the result§r\nSupply deuterium and tritium, 125 mB of each for a pulse, and an outlet for the plasma. It stores 40 million EU, lights, and gives 125 mB of helium plasma a pulse. With enough fuel it does several pulses in one go.\n\n§eIf it stalls§r\nKeep power and fuel coming: if either runs out it goes cold and must store the EU again. If the store stops short, add energy hatches or a better core.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "desc": "§eWhy§r\nFusion makes plasma, for power and for the metals that come from nothing else.\n\n§eTry it§r\nUse the fusion guide for the two internal rings, 98 casings and 32 coils. Build Mark I, fit a LuV core and four energy hatches. Keep input one empty and the circuit off.\n\n§eCheck the result§r\nSupply deuterium and tritium, 125 mB of each for a pulse, and an outlet for the plasma. It stores 40 million EU, lights, and gives 125 mB of helium plasma a pulse. With enough fuel it does several pulses in one go.\n\n§eGo large§r\nPut a Compact Fusion Computer of the same mark in place one. It stays there, and the ring runs 96 fusions at once or more, for the EU of 96. Add energy hatches until the menu shows the full number.\n\n§eIf it stalls§r\nKeep power and fuel coming: if either runs out it goes cold and must store the EU again. If the store stops short, add energy hatches or a better core.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine_4",
         "damage": 1
       },
-      "x": 576,
-      "y": 1152,
+      "x": 660,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_iv"
       ],
       "tasks": [
@@ -9428,7 +10308,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_stellar_fuel_chalice",
@@ -9438,11 +10319,14 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 2
       },
-      "x": 624,
-      "y": 1152,
+      "x": 618,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_iv"
+        "machines.core_iv",
+        {
+          "key": "machines.grand_aether_fusion_ring",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -9456,7 +10340,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_harmony_feeder",
@@ -9466,11 +10352,17 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 3
       },
-      "x": 576,
-      "y": 1200,
+      "x": 618,
+      "y": 72,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_iv"
+        {
+          "key": "machines.core_iv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_aether_fusion_ring",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -9484,7 +10376,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.solo_sun_boiler",
@@ -9494,10 +10388,17 @@
         "id": "valiertweaks:arcane_machine_5",
         "damage": 5
       },
-      "x": 456,
-      "y": 576,
+      "x": 72,
+      "y": 408,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_power",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -9511,7 +10412,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_high_sun_boiler",
@@ -9521,8 +10424,8 @@
         "id": "valiertweaks:arcane_machine_5",
         "damage": 6
       },
-      "x": 496,
-      "y": 576,
+      "x": 30,
+      "y": 408,
       "requires": [
         "machines.solo_sun_boiler"
       ],
@@ -9538,7 +10441,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_dawn_panel",
@@ -9548,10 +10452,17 @@
         "id": "valiertweaks:arcane_machine_5",
         "damage": 7
       },
-      "x": 536,
-      "y": 576,
+      "x": 72,
+      "y": 366,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_power",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -9565,7 +10476,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_ray_oven",
@@ -9575,8 +10488,8 @@
         "id": "valiertweaks:arcane_machine_5",
         "damage": 8
       },
-      "x": 456,
-      "y": 616,
+      "x": 72,
+      "y": 30,
       "requires": [
         "machines.solo_furnace1"
       ],
@@ -9592,7 +10505,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_frost_parlour",
@@ -9602,10 +10516,13 @@
         "id": "valiertweaks:arcane_machine_5",
         "damage": 9
       },
-      "x": 496,
-      "y": 616,
+      "x": 576,
+      "y": 324,
       "requires": [
-        "machines.solo",
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
         "machines.core_mv"
       ],
       "tasks": [
@@ -9620,7 +10537,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_seed_press",
@@ -9630,8 +10548,8 @@
         "id": "valiertweaks:arcane_machine_5",
         "damage": 10
       },
-      "x": 616,
-      "y": 496,
+      "x": 366,
+      "y": 450,
       "requires": [
         "machines.solo_crop_manager"
       ],
@@ -9647,7 +10565,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_crossing_basin",
@@ -9657,8 +10576,8 @@
         "id": "valiertweaks:arcane_machine_5",
         "damage": 11
       },
-      "x": 656,
-      "y": 496,
+      "x": 408,
+      "y": 450,
       "requires": [
         "machines.solo_seed_press"
       ],
@@ -9674,7 +10593,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_gene_stylus",
@@ -9684,11 +10604,14 @@
         "id": "valiertweaks:arcane_machine_5",
         "damage": 12
       },
-      "x": 696,
-      "y": 496,
+      "x": 408,
+      "y": 408,
       "requires": [
         "machines.solo_crossing_basin",
-        "machines.core_ev"
+        {
+          "key": "machines.core_ev",
+          "type": "implicit"
+        }
       ],
       "tasks": [
         {
@@ -9702,7 +10625,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_seed_loom",
@@ -9712,8 +10636,8 @@
         "id": "valiertweaks:arcane_machine_5",
         "damage": 13
       },
-      "x": 736,
-      "y": 496,
+      "x": 366,
+      "y": 408,
       "requires": [
         "machines.solo_gene_stylus"
       ],
@@ -9729,7 +10653,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_prism_buck",
@@ -9739,11 +10664,14 @@
         "id": "valiertweaks:arcane_machine_5",
         "damage": 14
       },
-      "x": 616,
-      "y": 416,
+      "x": -12,
+      "y": 324,
       "requires": [
         "machines.solo_transformer",
-        "machines.core_iv"
+        {
+          "key": "machines.core_iv",
+          "type": "implicit"
+        }
       ],
       "tasks": [
         {
@@ -9757,7 +10685,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_current_seal",
@@ -9767,8 +10696,8 @@
         "id": "valiertweaks:arcane_machine_5",
         "damage": 15
       },
-      "x": 656,
-      "y": 416,
+      "x": 30,
+      "y": 366,
       "requires": [
         "machines.solo_transformer"
       ],
@@ -9784,7 +10713,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_tide_transformer",
@@ -9794,8 +10724,8 @@
         "id": "valiertweaks:arcane_machine_6",
         "damage": 0
       },
-      "x": 696,
-      "y": 416,
+      "x": -12,
+      "y": 366,
       "requires": [
         "machines.solo_transformer"
       ],
@@ -9811,7 +10741,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_stock_regulator",
@@ -9821,10 +10752,17 @@
         "id": "valiertweaks:arcane_machine_6",
         "damage": 1
       },
-      "x": 616,
-      "y": 456,
+      "x": 240,
+      "y": 744,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_assembler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -9838,7 +10776,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_recipe_sieve",
@@ -9848,8 +10788,8 @@
         "id": "valiertweaks:arcane_machine_6",
         "damage": 2
       },
-      "x": 656,
-      "y": 456,
+      "x": 282,
+      "y": 744,
       "requires": [
         "machines.solo_stock_regulator"
       ],
@@ -9865,7 +10805,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.grand_rime_condenser",
@@ -9875,8 +10816,8 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 4
       },
-      "x": 624,
-      "y": 1200,
+      "x": 786,
+      "y": 198,
       "requires": [
         "machines.grand_runic_pcb_factory",
         "machines.core_iv"
@@ -9893,7 +10834,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_emberfall_exchanger",
@@ -9903,11 +10845,14 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 5
       },
-      "x": 672,
-      "y": 1200,
+      "x": 198,
+      "y": 30,
       "requires": [
         "machines.grand_rainspire_coolant_tower",
-        "machines.core_iv"
+        {
+          "key": "machines.core_iv",
+          "type": "implicit"
+        }
       ],
       "tasks": [
         {
@@ -9921,7 +10866,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.solo_caldera",
@@ -9931,10 +10877,13 @@
         "id": "valiertweaks:arcane_machine_6",
         "damage": 3
       },
-      "x": 696,
-      "y": 456,
+      "x": 786,
+      "y": 324,
       "requires": [
-        "machines.solo",
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
         "machines.core_ev"
       ],
       "tasks": [
@@ -9949,7 +10898,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_vitriol_cell",
@@ -9959,10 +10909,13 @@
         "id": "valiertweaks:arcane_machine_6",
         "damage": 4
       },
-      "x": 736,
-      "y": 456,
+      "x": 576,
+      "y": 408,
       "requires": [
-        "machines.solo",
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
         "machines.core_mv"
       ],
       "tasks": [
@@ -9977,7 +10930,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_comet_engine",
@@ -9987,10 +10941,13 @@
         "id": "valiertweaks:arcane_machine_6",
         "damage": 5
       },
-      "x": 776,
-      "y": 456,
+      "x": 786,
+      "y": 408,
       "requires": [
-        "machines.solo",
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
         "machines.core_ev"
       ],
       "tasks": [
@@ -10005,7 +10962,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_plasma_orb",
@@ -10015,10 +10973,13 @@
         "id": "valiertweaks:arcane_machine_6",
         "damage": 6
       },
-      "x": 816,
-      "y": 456,
+      "x": 744,
+      "y": 324,
       "requires": [
-        "machines.solo",
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
         "machines.core_ev"
       ],
       "tasks": [
@@ -10033,7 +10994,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_glyph_carver",
@@ -10043,10 +11005,17 @@
         "id": "valiertweaks:arcane_machine_6",
         "damage": 7
       },
-      "x": 536,
-      "y": 616,
+      "x": 450,
+      "y": 534,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_crop_manager",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -10060,7 +11029,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_inlay_bench",
@@ -10070,10 +11041,17 @@
         "id": "valiertweaks:arcane_machine_6",
         "damage": 8
       },
-      "x": 576,
-      "y": 616,
+      "x": 408,
+      "y": 492,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_glyph_carver",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -10087,7 +11065,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_afterglow_cell",
@@ -10097,10 +11077,13 @@
         "id": "valiertweaks:arcane_machine_6",
         "damage": 9
       },
-      "x": 616,
-      "y": 536,
+      "x": 660,
+      "y": 324,
       "requires": [
-        "machines.solo",
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
         "machines.core_hv"
       ],
       "tasks": [
@@ -10115,7 +11098,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_resonance_reactor",
@@ -10125,10 +11109,13 @@
         "id": "valiertweaks:arcane_machine_6",
         "damage": 10
       },
-      "x": 656,
-      "y": 536,
+      "x": 954,
+      "y": 408,
       "requires": [
-        "machines.solo",
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
         "machines.core_iv"
       ],
       "tasks": [
@@ -10143,7 +11130,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.grand_brimstone_boiler",
@@ -10153,10 +11141,13 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 6
       },
-      "x": 576,
-      "y": 1248,
+      "x": 534,
+      "y": 240,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_ev"
       ],
       "tasks": [
@@ -10171,7 +11162,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_zephyr_sanctum",
@@ -10181,8 +11173,8 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 7
       },
-      "x": 624,
-      "y": 1248,
+      "x": 114,
+      "y": 240,
       "requires": [
         "machines.grand_blocks"
       ],
@@ -10198,7 +11190,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.solo_name_eraser",
@@ -10208,10 +11201,17 @@
         "id": "valiertweaks:arcane_machine_6",
         "damage": 11
       },
-      "x": 696,
-      "y": 536,
+      "x": 492,
+      "y": 534,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_glyph_carver",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -10225,7 +11225,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_aegis_bench",
@@ -10235,10 +11237,17 @@
         "id": "valiertweaks:arcane_machine_6",
         "damage": 12
       },
-      "x": 736,
-      "y": 536,
+      "x": 492,
+      "y": 492,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_glyph_carver",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -10252,7 +11261,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.grand_gale_turbine",
@@ -10262,11 +11273,14 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 8
       },
-      "x": 672,
-      "y": 1248,
+      "x": 324,
+      "y": 30,
       "requires": [
         "machines.grand_tempest_steam_turbine",
-        "machines.core_iv"
+        {
+          "key": "machines.core_iv",
+          "type": "implicit"
+        }
       ],
       "tasks": [
         {
@@ -10280,7 +11294,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_sunspire_turbine",
@@ -10290,8 +11305,8 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 9
       },
-      "x": 576,
-      "y": 1296,
+      "x": 324,
+      "y": -12,
       "requires": [
         "machines.grand_gale_turbine"
       ],
@@ -10307,7 +11322,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_astral_turbine",
@@ -10317,8 +11333,8 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 10
       },
-      "x": 624,
-      "y": 1296,
+      "x": 282,
+      "y": 30,
       "requires": [
         "machines.grand_gale_turbine"
       ],
@@ -10334,7 +11350,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_cinderheart_engine",
@@ -10344,11 +11361,17 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 11
       },
-      "x": 672,
-      "y": 1296,
+      "x": 492,
+      "y": 282,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_ev"
+        {
+          "key": "machines.core_ev",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_brimstone_boiler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -10362,7 +11385,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_wyrmheart_engine",
@@ -10372,11 +11397,14 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 12
       },
-      "x": 576,
-      "y": 1344,
+      "x": 450,
+      "y": 282,
       "requires": [
         "machines.grand_cinderheart_engine",
-        "machines.core_iv"
+        {
+          "key": "machines.core_iv",
+          "type": "implicit"
+        }
       ],
       "tasks": [
         {
@@ -10390,7 +11418,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_pitchfire_burner",
@@ -10400,11 +11429,14 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 13
       },
-      "x": 624,
-      "y": 1344,
+      "x": 534,
+      "y": 198,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_ev"
+        "machines.core_ev",
+        {
+          "key": "machines.grand_brimstone_boiler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -10418,7 +11450,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.solo_resonance_reactor_i",
@@ -10428,10 +11462,13 @@
         "id": "valiertweaks:arcane_machine_6",
         "damage": 13
       },
-      "x": 776,
-      "y": 536,
+      "x": 828,
+      "y": 324,
       "requires": [
-        "machines.solo",
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
         "machines.core_ev"
       ],
       "tasks": [
@@ -10446,7 +11483,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_resonance_reactor_ii",
@@ -10456,10 +11494,13 @@
         "id": "valiertweaks:arcane_machine_6",
         "damage": 14
       },
-      "x": 816,
-      "y": 536,
+      "x": 996,
+      "y": 408,
       "requires": [
-        "machines.solo",
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
         "machines.core_iv"
       ],
       "tasks": [
@@ -10474,7 +11515,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_resonance_reactor_iii",
@@ -10484,10 +11526,13 @@
         "id": "valiertweaks:arcane_machine_6",
         "damage": 15
       },
-      "x": 616,
-      "y": 576,
+      "x": 912,
+      "y": 408,
       "requires": [
-        "machines.solo",
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
         "machines.core_iv"
       ],
       "tasks": [
@@ -10502,7 +11547,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_resonance_reactor_v",
@@ -10512,10 +11558,13 @@
         "id": "valiertweaks:arcane_machine_7",
         "damage": 0
       },
-      "x": 656,
-      "y": 576,
+      "x": 954,
+      "y": 324,
       "requires": [
-        "machines.solo",
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
         "machines.core_iv"
       ],
       "tasks": [
@@ -10530,7 +11579,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_echo_sounder",
@@ -10540,10 +11590,13 @@
         "id": "valiertweaks:arcane_machine_7",
         "damage": 1
       },
-      "x": 696,
-      "y": 576,
+      "x": 744,
+      "y": 408,
       "requires": [
-        "machines.solo",
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
         "machines.core_ev"
       ],
       "tasks": [
@@ -10558,7 +11611,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.grand_celestial_crucible",
@@ -10568,8 +11622,8 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 14
       },
-      "x": 672,
-      "y": 1344,
+      "x": -12,
+      "y": 324,
       "requires": [
         "machines.grand_blocks",
         "machines.solo_resonance_reactor_iii"
@@ -10586,7 +11640,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_astral_fractionator",
@@ -10596,8 +11651,8 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 15
       },
-      "x": 720,
-      "y": 1344,
+      "x": -12,
+      "y": 366,
       "requires": [
         "machines.grand_celestial_crucible",
         "machines.solo_resonance_reactor_v"
@@ -10614,7 +11669,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.solo_dewglass_lab",
@@ -10624,10 +11680,13 @@
         "id": "valiertweaks:arcane_machine_7",
         "damage": 2
       },
-      "x": 736,
-      "y": 576,
+      "x": 702,
+      "y": 324,
       "requires": [
-        "machines.solo",
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
         "machines.core_hv"
       ],
       "tasks": [
@@ -10642,7 +11701,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.grand_bloom_chamber",
@@ -10652,8 +11712,8 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 0
       },
-      "x": 576,
-      "y": 1392,
+      "x": 702,
+      "y": 198,
       "requires": [
         "machines.grand_runic_pcb_factory"
       ],
@@ -10669,7 +11729,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_gale_mill",
@@ -10679,8 +11740,8 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 1
       },
-      "x": 624,
-      "y": 1392,
+      "x": 30,
+      "y": 282,
       "requires": [
         "machines.grand_blocks"
       ],
@@ -10696,7 +11757,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_prismatic_assembler",
@@ -10706,11 +11768,17 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 2
       },
-      "x": 672,
-      "y": 1392,
+      "x": 744,
+      "y": 282,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_iv"
+        {
+          "key": "machines.core_iv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_runic_pcb_factory",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -10724,7 +11792,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_earthfire_retort",
@@ -10734,8 +11804,8 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 3
       },
-      "x": 720,
-      "y": 1392,
+      "x": 30,
+      "y": 324,
       "requires": [
         "machines.grand_blocks"
       ],
@@ -10751,7 +11821,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.solo_rune_siphon",
@@ -10761,10 +11832,17 @@
         "id": "valiertweaks:arcane_machine_7",
         "damage": 3
       },
-      "x": 776,
-      "y": 576,
+      "x": 408,
+      "y": 618,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_glyph_carver",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -10778,7 +11856,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_storm_spire",
@@ -10788,10 +11868,13 @@
         "id": "valiertweaks:arcane_machine_7",
         "damage": 4
       },
-      "x": 816,
-      "y": 576,
+      "x": 996,
+      "y": 324,
       "requires": [
-        "machines.solo",
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
         "machines.core_iv"
       ],
       "tasks": [
@@ -10806,7 +11889,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.grand_prism_inverter",
@@ -10816,11 +11900,17 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 4
       },
-      "x": 768,
-      "y": 1392,
+      "x": 660,
+      "y": 240,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_iv"
+        {
+          "key": "machines.core_iv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_arcane_particle_cyclotron",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -10834,7 +11924,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_tideglass_fishery",
@@ -10844,8 +11936,8 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 5
       },
-      "x": 816,
-      "y": 1392,
+      "x": 30,
+      "y": 240,
       "requires": [
         "machines.grand_blocks"
       ],
@@ -10861,7 +11953,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.solo_oath_beacon",
@@ -10871,10 +11964,17 @@
         "id": "valiertweaks:arcane_machine_7",
         "damage": 5
       },
-      "x": 616,
-      "y": 616,
+      "x": 450,
+      "y": 576,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_glyph_carver",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -10888,7 +11988,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_signal_lantern",
@@ -10898,10 +12000,17 @@
         "id": "valiertweaks:arcane_machine_7",
         "damage": 6
       },
-      "x": 656,
-      "y": 616,
+      "x": 408,
+      "y": 534,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_glyph_carver",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -10915,7 +12024,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.grand_solstice_digester",
@@ -10925,11 +12036,17 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 6
       },
-      "x": 576,
-      "y": 1440,
+      "x": 618,
+      "y": 240,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_iv"
+        {
+          "key": "machines.core_iv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_arcane_particle_cyclotron",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -10943,7 +12060,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_alembic_court",
@@ -10953,10 +12072,13 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 7
       },
-      "x": 624,
-      "y": 1440,
+      "x": 30,
+      "y": 156,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_mv"
       ],
       "tasks": [
@@ -10971,7 +12093,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.solo_vesper_font",
@@ -10981,10 +12104,17 @@
         "id": "valiertweaks:arcane_machine_7",
         "damage": 7
       },
-      "x": 696,
-      "y": 616,
+      "x": 492,
+      "y": 576,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_glyph_carver",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -10998,7 +12128,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_vesper_prism",
@@ -11008,11 +12140,14 @@
         "id": "valiertweaks:arcane_machine_7",
         "damage": 8
       },
-      "x": 736,
-      "y": 616,
+      "x": 492,
+      "y": 618,
       "requires": [
         "machines.solo_vesper_font",
-        "machines.core_mv"
+        {
+          "key": "machines.core_mv",
+          "type": "implicit"
+        }
       ],
       "tasks": [
         {
@@ -11026,7 +12161,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_vesper_crown",
@@ -11036,11 +12172,14 @@
         "id": "valiertweaks:arcane_machine_7",
         "damage": 9
       },
-      "x": 776,
-      "y": 616,
+      "x": 450,
+      "y": 618,
       "requires": [
         "machines.solo_vesper_prism",
-        "machines.core_hv"
+        {
+          "key": "machines.core_hv",
+          "type": "implicit"
+        }
       ],
       "tasks": [
         {
@@ -11054,7 +12193,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.grand_grout_spire",
@@ -11064,10 +12204,13 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 8
       },
-      "x": 672,
-      "y": 1440,
+      "x": 156,
+      "y": 198,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_mv"
       ],
       "tasks": [
@@ -11082,7 +12225,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.solo_aegis_locker",
@@ -11092,10 +12236,17 @@
         "id": "valiertweaks:arcane_machine_7",
         "damage": 10
       },
-      "x": 816,
-      "y": 616,
+      "x": 408,
+      "y": 576,
       "requires": [
-        "machines.solo"
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.solo_glyph_carver",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -11109,7 +12260,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_lumen_bridge",
@@ -11119,10 +12272,13 @@
         "id": "valiertweaks:arcane_machine_7",
         "damage": 11
       },
-      "x": 856,
-      "y": 616,
+      "x": 618,
+      "y": 324,
       "requires": [
-        "machines.solo",
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
         "machines.core_hv"
       ],
       "tasks": [
@@ -11137,7 +12293,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.grand_mantle_well",
@@ -11147,11 +12304,17 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 9
       },
-      "x": 720,
-      "y": 1440,
+      "x": 702,
+      "y": 240,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_iv"
+        {
+          "key": "machines.core_iv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_arcane_particle_cyclotron",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -11165,7 +12328,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.solo_fold_anchor",
@@ -11175,10 +12340,13 @@
         "id": "valiertweaks:arcane_machine_7",
         "damage": 12
       },
-      "x": 896,
-      "y": 616,
+      "x": 828,
+      "y": 408,
       "requires": [
-        "machines.solo",
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
         "machines.core_ev"
       ],
       "tasks": [
@@ -11193,7 +12361,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_fold_mirror",
@@ -11203,8 +12372,8 @@
         "id": "valiertweaks:arcane_machine_7",
         "damage": 13
       },
-      "x": 936,
-      "y": 616,
+      "x": 870,
+      "y": 408,
       "requires": [
         "machines.solo_fold_anchor"
       ],
@@ -11220,7 +12389,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.grand_runic_step_tower",
@@ -11230,11 +12400,17 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 10
       },
-      "x": 768,
-      "y": 1440,
+      "x": 366,
+      "y": 72,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_hv"
+        {
+          "key": "machines.core_hv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_tempest_steam_turbine",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -11248,7 +12424,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_oxide_cell",
@@ -11258,11 +12436,14 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 11
       },
-      "x": 816,
-      "y": 1440,
+      "x": 576,
+      "y": 198,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_ev"
+        "machines.core_ev",
+        {
+          "key": "machines.grand_brimstone_boiler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -11276,7 +12457,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.solo_salt_processor",
@@ -11286,10 +12469,13 @@
         "id": "valiertweaks:arcane_machine_7",
         "damage": 14
       },
-      "x": 976,
-      "y": 616,
+      "x": 912,
+      "y": 324,
       "requires": [
-        "machines.solo",
+        {
+          "key": "machines.solo",
+          "type": "implicit"
+        },
         "machines.core_iv"
       ],
       "tasks": [
@@ -11304,7 +12490,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.solo_cold_trap",
@@ -11314,8 +12501,8 @@
         "id": "valiertweaks:arcane_machine_7",
         "damage": 15
       },
-      "x": 1016,
-      "y": 616,
+      "x": 870,
+      "y": 324,
       "requires": [
         "machines.solo_salt_processor"
       ],
@@ -11331,7 +12518,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiersingles"
     },
     {
       "key": "machines.grand_heliostat_spire",
@@ -11341,11 +12529,14 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 12
       },
-      "x": 864,
-      "y": 1440,
+      "x": 492,
+      "y": 198,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_ev"
+        "machines.core_ev",
+        {
+          "key": "machines.grand_brimstone_boiler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -11359,7 +12550,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_sparge_tower",
@@ -11369,11 +12562,17 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 13
       },
-      "x": 912,
-      "y": 1440,
+      "x": 996,
+      "y": 72,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_luv"
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_aether_fuel_refinery",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -11387,7 +12586,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_prismatic_salt_works",
@@ -11397,10 +12598,13 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 14
       },
-      "x": 576,
-      "y": 1488,
+      "x": 702,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_iv",
         "machines.solo_cold_trap"
       ],
@@ -11416,7 +12620,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_fuel_refinery",
@@ -11426,10 +12631,13 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 15
       },
-      "x": 624,
-      "y": 1488,
+      "x": 996,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_luv"
       ],
       "tasks": [
@@ -11444,7 +12652,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_salt_reactor",
@@ -11454,11 +12663,17 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 0
       },
-      "x": 672,
-      "y": 1488,
+      "x": 1038,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_iv",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.core_iv",
+          "type": "implicit"
+        },
         "machines.grand_aether_fuel_refinery"
       ],
       "tasks": [
@@ -11473,7 +12688,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_thorium_reactor",
@@ -11483,10 +12699,13 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 1
       },
-      "x": 720,
-      "y": 1488,
+      "x": 744,
+      "y": 72,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_iv"
       ],
       "tasks": [
@@ -11501,7 +12720,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_gas_reactor",
@@ -11511,11 +12731,17 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 2
       },
-      "x": 768,
-      "y": 1488,
+      "x": 786,
+      "y": 72,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_iv"
+        {
+          "key": "machines.core_iv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_aether_thorium_reactor",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -11529,7 +12755,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_cascade",
@@ -11539,11 +12767,17 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 3
       },
-      "x": 816,
-      "y": 1488,
+      "x": 1038,
+      "y": 72,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_luv"
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_aether_fuel_refinery",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -11557,7 +12791,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_tempest_choir",
@@ -11567,11 +12803,17 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 4
       },
-      "x": 864,
-      "y": 1488,
+      "x": 534,
+      "y": 282,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_ev"
+        {
+          "key": "machines.core_ev",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_brimstone_boiler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -11585,7 +12827,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_gale_choir",
@@ -11595,11 +12839,17 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 5
       },
-      "x": 912,
-      "y": 1488,
+      "x": 744,
+      "y": 30,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_iv"
+        {
+          "key": "machines.core_iv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_aether_thorium_reactor",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -11613,7 +12863,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_sunspire_choir",
@@ -11623,11 +12875,17 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 6
       },
-      "x": 960,
-      "y": 1488,
+      "x": 870,
+      "y": 282,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_luv"
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_aether_lapotronic_bank",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -11641,7 +12899,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_starfire_choir",
@@ -11651,11 +12911,17 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 7
       },
-      "x": 1008,
-      "y": 1488,
+      "x": 828,
+      "y": 240,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_luv"
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_aether_lapotronic_bank",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -11669,7 +12935,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_astral_choir",
@@ -11679,11 +12947,17 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 8
       },
-      "x": 1056,
-      "y": 1488,
+      "x": 828,
+      "y": 282,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_luv"
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_aether_lapotronic_bank",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -11697,7 +12971,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_lapotronic_bank",
@@ -11707,10 +12983,13 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 9
       },
-      "x": 1104,
-      "y": 1488,
+      "x": 870,
+      "y": 240,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_luv"
       ],
       "tasks": [
@@ -11725,7 +13004,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_switchyard",
@@ -11735,11 +13015,14 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 10
       },
-      "x": 1152,
-      "y": 1488,
+      "x": 828,
+      "y": 198,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_luv"
+        "machines.core_luv",
+        {
+          "key": "machines.grand_aether_lapotronic_bank",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -11753,7 +13036,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_trifold_engine",
@@ -11763,11 +13048,17 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 11
       },
-      "x": 1200,
-      "y": 1488,
+      "x": 912,
+      "y": 240,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_luv"
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_aether_lapotronic_bank",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -11781,7 +13072,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_comet_drive",
@@ -11791,11 +13084,17 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 12
       },
-      "x": 1248,
-      "y": 1488,
+      "x": 786,
+      "y": 30,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_iv"
+        {
+          "key": "machines.core_iv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_aether_thorium_reactor",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -11809,7 +13108,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_caustic_engine",
@@ -11819,11 +13120,17 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 13
       },
-      "x": 1296,
-      "y": 1488,
+      "x": 576,
+      "y": 282,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_ev"
+        {
+          "key": "machines.core_ev",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_brimstone_boiler",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -11837,7 +13144,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_ember_hearth",
@@ -11847,11 +13156,17 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 14
       },
-      "x": 1344,
-      "y": 1488,
+      "x": 954,
+      "y": 240,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_luv"
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_skyfire_foundry",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -11865,7 +13180,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_ray_vault",
@@ -11875,10 +13192,13 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 15
       },
-      "x": 1392,
-      "y": 1488,
+      "x": 240,
+      "y": 198,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_hv"
       ],
       "tasks": [
@@ -11893,7 +13213,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_implosion_press",
@@ -11903,8 +13224,8 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 0
       },
-      "x": 1440,
-      "y": 1488,
+      "x": 114,
+      "y": 366,
       "requires": [
         "machines.grand_blocks"
       ],
@@ -11920,7 +13241,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_containment_press",
@@ -11930,11 +13252,17 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 1
       },
-      "x": 1488,
-      "y": 1488,
+      "x": 996,
+      "y": 198,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_luv"
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_skyfire_foundry",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -11948,7 +13276,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_bloom_basin",
@@ -11958,10 +13288,13 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 2
       },
-      "x": 1536,
-      "y": 1488,
+      "x": 30,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_mv"
       ],
       "tasks": [
@@ -11976,7 +13309,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_lumen_cistern",
@@ -11986,10 +13320,13 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 3
       },
-      "x": 1584,
-      "y": 1488,
+      "x": 282,
+      "y": 198,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_hv"
       ],
       "tasks": [
@@ -12004,7 +13341,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_quench_foundry",
@@ -12014,11 +13352,17 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 4
       },
-      "x": 1632,
-      "y": 1488,
+      "x": 408,
+      "y": 282,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_ev"
+        {
+          "key": "machines.core_ev",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_crucible_of_alloys",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -12032,7 +13376,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_parcel_loom",
@@ -12042,11 +13388,17 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 5
       },
-      "x": 1680,
-      "y": 1488,
+      "x": 786,
+      "y": 282,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_iv"
+        {
+          "key": "machines.core_iv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_runic_pcb_factory",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -12060,7 +13412,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_alloy_spire",
@@ -12070,11 +13424,17 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 6
       },
-      "x": 1728,
-      "y": 1488,
+      "x": 492,
+      "y": 240,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_ev"
+        {
+          "key": "machines.core_ev",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_crucible_of_alloys",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -12088,7 +13448,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_astral_vein_loom",
@@ -12098,11 +13460,14 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 7
       },
-      "x": 1776,
-      "y": 1488,
+      "x": 828,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_luv"
+        "machines.core_luv",
+        {
+          "key": "machines.grand_aether_matter_array",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -12116,7 +13481,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_eternal_well",
@@ -12126,11 +13493,17 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 8
       },
-      "x": 1824,
-      "y": 1488,
+      "x": 870,
+      "y": 72,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_luv"
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_aether_matter_array",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -12144,7 +13517,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_retort",
@@ -12154,11 +13529,17 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 9
       },
-      "x": 1872,
-      "y": 1488,
+      "x": 1038,
+      "y": 156,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_luv"
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_aether_fuel_refinery",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -12172,7 +13553,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_matter_array",
@@ -12182,10 +13565,13 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 10
       },
-      "x": 1920,
-      "y": 1488,
+      "x": 870,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_luv"
       ],
       "tasks": [
@@ -12200,7 +13586,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_orrery",
@@ -12210,11 +13597,17 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 11
       },
-      "x": 1968,
-      "y": 1488,
+      "x": 828,
+      "y": 72,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_luv"
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_aether_matter_array",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -12228,7 +13621,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_astral_nanoforge",
@@ -12238,11 +13633,17 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 12
       },
-      "x": 2016,
-      "y": 1488,
+      "x": 912,
+      "y": 72,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_luv"
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_aether_matter_array",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -12256,7 +13657,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_cracking_cathedral",
@@ -12266,11 +13669,14 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 13
       },
-      "x": 2064,
-      "y": 1488,
+      "x": 954,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_luv"
+        "machines.core_luv",
+        {
+          "key": "machines.grand_aether_fuel_refinery",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -12284,7 +13690,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_skyfire_foundry",
@@ -12294,10 +13702,13 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 14
       },
-      "x": 2112,
-      "y": 1488,
+      "x": 954,
+      "y": 198,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_luv"
       ],
       "tasks": [
@@ -12312,7 +13723,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_astral_procession",
@@ -12322,11 +13734,17 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 15
       },
-      "x": 2160,
-      "y": 1488,
+      "x": 660,
+      "y": 282,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_luv",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
         "machines.grand_arcane_assembly_line"
       ],
       "tasks": [
@@ -12341,7 +13759,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_astral_prism",
@@ -12351,11 +13770,17 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 0
       },
-      "x": 2208,
-      "y": 1488,
+      "x": 996,
+      "y": 240,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_luv"
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_skyfire_foundry",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -12369,7 +13794,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aurora_atelier",
@@ -12379,10 +13806,13 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 1
       },
-      "x": 2256,
-      "y": 1488,
+      "x": 198,
+      "y": 198,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_hv"
       ],
       "tasks": [
@@ -12397,7 +13827,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_aether_wyrm_spire",
@@ -12407,11 +13838,17 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 2
       },
-      "x": 2304,
-      "y": 1488,
+      "x": 996,
+      "y": 156,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_luv"
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_skyfire_foundry",
+          "type": "beside"
+        }
       ],
       "tasks": [
         {
@@ -12425,7 +13862,9 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_sable_scriptorium",
@@ -12435,10 +13874,13 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 3
       },
-      "x": 2352,
-      "y": 1488,
+      "x": 156,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
         "machines.core_mv"
       ],
       "tasks": [
@@ -12453,7 +13895,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_astral_mnemonic_engine",
@@ -12463,11 +13906,17 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 4
       },
-      "x": 2400,
-      "y": 1488,
+      "x": 786,
+      "y": 114,
       "requires": [
-        "machines.grand_blocks",
-        "machines.core_luv",
+        {
+          "key": "machines.grand_blocks",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
         "machines.grand_astral_research_station"
       ],
       "tasks": [
@@ -12482,7 +13931,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_runic_metalworks",
@@ -12492,8 +13942,8 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 5
       },
-      "x": 2448,
-      "y": 1488,
+      "x": 30,
+      "y": 366,
       "requires": [
         "machines.grand_blocks",
         "machines.solo_bender",
@@ -12511,18 +13961,19 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_astral_separatorium",
       "name": "§b§lAstral Separatorium",
-      "desc": "§eWhy§r\nChemistry stops when one tank has nowhere to go. A single machine has two fluid outlets, and some recipes make three gases. This tower takes six fluids and gives twelve, and does the work of seven of GregTech's industrial machines, more than twice as fast.\n\n§eTry it§r\nPut your Arcane Centrifuge, Electrolyzer, Mixer, Chemical Bath, Ore Washer, Autoclave and Thermal Centrifuge into an HV assembler with an HV hull and a Runic Brass Core. The tower is five wide, five deep and six high. Fit a core.\n\n§eUse it§r\n1. Choose the work in the menu: Centrifuge, Electrolyze, Mix, Bathe, Wash, Simple wash, Autoclave or Thermal spin.\n2. Set the circuit number if NEI shows one.\n3. Name the barrels it drinks from in Fluid from, and those for the products in Fluid to. It takes several names.\n\n§eCheck the result§r\nElectrolyze salt water or trona and see each gas arrive in its own barrel.\n\n§eOverclock it§r\nOn magic it goes up to four times as fast for the same EU, and chance products come more often.\n\n§eIf it stalls§r\nFull means one product has no room, and all the others wait for it. Wash is for crushed ore, Simple wash for impure dust.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "desc": "§eWhy§r\nChemistry stops when one tank has nowhere to go. A single machine has two fluid outlets, and some recipes make three gases. This tower takes six fluids and gives twelve, and does the work of seven of GregTech's industrial machines, more than twice as fast.\n\n§eTry it§r\nPut your Arcane Centrifuge, Electrolyzer, Mixer, Chemical Bath, Ore Washer, Autoclave and Thermal Centrifuge into an HV assembler with an HV hull and a Runic Brass Core. The tower is five wide, five deep and six high. Fit a core.\n\n§eUse it§r\n1. Choose the work in the menu: Centrifuge, Electrolyze, Mix, Bathe, Wash, Simple wash, Autoclave or Thermal spin.\n2. Set the circuit number if NEI shows one.\n3. Name the barrels it drinks from in Fluid from, and those for the products in Fluid to. It takes several names.\n\n§eCheck the result§r\nElectrolyze salt water or trona and see each gas arrive in its own barrel.\n\n§eGo large§r\nFrom a ZPM core up, Centrifuge does three times as many at once. That is more than twice what a Spinmatron-2737 can do, without rotors.\n\n§eOverclock it§r\nOn magic it goes up to four times as fast for the same EU, and chance products come more often.\n\n§eIf it stalls§r\nFull means one product has no room, and all the others wait for it. Wash is for crushed ore, Simple wash for impure dust.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine_8",
         "damage": 6
       },
-      "x": 2496,
-      "y": 1488,
+      "x": 30,
+      "y": 198,
       "requires": [
         "machines.grand_blocks",
         "machines.solo_centrifuge",
@@ -12540,7 +13991,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_cinder_manufactory",
@@ -12550,8 +14002,8 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 7
       },
-      "x": 2544,
-      "y": 1488,
+      "x": 114,
+      "y": 198,
       "requires": [
         "machines.grand_blocks",
         "machines.solo_assembler",
@@ -12569,7 +14021,8 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
     },
     {
       "key": "machines.grand_duskbell_arena",
@@ -12579,8 +14032,8 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 8
       },
-      "x": 2592,
-      "y": 1488,
+      "x": 156,
+      "y": 324,
       "requires": [
         "machines.grand_blocks"
       ],
@@ -12596,7 +14049,77 @@
           "consume": false
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "line": "valiermultiblocks"
+    },
+    {
+      "key": "machines.grand_waning_vault",
+      "name": "§a§lWaning Vault",
+      "desc": "§eWhy§r\nPlutonium-238, Plutonium-239, Uranium-233 and Radon come from dusts that decay. In a Decay Warehouse half goes in one half-life, half of the rest in the next, and the last of them take very long. It charges EU to put a dust in and again to take it out. This vault ages a whole load in two seconds for half the EU.\n\n§eTry it§r\nPut a Decay Warehouse with two EV Conveyor Modules, an EV hull, EV circuits, Runic Brass and a Runic Brass Core on a crafting table. The vault is five wide, five deep and five high. Hold G on it for the floors. Fit an EV core.\n\n§eUse it§r\n1. Put in Neptunium-238, Neptunium-239, Protactinium-233 or Radium-226 dust, up to 576 at once.\n2. Or name the barrel they lie in under Items from.\n3. Name a barrel under Items to, and one under Fluid to for the helium.\n\n§eCheck the result§r\nPut in 64 Radium-226 dust. Two seconds later 64 Radon and 1,600 mB of helium are there.\n\n§eOverclock it§r\nOn magic it goes up to four times as fast for the same EU, and radium leaves up to three times the helium.\n\n§eIf it stalls§r\nFull means what it made is still inside: give Items to a tag. Nothing to do means that dust doesn't decay. NEI lists those that do under the Decay Warehouse.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_8",
+        "damage": 9
+      },
+      "x": 492,
+      "y": 72,
+      "requires": [
+        {
+          "key": "machines.core_ev",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_alchemical_dissolution_tank",
+          "type": "beside"
+        }
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_8",
+              "damage": 9
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
+    },
+    {
+      "key": "machines.grand_astral_worldheart",
+      "name": "§d§lAstral Worldheart",
+      "desc": "§eWhy§r\nEverything at the end of the tech tree is forged in plasma. GregTech's forge is 33 blocks wide, eats catalyst at full price until it has run eight hours without a break, and needs a second machine beside it to mix the plasma. The Worldheart does both in seven blocks, twice as fast for 80% of the EU, with catalyst at half price from the first recipe.\n\n§eTry it§r\nPut a Transcendent Plasma Mixer and a Dimensionally Transcendent Plasma Forge on a crafting table with a UIV Electric Pump, a UIV hull, UIV circuits, Runic Brass and a Runic Brass Core. It is seven wide, seven deep and seven high. Hold G on it for the floors. Fit a UIV core.\n\n§eUse it§r\n1. Choose Mix plasma, set the circuit number from NEI and pipe the plasmas in. It has twenty tanks.\n2. To forge, choose Forge and put 16 heating coils in the left place of the middle tray. NEI shows the heat a recipe needs.\n3. Name a barrel for each product under Fluid to, the residue as well.\n4. Keep EU in your team's wireless network, or give it energy hatches.\n\n§eCheck the result§r\nThe menu says how much EU the batch took from the network. If it says nothing of a network, it is drawing from the hatches.\n\n§eOverclock it§r\nOn magic it goes up to four times as fast for the same EU, and leaves up to half as much residue again.\n\n§eIf it stalls§r\nToo cold means hotter coils. Better core means the recipe is UMV or UXV. Converge also wants a Transdimensional Alignment Matrix beside the coils: it burns extra catalyst for more speed, so use it once catalyst is cheap.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_8",
+        "damage": 10
+      },
+      "x": 912,
+      "y": 198,
+      "requires": [
+        "machines.core_luv",
+        {
+          "key": "machines.grand_skyfire_foundry",
+          "type": "beside"
+        }
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_8",
+              "damage": 10
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
     }
   ]
 }

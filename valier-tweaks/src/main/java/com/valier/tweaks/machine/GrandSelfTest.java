@@ -2190,7 +2190,7 @@ public class GrandSelfTest {
                 String s = "";
                 for (int t = 1; t <= ItemVoltageCore.MAX; t += 1) {
                     SoloSelfTest.tier(b, t);
-                    if (b.parallel() != k.each * (1 + t)) s += t + ": " + b.parallel() + "; ";
+                    if (b.parallel() != k.each * (1 + t) * (k == GrandKind.SEPARATORIUM ? TileGrandMachine.spun(t) : 1)) s += t + ": " + b.parallel() + "; ";
                 }
                 if (!s.isEmpty()) check(false, k.title + " at once " + s);
             }

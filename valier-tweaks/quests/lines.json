@@ -14,13 +14,35 @@
     {
       "key": "valiermachines",
       "name": "Valier Machines",
-      "desc": "Build a steam workshop, connect compact and formed machines, then test each process with a small batch. Check the controller, outputs, power and magical boost before automating it.",
+      "desc": "Start here. Build a steam workshop, feed it magic, then form the first machines. Single machines and multiblocks have their own pages after this one.",
       "icon": {
         "id": "valiertweaks:arcane_boiler",
         "damage": 0
       },
       "visibility": "UNLOCKED",
       "after": "Valier Logistics"
+    },
+    {
+      "key": "valiersingles",
+      "name": "Valier Single Machines",
+      "desc": "One block each, from the first bender to the last reactor. Every group starts at one machine: any of its neighbours will do next. The Voltage Cores to the right open the stronger ones.",
+      "icon": {
+        "id": "valiertweaks:arcane_machine",
+        "damage": 12
+      },
+      "visibility": "UNLOCKED",
+      "after": "Valier Machines"
+    },
+    {
+      "key": "valiermultiblocks",
+      "name": "Valier Multiblocks",
+      "desc": "Formed machines, grouped by the Voltage Core that opens them. Learn hatches, projector and power at the first hub, then follow the cores to the right.",
+      "icon": {
+        "id": "valiertweaks:grand_machine",
+        "damage": 0
+      },
+      "visibility": "UNLOCKED",
+      "after": "Valier Single Machines"
     }
   ]
 }

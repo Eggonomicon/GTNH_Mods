@@ -7,6 +7,8 @@ import net.minecraft.world.World;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 
+import cpw.mods.fml.common.Loader;
+import goodgenerator.util.ItemRefer;
 import gregtech.api.GregTechAPI;
 import gregtech.api.enums.ItemList;
 import gregtech.api.objects.overclockdescriber.FusionOverclockDescriber;
@@ -29,19 +31,24 @@ final class FusionWork extends SoloWork {
     private static final ItemStack[] EMPTY = new ItemStack[0];
     private static final int[][] SOCKETS = sockets();
 
+    /** 2.25.0: with a Compact Fusion Computer in it: fusions at once for each step its start energy lies below its mark's.
+     *  GregTech's does 64, in the time and for the EU {@link #FASTER} counts from. */
+    static final int COMPACT = 96;
+
     @Override boolean ticks() { return true; }
     @Override String[] pages() { return new String[] { RecipeMaps.fusionRecipes.unlocalizedName }; }
     @Override boolean takes(Fluid f) { return f != null && RecipeMaps.fusionRecipes.containsInput(f); }
     @Override boolean takes(ItemStack[] make, int mode, ItemStack s) { return slot(0, s); }
 
     static boolean slot(int index, ItemStack s) {
-        return index == 0 && s != null && s.stackSize == 1 && mark(s) > 1;
+        return index == 0 && s != null && s.stackSize == 1 && (mark(s) > 1 || compact(s));
     }
 
     // The MK I computer was consumed in construction. Higher marks keep their actual computer installed.
     private static int mark(ItemStack s) {
         if (s == null) return 1;
         if (s.stackSize != 1) return 0;
+        if (compact(s)) for (int i = 1; i <= 5; i++) if (TileMachine.same(s, large(i))) return i;
         if (ItemList.FusionComputer_ZPMV.hasBeenSet() && TileMachine.same(s, ItemList.FusionComputer_ZPMV.get(1))) return 2;
         if (ItemList.FusionComputer_UV.hasBeenSet() && TileMachine.same(s, ItemList.FusionComputer_UV.get(1))) return 3;
         if (GregtechItemList.FusionComputer_UV2.hasBeenSet()
@@ -49,6 +56,25 @@ final class FusionWork extends SoloWork {
         if (GregtechItemList.FusionComputer_UV3.hasBeenSet()
             && TileMachine.same(s, GregtechItemList.FusionComputer_UV3.get(1))) return 5;
         return 0;
+    }
+
+    static ItemStack large(int mk) {
+        ItemRefer r = mk == 1 ? ItemRefer.Compact_Fusion_MK1 : mk == 2 ? ItemRefer.Compact_Fusion_MK2 : mk == 3 ? ItemRefer.Compact_Fusion_MK3
+            : mk == 4 ? ItemRefer.Compact_Fusion_MK4 : ItemRefer.Compact_Fusion_MK5;
+        return r.get(1);
+    }
+
+    static boolean compact(ItemStack s) {
+        if (s == null || !Loader.isModLoaded("GoodGenerator")) return false;
+        for (int i = 1; i <= 5; i++) if (TileMachine.same(s, large(i))) return true;
+        return false;
+    }
+
+    /** How many fusions a compact computer of that mark does at once. */
+    static int lanes(int mk, long start) {
+        int low = 1;
+        while (low < mk && start >= IGNITION[low]) low++;
+        return COMPACT * (mk - low + 1);
     }
 
     private static long limit(int mk, int hatches) {
@@ -64,7 +90,7 @@ final class FusionWork extends SoloWork {
         if (h < 1 || h > 16) return "Fit 1 to 16 energy hatches";
         Live state = m.live instanceof Live ? (Live) m.live : null;
         long target = state != null && state.pulse != null ? state.pulse.start : limit(mk, h);
-        return "Mark " + mk + ", stored " + m.own.getLong(BANK) / 1_000_000 + " of " + target / 1_000_000 + " million EU";
+        return (compact(m.slots[0]) ? "Compact mark " : "Mark ") + mk + (state != null && state.pulse != null && state.pulse.lanes > 1 ? ", " + state.pulse.lanes + " at once" : "") + ", " + m.own.getLong(BANK) / 1_000_000 + " of " + target / 1_000_000 + "M EU";
     }
 
     /** Two complete decks and two concentric square windings. Shape heights are one-based. */
@@ -128,25 +154,27 @@ final class FusionWork extends SoloWork {
     }
 
     private static final class Pulse {
-        final int mk, perTick, times;
+        final int mk, times, lanes;
+        final double perTick;
         final double ticks;
         final long start;
         final GTRecipe row;
         final FluidStack a, b, product;
 
-        Pulse(int mk, GTRecipe r, long start, int draw, double ticks, int times) {
+        Pulse(int mk, GTRecipe r, long start, double draw, double ticks, int times, int lanes) {
             this.mk = mk;
             this.start = start;
             this.row = r;
-            this.perTick = draw;
+            this.perTick = draw * lanes;
+            this.lanes = lanes;
             this.ticks = ticks * times;
             this.times = times;
             a = r.mFluidInputs[0].copy();
             b = r.mFluidInputs[1].copy();
             product = r.mFluidOutputs[0].copy();
-            a.amount *= times;
-            b.amount *= times;
-            product.amount *= times;
+            a.amount *= times * lanes;
+            b.amount *= times * lanes;
+            product.amount *= times * lanes;
         }
 
         boolean fuels(TileGrandMachine m) {
@@ -173,22 +201,27 @@ final class FusionWork extends SoloWork {
             j.fluid = new FluidStack[] { product.copy() };
             j.fluidChance = new int[] { 10000 };
             j.parallel = 1;
-            j.eut = perTick;
+            j.eut = eut();
             j.power = perTick;
             j.total = ticks;
             j.extra = new NBTTagCompound();
             j.extra.setInteger("FusionMark", mk);
             j.extra.setLong("FusionStart", start);
             j.extra.setInteger("Pulses", times);
+            if (lanes > 1) j.extra.setInteger("Lanes", lanes);
             j.extra.setTag("FuelA", a.writeToNBT(new NBTTagCompound()));
             j.extra.setTag("FuelB", b.writeToNBT(new NBTTagCompound()));
             return j;
         }
 
+        int eut() {
+            return (int) Math.min(Integer.MAX_VALUE, perTick);
+        }
+
         boolean resumes(TileRecipeMachine.Job j) {
             NBTTagCompound n = j.extra;
             return n != null && n.getInteger("FusionMark") == mk && n.getLong("FusionStart") == start
-                && j.eut == perTick && j.power == perTick && j.total == ticks && j.done > 0 && j.done < j.total
+                && j.eut == eut() && Math.max(1, n.getInteger("Lanes")) == lanes && j.power == perTick && j.total == ticks && j.done > 0 && j.done < j.total
                 && j.parallel == 1 && j.out.length == 0 && j.fluid.length == 1 && same(product, j.fluid[0])
                 && j.fluidChance.length == 1 && j.fluidChance[0] == 10000
                 && same(a, FluidStack.loadFluidStackFromNBT(n.getCompoundTag("FuelA")))
@@ -197,7 +230,7 @@ final class FusionWork extends SoloWork {
     }
 
     /** @param times how many pulses in one job, 0 for as many as make it a longer one */
-    private static Pulse lookup(TileGrandMachine m, int mk, int times) {
+    private static Pulse lookup(TileGrandMachine m, int mk, int times, int lanes) {
         FluidStack[] tanks = SteamRecipes.fluids(m);
         if (tanks.length < 2) return null;
         long voltage = ItemVoltageCore.volts(mk + 5);
@@ -228,10 +261,16 @@ final class FusionWork extends SoloWork {
         if (draw < 1 || draw > voltage || oc.getDuration() < 1) return null;
         double time = FASTER * oc.getDuration();
         if (times <= 0) {
-            times = (int) Math.max(1, Math.min(Math.ceil(TileSoloMachine.BATCH / time), r.maxParallelCalculatedByInputs(1_000, tanks, EMPTY)));
-            while (times > 1 && m.add(m.fluidOut, out, out.amount * times, false) != out.amount * times) times--;
+            lanes = 1;
+            if (compact(m.slots[0])) {
+                lanes = (int) Math.max(1, Math.min(lanes(mk, start), m.amps() * (double) m.volts() / draw));
+                lanes = (int) Math.max(1, Math.min(lanes, r.maxParallelCalculatedByInputs(lanes, tanks, EMPTY)));
+                while (lanes > 1 && m.add(m.fluidOut, out, out.amount * lanes, false) != out.amount * lanes) lanes = lanes * 3 / 4;
+            }
+            times = (int) Math.max(1, Math.min(Math.ceil(TileSoloMachine.BATCH / time), r.maxParallelCalculatedByInputs(1_000 * lanes, tanks, EMPTY) / lanes));
+            while (times > 1 && m.add(m.fluidOut, out, out.amount * times * lanes, false) != out.amount * times * lanes) times--;
         }
-        return new Pulse(mk, r, start, (int) draw, time, times);
+        return new Pulse(mk, r, start, draw, time, times, Math.max(1, lanes));
     }
 
     /** A cold restart costs full ignition. Unspent capacitor EU and real unconverted fuel remain. */
@@ -300,7 +339,8 @@ final class FusionWork extends SoloWork {
                 return;
             }
             GTRecipe before = f.pulse == null ? null : f.pulse.row;
-            f.pulse = lookup(m, mk, m.job != null && m.job.extra != null ? Math.max(1, m.job.extra.getInteger("Pulses")) : 0);
+            f.pulse = lookup(m, mk, m.job != null && m.job.extra != null ? Math.max(1, m.job.extra.getInteger("Pulses")) : 0,
+                m.job != null && m.job.extra != null ? m.job.extra.getInteger("Lanes") : 1);
             continuous &= f.pulse != null && f.pulse.row == before;
         }
         f.hot = false;
@@ -310,7 +350,7 @@ final class FusionWork extends SoloWork {
             return;
         }
         long cap = limit(mk, h), bank = m.own.getLong(BANK);
-        if (p.start > cap || bank < 0 || bank > limit(5, 16)) {
+        if (p.start > cap || bank < 0 || bank > limit(5, 16) + (1L << 46)) {
             fail(m, TileSoloMachine.LACKS);
             return;
         }
@@ -327,9 +367,13 @@ final class FusionWork extends SoloWork {
         }
 
         long perTick = ItemVoltageCore.volts(mk + 5) / 16 * h;
+        if (p.lanes > 1) { // a compact one is fed by all its cables, and holds four ticks of what it draws
+            perTick = m.volts() * m.amps();
+            cap += (long) (4 * p.perTick);
+        }
         long transfer = Math.max(0, Math.min((long) m.eu, Math.min(perTick, cap - bank)));
         boolean cold = m.job == null && !continuous;
-        long need = cold ? Math.max(p.start, p.perTick) : p.perTick;
+        long running = (long) Math.ceil(p.perTick), need = cold ? Math.max(p.start, running) : running;
         int level = m.stoked() ? m.overclock : 0;
         double remaining = m.job == null ? p.ticks : m.job.total - m.job.done;
         if (remaining <= 1) level = 0;
@@ -370,7 +414,7 @@ final class FusionWork extends SoloWork {
             m.add(m.fluidOut, p.product, p.product.amount, true);
             m.job = null;
             f.verified = null;
-            m.finished += p.times;
+            m.finished += p.times * p.lanes;
             m.changed = true;
             f.hot = true;
             f.finishedAt = m.clock;

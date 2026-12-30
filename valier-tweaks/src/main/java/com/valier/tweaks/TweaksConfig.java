@@ -15,6 +15,7 @@ public final class TweaksConfig {
     public static boolean pdimReset = true;
     public static int pdimResetConfirmSeconds = 30;
     public static boolean pdimRealisticTerrain = true;
+    public static boolean chunkStream = true;
     public static boolean spectatorMode = true;
     public static boolean spectatorVanish = true;
     public static boolean spectatorNightVision = true;
@@ -211,6 +212,11 @@ public final class TweaksConfig {
             5,
             300,
             "How long /pdim reset waits for /pdim reset confirm, in seconds.");
+        chunkStream = c.getBoolean(
+            "chunkStream",
+            "chunks",
+            true,
+            "Dedicated servers with Hodgepodge: when a player crosses into the next chunk, the new land at the edge of their view is loaded in the background instead of holding up the server's tick. Server side only.");
         pdimRealisticTerrain = c.getBoolean(
             "pdimRealisticTerrain",
             "pdim",

@@ -367,7 +367,7 @@ public abstract class TileRecipeMachine extends TileMachine {
         level = 0;
         // Retry a blocked 64-stack spill on the normal output cadence.
         // An extraction or inventory change wakes it on the next tick.
-        if (clock % 5 == 0) {
+        if (clock % 5 == 0 || flows && holding) {
             giveOut();
             boolean was = changed;
             changed |= holding;
@@ -377,6 +377,7 @@ public abstract class TileRecipeMachine extends TileMachine {
                 giveOut();
             }
             changed |= was;
+            flows = !holding && !tags[TAG_OUT].isEmpty(); // its barrels took it all: the next load goes at once too
         }
         spill();
         boolean on = MachineProfile.canRun(this) && allowed();
@@ -614,6 +615,7 @@ public abstract class TileRecipeMachine extends TileMachine {
     static final int HOLD = 64;
     final ItemStack[] held = new ItemStack[HOLD];
     boolean holding;
+    private boolean flows;
 
     /** What is made and paid for comes out, whatever stops the next job. */
     final void spill() {

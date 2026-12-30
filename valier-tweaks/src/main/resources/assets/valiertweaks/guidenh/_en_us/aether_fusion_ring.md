@@ -14,7 +14,7 @@ navigation:
   <ImportStructureLib controller="valiertweaks:grand_machine_4:1" />
 </GameScene>
 
-Fusion, from Mark I to Mark V, in one shell.
+Fusion, from Mark I to Mark V, in one shell. With a Compact Fusion Computer in it, it does the work of that one as well.
 
 Drag the picture to turn it. The **Layer** slider takes it apart layer by layer. Point at a block to see what goes there.
 
@@ -49,6 +49,15 @@ And one controller. It is 9 wide, 9 deep and 5 high.
 ## Inside
 
 The **-** places take **fusion casings** and **fusion coils** of the mark: a full 7x7 of casings, then a layer with one square ring of coils along the outside and one round the middle, then another 7x7 of casings. That is 98 casings and 32 coils. The rest of the coil layer stays empty.
+
+## Large scale
+
+Put a **Compact Fusion Computer** in place one instead of the plain one, of the same mark as the casings and coils inside. It stays.
+
+- It runs at least **96 fusions at once**. GregTech's own does 64. Both do more of those that light far below their mark: up to 480 in here.
+- Each takes the time and the EU of a single one, so it is at least twice as fast as GregTech's compact computer for 75% of the EU.
+- It draws that many times the power. All its energy hatches feed it, at the voltage of the core. With less than it needs, it runs fewer at once.
+- The menu shows how many are running.
 
 ## Layers
 

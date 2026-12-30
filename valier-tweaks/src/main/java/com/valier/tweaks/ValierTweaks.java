@@ -110,6 +110,7 @@ public class ValierTweaks {
         FMLCommonHandler.instance()
             .bus()
             .register(finisher); // server ticks
+        if (Loader.isModLoaded("hodgepodge")) MinecraftForge.EVENT_BUS.register(new ChunkStream()); // chunks from disk
         PeacefulDims peaceful = new PeacefulDims();
         MinecraftForge.EVENT_BUS.register(peaceful); // spawns
         FMLCommonHandler.instance()

@@ -20,4 +20,6 @@ The base recipe consumes the Mark I computer. Leave input one empty for this gra
 
 Use the matching higher computer in input one, corresponding casings and coils, and a core at the required grade. Mark II needs ZPM, III UV, IV UHV and V UEV. The installed computer is retained. Match the ignition cost shown in NEI. Fit up to sixteen energy hatches for larger reserves.
 
+For large scale use a Compact Fusion Computer of the mark in input one: 96 fusions at once or more, if the hatches and the core give enough power.
+
 A steady feed keeps the same fusion hot, and with enough fuel it does several pulses in one go. Interruptions can quench the reaction. Clear any blocked output, restore power, check the rings and let the capacitor refill. The reactor draws reactants only when the pulse succeeds. Keep the installation loaded during the first trial.

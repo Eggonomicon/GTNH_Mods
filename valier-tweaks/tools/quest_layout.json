@@ -1,0 +1,267 @@
+{
+  "pages": {
+    "machines.solo": "valiersingles",
+    "machines.core_mv": "valiersingles",
+    "machines.core_hv": "valiersingles",
+    "machines.core_ev": "valiersingles",
+    "machines.core_iv": "valiersingles",
+    "machines.core_luv": "valiersingles"
+  },
+  "prefix": {
+    "machines.solo_": "valiersingles",
+    "machines.grand_ember_cokery": "valiermachines",
+    "machines.grand_firebrick_bloomery": "valiermachines",
+    "machines.grand": "valiermultiblocks"
+  },
+  "lines": {
+    "valierlogistics": {
+      "main": [
+        "logistics.intro",
+        "logistics.barrels"
+      ]
+    },
+    "valiermachines": {
+      "main": [
+        "machines.intro",
+        "machines.casing",
+        "machines.core",
+        "machines.pattern"
+      ],
+      "big": [
+        "machines.intro",
+        "machines.pattern"
+      ]
+    },
+    "valiersingles": {
+      "main": [
+        "machines.solo",
+        "machines.core_mv",
+        "machines.core_hv",
+        "machines.core_ev",
+        "machines.core_iv",
+        "machines.core_luv"
+      ],
+      "big": [
+        "machines.solo",
+        "machines.core_mv",
+        "machines.core_hv",
+        "machines.core_ev",
+        "machines.core_iv",
+        "machines.core_luv"
+      ],
+      "groups": {
+        "machines.solo_bender": [
+          "machines.solo_macerator1",
+          "machines.solo_lathe",
+          "machines.solo_wiremill",
+          "machines.solo_cutter",
+          "machines.solo_extruder",
+          "machines.solo_press",
+          "machines.solo_hammer1",
+          "machines.solo_compressor",
+          "machines.solo_roller",
+          "machines.solo_plater"
+        ],
+        "machines.solo_macerator1": [
+          "machines.solo_furnace1",
+          "machines.solo_thermal",
+          "machines.solo_ore_washer",
+          "machines.solo_magnet",
+          "machines.solo_siphon",
+          "machines.solo_polarizer",
+          "machines.solo_recycler",
+          "machines.solo_rock_breaker",
+          "machines.solo_prospector",
+          "machines.solo_pollution_detector"
+        ],
+        "machines.solo_furnace1": [
+          "machines.solo_alloy",
+          "machines.solo_arc",
+          "machines.solo_heater",
+          "machines.solo_cooler"
+        ],
+        "machines.solo_reactor": [
+          "machines.solo_mixer1",
+          "machines.solo_electrolyzer",
+          "machines.solo_centrifuge",
+          "machines.solo_extractor",
+          "machines.solo_bath",
+          "machines.solo_autoclave",
+          "machines.solo_distillery",
+          "machines.solo_brewer",
+          "machines.solo_fermenter"
+        ],
+        "machines.solo_assembler": [
+          "machines.solo_reactor",
+          "machines.solo_crop_manager",
+          "machines.solo_circuit",
+          "machines.solo_engraver",
+          "machines.solo_printer",
+          "machines.solo_packager",
+          "machines.solo_unpackager",
+          "machines.solo_canner",
+          "machines.solo_worktable",
+          "machines.solo_charger",
+          "machines.solo_stock_regulator",
+          "machines.solo_station",
+          "machines.solo_transposer",
+          "machines.solo_number"
+        ],
+        "machines.solo_power": [
+          "machines.solo_sun_boiler",
+          "machines.solo_dawn_panel",
+          "machines.solo_combustion_generator",
+          "machines.solo_gas_turbine",
+          "machines.solo_semifluid_generator",
+          "machines.solo_skywell"
+        ],
+        "machines.solo_crop_manager": [
+          "machines.solo_glyph_carver",
+          "machines.solo_apiary",
+          "machines.solo_analyzer",
+          "machines.solo_algae"
+        ],
+        "machines.solo_glyph_carver": [
+          "machines.solo_inlay_bench",
+          "machines.solo_oath_beacon",
+          "machines.solo_aegis_bench",
+          "machines.solo_aegis_locker",
+          "machines.solo_name_eraser",
+          "machines.solo_rune_siphon",
+          "machines.solo_signal_lantern",
+          "machines.solo_vesper_font"
+        ],
+        "machines.solo_transposer": [
+          "machines.solo_regulator"
+        ],
+        "machines.solo": [
+          "machines.solo_assembler",
+          "machines.solo_bender"
+        ]
+      }
+    },
+    "valiermultiblocks": {
+      "also": [
+        "machines.core_mv",
+        "machines.core_hv",
+        "machines.core_ev",
+        "machines.core_iv",
+        "machines.core_luv"
+      ],
+      "main": [
+        "machines.core_mv",
+        "machines.core_hv",
+        "machines.core_ev",
+        "machines.core_iv",
+        "machines.core_luv"
+      ],
+      "big": [
+        "machines.core_mv",
+        "machines.core_hv",
+        "machines.core_ev",
+        "machines.core_iv",
+        "machines.core_luv",
+        "machines.grand_blocks"
+      ],
+      "not": [
+        "machines.grand_blocks"
+      ],
+      "drop": [
+        "machines.grand_blocks"
+      ],
+      "groups": {
+        "machines.grand_aether_lapotronic_bank": [
+          "machines.grand_aether_switchyard",
+          "machines.grand_sunspire_choir",
+          "machines.grand_starfire_choir",
+          "machines.grand_astral_choir",
+          "machines.grand_trifold_engine"
+        ],
+        "machines.grand_aether_fuel_refinery": [
+          "machines.grand_aether_cascade",
+          "machines.grand_aether_sparge_tower",
+          "machines.grand_aether_cracking_cathedral",
+          "machines.grand_aether_retort"
+        ],
+        "machines.grand_aether_matter_array": [
+          "machines.grand_aether_orrery",
+          "machines.grand_astral_vein_loom",
+          "machines.grand_aether_eternal_well",
+          "machines.grand_astral_nanoforge"
+        ],
+        "machines.grand_skyfire_foundry": [
+          "machines.grand_aether_ember_hearth",
+          "machines.grand_aether_containment_press",
+          "machines.grand_astral_prism",
+          "machines.grand_aether_wyrm_spire",
+          "machines.grand_astral_worldheart"
+        ],
+        "machines.grand_brimstone_boiler": [
+          "machines.grand_cinderheart_engine",
+          "machines.grand_pitchfire_burner",
+          "machines.grand_heliostat_spire",
+          "machines.grand_tempest_choir",
+          "machines.grand_aether_caustic_engine",
+          "machines.grand_aether_oxide_cell",
+          "machines.grand_thaumic_heat_exchanger"
+        ],
+        "machines.grand_crucible_of_alloys": [
+          "machines.grand_quench_foundry",
+          "machines.grand_aether_alloy_spire",
+          "machines.grand_magical_fluid_shaper",
+          "machines.grand_thaumic_solidification_chamber",
+          "machines.grand_runic_polarizer"
+        ],
+        "machines.grand_lapidary_works": [
+          "machines.grand_moonfall_mill",
+          "machines.grand_runic_laser_engraver",
+          "machines.grand_astral_material_scanner",
+          "machines.grand_arcane_molecular_assembler",
+          "machines.grand_arcane_copier"
+        ],
+        "machines.grand_arcane_greenhouse": [
+          "machines.grand_verdant_arboretum"
+        ],
+        "machines.grand_alchemical_dissolution_tank": [
+          "machines.grand_astral_gas_siphon",
+          "machines.grand_waning_vault"
+        ],
+        "machines.grand_runic_pcb_factory": [
+          "machines.grand_arcane_circuit_line",
+          "machines.grand_lumen_component_line",
+          "machines.grand_arcane_assembly_line",
+          "machines.grand_prismatic_assembler",
+          "machines.grand_parcel_loom"
+        ],
+        "machines.grand_aether_fusion_ring": [
+          "machines.grand_aether_elevator_relay",
+          "machines.grand_stellar_fuel_chalice",
+          "machines.grand_aether_harmony_feeder"
+        ],
+        "machines.grand_aether_thorium_reactor": [
+          "machines.grand_aether_gas_reactor",
+          "machines.grand_gale_choir",
+          "machines.grand_comet_drive"
+        ],
+        "machines.grand_arcane_particle_cyclotron": [
+          "machines.grand_stellar_neutron_activator",
+          "machines.grand_prism_inverter",
+          "machines.grand_mantle_well",
+          "machines.grand_solstice_digester"
+        ],
+        "machines.grand_tempest_steam_turbine": [
+          "machines.grand_starfire_gas_turbine",
+          "machines.grand_runic_step_tower"
+        ],
+        "machines.grand_arcane_vacuum_sifter": [
+          "machines.grand_alchemical_dissection_apparatus",
+          "machines.grand_enchanted_brewery"
+        ],
+        "machines.grand_runic_cryogenic_condenser": [
+          "machines.grand_enchanted_gas_collector",
+          "machines.grand_rainspire_coolant_tower"
+        ]
+      }
+    }
+  }
+}

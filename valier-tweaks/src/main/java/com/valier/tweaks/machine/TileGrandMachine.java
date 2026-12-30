@@ -27,7 +27,7 @@ public class TileGrandMachine extends TileSoloMachine {
     public static final int TANKS_IN = 6, TANKS_OUT = 12, FLUID_CAP = 4_000_000, CHARGE_CAP = 200_000;
     public static final int AMPS = 16;
     public static final int COMPONENT_SLOTS = ComponentSlots.SIZE;
-    public static final int COMPONENT_TANKS = ComponentSlots.TANKS;
+    public static final int COMPONENT_TANKS = ComponentSlots.TANKS, WIDE_TANKS = ComponentSlots.WIDE_TANKS;
     /** Magical charge a tick at each overclock level, for each tier. */
     public static final double[] DRAIN = { 0, 2, 4, 8 };
 
@@ -57,6 +57,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind == GrandKind.PROCESSION && slots.length == TileSoloMachine.SLOTS) ComponentSlots.procession(this);
         // Older tile data has no extension marker. Grow in place once its actual block is known.
         if ((kind == GrandKind.ORRERY || kind == GrandKind.COMPONENT || kind == GrandKind.EXOTHERMIC_HEARTH || kind == GrandKind.SOLAR_FACTORY || kind == GrandKind.MEGA_ALLOY || kind == GrandKind.NANO_FORGE || kind == GrandKind.MEGA_CRACKER || kind == GrandKind.PRISM || kind == GrandKind.WYRM || kind == GrandKind.VACUUM || kind == GrandKind.HTGR || PowerRules.xl(kind) > 0) && slots.length == ComponentSlots.FIRST) ComponentSlots.prepare(this);
+        if (kind == GrandKind.PLASMA && fluidIn.length < ComponentSlots.WIDE_TANKS) ComponentSlots.wide(this);
         return kind == null ? GrandKind.SIFTER : kind;
     }
 
@@ -227,6 +228,7 @@ public class TileGrandMachine extends TileSoloMachine {
                 && s != null && (slot == TileSoloMachine.SLOTS || passes(s)) && ProcessionWork.slot(slot, s);
         if (kind() == GrandKind.SOLAR_FACTORY && (slot >= 0 && slot < IN || ComponentSlots.extra(slot)))
             return MachineProfile.gregTech() && MachineProfile.canRun(this) && slot < slots.length && s != null && (ComponentSlots.extra(slot) || passes(s)) && SolarFactoryWork.slot(slot, s);
+        if (kind() == GrandKind.PLASMA && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && MachineProfile.canRun(this) && PlasmaWork.slot(slot, s);
         if (kind() == GrandKind.QUANTUM && slot >= 0 && slot < IN) return MachineProfile.canRun(this) && passes(s) && QuantumWork.slot(s);
         if (kind() == GrandKind.ARENA && slot >= 0 && slot < IN) return MachineProfile.gregTech() && MachineProfile.canRun(this) && passes(s) && ArenaWork.slot(slot, s);
         if (kind() == GrandKind.SCRIPTORIUM && slot >= 0 && slot < IN)
@@ -357,6 +359,8 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind()==GrandKind.PROCESSION) return 16;
         if (kind()==GrandKind.SOLAR_FACTORY) return MachineProfile.gregTech() ? Math.max(1, SolarFactoryWork.parallel(this)) : 1;
         if (kind()==GrandKind.SCRIPTORIUM || kind()==GrandKind.QUANTUM) return 1;
+        if (kind()==GrandKind.DECAY) return MachineProfile.gregTech() ? DecayWork.LANES : 1;
+        if (kind()==GrandKind.PLASMA) return MachineProfile.gregTech() ? PlasmaWork.lanes(mode) : 1;
         if (kind()==GrandKind.ARENA) return MachineProfile.gregTech() ? ArenaWork.kills(this) : 1;
         if (kind()==GrandKind.LFTR) return 1;
         if (kind()==GrandKind.SPARGE) return 1;
@@ -388,6 +392,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (k == GrandKind.RESEARCH || k == GrandKind.SIPHON || k == GrandKind.ELEVATOR || k == GrandKind.FUSION || k == GrandKind.STAR_FORGE || k == GrandKind.HARMONY || PowerRules.rotating(k) || PowerRules.engine(k) || k == GrandKind.AIR_FILTER || k == GrandKind.THERMAL_BOILER || k == GrandKind.BIO_CHAMBER || k == GrandKind.COOLING || k == GrandKind.EXTREME) return 1;
         if (k == GrandKind.MOLECULAR) return MachineProfile.patterns() ? MolecularBridge.parallel(tier()) : 1;
         int base = Math.max(1, k.each * (1 + tier()));
+        if (spins()) base *= spun(tier());
         return base + base / 4 * k.shape.sections(length);
     }
 
@@ -471,12 +476,26 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     double time() {
-        return kind().time;
+        return (kind().time) / (spins() ? spin(tier()) : 1);
     }
 
     @Override
     double power() {
-        return kind().power * Math.pow(.95, spare / 900);
+        return (spins() ? .65 : kind().power) * Math.pow(.95, spare / 900);
+    }
+
+    /** How many times its other work a tower spins at once: the Spinmatron it stands beside overclocks further with every tier. */
+    static int spun(int tier) {
+        return tier < 7 ? 1 : tier < 10 ? 3 : 4;
+    }
+
+    /** And how much faster: more at once would find no room for what they make. */
+    static int spin(int tier) {
+        return tier < 11 ? 1 : tier == 11 ? 2 : tier == 12 ? 4 : 8;
+    }
+
+    private boolean spins() {
+        return kind() == GrandKind.SEPARATORIUM && mode == 0;
     }
 
     @Override
@@ -544,8 +563,10 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.XL_EXCHANGER || kind() == GrandKind.DEEP_RIG) return 32_768_000;
         if (kind() == GrandKind.FRACTIONATOR) return 128_000_000; // liquid air comes by the hundred million
         if (kind() == GrandKind.CONDENSER) return Integer.MAX_VALUE; // and water for its singularity by two thousand
+        if (kind() == GrandKind.PLASMA) return 1_024_000_000;
+        if (kind() == GrandKind.FUSION) return 32_768_000;
         if (kind() == GrandKind.ARENA) return 4_096_000;
-        if (kind() == GrandKind.SEPARATORIUM && tier() >= 12) return 1_024_000_000;
+        if (kind() == GrandKind.SEPARATORIUM && tier() >= 11) return 1_024_000_000;
         if (kind() == GrandKind.METALWORKS || kind() == GrandKind.SEPARATORIUM || kind() == GrandKind.MANUFACTORY) return 4_096_000;
         return kind() == GrandKind.EXTREME ? 256_000_000 : kind() == GrandKind.HARMONY || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.THERMAL_WELL ? 32_768_000 : FLUID_CAP;
     }
@@ -1268,6 +1289,8 @@ public class TileGrandMachine extends TileSoloMachine {
         super.writeToNBT(t);
         if (slots.length == TileSoloMachine.SLOTS + 1) t.setBoolean("ProcessionWide104", true);
         else t.removeTag("ProcessionWide104");
+        if (fluidIn.length == ComponentSlots.WIDE_TANKS) t.setBoolean(ComponentSlots.WIDE, true);
+        else t.removeTag(ComponentSlots.WIDE);
         if (slots.length == ComponentSlots.SIZE) t.setBoolean(ComponentSlots.MARKER, true);
         else t.removeTag(ComponentSlots.MARKER);
         if (length == 11) t.setBoolean("Tall73", true);
@@ -1283,6 +1306,7 @@ public class TileGrandMachine extends TileSoloMachine {
         // Chunk loading may call this before the tile has a world. Restore capacity BEFORE decoding.
         if (t.getBoolean(ComponentSlots.MARKER)) ComponentSlots.prepare(this);
         else if (t.getBoolean("ProcessionWide104")) ComponentSlots.procession(this);
+        if (t.getBoolean(ComponentSlots.WIDE)) ComponentSlots.wide(this);
         super.readFromNBT(t);
         if (t.getBoolean("ProcessionWide104")) {
             live = null;

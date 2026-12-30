@@ -38,6 +38,22 @@ final class ComponentSlots {
             m.fluidIn = Arrays.copyOf(m.fluidIn, TANKS);
     }
 
+    static final String WIDE = "Tanks121";
+    static final int WIDE_TANKS = 20;
+
+    /** The Worldheart: a second tray and twenty tanks for what comes in. */
+    static void wide(TileGrandMachine m) {
+        prepare(m);
+        if (m.fluidIn.length < WIDE_TANKS) m.fluidIn = Arrays.copyOf(m.fluidIn, WIDE_TANKS);
+    }
+
+    /** Its tray holds coils and a matrix; twelve of its tanks are drawn above them. */
+    static int[][] wideGrid(int[][] base) {
+        int[][] at = grid(base);
+        for (int i = 0; i < 9; i++) at[FIRST + i] = i < 2 ? new int[] { 123 + i * 18, 57 } : new int[] { -2000, -2000 };
+        return at;
+    }
+
     static int[][] grid(int[][] base) {
         int[][] at = Arrays.copyOf(base, SIZE);
         for (int i = 0; i < 9; i++) {
