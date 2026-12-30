@@ -94,7 +94,7 @@ public final class DevProgress {
     }
 
     private static int oz(int k) {
-        return k / 16 == 1 || k >= 40 ? -56 - k % 8 * BACK : BACK + k % 8 * BACK;
+        return k >= 40 ? -56 - (k - 40) * BACK : k / 16 == 1 ? -56 - k % 8 * BACK : BACK + k % 8 * BACK;
     }
 
     private static int fx(int k) {
