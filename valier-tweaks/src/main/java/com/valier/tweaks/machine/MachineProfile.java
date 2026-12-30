@@ -35,7 +35,7 @@ public final class MachineProfile {
     }
 
     static boolean supported(SteamKind kind) {
-        return GT || kind == SteamKind.FURNACE;
+        return GT || kind == SteamKind.FURNACE || kind == SteamKind.WATER_PUMP;
     }
 
     static boolean enabled(TileRecipeMachine m) {

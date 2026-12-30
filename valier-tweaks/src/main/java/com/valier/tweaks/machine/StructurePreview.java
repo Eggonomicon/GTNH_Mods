@@ -56,6 +56,7 @@ public final class StructurePreview implements IMultiblockInfoContainer<TileMach
         IMultiblockInfoContainer.registerTileClass(SteamPreview5.class, steam);
         IMultiblockInfoContainer.registerTileClass(SteamPreview6.class, steam);
         IMultiblockInfoContainer.registerTileClass(SteamPreview7.class, steam);
+        IMultiblockInfoContainer.registerTileClass(SteamPreview8.class, steam);
         for (GrandKind k : GrandKind.ALL) IMultiblockInfoContainer.registerTileClass(GrandPreview.ALL[k.ordinal()], new StructurePreview(k.shape)); // 2.22.0
         IMultiblockInfoContainer.registerTileClass(TileGrandMachine.class, new Grand());
     }

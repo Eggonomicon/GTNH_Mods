@@ -80,6 +80,7 @@ public final class SteamSelfTest {
         try {
             structure();
             if (cpw.mods.fml.common.Loader.isModLoaded("structurelib")) Projector.check(this); // 2.20.0
+            pump();
             recipes();
             rates();
             byproducts();
@@ -220,6 +221,34 @@ public final class SteamSelfTest {
         int n = 0;
         for (int i = TileSteamMachine.IN; i < TileSteamMachine.IN + TileSteamMachine.OUT; i++) if (b.slots[i] != null && TileMachine.same(b.slots[i], s)) n += b.slots[i].stackSize;
         return n;
+    }
+
+    private void pump() {
+        check(SteamKind.WATER_PUMP.ordinal() == 8 && SteamRecipes.map(SteamKind.WATER_PUMP, 0) == null,
+            "the water pump has new metadata and cannot run mixer recipes");
+        for (int face = 2; face <= 5; face++) {
+            TileSteamMachine b = machine(SteamKind.WATER_PUMP, bx + 10, bz + 10, face, 3);
+            b.steam = 10000;
+            run(b, 10);
+            check(b.status == SteamWaterPump.DRY && b.steam == 10000, "no spring costs no steam, facing " + face);
+            for (int d = 1; d <= 2; d++) for (int a = 0; a <= 1; a++) {
+                int[] p = Shape.offset(face, a, -1, d);
+                world.setBlock(b.xCoord + p[0], b.yCoord + p[1], b.zCoord + p[2], Blocks.water, 0, 2);
+            }
+            run(b, 10);
+            check(b.steam == 9920 && b.fluidOut[0] != null && b.fluidOut[0].amount == 500
+                && b.fluidOut[0].getFluid() == net.minecraftforge.fluids.FluidRegistry.WATER,
+                "one pulse, 80 steam for 500 water, facing " + face);
+            b.overclock = 3;
+            b.charge = 40;
+            b.saving = 0;
+            run(b, 10);
+            check(b.charge == 0 && b.steam == 9600 && b.fluidOut[0].amount == 2500 && b.pumpMagic, "paid x4 pumping");
+            b.fluidOut[0].amount = b.fluidCap() - 1;
+            run(b, 10);
+            check(b.steam == 9600 && b.status == TileRecipeMachine.FULL, "no partial sale into a blocked tank");
+            clear();
+        }
     }
 
     void recipes() {

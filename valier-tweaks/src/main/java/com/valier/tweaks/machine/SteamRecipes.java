@@ -27,6 +27,8 @@ final class SteamRecipes {
 
     static RecipeMap<?> map(SteamKind k, int mode) {
         switch (k) {
+            case WATER_PUMP:
+                return null; // Hydrostatic intake. Never fall through to the mixer's recipe map.
             case SQUASHER:
                 return RecipeMaps.compressorRecipes;
             case MACERATOR:

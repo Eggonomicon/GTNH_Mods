@@ -59,7 +59,7 @@ public final class MachineRecipes {
         if (gt) craft(part(BlockMachinePart.CORE, 1), "PTP", "T T", "PTP", 'P', brass, 'T', "pipeSmallBronze");
         else craft(part(BlockMachinePart.CORE, 1), "PTP", "T T", "PTP", 'P', brass, 'T', "ingotIron");
         Object[] tool = { new ItemStack(Blocks.piston), "gemDiamond", new ItemStack(net.minecraft.init.Items.cauldron), gt ? "gearGtBronze" : "ingotGold",
-            new ItemStack(Blocks.anvil), new ItemStack(Blocks.nether_brick), new ItemStack(Blocks.furnace), gt ? "rotorTin" : "stickWood" };
+            new ItemStack(Blocks.anvil), new ItemStack(Blocks.nether_brick), new ItemStack(Blocks.furnace), gt ? "rotorTin" : "stickWood", new ItemStack(net.minecraft.init.Items.bucket) };
         for (SteamKind k : SteamKind.ALL) if (MachineProfile.supported(k)) craft(new ItemStack(ModBlocks.steamMachine, 1, k.ordinal()), "SXS", "CKC", "BLB", 'S', bronze, 'X',
             tool[k.ordinal()], 'C', casing, 'K', part(BlockMachinePart.CORE, 1), 'B', brass, 'L', "blockLapis");
         ItemStack ember = MagicFuels.emberShard();

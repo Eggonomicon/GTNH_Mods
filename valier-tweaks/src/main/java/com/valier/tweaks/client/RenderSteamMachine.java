@@ -86,9 +86,12 @@ public class RenderSteamMachine extends TileEntitySpecialRenderer {
     private static void movers(SteamKind k, int m, double z, double turn, boolean on) {
         int list = MOVER[k.ordinal()] + m;
         for (int s = -1; s <= 1; s += 2) {
-            if (s > 0 && k != SteamKind.FUSER) return;
+            if (s > 0 && k != SteamKind.FUSER && k != SteamKind.WATER_PUMP) return;
             GL11.glPushMatrix();
             switch (k) {
+                case WATER_PUMP:
+                    GL11.glTranslated(s * .795, 3.42 + (on ? s * .19 * Math.sin(turn * .27 + z) : -.16), z);
+                    break;
                 case SQUASHER:
                     GL11.glTranslated(0, 3.02 - (on ? .34 * blow(turn, z) : 0), z);
                     break;
@@ -128,6 +131,13 @@ public class RenderSteamMachine extends TileEntitySpecialRenderer {
     private static void mover(SteamKind k, int m) {
         boolean brick = m == MachineMesh.BRICK, brass = m == MachineMesh.BRASS, metal = m == MachineMesh.STAVES;
         switch (k) {
+            case WATER_PUMP: // two opposing lift pistons per spring chamber
+                if (metal) MachineMesh.tube(1, 0, 0, 0, -.62, .01, .08, .08, 8, false, false);
+                if (brass) {
+                    MachineMesh.tube(1, 0, 0, 0, 0, .115, .245, .215, 8, true, true);
+                    MachineMesh.tube(1, 0, 0, 0, .115, .18, .12, .085, 8, false, true);
+                }
+                return;
             case SQUASHER: // a press: a rod with a crosshead
                 if (metal) MachineMesh.tube(1, 0, 0, 0, -.5, .62, .13, .13, 8, false, true);
                 if (brass) {
@@ -356,6 +366,19 @@ public class RenderSteamMachine extends TileEntitySpecialRenderer {
                     bar(-.86, 2.68, z - .72, .86, 2.86, z - .6);
                     bar(-.86, 2.68, z + .6, .86, 2.86, z + .72);
                     break;
+                case WATER_PUMP:
+                    for (int s = -1; s <= 1; s += 2) {
+                        double x = .795 * s;
+                        MachineMesh.tube(1, x, 0, z, 2.71, 2.84, .315, .25, 8, true, true);
+                        MachineMesh.tube(1, x, 0, z, 2.84, 3.08, .195, .195, 8, false, true);
+                        MachineMesh.tube(1, x, 0, z, 3.01, 3.105, .24, .24, 8, true, true);
+                        MachineMesh.tube(0, 0, 2.91, z, s < 0 ? -.71 : .29, s < 0 ? -.29 : .71, .085, .085, 8, false, false);
+                        bar(s * .31 - .035, 2.85, z - .035, s * .31 + .035, 3.74, z + .035);
+                    }
+                    MachineMesh.tube(1, 0, 0, z, 2.72, 2.94, .47, .365, 10, true, true);
+                    MachineMesh.tube(1, 0, 0, z, 3.72, 3.86, .375, .285, 10, true, true);
+                    MachineMesh.tube(1, 0, 0, z, 3.86, 3.96, .17, .115, 8, false, true);
+                    break;
                 case WASHER:
                     MachineMesh.tube(1, 0, 0, z, 2.7, 2.9, .5, .46, 8, true, true);
                     MachineMesh.tube(1, 0, 0, z, 3.66, 3.8, .46, .4, 8, true, true);
@@ -467,6 +490,17 @@ public class RenderSteamMachine extends TileEntitySpecialRenderer {
                 } else if (k == SteamKind.MACERATOR) {
                     RenderArcaneBoiler.glow(k.colour, lit * (float) (.7 + .3 * wave));
                     for (int c = 0; c < 3; c++) RenderArcaneBoiler.crystal(s * 1.24, 1.0, d + .3 + .2 * c, .09, c == 1 ? .92 : .6);
+                } else if (k == SteamKind.WATER_PUMP) {
+                    double lift = on ? .12 * Math.sin(turn * .27 + d + .5) : -.13;
+                    RenderArcaneBoiler.glow(0x126998, on ? .8F : .36F);
+                    side(s, 1.205, 1.02, d + .22, 1.5 + lift, d + .78);
+                    RenderArcaneBoiler.glow(magic ? 0xC885FF : 0x75EAFF, lit);
+                    side(s, 1.211, 1.5 + lift, d + .22, 1.56 + lift, d + .78);
+                    if (on) for (int i = 0; i < 3; i++) {
+                        double y = 1.08 + (turn * .024 + .26 * i + .21 * d) % .72;
+                        double a = d + .3 + i * .16;
+                        side(s, 1.218, y, a, y + .075, a + .055);
+                    }
                 } else if (k == SteamKind.WASHER) {
                     RenderArcaneBoiler.glow(0x2A78E8, on ? 1 : .5F);
                     side(s, 1.2, 1.0, d + .2, 1.72 + .1 * wave, d + .8);
@@ -489,6 +523,17 @@ public class RenderSteamMachine extends TileEntitySpecialRenderer {
         }
         for (int d = 1; d < l; d += 2) {
             double z = d + .5;
+            if (k == SteamKind.WATER_PUMP) {
+                RenderArcaneBoiler.glow(0x146792, on ? .95F : .48F);
+                MachineMesh.tube(1, 0, 0, z, 2.925, 3.74, .235, .235, 10, false, false);
+                RenderArcaneBoiler.glow(magic ? 0xDB92FF : 0x88F7FF, lit);
+                double lift = on ? (turn * .032 + .1 * d) % .665 : 0;
+                MachineMesh.tube(1, 0, 0, z, 2.95 + lift, 3.035 + lift, .27, .27, 10, true, true);
+                if (magic) for (int i = 0; i < 3; i++) {
+                    double a = time * .16 + i * 2.094 + d;
+                    RenderArcaneBoiler.crystal(.44 * Math.cos(a), 3.44 + .13 * Math.sin(2 * a), z + .44 * Math.sin(a), .045, .12);
+                }
+            }
             if (k == SteamKind.SQUASHER) {
                 RenderArcaneBoiler.glow(0xB050FF, spell);
                 for (int s = -1; s <= 1; s += 2) RenderArcaneBoiler.crystal(s * .82, 2.86, z, .14, .5);
@@ -620,6 +665,9 @@ public class RenderSteamMachine extends TileEntitySpecialRenderer {
                 break;
             case FUSER:
                 RenderArcaneBoiler.at(b, "flame", (r.nextDouble() - .5) * .5, 1.55, z, 0, .02, 0);
+                break;
+            case WATER_PUMP:
+                RenderArcaneBoiler.at(b, "splash", (r.nextBoolean() ? .795 : -.795), 3.35, z, 0, .08, 0);
                 break;
             case WASHER:
                 RenderArcaneBoiler.at(b, "splash", (r.nextDouble() - .5) * 2.4, 2.9, z, 0, .02, 0);

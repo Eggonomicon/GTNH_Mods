@@ -930,6 +930,7 @@ tile.valiertweaks.runic_hammer.name=Runic Forge Hammer Controller
 tile.valiertweaks.alloy_fuser.name=Arcane Alloy Fuser Controller
 tile.valiertweaks.arcane_furnace.name=Arcane Furnace Controller
 tile.valiertweaks.arcane_mixer.name=Arcane Mixer Controller
+tile.valiertweaks.arcane_water_pump.name=Arcane Water Pump Controller
 tile.valiertweaks.arcane_chimney.name=Arcane Chimney
 tile.valiertweaks.arcane_tank.name=Ember Glass Tank
 tile.valiertweaks.ember_well.name=Ember Well

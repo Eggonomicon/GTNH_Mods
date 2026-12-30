@@ -33,6 +33,13 @@ public class ItemBlockSteamMachine extends ItemBlock {
     public void addInformation(ItemStack s, EntityPlayer p, List tip, boolean adv) {
         String g = EnumChatFormatting.GRAY.toString(), l = EnumChatFormatting.LIGHT_PURPLE.toString();
         SteamKind k = SteamKind.of(s.getItemDamage());
+        if (k == SteamKind.WATER_PUMP) {
+            tip.add(EnumChatFormatting.WHITE + "Steam and a spring make fresh water.");
+            tip.add(g + "Put a 2x2 pool under the last two floor rows.");
+            tip.add(g + "Feed steam. Extract water or set Fluid to.");
+            tip.add(l + "Magic powers faster pumping.");
+            return;
+        }
         tip.add(EnumChatFormatting.WHITE + "GregTech's " + k.does + " recipes, up to LV, on steam.");
         tip.add(g + "Multiblock, 3 wide, 3 high and 3 to 7 long: 8 to 24 recipes");
         tip.add(g + "at once, with all of their outputs.");

@@ -21,7 +21,7 @@ public final class MachineWaila implements IWailaDataProvider {
     static final String[] STATUS = { "Not finished: right-click it for its blocks", "Making steam", "Heating up", "Needs fuel", "Needs water",
         "Steam tank full", "Off (redstone)" };
 
-    static final String[] STEAM_STATUS = { STATUS[0], "Working", "Nothing to do", "Needs steam", "Output full", "Off (redstone)" };
+    static final String[] STEAM_STATUS = { STATUS[0], "Working", "Nothing to do", "Needs steam", "Output full", "Off (redstone)", "Needs a 2x2 spring" };
 
     static final String[] SOLO_STATUS = { STATUS[0], "Working", "Nothing to do", "Needs EU or magic", "Output full", "Off (redstone)", "Needs a cleanroom",
         "Needs low gravity", "Voltage too high", "Too many fluids: use cells", "Choose what to make", "Needs essentia",
@@ -115,7 +115,7 @@ public final class MachineWaila implements IWailaDataProvider {
         }
         if (t.hasKey("SteamStatus")) {
             int st = Math.max(0, Math.min(STEAM_STATUS.length - 1, t.getInteger("SteamStatus")));
-            tip.add((st == TileSteamMachine.NO_STEAM || st == TileSteamMachine.FULL ? EnumChatFormatting.RED : EnumChatFormatting.WHITE) + STEAM_STATUS[st]
+            tip.add((st == SteamWaterPump.DRY || st == TileSteamMachine.NO_STEAM || st == TileSteamMachine.FULL ? EnumChatFormatting.RED : EnumChatFormatting.WHITE) + STEAM_STATUS[st]
                 + (t.hasKey("At") ? g + ", " + t.getInteger("At") + " at once, " + t.getInteger("Percent") + "%" : ""));
             if (st == TileSteamMachine.UNFINISHED) return tip;
             tip.add(g + String.format("Steam %,d mB, uses %,d mB/t", t.getInteger("Steam"), t.getInteger("Used"))

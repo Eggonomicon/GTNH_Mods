@@ -37,6 +37,7 @@ public class TileSteamMachine extends TileRecipeMachine {
     public static final double[] DRAIN = { 0, 2, 4, 8 };
     public static final int STEAM_CAP = 1_000_000;
 
+    boolean pumpMagic;
     int steam;
     double steamPart;
     private int kind = -1;
@@ -101,6 +102,7 @@ public class TileSteamMachine extends TileRecipeMachine {
 
     @Override
     boolean pours(Fluid f) {
+        if (kind() == SteamKind.WATER_PUMP) return f != null && f == TileArcaneBoiler.steam();
         return f != null && MachineProfile.enabled(this)
             && (f == TileArcaneBoiler.steam() || MachineProfile.gregTech() && SteamRecipes.takes(this, f));
     }
@@ -127,8 +129,8 @@ public class TileSteamMachine extends TileRecipeMachine {
 
     @Override
     void pullTags() {
-        if (!MachineProfile.canRun(this)) return;
-        String sc = pullGoods();
+        if (kind() != SteamKind.WATER_PUMP && !MachineProfile.canRun(this)) return;
+        String sc = kind() == SteamKind.WATER_PUMP ? null : pullGoods();
         if (!tags[TAG_STEAM].isEmpty() && steam < STEAM_CAP * 3 / 4) {
             if (sc == null) sc = scope();
             for (String n : names(tags[TAG_STEAM])) {
@@ -140,6 +142,12 @@ public class TileSteamMachine extends TileRecipeMachine {
     }
 
     // ---- a tick -------------------------------------------------------------------------------------------------------
+
+    @Override
+    void work() {
+        if (kind() == SteamKind.WATER_PUMP) SteamWaterPump.work(this);
+        else super.work();
+    }
 
     /** Steam and charge a tick at a level, for a job. */
     double[] rates(Job j, int lvl, boolean magic) {
@@ -180,7 +188,7 @@ public class TileSteamMachine extends TileRecipeMachine {
 
     @Override
     void show(NBTTagCompound t) {
-        t.setByte("O", (byte) (level | (level > 0 && charge >= 1 ? 8 : 0)));
+        t.setByte("O", (byte) (level | (level > 0 && (kind() == SteamKind.WATER_PUMP ? pumpMagic : charge >= 1) ? 8 : 0)));
         t.setBoolean("B", status == RUNNING);
         t.setByte("St", (byte) (steam / (STEAM_CAP / 50)));
     }

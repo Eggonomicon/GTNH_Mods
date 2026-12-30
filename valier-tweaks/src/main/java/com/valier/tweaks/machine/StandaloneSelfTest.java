@@ -171,6 +171,7 @@ public final class StandaloneSelfTest {
         int craft = 0;
         TreeSet<String> foreign = new TreeSet<>();
         String none = "";
+        five.add(new ItemStack(ModBlocks.steamMachine, 1, SteamKind.WATER_PUMP.ordinal()));
         for (ItemStack s : five) {
             boolean can = false;
             for (IRecipe r : making(s)) {
@@ -185,14 +186,14 @@ public final class StandaloneSelfTest {
             if (can) craft++;
             else none += s.getDisplayName() + "; ";
         }
-        check(craft == 7, "the five machine blocks, the boiler and the steam furnace can be crafted (" + craft + " of 7; not: " + none + ")");
+        check(craft == 8, "the five machine blocks, the boiler, steam furnace and pump can be crafted (" + craft + " of 8; not: " + none + ")");
         check(foreign.isEmpty(), "from Minecraft's items and our own only (" + foreign + ")");
     }
 
     private void hidden() {
         int bad = 0, held = 0;
         String which = "";
-        for (int k = 0; k < SteamKind.ALL.length; k++) if (k != FURNACE && !making(new ItemStack(ModBlocks.steamMachine, 1, k)).isEmpty()) {
+        for (int k = 0; k < SteamKind.ALL.length; k++) if (k != FURNACE && k != SteamKind.WATER_PUMP.ordinal() && !making(new ItemStack(ModBlocks.steamMachine, 1, k)).isEmpty()) {
             bad++;
             which += SteamKind.of(k) + " ";
         }
@@ -207,7 +208,7 @@ public final class StandaloneSelfTest {
         check(bad == 0 && held >= 6, "no recipe makes a machine that needs GregTech; their " + held + " blocks keep their names for saves (" + which + ")");
         int ran = 0;
         for (int k = 0; k < SteamKind.ALL.length; k++) {
-            if (k == FURNACE) continue;
+            if (k == FURNACE || k == SteamKind.WATER_PUMP.ordinal()) continue;
             TileSteamMachine b = furnace(bx + 10, bz + 10, 2, 3, k);
             b.slots[0] = new ItemStack(Blocks.sand, 8);
             b.changed = true;

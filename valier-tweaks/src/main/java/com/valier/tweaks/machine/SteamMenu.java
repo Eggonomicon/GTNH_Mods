@@ -27,12 +27,17 @@ public class SteamMenu extends RecipeMenu {
     @Override
     boolean takes(int mode, ItemStack st) {
         return MachineProfile.gregTech() ? SteamRecipes.takes(kind, mode, st)
-            : MachineProfile.supported(kind) && MachineProfile.result(st) != null;
+            : kind == SteamKind.FURNACE && MachineProfile.result(st) != null;
     }
 
     @Override
     void power(NBTTagCompound t) {
         t.setInteger("Steam", m.steam);
+        if (kind == SteamKind.WATER_PUMP) {
+            t.setBoolean("Pump", true);
+            t.setInteger("PumpRate", m.status == TileRecipeMachine.RUNNING ? 25 * Math.max(0, m.length - 1) * TileRecipeMachine.MULT[m.level] : 0);
+            t.setString("Note", "2x2 spring under the rear. Set Fluid to.");
+        }
     }
 
     public static Object server(EntityPlayer p, World w, int x, int y, int z) {

@@ -20,6 +20,7 @@ Valier's own machines. They are faster than the ones they replace, they need no 
 - [Arcane Alloy Fuser](alloy_fuser.md)
 - [Arcane Furnace](arcane_furnace.md)
 - [Arcane Mixer](arcane_mixer.md)
+- [Arcane Water Pump](arcane_water_pump.md)
 - [The blocks they are built of](blocks.md)
 
 ## Large machines

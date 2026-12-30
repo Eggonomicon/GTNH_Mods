@@ -10,7 +10,8 @@ public enum SteamKind {
     HAMMER("runic_hammer", "Runic Forge Hammer", "Forge Hammer", 0xC070FF),
     FUSER("alloy_fuser", "Arcane Alloy Fuser", "Alloy Smelter", 0xFF9A30),
     FURNACE("arcane_furnace", "Arcane Furnace", "Furnace", 0xFF7020, "Smelt", "Smoke", "Blast"),
-    MIXER("arcane_mixer", "Arcane Mixer", "Mixer", 0xE050E0);
+    MIXER("arcane_mixer", "Arcane Mixer", "Mixer", 0xE050E0),
+    WATER_PUMP("arcane_water_pump", "Arcane Water Pump", "Water Pump", 0x52D9FB);
 
     public static final SteamKind[] ALL = values();
 

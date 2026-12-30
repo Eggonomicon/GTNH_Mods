@@ -153,7 +153,7 @@ abstract class GuiRecipeMachine extends GuiMachine {
     void drawMainText() {
         String[] names = statusNames();
         int st = Math.max(0, Math.min(names.length - 1, i("Status")));
-        String s = names[st] + (st == TileRecipeMachine.RUNNING ? ", " + i("At") + " of " + i("Max") + " at once" : "");
+        String s = names[st] + (st == TileRecipeMachine.RUNNING && !c.s.getBoolean("Pump") ? ", " + i("At") + " of " + i("Max") + " at once" : "");
         fontRendererObj.drawString("Magic", 219, 80, 0x7A2AA0);
         fontRendererObj.drawString(s, Math.min(80, 214 - fontRendererObj.getStringWidth(s)), 77, statusColour(st));
         fontRendererObj.drawString("Overclock", 8, 89, TEXT);
