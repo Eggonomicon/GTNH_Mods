@@ -85,7 +85,7 @@ public final class GrandSaveTest {
 
     /** A recipe with nothing left to luck, cheap enough for all of them at HV, and long enough to be caught at it. */
     static GTRecipe sure(GrandKind k) {
-        RecipeMap<?> map = GrandRecipes.map(k, 0);
+        RecipeMap<?> map = k == GrandKind.BASIN ? gregtech.api.recipe.RecipeMaps.multiblockChemicalReactorRecipes : GrandRecipes.map(k, 0);
         for (GTRecipe r : map.getAllRecipes()) {
             boolean ok = r.mEnabled && !r.mFakeRecipe && r.mEUt > 0 && r.mEUt <= 120 && r.mDuration >= 60 && r.mDuration <= 2000 && r.mSpecialItems == null && r.mInputs.length <= 1
                 && r.mFluidInputs.length >= 1 && r.mFluidInputs.length <= 4 && r.mFluidOutputs.length >= 1 && r.mFluidOutputs.length <= TileGrandMachine.TANKS_OUT && r.mOutputs.length == 0

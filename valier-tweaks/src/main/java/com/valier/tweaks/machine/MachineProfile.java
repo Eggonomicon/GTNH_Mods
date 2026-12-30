@@ -48,7 +48,12 @@ public final class MachineProfile {
         return GT || m instanceof TileSteamMachine && ((TileSteamMachine) m).kind() == SteamKind.FURNACE;
     }
 
+    /** The dev client's pictures show machines at made-up work without GregTech. */
+    private static final boolean PICTURES = !System.getProperty("valiertweaks.devclient", "alone")
+        .equals("alone");
+
     static boolean canRun(TileRecipeMachine m) {
+        if (PICTURES) return true;
         if (!enabled(m)) return false;
         // A job from a different profile has reserved inputs. Leave it intact for the original profile.
         if (m.job == null) return true;

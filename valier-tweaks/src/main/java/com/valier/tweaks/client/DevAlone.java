@@ -56,6 +56,7 @@ public final class DevAlone {
     }
 
     private void open(int dx) {
+        int z = dx == 0 ? this.z + 1 : this.z;
         Minecraft mc = Minecraft.getMinecraft();
         mc.playerController.onPlayerRightClick(mc.thePlayer, mc.theWorld, mc.thePlayer.getHeldItem(), x + dx, y + 1, z + 2, 2,
             Vec3.createVectorHelper(x + dx + 0.5, y + 1.5, z + 2));
@@ -161,6 +162,14 @@ public final class DevAlone {
             check(has(Item.getItemFromBlock(Blocks.glass)) == 3, "taken by a shift-click: " + has(Item.getItemFromBlock(Blocks.glass)) + " glass");
             mc.thePlayer.closeScreen();
         }
+        if (now == 780) open(0); // 2.23.0: the water pump, a block further on
+        if (now == 820) {
+            MachineMenu m = menu();
+            check(mc.currentScreen instanceof GuiSteamMachine && m != null && m.s.getBoolean("Pump") && m.s.getInteger("Length") == 3 && m.s.getInteger("PumpRate") == 50 && m.s.getInteger("Used") == 8,
+                "the pump's menu: " + (m == null ? "closed" : m.s.toString()));
+        }
+        if (now == 830) shot("6-pump");
+        if (now == 840) mc.thePlayer.closeScreen();
         if (now == 760 && Loader.isModLoaded("NotEnoughItems")) check(Nei.listed()
             .equals(expected()), "NEI lists " + Nei.listed());
         if (Loader.isModLoaded("betterquesting")) Quests.step(this, now);
@@ -177,6 +186,7 @@ public final class DevAlone {
         for (int i = 0; i < 5; i++) l.add("machine_part@" + i);
         l.add("arcane_boiler@0");
         l.add("steam_machine@6");
+        l.add("steam_machine@8"); // 2.23.0
         return l;
     }
 
@@ -200,7 +210,7 @@ public final class DevAlone {
             if (it.getCreativeTab() != null) it.getSubItems(it, it.getCreativeTab(), all);
             for (ItemStack s : all) if (machine(s)) l.add(name(s));
         }
-        check(l.equals(expected()), "creative lists the five blocks, the boiler and the steam furnace: " + l);
+        check(l.equals(expected()), "creative lists the five blocks, the boiler, the steam furnace and the pump: " + l);
     }
 
     void quests(boolean ok, String what) {

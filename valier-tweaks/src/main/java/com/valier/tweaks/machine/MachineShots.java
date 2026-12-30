@@ -113,6 +113,32 @@ public final class MachineShots {
         w.markBlockForUpdate(x, y, z);
     }
 
+    /** With that many optional sections (2.23.0). */
+    public static void grand(World w, int x, int y, int z, GrandKind kind, int facing, int sections) {
+        grand(w, x, y, z, kind, facing, true);
+        GrandShape s = kind.shape;
+        int l = s.min() + sections;
+        for (int h = s.bottom(); h <= s.top(); h++) for (int d = 0; d < l; d++) for (int a = s.low(); a <= s.high(); a++) {
+            int k = s.part(a, h, d, l);
+            if (k < 0 || s.part(a, h, d, s.min()) >= 0) continue;
+            int[] o = Shape.offset(facing, a, h, d);
+            w.setBlock(x + o[0], y + o[1], z + o[2], ModBlocks.grandPart, k, 3);
+        }
+    }
+
+    /** Steam, and room for the water. */
+    public static void keepPump(World w, int x, int y, int z, double charge) {
+        TileEntity te = w.getTileEntity(x, y + 1, z);
+        if (!(te instanceof TileSteamMachine)) return;
+        TileSteamMachine b = (TileSteamMachine) te;
+        b.steam = TileSteamMachine.STEAM_CAP * 3 / 4;
+        b.charge = charge;
+        b.saving = charge > 0 ? .3 : 0;
+        if (b.fluidOut[0] != null) b.fluidOut[0].amount = Math.min(b.fluidOut[0].amount, 30_000);
+        b.setTag(TileSteamMachine.TAG_STEAM, "steam");
+        b.setTag(TileSteamMachine.TAG_FLUID_OUT, "spring water");
+    }
+
     /** A single block machine (2.20.0). */
     public static void solo(World w, int x, int y, int z, SoloKind kind, int facing) {
         w.setBlock(x, y, z, ModBlocks.soloMachines[kind.ordinal() / SoloKind.PAGE], kind.ordinal() % SoloKind.PAGE, 3);

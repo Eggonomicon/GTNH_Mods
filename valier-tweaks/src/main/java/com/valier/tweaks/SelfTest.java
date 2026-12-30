@@ -165,11 +165,12 @@ public final class SelfTest {
             runAll(sender, "all".equals(step) ? ALL : step.substring(4).split(","));
             return;
         }
-        if (step.startsWith("grandsave") || step.startsWith("grandload") || step.startsWith("grandcost")) { // 2.22.0, opt-in
+        if (step.startsWith("grandsave") || step.startsWith("grandload") || step.startsWith("grandcost") || step.startsWith("progression")) { // opt-in
             passed = failed = 0;
             failures.clear();
             stepName = step;
-            com.valier.tweaks.machine.GrandSaveTest.start(step);
+            if (step.startsWith("grand")) com.valier.tweaks.machine.GrandSaveTest.start(step);
+            else com.valier.tweaks.machine.ProgressionSelfTest.start(step); // 2.23.0
             return;
         }
         if (!"trees".equals(step) && !"peaceful".equals(step) && !"boilers".equals(step) && !"lootspawner".equals(step)

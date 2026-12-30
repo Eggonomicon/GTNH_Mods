@@ -106,6 +106,7 @@ public final class StandaloneSelfTest {
                 stops();
                 broken();
                 saved();
+                PumpSelfTest.run(world, bx + 128, y, bz); // 2.23.0
                 if (Loader.isModLoaded("betterquesting")) com.valier.tweaks.quests.StandaloneQuestTest.run(false);
                 else SelfTest.log("BetterQuesting isn't here: the machines work without it");
                 leave();
@@ -435,6 +436,7 @@ public final class StandaloneSelfTest {
 
     /** A furnace in the middle of a job, with redstone off so it stays there: for {@code standaloneload}. */
     private void leave() {
+        PumpSelfTest.leave(world, bx + 128, y, bz);
         clear(bx, bx + 25);
         TileSteamMachine b = furnace(bx + 10, bz + 10, 3, 3, FURNACE);
         b.slots[0] = new ItemStack(Blocks.sand, 2);
@@ -452,6 +454,7 @@ public final class StandaloneSelfTest {
     }
 
     private void loaded() {
+        PumpSelfTest.found(world, bx + 128, y, bz);
         net.minecraft.tileentity.TileEntity te = world.getTileEntity(bx + 10, y + 1, bz + 10);
         check(te instanceof TileSteamMachine, "the furnace is there after the restart");
         if (!(te instanceof TileSteamMachine)) return;
@@ -483,6 +486,12 @@ public final class StandaloneSelfTest {
         ChannelRig.fluid(w, x, y, z + 6, OWNER, "workshop-steam", null);
         b.setTag(TileArcaneBoiler.TAG_STEAM, "workshop-steam");
         s.setTag(TileSteamMachine.TAG_STEAM, "workshop-steam");
+        ChannelRig.fluid(w, x + 2, y, z + 6, OWNER, "workshop-water", null); // 2.23.0: the pump's water goes to the boiler
+        b.setTag(TileArcaneBoiler.TAG_WATER, "workshop-water");
+        TileSteamMachine p = furnace(w, x, y, z + 3, 2, 3, SteamKind.WATER_PUMP.ordinal());
+        for (int a = 0; a <= 1; a++) for (int c = 4; c <= 5; c++) w.setBlock(x + a, y - 1, z + c, Blocks.water, 0, 2);
+        p.setTag(TileSteamMachine.TAG_STEAM, "workshop-steam");
+        p.setTag(TileRecipeMachine.TAG_FLUID_OUT, "workshop-water");
         w.setSpawnLocation(x, y, z);
         for (int i = 0; i < 3000; i++) { // hot, and steam in the barrel
             b.water = 16_000;
