@@ -67,7 +67,9 @@ public final class DevProgress {
             for (int n = 1; n < 5; n++) MachineShots.keepSolo(w, n * WIDE, y0, BACK + k * BACK, 8, n - 1);
             MachineShots.keepSolo(w, 5 * WIDE, y0, BACK + k * BACK, 8, 0);
         }
-        if (Math.abs(p.posX - px) + Math.abs(p.posZ - pz) > 12) p.playerNetServerHandler.setPlayerLocation(px, y0 + 12, pz, 0, 0); // the chunks come with it
+        p.setPosition(px, y0 + 12, pz);
+        w.getPlayerManager()
+            .updatePlayerPertinentChunks(p); // the chunks come with the camera: a client in none sends no place of its own
         int a = ask;
         if (a == done) return;
         GrandKind[] menu = { GrandKind.ASSEMBLY, GrandKind.GREENHOUSE, GrandKind.FUSION, GrandKind.LAPIDARY };
@@ -138,7 +140,11 @@ public final class DevProgress {
     }
 
     static {
-        if (LATE) late();
+        if (LATE) {
+            late();
+            String from = System.getenv("VALIER_PROGRESS_FROM"); // only the pictures from this one on
+            while (from != null && !from.isEmpty() && VIEWS.size() > 1 && !((String) VIEWS.get(0)[0]).startsWith(from)) VIEWS.remove(0);
+        }
         else if (HEAT) heat();
         else water();
     }

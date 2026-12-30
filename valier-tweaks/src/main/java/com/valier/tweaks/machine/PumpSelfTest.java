@@ -56,11 +56,12 @@ final class PumpSelfTest {
         t.clear();
         TileSteamMachine b = t.wet(5);
         b.overclock = 1;
+        b.charge = 1000;
         b.setTag(TileRecipeMachine.TAG_FLUID_OUT, CH + "later");
         step(b, 30);
         b.redstone = 1;
         step(b, 20);
-        check(b.steam == 100_000 - 3 * 400 && water(b) == 3 * 2000, "one is left for the restart (" + b.steam + ", " + water(b) + ")");
+        check(b.steam == 100_000 - 3 * 160 && water(b) == 3 * 2000, "one is left for the restart (" + b.steam + ", " + water(b) + ")");
     }
 
     static void found(WorldServer w, int x, int y, int z) {
@@ -69,13 +70,13 @@ final class PumpSelfTest {
         boolean there = te instanceof TileSteamMachine && ((TileSteamMachine) te).kind() == SteamKind.WATER_PUMP;
         if (there) {
             TileSteamMachine b = (TileSteamMachine) te;
-            boolean same = b.length == 5 && b.steam == 98_800 && water(b) == 6000 && b.overclock == 1 && b.redstone == 1 && b.tags[TileRecipeMachine.TAG_FLUID_OUT].equals(CH + "later");
+            boolean same = b.length == 5 && b.steam == 99_520 && water(b) == 6000 && b.charge < 1000 && b.overclock == 1 && b.redstone == 1 && b.tags[TileRecipeMachine.TAG_FLUID_OUT].equals(CH + "later");
             step(b, 10 - b.clock % 10);
             step(b, 30);
-            same &= b.steam == 98_800;
+            same &= b.steam == 99_520;
             b.redstone = 0;
             step(b, 30);
-            check(same && b.steam == 98_800 - 1200 && water(b) == 12_000, "after the restart it is as it was left, and pumps on (" + same + " " + b.steam + ", " + water(b) + ")");
+            check(same && b.steam == 99_520 - 480 && water(b) == 12_000, "after the restart it is as it was left, and pumps on (" + same + " " + b.steam + ", " + water(b) + ")");
         } else check(false, "it is there after the restart (" + te + ")");
         t.clear();
     }
