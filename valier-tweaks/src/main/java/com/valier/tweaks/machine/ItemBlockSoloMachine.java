@@ -41,6 +41,12 @@ public class ItemBlockSoloMachine extends ItemBlock {
         String g = EnumChatFormatting.GRAY.toString(), l = EnumChatFormatting.LIGHT_PURPLE.toString();
         SoloKind k = kind(s.getItemDamage());
         tip.add(EnumChatFormatting.WHITE + k.tip());
+        if (PowerRules.managed(k)) {
+            if (PowerRules.source(k)) tip.add(g + "EU leaves the front. Other sides accept fuel or equipment.");
+            else if (PowerRules.link(k)) tip.add(g + "Front out. Other sides in. A core sets the rated voltage.");
+            tip.add(l + "2x / 3x / 4x on magical charge. Empty charge returns to 1x.");
+            return;
+        }
         if (k.batches()) tip.add(g + "LV: 2 recipes at once, each faster and on less EU.");
         tip.add(g + "A Voltage Core raises it, up to UMV.");
         tip.add(g + "Takes EU, items and fluids through any side, or by tag.");

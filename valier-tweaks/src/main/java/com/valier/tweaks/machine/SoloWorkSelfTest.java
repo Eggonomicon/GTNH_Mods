@@ -103,6 +103,8 @@ public final class SoloWorkSelfTest extends SoloSelfTest {
         part("infuser", this::infuser);
         part("scanner", this::scanner);
         part("charger", this::charger);
+        part("power flow", this::powerFlow);
+        part("power", () -> PowerSelfTest.run(this));
         part("siphon", this::siphon);
         part("rock bed", this::rockBed);
         part("fluid canner", this::fluidCanner);
@@ -447,6 +449,51 @@ public final class SoloWorkSelfTest extends SoloSelfTest {
         check(bad.isEmpty() && goes && o != null && vis == 6 * w.getMaxVis(o) && b.charge < 15_000, "Arcane Charger: batteries filled one by one with no loss (" + s + ") and a wand with " + vis + " vis for "
             + (int) (15_000 - b.charge) + " charge (" + bad + ")");
         check(!b.isItemValidForSlot(0, new ItemStack(Items.iron_ingot)), "Arcane Charger: takes only what holds power");
+    }
+
+    private void powerFlow() {
+        TileSoloMachine b = at(SoloKind.STEAM_TURBINE);
+        TileSoloMachine sink = machine(SoloKind.ACCUMULATOR, b.xCoord, b.zCoord - 1);
+        b.check();
+        sink.check();
+        b.eu = sink.eu = 0;
+        b.overclock = 3;
+        b.charge = 2;
+        boolean ok = b.pour(new FluidStack(FluidRegistry.WATER, 1000), true) == 0;
+        ok &= b.pour(new FluidStack(TileArcaneBoiler.steam(), 320), true) == 320;
+        b.work();
+        ok &= b.level == 3 && b.charge == 0 && b.eu == 0 && sink.eu == 160 && b.fluidIn[0] == null && b.fluidOut[0] != null && b.fluidOut[0].amount == 2;
+        ok &= b.pour(new FluidStack(TileArcaneBoiler.steam(), 100), true) == 100;
+        b.work();
+        ok &= b.level == 0 && b.eu == 18 && sink.eu == 192 && b.fluidIn[0] == null && b.fluidOut[0].amount == 2;
+        ok &= !b.inputEnergyFrom(net.minecraftforge.common.util.ForgeDirection.SOUTH);
+        ok &= b.outputsEnergyTo(net.minecraftforge.common.util.ForgeDirection.NORTH);
+        check(ok, "320 steam gives 160 EU and two distilled water; its front sends whole packets only, and only the boosted tick is paid");
+        b.fluidOut[0].amount = b.fluidCap();
+        b.fluidIn[0] = new FluidStack(TileArcaneBoiler.steam(), 100);
+        b.work();
+        check(b.fluidIn[0].amount == 100 && b.eu == 18, "no steam consumed while the water outlet is blocked");
+        b.ledger().steam = 159;
+        b.ledger().milli = 987;
+        NBTTagCompound save = new NBTTagCompound();
+        b.writeToNBT(save);
+        TileSoloMachine again = new TileSoloMachine();
+        again.readFromNBT(save);
+        check(again.eu == 18 && again.ledger().steam == 159 && again.ledger().milli == 987, "condensate and fuel fractions survive NBT");
+        world.setBlockToAir(sink.xCoord, sink.yCoord, sink.zCoord);
+        TileSoloMachine link = at(SoloKind.TRANSFORMER);
+        link.check();
+        link.eu = 0;
+        net.minecraftforge.common.util.ForgeDirection rear = net.minecraftforge.common.util.ForgeDirection.SOUTH;
+        check(link.injectEnergyUnits(rear, 33, 1) == 0 && link.injectEnergyUnits(rear, 32, 9) == 4
+            && link.injectEnergyUnits(rear, 32, 1) == 0 && link.eu == 128, "one input budget per tick and no overvoltage");
+        for (SoloKind k : new SoloKind[] { SoloKind.COMBUSTION, SoloKind.GAS_TURBINE, SoloKind.SEMIFLUID }) {
+            TileSoloMachine generator = at(k);
+            check(!generator.pours(FluidRegistry.WATER) && !generator.pours(TileArcaneBoiler.steam())
+                && ((PowerWork) SoloWork.of(k)).fuelCount() > 0, k.title + " binds a live fuel list and rejects water and steam");
+        }
+        check(PowerRules.signal(1, 0) == 1 && PowerRules.signal(15001, 0) == 15 && PowerRules.signal(15001, 1) == 2,
+            "pollution comparator scaling and saturation");
     }
 
     private void siphon() {

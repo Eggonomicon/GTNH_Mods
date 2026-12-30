@@ -116,6 +116,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     double euCap() {
+        if (PowerRules.source(kind())) return volts() * 256.0;
         if (kind().kiln()) return 0;
         return volts() * (double) STORE * AMPS / 2;
     }

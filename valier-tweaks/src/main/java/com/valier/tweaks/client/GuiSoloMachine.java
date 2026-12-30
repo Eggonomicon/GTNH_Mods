@@ -21,7 +21,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     static final String[] STATUS = { "Not finished", "Working", "Nothing to do", "Needs EU or magic", "Output full", "Off (redstone)", "Needs a cleanroom",
         "Needs low gravity", "Voltage too high", "Needs the cell setting", "Choose what to make", "Needs essentia",
-        "Not researched yet", "Needs a better core", "Needs magic: radiation", "Out of water", "Looking for ore", "Nothing left below", "Needs drilling fluid", "Needs more for a batch", "Check the coil stack", "Needs more heat" };
+        "Not researched yet", "Needs a better core", "Needs magic: radiation", "Out of water", "Looking for ore", "Nothing left below", "Needs drilling fluid", "Needs more for a batch", "Check the coil stack", "Needs more heat", "Fit one turbine rotor", "Needs an air filter", "Pollution disabled" };
     static final String[] TAG = { "Items from", "Items to", "Fluid from", "Fluid to", "Magic from" };
     static final String[][] TAG_TIP = { { "Item barrels holding what it works on." },
         { "Item barrels: each output goes to the barrel", "holding it, or to an empty unlocked one." }, { "Fluid barrels its recipes use." },
@@ -31,6 +31,10 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         super(c, c.kind.title(), tags(c.kind), tips(c.kind), c.kind instanceof GrandKind ? ((GrandKind) c.kind).shape : LongShape.SHAPE, TileSoloMachine.SLOTS,
             c.kind.modes(), c.kind.colour());
         if (large()) tanks(TileGrandMachine.TANKS_IN, TileGrandMachine.TANKS_OUT);
+    }
+
+    private boolean energyWork() {
+        return com.valier.tweaks.machine.PowerRules.managed(((SoloMenu) c).kind);
     }
 
     private boolean kiln() {
@@ -130,6 +134,14 @@ public class GuiSoloMachine extends GuiRecipeMachine {
     @Override
     List<String> powerTip() {
         String g = EnumChatFormatting.GRAY.toString();
+        if (energyWork()) {
+            MachineKind k = ((SoloMenu) c).kind;
+            if (k == SoloKind.POLLUTION_DETECTOR) return lines("Reads this chunk. No EU needed.", "Signal scales with the selected range.");
+            if (k == SoloKind.SCRUBBER) return lines("EU or magic, one air filter.", "Removes pollution from this chunk.");
+            String input = com.valier.tweaks.machine.PowerRules.link(k) ? "Other faces: " + c.s.getLong("InV") + " V in." : "Fuel only. No EU input.";
+            return lines("Front: " + c.s.getLong("OutV") + " V out.", input,
+                String.format("%,.0f of %,.0f EU", c.s.getDouble("EU"), c.s.getDouble("Cap")));
+        }
         if (kiln()) return lines(EnumChatFormatting.WHITE + "Firing", "Lit during a recipe. No EU required.",
             g + "The shaft must be empty. Hatches can replace either tap.");
         return lines(EnumChatFormatting.WHITE + "Power", String.format("%,.0f of %,.0f EU", c.s.getDouble("EU"), c.s.getDouble("Cap")),
@@ -149,6 +161,12 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     String using() {
+        if (energyWork()) {
+            MachineKind k = ((SoloMenu) c).kind;
+            if (k == SoloKind.POLLUTION_DETECTOR) return c.s.getString("Note");
+            if (k == SoloKind.SCRUBBER) return c.s.getString("Note");
+            return String.format("%,d EU sent", c.s.getLong("SentEU"));
+        }
         if (kiln()) return String.format("Firing, %.1f s", i("Ticks") / 20.0);
         if (c.s.getBoolean("OnMagic")) return String.format("On magic alone, %.1f s", i("Ticks") / 20.0);
         return String.format("%,d EU/t, %.1f A, %.1f s", i("Used"), i("Used") / (double) ItemVoltageCore.volts(tier()), i("Ticks") / 20.0);
@@ -156,6 +174,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     String magicBenefit() {
+        if (energyWork()) return "Charge raises the work rate. Empty returns to x1.";
         return kiln() ? "Boosts firing speed. Recipe fuel is still required." : super.magicBenefit();
     }
 
@@ -168,6 +187,12 @@ public class GuiSoloMachine extends GuiRecipeMachine {
     List<String> levelTip(int k) {
         String w = EnumChatFormatting.WHITE.toString(), p = EnumChatFormatting.LIGHT_PURPLE.toString(), g = EnumChatFormatting.GRAY.toString();
         String head = w + LEVEL[k] + ": " + TileSoloMachine.MULT[k] + "x speed";
+        if (energyWork()) {
+            if (k == 0) return lines(head, "Base rate. No boost cost.");
+            double cost = (large() ? TileGrandMachine.DRAIN : TileSoloMachine.DRAIN)[k] * tier();
+            boolean sample = ((SoloMenu) c).kind == SoloKind.POLLUTION_DETECTOR || ((SoloMenu) c).kind == SoloKind.SCRUBBER;
+            return lines(head, times(cost) + (sample ? " charge per operation." : " charge per boosted tick."), "Without charge: x1. No extra yield.");
+        }
         if (kiln()) {
             if (k == 0) return lines(head, "Recipe ingredients supply the heat. No EU.");
             return lines(head, "On magic: " + times(TileGrandMachine.DRAIN[k] * tier()) + " charge per tick.",

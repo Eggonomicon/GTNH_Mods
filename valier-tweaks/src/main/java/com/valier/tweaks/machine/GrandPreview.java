@@ -10,7 +10,7 @@ final class GrandPreview {
     static final Class<? extends TileGrandMachine>[] ALL = new Class[] { GrandPreview0.class, GrandPreview1.class, GrandPreview2.class, GrandPreview3.class, GrandPreview4.class, GrandPreview5.class,
         GrandPreview6.class, GrandPreview7.class, GrandPreview8.class, GrandPreview9.class, GrandPreview10.class, GrandPreview11.class,
         GrandPreview12.class, GrandPreview13.class, GrandPreview14.class, GrandPreview15.class, GrandPreview16.class, GrandPreview17.class,
-        GrandPreview18.class, GrandPreview19.class, GrandPreview20.class, GrandPreview21.class, GrandPreview22.class, GrandPreview23.class, GrandPreview24.class, GrandPreview25.class, GrandPreview26.class, GrandPreview27.class, GrandPreview28.class };
+        GrandPreview18.class, GrandPreview19.class, GrandPreview20.class, GrandPreview21.class, GrandPreview22.class, GrandPreview23.class, GrandPreview24.class, GrandPreview25.class, GrandPreview26.class, GrandPreview27.class, GrandPreview28.class, GrandPreview29.class, GrandPreview30.class };
 
     private GrandPreview() {}
 }

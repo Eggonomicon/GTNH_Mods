@@ -63,6 +63,8 @@ Most of them run GregTech's own recipes, and you find those in the same NEI page
 - **Mixer, Electrolyzer and Centrifuge** take and give fluids by pipe, or in cells. A button in the menu chooses.
 - **Cleanroom and low gravity** recipes need the same things as in GregTech's machines.
 
+See [Power and clean air](power.md) for the generators, storage, transformer and pollution machines. They have separate rates and charge costs.
+
 ## Overclocking with magic
 
 | Level | Without magic | With magical charge |

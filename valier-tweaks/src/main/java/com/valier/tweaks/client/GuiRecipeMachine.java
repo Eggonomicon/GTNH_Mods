@@ -157,12 +157,12 @@ abstract class GuiRecipeMachine extends GuiMachine {
     void drawMainText() {
         String[] names = statusNames();
         int st = Math.max(0, Math.min(names.length - 1, i("Status")));
-        String s = names[st] + (st == TileRecipeMachine.RUNNING && !c.s.getBoolean("Pump") ? ", " + i("At") + " of " + i("Max") + " at once" : "");
+        String s = names[st] + (st == TileRecipeMachine.RUNNING && !c.s.getBoolean("Pump") && !c.s.getBoolean("PowerFlow") ? ", " + i("At") + " of " + i("Max") + " at once" : "");
         fontRendererObj.drawString("Magic", 219, 80, 0x7A2AA0);
         fontRendererObj.drawString(s, Math.min(80, 214 - fontRendererObj.getStringWidth(s)), 77, statusColour(st));
         fontRendererObj.drawString("Overclock", 8, 89, TEXT);
         fontRendererObj.drawString(filterName(), 8, 111, TEXT);
-        if (i("Overclock") > i("Level") && st == TileRecipeMachine.RUNNING)
+        if (!c.s.getBoolean("PowerFlow") && i("Overclock") > i("Level") && st == TileRecipeMachine.RUNNING)
             fontRendererObj.drawString("No magic left: running at x" + TileRecipeMachine.MULT[i("Level")], 8, 130, 0x9A1A1A);
         else if (st == TileRecipeMachine.RUNNING)
             fontRendererObj.drawString(using(), 8, 130, 0x606060);

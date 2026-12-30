@@ -16,7 +16,7 @@ import com.valier.tweaks.machine.SoloKind;
  */
 final class SoloMesh {
 
-    static final int BODY = 0, MOVER = 1, MOVER2 = 2, HOT = 3, PARTS = 4;
+    static final int BODY = 0, MOVER = 1, MOVER2 = 2, HOT = 3, BOOST = 4, PARTS = 5;
     private static final int X = 0, Y = 1, Z = 2, LIT = 0xFFFFFF;
     private static final int VIOLET = 0xB45CFF, ORANGE = 0xFF9A28, BLUE = 0x3A98FF, CYAN = 0x60E0FF, GREEN = 0x78E838;
 
@@ -271,7 +271,34 @@ final class SoloMesh {
     }
 
     /** What every one has. open: seen into from the sides too, with rune posts; else a cabinet with a porthole on each side. */
+    private void powerFrame(int hue) {
+        frame(true, true);
+        in(HOT);
+        lit(hue);
+        tube("glow", Y, 8, 0, 8, 15.7, 15.95, 1.7, 1.4, 8);
+        // Cut-in running lights below the door and beside the mechanism.
+        both("glow", 3.52, 3.91, .57, 4.67, 4.21, .68);
+        both("glow", .53, 6.1, 3.6, .87, 6.65, 11.71);
+        in(BOOST);
+        lit(0xB66BFF);
+        ring("glow", Y, 8, 0, 8, 15.05, 15.53, 4.74, 4.74, 5.05, 5.05, 12);
+        for (int i = 0; i < 5; i++) {
+            double a = i * 2 * Math.PI / 5;
+            lit(i == 0 ? 0xF3D3FF : 0xCA8CFF);
+            crystal(8 + Math.cos(a) * 4.94, 14.81, 15.99, 8 + Math.sin(a) * 4.94, .57);
+        }
+        lit(0xB66BFF);
+        both("glow", 3.34, 13.04, .51, 6.5, 13.55, .72);
+        both("glow", 4.29, 13.65, .51, 6.5, 14.07, .72);
+        in(BODY);
+        solid();
+    }
+
     private void frame(boolean open) {
+        frame(open, false);
+    }
+
+    private void frame(boolean open, boolean power) {
         box("hull", .8, .6, .8, 15.2, 5, 15.2);
         box("hull", .8, 12.6, .8, 15.2, 14.7, 15.2);
         box("hull", .8, 5, 12, 15.2, 12.6, 15.2);
@@ -290,8 +317,13 @@ final class SoloMesh {
             sides(icon("side"), 5, 1, 11, 4.4, .75);
             solid();
             tube("gold", Y, 8, 0, 8, 14.7, 15.7, 3, 2.7, 8);
-            lit(VIOLET);
-            tube("glow", Y, 8, 0, 8, 15.7, 15.95, 1.7, 1.4, 8);
+            if (power) {
+                solid();
+                tube("hull_dark", Y, 8, 0, 8, 15.7, 15.82, 1.54, 1.3, 8);
+            } else {
+                lit(VIOLET);
+                tube("glow", Y, 8, 0, 8, 15.7, 15.95, 1.7, 1.4, 8);
+            }
         } else {
             both("hull", .8, 5, .8, 3, 12.6, 12);
             both("gold", .4, 7.6, .4, 2, 9.6, 1.4);
@@ -818,6 +850,145 @@ final class SoloMesh {
                 box("gold", 9.9, 9.6, 4.9, 10.9, 10.6, 5.9);
                 bubbles(MOVER, 0xF0C0FF, 4.6, 6, 6.6, 3.4, 3.6);
                 break;
+            case STEAM_TURBINE: {
+                powerFrame(0x85EAF4);
+                tube("hull_dark", Z, 8, 8.8, 0, 3.2, 11.9, 3.4, 3.6, 12);
+                for (double z : new double[] { 3.4, 6.6, 10.2 }) ring("copper", Z, 8, 8.8, 0, z, z + .74, 3.31, 3.31, 3.72, 3.72, 12);
+                ring("gold", Z, 8, 8.8, 0, 1.45, 3.2, 3.05, 3.05, 3.68, 3.68, 16);
+                in(MOVER);
+                for (int i = 0; i < 5; i++) for (int b = 0; b < 3; b++) {
+                    double a = i * 2 * Math.PI / 5 + .23 * b;
+                    double r = 1.11 + .65 * b;
+                    tube(b == 2 ? "gold" : "steel", Z, 8 + r * Math.cos(a), 8.8 + r * Math.sin(a), 0, 1.33 + .14 * b, 2.66 - .09 * b, .46 + .06 * b, .62, 6);
+                }
+                tube("gold", Z, 8, 8.8, 0, .62, 3.2, .86, 1.16, 8);
+                in(HOT);
+                lit(0x69EAFB);
+                ring("glow", Z, 8, 8.8, 0, 2.8, 3.1, 1.23, 1.23, 2.95, 2.95, 16);
+                tube("glow", Z, 8, 8.8, 0, .36, .62, .54, .62, 8);
+                break;
+            }
+            case COMBUSTION: {
+                powerFrame(0xFFA344);
+                for (int i = 0; i < 2; i++) {
+                    double x = 5.6 + i * 4.8;
+                    tube("copper", Y, x, 0, 6, 5, 6.4, 2.18, 1.83, 8);
+                    tube("steel", Y, x, 0, 6, 10.4, 12.6, 1.81, 2.03, 8);
+                    in(i == 0 ? MOVER : MOVER2);
+                    tube("gold", Y, x, 0, 6, 7.5, 8.45, 1.52, 1.8, 8);
+                    tube("steel", Y, x, 0, 6, 8.45, 11.6, .71, .71, 8);
+                    in(HOT);
+                    lit(0xFF822D);
+                    tube("glow", Y, x, 0, 6, 6.42, 7.84, 1.87, 1.29, 8);
+                    in(BODY);
+                    solid();
+                }
+                tube("hull_dark", X, 0, 8.8, 9.8, 2.3, 13.7, 1.82, 1.82, 10);
+                break;
+            }
+            case GAS_TURBINE: {
+                powerFrame(0x88FFD1);
+                tube("steel", Y, 8, 0, 7.4, 5, 12.6, 1.06, 1.06, 12);
+                for (int i = 0; i < 3; i++) {
+                    double a = 5.6 + i * 2.62;
+                    in(i == 1 ? MOVER2 : MOVER);
+                    tube("copper", Y, 8, 0, 7.4, a, a + 1.03, 2.72, 3.29, 8);
+                    for (int n = 0; n < 5; n++) {
+                        double b = n * 2 * Math.PI / 5;
+                        tube("gold", Y, 8 + Math.cos(b) * 3.45, 0, 7.4 + Math.sin(b) * 3.45, a, a + 1.1, .47, .64, 6);
+                    }
+                    in(HOT);
+                    lit(0x71FFD6);
+                    tube("glow", Y, 8, 0, 7.4, a + 1.13, a + 1.51, 2.25, 1.78, 10);
+                    solid();
+                }
+                break;
+            }
+            case SEMIFLUID: {
+                powerFrame(0xF3976A);
+                tube("copper", Y, 8, 0, 7.3, 5, 7.3, 3.36, 2.66, 10);
+                tube("hull_dark", Y, 8, 0, 7.3, 7.3, 9.4, 2.74, 2.74, 10);
+                tube("gold", Y, 8, 0, 7.3, 9.4, 10, 3, 3.46, 10);
+                tube("copper", Y, 8, 0, 7.3, 11.48, 12.61, 1.1, 2.5, 8);
+                both("gold", 3.62, 5, 6.92, 4.33, 12.6, 7.75);
+                in(MOVER);
+                tube("gold", Z, 8, 8.22, 0, 1.4, 5, 1.26, .78, 8);
+                box("steel", 7.68, 7.95, 1.01, 8.32, 9.21, 1.36);
+                in(HOT);
+                lit(0xFF853D);
+                tube("glow", Y, 8, 0, 7.3, 10, 11.48, .47, .21, 8);
+                ring("glow", Y, 8, 0, 7.3, 8, 8.58, 2.75, 2.75, 2.85, 2.85, 10);
+                break;
+            }
+            case TRANSFORMER: {
+                powerFrame(0xD094FF);
+                for (int i = 0; i < 2; i++) {
+                    double x = 5.33 + i * 5.34;
+                    tube("steel", Y, x, 0, 7, 5, 12.6, 1.06, 1.06, 8);
+                    for (int b = 0; b < 3 + i * 2; b++) {
+                        double y = 5.53 + b * (i == 0 ? 2.54 : 1.44);
+                        ring(i == 0 ? "copper" : "gold", Y, x, 0, 7, y, y + .87, 1, 1, 2.15, 2.15, 10);
+                    }
+                }
+                in(MOVER);
+                crystal(8, 7, 10.4, 3.2, 1.16);
+                in(HOT);
+                lit(0xB389FF);
+                both("glow", 4.85, 6.2, 4.44, 5.64, 11.25, 4.8);
+                break;
+            }
+            case ACCUMULATOR: {
+                powerFrame(0x69CAFF);
+                for (int n = 0; n < 3; n++) {
+                    double x = 4.63 + n * 3.37;
+                    tube("gold", Y, x, 0, 7, 5, 6.55, 1.63, 1.34, 8);
+                    tube("gold", Y, x, 0, 7, 11, 12.6, 1.34, 1.63, 8);
+                    tube("hull_dark", Y, x, 0, 7, 6.55, 11, 1.17, 1.17, 8);
+                    in(n == 1 ? MOVER2 : MOVER);
+                    ring("steel", Y, x, 0, 7, 8.26, 9.1, 1.2, 1.2, 1.53, 1.53, 10);
+                    in(HOT);
+                    lit(n == 1 ? 0xC59AFF : 0x60DAFF);
+                    box("glow", x - .39, 6.75, 5.79, x + .39, 10.85, 5.91);
+                    solid();
+                    in(BODY);
+                }
+                break;
+            }
+            case POLLUTION_DETECTOR: {
+                powerFrame(0x92E397);
+                tube("steel", Y, 8, 0, 7.8, 5, 8.5, 2.75, 1.02, 10);
+                tube("gold", Z, 8, 8.8, 0, 2.15, 8.2, 3.45, 2.22, 16);
+                tube("hull_dark", Z, 8, 8.8, 0, 1.97, 2.15, 2.89, 2.89, 16);
+                for (int i = -2; i <= 2; i++) {
+                    double x = 8 + Math.sin(.66 * i) * 2.38, y = 8.8 + Math.cos(.66 * i) * 2.38;
+                    tube("stud", Z, x, y, 0, 1.65, 1.97, .29, .29, 6);
+                }
+                in(MOVER);
+                box("copper", 7.81, 8.48, 1.27, 8.19, 10.78, 1.67);
+                in(HOT);
+                lit(0x7FF599);
+                tube("glow", Z, 8, 8.8, 0, .77, 1.23, .61, .54, 8);
+                break;
+            }
+            case SCRUBBER: {
+                powerFrame(0xB9F985);
+                box("hull_dark", 3.6, 5, 6, 12.4, 12.6, 10.9);
+                for (int n = 0; n < 5; n++) {
+                    double y = 5.3 + n * 1.48;
+                    box("copper", 3.85, y, 3.22, 12.15, y + .62, 6);
+                    in(HOT);
+                    lit(0x94ED92);
+                    box("glow", 4.18, y + .67, 4.12, 11.82, y + 1.04, 4.54);
+                    solid();
+                    in(BODY);
+                }
+                in(MOVER);
+                box("gold", 3.45, 8.45, 1.91, 12.55, 9.15, 3.11);
+                in(MOVER2);
+                tube("steel", Z, 8, 8.8, 0, 1.32, 1.89, 1.44, 1.24, 8);
+                crystal(8, 7.73, 9.87, 1.05, .68);
+                break;
+            }
             case SIPHON:
                 frame(true);
                 tube("gold", Y, 8, 0, 6.5, 5, 5.9, 3.1, 2.7, 10);

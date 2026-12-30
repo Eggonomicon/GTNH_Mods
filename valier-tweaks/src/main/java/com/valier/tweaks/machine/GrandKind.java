@@ -36,7 +36,9 @@ public enum GrandKind implements MachineKind {
     BLOOM("firebrick_bloomery", "Firebrick Bloomery", 0xFF5B3D, 2, false, 2, .5, 0),
     INFERNAL("infernal_furnace", "Infernal Furnace", 0xFF8951, 0, true, 4, .4, .8),
     RETORT("arcane_coke_retort", "Arcane Coke Retort", 0xE39A49, 0, true, 16, .4, .75),
-    ALLOY_CRUCIBLE("crucible_of_alloys", "Crucible of Alloys", 0xA683FF, 0, true, 4, .4, .8);
+    ALLOY_CRUCIBLE("crucible_of_alloys", "Crucible of Alloys", 0xA683FF, 0, true, 4, .4, .8),
+    TEMPEST("tempest_steam_turbine", "Tempest Steam Turbine", 0x65DEFF, 1, true, 0, 1, 0),
+    STARFIRE("starfire_gas_turbine", "Starfire Gas Turbine", 0xCC84FF, 1, true, 0, 1, 0);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -116,6 +118,10 @@ public enum GrandKind implements MachineKind {
     /** What it does, for its tooltip and the guide. */
     public String tip() {
         switch (this) {
+            case TEMPEST:
+                return "Steam, one GT turbine rotor and an outlet for distilled water. HV core or better.";
+            case STARFIRE:
+                return "Feed GT gas fuel and a turbine rotor. HV core or better.";
             case INFERNAL:
                 return "Electric blast recipes. Keep 16 identical heating coils in one input slot.";
             case RETORT:

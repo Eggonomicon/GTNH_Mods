@@ -230,11 +230,15 @@ public abstract class TileRecipeMachine extends TileMachine {
         if (!tags[TAG_FLUID_IN].isEmpty() && wet()) {
             if (sc == null) sc = scope();
             for (String n : names(tags[TAG_FLUID_IN])) {
-                FluidStack f = ChannelAccess.takeFluid(sc, n, x -> x.getFluid() != TileArcaneBoiler.steam() && pour(full(x), false) >= fluidCap() / 4, fluidCap() / 4);
+                FluidStack f = ChannelAccess.takeFluid(sc, n, x -> (x.getFluid() != TileArcaneBoiler.steam() || drawsSteam()) && pour(full(x), false) >= fluidCap() / 4, fluidCap() / 4);
                 if (f != null) pour(f, true);
             }
         }
         return sc;
+    }
+
+    boolean drawsSteam() {
+        return false;
     }
 
     private FluidStack full(FluidStack f) {

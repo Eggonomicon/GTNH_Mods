@@ -44,7 +44,7 @@ public class TileSoloMachine extends TileRecipeMachine
     public static final int CORE = IN + OUT + MAGIC, SLOTS = CORE + 1, TAG_MAGIC = 4, TAGS = 5;
     public static final int NO_CLEANROOM = 6, NO_LOW_GRAVITY = 7, TOO_HIGH = 8, TOO_MANY = 9, PICK = 10, NO_ESSENTIA = 11, NO_RESEARCH = 12, BETTER_CORE = 13, NO_MAGIC = 14;
     /** 2.22.0, the large machines': the last is a part of its batch missing. */
-    public static final int NO_WATER = 15, SEEKING = 16, DRY = 17, NO_MUD = 18, LACKS = 19, COILS = 20, COLD = 21;
+    public static final int NO_WATER = 15, SEEKING = 16, DRY = 17, NO_MUD = 18, LACKS = 19, COILS = 20, COLD = 21, ROTOR = 22, FILTER = 23, POLLUTION_OFF = 24;
 
     /** Something keeps it from working. */
     public static boolean trouble(int status) {
@@ -70,11 +70,30 @@ public class TileSoloMachine extends TileRecipeMachine
         }
     };
 
+    PowerLedger ledger;
+
+    PowerLedger ledger() {
+        if (ledger == null) ledger = new PowerLedger();
+        return ledger;
+    }
+
+    @Override
+    boolean drawsSteam() {
+        return kind() == SoloKind.STEAM_TURBINE || kind() == GrandKind.TEMPEST;
+    }
+
+    @Override
+    int comparator() {
+        if (kind() == SoloKind.POLLUTION_DETECTOR) return length > 0 && status == RUNNING && ledger != null ? ledger.signal : 0;
+        if (kind() == SoloKind.ACCUMULATOR) return (int) Math.min(15, Math.floor(15 * eu / euCap()));
+        return super.comparator();
+    }
+
     double eu;
     /** The last tick ran on magic by itself. */
     boolean onMagic;
     private int tooHigh;
-    long ampTick;
+    long ampTick = Long.MIN_VALUE;
     private long ampsIn;
     /** The GregTech cleanroom it stands in. */
     Object cleanroom;
@@ -184,6 +203,10 @@ public class TileSoloMachine extends TileRecipeMachine
     }
 
     double euCap() {
+        if (kind() == SoloKind.ACCUMULATOR) return volts() * 2048.0;
+        if (kind() == SoloKind.TRANSFORMER) return volts() * 256.0;
+        if (kind() == SoloKind.POLLUTION_DETECTOR) return 0;
+        if (PowerRules.source(kind())) return volts() * 64.0;
         return volts() * (double) STORE * (kind() == SoloKind.CHARGER ? 4 : 1);
     }
 
@@ -262,6 +285,19 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     void work() {
+        tickWork();
+        if ((clock & 3) == 0 && worldObj != null && PowerRules.managed(kind())) {
+            int display = status == RUNNING ? level + 1 + (kind() == SoloKind.POLLUTION_DETECTOR ? 4 * comparator() : 0) : 0;
+            if (display != lastDisplay) {
+                lastDisplay = display;
+                sync();
+            }
+        }
+    }
+
+    private int lastDisplay;
+
+    private void tickWork() {
         if (tooHigh > 0) tooHigh--;
         SoloWork w = SoloWork.of(kind());
         if (w != null && w.ticks() && MachineProfile.gregTech()) {
@@ -270,7 +306,18 @@ public class TileSoloMachine extends TileRecipeMachine
                 used = 0;
                 giveOut();
             }
-            if (!allowed()) status = STOPPED;
+            if (!allowed()) {
+                status = STOPPED;
+                if (PowerRules.managed(kind())) {
+                    level = 0;
+                    used = 0;
+                    if (ledger != null) {
+                        ledger.sent = 0;
+                        ledger.lastLevel = 0;
+                        ledger.lastState = IDLE;
+                    }
+                }
+            }
             else w.tick(this);
         } else super.work();
         if (status == NO_POWER && tooHigh > 0) status = TOO_HIGH;
@@ -340,6 +387,24 @@ public class TileSoloMachine extends TileRecipeMachine
     @Override
     public long injectEnergyUnits(ForgeDirection side, long volts, long amps) {
         if (volts <= 0 || amps <= 0 || worldObj == null || worldObj.isRemote) return 0;
+        if (PowerRules.managed(kind())) {
+            if (!inputEnergyFrom(side) || !allowed() || length <= 0) return 0;
+            long tick = worldObj.getTotalWorldTime();
+            if (ampTick != tick) {
+                ampTick = tick;
+                ampsIn = 0;
+            }
+            int boost = PowerRules.boost(overclock, charge, drain(overclock));
+            long packets = PowerRules.packets(kind(), mode, true) * (1L + boost);
+            long limit = PowerRules.voltage(kind(), mode, volts(), true);
+            long accepted = PowerRules.accept(volts, amps, limit, ampsIn, packets, euCap() - eu);
+            if (accepted > 0) {
+                ampsIn += accepted;
+                eu += accepted * volts;
+                saveSoon();
+            }
+            return accepted;
+        }
         if (volts > volts()) {
             tooHigh = 40;
             return 0;
@@ -358,12 +423,14 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     public boolean inputEnergyFrom(ForgeDirection side) {
+        if (PowerRules.managed(kind())) return MachineProfile.gregTech() && side != null
+            && PowerRules.input(kind(), mode, facing, side.ordinal());
         return true;
     }
 
     @Override
     public boolean outputsEnergyTo(ForgeDirection side) {
-        return false;
+        return side != null && MachineProfile.gregTech() && PowerRules.output(kind(), mode, facing, side.ordinal());
     }
 
     @Override
@@ -378,6 +445,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     /** For Valier's own grid: EU it has room for. */
     public double room() {
+        if (PowerRules.source(kind())) return 0;
         return Math.max(0, euCap() - eu);
     }
 
@@ -462,12 +530,18 @@ public class TileSoloMachine extends TileRecipeMachine
     @Override
     void show(NBTTagCompound t) {
         t.removeTag("C"); // drawn nowhere
-        t.setByte("O", (byte) (level | (level > 0 && charge >= 1 || onMagic && status == RUNNING ? 8 : 0)));
+        t.setByte("O", PowerRules.managed(kind()) ? PowerRules.shown(status == RUNNING, level)
+            : (byte) (level | (level > 0 && charge >= 1 || onMagic && status == RUNNING ? 8 : 0)));
+        if (kind() == SoloKind.POLLUTION_DETECTOR) t.setByte("Dial", (byte) comparator());
         t.setBoolean("B", status == RUNNING);
     }
 
     @Override
-    void see(NBTTagCompound t) {}
+    void see(NBTTagCompound t) {
+        shownSignal = Math.max(0, Math.min(15, t.getByte("Dial")));
+    }
+
+    public int shownSignal;
 
     @Override
     public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
@@ -493,6 +567,7 @@ public class TileSoloMachine extends TileRecipeMachine
     @Override
     public void writeToNBT(NBTTagCompound t) {
         super.writeToNBT(t);
+        if (ledger != null) t.setTag("ArcanePower", ledger.write());
         t.setDouble("EU", eu);
         if (essentia.isEmpty()) return;
         NBTTagCompound e = new NBTTagCompound();
@@ -504,6 +579,8 @@ public class TileSoloMachine extends TileRecipeMachine
     public void readFromNBT(NBTTagCompound t) {
         super.readFromNBT(t);
         if (shape() == ONE) length = 1;
+        ledger = null;
+        if (t.hasKey("ArcanePower")) ledger().read(t.getCompoundTag("ArcanePower"));
         eu = Math.max(0, t.getDouble("EU"));
         essentia.clear();
         NBTTagCompound e = t.getCompoundTag("Essentia");

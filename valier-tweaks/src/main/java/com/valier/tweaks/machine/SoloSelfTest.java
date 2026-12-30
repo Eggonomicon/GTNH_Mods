@@ -139,6 +139,7 @@ public class SoloSelfTest {
         b.why = 0;
         b.eu = b.euCap();
         b.cleanroom = null;
+        b.ledger = null;
     }
 
     static void tier(TileSoloMachine b, int t) {

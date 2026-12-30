@@ -1,0 +1,75 @@
+package com.valier.tweaks.machine;
+
+/** No optional API types. Safe to use in menus and at the block boundary before GT loads. */
+public final class PowerRules {
+    private PowerRules() {}
+
+    public static boolean managed(MachineKind k) {
+        return source(k) || link(k) || k == SoloKind.POLLUTION_DETECTOR || k == SoloKind.SCRUBBER;
+    }
+
+    public static boolean source(MachineKind k) {
+        return k == SoloKind.STEAM_TURBINE || k == SoloKind.COMBUSTION || k == SoloKind.GAS_TURBINE
+            || k == SoloKind.SEMIFLUID || k == GrandKind.TEMPEST || k == GrandKind.STARFIRE;
+    }
+
+    public static boolean link(MachineKind k) {
+        return k == SoloKind.TRANSFORMER || k == SoloKind.ACCUMULATOR;
+    }
+
+    static boolean input(MachineKind k, int mode, int face, int side) {
+        if (side < 0 || side >= 6 || source(k) || k == SoloKind.POLLUTION_DETECTOR) return false;
+        if (link(k) && side == face) return false;
+        return k != SoloKind.ACCUMULATOR || mode != 2;
+    }
+
+    static boolean output(MachineKind k, int mode, int face, int side) {
+        return side == face && (source(k) || link(k)) && (k != SoloKind.ACCUMULATOR || mode != 1);
+    }
+
+    /** Amps a tick. GregTech's: 1 for a generator, 1 to 4 for a transformer, 1 a battery for a buffer. */
+    static int packets(MachineKind k, int mode, boolean input) {
+        if (k == SoloKind.TRANSFORMER) return (mode == 0) == input ? 4 : 16;
+        return k == SoloKind.ACCUMULATOR || k instanceof GrandKind ? 16 : 4;
+    }
+
+    static long voltage(MachineKind k, int mode, long rated, boolean input) {
+        return k == SoloKind.TRANSFORMER && (mode == 0) != input ? rated / 4 : rated;
+    }
+
+    static long accept(long volts, long amps, long limit, long used, long max, double room) {
+        if (volts <= 0 || volts > limit || amps <= 0 || room < volts || max <= used) return 0;
+        return Math.min(amps, Math.min(max - used, (long) room / volts));
+    }
+
+    static int signal(int pollution, int mode) {
+        int scale = mode == 3 ? 1000000 : mode == 2 ? 100000 : mode == 1 ? 10000 : 1000;
+        return pollution <= 0 ? 0 : (int) Math.min(15, (pollution + (long) scale - 1) / scale);
+    }
+
+    static int boost(int requested, double charge, double cost) {
+        return requested >= 1 && requested <= 3 && charge >= cost ? requested : 0;
+    }
+
+    static byte shown(boolean running, int level) {
+        return (byte) (running && level > 0 && level <= 3 ? level | 8 : 0);
+    }
+
+    static int sampleTicks(int level) {
+        return (20 + level) / (1 + level);
+    }
+
+    /** Pollution one use of a filter takes out. GT++'s reconditioner needs a rotor as well and does about half at LV with a steel one. */
+    static int filterUse(int tier) {
+        return 1500 * tier * tier;
+    }
+
+    static int wash(int pollution, int tier, int level) {
+        return Math.max(0, Math.min(pollution, filterUse(tier) * (1 + level)));
+    }
+
+    /** 0.4 EU each: a full wash stays under one amp. */
+    static long washCost(int removed) {
+        return (removed * 2L + 4) / 5;
+    }
+}

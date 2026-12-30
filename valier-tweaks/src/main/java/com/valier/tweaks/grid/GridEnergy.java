@@ -35,6 +35,11 @@ public final class GridEnergy {
      * GregTech cable only when it is connected on the side facing it: Valier runs GT6-style cables ({@code gt6Cable}),
      * which connect only where a player connects them, and an unconnected one carries nothing to or from it.
      */
+    public static long pushRated(TileEntity te, ForgeDirection towards, long budget, long volts, long amps) {
+        if (volts <= 0 || amps <= 0 || budget < volts || !GT || te == null || te.isInvalid() || !Gt.is(te)) return 0;
+        return Gt.rated(te, towards.getOpposite(), budget, volts, amps);
+    }
+
     public static boolean connects(TileEntity te, ForgeDirection towards) {
         if (te == null || te.isInvalid() || te instanceof TileGrid) return false;
         if (GT && Gt.is(te)) return Gt.joined(te, towards.getOpposite());
@@ -185,6 +190,21 @@ public final class GridEnergy {
         }
 
         /** Whether a GregTech neighbour is joined to us on its side: a cable only when connected there; machines always. */
+        static long rated(TileEntity te, ForgeDirection side, long budget, long v, long amps) {
+            if (!joined(te, side)) return 0;
+            gregtech.api.metatileentity.implementations.MTECable wire = cable(te);
+            if (wire != null) {
+                if (wire.mVoltage < v) return 0;
+            } else if (te instanceof gregtech.api.interfaces.tileentity.IBasicEnergyContainer) {
+                if (((gregtech.api.interfaces.tileentity.IBasicEnergyContainer) te).getInputVoltage() < v) return 0;
+            } else if (te instanceof com.valier.tweaks.machine.TileMachineIO) {
+                com.valier.tweaks.machine.TileSoloMachine m = valier(te, side);
+                if (m == null || m.volts() < v) return 0;
+            }
+            long offer = Math.min(budget / v, amps) * v;
+            return Math.min(offer, push(te, side, offer, v, amps, v));
+        }
+
         static boolean joined(TileEntity te, ForgeDirection side) {
             gregtech.api.metatileentity.implementations.MTECable c = cable(te);
             return c == null || c.isConnectedAtSide(side);

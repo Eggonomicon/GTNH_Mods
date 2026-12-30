@@ -27,6 +27,10 @@ final class GrandCrafting {
     /** {age, X, T} of a controller. */
     private static Object[] of(GrandKind k) {
         switch (k) {
+            case TEMPEST:
+                return new Object[] { 3, ItemList.SteamTurbine, ItemList.Electric_Motor_HV };
+            case STARFIRE:
+                return new Object[] { 3, ItemList.GasTurbine, ItemList.Electric_Motor_HV };
             case INFERNAL:
                 return new Object[] { 2, ItemList.Machine_Multi_BlastFurnace, ItemList.Electric_Pump_MV };
             case RETORT:

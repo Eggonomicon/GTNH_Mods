@@ -22,7 +22,8 @@ public class TileMachinePart extends TileMachineIO implements gregtech.api.inter
 
     @Override
     public boolean inputEnergyFrom(ForgeDirection side) {
-        return powered() != null;
+        TileSoloMachine source = powered();
+        return source != null && source.inputEnergyFrom(side);
     }
 
     @Override

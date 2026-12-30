@@ -11,7 +11,7 @@ navigation:
 
 # Magical Fuel
 
-Magic overclocks every Valier machine without costing any more fuel, steam or EU. The better the magic, the more ordinary fuel it saves too.
+Magic speeds up Valier machines. [Power and clean air](power.md) machines handle more fuel, EU or pollution per second when boosted. Generator yield per unit of fuel stays the same. The better the magic, the more ordinary fuel it saves too.
 
 Blaze powder is the easiest to begin with. Ember, Thaumcraft shards, the Ethereal Essence of wisps and essentia are all better. NEI shows what each one is worth on its tooltip.
 

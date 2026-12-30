@@ -64,7 +64,15 @@ public enum SoloKind implements MachineKind {
     SIPHON("siphon", "Siphon", 0x60CEF0, 1, true),
     ROCK_BREAKER("rock_breaker", "Rock Breaker", 0xF89638, 2, false),
     SIFTER("sifter", "Sifter", 0xD69BFF, 0, false),
-    ORE_WASHER("ore_washer", "Ore Washer", 0x5BEBBD, 0, true, "Ore washing", "Simple washing");
+    ORE_WASHER("ore_washer", "Ore Washer", 0x5BEBBD, 0, true, "Ore washing", "Simple washing"),
+    STEAM_TURBINE("steam_turbine", "Steam Turbine", 0x85EAF4, 1, true),
+    COMBUSTION("combustion_generator", "Combustion Generator", 0xFFA344, 1, true),
+    GAS_TURBINE("gas_turbine", "Gas Turbine", 0x88FFD1, 1, true),
+    SEMIFLUID("semifluid_generator", "Semifluid Generator", 0xF3976A, 1, true),
+    TRANSFORMER("transformer", "Transformer", 0xD094FF, 1, false, "Step down", "Step up"),
+    ACCUMULATOR("battery_buffer", "Battery Buffer", 0x69CAFF, 0, false, "Auto", "Store", "Supply"),
+    POLLUTION_DETECTOR("pollution_detector", "Pollution Detector", 0x92E397, 1, false, "15k", "150k", "1.5M", "15M"),
+    SCRUBBER("pollution_scrubber", "Pollution Scrubber", 0xB9F985, 1, false);
 
     public static final SoloKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -153,6 +161,22 @@ public enum SoloKind implements MachineKind {
                 return "Copies the element on a data orb out of UU-Matter.";
             case CHARGER:
                 return "Charges batteries, tools and armour, and wands from magic.";
+            case STEAM_TURBINE:
+                return "Steam to EU. Needs a way out for its water.";
+            case COMBUSTION:
+                return "Diesel fuels to EU, out of its front.";
+            case GAS_TURBINE:
+                return "Gas fuels to EU, out of its front.";
+            case SEMIFLUID:
+                return "Semifluid fuels to EU, out of its front.";
+            case TRANSFORMER:
+                return "One tier up or down. The core sets the high side.";
+            case ACCUMULATOR:
+                return "Stores EU, more with cells: Auto, Store or Supply.";
+            case POLLUTION_DETECTOR:
+                return "Reads pollution. A comparator shows how much.";
+            case SCRUBBER:
+                return "Filters take pollution out of this chunk.";
             case SIPHON:
                 return "Pumps source blocks below. Mining pipes in it reach deeper.";
             case ROCK_BREAKER:
@@ -174,7 +198,7 @@ public enum SoloKind implements MachineKind {
 
     /** It does its work a few at a time, more with each core; the rest work in their own way. */
     public boolean batches() {
-        return this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
+        return !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
     }
 
     /** Null when there is none of that number. */

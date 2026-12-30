@@ -84,10 +84,40 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
     }
 
     /** Where a part is after t ticks at work. */
-    private static void place(SoloKind k, int p, double t) {
+    static boolean visible(int p, boolean on, boolean magic, int level) {
+        if (p == SoloMesh.BOOST) return on && magic && level > 0;
+        return p != SoloMesh.HOT || on;
+    }
+
+    private static void place(SoloKind k, int p, double t, int signal) {
         int s = p == SoloMesh.MOVER2 ? -1 : 1;
         double wave = Math.sin(t * .12);
         switch (k) {
+            case STEAM_TURBINE:
+                if (p == SoloMesh.MOVER) spin(8, 8.8, 0, t * 13, 0, 0, 1);
+                break;
+            case COMBUSTION:
+                if (p != SoloMesh.HOT) move(0, s * .93 * Math.sin(t * .68), 0);
+                break;
+            case GAS_TURBINE:
+                if (p != SoloMesh.HOT) spin(8, 0, 7.4, s * t * 9, 0, 1, 0);
+                break;
+            case SEMIFLUID:
+                if (p == SoloMesh.MOVER) spin(8, 8.22, 0, t * 7, 0, 0, 1);
+                break;
+            case TRANSFORMER:
+                if (p == SoloMesh.MOVER) move(0, wave * 1.1, 0);
+                break;
+            case ACCUMULATOR:
+                if (p != SoloMesh.HOT) move(0, wave * s * 1.45, 0);
+                break;
+            case POLLUTION_DETECTOR:
+                if (p == SoloMesh.MOVER) spin(8, 8.8, 0, 75 - 10 * signal, 0, 0, 1);
+                break;
+            case SCRUBBER:
+                if (p == SoloMesh.MOVER) move(0, 2.76 * wave, 0);
+                if (p == SoloMesh.MOVER2) spin(8, 8.8, 0, 5 * t, 0, 0, 1);
+                break;
             case SIPHON:
                 if (p == SoloMesh.MOVER) move(0, wave * 1.45, 0);
                 if (p == SoloMesh.MOVER2) move(0, wave * .94, 0);
@@ -280,14 +310,14 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
         int light = w.getLightBrightnessForSkyBlocks(te.xCoord, te.yCoord, te.zCoord, 8);
         for (int g = 0; g < 2; g++) {
             boolean any = false;
-            for (int p = 1; p < SoloMesh.PARTS; p++) any |= l[p][g] != 0 && (p != SoloMesh.HOT || on);
+            for (int p = 1; p < SoloMesh.PARTS; p++) any |= l[p][g] != 0 && visible(p, on, magic, level);
             if (!any) continue;
             int bright = g == 0 ? light : 0xF000F0;
             OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, bright & 0xFFFF, bright >> 16);
             for (int p = 1; p < SoloMesh.PARTS; p++) {
-                if (l[p][g] == 0 || p == SoloMesh.HOT && !on) continue;
+                if (l[p][g] == 0 || !visible(p, on, magic, level)) continue;
                 GL11.glPushMatrix();
-                if (on) place(k, p, t);
+                if (on && p != SoloMesh.BOOST) place(k, p, t, b.shownSignal);
                 GL11.glCallList(l[p][g]);
                 GL11.glPopMatrix();
             }
@@ -333,6 +363,21 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
         if ((b.shownLevel & 8) != 0) what = "witchMagic";
         else if (!(b.kind() instanceof SoloKind)) return; // the large ones' models move by themselves
         else switch ((SoloKind) b.kind()) {
+            case STEAM_TURBINE:
+                what = "cloud";
+                break;
+            case COMBUSTION:
+            case SEMIFLUID:
+                what = "flame";
+                break;
+            case GAS_TURBINE:
+            case TRANSFORMER:
+            case ACCUMULATOR:
+                what = "enchantmenttable";
+                break;
+            case SCRUBBER:
+                what = "happyVillager";
+                break;
             case FURNACE:
             case HEATER:
             case ALLOY:
@@ -380,7 +425,7 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
                 items[n] = GLAllocation.generateDisplayLists(1);
                 GL11.glNewList(items[n], GL11.GL_COMPILE);
                 Tessellator.instance.startDrawingQuads();
-                for (int p = 0; p < SoloMesh.PARTS; p++) for (int g = 0; g < 2; g++) SoloMesh.of(k)
+                for (int p = 0; p < (com.valier.tweaks.machine.PowerRules.managed(k) ? SoloMesh.HOT : SoloMesh.BOOST); p++) for (int g = 0; g < 2; g++) SoloMesh.of(k)
                     .draw(p, 3, -.5, -.5, -.5, g, 0);
                 Tessellator.instance.draw();
                 GL11.glEndList();

@@ -43,6 +43,9 @@ abstract class GrandWork extends SoloWork {
 
     private static SoloWork make(GrandKind k) {
         switch (k) {
+            case TEMPEST:
+            case STARFIRE:
+                return new PowerWork(k);
             case INFERNAL:
             case RETORT:
             case ALLOY_CRUCIBLE:

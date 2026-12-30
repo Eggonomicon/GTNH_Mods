@@ -73,6 +73,7 @@ public class GrandSelfTest {
             .unregister(this);
         step("crafting", this::crafting);
         step("expansion", this::expansion);
+        step("power turbines", this::powerTurbines);
         step("thermal gates", this::thermalGates);
         step("kilns", this::kilns);
         step("shapes", this::shapes);
@@ -217,6 +218,27 @@ public class GrandSelfTest {
                 ok &= b.length == l;
             }
             check(ok, k.title + " facing " + f + " keeps the old core and steps through both additions");
+            clear();
+        }
+    }
+
+    private void powerTurbines() {
+        for (GrandKind k : new GrandKind[] { GrandKind.TEMPEST, GrandKind.STARFIRE }) {
+            TileGrandMachine b = machine(k, 2);
+            b.eu = 0;
+            b.work();
+            boolean ok = b.status == TileSoloMachine.BETTER_CORE;
+            SoloSelfTest.tier(b, 3);
+            b.eu = 0;
+            PowerWork w = (PowerWork) GrandWork.of(k);
+            net.minecraftforge.fluids.Fluid fuel = w.sample();
+            ok &= fuel != null && !b.inputEnergyFrom(net.minecraftforge.common.util.ForgeDirection.UP);
+            if (fuel != null) {
+                b.pour(new FluidStack(fuel, 1000), true);
+                b.work();
+                ok &= b.status == TileSoloMachine.ROTOR && b.fluidIn[0] != null && b.fluidIn[0].amount == 1000 && b.eu == 0;
+            }
+            check(ok, k.title + " checks the core and rotor before fuel payment");
             clear();
         }
     }

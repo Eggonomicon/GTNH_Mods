@@ -60,6 +60,18 @@ public final class LiquidFuels {
         }
     }
 
+    static final class FuelCell {
+        static FluidStack fluid(gregtech.api.util.GTRecipe r) {
+            FluidStack f = r.mFluidInputs != null && r.mFluidInputs.length > 0 ? r.mFluidInputs[0] : null;
+            ItemStack cell = f == null && r.mInputs != null && r.mInputs.length > 0 ? r.mInputs[0] : null;
+            if (cell != null) {
+                f = gregtech.api.util.GTUtility.getFluidForFilledItem(cell, true);
+                if (f == null) f = FluidContainerRegistry.getFluidForFilledItem(cell);
+            }
+            return f;
+        }
+    }
+
     private static final class Gt {
 
         static void read(Map<String, Integer> into) {
@@ -70,12 +82,7 @@ public final class LiquidFuels {
 
         static void read(gregtech.api.recipe.RecipeMap<?> map, Map<String, Integer> into) {
             for (gregtech.api.util.GTRecipe r : map.getAllRecipes()) {
-                FluidStack f = r.mFluidInputs != null && r.mFluidInputs.length > 0 ? r.mFluidInputs[0] : null;
-                ItemStack cell = f == null && r.mInputs != null && r.mInputs.length > 0 ? r.mInputs[0] : null;
-                if (cell != null) {
-                    f = gregtech.api.util.GTUtility.getFluidForFilledItem(cell, true);
-                    if (f == null) f = FluidContainerRegistry.getFluidForFilledItem(cell);
-                }
+                FluidStack f = FuelCell.fluid(r);
                 if (f == null || f.getFluid() == null || r.mSpecialValue <= 0) continue;
                 if (f.getFluid() == FluidRegistry.WATER || f.getFluid() == TileArcaneBoiler.steam()) continue;
                 into.merge(f.getFluid()

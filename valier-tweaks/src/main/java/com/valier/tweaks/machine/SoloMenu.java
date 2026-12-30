@@ -46,6 +46,12 @@ public class SoloMenu extends RecipeMenu {
     void power(NBTTagCompound t) {
         t.setLong("Volts", m.volts());
         t.setInteger("Amps", m.amps());
+        if (PowerRules.managed(kind)) {
+            t.setBoolean("PowerFlow", true);
+            t.setLong("SentEU", m.ledger == null ? 0 : m.ledger.sent);
+            t.setLong("OutV", PowerRules.voltage(kind, m.mode, m.volts(), false));
+            t.setLong("InV", PowerRules.voltage(kind, m.mode, m.volts(), true));
+        }
         t.setDouble("EU", m.eu);
         t.setDouble("Cap", m.euCap());
         t.setInteger("Tier", m.tier());

@@ -64,6 +64,15 @@ abstract class SoloWork {
                 return new SoloAid.Regulator();
             case CHARGER:
                 return new SoloAid.Charger();
+            case STEAM_TURBINE:
+            case COMBUSTION:
+            case GAS_TURBINE:
+            case SEMIFLUID:
+            case TRANSFORMER:
+            case ACCUMULATOR:
+            case POLLUTION_DETECTOR:
+            case SCRUBBER:
+                return new PowerWork(k);
             case SIPHON:
                 return new SourceSiphon();
             case ROCK_BREAKER:

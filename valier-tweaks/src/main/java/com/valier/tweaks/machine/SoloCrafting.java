@@ -50,6 +50,22 @@ final class SoloCrafting {
         Object motor = ItemList.Electric_Motor_LV, piston = ItemList.Electric_Piston_LV, pump = ItemList.Electric_Pump_LV, conveyor = ItemList.Conveyor_Module_LV,
             arm = ItemList.Robot_Arm_LV, emitter = ItemList.Emitter_LV, glass = "blockGlass", coil = "wireGt04Copper";
         switch (k) {
+            case STEAM_TURBINE:
+                return new Object[] { ItemList.Electric_Motor_LV, ItemList.Generator_Steam_Turbine_LV };
+            case COMBUSTION:
+                return new Object[] { ItemList.Electric_Piston_LV, ItemList.Generator_Diesel_LV };
+            case GAS_TURBINE:
+                return new Object[] { ItemList.Electric_Motor_LV, ItemList.Generator_Gas_Turbine_LV };
+            case SEMIFLUID:
+                return new Object[] { ItemList.Electric_Pump_LV, gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Generator_SemiFluid_LV };
+            case TRANSFORMER:
+                return new Object[] { ItemList.Emitter_LV, ItemList.Transformer_LV_ULV };
+            case ACCUMULATOR:
+                return new Object[] { ItemList.Conveyor_Module_LV, ItemList.Battery_Buffer_2by2_LV };
+            case POLLUTION_DETECTOR:
+                return new Object[] { ItemList.Sensor_LV, gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Pollution_Detector };
+            case SCRUBBER:
+                return new Object[] { ItemList.Electric_Pump_LV, gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Pollution_Cleaner_LV };
             case SIPHON:
                 return new Object[] { pump, "rotorBronze" };
             case ROCK_BREAKER:
@@ -171,6 +187,10 @@ final class SoloCrafting {
 
     /** An item as recipes want it, or null when it isn't there. */
     private static Object real(Object o) {
+        if (o instanceof gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList) {
+            gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList item = (gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList) o;
+            return item.hasBeenSet() ? item.get(1) : null;
+        }
         if (o instanceof ItemList) return ((ItemList) o).hasBeenSet() ? ((ItemList) o).get(1) : null;
         if (o instanceof String) return OreDictionary.getOres((String) o)
             .isEmpty() ? null : o;
