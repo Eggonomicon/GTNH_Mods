@@ -31,7 +31,9 @@ public enum GrandKind implements MachineKind {
     EXCHANGER("thaumic_heat_exchanger", "Thaumic Heat Exchanger", 0xFF8040, 0, true, 0, 1, 1, "Steam", "Superheated"),
     DATA_BANK("crystal_data_bank", "Crystal Data Bank", 0xB060FF, 0, false, 0, 1, 1, "Store", "Forget"),
     PURIFIER("magical_purification_array", "Magical Purification Array", 0x60C0FF, 0, true, 0, .5, .8, "Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6", "Grade 7", "Grade 8"),
-    BEAM("celestial_beam_line", "Celestial Beam Line", 0xE0A0FF, 2, false, 4, .5, .8);
+    BEAM("celestial_beam_line", "Celestial Beam Line", 0xE0A0FF, 2, false, 4, .5, .8),
+    COKERY("ember_cokery", "Ember Cokery", 0xF79840, 1, true, 1, .9, 0),
+    BLOOM("firebrick_bloomery", "Firebrick Bloomery", 0xFF5B3D, 2, false, 1, .9, 0);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -56,7 +58,7 @@ public enum GrandKind implements MachineKind {
         this.time = time;
         this.power = power;
         this.modes = modes;
-        shape = new GrandShape(GrandLayouts.of(id), id);
+        shape = new GrandShape(GrandKilns.layout(id), id);
     }
 
     /** Null when there is none of that number. */
@@ -100,9 +102,17 @@ public enum GrandKind implements MachineKind {
         return modes;
     }
 
+    public boolean kiln() {
+        return this == COKERY || this == BLOOM;
+    }
+
     /** What it does, for its tooltip and the guide. */
     public String tip() {
         switch (this) {
+            case COKERY:
+                return "Bakes coal and wood. Keep a creosote outlet free.";
+            case BLOOM:
+                return "Makes steel with the bricked blast furnace recipes. Keep its centre shaft clear.";
             case SIFTER:
                 return "GregTech's sifter recipes, by the stack.";
             case DISSECTOR:

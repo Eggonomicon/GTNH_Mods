@@ -60,6 +60,8 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     void check() {
         find();
+        // Removing an obstruction in the centre need not notify the controller.
+        if (kind().kiln() && length == 0 && checkIn == 0 && !kind().shape.clearFlue(worldObj, xCoord, yCoord, zCoord, facing)) checkIn = 40;
     }
 
     @Override
@@ -67,6 +69,27 @@ public class TileGrandMachine extends TileSoloMachine {
         GrandKind k = kind();
         int base = Math.max(1, k.each * (1 + tier()));
         return base + base / 4 * k.shape.sections(length);
+    }
+
+    @Override
+    void plan(Job j, int eut, int amps, int duration) {
+        if (kind().kiln()) GrandKilns.plan(j, duration);
+        else super.plan(j, eut, amps, duration);
+    }
+
+    @Override
+    int atOnce(int eut, int amps, int p) {
+        return kind().kiln() ? p : super.atOnce(eut, amps, p);
+    }
+
+    @Override
+    public long injectEnergyUnits(net.minecraftforge.common.util.ForgeDirection side, long volts, long amps) {
+        return kind().kiln() ? 0 : super.injectEnergyUnits(side, volts, amps);
+    }
+
+    @Override
+    public boolean inputEnergyFrom(net.minecraftforge.common.util.ForgeDirection side) {
+        return !kind().kiln() && super.inputEnergyFrom(side);
     }
 
     @Override
@@ -86,6 +109,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     double euCap() {
+        if (kind().kiln()) return 0;
         return volts() * (double) STORE * AMPS / 2;
     }
 
@@ -154,7 +178,24 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     void work() {
-        super.work();
+        if (kind().kiln()) {
+            // No free electric fallback on a fuel-fired machine. Preserve the requested setting across ticks.
+            if (clock % 20 == 0 && !kind().shape.clearFlue(worldObj, xCoord, yCoord, zCoord, facing)) {
+                check();
+                if (length == 0) { // else its middle is only in a chunk that isn't loaded
+                    level = 0;
+                    status = UNFINISHED;
+                    return;
+                }
+            }
+            int requested = overclock;
+            overclock = GrandKilns.boost(requested, charge, drain(requested));
+            try {
+                super.work();
+            } finally {
+                overclock = requested;
+            }
+        } else super.work();
         if (alarms.isEmpty() || clock % 10 != 0 || stuck() == alarm) return;
         alarm = !alarm;
         for (int[] p : alarms) worldObj.notifyBlocksOfNeighborChange(p[0], p[1], p[2], ModBlocks.grandHatch);

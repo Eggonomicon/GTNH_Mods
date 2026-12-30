@@ -24,11 +24,11 @@ import cpw.mods.fml.relauncher.SideOnly;
  */
 public class BlockGrandPart extends BlockMachinePart {
 
-    public static final String[] PARTS = { "grand_casing", "grand_frame", "grand_sight_frame", "grand_spindle", "grand_service_casing" };
+    public static final String[] PARTS = { "grand_casing", "grand_frame", "grand_sight_frame", "grand_spindle", "grand_service_casing", "coke_lining", "firebrick_lining", "kiln_tap" };
     public static final String[] HATCHES = { "hatch_item_input", "hatch_item_output", "hatch_fluid_input", "hatch_fluid_output", "hatch_essentia", "hatch_energy",
         "hatch_maintenance" };
     /** Their models' names. */
-    public static final String[] PART_ART = { "arcane_casing", "reinforced_brass_frame", "arcane_sight_frame", "spindle_housing", "service_casing" };
+    public static final String[] PART_ART = { "arcane_casing", "reinforced_brass_frame", "arcane_sight_frame", "spindle_housing", "service_casing", "coke_lining", "firebrick_lining", "kiln_tap" };
     public static final int ITEM_IN = 0, ITEM_OUT = 1, FLUID_IN = 2, FLUID_OUT = 3, ESSENTIA = 4, ENERGY = 5, MAINTENANCE = 6;
 
     /** Their look ({@code client/RenderGrandMachine}); set there. */

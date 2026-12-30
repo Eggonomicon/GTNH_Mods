@@ -11,6 +11,10 @@ final class GrandRecipes {
 
     static RecipeMap<?> map(GrandKind k, int mode) {
         switch (k) {
+            case COKERY:
+                return RecipeMaps.cokeOvenRecipes;
+            case BLOOM:
+                return RecipeMaps.primitiveBlastRecipes;
             case SIFTER:
                 return RecipeMaps.sifterRecipes;
             case DISSECTOR:

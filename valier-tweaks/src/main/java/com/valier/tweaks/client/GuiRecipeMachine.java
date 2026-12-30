@@ -78,6 +78,10 @@ abstract class GuiRecipeMachine extends GuiMachine {
     abstract String using();
 
     /** What magic saves: "steam" or "EU". */
+    String magicBenefit() {
+        return "Saves " + i("Saving") + "% of the " + fuel() + " when overclocked";
+    }
+
     abstract String fuel();
 
     @Override
@@ -189,7 +193,7 @@ abstract class GuiRecipeMachine extends GuiMachine {
         if (gy < GAUGE_Y || gy >= GAUGE_Y + GAUGE_H) return null;
         if (gx >= 8 && gx < 22) return powerTip();
         if (gx >= 27 && gx < 41) return lines(w + "Magical charge", String.format("%,d of %,d", i("Charge"), i("ChargeCap")),
-            p + "Saves " + i("Saving") + "% of the " + fuel() + " when overclocked", g + "Ember, shards, wisp essence, blaze powder,", g + "essentia tubes, or an ember receptor on it.");
+            p + magicBenefit(), g + "Ember, shards, wisp essence, blaze powder,", g + "essentia tubes, or an ember receptor on it.");
         for (Gauge t : tanks) if (gx >= t.x && gx < t.x + t.w + 1 && gy >= t.y && gy < t.y + t.h + 1) {
             FluidStack f = fluid(t.key);
             return lines(w + (f == null ? t.key.startsWith("In") ? "Fluid in" : "Fluid out" : f.getLocalizedName()), mb(f == null ? 0 : f.amount, i("FluidCap")));

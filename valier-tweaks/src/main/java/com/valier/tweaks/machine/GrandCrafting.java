@@ -106,7 +106,18 @@ final class GrandCrafting {
         ValierRecipes.assembler(part(GrandShape.FRAME, 4), 50, 16, brick, ValierRecipes.ore("stickSteel", 3), ValierRecipes.ore(brass, 3));
         ValierRecipes.assembler(part(GrandShape.SIGHT, 4), 50, 16, tank, ValierRecipes.ore("stickBrass", 3), new ItemStack(Blocks.glass, 3));
         ValierRecipes.assembler(part(GrandShape.SPINDLE, 2), 50, 16, core, ValierRecipes.ore(steel, 3), ValierRecipes.ore("gearGtSmallSteel", 2));
+        SoloCrafting.craft(part(GrandShape.COKE, 1), "CB", 'C', ItemList.CokeOvenCasing, 'B', "plateBronze");
+        SoloCrafting.craft(part(GrandShape.FIRE, 1), "CB", 'C', ItemList.Casing_Firebricks, 'B', "plateBronze");
+        SoloCrafting.craft(part(GrandShape.TAP, 2), "BPB", "CBC", 'C', new ItemStack(Blocks.brick_block),
+            'P', "pipeSmallBronze", 'B', "plateBronze");
         for (GrandKind k : GrandKind.ALL) {
+            if (k.kiln()) {
+                boolean coke = k == GrandKind.COKERY;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "BRB", "CXC", "BGB", 'B', "plateBronze",
+                    'R', "dustRedstone", 'G', "dustGlowstone", 'C', coke ? ItemList.CokeOvenCasing : ItemList.Casing_Firebricks,
+                    'X', coke ? ItemList.CokeOvenController : ItemList.Machine_Bricked_BlastFurnace);
+                continue;
+            }
             Object[] o = of(k);
             int t = (Integer) o[0];
             SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THT", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'H', SoloCrafting.HULL[t], 'B',

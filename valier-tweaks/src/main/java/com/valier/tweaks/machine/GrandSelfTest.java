@@ -35,7 +35,7 @@ import gregtech.api.util.GTRecipe;
 import gregtech.common.WirelessDataStore;
 
 /**
- * {@code valiertweaks selftest grandmachines} (2.22.0): the 24 large machines in an empty corner of the test world: crafting,
+ * {@code valiertweaks selftest grandmachines} (2.22.0): the large machines in an empty corner of the test world: crafting,
  * every one built, broken and mended facing each way, hatches, GregTech's recipes run whole on each, and the work of those
  * that have their own.
  */
@@ -73,6 +73,7 @@ public class GrandSelfTest {
             .unregister(this);
         step("crafting", this::crafting);
         step("expansion", this::expansion);
+        step("kilns", this::kilns);
         step("shapes", this::shapes);
         step("hatches", this::hatches);
         step("recipes", this::recipes);
@@ -210,6 +211,30 @@ public class GrandSelfTest {
         }
     }
 
+    private void kilns() {
+        for (GrandKind k : new GrandKind[] { GrandKind.COKERY, GrandKind.BLOOM }) {
+            TileGrandMachine b = machine(k, 2);
+            SoloSelfTest.tier(b, 1);
+            boolean ok = b.length == 3 && b.parallel() == 2 && b.euCap() == 0 && !b.inputEnergyFrom(net.minecraftforge.common.util.ForgeDirection.UP);
+            int[] at = Shape.offset(2, 0, k == GrandKind.COKERY ? 2 : 4, 1);
+            world.setBlock(x0 + at[0], y + at[1], z0 + at[2], net.minecraft.init.Blocks.brick_block);
+            b.check();
+            ok &= b.length == 0;
+            world.setBlockToAir(x0 + at[0], y + at[1], z0 + at[2]);
+            b.check();
+            ok &= b.length == 3;
+            TileRecipeMachine.Job j = new TileRecipeMachine.Job();
+            b.plan(j, 0, 1, 200);
+            ok &= j.total == 180 && j.power == 0 && j.eut == 0;
+            for (int lvl = 1; lvl <= 3; lvl++) {
+                double cost = b.drain(lvl);
+                ok &= GrandKilns.boost(lvl, cost - 1, cost) == 0 && GrandKilns.boost(lvl, cost, cost) == lvl;
+            }
+            check(ok, k.title + " has a clear shaft, no EU input and paid speed settings");
+            clear();
+        }
+    }
+
     private void shapes() {
         String bad = "";
         int blocks = 0;
@@ -239,7 +264,7 @@ public class GrandSelfTest {
                     world.setBlock(p[0], p[1], p[2], ModBlocks.grandPart, m, 3);
                     b.check();
                     if (!gone || b.length == 0) bad += k + ": without its " + BlockGrandPart.PARTS[m] + (gone ? " doesn't form again; " : " is still whole; ");
-                    if (m != GrandShape.SERVICE && f == 2) { // no hatch there
+                    if (!GrandShape.port(m) && f == 2) { // no hatch there
                         world.setBlock(p[0], p[1], p[2], ModBlocks.grandHatch, 0, 3);
                         b.check();
                         if (b.length > 0) bad += k + ": a hatch passes for its " + BlockGrandPart.PARTS[m] + "; ";
@@ -261,14 +286,14 @@ public class GrandSelfTest {
             TileGrandMachine b = machine(k, 2);
             List<int[]> at = new ArrayList<>();
             b.each((x, yy, z) -> {
-                if ((world.getBlockMetadata(x, yy, z) & 7) == GrandShape.SERVICE) at.add(new int[] { x, yy, z });
+                if (GrandShape.port(world.getBlockMetadata(x, yy, z) & 7)) at.add(new int[] { x, yy, z });
             });
             if (at.size() != 2) bad += k + " has " + at.size() + " places for hatches; ";
             for (int h = 0; h < BlockGrandPart.HATCHES.length; h++) for (int[] p : at) {
                 world.setBlock(p[0], p[1], p[2], ModBlocks.grandHatch, h, 3);
                 b.check();
                 if (b.length == 0) bad += k + " with a " + BlockGrandPart.HATCHES[h] + "; ";
-                world.setBlock(p[0], p[1], p[2], ModBlocks.grandPart, GrandShape.SERVICE, 3);
+                world.setBlock(p[0], p[1], p[2], ModBlocks.grandPart, k.kiln() ? GrandShape.TAP : GrandShape.SERVICE, 3);
             }
             clear();
         }
@@ -277,7 +302,7 @@ public class GrandSelfTest {
         TileGrandMachine b = machine(GrandKind.CRYO, 2);
         List<int[]> at = new ArrayList<>();
         b.each((x, yy, z) -> {
-            if ((world.getBlockMetadata(x, yy, z) & 7) == GrandShape.SERVICE) at.add(new int[] { x, yy, z });
+            if (GrandShape.port(world.getBlockMetadata(x, yy, z) & 7)) at.add(new int[] { x, yy, z });
         });
         int[] p = at.get(0), q = at.get(1);
         ItemStack hot = null;
@@ -406,7 +431,7 @@ public class GrandSelfTest {
             RecipeMap<?> map = GrandRecipes.map(k, mode);
             if (map == null) continue;
             TileGrandMachine b = machine(k, 2);
-            run(b, k.title + (k.modes().length > 0 ? " (" + k.modes()[mode] + ")" : ""), map, mode, false);
+            run(b, k.title + (k.modes().length > 0 ? " (" + k.modes()[mode] + ")" : ""), map, mode, k.kiln());
             if (mode == 0) { // how many at once
                 String s = "";
                 for (int t = 1; t <= 12; t += 1) {

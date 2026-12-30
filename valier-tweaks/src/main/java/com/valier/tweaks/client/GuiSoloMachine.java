@@ -33,13 +33,17 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         if (large()) tanks(TileGrandMachine.TANKS_IN, TileGrandMachine.TANKS_OUT);
     }
 
+    private boolean kiln() {
+        return large() && ((GrandKind) ((SoloMenu) c).kind).kiln();
+    }
+
     private boolean large() {
         return ((SoloMenu) c).kind instanceof GrandKind;
     }
 
     @Override
     String also(int kind) {
-        return large() && kind == GrandShape.SERVICE ? " (or any hatch)" : "";
+        return large() && GrandShape.port(kind) ? " (or any hatch)" : "";
     }
 
     private static boolean uses(MachineKind k) {
@@ -108,6 +112,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     double power() {
+        if (kiln()) return i("Status") == TileSoloMachine.RUNNING ? 1 : 0;
         double cap = c.s.getDouble("Cap");
         return cap <= 0 ? 0 : c.s.getDouble("EU") / cap;
     }
@@ -125,6 +130,8 @@ public class GuiSoloMachine extends GuiRecipeMachine {
     @Override
     List<String> powerTip() {
         String g = EnumChatFormatting.GRAY.toString();
+        if (kiln()) return lines(EnumChatFormatting.WHITE + "Firing", "Lit during a recipe. No EU required.",
+            g + "The shaft must be empty. Hatches can replace either tap.");
         return lines(EnumChatFormatting.WHITE + "Power", String.format("%,.0f of %,.0f EU", c.s.getDouble("EU"), c.s.getDouble("Cap")),
             String.format("Takes up to %,d V (%s), and lower.", ItemVoltageCore.volts(tier()), tierName()), "Works with up to " + i("Amps") + " A.", g + "Too high a voltage is refused: it can't explode.",
             EnumChatFormatting.LIGHT_PURPLE + "Without EU it runs on magic: " + (int) TileSoloMachine.EU_PER_CHARGE + " EU a charge.");
@@ -142,8 +149,14 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     String using() {
+        if (kiln()) return String.format("Firing, %.1f s", i("Ticks") / 20.0);
         if (c.s.getBoolean("OnMagic")) return String.format("On magic alone, %.1f s", i("Ticks") / 20.0);
         return String.format("%,d EU/t, %.1f A, %.1f s", i("Used"), i("Used") / (double) ItemVoltageCore.volts(tier()), i("Ticks") / 20.0);
+    }
+
+    @Override
+    String magicBenefit() {
+        return kiln() ? "Boosts firing speed. Recipe fuel is still required." : super.magicBenefit();
     }
 
     @Override
@@ -155,6 +168,11 @@ public class GuiSoloMachine extends GuiRecipeMachine {
     List<String> levelTip(int k) {
         String w = EnumChatFormatting.WHITE.toString(), p = EnumChatFormatting.LIGHT_PURPLE.toString(), g = EnumChatFormatting.GRAY.toString();
         String head = w + LEVEL[k] + ": " + TileSoloMachine.MULT[k] + "x speed";
+        if (kiln()) {
+            if (k == 0) return lines(head, "Recipe ingredients supply the heat. No EU.");
+            return lines(head, "On magic: " + times(TileGrandMachine.DRAIN[k] * tier()) + " charge per tick.",
+                "Without enough charge, it runs at base speed.");
+        }
         if (k == 0) return lines(head, "On EU, or on magic without any.");
         String magic = p + "On magic: " + times((large() ? TileGrandMachine.DRAIN : TileSoloMachine.DRAIN)[k] * tier()) + " charge a tick,", saves = p + "no more EU a tick (up to 40% less), and",
             more = p + "byproducts " + times(TileSoloMachine.BONUS[k]) + "x as likely (up to 100%).";

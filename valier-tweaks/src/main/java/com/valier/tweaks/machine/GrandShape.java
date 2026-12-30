@@ -13,19 +13,21 @@ import com.valier.tweaks.ModBlocks;
  */
 public final class GrandShape extends Shape {
 
-    public static final int CASING = 0, FRAME = 1, SIGHT = 2, SPINDLE = 3, SERVICE = 4, KINDS = 5;
+    public static final int CASING = 0, FRAME = 1, SIGHT = 2, SPINDLE = 3, SERVICE = 4, COKE = 5, FIRE = 6, TAP = 7, KINDS = 8;
 
     /** {layer}{depth}{place}: the kind, -1 the controller, -2 nothing. */
     private final int[][][] at;
     private final int width, depth, left;
 
     private final boolean tower, basin;
+    private final int flue;
 
     GrandShape(String layout) {
         this(layout, "");
     }
 
     GrandShape(String layout, String id) {
+        flue = "ember_cokery".equals(id) ? 1 : "firebrick_bloomery".equals(id) ? 3 : 0;
         tower = "prismatic_fractionator".equals(id);
         basin = "arcane_neutralization_basin".equals(id);
         String[] layers = layout.split("\\|");
@@ -37,7 +39,7 @@ public final class GrandShape extends Shape {
             for (int z = 0; z < rows.length; z++) {
                 at[y][z] = new int[rows[z].length()];
                 for (int x = 0; x < rows[z].length(); x++) {
-                    int k = "BFGKH".indexOf(rows[z].charAt(x));
+                    int k = "BFGKHWRV".indexOf(rows[z].charAt(x));
                     at[y][z][x] = k >= 0 ? k : rows[z].charAt(x) == 'C' ? -1 : -2;
                     if (at[y][z][x] == -1) c = x;
                 }
@@ -114,6 +116,7 @@ public final class GrandShape extends Shape {
     // Validate the core once, then each extra independently. Ignore a partial outer section.
     @Override
     public int find(IBlockAccess w, int x, int y, int z, int facing) {
+        if (!clearFlue(w, x, y, z, facing)) return 0;
         if (max() == min()) return super.find(w, x, y, z, facing);
         if (missing(w, x, y, z, facing, min(), null) != 0) return 0;
         for (int l = min() + 1; l <= max(); l++) {
@@ -128,6 +131,21 @@ public final class GrandShape extends Shape {
                 }
         }
         return max();
+    }
+
+    public static boolean port(int kind) {
+        return kind == SERVICE || kind == TAP;
+    }
+
+    boolean clearFlue(IBlockAccess w, int x, int y, int z, int facing) {
+        if (flue == 0) return true;
+        net.minecraftforge.common.util.ForgeDirection dir = net.minecraftforge.common.util.ForgeDirection.getOrientation(facing);
+        for (int h = 1; h <= flue; h++) {
+            int a = x - dir.offsetX, b = z - dir.offsetZ;
+            if (w instanceof net.minecraft.world.World && !((net.minecraft.world.World) w).blockExists(a, y + h, b)) return false;
+            if (w.getBlock(a, y + h, b) != net.minecraft.init.Blocks.air) return false;
+        }
+        return true;
     }
 
     public int width() {
@@ -146,14 +164,14 @@ public final class GrandShape extends Shape {
 
     @Override
     public boolean fits(IBlockAccess w, int x, int y, int z, int kind) {
-        if ((tower || basin) && w instanceof net.minecraft.world.World && !((net.minecraft.world.World) w).blockExists(x, y, z)) return false;
+        if ((tower || basin || flue != 0) && w instanceof net.minecraft.world.World && !((net.minecraft.world.World) w).blockExists(x, y, z)) return false;
         Block b = w.getBlock(x, y, z);
-        return b == ModBlocks.grandPart ? (w.getBlockMetadata(x, y, z) & 7) == kind : kind == SERVICE && b == ModBlocks.grandHatch;
+        return b == ModBlocks.grandPart ? (w.getBlockMetadata(x, y, z) & 7) == kind : port(kind) && b == ModBlocks.grandHatch;
     }
 
     @Override
     public boolean fits(ItemStack s, int kind) {
         if (s == null) return false;
-        return s.getItem() == Item.getItemFromBlock(ModBlocks.grandPart) ? s.getItemDamage() == kind : kind == SERVICE && s.getItem() == Item.getItemFromBlock(ModBlocks.grandHatch);
+        return s.getItem() == Item.getItemFromBlock(ModBlocks.grandPart) ? s.getItemDamage() == kind : port(kind) && s.getItem() == Item.getItemFromBlock(ModBlocks.grandHatch);
     }
 }

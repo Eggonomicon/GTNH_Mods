@@ -14,7 +14,8 @@ import com.valier.tweaks.ValierTweaks;
 public class ItemBlockGrand extends ItemBlock {
 
     private static final String[] PART = { "The floor and walls of a large machine.", "Its brass frame: where things turn or stand.",
-        "Its windows.", "Its shafts, drums and coils.", "At a large machine's back. Any hatch may take its place." },
+        "Its windows.", "Its shafts, drums and coils.", "At a large machine's back. Any hatch may take its place.",
+        "Lined coke oven masonry.", "Firebrick for a Bloomery.", "A kiln port. Any hatch may take its place." },
         HATCH = { "Only items go in through it.", "Only items come out of it.", "Only fluids go in through it.", "Only fluids come out of it.",
             "Only essentia and other magic go in through it.", "Takes EU; each lets its machine use 16 more amps.",
             "Gives a redstone signal while something stops its machine." };
@@ -62,6 +63,11 @@ public class ItemBlockGrand extends ItemBlock {
         tip.add(g + "Controller, " + k.shape.width() + " wide, " + k.shape.baseHeight() + " high, " + k.shape.min() + " deep.");
         if (k.shape.max() > k.shape.min()) tip.add(g + (k == GrandKind.BASIN ? "Rear banks" : "Crown trays")
             + " (0-2): each adds 25% of base capacity. Hold 1-3 projectors.");
+        if (k.kiln()) {
+            tip.add(g + "No EU. Two batches at base, one more per core tier.");
+            tip.add(l + "Magic boosts speed to x2, x3 or x4. Keep the centre clear.");
+            return;
+        }
         if (k.batches()) tip.add(g + String.valueOf(2 * k.each) + " recipes at once at LV, " + k.each + " more each tier.");
         tip.add(g + "A Voltage Core raises it, up to UMV.");
         tip.add(g + "Takes EU, items and fluids through any block, or by tag.");
