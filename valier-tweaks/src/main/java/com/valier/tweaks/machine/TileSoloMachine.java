@@ -181,7 +181,7 @@ public class TileSoloMachine extends TileRecipeMachine
     /** An infusion may have more parts than it has slots: it takes those straight from the barrels. */
     @Override
     boolean pulls() {
-        return kind() != SoloKind.INFUSER;
+        return kind() != SoloKind.INFUSER && kind() != GrandKind.CIRCUIT_LINE;
     }
 
     @Override

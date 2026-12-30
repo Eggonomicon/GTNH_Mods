@@ -73,6 +73,7 @@ public class GrandSelfTest {
             .unregister(this);
         step("crafting", this::crafting);
         step("expansion", this::expansion);
+        step("circuits11", this::circuits11);
         step("masschain", this::masschain);
         step("gardens", this::gardens);
         step("orechain", this::orechain);
@@ -223,6 +224,14 @@ public class GrandSelfTest {
             }
             check(ok, k.title + " facing " + f + " keeps the old core and steps through both additions");
             clear();
+        }
+    }
+
+    private void circuits11() {
+        for (GrandKind k : new GrandKind[]{GrandKind.PCB, GrandKind.CIRCUIT_LINE}) {
+            TileGrandMachine m = machine(k, 2);
+            check(GrandWork.of(k) instanceof CircuitWork && m.parallel() == 1, k.title + " ordered worker");
+            check(GrandWork.of(k).start(m) == null, k.title + " no empty run");
         }
     }
 

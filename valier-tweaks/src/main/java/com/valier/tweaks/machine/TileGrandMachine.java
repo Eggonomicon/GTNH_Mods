@@ -67,6 +67,14 @@ public class TileGrandMachine extends TileSoloMachine {
     }
 
     @Override
+    boolean valid(int slot, net.minecraft.item.ItemStack s) {
+        if (!super.valid(slot, s)) return false;
+        if (slot >= 0 && slot < IN && kind() == GrandKind.CIRCUIT_LINE)
+            return MachineProfile.gregTech() && CircuitWork.slot(this, slot, s);
+        return true;
+    }
+
+    @Override
     public int parallel() {
         GrandKind k = kind();
         int base = Math.max(1, k.each * (1 + tier()));
@@ -181,6 +189,13 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     void work() {
+        if (job != null && (kind() == GrandKind.PCB || kind() == GrandKind.CIRCUIT_LINE)
+            && (!MachineProfile.gregTech() || !CircuitWork.ready(this))) {
+            status = why == 0 ? STOPPED : why;
+            used = level = 0;
+            updateAlarm();
+            return;
+        }
         if (job != null && ArcaneDrive.minimum(kind()) > 0 && tier() < ArcaneDrive.required(kind(), job)) {
             status = BETTER_CORE;
             used = level = 0;

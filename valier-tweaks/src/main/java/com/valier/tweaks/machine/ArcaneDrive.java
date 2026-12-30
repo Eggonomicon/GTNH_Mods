@@ -5,6 +5,7 @@ final class ArcaneDrive {
     private ArcaneDrive() {}
 
     static int minimum(MachineKind k) {
+        if (k == GrandKind.PCB || k == GrandKind.CIRCUIT_LINE) return 1;
         if (k == GrandKind.COPIER) return 4;
         if (k == SoloKind.AMPLIFAB || k == SoloKind.MASSFAB) return 1;
         return FarmKinds.minimum(k);

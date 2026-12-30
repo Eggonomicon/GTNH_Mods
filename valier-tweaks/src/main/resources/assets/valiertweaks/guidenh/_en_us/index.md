@@ -60,6 +60,7 @@ For EU and magic. [How they all work](grand.md).
 - [Ore and byproducts](ore.md)
 - [Growing crops and trees](farms.md)
 - [Making your first copy](mass.md)
+- [Boards and imprints](circuits.md)
 - [Power and clean air](power.md)
 - [Heat, coke and liquid alloys](high_heat.md)
 - [Fire and first steel](kilns.md)
