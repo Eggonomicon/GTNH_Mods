@@ -56,6 +56,248 @@ final class LineSelfTest {
         l.research();
     }
 
+    static void heavy(SoloWorkSelfTest t) {
+        LineSelfTest l = new LineSelfTest(t);
+        l.components();
+        t.clear();
+        l.fusion();
+        t.clear();
+        l.siphon();
+    }
+
+    private void put(int a, int h, int d, Block b, int meta) {
+        int[] o = Shape.offset(m.facing, a, h, d);
+        t.world.setBlock(m.xCoord + o[0], m.yCoord + o[1], m.zCoord + o[2], b, meta, 2);
+    }
+
+    /** Every component recipe with casings of its own tier; and one with better casings, and one with a casing gone. */
+    private void components() {
+        stand(GrandKind.COMPONENT, 4);
+        Object[] g = glass(8);
+        int cased = 0, all = 0, big = 0, high = 0, ran = 0;
+        double faster = 1e9, use = 0;
+        String s = "", odd = "", large = "";
+        java.util.List<GTRecipe> list = new java.util.ArrayList<>(goodgenerator.api.recipe.GoodGeneratorRecipeMaps.componentAssemblyLineRecipes.getAllRecipes());
+        list.sort(java.util.Comparator.comparingInt(r -> r.mSpecialValue));
+        for (GTRecipe r : list) {
+            if (!r.mEnabled || r.mFakeRecipe || r.getMetadata(GTRecipeConstants.RESEARCH_ITEM) != null) continue;
+            all++;
+            int stacks = 0, circuit = 0;
+            for (ItemStack q : r.mInputs) if (q != null) {
+                if (q.stackSize == 0) circuit = q.getItemDamage();
+                else stacks += (q.stackSize + q.getMaxStackSize() - 1) / q.getMaxStackSize();
+            }
+            if (stacks > TileRecipeMachine.IN || r.mFluidInputs.length > m.fluidIn.length) {
+                big++;
+                if (big <= 6) large += r.mOutputs[0].getDisplayName() + " " + stacks + " stacks and " + r.mFluidInputs.length + " fluids; ";
+                continue;
+            }
+            int tier = Math.max(1, SoloSelfTest.tierFor(r));
+            if (tier > ItemVoltageCore.MAX || ItemVoltageCore.volts(tier) < r.mEUt) {
+                high++;
+                continue;
+            }
+            if (cased != r.mSpecialValue) {
+                cased = r.mSpecialValue;
+                for (int i = 0; i < 75; i++) {
+                    int a = i % 5 - 2, d = i / 5 % 5 + 1, h = i / 25 + 2;
+                    if (Math.abs(a) == 2) put(a, h, d, (Block) g[0], (Integer) g[1]);
+                    else if (h == 4 && d == 5 && a != 0) put(a, h, d, GregTechAPI.sBlockCasings8, 7);
+                    else put(a, h, d, goodgenerator.loader.Loaders.componentAssemblylineCasing, cased - 1);
+                }
+            }
+            ran++;
+            load(r, tier, circuit);
+            int got = run(r.mOutputs[0], r.mDuration + 100);
+            boolean empty = true;
+            for (int i = 0; i < TileRecipeMachine.IN; i++) empty &= m.slots[i] == null;
+            faster = Math.min(faster, (double) r.mDuration / ticks);
+            use = Math.max(use, eu / ((double) r.mEUt * r.mDuration));
+            if (got != makes(r) || !empty || ticks > r.mDuration || eu > (double) r.mEUt * r.mDuration)
+                s += r.mOutputs[0].getDisplayName() + " " + got + "/" + makes(r) + " status " + m.status + " special " + r.mSpecialValue + "; ";
+            if (ran == 1) {
+                put(0, 3, 3, net.minecraft.init.Blocks.air, 0);
+                load(r, tier, circuit);
+                if (run(r.mOutputs[0], 300) != 0) odd += "runs with a casing gone; ";
+                put(0, 3, 3, goodgenerator.loader.Loaders.componentAssemblylineCasing, cased - 1);
+            }
+        }
+        SelfTest.log(String.format("RIVAL Lumen Component Line: %d recipes, %d too large for it and %d above a UMV core, %d run, at least %.1f times as fast as GregTech's, at most %.0f%% of its EU. Too large: %s", all, big, high, ran, faster, use * 100, large));
+        SelfTest.check(ran > 0 && s.isEmpty() && odd.isEmpty(), "all " + ran + " component recipes that fit are made whole, faster and for less EU, and not with a casing gone (" + odd + (s.length() > 600 ? s.substring(0, 600) : s) + ")");
+    }
+
+    private void load(GTRecipe r, int tier, int circuit) {
+        fresh(tier);
+        m.circuit = circuit;
+        int k = 0;
+        for (ItemStack q : r.mInputs) for (int left = q == null ? 0 : q.stackSize; left > 0; left -= q.getMaxStackSize()) {
+            ItemStack c = q.copy();
+            c.stackSize = Math.min(left, q.getMaxStackSize());
+            m.slots[k++] = c;
+        }
+        pour(r.mFluidInputs);
+    }
+
+    /** Lights a cold Mark I ring for real, then every fusion on the lowest mark that can do it, beside GregTech's own overclocks. */
+    private void fusion() {
+        stand(GrandKind.FUSION, 3);
+        GrandShape f = GrandKind.FUSION.shape;
+        for (int d = 0; d < 9; d++) for (int a = f.low(); a <= f.high(); a++) if (f.part(a, 1, d, 9) == 4) {
+            int[] o = Shape.offset(m.facing, a, 1, d);
+            if (t.world.getBlock(m.xCoord + o[0], m.yCoord + o[1], m.zCoord + o[2]) == com.valier.tweaks.ModBlocks.grandPart && hatches < 16) {
+                put(a, 1, d, com.valier.tweaks.ModBlocks.grandHatch, 5);
+                hatches++;
+            }
+        }
+        long[] store = { 0, 160_000_000L, 320_000_000L, 640_000_000L, 5_120_000_000L, 20_480_000_000L };
+        Block two = GregTechAPI.sBlockCasings4, four = gtPlusPlus.core.block.ModBlocks.blockCasings3Misc, five = gtPlusPlus.core.block.ModBlocks.blockCasings6Misc;
+        Object[][] made = { null, { GregTechAPI.sBlockCasings1, 6, 15 }, { two, 6, 7 }, { two, 8, 7 }, { four, 12, 13 }, { five, 0, 1 } };
+        ItemStack[] computer = { null, null, ItemList.FusionComputer_ZPMV.get(1), ItemList.FusionComputer_UV.get(1),
+            gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.FusionComputer_UV2.get(1), gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.FusionComputer_UV3.get(1) };
+        int all = 0;
+        double faster = 1e9, use = 0;
+        String s = "", first = "", marks = "";
+        for (int mk = 1; mk <= 5; mk++) {
+            for (int h = 2; h <= 4; h++) for (int d = 1; d <= 7; d++) for (int a = -3; a <= 3; a++) {
+                int r = Math.max(Math.abs(a), Math.abs(d - 4));
+                if (h != 3 || r == 1 || r == 3) put(a, h, d, (Block) made[mk][0], (Integer) made[mk][h == 3 ? 2 : 1]);
+            }
+            int n = 0;
+            for (GTRecipe r : RecipeMaps.fusionRecipes.getAllRecipes()) {
+                long start = r.getMetadataOrDefault(GTRecipeConstants.FUSION_THRESHOLD, 0L), volts = ItemVoltageCore.volts(mk + 5);
+                if (!r.mEnabled || r.mFakeRecipe || start <= 0 || start > store[mk] || r.mEUt > volts || r.mFluidInputs.length != 2) continue;
+                if (mk > 1 && start <= store[mk - 1] && r.mEUt <= volts / 4) continue;
+                n++;
+                all++;
+                boolean cold = mk == 1 && n == 1;
+                fresh(mk + 5);
+                m.check();
+                m.slots[0] = computer[mk] == null ? null : computer[mk].copy();
+                if (!cold) m.own.setLong("FusionCapacitor", start);
+                for (int i = 0; i < 2; i++) m.fluidIn[i] = new FluidStack(r.mFluidInputs[i], r.mFluidInputs[i].amount);
+                eu = ticks = 0;
+                int wait = 0;
+                while (m.finished == 0 && ticks < 60_000) {
+                    step();
+                    if (m.job == null && m.finished == 0) wait++;
+                }
+                FluidStack out = m.fluidOut[0];
+                gregtech.api.objects.overclockdescriber.FusionOverclockDescriber od = mk <= 3 ? new gregtech.api.objects.overclockdescriber.FusionOverclockDescriber((byte) (mk + 5), store[mk])
+                    : new gregtech.api.util.AdvancedFusionOverclockDescriber((byte) (mk + 5), store[mk]);
+                gregtech.api.util.OverclockCalculator oc = od.createCalculator(new gregtech.api.util.OverclockCalculator().setRecipeEUt(r.mEUt).setDuration(r.mDuration).setEUt(volts).setAmperage(1).setAmperageOC(false).setUnlimitedTierSkips(), r).calculate();
+                int took = ticks - wait;
+                double each = (double) oc.getConsumption() * oc.getDuration();
+                faster = Math.min(faster, (double) oc.getDuration() / took);
+                if (cold) first = String.format("%s lights after %d ticks and %.0f million EU, then %d ticks", r.mFluidOutputs[0].getLocalizedName(), wait, eu / 1e6, took);
+                boolean spent = m.fluidIn[0] == null && m.fluidIn[1] == null;
+                if (m.finished != 1 || out == null || !out.isFluidEqual(r.mFluidOutputs[0]) || out.amount != r.mFluidOutputs[0].amount || !spent || took > oc.getDuration())
+                    s += "Mark " + mk + " " + r.mFluidOutputs[0].getLocalizedName() + " " + (out == null ? 0 : out.amount) + "/" + r.mFluidOutputs[0].amount + " in " + took + " of " + oc.getDuration() + " status " + m.status + "; ";
+                if (cold) { // no more fuel: it goes cold, and a power cut in the middle keeps the fuel
+                    for (int i = 0; i < 2; i++) m.fluidIn[i] = new FluidStack(r.mFluidInputs[i], r.mFluidInputs[i].amount);
+                    m.fluidOut[0] = null;
+                    m.own.setLong("FusionCapacitor", start);
+                    m.changed = true;
+                    for (int i = 0; i < 30 && m.job == null; i++) step();
+                    boolean lit = m.job != null;
+                    m.own.setLong("FusionCapacitor", 0);
+                    m.eu = 0;
+                    m.updateEntity();
+                    if (!lit || m.job != null || m.fluidOut[0] != null || m.fluidIn[0] == null || m.fluidIn[0].amount != r.mFluidInputs[0].amount) s += "a power cut: lit " + lit + ", status " + m.status + "; ";
+                }
+            }
+            marks += (mk == 1 ? "" : ", ") + n;
+        }
+        SelfTest.log(String.format("RIVAL Aether Fusion Ring: %d fusions (Mark I to V: %s), at least %.2f times as fast as GregTech's on the same power. Cold: %s", all, marks, faster, first));
+        SelfTest.check(all > 0 && s.isEmpty(), "all " + all + " fusions run on their mark, pay the ignition, and go cold without power, keeping their fuel (" + (s.length() > 600 ? s.substring(0, 600) : s) + ")");
+    }
+
+    private int hatches;
+
+    /** The planets' tables, with this world told that it is a station over each of them. */
+    private void siphon() {
+        stand(GrandKind.SIPHON, 2);
+        Block coil = GregTechAPI.sBlockCasings5;
+        for (int i = 0; i < 45; i++) {
+            int a = i % 3 - 1, d = i / 3 % 3 + 1, h = i / 9 + 2;
+            if (h >= 4) put(a, h, d, GregTechAPI.sBlockCasingsSiphon, 0);
+            else if (a == 0) put(a, h, d, bartworks.system.material.WerkstoffLoader.BWBlockCasingsAdvanced, 88);
+            else put(a, h, d, coil, 0);
+        }
+        net.minecraft.world.WorldProvider was = t.world.provider;
+        String s = "", said = "";
+        int all = 0;
+        try {
+            fresh(8);
+            m.circuit = 1;
+            pipes(1);
+            for (int i = 0; i < 30; i++) step();
+            if (m.job != null) s += "it runs on the ground; ";
+            for (gtnhintergalactic.recipe.GasSiphonRecipes.GasSiphonRecipe r : gtnhintergalactic.recipe.GasSiphonRecipes.RECIPES.values()) {
+                Orbit o = new Orbit(r.planet);
+                if (o.getCelestialBody() == null) {
+                    s += r.planet + " is not there; ";
+                    continue;
+                }
+                o.dimensionId = was.dimensionId;
+                o.worldObj = t.world;
+                cpw.mods.fml.relauncher.ReflectionHelper.setPrivateValue(net.minecraft.world.World.class, t.world, o, "provider", "field_73011_w");
+                for (int depth : r.depths.keySet()) {
+                    FluidStack gas = r.depths.get(depth);
+                    long raw = (16L << (2 * r.tier)) * depth;
+                    int tier = 4;
+                    while (tier < ItemVoltageCore.MAX && ItemVoltageCore.volts(tier) < raw) tier++;
+                    fresh(tier);
+                    m.circuit = depth;
+                    pipes(depth);
+                    all++;
+                    eu = ticks = 0;
+                    long got = 0;
+                    for (int i = 0; i < 400; i++) {
+                        step();
+                        if (m.fluidOut[0] != null && m.fluidOut[0].isFluidEqual(gas)) got += m.fluidOut[0].amount;
+                        m.fluidOut[0] = null;
+                    }
+                    double theirs = 400.0 / (int) (20 / 2.1) * gas.amount; // GregTech's strokes with the same coils
+                    double x = got / theirs;
+                    int kept = 0;
+                    for (int i = 0; i < TileRecipeMachine.IN; i++) if (m.slots[i] != null) kept += m.slots[i].stackSize;
+                    if (x < 1.1 || kept != 64 * depth) s += r.planet + " depth " + depth + " " + String.format("%.2f", x) + "x status " + m.status + "; ";
+                    said += r.planet.replace("planet.", "") + " " + depth + " " + gas.getLocalizedName() + String.format(" %.1fx for %.0f%% of the EU a bucket, ", x, 100 * (eu / got) / ((double) raw * (int) (20 / 2.1) / gas.amount));
+                }
+                cpw.mods.fml.relauncher.ReflectionHelper.setPrivateValue(net.minecraft.world.World.class, t.world, was, "provider", "field_73011_w");
+            }
+        } finally {
+            if (t.world.provider != was) cpw.mods.fml.relauncher.ReflectionHelper.setPrivateValue(net.minecraft.world.World.class, t.world, was, "provider", "field_73011_w");
+        }
+        SelfTest.log("RIVAL Astral Gas Siphon, 400 ticks each: " + said);
+        SelfTest.check(all > 0 && s.isEmpty(), "all " + all + " gases come up over their planets, keep the pipes, and none on the ground (" + (s.length() > 600 ? s.substring(0, 600) : s) + ")");
+    }
+
+    private void pipes(int stacks) {
+        for (int i = 0; i < stacks; i++) {
+            m.slots[i] = gregtech.api.util.GTModHandler.getIC2Item("miningPipe", 1).copy();
+            m.slots[i].stackSize = 64;
+        }
+    }
+
+    private static final class Orbit extends micdoodle8.mods.galacticraft.core.dimension.WorldProviderOrbit {
+        private final String planet;
+
+        Orbit(String planet) {
+            this.planet = planet;
+        }
+
+        @Override
+        public String getPlanetToOrbit() {
+            return planet;
+        }
+
+        @Override
+        public micdoodle8.mods.galacticraft.api.galaxies.CelestialBody getCelestialBody() {
+            return micdoodle8.mods.galacticraft.api.galaxies.GalaxyRegistry.getCelestialBodyFromUnlocalizedName(planet);
+        }
+    }
+
     private void stand(GrandKind k, int facing) {
         int x = t.bx + 16, z = t.bz + 16;
         MachineShots.grand(t.world, x, t.y, z, k, facing, true);
@@ -112,6 +354,16 @@ final class LineSelfTest {
 
     private void fluids(GTRecipe r, int n) {
         for (int i = 0; i < r.mFluidInputs.length; i++) m.fluidIn[i] = new FluidStack(r.mFluidInputs[i], r.mFluidInputs[i].amount * n);
+    }
+
+    /** Equal fluids share a tank, as they do when piped in. */
+    private void pour(FluidStack[] all) {
+        for (FluidStack f : all) {
+            int at = 0;
+            while (m.fluidIn[at] != null && !m.fluidIn[at].isFluidEqual(f)) at++;
+            if (m.fluidIn[at] == null) m.fluidIn[at] = f.copy();
+            else m.fluidIn[at].amount += f.amount;
+        }
     }
 
     private static int makes(GTRecipe r) {
@@ -248,7 +500,7 @@ final class LineSelfTest {
                 continue;
             }
             boolean fits = true;
-            for (ItemStack q : r.mInputs) fits &= q != null && q.stackSize <= q.getMaxStackSize();
+            for (ItemStack q : r.mInputs) fits &= q != null && q.stackSize > 0 && q.stackSize <= q.getMaxStackSize();
             if (!fits) {
                 big++;
                 continue;
@@ -257,12 +509,7 @@ final class LineSelfTest {
             fresh(tier);
             m.slots[8] = stick(r);
             for (int i = 0; i < r.mInputs.length; i++) m.slots[AssemblyWork.slotOf(i)] = r.mInputs[i].copy();
-            for (int i = 0; i < r.mFluidInputs.length; i++) {
-                int at = 0;
-                while (m.fluidIn[at] != null && !m.fluidIn[at].isFluidEqual(r.mFluidInputs[i])) at++;
-                if (m.fluidIn[at] == null) m.fluidIn[at] = r.mFluidInputs[i].copy();
-                else m.fluidIn[at].amount += r.mFluidInputs[i].amount;
-            }
+            pour(r.mFluidInputs);
             int got = run(r.mOutput, r.mDuration + 100);
             double each = (double) r.mEUt * r.mDuration;
             boolean empty = m.slots[8] != null;
@@ -275,13 +522,13 @@ final class LineSelfTest {
                     fresh(tier);
                     if (n != 1) m.slots[8] = stick(r);
                     for (int i = 0; i < r.mInputs.length; i++) m.slots[AssemblyWork.slotOf(i)] = r.mInputs[n == 0 && i < 2 ? 1 - i : i].copy();
-                    for (int i = 0; i < r.mFluidInputs.length; i++) m.fluidIn[i] = r.mFluidInputs[i].copy();
+                    pour(r.mFluidInputs);
                     for (int i = 0; i < 25 && m.job == null; i++) step();
                     if (n < 2) {
                         if (m.job != null) odd += "started at " + n + "; ";
                         continue;
                     }
-                    if (m.job == null) odd += "didn't start; ";
+                    if (m.job == null) odd += "didn't start: " + r.mOutput.getDisplayName() + " status " + m.status + "; ";
                     m.slots[1] = null;
                     if (run(r.mOutput, 200_000) != 0) odd += "gave its product without a part; ";
                 }

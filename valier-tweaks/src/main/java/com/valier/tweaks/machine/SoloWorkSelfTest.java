@@ -109,6 +109,7 @@ public final class SoloWorkSelfTest extends SoloSelfTest {
         part("farms", () -> FarmSelfTest.run(this));
         part("mass", () -> MassSelfTest.go(this));
         part("lines", () -> LineSelfTest.go(this));
+        part("heavy", () -> LineSelfTest.heavy(this));
         part("siphon", this::siphon);
         part("rock bed", this::rockBed);
         part("fluid canner", this::fluidCanner);
