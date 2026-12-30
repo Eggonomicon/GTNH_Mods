@@ -26,6 +26,12 @@ final class ArcaneDrive {
         if (k == GrandKind.MICROWAVE_GRINDER) return 3;
         if (k == GrandKind.ALGAE_POND) return 2;
         if (k == GrandKind.CULTURE_VAT) return 3;
+        if (k == GrandKind.DEEP_RIG) return 9;
+        if (k == GrandKind.ZYNGEN) return 4;
+        if (k == GrandKind.QUENCH) return 4;
+        if (k == GrandKind.WAREHOUSE) return 5;
+        if (k == GrandKind.VOID_MINER) return 6;
+        if (k == GrandKind.VACUUM) return 6;
         if (k == GrandKind.LFTR) return 4;
         if (k == GrandKind.SPARGE) return 5;
         if (k == GrandKind.HTGR) return 5;

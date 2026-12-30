@@ -7551,7 +7551,7 @@
     {
       "key": "machines.grand_thaumic_ore_drilling_rig",
       "name": "§5§lDig Down",
-      "desc": "Mining by hand is over. The rig takes every ore under it, chunk by chunk, and never leaves its place.\n\n§eHow to use it:§r\n1. Put it over a vein. A map or a prospector tells you where.\n2. Bring §6drilling fluid§r, 2,000 L an ore. Without it, 8 magical charge an ore does as well.\n3. It mines 6 by 6 chunks at LV, 8 by 8 at HV, 12 by 12 at EV and 18 by 18 from IV on. Each ore comes out crushed, §6three times§r, with its byproducts.\n4. It leaves cobblestone where the ore was, so nothing caves in.\n5. Name an ore barrel in §6Items to§r, or send it all to your §6Alchemical Washer§r.\n\n§eIf it stops:§r\n- It leaves alone the chunks another team claimed.\n- §6All chunks are done§r: take it down and carry on somewhere else. All its blocks can be used again.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]\n\n§eTry it§r\nChoose a surveyed vein where you have mining rights. Supply drilling fluid and an empty ore receiver.\n\n§eCheck the result§r\nCompare ore output with the fluid used. Keep the ore and byproducts in separate stores.\n\n§eIf it stalls§r\nPause on an unexpected claim or an empty vein. Verify the survey before moving the rig.",
+      "desc": "A stationary rig scans natural ore below the controller in loaded chunks. It never loads terrain for you.\n\n§eHow to use it:§r\n1. Prospect a vein. Set up above it, with mining rights at both the rig and the ore. Keep the field loaded.\n2. Bring §6drilling fluid§r, 2,000 mB per ore. With no fluid, budget 8 charge per ore. Leave space for the full result.\n3. It mines 6 by 6 chunks at LV, 8 by 8 at HV, 12 by 12 at EV and 18 by 18 from IV on. Each ore comes out crushed, §6three times§r, with its byproducts.\n4. It leaves cobblestone where the ore was, so nothing caves in.\n5. Name an ore barrel in §6Items to§r, or send it all to your §6Alchemical Washer§r.\n\n§eIf it stops:§r\n- An unloaded chunk waits for a later pass. For ore at a border, load the adjacent chunks too. Check team mining rights and spawn protection if a target is skipped.\n- §6All chunks are done§r: take it down and carry on somewhere else. All its blocks can be used again.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]\n\n§eTry it§r\nChoose a surveyed vein where you have mining rights. Supply drilling fluid and an empty ore receiver.\n\n§eCheck the result§r\nTry one isolated natural ore. Look for its cobblestone replacement and crushed products. Each successful replacement uses 2,000 mB or 8 charge. A protected block stays in place without that cost.\n\n§eIf it stalls§r\nPause on an unexpected claim or an empty vein. Verify the survey before moving the rig.",
       "icon": {
         "id": "valiertweaks:grand_machine_2",
         "damage": 1
@@ -11999,6 +11999,174 @@
             {
               "id": "valiertweaks:grand_machine_7",
               "damage": 3
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_quench_foundry",
+      "name": "§b§lQuench Foundry",
+      "desc": "§eWhy§r\nScale up the compact Rock Breaker. A sealed pair of channels powers the formed machine. The program dial selects the product and keeps water and lava out of your base.\n\n§eTry it§r\nUpgrade the Boldarnator. Project seven wide, five high and five deep. Leave air above the roof vent. Fit an EV core. Put 54 Thermal Processing Casings in slot 7, 36 tungsten frames in 8 and 12 matching tiered glass in 9.\n\n§eCheck the result§r\nLeave slots 1 to 6 empty. Set program 1 for cobblestone. Let the batch finish. Set 2 for stone. Try program 3 with eight redstone dust and room for eight obsidian. Neither water nor lava needs to be supplied.\n\n§eIf it stalls§r\nCheck the program, roof vent, stock and output room. Use NEI for optional selectors. The paired chambers brighten when working. Violet rings mark paid speed. Charge cannot replace the redstone.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_7",
+        "damage": 4
+      },
+      "x": 1632,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_7",
+              "damage": 4
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_parcel_loom",
+      "name": "§b§lArcane Parcel Loom",
+      "desc": "§eWhy§r\nPut packing and unpacking on the same line. The Parcel Loom handles both industrial lists and keeps the schematic for repeat grid jobs.\n\n§eTry it§r\nUpgrade the Amazon Warehousing Depot. Project five wide, three high and three deep. Keep the roof vent clear. With an IV core put 15 Supply Depot Casings in slot 5, three tiered glass in 6, two iron frames in 7, three identical item pipe casings in 8 and an IV energy hatch in 9.\n\n§eCheck the result§r\nChoose Pack. Leave the program clear. Feed 16 GT Matches and one Double Paper Plate in separate slots. Look for one Full Matchbox. Then use NEI to choose an Unpack recipe and switch modes after the first job finishes.\n\n§eIf it stalls§r\nClear the output before random unpacking. Keep any required physical schematic in the first four slots. Amber reels show work. A violet rim means paid acceleration. A one-tick job needs no speed charge.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_7",
+        "damage": 5
+      },
+      "x": 1680,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_7",
+              "damage": 5
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_aether_alloy_spire",
+      "name": "§b§lAether Alloy Spire",
+      "desc": "§eWhy§r\nUse identical coil rings to make alloys from solid ingredients. The Alloy Spire keeps two groups of ingredients separate. Keep the Crucible of Alloys for blast recipes.\n\n§eTry it§r\nUpgrade the Zyngen industrial alloy smelter. Hold G for its EV assembler bill. Project three wide and deep, five high. Keep the three centre cells and the roof vent clear. Put 16 identical heating coils in slot 9 and install an EV core.\n\n§eCheck the result§r\nUse Cupronickel coils. Put three copper ingots in slot 1 and a tin ingot in slot 2. Expect four bronze. Replace the tin with zinc for brass on the matching NEI route. Keep each recipe within one input group.\n\n§eIf it stalls§r\nSlots 1 to 4 are one group and 5 to 8 another. A split pair waits. Check the vent, coil grade and outlet. Amber ports show production. Violet corner gems mean paid acceleration. Supply only enough charge for useful work.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_7",
+        "damage": 6
+      },
+      "x": 1728,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_7",
+              "damage": 6
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_astral_vein_loom",
+      "name": "§b§lAstral Vein Loom",
+      "desc": "§eWhy§r\nUse the Astral Vein Loom for ores native to the current dimension. The ordinary ore drill works on world blocks. The Loom rolls the local void-mining table without drilling a shaft.\n\n§eTry it§r\nResearch and upgrade the LuV Void Miner I. Project seven wide and deep, nine high. Fit a LuV core. In slots 5 to 9 install 15 Mining Osmiridium Casings, 42 Osmiridium frames, six Bolted and six Rebolted Osmiridium Casings, then one LuV energy hatch.\n\n§eCheck the result§r\nStart in Block with slots 1 to 4 empty. Supply LuV power, clear the outputs and try one draw without gas. Inspect the result before enabling Batch. Use an ore sample to block that result or switch to Allow to keep only listed ores.\n\n§eIf it stalls§r\nThe dimension must permit void mining. Filters discard unwanted draws. They do not roll again. Check the output space and local ore table. The bright spindle shows work. Violet rings mark paid speed. Hold G before connecting noble gas.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_7",
+        "damage": 7
+      },
+      "x": 1776,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_luv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_7",
+              "damage": 7
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_aether_eternal_well",
+      "name": "§b§lAether Eternal Well",
+      "desc": "§eWhy§r\nDraw one local underground fluid without depleting the deposit. Select the survey area and check storage before buying faster pulses.\n\n§eTry it§r\nUpgrade the deep drill at UHV. Form the nine by nine base, fourteen high. Fit a UHV core and four hatches. In slots 1 to 5 keep 64 mining neutronium casings, 20 tiered glass, 12 iridium plated casings, 12 advanced computer casings and nine PBI pipes.\n\n§eCheck the result§r\nPlace the controller over a surveyed fluid deposit. Choose 1x1 first. Allow 33,030,144 EU for one normal pulse. Check the output fluid before widening the survey. Only loaded cells with permission and the same fluid contribute.\n\n§eIf it stalls§r\nCheck the controller chunk, mining rights, stock and free tank space if the pulse stops. Wider fields do not load chunks. Aqua lights show pumping. Violet rings appear only when magic pays for acceleration.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_7",
+        "damage": 8
+      },
+      "x": 1824,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_luv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_7",
+              "damage": 8
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_aether_retort",
+      "name": "§b§lAether Retort",
+      "desc": "§eWhy§r\nUse the Aether Retort for heat-gated vacuum furnace and non-cell dehydrator recipes. Keep the compact Dehydrator for its own cell recipes.\n\n§eTry it§r\nUpgrade the LuV Utupu-Tanuri. Follow the three by three projection five high. Leave the middle of the three rings empty and the flue clear. In the second tray fit 10 Vacuum Casings, 24 matching coils and an energy hatch matching your LuV or higher core.\n\n§eCheck the result§r\nUse Naquadah coils. Pick Vacuum furnace, clear the program, feed one Prismatic Crystal and 100 mB Boron Plasma. Collect 1,000 mB Prismatic Gas. Let the job finish before switching to Dehydrate and use a non-cell recipe from NEI.\n\n§eIf it stalls§r\nCheck recipe heat, core, hatch, chamber and output room. The amber bell and cyan returns show work. Violet crystals light when magic pays for speed. Hold G to check the craft and the test run.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_7",
+        "damage": 9
+      },
+      "x": 1872,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_luv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_7",
+              "damage": 9
             }
           ],
           "consume": false

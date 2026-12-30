@@ -253,6 +253,43 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "Peak at half-full output. Optional radio hatch outside the rear wall, one up.");
             return;
         }
+        if (k == GrandKind.DEEP_RIG) {
+            tip.add(g + "UHV+. Loaded, authorized fluid field. One pulse per second.");
+            tip.add(l + "1: 64 mining neutronium. 2: 20 tiered glass.");
+            tip.add(l + "3: 12 advanced iridium. 4: 12 advanced computer.");
+            tip.add(l + "5: 9 PBI pipes. Start at 1x1 with room for a full pulse.");
+            return;
+        }
+        if (k == GrandKind.ZYNGEN) {
+            tip.add(g + "EV+. 16 matching heating coils in slot 9.");
+            tip.add(l + "Two isolated feeds. Tags go to 1-4. Load 5-8 by slot.");
+            tip.add(l + "Keep the three-cell shaft and the roof vent clear.");
+            return;
+        }
+        if (k == GrandKind.QUENCH) {
+            tip.add(g + "EV+. 1 cobble, 2 stone, 3 redstone to obsidian. No liquid feed.");
+            tip.add(l + "Slots 7 to 9: 54 thermal casings, 36 tungsten frames and 12 tiered glass.");
+            tip.add(l + "Clear the roof vent. Check NEI for circuits 4 to 7.");
+            return;
+        }
+        if (k == GrandKind.WAREHOUSE) {
+            tip.add(g + "IV+. Match hatch to core. Slots 1-4 feed the map or a physical schematic.");
+            tip.add(l + "5-9: 15 depot, 3 glass, 2 iron frames, 3 item pipe casings, energy hatch.");
+            tip.add(l + "Keep the roof vent clear. Random unpacking requires empty output.");
+            return;
+        }
+        if (k == GrandKind.VOID_MINER) {
+            tip.add(g + "LuV core and energy. Stay in an allowed realm. 1-4 hold optional ore filters.");
+            tip.add(l + "5-9: 15 mining, 42 frames, 6 bolted, 6 rebolted Osmiridium, LuV energy.");
+            tip.add(l + "One or 16 draws. Gas raises yield at 1 mB per draw. Filters discard rolls.");
+            return;
+        }
+        if (k == GrandKind.VACUUM) {
+            tip.add(g + "Vacuum or non-cell dehydrator. LuV or higher. 4 lanes.");
+            tip.add(l + "Right tray 1-3: 10 Vacuum Casings, 24 matching coils, ordinary energy hatch matching the core.");
+            tip.add(l + "Leave the top exhaust and centre air shaft clear. More heat can reduce cost.");
+            return;
+        }
         if (k == GrandKind.XL_PLASMA) {
             tip.add(g + "ZPM+. Fit twelve matched GT rotors. Leave room for cooled fluid.");
             tip.add(l + "Three barrels. 352 reinforced plasma turbine casings, 72 tungstensteel pipe casings and 100 Naquadah coils.");

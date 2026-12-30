@@ -201,6 +201,11 @@ class ImplosionWork extends SoloWork {
         return w.advance(m,m.job);
     }
 
+    int divisor(int duration) { return duration==1 ? 10:20; }
+    void paidTick(TileGrandMachine m) { if (id==1001) exhaust(m); }
+
+    void secondary(TileRecipeMachine.Job j,long delta,long full,int level) { j.bonus=j.done; }
+
     private boolean advance(TileGrandMachine m,TileRecipeMachine.Job j) {
         if (!(m.live instanceof Stroke)) m.live=new Stroke();
         Stroke stroke=(Stroke)m.live;
@@ -223,7 +228,7 @@ class ImplosionWork extends SoloWork {
         if (duration<1 || duration>200000 || progress<0 || progress>=total) return false;
         int grade=stroke.grade;
         long remaining=total-progress;
-        long ceiling=(long)(m.amps()*m.volts()*(duration==1?10L:20L)/(9.0*j.eut));
+        long ceiling=(long)(m.amps()*m.volts()*(long)divisor(duration)/(9.0*j.eut));
         long full=Math.min(Math.min(rate(m,grade,duration,j.eut,j.parallel),ceiling),total);
         if (full<1) { m.status=TileSoloMachine.BETTER_CORE; return false; }
         long ordinary=Math.min(full,remaining);
@@ -231,11 +236,20 @@ class ImplosionWork extends SoloWork {
             m.status=TileRecipeMachine.FULL;
             return false;
         }
-        double cost=(double)ordinary*j.eut*9/(duration==1?10:20);
+        double cost=(double)ordinary*j.eut*9/divisor(duration);
         if (!Double.isFinite(m.eu) || !Double.isFinite(m.charge) || m.eu<0 || m.charge<0) return false;
         double fuel=m.eu>=cost ? 0 : cost/TileSoloMachine.EU_PER_CHARGE;
         int level=Math.min(Math.min(3,m.overclock),(int)((remaining-1)/ordinary));
         while (level>0 && m.charge<fuel+m.drain(level)) level--;
+        long delta=Math.min(remaining,ordinary*(level+1L));
+        if (delta==remaining && stroke.looked!=m.clock) {
+            int check=ready(m);
+            if (check!=0 || grade(m)!=stroke.grade) {
+                stroke.seen=false;
+                m.status=check!=0?check:TileRecipeMachine.STOPPED;
+                return false;
+            }
+        }
         if (level<0 || m.charge<fuel || !m.pay(cost,level==0?0:m.drain(level))) {
             m.status=TileRecipeMachine.NO_POWER;
             return false;
@@ -244,13 +258,13 @@ class ImplosionWork extends SoloWork {
         stroke.clock=m.clock;
         m.level=level;
         m.status=TileRecipeMachine.RUNNING;
-        progress+=Math.min(remaining,ordinary*(level+1L));
+        progress+=delta;
         j.extra.setLong(PROGRESS,progress);
         j.power=cost;
         j.total=(double)total/full;
         j.done=(double)progress/full;
-        j.bonus=j.done; // No duplication or alteration of native output chances.
-        if (id==1001) exhaust(m);
+        secondary(j,delta,full,level);
+        paidTick(m);
         m.saveSoon();
         return progress==total;
     }

@@ -46,7 +46,7 @@ public class BlockGrandMachine extends BlockArcaneBoiler {
     public TileEntity createNewTileEntity(World w, int meta) {
         if (GrandKind.at(page, meta) == GrandKind.MOLECULAR && MachineProfile.patterns()) return MolecularBridge.create();
         TileGrandMachine machine = new TileGrandMachine();
-        if (GrandKind.at(page, meta) == GrandKind.COMPONENT || GrandKind.at(page, meta) == GrandKind.EXOTHERMIC_HEARTH || GrandKind.at(page, meta) == GrandKind.HTGR || PowerRules.xl(GrandKind.at(page, meta)) > 0) ComponentSlots.prepare(machine);
+        if (GrandKind.at(page, meta) == GrandKind.COMPONENT || GrandKind.at(page, meta) == GrandKind.EXOTHERMIC_HEARTH || GrandKind.at(page, meta) == GrandKind.VACUUM || GrandKind.at(page, meta) == GrandKind.HTGR || PowerRules.xl(GrandKind.at(page, meta)) > 0) ComponentSlots.prepare(machine);
         return machine;
     }
 
@@ -122,6 +122,12 @@ public class BlockGrandMachine extends BlockArcaneBoiler {
             && (GrandKind.at(page, i) != GrandKind.ELECTRIC_IMPLOSION || !MachineProfile.loaded() || ElectricImplosionWork.available())
             && (GrandKind.at(page, i) != GrandKind.ALGAE_POND || !MachineProfile.loaded() || PondWork.available())
             && (GrandKind.at(page, i) != GrandKind.CULTURE_VAT || !MachineProfile.loaded() || VatWork.available())
+            && (GrandKind.at(page, i) != GrandKind.QUENCH || !MachineProfile.loaded() || QuenchWork.available())
+            && (GrandKind.at(page, i) != GrandKind.WAREHOUSE || !MachineProfile.loaded() || PackWork.available())
+            && (GrandKind.at(page, i) != GrandKind.ZYNGEN || !MachineProfile.loaded() || ZyngenWork.available())
+            && (GrandKind.at(page, i) != GrandKind.VOID_MINER || !MachineProfile.loaded() || VoidWork.available())
+            && (GrandKind.at(page, i) != GrandKind.DEEP_RIG || !MachineProfile.loaded() || DeepRigWork.available())
+            && (GrandKind.at(page, i) != GrandKind.VACUUM || !MachineProfile.loaded() || VacuumWork.available())
             && (GrandKind.at(page, i) != GrandKind.MOLECULAR || MachineProfile.patterns())) list.add(new ItemStack(item, 1, i));
     }
 }

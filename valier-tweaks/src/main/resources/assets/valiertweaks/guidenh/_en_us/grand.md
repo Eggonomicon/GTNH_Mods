@@ -36,6 +36,12 @@ For the fuel-fired pair see [Fire and first steel](kilns.md). The electric machi
 - **[Aether Containment Press](aether_containment_press.md)** presses high-density products with a matched containment bank.
 - **[Bloom Basin](bloom_basin.md)** grows algae in a powered pool with optional compost.
 - **[Lumen Cistern](lumen_cistern.md)** grows bacteria a thousand portions at a time, with no reserve to look after.
+- **[Quench Foundry](quench_foundry.md)** makes rock with a sealed pair of hot and cold channels.
+- **[Arcane Parcel Loom](parcel_loom.md)** packs and opens industrial orders with retained schematics.
+- **[Aether Alloy Spire](aether_alloy_spire.md)** smelts solid alloys using two separated input groups.
+- **[Astral Vein Loom](astral_vein_loom.md)** draws from the current dimension with optional gas and four filters.
+- **[Aether Eternal Well](aether_eternal_well.md)** draws matching underground fluid without draining the shared deposit.
+- **[Aether Retort](aether_retort.md)** runs hot vacuum reactions and non-cell dehydration.
 - **[High heat machines](high_heat.md)** need an MV, HV or EV core before work can start.
 - **[Tempest and Starfire](power.md)** need a turbine rotor and at least an HV core. EU leaves the controller front.
 - **[Oil and wood gas](oil.md)** uses the pyrolyser and cracker. Rainspire returns distilled water.

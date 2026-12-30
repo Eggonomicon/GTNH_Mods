@@ -14,21 +14,21 @@ navigation:
   <ImportStructureLib controller="valiertweaks:grand_machine_2:1" />
 </GameScene>
 
-Mining by hand is over. The rig takes every ore under it, chunk by chunk, and never leaves its place.
+A stationary rig scans natural ore below the controller in loaded chunks. It never loads terrain for you.
 
 Drag the picture to turn it. The **Layer** slider takes it apart layer by layer. Point at a block to see what goes there.
 
 ## Running it
 
-1. Put it over a vein. A map or a prospector tells you where.
-2. Bring **drilling fluid**, 2,000 L an ore. Without it, 8 magical charge an ore does as well.
+1. Prospect a vein. Set up above it, with mining rights at both the rig and the ore. Keep the field loaded.
+2. Bring **drilling fluid**, 2,000 mB per ore. With no fluid, budget 8 charge per ore. Leave space for the full result.
 3. It mines 6 by 6 chunks at LV, 8 by 8 at HV, 12 by 12 at EV and 18 by 18 from IV on. Each ore comes out crushed, **three times**, with its byproducts.
 4. It leaves cobblestone where the ore was, so nothing caves in.
 5. Name an ore barrel in **Items to**, or send it all to your **Alchemical Washer**.
 
 ## When it stops
 
-- It leaves alone the chunks another team claimed.
+- An unloaded chunk waits for a later pass. For ore at a border, load the adjacent chunks too. Check team mining rights and spawn protection if a target is skipped.
 - **All chunks are done**: take it down and carry on somewhere else. All its blocks can be used again.
 
 ## Blocks

@@ -110,6 +110,12 @@ public class GrandSelfTest {
         step("ray88", this::ray88);
         step("pond91", this::pond91);
         step("vat92", this::vat92);
+        step("deep97", this::deep97);
+        step("zyngen95", this::zyngen95);
+        step("quench93", this::quench93);
+        step("parcel94", this::parcel94);
+        step("vein96", this::vein96);
+        step("retort98", this::retort98);
         step("neutral86", this::neutral86);
         step("ember87", this::ember87);
         step("press90", this::press90);
@@ -322,6 +328,48 @@ public class GrandSelfTest {
             if (matches == 1 && made.add(built.getUnlocalizedName())) machines++;
             if (built.getDisplayName().contains("tile.")) names += built.getDisplayName() + "; ";
         }
+        if (ZyngenWork.available()) {
+            ItemStack built = BlockGrandMachine.item(GrandKind.ZYNGEN, 1);
+            int matches = 0;
+            for (GTRecipe r : RecipeMaps.assemblerRecipes.getAllRecipes()) {
+                if (!r.mEnabled || r.mFakeRecipe || r.mOutputs.length == 0 || !built.isItemEqual(r.mOutputs[0])) continue;
+                matches++;
+                check(r.mOutputs.length == 1 && r.mOutputs[0].stackSize == 1 && r.mDuration == 1200
+                    && r.mEUt == 1920 && r.mInputs.length == 9, "Alloy Spire assembly cost");
+                ItemStack[] stock = { ZyngenWork.donor(), ZyngenWork.casing(), ZyngenWork.encasement(),
+                    ZyngenWork.input(), ZyngenWork.output(), ZyngenWork.energy(), ZyngenWork.muffler(),
+                    ZyngenWork.maintenance(), new ItemStack(com.valier.tweaks.ModBlocks.machinePart, 1, BlockMachinePart.CORE) };
+                for (int i = 0; i < stock.length; i++) {
+                    int total = 0;
+                    for (ItemStack x : r.mInputs) if (x != null && stock[i].isItemEqual(x)) total += x.stackSize;
+                    check(total == (i == 1 ? 12 : i == 2 ? 8 : 1), "Alloy Spire stock " + i);
+                }
+            }
+            check(matches == 1, "Unique Alloy Spire assembler recipe");
+            if (matches == 1 && made.add(built.getUnlocalizedName())) machines++;
+            if (built.getDisplayName().contains("tile.")) names += built.getDisplayName() + "; ";
+        }
+        if (DeepRigWork.available()) {
+            ItemStack built = BlockGrandMachine.item(GrandKind.DEEP_RIG, 1);
+            int matches = 0;
+            for (GTRecipe r : RecipeMaps.assemblerRecipes.getAllRecipes()) {
+                if (!r.mEnabled || r.mFakeRecipe || r.mOutputs.length == 0 || !built.isItemEqual(r.mOutputs[0])) continue;
+                matches++;
+                check(r.mOutputs.length == 1 && r.mOutputs[0].stackSize == 1 && r.mDuration == 1200
+                    && r.mEUt == 1966080 && r.mInputs.length == 9, "Eternal Well assembly cost");
+                ItemStack[] stock = { DeepRigWork.donor(), DeepRigWork.casing(), DeepRigWork.frames(), DeepRigWork.sheets(),
+                    DeepRigWork.input(), DeepRigWork.output(), DeepRigWork.energy(),
+                    DeepRigWork.maintenance(), new ItemStack(com.valier.tweaks.ModBlocks.machinePart, 1, BlockMachinePart.CORE) };
+                for (int i = 0; i < stock.length; i++) {
+                    int total = 0;
+                    for (ItemStack x : r.mInputs) if (x != null && stock[i].isItemEqual(x)) total += x.stackSize;
+                    check(total == (i == 1 || i == 2 ? 38 : i == 3 ? 8 : 1), "Eternal Well stock " + i);
+                }
+            }
+            check(matches == 1, "Unique Eternal Well assembler recipe");
+            if (matches == 1 && made.add(built.getUnlocalizedName())) machines++;
+            if (built.getDisplayName().contains("tile.")) names += built.getDisplayName() + "; ";
+        }
         ItemStack crucible = BlockGrandMachine.item(GrandKind.ALLOY_CRUCIBLE, 1);
         for (GTRecipe r : RecipeMaps.assemblerRecipes.getAllRecipes()) {
             if (!r.mEnabled || r.mFakeRecipe || r.mOutputs.length == 0 || !crucible.isItemEqual(r.mOutputs[0])) continue;
@@ -331,7 +379,7 @@ public class GrandSelfTest {
             if (bank && made.add(crucible.getUnlocalizedName())) machines++;
             if (crucible.getDisplayName().contains("tile.")) names += crucible.getDisplayName() + "; ";
         }
-        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length - (MachineProfile.patterns() ? 0 : 1) - (OrbitalWork.available() ? 0 : 1) - (ElevatorWork.available() ? 0 : 1) - (StarForgeWork.available() ? 0 : 1) - (HarmonyWork.available() ? 0 : 1) - (ManualWork.available() ? 0 : 1) - (OxideWork.available() ? 0 : 1) - (SolarTowerWork.available() ? 0 : 1) - (SpargeWork.available() ? 0 : 1) - (NuclearSaltWork.available() ? 0 : 1) - (FuelProcessingWork.available() ? 0 : 1) - (LFTRWork.available() ? 0 : 1) - (ThoriumWork.available() ? 0 : 1) - (GasCooledWork.available() ? 0 : 1) - (CascadeWork.available() ? 0 : 1) - (XLTurbineWork.available() ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_HP) ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_SC) ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_GAS) ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_PLASMA) ? 0 : 1) - (LapotronicWork.available() ? 0 : 1) - (ActiveWork.available() ? 0 : 1) - (UniversalWork.available() ? 0 : 1) - (RocketWork.available() ? 0 : 1) - (NeutralWork.available() ? 0 : 1) - (EmberWork.available() ? 0 : 1) - (RayVaultWork.available() ? 0 : 1) - (ImplosionWork.available() ? 0 : 1) - (ElectricImplosionWork.available() ? 0 : 1) - (PondWork.available() ? 0 : 1) - (VatWork.available() ? 0 : 1) && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
+        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length - (MachineProfile.patterns() ? 0 : 1) - (OrbitalWork.available() ? 0 : 1) - (ElevatorWork.available() ? 0 : 1) - (StarForgeWork.available() ? 0 : 1) - (HarmonyWork.available() ? 0 : 1) - (ManualWork.available() ? 0 : 1) - (OxideWork.available() ? 0 : 1) - (SolarTowerWork.available() ? 0 : 1) - (SpargeWork.available() ? 0 : 1) - (NuclearSaltWork.available() ? 0 : 1) - (FuelProcessingWork.available() ? 0 : 1) - (LFTRWork.available() ? 0 : 1) - (ThoriumWork.available() ? 0 : 1) - (GasCooledWork.available() ? 0 : 1) - (CascadeWork.available() ? 0 : 1) - (XLTurbineWork.available() ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_HP) ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_SC) ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_GAS) ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_PLASMA) ? 0 : 1) - (LapotronicWork.available() ? 0 : 1) - (ActiveWork.available() ? 0 : 1) - (UniversalWork.available() ? 0 : 1) - (RocketWork.available() ? 0 : 1) - (NeutralWork.available() ? 0 : 1) - (EmberWork.available() ? 0 : 1) - (RayVaultWork.available() ? 0 : 1) - (ImplosionWork.available() ? 0 : 1) - (ElectricImplosionWork.available() ? 0 : 1) - (PondWork.available() ? 0 : 1) - (VatWork.available() ? 0 : 1) - (QuenchWork.available() ? 0 : 1) - (PackWork.available() ? 0 : 1) - (ZyngenWork.available() ? 0 : 1) - (VoidWork.available() ? 0 : 1) - (DeepRigWork.available() ? 0 : 1) - (VacuumWork.available() ? 0 : 1) && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
             "every controller, block and hatch can be crafted (" + machines + ", " + parts + ", " + hatches + "; missing " + SoloCrafting.MISSING + "; no name " + names + "; with a part nothing is " + none + ")");
     }
 
@@ -661,6 +709,119 @@ public class GrandSelfTest {
         b.slots[8]=VatWork.stock(8);
         check(b.ampsWanted(512)==1 && b.ampsWanted(2048)==0 && VatWork.multiplier(0,64000,1000)==1001
             && VatWork.multiplier(32000,64000,1000)==1001, "HV, and the full rate with any outlet");
+    }
+
+    private void deep97() {
+        GrandKind k=GrandKind.DEEP_RIG;
+        TileGrandMachine m=machine(k,2);
+        SoloSelfTest.tier(m,9);
+        check(DeepRigWork.available() && DeepRigWork.donor().getItemDamage()==15567
+            && GrandWork.of(k) instanceof DeepRigWork,"research donor and UHV fittings");
+        check(m.length==9 && k.shape.width()==9 && k.shape.top()==14 && !k.wet()
+            && m.fluidOut.length==12 && m.fluidCap()==32_768_000 && !m.pulls(),"deep rig and outlet count");
+        check(m.valid(0,DeepRigWork.casing()) && m.valid(2,DeepRigWork.iridium()) && m.valid(3,DeepRigWork.computer())
+            && m.valid(4,DeepRigWork.pipe()) && !m.valid(5,DeepRigWork.pipe())
+            && m.wants(DeepRigWork.pipe())==0,"retained drilling stock");
+        check(DeepRigWork.price(9)==33030144L && DeepRigWork.price(13)==8455716864L
+            && DeepRigWork.parallel(9)==1 && DeepRigWork.parallel(13)==9
+            && DeepRigWork.range(0)==8 && DeepRigWork.range(3)==1,"pulse arithmetic");
+        FluidStack f=new FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER,1);
+        FluidStack[] plan=DeepRigWork.plan(m,f,32_768_001L);
+        check(plan!=null && plan[0].amount==32_768_000 && plan[1].amount==1 && m.fluidOut[0]==null
+            && DeepRigWork.plan(m,f,393_216_001L)==null,"multi-tank proof and output refusal");
+    }
+
+    private void zyngen95() {
+        GrandKind k=GrandKind.ZYNGEN;
+        TileGrandMachine m=machine(k,2);
+        SoloSelfTest.tier(m,4);
+        m.checkIn=0;
+        m.circuit=m.overclock=0;
+        m.eu=1350;
+        check(GrandWork.of(k) instanceof ZyngenWork && ZyngenWork.available()
+            && ZyngenWork.donor().getItemDamage()==31023,"Zyngen and EV service parts");
+        check(m.length==3 && k.shape.width()==3 && k.shape.top()==5 && !k.wet() && !m.pulls(),"alloy tower");
+        m.slots[0]=gregtech.api.util.GTOreDictUnificator.get(gregtech.api.enums.OrePrefixes.ingot,
+            gregtech.api.enums.Materials.Copper,3L);
+        m.slots[4]=gregtech.api.util.GTOreDictUnificator.get(gregtech.api.enums.OrePrefixes.ingot,
+            gregtech.api.enums.Materials.Tin,1L);
+        ItemStack result=gregtech.api.util.GTOreDictUnificator.get(gregtech.api.enums.OrePrefixes.ingot,
+            gregtech.api.enums.Materials.Bronze,4L);
+        ItemStack coil=ItemList.Casing_Coil_Cupronickel.get(16L);
+        check(m.valid(8,coil) && !m.valid(8,m.slots[0]) && !m.valid(1,coil),"heating socket");
+        m.slots[8]=coil;
+        check(m.parallel()==4 && SteamRecipes.start(m)==null,"four lanes, isolated buses");
+        m.slots[5]=m.slots[0];
+        m.slots[0]=null;
+        m.changed=true;
+        m.clock++;m.work();
+        check(m.job!=null && m.eu==675 && m.slots[4]==null && m.slots[5]==null,"first alloy tick");
+        m.clock++;m.work();
+        check(m.finished==1 && m.eu==0 && m.slots[8].stackSize==16 && m.slots[9]!=null
+            && m.slots[9].stackSize==4 && result.isItemEqual(m.slots[9]), "four bronze for 1350 EU");
+    }
+
+    private void quench93() {
+        GrandKind k=GrandKind.QUENCH;
+        TileGrandMachine m=machine(k,2);
+        SoloSelfTest.tier(m,4);
+        check(GrandWork.of(k) instanceof QuenchWork && QuenchWork.available()
+            && QuenchWork.donor().getItemDamage()==15556,"Quench donor");
+        check(k.shape.width()==7 && k.shape.top()==5 && m.length==5 && !k.wet(),"Quench shell");
+        check(m.valid(6,QuenchWork.casing()) && m.valid(7,QuenchWork.frames())
+            && !m.valid(8,QuenchWork.frames()),"Quench stock");
+        QuenchWork w=(QuenchWork)GrandWork.of(k);
+        check(w.lanes(m,1)==32 && w.rate(m,1,16,30,256)==1024 && w.divisor(16)==80,"EV quench");
+        for (int i=1;i<=2;i++) {
+            ItemStack s=SteamRecipes.circuit(i);
+            GTRecipe r=SteamRecipes.find(RecipeMaps.multiblockRockBreakerRecipes,new ItemStack[]{s},
+                new net.minecraftforge.fluids.FluidStack[0],m.volts(),null);
+            check(QuenchWork.supported(r,s) && r.mOutputs.length==1 && r.mDuration==16 && r.mEUt==30
+                && r.mOutputs[0].isItemEqual(new ItemStack(i==1?net.minecraft.init.Blocks.cobblestone:net.minecraft.init.Blocks.stone)),
+                "Basic rock recipe "+i);
+        }
+    }
+
+    private void parcel94() {
+        GrandKind k = GrandKind.WAREHOUSE;
+        TileGrandMachine b = machine(k, 2);
+        SoloSelfTest.tier(b, 5);
+        b.checkIn = 0;
+        check(GrandWork.of(k) instanceof PackWork && PackWork.available() && PackWork.donor().getItemDamage()==15513,
+            "native packager and stock");
+        check(b.length==3 && k.shape.width()==5 && k.shape.top()==3 && b.ampsWanted(8192)==0
+            && !b.pulls() && b.amps()==1, "Parcel Loom and empty tray");
+        check(b.valid(4,PackWork.stock(4)) && b.valid(7,PackWork.stock(7)), "casing and pipe");
+        b.slots[8]=PackWork.stock(8);
+        check(b.ampsWanted(8192)==1 && b.ampsWanted(32768)==0 && PackWork.parallel(b)==80, "IV and lane cap");
+    }
+
+    private void vein96() {
+        GrandKind k = GrandKind.VOID_MINER;
+        TileGrandMachine b = machine(k, 2);
+        SoloSelfTest.tier(b, 6);
+        b.checkIn = 0;
+        check(GrandWork.of(k) instanceof VoidWork && VoidWork.available() && VoidWork.donor().getItemDamage()==12741,
+            "native void miner and stock");
+        check(b.length==7 && k.shape.width()==7 && k.shape.top()==9 && b.ampsWanted(32768)==0
+            && !b.pulls() && b.amps()==1, "Vein Loom and empty tray");
+        check(b.valid(4,VoidWork.stock(4)) && b.valid(7,VoidWork.stock(7)), "mining and rebolted casings");
+        b.slots[8]=VoidWork.stock(8);
+        check(b.ampsWanted(32768)==1 && b.ampsWanted(131072)==0 && VoidWork.draws(0)==1 && VoidWork.draws(2)==16, "LuV and batch cap");
+    }
+
+    private void retort98() {
+        GrandKind k = GrandKind.VACUUM;
+        TileGrandMachine b = machine(k, 2);
+        SoloSelfTest.tier(b, 6);
+        b.checkIn = 0;
+        check(GrandWork.of(k) instanceof VacuumWork && VacuumWork.available() && VacuumWork.donor().getItemDamage()==995,
+            "native vacuum furnace and stock");
+        check(b.length==3 && k.shape.width()==3 && k.shape.top()==5 && b.ampsWanted(32768)==0
+            && !b.pulls() && b.amps()==4 && b.slots.length==ComponentSlots.SIZE, "Retort and empty tray");
+        check(b.valid(ComponentSlots.FIRST,VacuumWork.stock(0)) && b.valid(ComponentSlots.FIRST+1,VacuumWork.stock(1)), "vacuum casings and coils");
+        b.slots[ComponentSlots.FIRST+2]=VacuumWork.stock(2);
+        check(b.ampsWanted(32768)==4 && b.ampsWanted(131072)==0 && VacuumWork.heat(VacuumWork.stock(1))>=7200, "LuV and heat cap");
     }
 
     private void neutral86() {
@@ -1470,7 +1631,7 @@ public class GrandSelfTest {
             b.each((x, yy, z) -> {
                 if (GrandShape.port(world.getBlockMetadata(x, yy, z) & 7)) at.add(new int[] { x, yy, z });
             });
-            if (at.size() != (k == GrandKind.BIO_CHAMBER ? 0 : k == GrandKind.PRECISE ? 7 : k == GrandKind.TRANSFORM ? 6 : k == GrandKind.FISHING ? 5 : k == GrandKind.DIGESTER ? 8 : k == GrandKind.CHEMICAL ? 2 : k == GrandKind.FUSION ? 21 : k == GrandKind.EXTREME ? 5 : k == GrandKind.THERMAL_BOILER ? 7 : PowerRules.rotating(k) ? 6 : k == GrandKind.THORIUM ? 6 : k == GrandKind.XL_EXCHANGER ? 5 : k == GrandKind.LAPOTRONIC ? 3 : k == GrandKind.ACTIVE_TRANSFORMER ? 3 : k == GrandKind.NEUTRAL_ENGINE ? 4 : k == GrandKind.EXOTHERMIC_HEARTH ? 8 : k == GrandKind.ELECTRIC_IMPLOSION ? 6 : k == GrandKind.IMPLOSION ? 5 : k == GrandKind.FUEL_PROCESSING ? 7 : k == GrandKind.SPARGE ? 11 : (PowerRules.engine(k) || k == GrandKind.OXIDE) ? 4 : k == GrandKind.LARGE_REACTOR ? 5 : k == GrandKind.NAQUADAH_REFINERY ? 6 : 2)) bad += k + " has " + at.size() + " places for hatches; ";
+            if (at.size() != (k == GrandKind.BIO_CHAMBER ? 0 : k == GrandKind.PRECISE ? 7 : k == GrandKind.TRANSFORM ? 6 : k == GrandKind.FISHING ? 5 : k == GrandKind.DIGESTER ? 8 : k == GrandKind.CHEMICAL ? 2 : k == GrandKind.FUSION ? 21 : k == GrandKind.EXTREME ? 5 : k == GrandKind.THERMAL_BOILER ? 7 : PowerRules.rotating(k) ? 6 : k == GrandKind.THORIUM ? 6 : k == GrandKind.XL_EXCHANGER ? 5 : k == GrandKind.LAPOTRONIC ? 3 : k == GrandKind.ACTIVE_TRANSFORMER ? 3 : k == GrandKind.NEUTRAL_ENGINE ? 4 : k == GrandKind.EXOTHERMIC_HEARTH ? 8 : k == GrandKind.QUENCH ? 3 : k == GrandKind.ELECTRIC_IMPLOSION ? 6 : k == GrandKind.DEEP_RIG ? 4 : k == GrandKind.ZYNGEN ? 5 : k == GrandKind.IMPLOSION ? 5 : k == GrandKind.FUEL_PROCESSING ? 7 : k == GrandKind.SPARGE ? 11 : (PowerRules.engine(k) || k == GrandKind.OXIDE) ? 4 : k == GrandKind.LARGE_REACTOR ? 5 : k == GrandKind.NAQUADAH_REFINERY ? 6 : 2)) bad += k + " has " + at.size() + " places for hatches; ";
             for (int h = 0; h < BlockGrandPart.HATCHES.length; h++) for (int[] p : at) {
                 world.setBlock(p[0], p[1], p[2], ModBlocks.grandHatch, h, 3);
                 b.check();

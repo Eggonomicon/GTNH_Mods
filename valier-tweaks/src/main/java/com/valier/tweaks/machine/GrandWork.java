@@ -96,6 +96,18 @@ abstract class GrandWork extends SoloWork {
                 return MachineProfile.gregTech() && PondWork.available() ? new PondWork() : null;
             case CULTURE_VAT:
                 return MachineProfile.gregTech() && VatWork.available() ? new VatWork() : null;
+            case DEEP_RIG:
+                return MachineProfile.gregTech() && DeepRigWork.available() ? new DeepRigWork() : null;
+            case ZYNGEN:
+                return MachineProfile.gregTech() && ZyngenWork.available() ? new ZyngenWork() : null;
+            case QUENCH:
+                return MachineProfile.gregTech() && QuenchWork.available() ? new QuenchWork() : null;
+            case WAREHOUSE:
+                return MachineProfile.gregTech() && PackWork.available() ? new PackWork() : null;
+            case VOID_MINER:
+                return MachineProfile.gregTech() && VoidWork.available() ? new VoidWork() : null;
+            case VACUUM:
+                return MachineProfile.gregTech() && VacuumWork.available() ? new VacuumWork() : null;
             case NUCLEAR_SALT:
                 return MachineProfile.gregTech() && NuclearSaltWork.available() ? new NuclearSaltWork() : null;
             case LFTR:

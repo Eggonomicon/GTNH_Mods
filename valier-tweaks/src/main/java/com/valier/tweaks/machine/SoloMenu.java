@@ -71,7 +71,7 @@ public class SoloMenu extends RecipeMenu {
     private static int[][] layout(World w, int x, int y, int z) {
         if (!(w.getBlock(x, y, z) instanceof BlockGrandMachine)) return AT;
         GrandKind k = BlockGrandMachine.kind(w, x, y, z);
-        return (k == GrandKind.COMPONENT || k == GrandKind.EXOTHERMIC_HEARTH || k == GrandKind.HTGR || PowerRules.xl(k) > 0) ? COMPONENT : k == GrandKind.ASSEMBLY ? LINE : AT;
+        return (k == GrandKind.COMPONENT || k == GrandKind.EXOTHERMIC_HEARTH || k == GrandKind.VACUUM || k == GrandKind.HTGR || PowerRules.xl(k) > 0) ? COMPONENT : k == GrandKind.ASSEMBLY ? LINE : AT;
     }
 
     /** The assembly line: sixteen parts in rows of six, the data stick after them, and one place for what it makes. */
@@ -93,7 +93,7 @@ public class SoloMenu extends RecipeMenu {
     }
 
     public int at(int slot, int xy) {
-        return ((kind == GrandKind.COMPONENT || kind == GrandKind.EXOTHERMIC_HEARTH || kind == GrandKind.HTGR || PowerRules.xl(kind) > 0) ? COMPONENT : kind == GrandKind.ASSEMBLY ? LINE : AT)[slot][xy];
+        return ((kind == GrandKind.COMPONENT || kind == GrandKind.EXOTHERMIC_HEARTH || kind == GrandKind.VACUUM || kind == GrandKind.HTGR || PowerRules.xl(kind) > 0) ? COMPONENT : kind == GrandKind.ASSEMBLY ? LINE : AT)[slot][xy];
     }
 
     @Override
@@ -126,7 +126,7 @@ public class SoloMenu extends RecipeMenu {
         t.setLong("Volts", m.volts());
         t.setInteger("Amps", GridWork.managed(kind) ? GridWork.packets(m, false) : m.amps());
         t.setBoolean("ArcaneProcess", kind == GrandKind.RAIN || routing());
-        if (kind == GrandKind.XL_EXCHANGER) t.setBoolean("PowerFlow", true);
+        if (kind == GrandKind.XL_EXCHANGER || kind == GrandKind.DEEP_RIG) t.setBoolean("PowerFlow", true);
         if (kind == GrandKind.SOLAR_TOWER || kind == GrandKind.RAIN || routing() || kind == GrandKind.THERMAL_BOILER || kind == GrandKind.COOLING || kind == GrandKind.EXTREME) t.setBoolean("PowerFlow", true);
         if (PowerRules.managed(kind)) {
             t.setBoolean("PowerFlow", true);
@@ -210,6 +210,12 @@ public class SoloMenu extends RecipeMenu {
             return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : PondWork.slot(slot, st));
         if (kind == GrandKind.CULTURE_VAT && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : VatWork.slot(slot, st));
+        if (kind == GrandKind.WAREHOUSE && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : PackWork.slot(slot, st));
+        if (kind == GrandKind.VOID_MINER && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : VoidWork.slot(slot, st));
+        if (kind == GrandKind.VACUUM && (slot >= 0 && slot < TileRecipeMachine.IN || ComponentSlots.extra(slot)))
+            return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : VacuumWork.slot(slot, st));
         if (kind == GrandKind.LFTR && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : LFTRWork.slot(slot, st));
         if (kind == GrandKind.SPARGE && slot >= 0 && slot < TileRecipeMachine.IN)
@@ -232,6 +238,8 @@ public class SoloMenu extends RecipeMenu {
         }
         if (kind == GrandKind.FUEL_PROCESSING && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && FuelProcessingWork.slot(slot, st);
+        if (kind == GrandKind.DEEP_RIG && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && (m instanceof TileGrandMachine ? m.valid(slot,st) : DeepRigWork.slot(slot,st));
         if (kind == GrandKind.XL_EXCHANGER && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && CascadeWork.slot(slot, st);
         if (kind == GrandKind.LAPOTRONIC && slot >= 0 && slot < TileRecipeMachine.IN)
@@ -240,7 +248,7 @@ public class SoloMenu extends RecipeMenu {
             return MachineProfile.gregTech() && ActiveWork.slot(slot, st);
         if (kind == GrandKind.NEUTRAL_ENGINE && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && NeutralWork.slot(slot, st);
-        if ((kind == GrandKind.IMPLOSION || kind == GrandKind.ELECTRIC_IMPLOSION) && slot >= 0 && slot < TileRecipeMachine.IN)
+        if ((kind == GrandKind.IMPLOSION || kind == GrandKind.ELECTRIC_IMPLOSION || kind == GrandKind.QUENCH || kind == GrandKind.ZYNGEN) && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && ImplosionWork.slot((GrandKind)kind,slot,st);
         if (kind == GrandKind.OXIDE && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && OxideWork.slot(slot, st);
@@ -290,6 +298,12 @@ public class SoloMenu extends RecipeMenu {
             return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : PondWork.slot(slot, st));
         if (kind == GrandKind.CULTURE_VAT && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : VatWork.slot(slot, st));
+        if (kind == GrandKind.WAREHOUSE && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : PackWork.slot(slot, st));
+        if (kind == GrandKind.VOID_MINER && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : VoidWork.slot(slot, st));
+        if (kind == GrandKind.VACUUM && (slot >= 0 && slot < TileRecipeMachine.IN || ComponentSlots.extra(slot)))
+            return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : VacuumWork.slot(slot, st));
         if (kind == GrandKind.LFTR && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : LFTRWork.slot(slot, st));
         if (kind == GrandKind.SPARGE && slot >= 0 && slot < TileRecipeMachine.IN)
@@ -312,6 +326,8 @@ public class SoloMenu extends RecipeMenu {
         }
         if (kind == GrandKind.FUEL_PROCESSING && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && FuelProcessingWork.slot(slot, st);
+        if (kind == GrandKind.DEEP_RIG && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && (m instanceof TileGrandMachine ? m.valid(slot,st) : DeepRigWork.slot(slot,st));
         if (kind == GrandKind.XL_EXCHANGER && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && CascadeWork.slot(slot, st);
         if (kind == GrandKind.LAPOTRONIC && slot >= 0 && slot < TileRecipeMachine.IN)
@@ -320,7 +336,7 @@ public class SoloMenu extends RecipeMenu {
             return MachineProfile.gregTech() && ActiveWork.slot(slot, st);
         if (kind == GrandKind.NEUTRAL_ENGINE && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && NeutralWork.slot(slot, st);
-        if ((kind == GrandKind.IMPLOSION || kind == GrandKind.ELECTRIC_IMPLOSION) && slot >= 0 && slot < TileRecipeMachine.IN)
+        if ((kind == GrandKind.IMPLOSION || kind == GrandKind.ELECTRIC_IMPLOSION || kind == GrandKind.QUENCH || kind == GrandKind.ZYNGEN) && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && ImplosionWork.slot((GrandKind)kind,slot,st);
         if (kind == GrandKind.OXIDE && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && OxideWork.slot(slot, st);

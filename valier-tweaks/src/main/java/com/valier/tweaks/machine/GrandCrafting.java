@@ -723,6 +723,93 @@ final class GrandCrafting {
                     'B', brass, 'K', core);
                 continue;
             }
+            if (k == GrandKind.QUENCH) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!QuenchWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "EXF", "IMO", "BKB",
+                    'E', QuenchWork.energy(), 'X', QuenchWork.donor(), 'F', QuenchWork.muffler(),
+                    'I', QuenchWork.input(), 'M', QuenchWork.maintenance(), 'O', QuenchWork.output(),
+                    'B', brass, 'K', core);
+                continue;
+            }
+            if (k == GrandKind.WAREHOUSE) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!PackWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "IXO", "MCF", "BKB",
+                    'I', PackWork.inputBus(), 'X', PackWork.donor(), 'O', PackWork.outputBus(),
+                    'M', PackWork.maintenance(), 'C', ValierRecipes.circuit(5), 'F', PackWork.muffler(),
+                    'B', brass, 'K', core);
+                continue;
+            }
+            if (k == GrandKind.ZYNGEN) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!ZyngenWork.available()) continue;
+                ItemStack outer = ZyngenWork.casing().copy();
+                ItemStack lining = ZyngenWork.encasement().copy();
+                if (outer.getMaxStackSize() < 12 || lining.getMaxStackSize() < 8) continue;
+                outer.stackSize = 12;
+                lining.stackSize = 8;
+                ValierRecipes.assembler(BlockGrandMachine.item(k,1), 60, 1920,
+                    ZyngenWork.donor(), outer, lining, ZyngenWork.input(), ZyngenWork.output(),
+                    ZyngenWork.energy(), ZyngenWork.muffler(), ZyngenWork.maintenance(), core.copy());
+                continue;
+            }
+            if (k == GrandKind.VOID_MINER) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!VoidWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "IXO", "MCF", "BKB",
+                    'I', VoidWork.inputBus(), 'X', VoidWork.donor(), 'O', VoidWork.outputBus(),
+                    'M', VoidWork.maintenance(), 'C', ValierRecipes.circuit(6), 'F', VoidWork.input(),
+                    'B', brass, 'K', core);
+                continue;
+            }
+            if (k == GrandKind.DEEP_RIG) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!DeepRigWork.available()) continue;
+                ItemStack outer = DeepRigWork.casing().copy();
+                ItemStack frames = DeepRigWork.frames().copy();
+                ItemStack sheets = DeepRigWork.sheets().copy();
+                if (outer.getMaxStackSize() < 38 || frames.getMaxStackSize() < 38 || sheets.getMaxStackSize() < 8) continue;
+                outer.stackSize = frames.stackSize = 38;
+                sheets.stackSize = 8;
+                ValierRecipes.assembler(BlockGrandMachine.item(k,1), 60, 1966080,
+                    DeepRigWork.donor(), outer, frames, sheets, DeepRigWork.input(), DeepRigWork.output(),
+                    DeepRigWork.energy(), DeepRigWork.maintenance(), core.copy());
+                continue;
+            }
+            if (k == GrandKind.VACUUM) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!VacuumWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "IXO", "LDR", "MKB",
+                    'I', VacuumWork.inputBus(), 'X', VacuumWork.donor(), 'O', VacuumWork.outputBus(),
+                    'L', VacuumWork.input(), 'D', VacuumWork.maintenance(), 'R', VacuumWork.output(),
+                    'M', VacuumWork.muffler(), 'K', core, 'B', brass);
+                continue;
+            }
             Object[] o = of(k);
             int t = (Integer) o[0];
             SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THT", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'H', SoloCrafting.HULL[t], 'B',

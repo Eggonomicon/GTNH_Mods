@@ -385,7 +385,7 @@ public abstract class TileRecipeMachine extends TileMachine {
             return;
         }
         if (this instanceof TileGrandMachine && (((TileGrandMachine)this).kind()==GrandKind.IMPLOSION
-            || ((TileGrandMachine)this).kind()==GrandKind.ELECTRIC_IMPLOSION)) {
+            || ((TileGrandMachine)this).kind()==GrandKind.ELECTRIC_IMPLOSION || ((TileGrandMachine)this).kind()==GrandKind.QUENCH || ((TileGrandMachine)this).kind()==GrandKind.ZYNGEN)) {
             if (!MachineProfile.gregTech()) { status=STOPPED; return; }
             if (ImplosionWork.step((TileGrandMachine)this)) {
                 finish();
@@ -411,6 +411,33 @@ public abstract class TileRecipeMachine extends TileMachine {
                 return;
             }
             lvl=VatWork.boost(basin);
+        }
+        boolean parcel94 = this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.WAREHOUSE;
+        if (parcel94) {
+            TileGrandMachine rack=(TileGrandMachine)this;
+            if (!MachineProfile.gregTech() || !PackWork.ready(rack)) {
+                status = why == 0 ? STOPPED : why;
+                return;
+            }
+            lvl=PackWork.boost(rack);
+        }
+        boolean vein96 = this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.VOID_MINER;
+        if (vein96) {
+            TileGrandMachine rack=(TileGrandMachine)this;
+            if (!MachineProfile.gregTech() || !VoidWork.ready(rack,clock < helpUntil ? 1 + help : 1)) {
+                status = why == 0 ? STOPPED : why;
+                return;
+            }
+            lvl=VoidWork.boost(rack);
+        }
+        boolean retort98 = this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.VACUUM;
+        if (retort98) {
+            TileGrandMachine rack=(TileGrandMachine)this;
+            if (!MachineProfile.gregTech() || !VacuumWork.ready(rack,clock < helpUntil ? 1 + help : 1)) {
+                status = why == 0 ? STOPPED : why;
+                return;
+            }
+            lvl=VacuumWork.boost(rack);
         }
         boolean magic = lvl > 0 && charge >= Math.max(1, drain(lvl));
         if (!magic) lvl = 0; // 2.24.0: an overclock is paid in magic, never in more EU or steam
@@ -438,6 +465,18 @@ public abstract class TileRecipeMachine extends TileMachine {
         }
         if (vat92) {
             VatWork.paid((TileGrandMachine)this);
+            if (magic) ((TileGrandMachine)this).onMagic = true;
+        }
+        if (parcel94) {
+            PackWork.paid((TileGrandMachine)this);
+            if (magic) ((TileGrandMachine)this).onMagic = true;
+        }
+        if (vein96) {
+            VoidWork.paid((TileGrandMachine)this);
+            if (magic) ((TileGrandMachine)this).onMagic = true;
+        }
+        if (retort98) {
+            VacuumWork.paid((TileGrandMachine)this);
             if (magic) ((TileGrandMachine)this).onMagic = true;
         }
         if (this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.NUCLEAR_SALT && MachineProfile.gregTech())

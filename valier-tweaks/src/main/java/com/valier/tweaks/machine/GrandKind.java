@@ -108,7 +108,13 @@ public enum GrandKind implements MachineKind {
     IMPLOSION("aether_implosion_press", "Aether Implosion Press", 0xC483FA, 2, false, 1, .5, .9),
     ELECTRIC_IMPLOSION("aether_containment_press", "Aether Containment Press", 0x57DEEF, 2, true, 1, .5, .9),
     ALGAE_POND("bloom_basin", "Bloom Basin", 0x71DE94, 0, false, 1, .4, .8),
-    CULTURE_VAT("lumen_cistern", "Lumen Cistern", 0xFF7597, 0, true, 1, .4, .8);
+    CULTURE_VAT("lumen_cistern", "Lumen Cistern", 0xFF7597, 0, true, 1, .4, .8),
+    QUENCH("quench_foundry", "Quench Foundry", 0x68DFFA, 0, false, 1, .16666666666666666, .675),
+    WAREHOUSE("parcel_loom", "Arcane Parcel Loom", 0xEEB758, 0, false, 1, .4, .8, "Pack", "Unpack"),
+    ZYNGEN("aether_alloy_spire", "Aether Alloy Spire", 0xF58C38, 2, false, 1, .5, .9),
+    VOID_MINER("astral_vein_loom", "Astral Vein Loom", 0x8BEAFF, 0, true, 1, .4, .8, "Allow", "Block", "Batch allow", "Batch block"),
+    DEEP_RIG("aether_eternal_well", "Aether Eternal Well", 0x3ADFE7, 0, false, 1, .5, .9, "8x8", "4x4", "2x2", "1x1"),
+    VACUUM("aether_retort", "Aether Retort", 0xFF8A39, 0, true, 1, .4, .45, "Vacuum furnace", "Dehydrate");
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -293,6 +299,18 @@ public enum GrandKind implements MachineKind {
                 return "Fill both inner layers with source water. Keep fittings in slots 5 to 9.";
             case CULTURE_VAT:
                 return "Slot 5 holds the exact special item. Aim for a half-full outlet. Keep fittings in slots 6 to 9.";
+            case QUENCH:
+                return "Set program 1 for cobble or 2 for stone. Check slots 7 to 9 and the roof vent.";
+            case WAREHOUSE:
+                return "Clear the top vent. Feed slots 1 to 4. Keep depot fittings in 5 to 9.";
+            case ZYNGEN:
+                return "Keep one recipe in each bank. Slot 9 holds 16 matching heating coils.";
+            case VOID_MINER:
+                return "Start in Block with slots 1 to 4 empty. Check local ores and LuV hardware in 5 to 9.";
+            case DEEP_RIG:
+                return "Survey beneath the controller. Keep the drilling stock in slots 1 to 5.";
+            case VACUUM:
+                return "Clear the flue. Fit ten Vacuum Casings, 24 coils and a matching energy hatch in tray 2.";
             case OXIDE:
                 return "Fit an electrolyte and maintenance hatch. Feed oxygen and fuel gas for EU, then steam.";
             case THERMAL_WELL:

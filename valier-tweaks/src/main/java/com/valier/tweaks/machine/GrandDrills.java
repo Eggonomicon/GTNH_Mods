@@ -6,17 +6,16 @@ import java.util.List;
 import java.util.Map;
 
 import net.minecraft.block.Block;
-import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.world.WorldServer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
-import net.minecraft.world.gen.ChunkProviderServer;
+import com.gtnewhorizon.gtnhlib.util.data.ImmutableBlockMeta;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 
-import com.valier.tweaks.pipe.TeamScope;
 
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.OrePrefixes;
@@ -106,8 +105,7 @@ final class GrandDrills {
      * 4 at HV, 6 at EV and 9 from IV on. Each ore comes out crushed, three times, with what its grinding gives beside it (likelier
      * on magic), and cobblestone goes where it was. 2,000 L of drilling fluid an ore, or 8 charge.
      * <p>
-     * One chunk at a time is looked through, a few layers a tick; a chunk that isn't loaded is, and let go afterwards. Chunks
-     * another team claimed are left alone.
+     * Scan loaded, authorized chunks only. Retry deferred positions without claiming chunk tickets.
      */
     static final class Ore extends SoloWork {
 
@@ -119,14 +117,51 @@ final class GrandDrills {
             return tier >= 5 ? 9 : tier == 4 ? 6 : tier == 3 ? 4 : 3;
         }
 
-        /** What it has found and where it looks. */
+        private static final String LATER = "OreDeferred97";
         private static final class Look {
+            final OreAccess access;
+            int at=-1,cx,cz,y,retry;
+            boolean busy,later;
+            java.lang.ref.WeakReference<Chunk> target;
+            // id << 32 | metadata << 16 | y << 8 | z << 4 | x. One 16-layer slice at most.
+            final java.util.ArrayDeque<Long> found = new java.util.ArrayDeque<>();
 
-            int cx, cz, y = -1;
-            boolean open, loaded;
-            /** x | z << 4 | y << 8 */
-            final java.util.ArrayDeque<Integer> found = new java.util.ArrayDeque<>();
+            Look(OreAccess a) { access=a; }
+            void done(TileGrandMachine m,boolean defer) {
+                int n=chunks(m),size=(n+31)/32;
+                int[] bits=m.own.getIntArray(LATER);
+                if (bits.length==size || defer) {
+                    int[] b=java.util.Arrays.copyOf(bits,size);
+                    if (defer) b[at>>>5]|=1<<(at&31);
+                    else b[at>>>5]&=~(1<<(at&31));
+                    if (!java.util.Arrays.equals(b,bits)) {
+                        m.own.setIntArray(LATER,b);
+                        m.saveSoon();
+                    }
+                }
+                if (m.own.getInteger("At")==at) {
+                    m.own.setInteger("At",at+1);
+                    m.saveSoon();
+                    m.changed=true;
+                }
+                found.clear();
+                at=-1;
+                target=null;
+                later=false;
+            }
         }
+
+        private static int pending(TileGrandMachine g,int from) {
+            int[] retry=g.own.getIntArray(LATER);
+            if (retry.length==0) return -1;
+            int n=chunks(g);
+            for(int j=0;j<n;j++) {
+                int i=(from+j)%n;
+                if ((i>>>5)<retry.length && (retry[i>>>5]&(1<<(i&31)))!=0) return i;
+            }
+            return -1;
+        }
+
 
         @Override
         boolean takes(ItemStack[] make, int mode, ItemStack s) {
@@ -152,71 +187,148 @@ final class GrandDrills {
 
         @Override
         TileRecipeMachine.Job start(TileSoloMachine m) {
-            TileGrandMachine g = (TileGrandMachine) m;
-            World w = m.getWorldObj();
-            NBTTagCompound own = g.own;
-            if (own.getInteger("Range") != range(m.tier())) {
-                own.setInteger("Range", range(m.tier()));
-                own.setInteger("At", 0);
+            if (!(m instanceof TileGrandMachine) || !(m.getWorldObj() instanceof WorldServer)) return null;
+            TileGrandMachine g=(TileGrandMachine)m;
+            Look l=g.live instanceof Look ? (Look)g.live : null;
+            if (l!=null && l.busy) return null;
+            if (l==null) l=new Look(new OreAccess(g,(WorldServer)m.getWorldObj()));
+            if (!l.access.ready(g)) {
                 leave(m);
-            }
-            Look l = g.live instanceof Look ? (Look) g.live : null;
-            if (l == null) g.live = l = new Look();
-            if (l.found.isEmpty()) {
-                if (l.open && l.y <= 0) { // this chunk is done
-                    leave(m);
-                    g.live = l = new Look();
-                    own.setInteger("At", own.getInteger("At") + 1);
-                }
-                if (own.getInteger("At") >= chunks(m)) {
-                    m.why = TileSoloMachine.DRY;
-                    return null;
-                }
-                look(m, l, own.getInteger("At"));
-                m.changed = true; // on with it next tick
-                if (l.found.isEmpty()) {
-                    m.why = SEEKING;
-                    return null;
-                }
-            }
-            int have = GrandWork.has(m, fluid()), free = Math.min(AT_ONCE, l.found.size());
-            int n = Math.min(free, have / FLUID);
-            boolean magic = n == 0;
-            if (magic) n = Math.min(free, (int) (m.charge / CHARGE));
-            if (n == 0) {
-                m.why = TileSoloMachine.NO_MUD;
+                m.why=SEEKING;
                 return null;
             }
-            List<ItemStack> out = new ArrayList<>();
-            List<Integer> chance = new ArrayList<>();
-            int did = 0;
-            while (did < n && !l.found.isEmpty()) {
-                int q = l.found.peek(), x = (l.cx << 4) + (q & 15), z = (l.cz << 4) + (q >> 4 & 15), y = q >> 8;
-                if (!ore(w.getBlock(x, y, z), w.getBlockMetadata(x, y, z))) { // someone was here first
+            g.live=l;
+            l.busy=true;
+            try {
+                return next(g,l);
+            } finally {
+                l.busy=false;
+            }
+        }
+
+        private TileRecipeMachine.Job next(TileGrandMachine m,Look l) {
+            WorldServer w=l.access.world;
+            NBTTagCompound own=m.own;
+            int r=range(m.tier()), nChunks=chunks(m);
+            if (own.getInteger("Range")!=r || own.getInteger("At")<0 || own.getInteger("At")>nChunks) {
+                own.setInteger("Range",r);
+                own.setInteger("At",0);
+                own.removeTag(LATER);
+                l.at=-1;
+                l.target=null;
+                l.found.clear();
+                l.later=false;
+                m.saveSoon();
+            }
+            m.why=SEEKING;
+            if (l.at!=-1 && l.y<=0 && l.found.isEmpty()) {
+                l.done(m,l.later);
+                return null;
+            }
+            if (l.at<0) {
+                int at=own.getInteger("At");
+                if (at==nChunks) {
+                    at=pending(m,l.retry);
+                    if (at<0) {
+                        m.why=TileSoloMachine.DRY;
+                        return null;
+                    }
+                    l.retry=(at+1)%nChunks;
+                }
+                l.at=at;
+                l.cx=(m.xCoord>>4)-r+at%(2*r);
+                l.cz=(m.zCoord>>4)-r+at/(2*r);
+                l.y=m.yCoord-1;
+            }
+            Chunk chunk=l.access.permitted(l.cx,l.cz);
+            if (chunk==null || l.target!=null && l.target.get()!=chunk) {
+                l.done(m,true);
+                return null;
+            }
+            if (l.target==null) l.target=new java.lang.ref.WeakReference<>(chunk);
+            if (l.found.isEmpty()) {
+                look(chunk,l);
+                if (l.found.isEmpty()) {
+                    m.changed=true;
+                    return null;
+                }
+            }
+            int have=GrandWork.has(m,fluid()),free=Math.min(AT_ONCE,l.found.size());
+            int n=Math.min(free,have/FLUID);
+            boolean magic=n==0;
+            if (magic) n=(int)Math.min(free,m.charge/CHARGE);
+            if (n<=0) {
+                m.why=TileSoloMachine.NO_MUD;
+                return null;
+            }
+            List<ItemStack> out=new ArrayList<>();
+            List<Integer> chance=new ArrayList<>();
+            int did=0;
+            for(int tries=0; tries<AT_ONCE && did<n && !l.found.isEmpty();tries++) {
+                if (m.live!=l) break;
+                long raw=l.found.peek();
+                int q=(int)raw, x=(l.cx<<4)+(q&15), z=(l.cz<<4)+(q>>4&15), y=q>>8&255;
+                Block b=Block.getBlockById((int)(raw>>>32));
+                int meta=q>>>16;
+                if (b==null || !l.access.current(m,chunk,x,y,z,b,meta)) {
                     l.found.poll();
+                    l.later=true;
                     continue;
                 }
-                List<ItemStack> now = new ArrayList<>(out);
-                List<Integer> how = new ArrayList<>(chance);
-                for (Object d : OreManager.mineBlock(w.rand, w, x, y, z, true, m.tier() + 4, true, true)) crush(m, (ItemStack) d, now, how);
-                if (now.size() > 9 && did > 0 || !m.fits(now.toArray(new ItemStack[0]), null, 1)) {
-                    if (did == 0) m.why = TileRecipeMachine.FULL;
+                List<ItemStack> now=new ArrayList<>(out.size()+2);
+                for (ItemStack prior:out) now.add(prior.copy());
+                List<Integer> how=new ArrayList<>(chance);
+                boolean drops=false;
+                for (Object d:OreManager.mineBlock(w.rand,w,x,y,z,true,m.tier()+4,true,true)) {
+                    if (!(d instanceof ItemStack) || ((ItemStack)d).stackSize<=0) continue;
+                    crush(m,(ItemStack)d,now,how);
+                    drops=true;
+                }
+                if (!drops || now.isEmpty()) {
+                    l.found.poll();
+                    l.later=true;
+                    continue;
+                }
+                ItemStack[] plan=now.toArray(new ItemStack[0]);
+                if (plan.length>9 || !m.fits(plan,null,1)) {
+                    m.why=TileRecipeMachine.FULL;
                     break;
                 }
-                OreManager.mineBlock(w.rand, w, x, y, z, true, m.tier() + 4, false, true);
+                ImmutableBlockMeta fill=l.access.approve(m,chunk,x,y,z,b,meta);
+                if (fill==null) {
+                    l.found.poll();
+                    l.later=true;
+                    continue;
+                }
+                // Veto listeners may have altered the rig, its stock, output or the claim.
+                if (m.live!=l || !l.access.current(m,chunk,x,y,z,b,meta)) break;
+                if (!m.fits(plan,null,1)) {
+                    m.why=TileRecipeMachine.FULL;
+                    break;
+                }
+                if (!(magic ? m.charge>=CHARGE : GrandWork.has(m,fluid())>=FLUID)) {
+                    m.why=TileSoloMachine.NO_MUD;
+                    break;
+                }
+                // Native mineBlock(...,false,true) ignores failed replacements. Use its exact fill and check success.
                 l.found.poll();
-                out = now;
-                chance = how;
+                if (!w.setBlock(x,y,z,fill.getBlock(),fill.getBlockMeta(),3)
+                    || chunk.getBlock(x&15,y,z&15)!=fill.getBlock() || chunk.getBlockMetadata(x&15,y,z&15)!=fill.getBlockMeta()) {
+                    l.later=true;
+                    continue;
+                }
+                if (magic) m.charge-=CHARGE;
+                else GrandWork.use(m,fluid(),FLUID);
+                out=now;
+                chance=how;
                 did++;
             }
-            if (did == 0) {
-                m.changed = true;
-                if (m.why == 0) m.why = SEEKING;
+            if (did==0) {
+                if (m.why==SEEKING) m.changed=true;
                 return null;
             }
-            if (magic) m.charge -= did * CHARGE;
-            else GrandWork.use(m, fluid(), did * FLUID);
-            m.why = 0;
+            m.why=0;
+
             int[] c = new int[chance.size()];
             for (int i = 0; i < c.length; i++) c[i] = chance.get(i);
             int t = m.tier();
@@ -268,27 +380,7 @@ final class GrandDrills {
             return is;
         }
 
-        /** Some layers of the n-th chunk. */
-        private static void look(TileSoloMachine m, Look l, int n) {
-            World w = m.getWorldObj();
-            if (!l.open) {
-                int r = range(m.tier());
-                l.cx = (m.xCoord >> 4) - r + n % (2 * r);
-                l.cz = (m.zCoord >> 4) - r + n / (2 * r);
-                l.open = true;
-                l.y = m.yCoord - 1;
-                if (!TeamScope.mayUse(m.owner, w, l.cx << 4, l.cz << 4)) {
-                    l.y = 0;
-                    return;
-                }
-                if (!w.getChunkProvider()
-                    .chunkExists(l.cx, l.cz)) {
-                    if (w.getChunkProvider() instanceof ChunkProviderServer) ((ChunkProviderServer) w.getChunkProvider()).loadChunk(l.cx, l.cz);
-                    l.loaded = true;
-                    return;
-                }
-            }
-            Chunk c = w.getChunkFromChunkCoords(l.cx, l.cz);
+        private static void look(Chunk c,Look l) {
             Block last = null;
             int lastMeta = -1;
             boolean was = false;
@@ -303,24 +395,13 @@ final class GrandDrills {
                         last = b;
                         lastMeta = meta;
                     }
-                    if (was) l.found.add(i | l.y << 8);
+                    if (was) l.found.add((long)Block.getIdFromBlock(b)<<32 | (long)meta<<16 | i | l.y<<8);
                 }
             }
         }
 
-        /** Lets the chunk it loaded go again, unless someone is near. */
         private static void leave(TileSoloMachine m) {
-            TileGrandMachine g = (TileGrandMachine) m;
-            Look l = g.live instanceof Look ? (Look) g.live : null;
-            g.live = null;
-            if (l == null || !l.loaded) return;
-            World w = m.getWorldObj();
-            if (!(w.getChunkProvider() instanceof ChunkProviderServer)) return;
-            for (Object o : w.playerEntities) {
-                EntityPlayer p = (EntityPlayer) o;
-                if (Math.abs((int) p.posX - (l.cx << 4)) < 288 && Math.abs((int) p.posZ - (l.cz << 4)) < 288) return;
-            }
-            ((ChunkProviderServer) w.getChunkProvider()).unloadChunksIfNotNearSpawn(l.cx, l.cz);
+            ((TileGrandMachine)m).live=null;
         }
 
         @Override
@@ -332,6 +413,8 @@ final class GrandDrills {
         String note(TileSoloMachine m) {
             int n = chunks(m), at = Math.min(n, ((TileGrandMachine) m).own.getInteger("At"));
             Object l = ((TileGrandMachine) m).live;
+            if (at>=n && pending((TileGrandMachine)m,0)>=0)
+                return "Waiting on loaded, authorized ore chunks";
             return at >= n ? "All " + n + " chunks are done" : "Chunk " + (at + 1) + " of " + n + (l instanceof Look ? ", " + ((Look) l).found.size() + " ores found" : "");
         }
 
