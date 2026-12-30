@@ -17,6 +17,7 @@ For the fuel-fired pair see [Fire and first steel](kilns.md). The electric machi
 - **[Growing crops and trees](farms.md)** explains the Farm, Greenhouse and Arboretum.
 - **[Copying and carving](mass.md)** explains the two Copier modes.
 - **[Boards and imprints](circuits.md)** gives the hardware tray patterns.
+- **[Research and assembly](research.md)** explains the data stick and team routes.
 - **One controller for every tier.** It is LV as crafted. Put in a [Voltage Core](voltage_cores.md) for MV and up. Each core makes it do more at once.
 - **16 A**, and 16 more for each energy hatch. Without EU it runs on magical charge, 32 EU for each.
 - **No hatch is needed.** Any block takes and gives everything. A [hatch](grand_hatches.md) is for when you want only one thing to go through.

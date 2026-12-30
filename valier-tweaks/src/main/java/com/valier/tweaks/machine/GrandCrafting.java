@@ -31,6 +31,10 @@ final class GrandCrafting {
                 return new Object[] { 3, ItemList.SteamTurbine, ItemList.Electric_Motor_HV };
             case STARFIRE:
                 return new Object[] { 3, ItemList.GasTurbine, ItemList.Electric_Motor_HV };
+            case RESEARCH:
+                return new Object[] { 8, tectech.thing.CustomItemList.Machine_Multi_Research.get(1), ItemList.Sensor_UV };
+            case ASSEMBLY:
+                return new Object[] { 5, ItemList.Machine_Multi_Assemblyline, ItemList.Robot_Arm_IV };
             case PCB:
                 return new Object[] { 8, ItemList.PCBFactory, ItemList.Electric_Pump_UV };
             case CIRCUIT_LINE:
@@ -164,6 +168,7 @@ final class GrandCrafting {
             if ((k == GrandKind.FARM || k == GrandKind.GREENHOUSE)
                 && FarmWork.donor(k == GrandKind.FARM ? 1 : 2) == null) continue;
             if (k == GrandKind.CIRCUIT_LINE && bartworks.common.loaders.ItemRegistry.cal == null) continue;
+            if (k == GrandKind.RESEARCH && !tectech.thing.CustomItemList.Machine_Multi_Research.hasBeenSet()) continue;
             Object[] o = of(k);
             int t = (Integer) o[0];
             SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THT", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'H', SoloCrafting.HULL[t], 'B',

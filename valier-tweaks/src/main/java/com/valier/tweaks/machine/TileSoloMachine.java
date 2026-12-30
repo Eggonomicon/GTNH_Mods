@@ -181,7 +181,8 @@ public class TileSoloMachine extends TileRecipeMachine
     /** An infusion may have more parts than it has slots: it takes those straight from the barrels. */
     @Override
     boolean pulls() {
-        return kind() != SoloKind.INFUSER && kind() != GrandKind.CIRCUIT_LINE;
+        return kind() != SoloKind.INFUSER && kind() != GrandKind.CIRCUIT_LINE
+            && kind() != GrandKind.RESEARCH && kind() != GrandKind.ASSEMBLY;
     }
 
     @Override
@@ -313,7 +314,7 @@ public class TileSoloMachine extends TileRecipeMachine
             }
             if (!allowed()) {
                 status = STOPPED;
-                if (PowerRules.managed(kind())) {
+                if (PowerRules.managed(kind()) || kind() == GrandKind.RESEARCH) {
                     level = 0;
                     used = 0;
                     if (ledger != null) {

@@ -48,6 +48,10 @@ abstract class GrandWork extends SoloWork {
                 return new PowerWork(k);
             case RAIN:
                 return new Rainspire();
+            case RESEARCH:
+                return new ResearchWork();
+            case ASSEMBLY:
+                return new AssemblyWork();
             case PCB:
             case CIRCUIT_LINE:
                 return new CircuitWork(k);

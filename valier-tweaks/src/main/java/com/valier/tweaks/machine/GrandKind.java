@@ -51,7 +51,9 @@ public enum GrandKind implements MachineKind {
     ARBOR("verdant_arboretum", "Verdant Arboretum", 0xF9C460, 0, true, 1, .4, .8, "Timber", "With saplings"),
     COPIER("arcane_copier", "Arcane Copier", 0x81F2EF, 0, true, 4, .4, .7, "Element replication", "Carving"),
     PCB("runic_pcb_factory", "Runic PCB Factory", 0x86DFBA, 0, true, 1, .4, .8, "Normal traces", "Fine traces"),
-    CIRCUIT_LINE("arcane_circuit_line", "Arcane Circuit Line", 0xA59AFF, 0, true, 1, .4, .8);
+    CIRCUIT_LINE("arcane_circuit_line", "Arcane Circuit Line", 0xA59AFF, 0, true, 1, .4, .8),
+    RESEARCH("astral_research_station", "Astral Research Station", 0xAC9CFF, 0, false, 1, 1, .8),
+    ASSEMBLY("arcane_assembly_line", "Arcane Assembly Line", 0x6CDFEB, 0, true, 4, .4, .8);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -135,6 +137,10 @@ public enum GrandKind implements MachineKind {
                 return "Steam, one GT turbine rotor and an outlet for distilled water. HV core or better.";
             case STARFIRE:
                 return "Feed GT gas fuel and a turbine rotor. HV core or better.";
+            case RESEARCH:
+                return "One research sample in 1, blank data stick in 2. Keep team computation online.";
+            case ASSEMBLY:
+                return "Feed ordered parts with a recorded stick in 9 or use your team's data bank.";
             case PCB:
                 return "Fit the photolithography tray and rated glass. Select a valid board circuit.";
             case CIRCUIT_LINE:

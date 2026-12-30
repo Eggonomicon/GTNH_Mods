@@ -69,6 +69,10 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     boolean valid(int slot, net.minecraft.item.ItemStack s) {
         if (!super.valid(slot, s)) return false;
+        if (slot >= 0 && slot < IN && kind() == GrandKind.RESEARCH)
+            return MachineProfile.gregTech() && ResearchWork.slot(this, slot, s);
+        if (slot >= 0 && slot < IN && kind() == GrandKind.ASSEMBLY)
+            return MachineProfile.gregTech() && AssemblyWork.slot(this, slot, s);
         if (slot >= 0 && slot < IN && kind() == GrandKind.CIRCUIT_LINE)
             return MachineProfile.gregTech() && CircuitWork.slot(this, slot, s);
         return true;
@@ -77,6 +81,7 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     public int parallel() {
         GrandKind k = kind();
+        if (k == GrandKind.RESEARCH) return 1;
         int base = Math.max(1, k.each * (1 + tier()));
         return base + base / 4 * k.shape.sections(length);
     }

@@ -73,6 +73,7 @@ public class GrandSelfTest {
             .unregister(this);
         step("crafting", this::crafting);
         step("expansion", this::expansion);
+        step("research12", this::research12);
         step("circuits11", this::circuits11);
         step("masschain", this::masschain);
         step("gardens", this::gardens);
@@ -225,6 +226,17 @@ public class GrandSelfTest {
             check(ok, k.title + " facing " + f + " keeps the old core and steps through both additions");
             clear();
         }
+    }
+
+    private void research12() {
+        TileGrandMachine a = machine(GrandKind.ASSEMBLY, 5);
+        TileGrandMachine r = machine(GrandKind.RESEARCH, 2);
+        SoloSelfTest.tier(a, 5);
+        SoloSelfTest.tier(r, 8);
+        check(GrandWork.of(GrandKind.ASSEMBLY) instanceof AssemblyWork && !a.pulls(), "assembly ordered feed");
+        check(GrandWork.of(GrandKind.RESEARCH) instanceof ResearchWork && !r.pulls(), "station ordered feed");
+        check(GrandWork.of(GrandKind.ASSEMBLY).start(a) == null, "no empty assembly");
+        check(GrandWork.of(GrandKind.RESEARCH).ticks() && r.parallel() == 1, "metered station");
     }
 
     private void circuits11() {

@@ -74,6 +74,11 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + (k == GrandKind.PCB ? "Fine traces: twice the boards in four times the time." : "One imprint sets the line for good. Parts go in by NEI's order."));
             return;
         }
+        if (k == GrandKind.RESEARCH || k == GrandKind.ASSEMBLY) {
+            tip.add(g + (k == GrandKind.RESEARCH ? "Needs a UV core and your team's wireless computation." : "Needs an IV core and a written data stick, or your team's data bank."));
+            tip.add(l + (k == GrandKind.RESEARCH ? "On magic each unit of computation counts 2, 3 or 4 times." : "Parts go in by slot, in NEI's order."));
+            return;
+        }
         if (k == GrandKind.COPIER) {
             tip.add(g + "Needs an EV core. Copies the element on a data orb, or carves blocks.");
             tip.add(l + "The orb stays. To carve, set a target in the filter or a circuit number.");
