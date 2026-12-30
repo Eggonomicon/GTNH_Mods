@@ -855,8 +855,8 @@ public final class PipeSelfTest { // public: Forge calls its tick handler from a
         // The new tiers.
         SelfTest.check(PipeTier.maxItems(PipeTier.SUPERIOR) == 160 && PipeTier.maxItems(PipeTier.ULTIMATE) == 320
             && PipeTier.maxFluid(PipeTier.SUPERIOR) == 40000 && PipeTier.maxFluid(PipeTier.ULTIMATE) == 160000
-            && PipeTier.interval(PipeTier.ULTIMATE) == 5 && PipeTier.maxItems(PipeTier.WIRELESS) == 64,
-            "Superior moves 160 items / 40,000 mB and Ultimate 320 / 160,000 every 5 ticks; Wireless stays at Elite's 64");
+            && PipeTier.interval(PipeTier.ULTIMATE) == 5 && PipeTier.maxItems(PipeTier.WIRELESS) == 256,
+            "Superior moves 160 items / 40,000 mB and Ultimate 320 / 160,000 every 5 ticks; Wireless moves 256");
         int found = 0;
         for (Object r : net.minecraft.item.crafting.CraftingManager.getInstance()
             .getRecipeList()) {

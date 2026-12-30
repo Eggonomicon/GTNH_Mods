@@ -285,7 +285,7 @@ public final class GridEnergy {
             int tier = s.getSinkTier();
             long v = Math.min(maxVolts, tier <= 0 ? 8 : tier > GridTier.COUNT ? maxVolts : GridTier.VOLTS[tier - 1]);
             long used = 0;
-            for (long k = 0; k < amps && used + v <= budget; k++) {
+            for (long k = 0; k < Math.min(amps, 16) && used + v <= budget; k++) {
                 double want = s.getDemandedEnergy();
                 if (want <= 0) break;
                 double packet = Math.min(v, want);

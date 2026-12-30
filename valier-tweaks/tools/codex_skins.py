@@ -3,7 +3,7 @@ art/codex-32/ (see its README). It never runs Codex's own script; it only reads 
 
     python -I tools/codex_skins.py            # writes src/main/resources/assets/valiertweaks/textures/blocks/
 
-Each theme gives barrel_<theme>_<face>_<tier>.png for the 8 tiers: the body layer as drawn, with the frame layer's
+Each theme gives barrel_<theme>_<face>_<tier>.png for the 15 tiers: the body layer as drawn, with the frame layer's
 greys turned into the tier's metal (the same metals as gen_textures.py's barrels; Creative in its diagonal bands).
 The controller's three faces are copied as drawn (it has no tiers).
 """
@@ -33,7 +33,7 @@ def main(src):
         for face in ('front', 'side', 'top'):
             body = Image.open(os.path.join(d, 'barrel_%s_body.png' % face)).convert('RGBA')
             frame = Image.open(os.path.join(d, 'barrel_%s_frame.png' % face)).convert('RGBA')
-            for tier in range(8):
+            for tier in range(15):
                 img = body.copy()
                 fp, ip = frame.load(), img.load()
                 for y in range(img.size[1]):

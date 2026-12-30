@@ -47,12 +47,12 @@ public class ItemBlockGrid extends ItemBlock {
         switch (kind) {
             case TileGrid.PLUG:
                 list.add(EnumChatFormatting.AQUA + "Takes power IN from cables, generators and batteries");
-                list.add(EnumChatFormatting.GRAY + "EU up to " + v + " V (" + GridTier.amps() + " A), IC2 EU and RF, into its network.");
+                list.add(EnumChatFormatting.GRAY + "EU up to " + v + " V (" + GridTier.amps(t) + " A), IC2 EU and RF, into its network.");
                 list.add(EnumChatFormatting.GRAY + "It sends nothing out: a Grid Point does that.");
                 break;
             case TileGrid.POINT:
                 list.add(EnumChatFormatting.GOLD + "Sends power OUT to cables and machines");
-                list.add(EnumChatFormatting.GRAY + "EU (up to " + v + " V, " + GridTier.amps() + " A) and RF from its network;");
+                list.add(EnumChatFormatting.GRAY + "EU (up to " + v + " V, " + GridTier.amps(t) + " A) and RF from its network;");
                 list.add(EnumChatFormatting.GRAY + "GregTech machines at their own voltage.");
                 break;
             case TileGrid.CELL:

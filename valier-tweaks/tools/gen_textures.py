@@ -133,6 +133,9 @@ def xp_crafter_bottom():
 TIER_METAL = [((150, 98, 48), (222, 168, 96)), ((86, 90, 98), (170, 176, 186)), ((70, 110, 160), (150, 196, 240)),
               ((88, 52, 120), (186, 130, 230)), ((34, 104, 70), (120, 215, 160)), ((116, 28, 44), (226, 96, 112)),
               ((70, 70, 78), (235, 235, 240))]
+# 2.25.0: Astral (night blue), Celestial (pale gold), Cosmic (deep teal), Eternal (black and white), then the same four as
+# Wireless: their bands glow ender violet, and a violet spark sits between them.
+TIER_METAL += [((40, 38, 120), (140, 146, 255)), ((176, 138, 44), (255, 242, 176)), ((6, 58, 70), (54, 232, 220)), ((20, 20, 28), (246, 246, 255))] * 2
 CREATIVE = 6
 CREATIVE_BANDS = [((150, 40, 150), (245, 130, 235)), ((30, 120, 150), (120, 225, 245)), ((150, 120, 30), (245, 220, 110))]
 
@@ -145,6 +148,8 @@ def pipe(tier, fluid):
     def px(x, y):
         if y in (0, 15):
             return shade(hi, 1.05 if y == 0 else 0.7) + (255,)
+        if tier > 10 and (x % 8 in (0, 7) or not 5 <= y <= 10 and x % 8 in (3, 4) and y in (3, 12)):
+            return (((214, 130, 255) if x % 8 == 0 else (150, 60, 220)) if x % 8 in (0, 7) else (236, 186, 255)) + (255,)
         if x % 8 in (0, 7):
             return shade(mix(lo, hi, 0.3), 0.8 if x % 8 == 7 else 1.15) + (255,)
         if fluid and 6 <= y <= 9:
@@ -212,6 +217,11 @@ def pipe_configurator():
 BARREL_METAL = [(IRON, IRON_HI), ((86, 90, 98), (170, 176, 186)), ((118, 148, 186), (198, 222, 248)),
                 ((140, 146, 156), (222, 228, 236)), ((136, 96, 156), (216, 176, 236)), ((58, 58, 98), (128, 128, 188)),
                 ((186, 156, 156), (255, 228, 228))]
+# 2.25.0, after the Creative one (7): ZPM iridium, UV osmium, UHV neutronium, UEV infinity, UIV transcendent metal, UMV
+# spacetime, UXV magmatter.
+BARREL_METAL += [None, ((150, 170, 176), (236, 250, 250)), ((40, 56, 140), (110, 140, 250)), ((96, 96, 104), (250, 250, 250)), ((130, 124, 130), (255, 246, 190)),
+                 ((96, 40, 120), (232, 120, 255)), ((10, 60, 84), (60, 220, 240)), ((120, 20, 8), (255, 128, 40))]
+BARREL_TIERS = [t for t in range(15) if t != 7]
 WOOD_LO = (84, 56, 30)
 WOOD = (128, 88, 48)
 WOOD_HI = (178, 130, 76)
@@ -519,7 +529,7 @@ def dock(face, holds=None):
 
 # Valier Grid tiers (LV to UV) in GregTech's voltage colours, a bit brighter so they read on the dark casing.
 GRID_COLOURS = [(190, 190, 190), (85, 235, 235), (255, 170, 0), (190, 60, 200), (90, 90, 255), (255, 100, 255), (255, 85, 85),
-                (0, 190, 190)]
+                (0, 190, 190), (200, 30, 40), (85, 255, 85), (0, 160, 60), (255, 255, 85), (255, 255, 255)]
 GRID_CASE = (40, 44, 52)
 GRID_CASE_HI = (88, 94, 106)
 
@@ -619,15 +629,18 @@ TEXTURES = {
     'xp_crafter_top': ('blocks', xp_crafter_top),
     'xp_crafter_bottom': ('blocks', xp_crafter_bottom),
 }
+for _t in range(7, 15):
+    TEXTURES['item_pipe_%d' % _t] = ('blocks', (lambda t: lambda: pipe(t, False))(_t))
+    TEXTURES['fluid_pipe_%d' % _t] = ('blocks', (lambda t: lambda: pipe(t, True))(_t))
 for _s in BARREL_SKINS:
     _k = '' if _s == 'classic' else _s + '_'  # Classic keeps its first names
-    for _t in range(8):
+    for _t in range(15):
         TEXTURES['barrel_%sside_%d' % (_k, _t)] = ('blocks', (lambda t, s: lambda: barrel_side(t, False, s))(_t, _s))
         TEXTURES['barrel_%sfront_%d' % (_k, _t)] = ('blocks', (lambda t, s: lambda: barrel_side(t, True, s))(_t, _s))
         TEXTURES['barrel_%stop_%d' % (_k, _t)] = ('blocks', (lambda t, s: lambda: barrel_top(t, s))(_t, _s))
     for _f in ('side', 'front', 'top'):
         TEXTURES['barrel_controller_%s%s' % (_k, _f)] = ('blocks', (lambda f, s: lambda: barrel_controller(f, s))(_f, _s))
-for _t in range(1, 7):
+for _t in BARREL_TIERS[1:]:
     TEXTURES['barrel_upgrade_%d' % _t] = ('items', (lambda t: lambda: barrel_upgrade(t))(_t))
 for _t in range(7):
     TEXTURES['satchel_%d' % _t] = ('items', (lambda t: lambda: satchel(t))(_t))
@@ -640,12 +653,12 @@ TEXTURES['satchel_dock_bottom'] = ('blocks', lambda: dock('bottom'))
 TEXTURES['satchel_dock_top'] = ('blocks', lambda: dock('top'))
 TEXTURES['satchel_dock_top_satchel'] = ('blocks', lambda: dock('top', 'satchel'))
 TEXTURES['satchel_dock_top_flask'] = ('blocks', lambda: dock('top', 'flask'))
-for _t in range(8):
+for _t in range(13):
     for _k in ('plug', 'point', 'cell'):
         TEXTURES['grid_%s_%d' % (_k, _t)] = ('blocks', (lambda k, t: lambda: grid(k, t))(_k, _t))
 TEXTURES['grid_controller'] = ('blocks', lambda: grid('controller', 1))
 TEXTURES['grid_light'] = ('blocks', grid_light)
-for _t in range(8):
+for _t in range(13):
     TEXTURES['grid_arm_%d' % _t] = ('blocks', (lambda t: lambda: grid_arm(t))(_t))
 
 

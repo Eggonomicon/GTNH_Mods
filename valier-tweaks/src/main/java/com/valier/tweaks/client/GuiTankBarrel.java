@@ -78,7 +78,7 @@ public class GuiTankBarrel extends GuiLinkedBarrel {
             c.voidOverflow ? "Full, it still takes its " + what() + " and destroys it" : "Full, it takes no more",
             fluid() ? "(a sink for a machine's spare output)." : "(a sink for spare essentia).");
         Widget look = add(48, 48, 18, 18, b -> send(BarrelMenu.SKIN, b == 1 ? -1 : 1, 0));
-        look.item = () -> BarrelSkin.set(new ItemStack(block(), 1, Math.max(0, Math.min(BarrelTier.COUNT - 1, c.tier))), c.skin);
+        look.item = () -> BarrelSkin.set(new ItemStack(block(), 1, com.valier.tweaks.storage.BlockTankBarrel.tier(c.tier)), c.skin);
         look.wheel = dir -> send(BarrelMenu.SKIN, dir > 0 ? -1 : 1, 0);
         look.tip = () -> lines(EnumChatFormatting.WHITE + "Look: " + BarrelSkin.NAMES[c.skin], "Only how it looks: it holds and",
             "links as before, and keeps its look", "when picked up with a wrench.", EnumChatFormatting.GRAY + "Click: next look. Right-click: back.");
@@ -153,7 +153,7 @@ public class GuiTankBarrel extends GuiLinkedBarrel {
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
-        String title = "Valier " + (fluid() ? "Fluid" : "Essentia") + " Barrel (" + BarrelTier.NAMES[Math.max(0, Math.min(BarrelTier.COUNT - 1, c.tier))]
+        String title = "Valier " + (fluid() ? "Fluid" : "Essentia") + " Barrel (" + BarrelTier.NAMES[com.valier.tweaks.storage.BlockTankBarrel.tier(c.tier)]
             + ")";
         fontRendererObj.drawString(title, 8, 5, TEXT);
         String n = name();

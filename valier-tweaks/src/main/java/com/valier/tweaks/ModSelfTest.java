@@ -103,7 +103,8 @@ final class ModSelfTest {
     static void barrelUpgrades() {
         java.util.List<String> bad = new java.util.ArrayList<>();
         int hand = 0, assembler = 0;
-        for (int t = 1; t < com.valier.tweaks.storage.BarrelTier.COUNT; t++) {
+        for (int t : com.valier.tweaks.storage.BarrelTier.ALL) {
+            if (t == 0) continue;
             String rod = com.valier.tweaks.storage.StorageRecipes.rod(t), plate = com.valier.tweaks.storage.BarrelTier.PLATES[t];
             for (Object r : net.minecraft.item.crafting.CraftingManager.getInstance().getRecipeList()) {
                 if (!(r instanceof net.minecraftforge.oredict.ShapedOreRecipe)) continue;
@@ -124,7 +125,7 @@ final class ModSelfTest {
                     bad.add("assembler " + t + ": plates " + n[0] + ", pistons " + n[1] + ", chests " + n[2] + ", rods " + n[3] + ", circuits " + n[4]);
             }
         }
-        SelfTest.check(hand == 6 && assembler == 6 && bad.isEmpty(), "Barrel Upgrades LV to LuV: no circuits; by hand 4 plates, 3 pistons, a "
+        SelfTest.check(hand == 13 && assembler == 13 && bad.isEmpty(), "Barrel Upgrades LV to UXV: no circuits; by hand 4 plates, 3 pistons, a "
             + "chest and a rod; in the assembler 2 plates, 2 pistons, the chest and the rod (" + hand + " by hand, " + assembler
             + " assembler" + (bad.isEmpty() ? "" : "; " + bad) + ")");
     }

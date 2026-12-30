@@ -20,7 +20,7 @@ public final class ValierRecipes {
 
     /** Recipe EU/t by tier, as GregTech's own recipes use. */
     public static final long STEAM = 16, LV = 30, MV = 120, HV = 480, EV = 1920, IV = 7680, LUV = 30720, ZPM = 122880,
-        UV = 491520;
+        UV = 491520, UHV = 1_966_080, UEV = 7_864_320, UIV = 31_457_280, UMV = 125_829_120, UXV = 503_316_480;
 
     /** What the assembler recipes made so far make. */
     public static final List<ItemStack> made = new ArrayList<>();

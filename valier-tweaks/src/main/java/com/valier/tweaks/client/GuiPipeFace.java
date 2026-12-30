@@ -212,10 +212,12 @@ public class GuiPipeFace extends ValierScreen {
                 "by the pulling face's spread setting.",
                 EnumChatFormatting.GRAY + "Shift: by 10. Mouse wheel works too."));
         // Row 2: per transfer, every N ticks.
-        stepper(33, 38, 16, 26, PipeActionMessage.AMOUNT, fluid ? 100 : 1, fluid ? 1000 : 16, () -> number(perMove()),
+        int most = PipeTier.max(fluid ? com.valier.tweaks.pipe.PipeKind.FLUID : com.valier.tweaks.pipe.PipeKind.ITEM, c.pipe.tier()); // big tiers go by bigger steps
+        int one = Math.max(fluid ? 100 : 1, most / 1280), many = Math.max(fluid ? 1000 : 16, most / 80);
+        stepper(33, 38, 16, 26, PipeActionMessage.AMOUNT, one, many, () -> number(perMove()),
             () -> lines(EnumChatFormatting.WHITE + "Per transfer: " + perMove() + (fluid ? " mB" : " items"),
                 "At most " + c.max + (fluid ? " mB" : "") + " on this tier.", EnumChatFormatting.GRAY + "Shift: by "
-                    + (fluid ? "1,000" : "16") + ". Mouse wheel works too."));
+                    + String.format("%,d", many) + ". Mouse wheel works too."));
         stepper(118, 38, 16, 26, PipeActionMessage.TICKS, 1, 20, () -> cfg().interval(c.pipe.tier()) + "t",
             () -> lines(EnumChatFormatting.WHITE + "Every " + cfg().interval(c.pipe.tier()) + " ticks", "Fastest on this tier: every "
                 + c.minTicks + ". Slower costs the server less.", EnumChatFormatting.GRAY + "Shift: by 20 (a second)."));
@@ -470,7 +472,7 @@ public class GuiPipeFace extends ValierScreen {
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
-        String title = conduit() ? (c.pipe.tier() == PipeTier.WIRELESS ? "Universal Pipe" : PipeTier.NAMES[c.pipe.tier()] + " Conduit")
+        String title = conduit() ? (PipeTier.wireless(c.pipe.tier()) ? com.valier.tweaks.pipe.BlockConduit.name(c.pipe.tier()) : PipeTier.NAMES[c.pipe.tier()] + " Conduit")
             : PipeTier.NAMES[c.pipe.tier()] + (c.fluid() ? " Fluid Pipe" : c.essentia() ? " Essentia Tube" : " Item Pipe");
         fontRendererObj.drawString(title, 8, 5, TEXT);
         String face = c.source() ? "Source (endless)" : SIDES[c.side] + " face";

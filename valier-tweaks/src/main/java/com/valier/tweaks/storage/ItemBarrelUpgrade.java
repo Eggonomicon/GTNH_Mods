@@ -36,20 +36,20 @@ public class ItemBarrelUpgrade extends Item {
     }
 
     static int tier(ItemStack stack) {
-        return Math.max(1, Math.min(BarrelTier.COUNT - 1, stack.getItemDamage()));
+        return BlockTankBarrel.tier(Math.max(1, stack.getItemDamage()));
     }
 
     @Override
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void getSubItems(Item item, CreativeTabs tab, List list) {
-        for (int t = 1; t < BarrelTier.COUNT; t++) list.add(new ItemStack(item, 1, t));
+        for (int t : BarrelTier.ALL) if (t > 0) list.add(new ItemStack(item, 1, t));
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public void registerIcons(IIconRegister r) {
-        icons = new IIcon[BarrelTier.COUNT];
-        for (int t = 1; t < BarrelTier.COUNT; t++) icons[t] = r.registerIcon(ValierTweaks.MODID + ":barrel_upgrade_" + t);
+        icons = new IIcon[BarrelTier.METAS];
+        for (int t : BarrelTier.ALL) if (t > 0) icons[t] = r.registerIcon(ValierTweaks.MODID + ":barrel_upgrade_" + t);
         icons[0] = icons[1];
         itemIcon = icons[1];
     }
@@ -57,14 +57,14 @@ public class ItemBarrelUpgrade extends Item {
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIconFromDamage(int meta) {
-        return icons[Math.max(1, Math.min(BarrelTier.COUNT - 1, meta))];
+        return icons[BlockTankBarrel.tier(Math.max(1, meta))];
     }
 
     @Override
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean advanced) {
         int t = tier(stack);
-        list.add(EnumChatFormatting.GRAY + "Right-click " + BarrelClicks.an(BarrelTier.NAMES[t - 1]) + " barrel with it:");
+        list.add(EnumChatFormatting.GRAY + "Right-click " + BarrelClicks.an(BarrelTier.NAMES[BarrelTier.before(t)]) + " barrel with it:");
         list.add(EnumChatFormatting.GRAY + "it becomes " + BarrelClicks.an(BarrelTier.NAMES[t]) + " barrel, " + String.format("%,d",
             BarrelTier.stacks(t)) + " stacks.");
         list.add(EnumChatFormatting.DARK_GRAY + "Fluid and essentia barrels take it too."); // 2.14.0

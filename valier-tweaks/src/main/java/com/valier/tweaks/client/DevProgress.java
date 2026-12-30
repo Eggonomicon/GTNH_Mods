@@ -41,8 +41,10 @@ public final class DevProgress {
     static final boolean LATE = "late".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
     /** 2.25.0, env VALIER_PICTURES=0 (or the number to start at: about 90 fit): every large machine once, finished and on magic, for its page in the guide. */
     private static final boolean PICTURES = System.getenv("VALIER_PICTURES") != null;
+    /** 2.25.0, env VALIER_PICTURES=tiers: the barrels, pipes, conduits and Grid blocks of every tier instead. */
+    private static final boolean TIERS = "tiers".equals(System.getenv("VALIER_PICTURES"));
     private static final SoloKind[] FEW = PICTURES ? new SoloKind[0] : java.util.Arrays.copyOfRange(SoloKind.values(), SoloKind.STEAM_TURBINE.ordinal(), SoloKind.values().length);
-    private static final GrandKind[] MANY = PICTURES ? java.util.Arrays.copyOfRange(GrandKind.values(), Integer.parseInt(System.getenv("VALIER_PICTURES")), GrandKind.values().length) : java.util.Arrays.copyOfRange(GrandKind.values(), GrandKind.TEMPEST.ordinal(), GrandKind.values().length);
+    private static final GrandKind[] MANY = TIERS ? new GrandKind[0] : PICTURES ? java.util.Arrays.copyOfRange(GrandKind.values(), Integer.parseInt(System.getenv("VALIER_PICTURES")), GrandKind.values().length) : java.util.Arrays.copyOfRange(GrandKind.values(), GrandKind.TEMPEST.ordinal(), GrandKind.values().length);
     private static final int WIDE = 20, BACK = 24;
 
     private static final SoloKind[] SMALL_MENU = { SoloKind.GEOTHERMAL, SoloKind.AUTO_CHISEL, SoloKind.DRAWER_FRAMER, SoloKind.NAQUADAH_REACTOR };
@@ -56,7 +58,44 @@ public final class DevProgress {
         return oz(k / 6);
     }
 
+    private static void tiers(WorldServer w) {
+        net.minecraft.block.Block[] rows = { ModBlocks.itemPipe, ModBlocks.fluidPipe, ModBlocks.conduit };
+        for (int i = 0; i < com.valier.tweaks.storage.BarrelTier.ALL.length; i++) for (int k = 0; k < 2; k++) {
+            int t = com.valier.tweaks.storage.BarrelTier.ALL[i];
+            w.setBlock(i, y0 + k, 0, k == 0 ? ModBlocks.barrel : ModBlocks.fluidBarrel, t, 3);
+            net.minecraft.tileentity.TileEntity te = w.getTileEntity(i, y0 + k, 0);
+            net.minecraft.nbt.NBTTagCompound tag = new net.minecraft.nbt.NBTTagCompound();
+            te.writeToNBT(tag);
+            tag.setByte("Facing", (byte) 2);
+            te.readFromNBT(tag);
+            if (te instanceof com.valier.tweaks.storage.TileBarrel) ((com.valier.tweaks.storage.TileBarrel) te).store()
+                .insert(new ItemStack(net.minecraft.init.Items.iron_ingot), com.valier.tweaks.storage.BarrelTier.stacks(t) * 40, false);
+            else ((net.minecraftforge.fluids.IFluidHandler) te).fill(net.minecraftforge.common.util.ForgeDirection.UP,
+                new net.minecraftforge.fluids.FluidStack(FluidRegistry.WATER, (int) Math.min(2_000_000_000L, com.valier.tweaks.storage.BarrelTier.stacks(t) * 600)), true);
+            w.markBlockForUpdate(i, y0 + k, 0);
+        }
+        for (int t = 0; t < com.valier.tweaks.grid.GridTier.COUNT; t++) {
+            w.setBlock(18 + t, y0, 0, ModBlocks.gridCell, t, 3);
+            w.setBlock(18 + t, y0 + 1, 0, ModBlocks.gridPlug, t, 3);
+            w.setBlock(18 + t, y0 + 2, 0, ModBlocks.gridPoint, t, 3);
+        }
+        for (int k = 0; k < 3; k++) for (int i = 0; i < com.valier.tweaks.pipe.PipeTier.ORDER.length; i++) {
+            int t = com.valier.tweaks.pipe.PipeTier.ORDER[i];
+            if (k == 2 && t == com.valier.tweaks.pipe.PipeTier.CREATIVE) continue;
+            for (int n = 0; n < 2; n++) w.setBlock(36 + i * 2, y0 + 3 - k * 3 / 2 - (k == 2 ? 0 : 0), n, rows[k], t, 3);
+        }
+    }
+
     private static void late() {
+        if (TIERS) {
+            view("tiers-barrels", 6.5, 2.4, -8.5, 0, 6, 5000, 0);
+            view("tiers-barrels-new", 10, 2.2, -4.6, 0, 6, 5000, 0);
+            view("tiers-grid", 24, 3, -8, 0, 8, 5000, 0);
+            view("tiers-pipes-left", 42, 3.6, -7, 0, 10, 5000, 0);
+            view("tiers-pipes-right", 57, 3.6, -7, 0, 10, 5000, 0);
+            view("tiers-pipes-night", 57, 3.6, -7, 0, 10, 13400, 0);
+            return;
+        }
         if (PICTURES) {
             for (int k = 0; k < MANY.length; k++) {
                 int[] s = MachineShots.size(MANY[k]);
@@ -136,6 +175,7 @@ public final class DevProgress {
     private static boolean buildLate(WorldServer w) {
         if (laid == 0) {
             y0 = w.getHeightValue(0, 0);
+            if (TIERS) tiers(w);
             w.getGameRules().setOrCreateGameRule("doDaylightCycle", "false");
             w.getGameRules().setOrCreateGameRule("doMobSpawning", "false");
             for (int k = 0; k < FEW.length; k++) for (int n = 0; n < 5; n++) {

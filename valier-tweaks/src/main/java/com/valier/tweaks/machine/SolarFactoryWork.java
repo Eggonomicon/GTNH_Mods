@@ -87,7 +87,7 @@ final class SolarFactoryWork extends GrandWork {
     private static ItemStack barrel(ItemStack b,int n) {
         if(!stack(b) || b.stackSize!=1 || b.getMaxStackSize()!=1 || !b.hasTagCompound()
             || b.getItem()!=net.minecraft.item.Item.getItemFromBlock(ModBlocks.barrel)
-            || b.getItemDamage()<BarrelTier.BASIC || b.getItemDamage()>=BarrelTier.COUNT) return null;
+            || !BarrelTier.crafted(b.getItemDamage())) return null;
         NBTTagCompound root=b.getTagCompound();
         if(root.func_150296_c().size()!=1 || !root.hasKey(BarrelClicks.ITEM_TAG,10))return null;
         NBTTagCompound tag=root.getCompoundTag(BarrelClicks.ITEM_TAG);

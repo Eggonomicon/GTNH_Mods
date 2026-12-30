@@ -160,6 +160,8 @@ public class RenderBarrel extends TileEntitySpecialRenderer {
     }
 
     static String text(long n) {
+        if (n >= 10_000_000_000_000_000L) return (n / 1_000_000_000_000_000L) + "P";
+        if (n >= 10_000_000_000_000L) return (n / 1_000_000_000_000L) + "T";
         if (n >= 10_000_000_000L) return (n / 1_000_000_000L) + "G";
         if (n >= 10_000_000L) return (n / 1_000_000L) + "M";
         if (n >= 100_000L) return (n / 1000L) + "k";

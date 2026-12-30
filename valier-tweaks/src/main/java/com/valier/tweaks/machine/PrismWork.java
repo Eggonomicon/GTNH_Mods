@@ -92,7 +92,7 @@ final class PrismWork extends GrandWork {
     private static ItemStack contents(ItemStack b) {
         if (plain(b)) return b.getItem()==Item.getItemFromBlock(ModBlocks.barrel) ? null:b.copy();
         if (b==null || b.getItem()!=Item.getItemFromBlock(ModBlocks.barrel) || b.stackSize!=1 || b.getMaxStackSize()!=1
-            || !b.hasTagCompound() || b.getItemDamage()<BarrelTier.BASIC || b.getItemDamage()>=BarrelTier.COUNT) return null;
+            || !b.hasTagCompound() || !BarrelTier.crafted(b.getItemDamage())) return null;
         NBTTagCompound r=b.getTagCompound();
         if (!r.hasKey(BarrelClicks.ITEM_TAG,10) || r.func_150296_c().size()!=1) return null;
         NBTTagCompound t=r.getCompoundTag(BarrelClicks.ITEM_TAG);

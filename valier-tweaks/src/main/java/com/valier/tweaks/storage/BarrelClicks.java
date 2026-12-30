@@ -113,9 +113,9 @@ public final class BarrelClicks {
 
     static void upgrade(EntityPlayer p, TileBarrel t, ItemStack held) {
         int to = held.getItemDamage();
-        if (to != t.tier + 1) {
+        if (to != BarrelTier.next(t.tier)) {
             tell(p, EnumChatFormatting.RED, "This is " + an(BarrelTier.NAMES[t.tier]) + " barrel: it takes "
-                + (t.tier + 1 < BarrelTier.COUNT ? an(BarrelTier.NAMES[t.tier + 1]) + " upgrade." : "no more upgrades."));
+                + (BarrelTier.next(t.tier) > 0 ? an(BarrelTier.NAMES[BarrelTier.next(t.tier)]) + " upgrade." : "no more upgrades."));
             return;
         }
         if (!may(p, t)) {
@@ -144,7 +144,7 @@ public final class BarrelClicks {
     }
 
     static String an(String tier) {
-        return (tier.equals("Basic") || tier.equals("Creative") ? "a " : "an ") + tier; // "an LV", "an MV", as spoken
+        return (tier.equals("Basic") || tier.equals("Creative") || tier.startsWith("U") || tier.equals("ZPM") ? "a " : "an ") + tier; // "an LV", "an MV", as spoken
     }
 
     /** Sneak + right-click with a wrench: the barrel comes off as an item holding what it held, and its channel. */
@@ -170,7 +170,7 @@ public final class BarrelClicks {
     /** 2.25.0: the smallest barrel that holds so many, with them in it: for a machine that breaks with millions of parts inside. */
     public static ItemStack filled(ItemStack one, long n) {
         int tier = 0;
-        while (tier < BarrelTier.LUV && BarrelTier.stacks(tier) * Math.max(1, one.getMaxStackSize()) < n) tier++;
+        while (tier < BarrelTier.UXV && BarrelTier.stacks(tier) * Math.max(1, one.getMaxStackSize()) < n) tier = BarrelTier.next(tier);
         NBTTagCompound store = new NBTTagCompound(), tag = new NBTTagCompound(), root = new NBTTagCompound();
         ItemStack s = one.copy();
         s.stackSize = 1;

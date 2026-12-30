@@ -29,7 +29,8 @@ public class BlockConduit extends BlockPipe {
 
     /** The tiers conduits come in, in the creative tab's order. */
     public static final int[] TIERS = { PipeTier.BASIC, PipeTier.ADVANCED, PipeTier.ELITE, PipeTier.SUPERIOR, PipeTier.ULTIMATE,
-        PipeTier.WIRELESS };
+        PipeTier.ASTRAL, PipeTier.CELESTIAL, PipeTier.COSMIC, PipeTier.ETERNAL, PipeTier.WIRELESS, PipeTier.WIRELESS_ASTRAL, PipeTier.WIRELESS_CELESTIAL,
+        PipeTier.WIRELESS_COSMIC, PipeTier.WIRELESS_ETERNAL };
 
     @SideOnly(Side.CLIENT)
     private IIcon[] icons;
@@ -47,7 +48,8 @@ public class BlockConduit extends BlockPipe {
 
     /** "Basic Valier Conduit", ..., "Universal Pipe". */
     public static String name(int tier) {
-        return tier == PipeTier.WIRELESS ? "Universal Pipe" : PipeTier.NAMES[PipeTier.clamp(tier)] + " Valier Conduit";
+        return tier == PipeTier.WIRELESS ? "Universal Pipe" : tier >= PipeTier.WIRELESS_ASTRAL ? PipeTier.NAMES[PipeTier.clamp(tier)].replace("Wireless", "Universal Pipe")
+            : PipeTier.NAMES[PipeTier.clamp(tier)] + " Valier Conduit";
     }
 
     public static int tierOf(int meta) {

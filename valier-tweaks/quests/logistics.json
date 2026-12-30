@@ -4,12 +4,12 @@
     {
       "key": "logistics.intro",
       "name": "§c§lValier Logistics",
-      "desc": "§eGoal:§r Learn what Valier's own logistics blocks do. They are made for this server.\n\n1. §6Valier Pipes§r move items and fluids straight from block to block. Nothing travels inside them and idle pipes cost the server nothing, so build as many as you like.\n2. §6Valier Barrels§r hold lots of one item. Barrels on one channel share their contents anywhere in the world, and a §6Barrel Controller§r sorts whatever goes in into the right barrel.\n3. The §6Valier Grid§r sends EU (and RF) wirelessly, LV to UV, and never overvolts a GregTech machine.\n\nEverything here has a crafting-table recipe and a cheaper assembler recipe. NEI shows both. WAILA shows what every pipe face, barrel and Grid block is doing.",
+      "desc": "§eGoal:§r Learn what Valier's own logistics blocks do. They are made for this server.\n\n1. §6Valier Pipes§r move items and fluids straight from block to block. Nothing travels inside them and idle pipes cost the server nothing, so build as many as you like.\n2. §6Valier Barrels§r hold lots of one item. Barrels on one channel share their contents anywhere in the world, and a §6Barrel Controller§r sorts whatever goes in into the right barrel.\n3. The §6Valier Grid§r sends EU (and RF) wirelessly, LV to UXV, and never overvolts a GregTech machine.\n\nEverything here has a crafting-table recipe and a cheaper assembler recipe. NEI shows both. WAILA shows what every pipe face, barrel and Grid block is doing.",
       "icon": {
         "id": "valiertweaks:item_pipe",
         "damage": 0
       },
-      "x": 198,
+      "x": 240,
       "y": 72,
       "main": true,
       "requires": [],
@@ -49,7 +49,7 @@
         "damage": 0
       },
       "x": 198,
-      "y": 30,
+      "y": 72,
       "main": true,
       "requires": [
         "logistics.intro",
@@ -97,8 +97,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 0
       },
-      "x": 156,
-      "y": 30,
+      "x": 198,
+      "y": 114,
       "requires": [
         "logistics.pipes"
       ],
@@ -138,7 +138,7 @@
         "damage": 0
       },
       "x": 198,
-      "y": -12,
+      "y": 30,
       "requires": [
         "logistics.pipes"
       ],
@@ -183,8 +183,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 1
       },
-      "x": 114,
-      "y": 30,
+      "x": 156,
+      "y": 114,
       "requires": [
         "logistics.pipes.faces"
       ],
@@ -223,8 +223,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 2
       },
-      "x": 156,
-      "y": 72,
+      "x": 198,
+      "y": 156,
       "requires": [
         "logistics.pipes.faces"
       ],
@@ -263,8 +263,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 2
       },
-      "x": 114,
-      "y": 72,
+      "x": 156,
+      "y": 156,
       "requires": [
         "logistics.pipes.filters"
       ],
@@ -304,7 +304,7 @@
         "damage": 0
       },
       "x": 156,
-      "y": -12,
+      "y": 30,
       "requires": [
         "logistics.pipes.fluid"
       ],
@@ -349,8 +349,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 1
       },
-      "x": 114,
-      "y": -12,
+      "x": 156,
+      "y": 72,
       "requires": [
         "logistics.pipes.request",
         "gtnh:88"
@@ -402,8 +402,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 2
       },
-      "x": 72,
-      "y": -12,
+      "x": 114,
+      "y": 72,
       "requires": [
         "logistics.pipes.advanced",
         "gtnh:1148"
@@ -450,13 +450,13 @@
     {
       "key": "logistics.pipes.wireless",
       "name": "§6§lWireless Pipes and Tags",
-      "desc": "§eGoal:§r Make a §6Wireless§r item or fluid pipe.\n\n1. Recipe: an Elite pipe, an ender pearl, an MV emitter and an MV sensor.\n2. §6Tags§r: a face only trades with faces that carry the same tag (no tag matches no tag). On ordinary pipes that makes channels within one network.\n3. On Wireless pipes, a tag is a link. A tagged face trades with every Wireless face with the same tag, anywhere, in any dimension, while both chunks are loaded. \"001 in, 001 out\".\n4. A Wireless pipe joined into other pipes counts for the whole network, so every tagged face on that network links too.\n5. Tags are private to your ServerUtilities team (or to you alone without one).",
+      "desc": "§eGoal:§r Make a §6Wireless§r item or fluid pipe.\n\n1. Recipe: an Elite pipe, an ender pearl, an MV emitter and an MV sensor.\n2. §6Tags§r: a face only trades with faces that carry the same tag (no tag matches no tag). On ordinary pipes that makes channels within one network.\n3. On Wireless pipes, a tag is a link. A tagged face trades with every Wireless face with the same tag, anywhere, in any dimension, while both chunks are loaded. \"001 in, 001 out\".\n4. A Wireless pipe joined into other pipes counts for the whole network, so every tagged face on that network links too.\n5. Tags are private to your ServerUtilities team (or to you alone without one).\n\n§eSpeed:§r 256 items or 64,000 mB every 5 ticks. Faster Wireless pipes come with Astral pipes, in LuV.",
       "icon": {
         "id": "valiertweaks:item_pipe",
         "damage": 3
       },
-      "x": 30,
-      "y": -12,
+      "x": 72,
+      "y": 72,
       "requires": [
         "logistics.pipes.elite"
       ],
@@ -507,8 +507,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 4
       },
-      "x": 72,
-      "y": 30,
+      "x": 114,
+      "y": 114,
       "requires": [
         "logistics.pipes.elite",
         "gtnh:160"
@@ -560,8 +560,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 5
       },
-      "x": 30,
-      "y": 30,
+      "x": 72,
+      "y": 114,
       "requires": [
         "logistics.pipes.superior",
         "gtnh:176"
@@ -606,6 +606,361 @@
       ]
     },
     {
+      "key": "logistics.pipes.astral",
+      "name": "§d§lAstral Pipes",
+      "desc": "§eGoal:§r Make an §6Astral§r item, fluid or essentia pipe, or a conduit of them.\n\n§eWhy:§r A large machine at LuV eats faster than one Ultimate face can feed it. One Astral face does the work of four Ultimate ones on items and eight on fluids, and costs the server no more than one of them, as it moves bigger loads and not more often.\n\n1. 8 Ultimate pipes around a LuV conveyor (items) or LuV pump (fluids and essentia) make 8. The assembler needs only 6.\n2. 1,280 items or 1,280,000 mB every 5 ticks: 5,120 items or 5,120,000 L a second for each pulling face.\n3. Put it on the block you take from. The speed is that of the pulling face's own pipe, so the pipes between may be Basic ones.\n4. In a face's menu the + and - buttons now go in bigger steps, to match.",
+      "icon": {
+        "id": "valiertweaks:item_pipe",
+        "damage": 7
+      },
+      "x": 72,
+      "y": 156,
+      "requires": [
+        "logistics.pipes.ultimate",
+        "gtnh:1493"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:item_pipe",
+              "damage": 7
+            },
+            {
+              "id": "valiertweaks:fluid_pipe",
+              "damage": 7
+            },
+            {
+              "id": "valiertweaks:essentia_pipe",
+              "damage": 7
+            },
+            {
+              "id": "valiertweaks:conduit",
+              "damage": 7
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.pipes.celestial",
+      "name": "§2§lCelestial Pipes",
+      "desc": "§eGoal:§r Make a §6Celestial§r item, fluid or essentia pipe, or a conduit of them.\n\n§eWhy:§r Fusion plasmas and bulk ore lines run in the millions. One face now carries what took a wall of pipes.\n\n1. 8 Astral pipes around a UV conveyor (items) or UV pump (fluids and essentia) make 8. The assembler needs only 6.\n2. 5,120 items or 10,240,000 mB every 5 ticks: 20,480 items or 40,960,000 L a second for each pulling face.\n3. Put it on the block you take from. The speed is that of the pulling face's own pipe, so the pipes between may be Basic ones.\n4. In a face's menu the + and - buttons now go in bigger steps, to match.",
+      "icon": {
+        "id": "valiertweaks:item_pipe",
+        "damage": 8
+      },
+      "x": 30,
+      "y": 114,
+      "requires": [
+        "logistics.pipes.astral",
+        "gtnh:2613"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:item_pipe",
+              "damage": 8
+            },
+            {
+              "id": "valiertweaks:fluid_pipe",
+              "damage": 8
+            },
+            {
+              "id": "valiertweaks:essentia_pipe",
+              "damage": 8
+            },
+            {
+              "id": "valiertweaks:conduit",
+              "damage": 8
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.pipes.cosmic",
+      "name": "§5§lCosmic Pipes",
+      "desc": "§eGoal:§r Make a §6Cosmic§r item, fluid or essentia pipe, or a conduit of them.\n\n§eWhy:§r With large machines on hundreds of lanes, the pipe is often what holds them back. Look at the machine's status line: if it says it lacks something your barrels have, the pipe is too slow.\n\n1. 8 Celestial pipes around a UEV conveyor (items) or UEV pump (fluids and essentia) make 8. The assembler needs only 6.\n2. 20,480 items or 81,920,000 mB every 5 ticks: 81,920 items or 327,680,000 L a second for each pulling face.\n3. Put it on the block you take from. The speed is that of the pulling face's own pipe, so the pipes between may be Basic ones.\n4. In a face's menu the + and - buttons now go in bigger steps, to match.",
+      "icon": {
+        "id": "valiertweaks:item_pipe",
+        "damage": 9
+      },
+      "x": -12,
+      "y": 114,
+      "requires": [
+        "logistics.pipes.celestial"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:item_pipe",
+              "damage": 9
+            },
+            {
+              "id": "valiertweaks:fluid_pipe",
+              "damage": 9
+            },
+            {
+              "id": "valiertweaks:essentia_pipe",
+              "damage": 9
+            },
+            {
+              "id": "valiertweaks:conduit",
+              "damage": 9
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.pipes.eternal",
+      "name": "§c§lEternal Pipes",
+      "desc": "§eGoal:§r Make an §6Eternal§r item, fluid or essentia pipe, or a conduit of them.\n\n§eWhy:§r The last and fastest one. Two and a half million buckets a second go through a single face.\n\n1. 8 Cosmic pipes around a UMV conveyor (items) or UMV pump (fluids and essentia) make 8. The assembler needs only 6.\n2. 81,920 items or 655,360,000 mB every 5 ticks: 327,680 items or 2,621,440,000 L a second for each pulling face.\n3. Put it on the block you take from. The speed is that of the pulling face's own pipe, so the pipes between may be Basic ones.\n4. In a face's menu the + and - buttons now go in bigger steps, to match.",
+      "icon": {
+        "id": "valiertweaks:item_pipe",
+        "damage": 10
+      },
+      "x": -12,
+      "y": 156,
+      "requires": [
+        "logistics.pipes.cosmic",
+        "gtnh:3242"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:item_pipe",
+              "damage": 10
+            },
+            {
+              "id": "valiertweaks:fluid_pipe",
+              "damage": 10
+            },
+            {
+              "id": "valiertweaks:essentia_pipe",
+              "damage": 10
+            },
+            {
+              "id": "valiertweaks:conduit",
+              "damage": 10
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.pipes.wireless_astral",
+      "name": "§d§lFaster Wireless",
+      "desc": "§eGoal:§r Make an §6Astral Wireless§r pipe or an §6Astral Universal Pipe§r.\n\n§eWhy:§r A Wireless pipe is an Elite one inside. From LuV on you can have both: no cable between two bases, and all the speed of the best pipe.\n\n1. An Astral pipe, an ender pearl, a LuV emitter and a LuV sensor. A conduit made the same way becomes an Astral Universal Pipe, for items, fluids and essentia in one.\n2. Give both ends the same §6tag§r. One end pulls, the other pushes.\n3. It is as fast as the wired Astral pipe: 1,280 items or 1,280,000 mB every 5 ticks.\n4. Celestial, Cosmic and Eternal pipes become Wireless the same way, with the emitter and sensor of UV, UEV and UMV.\n5. The slowest thing decides: the pulling face's tier sets the speed, so put the better pipe there.",
+      "icon": {
+        "id": "valiertweaks:item_pipe",
+        "damage": 11
+      },
+      "x": 30,
+      "y": 156,
+      "requires": [
+        "logistics.pipes.astral",
+        {
+          "key": "logistics.pipes.wireless",
+          "type": "implicit"
+        }
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:item_pipe",
+              "damage": 11
+            },
+            {
+              "id": "valiertweaks:item_pipe",
+              "damage": 12
+            },
+            {
+              "id": "valiertweaks:item_pipe",
+              "damage": 13
+            },
+            {
+              "id": "valiertweaks:item_pipe",
+              "damage": 14
+            },
+            {
+              "id": "valiertweaks:fluid_pipe",
+              "damage": 11
+            },
+            {
+              "id": "valiertweaks:fluid_pipe",
+              "damage": 12
+            },
+            {
+              "id": "valiertweaks:fluid_pipe",
+              "damage": 13
+            },
+            {
+              "id": "valiertweaks:fluid_pipe",
+              "damage": 14
+            },
+            {
+              "id": "valiertweaks:essentia_pipe",
+              "damage": 11
+            },
+            {
+              "id": "valiertweaks:essentia_pipe",
+              "damage": 12
+            },
+            {
+              "id": "valiertweaks:essentia_pipe",
+              "damage": 13
+            },
+            {
+              "id": "valiertweaks:essentia_pipe",
+              "damage": 14
+            },
+            {
+              "id": "valiertweaks:conduit",
+              "damage": 11
+            },
+            {
+              "id": "valiertweaks:conduit",
+              "damage": 12
+            },
+            {
+              "id": "valiertweaks:conduit",
+              "damage": 13
+            },
+            {
+              "id": "valiertweaks:conduit",
+              "damage": 14
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
       "key": "logistics.barrels",
       "name": "§c§lValier Barrels",
       "desc": "§eGoal:§r Craft a §6Valier Barrel§r.\n\n1. Recipe: 4 wood slabs, 4 planks and a chest. It holds 64 stacks of one item and shows the item and its count on the front.\n2. Right-click puts the held stack in. A quick second right-click puts in every matching item you carry.\n3. Left-click takes a stack. Sneak + left-click takes one.\n4. Hoppers, pipes and conveyors put items in and take them out. Comparators read how full it is.\n5. A wrench (sneaking) picks it up with everything in it. Broken any other way, it still drops as an item holding it all.",
@@ -613,7 +968,7 @@
         "id": "valiertweaks:barrel",
         "damage": 0
       },
-      "x": 240,
+      "x": 282,
       "y": 72,
       "main": true,
       "requires": [
@@ -660,8 +1015,8 @@
         "id": "valiertweaks:barrel",
         "damage": 0
       },
-      "x": 240,
-      "y": 30,
+      "x": 324,
+      "y": 72,
       "requires": [
         "logistics.barrels"
       ],
@@ -700,8 +1055,8 @@
         "id": "valiertweaks:barrel",
         "damage": 1
       },
-      "x": 240,
-      "y": -12,
+      "x": 324,
+      "y": 30,
       "requires": [
         "logistics.barrels.settings"
       ],
@@ -741,7 +1096,7 @@
         "damage": 0
       },
       "x": 282,
-      "y": 72,
+      "y": 30,
       "requires": [
         "logistics.barrels"
       ],
@@ -786,8 +1141,8 @@
         "id": "valiertweaks:barrel_controller",
         "damage": 0
       },
-      "x": 324,
-      "y": 72,
+      "x": 282,
+      "y": -12,
       "requires": [
         "logistics.barrels.controller",
         {
@@ -825,12 +1180,12 @@
     {
       "key": "logistics.barrels.lv",
       "name": "§2§lLV Barrels",
-      "desc": "§eGoal:§r Make a §6Barrel Upgrade (LV)§r.\n\n1. Recipe: 4 steel plates in the corners, 3 pistons, a chest in the middle and a steel rod. No circuits and no tools. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it. The barrel becomes an LV barrel holding 512 stacks and keeps everything in it.\n3. Each tier holds 8 times more than the one before, up to LuV. Upgrade linked barrels one at a time; the channel grows with each.\n",
+      "desc": "§eGoal:§r Make a §6Barrel Upgrade (LV)§r.\n\n1. Recipe: 4 steel plates in the corners, 3 pistons, a chest in the middle and a steel rod. No circuits and no tools. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it. The barrel becomes an LV barrel holding 512 stacks and keeps everything in it.\n3. Each tier holds 8 times more than the one before, up to UXV. Upgrade linked barrels one at a time; the channel grows with each.\n",
       "icon": {
         "id": "valiertweaks:barrel_upgrade",
         "damage": 1
       },
-      "x": 282,
+      "x": 324,
       "y": -12,
       "requires": [
         "logistics.barrels.linked",
@@ -877,8 +1232,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 2
       },
-      "x": 282,
-      "y": 30,
+      "x": 366,
+      "y": -12,
       "requires": [
         "logistics.barrels.lv",
         "gtnh:1148"
@@ -924,8 +1279,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 3
       },
-      "x": 324,
-      "y": 30,
+      "x": 408,
+      "y": -12,
       "requires": [
         "logistics.barrels.mv",
         "gtnh:160"
@@ -971,7 +1326,7 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 4
       },
-      "x": 324,
+      "x": 450,
       "y": -12,
       "requires": [
         "logistics.barrels.hv",
@@ -1018,7 +1373,7 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 5
       },
-      "x": 366,
+      "x": 492,
       "y": -12,
       "requires": [
         "logistics.barrels.ev",
@@ -1065,7 +1420,7 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 6
       },
-      "x": 366,
+      "x": 492,
       "y": 30,
       "requires": [
         "logistics.barrels.iv",
@@ -1105,6 +1460,333 @@
       ]
     },
     {
+      "key": "logistics.barrels.zpm",
+      "name": "§b§lZPM Barrels",
+      "desc": "§eGoal:§r Make a §6Barrel Upgrade (ZPM)§r.\n\n§eWhy:§r Ore lines on magic fill an LuV barrel sooner than you think. One more upgrade is cheaper than a second barrel and a filter.\n\n1. Recipe: 4 iridium plates in the corners, 3 pistons, a chest in the middle and a iridium rod. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it, an item, fluid or essentia barrel. It keeps everything in it.\n3. It now holds 134,217,728 stacks: 134,217,728,000 mB as a fluid barrel.",
+      "icon": {
+        "id": "valiertweaks:barrel_upgrade",
+        "damage": 8
+      },
+      "x": 492,
+      "y": 72,
+      "requires": [
+        "logistics.barrels.luv",
+        "gtnh:2610"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:barrel_upgrade",
+              "damage": 8
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.barrels.uv",
+      "name": "§2§lUV Barrels",
+      "desc": "§eGoal:§r Make a §6Barrel Upgrade (UV)§r.\n\n§eWhy:§r Fusion fuel is made in bulk. A fluid barrel takes the same upgrade and holds a plasma as well as water.\n\n1. Recipe: 4 osmium plates in the corners, 3 pistons, a chest in the middle and a osmium rod. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it, an item, fluid or essentia barrel. It keeps everything in it.\n3. It now holds 1,073,741,824 stacks: 1,073,741,824,000 mB as a fluid barrel.",
+      "icon": {
+        "id": "valiertweaks:barrel_upgrade",
+        "damage": 9
+      },
+      "x": 450,
+      "y": 72,
+      "requires": [
+        "logistics.barrels.zpm",
+        "gtnh:2613"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:barrel_upgrade",
+              "damage": 9
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.barrels.uhv",
+      "name": "§4§lUHV Barrels",
+      "desc": "§eGoal:§r Make a §6Barrel Upgrade (UHV)§r.\n\n§eWhy:§r Your circuits now ask for billions of small parts. Keep each kind in one barrel, and the machines draw it by its tag.\n\n1. Recipe: 4 neutronium plates in the corners, 3 pistons, a chest in the middle and a neutronium rod. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it, an item, fluid or essentia barrel. It keeps everything in it.\n3. It now holds 8,589,934,592 stacks: 8,589,934,592,000 mB as a fluid barrel.",
+      "icon": {
+        "id": "valiertweaks:barrel_upgrade",
+        "damage": 10
+      },
+      "x": 450,
+      "y": 30,
+      "requires": [
+        "logistics.barrels.uv",
+        "gtnh:2616"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:barrel_upgrade",
+              "damage": 10
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.barrels.uev",
+      "name": "§5§lUEV Barrels",
+      "desc": "§eGoal:§r Make a §6Barrel Upgrade (UEV)§r.\n\n§eWhy:§r Large machines read a barrel in one look, however full it is. One big barrel costs the server less than many small ones.\n\n1. Recipe: 4 infinity plates in the corners, 3 pistons, a chest in the middle and a infinity rod. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it, an item, fluid or essentia barrel. It keeps everything in it.\n3. It now holds 68,719,476,736 stacks: 68,719,476,736,000 mB as a fluid barrel.",
+      "icon": {
+        "id": "valiertweaks:barrel_upgrade",
+        "damage": 11
+      },
+      "x": 408,
+      "y": 30,
+      "requires": [
+        "logistics.barrels.uhv"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:barrel_upgrade",
+              "damage": 11
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.barrels.uiv",
+      "name": "§9§lUIV Barrels",
+      "desc": "§eGoal:§r Make a §6Barrel Upgrade (UIV)§r.\n\n§eWhy:§r Stockpiles for UMV take weeks. A full barrel stops the line that fills it, so leave it room.\n\n1. Recipe: 4 transcendent metal plates in the corners, 3 pistons, a chest in the middle and a transcendent metal rod. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it, an item, fluid or essentia barrel. It keeps everything in it.\n3. It now holds 549,755,813,888 stacks: 549,755,813,888,000 mB as a fluid barrel.",
+      "icon": {
+        "id": "valiertweaks:barrel_upgrade",
+        "damage": 12
+      },
+      "x": 408,
+      "y": 72,
+      "requires": [
+        "logistics.barrels.uev"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:barrel_upgrade",
+              "damage": 12
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.barrels.umv",
+      "name": "§c§lUMV Barrels",
+      "desc": "§eGoal:§r Make a §6Barrel Upgrade (UMV)§r.\n\n§eWhy:§r A single batch at this tier can take more than an old barrel held.\n\n1. Recipe: 4 spacetime plates in the corners, 3 pistons, a chest in the middle and a spacetime rod. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it, an item, fluid or essentia barrel. It keeps everything in it.\n3. It now holds 4,398,046,511,104 stacks: 4,398,046,511,104,000 mB as a fluid barrel.",
+      "icon": {
+        "id": "valiertweaks:barrel_upgrade",
+        "damage": 13
+      },
+      "x": 366,
+      "y": 72,
+      "requires": [
+        "logistics.barrels.uiv",
+        "gtnh:3242"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:barrel_upgrade",
+              "damage": 13
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.barrels.uxv",
+      "name": "§f§lUXV Barrels",
+      "desc": "§eGoal:§r Make a §6Barrel Upgrade (UXV)§r.\n\n§eWhy:§r There is nothing you can make in this world that fills it.\n\n1. Recipe: 4 magmatter plates in the corners, 3 pistons, a chest in the middle and a magmatter rod. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it, an item, fluid or essentia barrel. It keeps everything in it.\n3. It now holds 35,184,372,088,832 stacks: 35,184,372,088,832,000 mB as a fluid barrel.",
+      "icon": {
+        "id": "valiertweaks:barrel_upgrade",
+        "damage": 14
+      },
+      "x": 366,
+      "y": 30,
+      "requires": [
+        "logistics.barrels.umv",
+        "gtnh:3244"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:barrel_upgrade",
+              "damage": 14
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
       "key": "logistics.grid",
       "name": "§2§lThe Valier Grid",
       "desc": "§eGoal:§r Craft an LV §6Grid Plug§r and an LV §6Grid Point§r.\n\n1. Plug: LV hull, LV emitter, 2 LV circuits and 2 LV cables. Point: the same with an LV sensor.\n2. Put a §6Plug§r next to a generator or a cable. Power goes in: EU from GregTech up to its tier's voltage (more is refused and nothing explodes), IC2 EU, and RF.\n3. Put a §6Point§r next to a machine. Power comes out: GregTech machines get EU at §6their own input voltage§r, so nothing explodes. RF machines get RF.\n4. Give both blocks the same §6network§r name in their menu. They share power anywhere, in any dimension, while their chunks are loaded.",
@@ -1112,8 +1794,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 0
       },
-      "x": 156,
-      "y": 156,
+      "x": 282,
+      "y": 114,
       "main": true,
       "requires": [
         "logistics.intro",
@@ -1164,8 +1846,8 @@
         "id": "valiertweaks:grid_point",
         "damage": 0
       },
-      "x": 156,
-      "y": 198,
+      "x": 324,
+      "y": 114,
       "requires": [
         "logistics.grid"
       ],
@@ -1204,7 +1886,7 @@
         "id": "valiertweaks:grid_point",
         "damage": 0
       },
-      "x": 156,
+      "x": 240,
       "y": 114,
       "requires": [
         "logistics.grid"
@@ -1239,12 +1921,12 @@
     {
       "key": "logistics.grid.cell",
       "name": "§2§lGrid Cells",
-      "desc": "§eGoal:§r Craft an LV §6Grid Cell§r.\n\n1. Recipe: LV hull, an LV battery and 2 LV circuits.\n2. A cell stores EU for its network: 1,000,000 EU at LV, 4 times more each tier (16,384,000,000 at UV).\n3. It charges from what plugs give and nothing takes, and gives back when points need more.\n4. Broken or picked up, it keeps its energy.",
+      "desc": "§eGoal:§r Craft an LV §6Grid Cell§r.\n\n1. Recipe: LV hull, an LV battery and 2 LV circuits.\n2. A cell stores EU for its network: 1,000,000 EU at LV, 4 times more each tier (16,384,000,000 at UV), then 8 times more each to UXV.\n3. It charges from what plugs give and nothing takes, and gives back when points need more.\n4. Broken or picked up, it keeps its energy.",
       "icon": {
         "id": "valiertweaks:grid_cell",
         "damage": 0
       },
-      "x": 114,
+      "x": 240,
       "y": 156,
       "requires": [
         "logistics.grid"
@@ -1290,8 +1972,8 @@
         "id": "valiertweaks:grid_controller",
         "damage": 0
       },
-      "x": 114,
-      "y": 198,
+      "x": 366,
+      "y": 114,
       "requires": [
         "logistics.grid.networks",
         "gtnh:1148"
@@ -1332,13 +2014,13 @@
     {
       "key": "logistics.grid.mv",
       "name": "§6§lMV Grid",
-      "desc": "§eGoal:§r Make an MV Grid Plug or Point.\n\n1. The same recipe as LV, with the MV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to MV voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. MV cells store 4 times more than the tier before.",
+      "desc": "§eGoal:§r Make an MV Grid Plug or Point.\n\n1. The same recipe as LV, with the MV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to MV voltage, 16 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. MV cells store 4 times more than the tier before.",
       "icon": {
         "id": "valiertweaks:grid_plug",
         "damage": 1
       },
-      "x": 114,
-      "y": 114,
+      "x": 282,
+      "y": 156,
       "requires": [
         "logistics.grid",
         "gtnh:1148"
@@ -1385,13 +2067,13 @@
     {
       "key": "logistics.grid.hv",
       "name": "§5§lHV Grid",
-      "desc": "§eGoal:§r Make an HV Grid Plug or Point.\n\n1. The same recipe as LV, with the HV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to HV voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. HV cells store 4 times more than the tier before.",
+      "desc": "§eGoal:§r Make an HV Grid Plug or Point.\n\n1. The same recipe as LV, with the HV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to HV voltage, 16 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. HV cells store 4 times more than the tier before.",
       "icon": {
         "id": "valiertweaks:grid_plug",
         "damage": 2
       },
-      "x": 72,
-      "y": 114,
+      "x": 282,
+      "y": 198,
       "requires": [
         "logistics.grid.mv",
         "gtnh:160"
@@ -1438,13 +2120,13 @@
     {
       "key": "logistics.grid.ev",
       "name": "§8§lEV Grid",
-      "desc": "§eGoal:§r Make an EV Grid Plug or Point.\n\n1. The same recipe as LV, with the EV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to EV voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. EV cells store 4 times more than the tier before.",
+      "desc": "§eGoal:§r Make an EV Grid Plug or Point.\n\n1. The same recipe as LV, with the EV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to EV voltage, 16 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. EV cells store 4 times more than the tier before.",
       "icon": {
         "id": "valiertweaks:grid_plug",
         "damage": 3
       },
-      "x": 72,
-      "y": 156,
+      "x": 282,
+      "y": 240,
       "requires": [
         "logistics.grid.hv",
         "gtnh:176"
@@ -1491,13 +2173,13 @@
     {
       "key": "logistics.grid.iv",
       "name": "§9§lIV Grid",
-      "desc": "§eGoal:§r Make an IV Grid Plug or Point.\n\n1. The same recipe as LV, with the IV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to IV voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. IV cells store 4 times more than the tier before.",
+      "desc": "§eGoal:§r Make an IV Grid Plug or Point.\n\n1. The same recipe as LV, with the IV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to IV voltage, 64 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. IV cells store 4 times more than the tier before.",
       "icon": {
         "id": "valiertweaks:grid_plug",
         "damage": 4
       },
-      "x": 30,
-      "y": 156,
+      "x": 282,
+      "y": 282,
       "requires": [
         "logistics.grid.ev",
         "gtnh:213"
@@ -1544,13 +2226,13 @@
     {
       "key": "logistics.grid.luv",
       "name": "§d§lLuV Grid",
-      "desc": "§eGoal:§r Make an LuV Grid Plug or Point.\n\n1. The same recipe as LV, with the LuV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to LuV voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. LuV cells store 4 times more than the tier before.",
+      "desc": "§eGoal:§r Make an LuV Grid Plug or Point.\n\n1. The same recipe as LV, with the LuV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to LuV voltage, 64 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. LuV cells store 4 times more than the tier before.",
       "icon": {
         "id": "valiertweaks:grid_plug",
         "damage": 5
       },
-      "x": 30,
-      "y": 114,
+      "x": 324,
+      "y": 282,
       "requires": [
         "logistics.grid.iv",
         "gtnh:1493"
@@ -1597,13 +2279,13 @@
     {
       "key": "logistics.grid.zpm",
       "name": "§c§lZPM Grid",
-      "desc": "§eGoal:§r Make an ZPM Grid Plug or Point.\n\n1. The same recipe as LV, with the ZPM hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to ZPM voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. ZPM cells store 4 times more than the tier before.",
+      "desc": "§eGoal:§r Make an ZPM Grid Plug or Point.\n\n1. The same recipe as LV, with the ZPM hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to ZPM voltage, 64 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. ZPM cells store 4 times more than the tier before.",
       "icon": {
         "id": "valiertweaks:grid_plug",
         "damage": 6
       },
-      "x": -12,
-      "y": 114,
+      "x": 366,
+      "y": 282,
       "requires": [
         "logistics.grid.luv",
         "gtnh:2610"
@@ -1650,13 +2332,13 @@
     {
       "key": "logistics.grid.uv",
       "name": "§3§lUV Grid",
-      "desc": "§eGoal:§r Make an UV Grid Plug or Point.\n\n1. The same recipe as LV, with the UV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to UV voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. UV cells store 4 times more than the tier before.",
+      "desc": "§eGoal:§r Make an UV Grid Plug or Point.\n\n1. The same recipe as LV, with the UV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to UV voltage, 64 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. UV cells store 4 times more than the tier before.",
       "icon": {
         "id": "valiertweaks:grid_plug",
         "damage": 7
       },
-      "x": -12,
-      "y": 156,
+      "x": 366,
+      "y": 240,
       "requires": [
         "logistics.grid.zpm",
         "gtnh:2613"
@@ -1701,6 +2383,269 @@
       ]
     },
     {
+      "key": "logistics.grid.uhv",
+      "name": "§4§lUHV Grid",
+      "desc": "§eGoal:§r Make a UHV Grid Plug or Point.\n\n§eWhy:§r One plug takes 256 amps, four times a UV plug, so one block carries what a big battery bank gives.\n\n1. The same recipe as LV, with the UHV hull, emitter or sensor and circuits, and superconductor wire for the cable.\n2. It takes and gives up to UHV voltage, 256 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. A cable beside a point only carries its own amps. Put the point right against the machine, or use a thick cable.\n4. A UHV cell stores 131,072,000,000 EU. It is made from its hull, 4 cells of the tier below and 2 circuits. Empty those four first: what they hold is lost.",
+      "icon": {
+        "id": "valiertweaks:grid_plug",
+        "damage": 8
+      },
+      "x": 324,
+      "y": 240,
+      "requires": [
+        "logistics.grid.uv",
+        "gtnh:2616"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grid_plug",
+              "damage": 8
+            },
+            {
+              "id": "valiertweaks:grid_point",
+              "damage": 8
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.grid.uev",
+      "name": "§5§lUEV Grid",
+      "desc": "§eGoal:§r Make a UEV Grid Plug or Point.\n\n§eWhy:§r Lossless superconductor cable is dear at this tier. A plug and a point need none between them, however far apart.\n\n1. The same recipe as LV, with the UEV hull, emitter or sensor and circuits, and superconductor wire for the cable.\n2. It takes and gives up to UEV voltage, 256 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. A cable beside a point only carries its own amps. Put the point right against the machine, or use a thick cable.\n4. A UEV cell stores 1,048,576,000,000 EU. It is made from its hull, 4 cells of the tier below and 2 circuits. Empty those four first: what they hold is lost.",
+      "icon": {
+        "id": "valiertweaks:grid_plug",
+        "damage": 9
+      },
+      "x": 324,
+      "y": 198,
+      "requires": [
+        "logistics.grid.uhv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grid_plug",
+              "damage": 9
+            },
+            {
+              "id": "valiertweaks:grid_point",
+              "damage": 9
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.grid.uiv",
+      "name": "§9§lUIV Grid",
+      "desc": "§eGoal:§r Make a UIV Grid Plug or Point.\n\n§eWhy:§r A large machine with two energy hatches can draw hundreds of amps. One point beside each hatch feeds it.\n\n1. The same recipe as LV, with the UIV hull, emitter or sensor and circuits, and superconductor wire for the cable.\n2. It takes and gives up to UIV voltage, 256 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. A cable beside a point only carries its own amps. Put the point right against the machine, or use a thick cable.\n4. A UIV cell stores 8,388,608,000,000 EU. It is made from its hull, 4 cells of the tier below and 2 circuits. Empty those four first: what they hold is lost.",
+      "icon": {
+        "id": "valiertweaks:grid_plug",
+        "damage": 10
+      },
+      "x": 366,
+      "y": 198,
+      "requires": [
+        "logistics.grid.uev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grid_plug",
+              "damage": 10
+            },
+            {
+              "id": "valiertweaks:grid_point",
+              "damage": 10
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.grid.umv",
+      "name": "§c§lUMV Grid",
+      "desc": "§eGoal:§r Make a UMV Grid Plug or Point.\n\n§eWhy:§r A cell of this tier carries your base through a night with the reactors off.\n\n1. The same recipe as LV, with the UMV hull, emitter or sensor and circuits, and superconductor wire for the cable.\n2. It takes and gives up to UMV voltage, 256 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. A cable beside a point only carries its own amps. Put the point right against the machine, or use a thick cable.\n4. A UMV cell stores 67,108,864,000,000 EU. It is made from its hull, 4 cells of the tier below and 2 circuits. Empty those four first: what they hold is lost.",
+      "icon": {
+        "id": "valiertweaks:grid_plug",
+        "damage": 11
+      },
+      "x": 366,
+      "y": 156,
+      "requires": [
+        "logistics.grid.uiv",
+        "gtnh:3242"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grid_plug",
+              "damage": 11
+            },
+            {
+              "id": "valiertweaks:grid_point",
+              "damage": 11
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.grid.uxv",
+      "name": "§f§lUXV Grid",
+      "desc": "§eGoal:§r Make a UXV Grid Plug or Point.\n\n§eWhy:§r The top of the Grid: 256 amps of 536,870,912 volts through one block.\n\n1. The same recipe as LV, with the UXV hull, emitter or sensor and circuits, and superconductor wire for the cable.\n2. It takes and gives up to UXV voltage, 256 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. A cable beside a point only carries its own amps. Put the point right against the machine, or use a thick cable.\n4. A UXV cell stores 536,870,912,000,000 EU. It is made from its hull, 4 cells of the tier below and 2 circuits. Empty those four first: what they hold is lost.",
+      "icon": {
+        "id": "valiertweaks:grid_plug",
+        "damage": 12
+      },
+      "x": 324,
+      "y": 156,
+      "requires": [
+        "logistics.grid.umv",
+        "gtnh:3244"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grid_plug",
+              "damage": 12
+            },
+            {
+              "id": "valiertweaks:grid_point",
+              "damage": 12
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 41
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardIII",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
       "key": "logistics.spawner",
       "name": "§a§lValier Loot Spawner",
       "desc": "§eWhy§r\nA mob farm needs darkness, room and a way to kill, and its mobs slow the server down. A Loot Spawner makes the loot without the mob, and can throw away everything but the one item you came for.\n\n§eTry it§r\nFind a mob spawner. Sneak and right-click it with a §6Block of Diamond§r. Put a chest or a pipe against it.\n\n§eUse it§r\n1. Right-click it. On the §6Keep§r tab, click a slot with the item you want or drag it from NEI. All else is voided.\n2. The fewer items you name there, the faster it works: 2x for one, 1.5x for two.\n3. The + buttons add Looting (Blocks of Lapis) and Speed (Cursed Earth). XP bottles take a Block of Gold.\n4. A wrench picks it up with its mob and settings.\n\n§eCheck the result§r\nFor a wisp spawner, put one Ethereal Essence in Keep. Only essence arrives, of every aspect. The line under the slots says how fast it now is.\n\n§eIf it stalls§r\nThe top of the menu says why: nothing takes items beside it, or everything is full.",
@@ -1708,8 +2653,8 @@
         "id": "valiertweaks:loot_spawner",
         "damage": 0
       },
-      "x": 198,
-      "y": 114,
+      "x": 240,
+      "y": 30,
       "requires": [
         "logistics.intro"
       ],

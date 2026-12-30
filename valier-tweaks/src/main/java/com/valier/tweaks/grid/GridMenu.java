@@ -92,7 +92,7 @@ public class GridMenu extends Container implements ValierMenu {
                 break;
             case LIMIT: { // a: the step (EU a tick); at the tier's most it is "no limit" again
                 long full = t instanceof TileGridCell ? GridTier.perTick(t.tier) * 4
-                    : t instanceof TileGridController ? GridTier.perTick(2) * 4 : GridTier.perTick(t.tier);
+                    : t instanceof TileGridController ? 8192 : GridTier.perTick(t.tier);
                 long now = t.limit > 0 ? t.limit : full;
                 long min = t instanceof TileGridPlug || t instanceof TileGridPoint ? GridTier.volts(t.tier) : 1; // one packet
                 long next = Math.max(min, Math.min(full, now + (long) a));

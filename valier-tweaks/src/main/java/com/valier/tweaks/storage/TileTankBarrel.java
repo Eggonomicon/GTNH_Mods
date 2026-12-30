@@ -110,7 +110,7 @@ public abstract class TileTankBarrel extends TileEntity {
 
     /** The store it uses now (server). On players' computers: its own, holding what its face shows. */
     public TankStore store() {
-        own.stacks = BarrelTier.stacks(Math.min(tier, BarrelTier.COUNT - 1));
+        own.stacks = BarrelTier.stacks(BlockTankBarrel.tier(tier));
         if (worldObj == null || worldObj.isRemote) return own;
         if (!channel.isEmpty()) {
             if (linked == null || linked.removed) {
@@ -235,7 +235,7 @@ public abstract class TileTankBarrel extends TileEntity {
     @Override
     public void readFromNBT(NBTTagCompound nbt) {
         super.readFromNBT(nbt);
-        tier = BarrelTier.clamp(Math.min(nbt.getByte("Tier"), BarrelTier.COUNT - 1));
+        tier = BlockTankBarrel.tier(nbt.getByte("Tier"));
         facing = TileBarrel.facingOf(nbt.getByte("Facing"));
         skin = BarrelSkin.read(nbt);
         try {
@@ -272,7 +272,7 @@ public abstract class TileTankBarrel extends TileEntity {
     public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
         NBTTagCompound t = pkt.func_148857_g();
         int oldFacing = facing, oldSkin = skin;
-        tier = BarrelTier.clamp(Math.min(t.getByte("Tier"), BarrelTier.COUNT - 1));
+        tier = BlockTankBarrel.tier(t.getByte("Tier"));
         facing = TileBarrel.facingOf(t.getByte("Facing"));
         skin = BarrelSkin.read(t);
         own.readWhat(t);

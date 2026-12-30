@@ -917,7 +917,12 @@ pulling or Request face.
 | Elite | 64 / 16,000 mB | 5 ticks | 256 / 64,000 L | 8 Advanced around an MV conveyor or MV pump: 8 |
 | Superior (2.1.0) | 160 / 40,000 mB | 5 ticks | 640 / 160,000 L | 8 Elite around an HV conveyor or HV pump: 8 |
 | Ultimate (2.1.0) | 320 / 160,000 mB | 5 ticks | 1,280 / 640,000 L | 8 Superior around an EV conveyor or EV pump: 8 |
-| Wireless | 64 / 16,000 mB | 5 ticks | 256 / 64,000 L | an Elite pipe, an ender pearl, an MV emitter and an MV sensor: 1 |
+| Astral (2.25.0) | 1,280 / 1,280,000 mB | 5 ticks | 5,120 / 5,120,000 L | 8 Ultimate around a LuV conveyor or pump: 8 |
+| Celestial (2.25.0) | 5,120 / 10,240,000 mB | 5 ticks | 20,480 / 40,960,000 L | 8 Astral around a UV conveyor or pump: 8 |
+| Cosmic (2.25.0) | 20,480 / 81,920,000 mB | 5 ticks | 81,920 / 327,680,000 L | 8 Celestial around a UEV conveyor or pump: 8 |
+| Eternal (2.25.0) | 81,920 / 655,360,000 mB | 5 ticks | 327,680 / 2,621,440,000 L | 8 Cosmic around a UMV conveyor or pump: 8 |
+| Wireless | 256 / 64,000 mB (64 / 16,000 before 2.25.0) | 5 ticks | 1,024 / 256,000 L | an Elite pipe, an ender pearl, an MV emitter and an MV sensor: 1 |
+| Astral to Eternal Wireless (2.25.0) | as the wired pipe | 5 ticks | as the wired pipe | that pipe, an ender pearl, an emitter and a sensor of its part's tier: 1 |
 | Creative (2.1.0) | 4,096 / 1,000,000 mB | 5 ticks | endless | none: creative tab and NEI only |
 
 For comparison, GregTech's fluid pipes (GTNH 2.9.0) carry a whole line's worth:
@@ -1009,6 +1014,7 @@ One kind of item, lots of it, with the item and its count on the front.
 | EV | 262,144 | 16,777,216 |
 | IV | 2,097,152 | 134,217,728 |
 | LuV | 16,777,216 | 1,073,741,824 |
+| ZPM to UXV (2.25.0) | 8 times more each | UXV: 2,251,799,813,685,248 |
 | Creative (2.3.1) | endless | endless |
 
 - **Clicks:** right-click puts the held stack in, a quick second right-click every matching item you carry; left-click
@@ -1123,10 +1129,10 @@ Like a Storage Drawers controller, for Valier Barrels.
 
 ## The Valier Grid (2.3.0)
 
-Wireless EU and RF, in GregTech's tiers LV to UV.
+Wireless EU and RF, in GregTech's tiers LV to UXV (UHV and up since 2.25.0).
 
 - **Grid Plug:** power goes in. GregTech generators and cables push EU into it up to its tier's voltage (more is
-  refused; nothing explodes), `gridAmps` amps a tick (4); IC2 generators and cables through IC2's energy net; RF
+  refused; nothing explodes), 16 amps a tick at LV to EV, 64 at IV to UV, 256 from UHV (`gridAmps`; 4 at every tier before 2.25.0); IC2 generators and cables through IC2's energy net; RF
   generators RF.
 - **Grid Point:** power goes out. GregTech machines get EU at **their own input voltage** (at most the point's), so
   nothing explodes; GregTech cables (they connect to a point as to a generator) at the voltage set in its menu, never
@@ -1134,7 +1140,7 @@ Wireless EU and RF, in GregTech's tiers LV to UV.
   from RF that came in or EU at 3.6 RF per EU (GregTech's own rate).
 - **Plugs and Points are small (2.3.1):** a core half a block wide and an arm with a plate out to each GregTech, IC2
   or RF block beside them, as Flux Networks' nodes; drawn into the chunk's mesh (redrawn when a neighbour changes).
-- **Grid Cell:** stores EU, 1,000,000 at LV and 4 times more each tier (UV: 16,384,000,000). Broken or picked up, it
+- **Grid Cell:** stores EU, 1,000,000 at LV and 4 times more each tier (UV: 16,384,000,000), then 8 times (UXV: 536,870,912,000,000). Broken or picked up, it
   keeps its energy.
 - **Grid Controller:** charges its team's online players' items (armour, inventory, baubles: GregTech, IC2 and RF
   items) every half second, in any dimension. Each player can say "not me" in its menu.
@@ -1165,6 +1171,7 @@ conveyors, pumps, emitters, sensors, hulls) stay one each.
 |---|---|---|
 | Basic pipes ×8 | 6 bronze plates, 2 glass panes, hopper/bucket | 3 plates, 1 pane, hopper/bucket |
 | Advanced/Elite/Superior/Ultimate ×8 | 8 of the tier below + LV/MV/HV/EV conveyor or pump | 6 of the tier below + the part |
+| Astral/Celestial/Cosmic/Eternal ×8 (2.25.0) | 8 of the tier below + LuV/UV/UEV/UMV conveyor or pump | 6 of the tier below + the part |
 | Wireless pipe | Elite pipe, ender pearl, MV emitter, MV sensor | ×2 from 2 Elite, 1 pearl, the emitter, the sensor |
 | Valier Configurator | Basic item pipe, Basic fluid pipe, redstone, paper | ×2 from the same |
 | XP Crafter | 3 tanks, 2 LV pumps, LV conveyor, LV robot arm, crafting table, LV circuit | 1 tank, 1 pump, the rest |
@@ -1178,7 +1185,8 @@ conveyors, pumps, emitters, sensors, hulls) stay one each.
 | Grid Cell | hull, battery, 2 circuits | hull, battery, 1 circuit |
 | Grid Controller | MV hull, 2 MV emitters, MV field generator | hull, field generator, 1 emitter |
 
-Plates by tier: steel (LV), aluminium (MV), stainless steel (HV), titanium (EV), tungstensteel (IV), chrome (LuV).
+Plates by tier: steel (LV), aluminium (MV), stainless steel (HV), titanium (EV), tungstensteel (IV), chrome (LuV), iridium (ZPM), osmium (UV), neutronium
+(UHV), infinity (UEV), transcendent metal (UIV), spacetime (UMV), magmatter (UXV).
 
 ## Lumber axes fell the whole tree
 
@@ -1614,15 +1622,15 @@ still shows the small piles. The arc furnace (nuggets) is unchanged.
 | `xpCrafterCostPercent` | `100` | Every XP recipe's liquid XP, in percent of GTNH's XP bucket recipe (1 to 1000). |
 | `xpCrafterCosts` | (empty) | Items whose craft costs a set amount instead, as `item=mB`: an ore dictionary name (`dustTinyGallium=2000`) or `mod:item[:meta]`. Entries that set nothing are named in the server log. |
 | `macerator` / `chainArmourFullDust` | `true` | Chain helmets macerate into 1 steel dust, chain leggings into 2. |
-| `pipes` / `pipeItems` | `8, 32, 64, 64, 160, 320, 4096` | Items one pulling or Request face moves per transfer at most, per tier in metadata order (Basic, Advanced, Elite, Wireless, Superior, Ultimate, Creative). A 2.0 config's four-value list gets the new tiers' defaults added. |
-| `pipeFluids` | `1000, 4000, 16000, 16000, 40000, 160000, 1000000` | The same for fluid (mB). |
-| `pipeTicks` | `20, 10, 5, 5, 5, 5, 5` | Ticks between a working face's transfers, per tier. |
+| `pipes` / `pipeItems` | `8, 32, 64, 256, 160, 320, 4096, 1280, 5120, 20480, 81920`, the last four again | Items one pulling or Request face moves per transfer at most, per tier in metadata order (Basic, Advanced, Elite, Wireless, Superior, Ultimate, Creative, Astral, Celestial, Cosmic, Eternal, then those four as Wireless). An older, shorter list gets the new tiers' defaults added, and Wireless its new amount if it still had the old one. |
+| `pipeFluids` | `1000, 4000, 16000, 64000, 40000, 160000, 1000000, 1280000, 10240000, 81920000, 655360000`, the last four again | The same for fluid (mB). |
+| `pipeTicks` | `20, 10`, then `5` for all the others | Ticks between a working face's transfers, per tier. |
 | `pipeMaxSleepTicks` | `100` | Longest wait of a face that keeps finding nothing to do (20 to 1200). |
 | `pipeBudgetMicros` | `2000` | Most time a tick spent on pipes, in microseconds; the rest waits a tick. |
 | `pipeNetworkMax` | `4096` | A network of more pipes than this does nothing (a safety limit). |
 | `pipeWirelessCrossDimension` | `true` | Wireless pipes link across dimensions. |
 | `pipeHeldStacks` | `4` | Stacks a face may hold back before the oldest drops. |
-| `barrels` / `barrelStacks` | `64, 512, 4096, 32768, 262144, 2097152, 16777216` | Stacks of its item a barrel of each tier holds (Basic, LV to LuV). (2.3.0) |
+| `barrels` / `barrelStacks` | `64, 512, 4096, 32768, 262144, 2097152, 16777216` | Stacks of its item a barrel of each tier holds (Basic, LV to LuV; ZPM to UXV hold 8 times more each). (2.3.0) |
 | `barrels` / `barrelControllerMax` | `2048` | Barrels one Barrel Controller reaches at most. (2.4.0) |
 | `barrels` / `barrelControllerRange` | `64` | How far (blocks, along each axis) a Barrel Controller reaches barrels. (2.4.0) |
 | `quests` / `questsAutoInstall` | `true` | Add the Valier Logistics quest tab to BetterQuesting by itself at server start and after `/bq_admin default load`, when missing or out of date (its own quests only, progress kept, backup first). (2.4.1) |
@@ -1630,8 +1638,8 @@ still shows the small piles. The arc furnace (nuggets) is unchanged.
 | `satchelPerSlot` | `1024, 4096, 16384, 65536, 262144, 2147483647, …` | Items one Satchel slot holds, per tier. |
 | `flaskTanks` | `9, 9, 18, 18, 27, 27, 27` | Tanks of each Flask tier. |
 | `flaskPerTank` | `64000, 256000, 1024000, 4096000, 16384000, 2147483647, …` | mB one Flask tank holds, per tier. |
-| `grid` / `gridAmps` | `4` | Amps a Grid plug takes and a point sends a tick, at its tier's voltage. |
-| `gridCellEu` | `1e6, 4e6, … 1.6384e10` | EU each Grid Cell tier (LV to UV) holds. |
+| `grid` / `gridAmps` | `4` | A quarter of the amps a Grid plug takes and a point sends a tick at LV to EV, at its tier's voltage; IV to UV take 4 times EV's, UHV to UXV 16 times (4: 16, 64, 256). |
+| `gridCellEu` | `1e6, 4e6, … 1.6384e10` | EU each Grid Cell tier (LV to UXV) holds. |
 | `gridRfToEu` | `false` | RF that comes in may go out as EU. Off, as GregTech has it in this pack. |
 | `gridRfPerEu` | `3.6` | RF per EU, both ways (GregTech's own rate). |
 | `gridControllerCrossDimension` | `true` | Controllers charge players in any dimension. |

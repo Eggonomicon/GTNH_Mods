@@ -88,7 +88,15 @@ public final class BarrelPerfTest { // public: Forge calls its tick handler from
             SelfTest.log(String.format("barrelperf: %.3f ms a tick for 1,024 linked barrels, 1,536 hopper calls a tick", perTick));
             SelfTest.check(perTick < 1.0, String.format("1,024 linked barrels with 1,536 hopper calls a tick cost under 1 ms a tick "
                 + "(%.3f ms)", perTick));
-            SelfTest.check(count == 1_000_000 + 221L * 512, "the shared count is exact after it all (" + count + ")");
+            int gone = 0; // new land can still put a tree or a vein through the field: such a barrel holds its own from then on
+            long apart = 0;
+            for (TileBarrel t : barrels) if (world.getTileEntity(t.xCoord, t.yCoord, t.zCoord) != t || t.store() != barrels.get(0).store()) {
+                gone++;
+                if (t.store() != barrels.get(0).store()) apart += t.store().count();
+                SelfTest.log("barrelperf: the barrel at " + t.xCoord + " " + t.yCoord + " " + t.zCoord + " isn't linked any more, " + world.getBlock(t.xCoord, t.yCoord, t.zCoord)
+                    .getUnlocalizedName() + " stands there; it holds " + t.store().count());
+            }
+            SelfTest.check(count + apart == 1_000_000 + 221L * 512, "the shared count is exact after it all (" + count + (gone > 0 ? ", " + apart + " in " + gone + " unlinked" : "") + ")");
         } catch (Throwable e) {
             ValierTweaks.LOG.error("[ValierTweaks SelfTest] barrelperf threw", e);
             SelfTest.check(false, "barrelperf ran without an exception (" + e + ")");

@@ -390,17 +390,17 @@ public final class TweaksConfig {
                 + "chain leggings 2 instead of 7 small piles (boots 1 and chestplates 2, as before), so a full set still "
                 + "gives 6. All GregTech macerators. Clients' NEI still shows the small piles.");
         cat = "pipes";
-        c.setCategoryComment(cat, "Valier item and fluid pipes. Seven tiers each; the lists give each tier's value in this "
+        c.setCategoryComment(cat, "Valier item and fluid pipes. Fifteen tiers each; the lists give each tier's value in this "
             + "order: Basic, Advanced, Elite, Wireless, Superior, Ultimate, Creative (the block metadata). Players need the "
             + "same values for their menus to show them right; the server's are what count.");
-        String order = " One line per tier: Basic, Advanced, Elite, Wireless, Superior, Ultimate, Creative (the 4th line is "
-            + "Wireless). A face moves at its own pipe's tier, also when it links through a Wireless pipe.";
-        pipeItems = tiers(c.get(cat, "pipeItems", com.valier.tweaks.pipe.PipeTier.ITEMS, "Items one Extract or Request face "
-            + "moves per transfer, at most (a face's own amount can be lower)." + order), com.valier.tweaks.pipe.PipeTier.ITEMS);
-        pipeFluids = tiers(c.get(cat, "pipeFluids", com.valier.tweaks.pipe.PipeTier.FLUIDS, "Fluid (mB) one Extract or "
-            + "Request face moves per transfer, at most." + order), com.valier.tweaks.pipe.PipeTier.FLUIDS);
-        pipeEssentia = tiers(c.get(cat, "pipeEssentia", com.valier.tweaks.pipe.PipeTier.ESSENTIA, "2.8.0: essentia one Essentia "
-            + "Tube Extract or Request face moves per transfer, at most." + order), com.valier.tweaks.pipe.PipeTier.ESSENTIA);
+        String order = " One line per tier: Basic, Advanced, Elite, Wireless, Superior, Ultimate, Creative, then Astral, "
+            + "Celestial, Cosmic and Eternal, and those four again as Wireless. A face moves at its own pipe's tier, also when it links through a Wireless pipe.";
+        pipeItems = pipeTiers(c.get(cat, "pipeItems", com.valier.tweaks.pipe.PipeTier.ITEMS, "Items one Extract or Request face "
+            + "moves per transfer, at most (a face's own amount can be lower)." + order), com.valier.tweaks.pipe.PipeTier.ITEMS, com.valier.tweaks.pipe.PipeTier.OLD_WIRELESS);
+        pipeFluids = pipeTiers(c.get(cat, "pipeFluids", com.valier.tweaks.pipe.PipeTier.FLUIDS, "Fluid (mB) one Extract or "
+            + "Request face moves per transfer, at most." + order), com.valier.tweaks.pipe.PipeTier.FLUIDS, com.valier.tweaks.pipe.PipeTier.OLD_WIRELESS_FLUID);
+        pipeEssentia = pipeTiers(c.get(cat, "pipeEssentia", com.valier.tweaks.pipe.PipeTier.ESSENTIA, "2.8.0: essentia one Essentia "
+            + "Tube Extract or Request face moves per transfer, at most." + order), com.valier.tweaks.pipe.PipeTier.ESSENTIA, com.valier.tweaks.pipe.PipeTier.OLD_WIRELESS);
         pipeTicks = tiers(c.get(cat, "pipeTicks", com.valier.tweaks.pipe.PipeTier.TICKS, "Ticks between an Extract or "
             + "Request face's transfers (20 = once a second)." + order), com.valier.tweaks.pipe.PipeTier.TICKS);
         pipeMaxSleepTicks = c.getInt("pipeMaxSleepTicks", cat, 100, 20, 1200, "A face that finds nothing to do waits twice as "
@@ -417,10 +417,10 @@ public final class TweaksConfig {
         pipeHeldStacks = c.getInt("pipeHeldStacks", cat, 4, 1, 64, "Stacks a face may hold back (what a block took less of than "
             + "it said and that couldn't go back); past that the oldest drops.");
         cat = "barrels";
-        c.setCategoryComment(cat, "Valier Barrels: one item each, lots of it. Seven tiers (Basic, LV, MV, HV, EV, IV, LuV); "
+        c.setCategoryComment(cat, "Valier Barrels: one item each, lots of it. Fourteen tiers (Basic, LV to UXV); "
             + "linked barrels share one store, holding the sum of their tiers.");
         barrelStacks = tiers(c.get(cat, "barrelStacks", com.valier.tweaks.storage.BarrelTier.STACKS, "Stacks of its item each "
-            + "tier holds (64 stacks of iron ingots: 4,096)."), com.valier.tweaks.storage.BarrelTier.STACKS);
+            + "tier holds, Basic to LuV (64 stacks of iron ingots: 4,096). From ZPM on each holds 8 times the one before."), com.valier.tweaks.storage.BarrelTier.STACKS);
         barrelControllerMax = c.getInt("barrelControllerMax", cat, 2048, 1, 65536, "Barrels one Valier Barrel Controller "
             + "reaches at most (barrels touching it, or touching one that does).");
         barrelControllerRange = c.getInt("barrelControllerRange", cat, 64, 1, 512, "How far (blocks, along each axis) a "
@@ -447,8 +447,9 @@ public final class TweaksConfig {
             + "holds, per tier."), com.valier.tweaks.storage.SatchelTier.PER_TANK);
         cat = "grid";
         c.setCategoryComment(cat, "The Valier Grid: wireless EU and RF. Plugs take power in, points send it out, cells store "
-            + "it, controllers charge players' items. Eight tiers, LV to UV, at GregTech's voltages.");
-        gridAmps = c.getInt("gridAmps", cat, 4, 1, 64, "Amps a plug takes and a point sends a tick, at its tier's voltage.");
+            + "it, controllers charge players' items. Thirteen tiers, LV to UXV, at GregTech's voltages.");
+        gridAmps = c.getInt("gridAmps", cat, 4, 1, 64, "A quarter of the amps a plug takes and a point sends a "
+            + "tick at LV to EV, at its tier's voltage; IV to UV: 4 times those of EV, UHV to UXV: 16 times (4: 16, 64 and 256 A).");
         double[] cells = c.get(cat, "gridCellEu", toDoubles(com.valier.tweaks.grid.GridTier.CELL_EU), "EU each Grid Cell tier holds.")
             .getDoubleList();
         gridCellEu = new long[com.valier.tweaks.grid.GridTier.CELL_EU.length];
@@ -641,6 +642,18 @@ public final class TweaksConfig {
         double[] d = new double[v.length];
         for (int i = 0; i < v.length; i++) d[i] = v[i];
         return d;
+    }
+
+    /** 2.25.0: a config from before the tiers above Ultimate, whose Wireless still has its first amount, gets the new one. */
+    private static int[] pipeTiers(net.minecraftforge.common.config.Property p, int[] defaults, int oldWireless) {
+        int[] v = p.getIntList();
+        int w = com.valier.tweaks.pipe.PipeTier.WIRELESS;
+        if (v.length > w && v.length <= com.valier.tweaks.pipe.PipeTier.ASTRAL && v[w] == oldWireless) {
+            v = v.clone();
+            v[w] = defaults[w];
+            p.set(v);
+        }
+        return tiers(p, defaults);
     }
 
     private static int[] tiers(net.minecraftforge.common.config.Property p, int[] defaults) {

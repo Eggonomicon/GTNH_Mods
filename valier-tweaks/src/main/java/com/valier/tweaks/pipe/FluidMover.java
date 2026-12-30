@@ -103,9 +103,9 @@ final class FluidMover {
     }
 
     static int have(List<FluidStack> holds, FluidStack fluid) {
-        int have = 0;
+        long have = 0;
         for (FluidStack s : holds) if (s.getFluid() == fluid.getFluid()) have += s.amount;
-        return have;
+        return (int) Math.min(Integer.MAX_VALUE, have);
     }
 
     @SuppressWarnings("unchecked")

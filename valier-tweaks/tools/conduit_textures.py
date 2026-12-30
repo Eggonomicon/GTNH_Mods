@@ -80,6 +80,7 @@ def core(t):
     pipe = Image.open(B + 'item_pipe_%d.png' % t).convert('RGBA')
     tier = pipe.getpixel((6, 2))
     accent = (40, 200, 185) if t == 3 else tier[:3]
+    spark = (214, 130, 255) if t > 10 else accent  # the Universal Pipes above the first
     out = Image.new('RGBA', (16, 16))
     for y in range(16):
         for x in range(16):
@@ -87,7 +88,7 @@ def core(t):
             if x % 4 == 0 or y % 4 == 0:
                 c = rgba(EDGE_LO)
             elif (x % 4, y % 4) == (2, 2):
-                c = rgba(accent)
+                c = rgba(spark if (x // 4 + y // 4) % 2 else accent)
             elif x % 4 == 1 and y % 4 == 1:
                 c = rgba(EDGE_HI)
             out.putpixel((x, y), c)
@@ -160,7 +161,7 @@ def main():
     ring()
     tube()
     glow_textures()
-    for t in range(6):
+    for t in [t for t in range(15) if t != 6]:
         core(t)
     plate()
     icons()

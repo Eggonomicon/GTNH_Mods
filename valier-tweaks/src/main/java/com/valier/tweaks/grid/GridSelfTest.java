@@ -250,7 +250,7 @@ public final class GridSelfTest { // public: Forge calls its tick handler from a
         m.apply(player, GridMenu.VOLTS, -1, 0, null, null);
         m.apply(player, GridMenu.NET, 0, 0, null, "selftest-menu");
         NBTTagCompound st = m.state(player);
-        SelfTest.check(pointB2.priority == 5 && pointB2.surge && pointB2.limit == 112 && pointB2.redstone == 1 && "selftest-menu".equals(pointB2.net)
+        SelfTest.check(pointB2.priority == 5 && pointB2.surge && pointB2.limit == 496 && pointB2.redstone == 1 && "selftest-menu".equals(pointB2.net)
             && pointB2.network != null && st.getString("Net")
                 .equals("selftest-menu"),
             "the menu's priority, Surge, limit, redstone and network buttons work (limit " + pointB2.limit + ")");
@@ -479,7 +479,7 @@ public final class GridSelfTest { // public: Forge calls its tick handler from a
             p.nearKind[5] = 2;
             long want = p.demand();
             long used = p.deliver(10_000, 0);
-            SelfTest.check(want > 0 && used == 128 && s.got == 128 && s.biggest <= 32,
+            SelfTest.check(want > 0 && used == 512 && s.got == 512 && s.biggest <= 32,
                 "an MV point feeds an LV IC2 machine 32 EU packets, as many as its amps (" + used + " EU, packets of up to " + s.biggest
                     + ")");
         }

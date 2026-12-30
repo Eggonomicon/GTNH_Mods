@@ -238,11 +238,13 @@ public final class QuestSelfTest {
         switch (name) {
             case "item_pipe":
             case "fluid_pipe":
-                return com.valier.tweaks.pipe.PipeTier.CREATIVE;
+            case "essentia_pipe":
+            case "conduit":
+                return com.valier.tweaks.pipe.PipeTier.COUNT - 1;
             case "barrel":
-                return com.valier.tweaks.storage.BarrelTier.CREATIVE;
+                return com.valier.tweaks.storage.BarrelTier.UXV;
             case "barrel_upgrade":
-                return com.valier.tweaks.storage.BarrelTier.COUNT - 1;
+                return com.valier.tweaks.storage.BarrelTier.UXV;
             case "grid_plug":
             case "grid_point":
             case "grid_cell":

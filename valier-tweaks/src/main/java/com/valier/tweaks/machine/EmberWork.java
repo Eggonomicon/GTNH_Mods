@@ -93,7 +93,7 @@ final class EmberWork extends SoloWork {
     private static NBTTagCompound payload(ItemStack s,int i) {
         if (s==null || s.stackSize!=1 || s.getItem()!=Item.getItemFromBlock(ModBlocks.barrel)
             || s.getMaxStackSize()!=1 || !s.hasTagCompound()
-            || s.getItemDamage()<BarrelTier.BASIC || s.getItemDamage()>=BarrelTier.COUNT) return null;
+            || !BarrelTier.crafted(s.getItemDamage())) return null;
         NBTTagCompound root=s.getTagCompound();
         if (!root.hasKey(BarrelClicks.ITEM_TAG,10) || root.func_150296_c().size()!=(root.hasKey(BarrelSkin.TAG,1)?2:1)) return null;
         NBTTagCompound tag=root.getCompoundTag(BarrelClicks.ITEM_TAG);

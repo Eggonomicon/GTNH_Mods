@@ -298,6 +298,10 @@ public abstract class ValierScreen extends GuiContainer {
     }
 
     static String number(long n) {
+        if (n >= 1_000_000_000_000_000L) return String.format("%.1fP", n / 1e15)
+            .replace(".0P", "P");
+        if (n >= 1_000_000_000_000L) return String.format("%.1fT", n / 1e12)
+            .replace(".0T", "T");
         if (n >= 1_000_000_000L) return String.format("%.1fG", n / 1e9)
             .replace(".0G", "G");
         if (n >= 1_000_000L) return String.format("%.1fM", n / 1e6)

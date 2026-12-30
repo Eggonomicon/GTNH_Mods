@@ -61,10 +61,10 @@ def tube(tier):
 
 
 if __name__ == '__main__':
-    for t_ in range(7):
+    for t_ in range(15):
         tube(t_).save(os.path.join(ROOT, 'blocks', 'essentia_pipe_%d.png' % t_))
-    sheet = Image.new('RGBA', (7 * 136, 128), (20, 20, 28, 255))
-    for t_ in range(7): sheet.paste(tube(t_).resize((128, 128), Image.NEAREST), (t_ * 136, 0))
+    sheet = Image.new('RGBA', (15 * 136, 128), (20, 20, 28, 255))
+    for t_ in range(15): sheet.paste(tube(t_).resize((128, 128), Image.NEAREST), (t_ * 136, 0))
     sheet.save(os.path.join('docs', 'essentia-tube-preview.png'))
     out = os.path.join(ROOT, 'items', 'aspect_prism.png')
     prism().save(out)

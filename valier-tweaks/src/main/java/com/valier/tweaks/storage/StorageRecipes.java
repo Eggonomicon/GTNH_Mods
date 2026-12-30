@@ -28,7 +28,8 @@ import gregtech.api.enums.ItemList;
  *                      Both take the item barrels' Barrel Upgrades.
  * </pre>
  *
- * Plates: steel, aluminium, stainless steel, titanium, tungstensteel, chrome. Without GregTech (a test client): iron
+ * Plates: steel, aluminium, stainless steel, titanium, tungstensteel, chrome, iridium, osmium, neutronium, infinity, transcendent
+ * metal, spacetime, magmatter. Without GregTech (a test client): iron
  * ingots, redstone and a chest for every upgrade.
  */
 public final class StorageRecipes {
@@ -48,8 +49,10 @@ public final class StorageRecipes {
         if (gt) ValierRecipes.assembler(ctrl, 10, ValierRecipes.LV, new ItemStack(Blocks.stone, 2),
             new ItemStack(net.minecraft.init.Items.comparator), new ItemStack(ModBlocks.barrel, 1, BarrelTier.BASIC),
             ValierRecipes.ore("gemDiamond", 1));
-        long[] eut = { 0, ValierRecipes.LV, ValierRecipes.MV, ValierRecipes.HV, ValierRecipes.EV, ValierRecipes.IV, ValierRecipes.LUV };
-        for (int t = 1; t < BarrelTier.COUNT; t++) {
+        long[] eut = { 0, ValierRecipes.LV, ValierRecipes.MV, ValierRecipes.HV, ValierRecipes.EV, ValierRecipes.IV, ValierRecipes.LUV, 0,
+            ValierRecipes.ZPM, ValierRecipes.UV, ValierRecipes.UHV, ValierRecipes.UEV, ValierRecipes.UIV, ValierRecipes.UMV, ValierRecipes.UXV };
+        for (int t : BarrelTier.ALL) {
+            if (t == 0) continue;
             ItemStack out = new ItemStack(ModBlocks.barrelUpgrade, 1, t);
             if (!gt) {
                 GameRegistry.addRecipe(new ShapedOreRecipe(out, "IRI", "RCR", "IRI", 'I', "ingotIron", 'R', "dustRedstone", 'C',

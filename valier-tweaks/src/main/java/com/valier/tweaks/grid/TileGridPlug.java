@@ -63,7 +63,7 @@ public class TileGridPlug extends TileGrid implements gregtech.api.interfaces.ti
     @Optional.Method(modid = "gregtech")
     public long injectEnergyUnits(ForgeDirection side, long voltage, long amperage) {
         if (voltage <= 0 || amperage <= 0 || voltage > GridTier.volts(tier) || !takes()) return 0;
-        long a = Math.min(amperage, Math.min(GridTier.amps() - ampsThisTick, Math.min(maxPerTick() - inThisTick,
+        long a = Math.min(amperage, Math.min(GridTier.amps(tier) - ampsThisTick, Math.min(maxPerTick() - inThisTick,
             euCap() - eu) / voltage));
         if (a <= 0) return 0;
         eu += a * voltage;

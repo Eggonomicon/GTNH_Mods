@@ -121,7 +121,7 @@ final class UniversalWork extends GrandWork {
 
     private static boolean barrel(ItemStack b, int n, int limit, NBTTagCompound unit) {
         if (b==null || b.getItem()!=Item.getItemFromBlock(ModBlocks.barrel) || b.stackSize!=1 || b.getMaxStackSize()!=1
-            || !b.hasTagCompound() || b.getItemDamage()<BarrelTier.BASIC || b.getItemDamage()>=BarrelTier.COUNT
+            || !b.hasTagCompound() || !BarrelTier.crafted(b.getItemDamage())
             || n>(long)BarrelTier.stacks(b.getItemDamage())*limit) return false;
         NBTTagCompound r=b.getTagCompound();
         if (!r.hasKey(BarrelClicks.ITEM_TAG,10) || r.hasKey("BlockEntityTag") || r.hasKey("Channel") || r.hasKey("Store")

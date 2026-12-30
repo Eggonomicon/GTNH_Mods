@@ -61,7 +61,7 @@ public final class BarrelStore {
 
     public long capacity() {
         if (creative) return ENDLESS;
-        return stacks * (item == null ? 64 : Math.max(1, item.getMaxStackSize()));
+        return Math.min(stacks, Long.MAX_VALUE / 64) * (item == null ? 64 : Math.max(1, Math.min(64, item.getMaxStackSize())));
     }
 
     public boolean creative() {
@@ -120,7 +120,7 @@ public final class BarrelStore {
         if (n <= 0 || !takes(s)) return 0;
         if (creative) return voidOverflow && item != null ? n : 0;
         if (voidOverflow) return n;
-        long cap = stacks * Math.max(1, s.getMaxStackSize());
+        long cap = Math.min(stacks, Long.MAX_VALUE / 64) * Math.max(1, Math.min(64, s.getMaxStackSize()));
         return Math.max(0, Math.min(n, cap - count));
     }
 

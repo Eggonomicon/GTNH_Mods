@@ -166,7 +166,7 @@ final class GasCooledWork extends SoloWork {
     private static NBTTagCompound barrel(ItemStack b,boolean fuel) {
         if (b==null || b.getItem()!=Item.getItemFromBlock(ModBlocks.barrel) || b.stackSize!=1 || b.getMaxStackSize()!=1
             || !b.hasTagCompound() || b.getItemDamage()<(fuel ? BarrelTier.LV : BarrelTier.BASIC)
-            || b.getItemDamage()>=BarrelTier.COUNT) return null;
+            || !BarrelTier.crafted(b.getItemDamage())) return null;
         NBTTagCompound root=b.getTagCompound();
         if (!root.hasKey(BarrelClicks.ITEM_TAG,10) || root.hasKey("BlockEntityTag") || root.hasKey("Channel")
             || root.hasKey("Scope") || root.hasKey("Store") || root.hasKey("ValierHeat73")

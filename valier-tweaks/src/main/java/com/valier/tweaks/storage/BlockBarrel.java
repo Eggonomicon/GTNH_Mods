@@ -66,7 +66,8 @@ public class BlockBarrel extends BlockContainer {
     @Override
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void getSubBlocks(Item item, CreativeTabs tab, List list) {
-        for (int t = 0; t < BarrelTier.METAS; t++) list.add(new ItemStack(item, 1, t));
+        for (int t : BarrelTier.ALL) list.add(new ItemStack(item, 1, t));
+        list.add(new ItemStack(item, 1, BarrelTier.CREATIVE));
     }
 
     // ---- looks ------------------------------------------------------------------------------------------------------

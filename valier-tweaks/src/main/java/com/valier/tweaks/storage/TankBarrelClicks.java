@@ -103,9 +103,9 @@ public final class TankBarrelClicks {
 
     static void upgrade(EntityPlayer p, TileTankBarrel t, ItemStack held) {
         int to = held.getItemDamage();
-        if (to != t.tier + 1) {
+        if (to != BarrelTier.next(t.tier)) {
             BarrelClicks.tell(p, EnumChatFormatting.RED, "This is " + BarrelClicks.an(BarrelTier.NAMES[t.tier]) + " barrel: it takes "
-                + (t.tier + 1 < BarrelTier.COUNT ? BarrelClicks.an(BarrelTier.NAMES[t.tier + 1]) + " upgrade." : "no more upgrades."));
+                + (BarrelTier.next(t.tier) > 0 ? BarrelClicks.an(BarrelTier.NAMES[BarrelTier.next(t.tier)]) + " upgrade." : "no more upgrades."));
             return;
         }
         if (!BarrelClicks.may(p, t.getWorldObj(), t.xCoord, t.yCoord, t.zCoord)) {

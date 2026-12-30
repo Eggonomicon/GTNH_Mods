@@ -87,7 +87,7 @@ final class NanoWork extends GrandWork {
     private static long barrel(ItemStack b,ItemStack unit) {
         if(!stack(b) || !stack(unit) || b.stackSize!=1 || b.getMaxStackSize()!=1 || !b.hasTagCompound()
             || b.getItem()!=net.minecraft.item.Item.getItemFromBlock(ModBlocks.barrel)
-            || b.getItemDamage()<BarrelTier.BASIC || b.getItemDamage()>=BarrelTier.COUNT) return 0;
+            || !BarrelTier.crafted(b.getItemDamage())) return 0;
         NBTTagCompound root=b.getTagCompound();
         if(root.func_150296_c().size()!=1 || !root.hasKey(BarrelClicks.ITEM_TAG,10))return 0;
         NBTTagCompound tag=root.getCompoundTag(BarrelClicks.ITEM_TAG);

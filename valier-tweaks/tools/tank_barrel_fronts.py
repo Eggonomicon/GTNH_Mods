@@ -39,7 +39,7 @@ def main():
     n = 0
     for kind, tint in TINTS.items():
         for skin in SKINS:
-            for tier in range(7):
+            for tier in [t for t in range(15) if t != 7]:
                 src = os.path.join(BLOCKS, 'barrel_%sfront_%d.png' % (skin, tier))
                 out = os.path.join(BLOCKS, '%s_barrel_%sfront_%d.png' % (kind, skin, tier))
                 window(Image.open(src), tint).save(out)

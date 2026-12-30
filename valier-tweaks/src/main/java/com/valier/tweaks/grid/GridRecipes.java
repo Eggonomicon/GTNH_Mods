@@ -21,6 +21,7 @@ import gregtech.api.enums.OrePrefixes;
  * Grid Plug:       its hull, its emitter, 2 of its circuits, 2 of its cables   (assembler: hull, emitter, 1 circuit)
  * Grid Point:      its hull, its sensor, 2 of its circuits, 2 of its cables    (assembler: hull, sensor, 1 circuit)
  * Grid Cell:       its hull, its battery, 2 of its circuits                    (assembler: hull, battery, 1 circuit)
+ *                  from UHV on (2.25.0): its hull, 4 cells of the tier below, 2 of its circuits; what they hold is lost
  * Grid Controller: an MV hull, 2 MV emitters, an MV field generator            (assembler: hull, field generator, 1 emitter)
  * </pre>
  *
@@ -45,19 +46,23 @@ public final class GridRecipes {
             return;
         }
         long[] eut = { ValierRecipes.LV, ValierRecipes.MV, ValierRecipes.HV, ValierRecipes.EV, ValierRecipes.IV, ValierRecipes.LUV,
-            ValierRecipes.ZPM, ValierRecipes.UV };
+            ValierRecipes.ZPM, ValierRecipes.UV, ValierRecipes.UHV, ValierRecipes.UEV, ValierRecipes.UIV, ValierRecipes.UMV, ValierRecipes.UXV };
         for (int t = 0; t < GridTier.COUNT; t++) {
             String circuit = ValierRecipes.circuit(t + 1), cable = GridTier.CABLES[t];
             ItemStack hull = Gt.part("Hull_", t), emitter = Gt.part("Emitter_", t), sensor = Gt.part("Sensor_", t);
-            String battery = Gt.battery(t);
+            boolean big = t >= 8; // past GregTech's batteries: four cells of the tier below instead
+            String battery = big ? null : Gt.battery(t);
+            ItemStack below = big ? new ItemStack(ModBlocks.gridCell, 1, t - 1) : null;
             ItemStack plug = new ItemStack(ModBlocks.gridPlug, 1, t), point = new ItemStack(ModBlocks.gridPoint, 1, t),
                 cell = new ItemStack(ModBlocks.gridCell, 1, t);
             GameRegistry.addRecipe(new ShapedOreRecipe(plug, "CEC", "WHW", 'C', circuit, 'E', emitter, 'W', cable, 'H', hull));
             GameRegistry.addRecipe(new ShapedOreRecipe(point, "CSC", "WHW", 'C', circuit, 'S', sensor, 'W', cable, 'H', hull));
-            GameRegistry.addRecipe(new ShapedOreRecipe(cell, "CBC", " H ", 'C', circuit, 'B', battery, 'H', hull));
+            if (big) GameRegistry.addRecipe(new ShapedOreRecipe(cell, "BCB", " H ", "BCB", 'C', circuit, 'B', below, 'H', hull));
+            else GameRegistry.addRecipe(new ShapedOreRecipe(cell, "CBC", " H ", 'C', circuit, 'B', battery, 'H', hull));
             ValierRecipes.assembler(plug, 10, eut[t], hull, emitter, ValierRecipes.ore(circuit, 1));
             ValierRecipes.assembler(point, 10, eut[t], hull, sensor, ValierRecipes.ore(circuit, 1));
-            ValierRecipes.assembler(cell, 10, eut[t], hull, ValierRecipes.ore(battery, 1), ValierRecipes.ore(circuit, 1));
+            if (big) ValierRecipes.assembler(cell, 10, eut[t], hull, new ItemStack(ModBlocks.gridCell, 4, t - 1), ValierRecipes.ore(circuit, 1));
+            else ValierRecipes.assembler(cell, 10, eut[t], hull, ValierRecipes.ore(battery, 1), ValierRecipes.ore(circuit, 1));
         }
         ItemStack ctrl = new ItemStack(ModBlocks.gridController);
         ItemStack hull = Gt.part("Hull_", 1), emitter = Gt.part("Emitter_", 1), field = Gt.part("Field_Generator_", 1);
@@ -69,11 +74,12 @@ public final class GridRecipes {
     private static final class Gt {
 
         private static final Materials[] TIERS = { Materials.LV, Materials.MV, Materials.HV, Materials.EV, Materials.IV, Materials.LuV,
-            Materials.ZPM, Materials.UV };
+            Materials.ZPM, Materials.UV, Materials.UHV, Materials.UEV, Materials.UIV, Materials.UMV, Materials.UXV };
 
         /** "Hull_LV" and the like, for tier t (0: LV). */
         static ItemStack part(String prefix, int t) {
-            return ItemList.valueOf(prefix + GridTier.NAMES[GridTier.clamp(t)])
+            String name = GridTier.NAMES[GridTier.clamp(t)];
+            return ItemList.valueOf(prefix + (prefix.equals("Hull_") && name.equals("UHV") ? "MAX" : name)) // GregTech's name for its UHV hull
                 .get(1);
         }
 

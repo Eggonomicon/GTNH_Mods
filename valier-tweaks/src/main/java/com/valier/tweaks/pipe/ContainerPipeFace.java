@@ -189,7 +189,7 @@ public class ContainerPipeFace extends Container implements ValierMenu {
                 break;
             case PipeActionMessage.AMOUNT: {
                 int now = cfg.amount <= 0 ? max : cfg.amount;
-                int next = Math.max(1, Math.min(max, now + clampStep(a)));
+                int next = (int) Math.max(1L, Math.min((long) max, (long) now + Math.max(-max, Math.min(max, a))));
                 cfg.amount = next >= max ? 0 : next; // 0: the tier's most
                 break;
             }

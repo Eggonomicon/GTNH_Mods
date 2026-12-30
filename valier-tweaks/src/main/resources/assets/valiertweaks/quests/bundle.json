@@ -29,7 +29,7 @@
       "questIDLow:4": -7353412893166052931,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 198,
+      "x:3": 240,
       "y:3": 72
      },
      "1:10": {
@@ -38,15 +38,15 @@
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 198,
-      "y:3": 30
+      "y:3": 72
      },
      "2:10": {
       "questIDHigh:4": 7781736080738505394,
       "questIDLow:4": -6337171296094792848,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 156,
-      "y:3": 30
+      "x:3": 198,
+      "y:3": 114
      },
      "3:10": {
       "questIDHigh:4": -1372197166805461176,
@@ -54,31 +54,31 @@
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 198,
-      "y:3": -12
+      "y:3": 30
      },
      "4:10": {
       "questIDHigh:4": -2281014007207732625,
       "questIDLow:4": -6527162387812218125,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 114,
-      "y:3": 30
+      "x:3": 156,
+      "y:3": 114
      },
      "5:10": {
       "questIDHigh:4": -3209261867202554496,
       "questIDLow:4": -5372907332120775064,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 156,
-      "y:3": 72
+      "x:3": 198,
+      "y:3": 156
      },
      "6:10": {
       "questIDHigh:4": -6489837328143593052,
       "questIDLow:4": -7523118580242874424,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 114,
-      "y:3": 72
+      "x:3": 156,
+      "y:3": 156
      },
      "7:10": {
       "questIDHigh:4": -7361805311760837893,
@@ -86,239 +86,375 @@
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 156,
-      "y:3": -12
+      "y:3": 30
      },
      "8:10": {
       "questIDHigh:4": -6436647643621204823,
       "questIDLow:4": -4702504065762278837,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 114,
-      "y:3": -12
+      "x:3": 156,
+      "y:3": 72
      },
      "9:10": {
       "questIDHigh:4": 11301123837876201,
       "questIDLow:4": -6123257232574396140,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 72,
-      "y:3": -12
+      "x:3": 114,
+      "y:3": 72
      },
      "10:10": {
       "questIDHigh:4": -5920388102667150873,
       "questIDLow:4": -7734949870558962083,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 30,
-      "y:3": -12
+      "x:3": 72,
+      "y:3": 72
      },
      "11:10": {
       "questIDHigh:4": -7605759710302675836,
       "questIDLow:4": -7862643874550322822,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 72,
-      "y:3": 30
+      "x:3": 114,
+      "y:3": 114
      },
      "12:10": {
       "questIDHigh:4": 798651350976909848,
       "questIDLow:4": -7813839681245281407,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 30,
-      "y:3": 30
+      "x:3": 72,
+      "y:3": 114
      },
      "13:10": {
-      "questIDHigh:4": -5978369779621079358,
-      "questIDLow:4": -6321939167960422973,
+      "questIDHigh:4": 826965026822053073,
+      "questIDLow:4": -8204764767260862924,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 240,
-      "y:3": 72
+      "x:3": 72,
+      "y:3": 156
      },
      "14:10": {
-      "questIDHigh:4": -3101845798370454621,
-      "questIDLow:4": -8999572052661055455,
+      "questIDHigh:4": -6643482430497464938,
+      "questIDLow:4": -8333615419647352723,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 240,
-      "y:3": 30
+      "x:3": 30,
+      "y:3": 114
      },
      "15:10": {
-      "questIDHigh:4": -5777224721278938443,
-      "questIDLow:4": -6379828275455152514,
+      "questIDHigh:4": 2164676259272153117,
+      "questIDLow:4": -5802200629418634686,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 240,
-      "y:3": -12
+      "x:3": -12,
+      "y:3": 114
      },
      "16:10": {
-      "questIDHigh:4": -4420555931825709897,
-      "questIDLow:4": -6282795277732054240,
+      "questIDHigh:4": 2666294762560312360,
+      "questIDLow:4": -8246050796136136264,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": -12,
+      "y:3": 156
+     },
+     "17:10": {
+      "questIDHigh:4": 393851174003760068,
+      "questIDLow:4": -5544203488116811320,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 30,
+      "y:3": 156
+     },
+     "18:10": {
+      "questIDHigh:4": -5978369779621079358,
+      "questIDLow:4": -6321939167960422973,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 282,
       "y:3": 72
      },
-     "17:10": {
-      "questIDHigh:4": 3294845459243227087,
-      "questIDLow:4": -4702357488680793586,
+     "19:10": {
+      "questIDHigh:4": -3101845798370454621,
+      "questIDLow:4": -8999572052661055455,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 324,
       "y:3": 72
      },
-     "18:10": {
-      "questIDHigh:4": -3184530718668205787,
-      "questIDLow:4": -6894653088299666850,
-      "sizeX:3": 24,
-      "sizeY:3": 24,
-      "x:3": 282,
-      "y:3": -12
-     },
-     "19:10": {
-      "questIDHigh:4": -4139097613022832576,
-      "questIDLow:4": -5578833664022798488,
-      "sizeX:3": 24,
-      "sizeY:3": 24,
-      "x:3": 282,
-      "y:3": 30
-     },
      "20:10": {
-      "questIDHigh:4": -5132626995645753096,
-      "questIDLow:4": -8391060365255592269,
+      "questIDHigh:4": -5777224721278938443,
+      "questIDLow:4": -6379828275455152514,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 324,
       "y:3": 30
      },
      "21:10": {
-      "questIDHigh:4": -1013411071158755456,
-      "questIDLow:4": -8787518925382542594,
+      "questIDHigh:4": -4420555931825709897,
+      "questIDLow:4": -6282795277732054240,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 282,
+      "y:3": 30
+     },
+     "22:10": {
+      "questIDHigh:4": 3294845459243227087,
+      "questIDLow:4": -4702357488680793586,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 282,
+      "y:3": -12
+     },
+     "23:10": {
+      "questIDHigh:4": -3184530718668205787,
+      "questIDLow:4": -6894653088299666850,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 324,
       "y:3": -12
      },
-     "22:10": {
-      "questIDHigh:4": 5376855393052152058,
-      "questIDLow:4": -8409487993830001388,
+     "24:10": {
+      "questIDHigh:4": -4139097613022832576,
+      "questIDLow:4": -5578833664022798488,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 366,
       "y:3": -12
      },
-     "23:10": {
+     "25:10": {
+      "questIDHigh:4": -5132626995645753096,
+      "questIDLow:4": -8391060365255592269,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 408,
+      "y:3": -12
+     },
+     "26:10": {
+      "questIDHigh:4": -1013411071158755456,
+      "questIDLow:4": -8787518925382542594,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 450,
+      "y:3": -12
+     },
+     "27:10": {
+      "questIDHigh:4": 5376855393052152058,
+      "questIDLow:4": -8409487993830001388,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 492,
+      "y:3": -12
+     },
+     "28:10": {
       "questIDHigh:4": 4241708649081888205,
       "questIDLow:4": -5410842032745873708,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 492,
+      "y:3": 30
+     },
+     "29:10": {
+      "questIDHigh:4": -2236933736072127090,
+      "questIDLow:4": -5865000061752474500,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 492,
+      "y:3": 72
+     },
+     "30:10": {
+      "questIDHigh:4": 7413140393321125386,
+      "questIDLow:4": -6535905228070687601,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 450,
+      "y:3": 72
+     },
+     "31:10": {
+      "questIDHigh:4": 8153320714804023668,
+      "questIDLow:4": -9106671763486476266,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 450,
+      "y:3": 30
+     },
+     "32:10": {
+      "questIDHigh:4": 3238095409589803255,
+      "questIDLow:4": -4926534429851121538,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 408,
+      "y:3": 30
+     },
+     "33:10": {
+      "questIDHigh:4": 8643375637872597473,
+      "questIDLow:4": -8753163026304101965,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 408,
+      "y:3": 72
+     },
+     "34:10": {
+      "questIDHigh:4": 9134885983433218833,
+      "questIDLow:4": -6069440250342601210,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 366,
+      "y:3": 72
+     },
+     "35:10": {
+      "questIDHigh:4": 2031463864577580790,
+      "questIDLow:4": -4717819304897963208,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 366,
       "y:3": 30
      },
-     "24:10": {
+     "36:10": {
       "questIDHigh:4": 3623748273139832639,
       "questIDLow:4": -7622596665476005290,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 156,
-      "y:3": 156
+      "x:3": 282,
+      "y:3": 114
      },
-     "25:10": {
+     "37:10": {
       "questIDHigh:4": 4700473615413436233,
       "questIDLow:4": -4807765114968097814,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 156,
-      "y:3": 198
+      "x:3": 324,
+      "y:3": 114
      },
-     "26:10": {
+     "38:10": {
       "questIDHigh:4": 1159489190491281471,
       "questIDLow:4": -7243004166483593807,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 156,
+      "x:3": 240,
       "y:3": 114
      },
-     "27:10": {
+     "39:10": {
       "questIDHigh:4": -8257854611789095949,
       "questIDLow:4": -6532711302633228955,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 114,
+      "x:3": 240,
       "y:3": 156
      },
-     "28:10": {
+     "40:10": {
       "questIDHigh:4": 7161016602925552647,
       "questIDLow:4": -6792083622450973981,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 114,
-      "y:3": 198
+      "x:3": 366,
+      "y:3": 114
      },
-     "29:10": {
+     "41:10": {
       "questIDHigh:4": -1720709735949706314,
       "questIDLow:4": -8725678964387590237,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 114,
-      "y:3": 114
+      "x:3": 282,
+      "y:3": 156
      },
-     "30:10": {
+     "42:10": {
       "questIDHigh:4": -7522571069625510284,
       "questIDLow:4": -9209600871258672033,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 72,
-      "y:3": 114
+      "x:3": 282,
+      "y:3": 198
      },
-     "31:10": {
+     "43:10": {
       "questIDHigh:4": 3849809573006430780,
       "questIDLow:4": -4914984202707567511,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 72,
-      "y:3": 156
+      "x:3": 282,
+      "y:3": 240
      },
-     "32:10": {
+     "44:10": {
       "questIDHigh:4": 2815187167267279068,
       "questIDLow:4": -7419507162858567770,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 30,
-      "y:3": 156
+      "x:3": 282,
+      "y:3": 282
      },
-     "33:10": {
+     "45:10": {
       "questIDHigh:4": -8532652080729793803,
       "questIDLow:4": -7784369720802282673,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 30,
-      "y:3": 114
+      "x:3": 324,
+      "y:3": 282
      },
-     "34:10": {
+     "46:10": {
       "questIDHigh:4": 7379010807682915936,
       "questIDLow:4": -7896586073013493347,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": -12,
-      "y:3": 114
+      "x:3": 366,
+      "y:3": 282
      },
-     "35:10": {
+     "47:10": {
       "questIDHigh:4": 8409023948998269414,
       "questIDLow:4": -8274593778688077826,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": -12,
+      "x:3": 366,
+      "y:3": 240
+     },
+     "48:10": {
+      "questIDHigh:4": -6938402742436012520,
+      "questIDLow:4": -8664810712839033559,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 324,
+      "y:3": 240
+     },
+     "49:10": {
+      "questIDHigh:4": -9029941542224961677,
+      "questIDLow:4": -6303476121453531760,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 324,
+      "y:3": 198
+     },
+     "50:10": {
+      "questIDHigh:4": 1644434347782199445,
+      "questIDLow:4": -4873537756767881810,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 366,
+      "y:3": 198
+     },
+     "51:10": {
+      "questIDHigh:4": -9055938576115148380,
+      "questIDLow:4": -6821006578081399765,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 366,
       "y:3": 156
      },
-     "36:10": {
+     "52:10": {
+      "questIDHigh:4": -1634206773912249941,
+      "questIDLow:4": -5636753557195169858,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 324,
+      "y:3": 156
+     },
+     "53:10": {
       "questIDHigh:4": -2669064972737750946,
       "questIDLow:4": -4713872964488369432,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 198,
-      "y:3": 114
+      "x:3": 240,
+      "y:3": 30
      }
     }
    }
@@ -2737,7 +2873,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Learn what Valier's own logistics blocks do. They are made for this server.\n\n1. §6Valier Pipes§r move items and fluids straight from block to block. Nothing travels inside them and idle pipes cost the server nothing, so build as many as you like.\n2. §6Valier Barrels§r hold lots of one item. Barrels on one channel share their contents anywhere in the world, and a §6Barrel Controller§r sorts whatever goes in into the right barrel.\n3. The §6Valier Grid§r sends EU (and RF) wirelessly, LV to UV, and never overvolts a GregTech machine.\n\nEverything here has a crafting-table recipe and a cheaper assembler recipe. NEI shows both. WAILA shows what every pipe face, barrel and Grid block is doing.",
+     "desc:8": "§eGoal:§r Learn what Valier's own logistics blocks do. They are made for this server.\n\n1. §6Valier Pipes§r move items and fluids straight from block to block. Nothing travels inside them and idle pipes cost the server nothing, so build as many as you like.\n2. §6Valier Barrels§r hold lots of one item. Barrels on one channel share their contents anywhere in the world, and a §6Barrel Controller§r sorts whatever goes in into the right barrel.\n3. The §6Valier Grid§r sends EU (and RF) wirelessly, LV to UXV, and never overvolts a GregTech machine.\n\nEverything here has a crafting-table recipe and a cheaper assembler recipe. NEI shows both. WAILA shows what every pipe face, barrel and Grid block is doing.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -3781,7 +3917,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Make a §6Wireless§r item or fluid pipe.\n\n1. Recipe: an Elite pipe, an ender pearl, an MV emitter and an MV sensor.\n2. §6Tags§r: a face only trades with faces that carry the same tag (no tag matches no tag). On ordinary pipes that makes channels within one network.\n3. On Wireless pipes, a tag is a link. A tagged face trades with every Wireless face with the same tag, anywhere, in any dimension, while both chunks are loaded. \"001 in, 001 out\".\n4. A Wireless pipe joined into other pipes counts for the whole network, so every tagged face on that network links too.\n5. Tags are private to your ServerUtilities team (or to you alone without one).",
+     "desc:8": "§eGoal:§r Make a §6Wireless§r item or fluid pipe.\n\n1. Recipe: an Elite pipe, an ender pearl, an MV emitter and an MV sensor.\n2. §6Tags§r: a face only trades with faces that carry the same tag (no tag matches no tag). On ordinary pipes that makes channels within one network.\n3. On Wireless pipes, a tag is a link. A tagged face trades with every Wireless face with the same tag, anywhere, in any dimension, while both chunks are loaded. \"001 in, 001 out\".\n4. A Wireless pipe joined into other pipes counts for the whole network, so every tagged face on that network links too.\n5. Tags are private to your ServerUtilities team (or to you alone without one).\n\n§eSpeed:§r 256 items or 64,000 mB every 5 ticks. Faster Wireless pipes come with Astral pipes, in LuV.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -4109,6 +4245,730 @@
        "Damage:2": 5,
        "OreDict:8": "",
        "id:8": "valiertweaks:fluid_pipe"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 798651350976909848,
+     "questIDLow:4": -7813839681245281407
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 1493
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Make an §6Astral§r item, fluid or essentia pipe, or a conduit of them.\n\n§eWhy:§r A large machine at LuV eats faster than one Ultimate face can feed it. One Astral face does the work of four Ultimate ones on items and eight on fluids, and costs the server no more than one of them, as it moves bigger loads and not more often.\n\n1. 8 Ultimate pipes around a LuV conveyor (items) or LuV pump (fluids and essentia) make 8. The assembler needs only 6.\n2. 1,280 items or 1,280,000 mB every 5 ticks: 5,120 items or 5,120,000 L a second for each pulling face.\n3. Put it on the block you take from. The speed is that of the pulling face's own pipe, so the pipes between may be Basic ones.\n4. In a face's menu the + and - buttons now go in bigger steps, to match.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 7,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:item_pipe"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§d§lAstral Pipes",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 826965026822053073,
+   "questIDLow:4": -8204764767260862924,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 41,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:item_pipe"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:fluid_pipe"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:essentia_pipe"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:conduit"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 826965026822053073,
+     "questIDLow:4": -8204764767260862924
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 2613
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Make a §6Celestial§r item, fluid or essentia pipe, or a conduit of them.\n\n§eWhy:§r Fusion plasmas and bulk ore lines run in the millions. One face now carries what took a wall of pipes.\n\n1. 8 Astral pipes around a UV conveyor (items) or UV pump (fluids and essentia) make 8. The assembler needs only 6.\n2. 5,120 items or 10,240,000 mB every 5 ticks: 20,480 items or 40,960,000 L a second for each pulling face.\n3. Put it on the block you take from. The speed is that of the pulling face's own pipe, so the pipes between may be Basic ones.\n4. In a face's menu the + and - buttons now go in bigger steps, to match.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 8,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:item_pipe"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§2§lCelestial Pipes",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -6643482430497464938,
+   "questIDLow:4": -8333615419647352723,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 41,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 8,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:item_pipe"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 8,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:fluid_pipe"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 8,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:essentia_pipe"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 8,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:conduit"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -6643482430497464938,
+     "questIDLow:4": -8333615419647352723
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Make a §6Cosmic§r item, fluid or essentia pipe, or a conduit of them.\n\n§eWhy:§r With large machines on hundreds of lanes, the pipe is often what holds them back. Look at the machine's status line: if it says it lacks something your barrels have, the pipe is too slow.\n\n1. 8 Celestial pipes around a UEV conveyor (items) or UEV pump (fluids and essentia) make 8. The assembler needs only 6.\n2. 20,480 items or 81,920,000 mB every 5 ticks: 81,920 items or 327,680,000 L a second for each pulling face.\n3. Put it on the block you take from. The speed is that of the pulling face's own pipe, so the pipes between may be Basic ones.\n4. In a face's menu the + and - buttons now go in bigger steps, to match.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 9,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:item_pipe"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lCosmic Pipes",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 2164676259272153117,
+   "questIDLow:4": -5802200629418634686,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 41,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 9,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:item_pipe"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 9,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:fluid_pipe"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 9,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:essentia_pipe"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 9,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:conduit"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 2164676259272153117,
+     "questIDLow:4": -5802200629418634686
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 3242
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Make an §6Eternal§r item, fluid or essentia pipe, or a conduit of them.\n\n§eWhy:§r The last and fastest one. Two and a half million buckets a second go through a single face.\n\n1. 8 Cosmic pipes around a UMV conveyor (items) or UMV pump (fluids and essentia) make 8. The assembler needs only 6.\n2. 81,920 items or 655,360,000 mB every 5 ticks: 327,680 items or 2,621,440,000 L a second for each pulling face.\n3. Put it on the block you take from. The speed is that of the pulling face's own pipe, so the pipes between may be Basic ones.\n4. In a face's menu the + and - buttons now go in bigger steps, to match.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 10,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:item_pipe"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lEternal Pipes",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 2666294762560312360,
+   "questIDLow:4": -8246050796136136264,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 41,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 10,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:item_pipe"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 10,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:fluid_pipe"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 10,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:essentia_pipe"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 10,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:conduit"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 826965026822053073,
+     "questIDLow:4": -8204764767260862924
+    },
+    "1:10": {
+     "questIDHigh:4": -5920388102667150873,
+     "questIDLow:4": -7734949870558962083,
+     "type:1": 1
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Make an §6Astral Wireless§r pipe or an §6Astral Universal Pipe§r.\n\n§eWhy:§r A Wireless pipe is an Elite one inside. From LuV on you can have both: no cable between two bases, and all the speed of the best pipe.\n\n1. An Astral pipe, an ender pearl, a LuV emitter and a LuV sensor. A conduit made the same way becomes an Astral Universal Pipe, for items, fluids and essentia in one.\n2. Give both ends the same §6tag§r. One end pulls, the other pushes.\n3. It is as fast as the wired Astral pipe: 1,280 items or 1,280,000 mB every 5 ticks.\n4. Celestial, Cosmic and Eternal pipes become Wireless the same way, with the emitter and sensor of UV, UEV and UMV.\n5. The slowest thing decides: the pulling face's tier sets the speed, so put the better pipe there.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 11,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:item_pipe"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§d§lFaster Wireless",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 393851174003760068,
+   "questIDLow:4": -5544203488116811320,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 41,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 11,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:item_pipe"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 12,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:item_pipe"
+      },
+      "2:10": {
+       "Count:3": 1,
+       "Damage:2": 13,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:item_pipe"
+      },
+      "3:10": {
+       "Count:3": 1,
+       "Damage:2": 14,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:item_pipe"
+      },
+      "4:10": {
+       "Count:3": 1,
+       "Damage:2": 11,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:fluid_pipe"
+      },
+      "5:10": {
+       "Count:3": 1,
+       "Damage:2": 12,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:fluid_pipe"
+      },
+      "6:10": {
+       "Count:3": 1,
+       "Damage:2": 13,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:fluid_pipe"
+      },
+      "7:10": {
+       "Count:3": 1,
+       "Damage:2": 14,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:fluid_pipe"
+      },
+      "8:10": {
+       "Count:3": 1,
+       "Damage:2": 11,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:essentia_pipe"
+      },
+      "9:10": {
+       "Count:3": 1,
+       "Damage:2": 12,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:essentia_pipe"
+      },
+      "10:10": {
+       "Count:3": 1,
+       "Damage:2": 13,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:essentia_pipe"
+      },
+      "11:10": {
+       "Count:3": 1,
+       "Damage:2": 14,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:essentia_pipe"
+      },
+      "12:10": {
+       "Count:3": 1,
+       "Damage:2": 11,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:conduit"
+      },
+      "13:10": {
+       "Count:3": 1,
+       "Damage:2": 12,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:conduit"
+      },
+      "14:10": {
+       "Count:3": 1,
+       "Damage:2": 13,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:conduit"
+      },
+      "15:10": {
+       "Count:3": 1,
+       "Damage:2": 14,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:conduit"
       }
      },
      "taskID:8": "bq_standard:retrieval"
@@ -4646,7 +5506,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Make a §6Barrel Upgrade (LV)§r.\n\n1. Recipe: 4 steel plates in the corners, 3 pistons, a chest in the middle and a steel rod. No circuits and no tools. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it. The barrel becomes an LV barrel holding 512 stacks and keeps everything in it.\n3. Each tier holds 8 times more than the one before, up to LuV. Upgrade linked barrels one at a time; the channel grows with each.\n",
+     "desc:8": "§eGoal:§r Make a §6Barrel Upgrade (LV)§r.\n\n1. Recipe: 4 steel plates in the corners, 3 pistons, a chest in the middle and a steel rod. No circuits and no tools. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it. The barrel becomes an LV barrel holding 512 stacks and keeps everything in it.\n3. Each tier holds 8 times more than the one before, up to UXV. Upgrade linked barrels one at a time; the channel grows with each.\n",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -5304,6 +6164,789 @@
   {
    "preRequisites:9": {
     "0:10": {
+     "questIDHigh:4": 4241708649081888205,
+     "questIDLow:4": -5410842032745873708
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 2610
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Make a §6Barrel Upgrade (ZPM)§r.\n\n§eWhy:§r Ore lines on magic fill an LuV barrel sooner than you think. One more upgrade is cheaper than a second barrel and a filter.\n\n1. Recipe: 4 iridium plates in the corners, 3 pistons, a chest in the middle and a iridium rod. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it, an item, fluid or essentia barrel. It keeps everything in it.\n3. It now holds 134,217,728 stacks: 134,217,728,000 mB as a fluid barrel.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 8,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:barrel_upgrade"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lZPM Barrels",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -2236933736072127090,
+   "questIDLow:4": -5865000061752474500,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 41,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 8,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:barrel_upgrade"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2236933736072127090,
+     "questIDLow:4": -5865000061752474500
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 2613
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Make a §6Barrel Upgrade (UV)§r.\n\n§eWhy:§r Fusion fuel is made in bulk. A fluid barrel takes the same upgrade and holds a plasma as well as water.\n\n1. Recipe: 4 osmium plates in the corners, 3 pistons, a chest in the middle and a osmium rod. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it, an item, fluid or essentia barrel. It keeps everything in it.\n3. It now holds 1,073,741,824 stacks: 1,073,741,824,000 mB as a fluid barrel.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 9,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:barrel_upgrade"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§2§lUV Barrels",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 7413140393321125386,
+   "questIDLow:4": -6535905228070687601,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 41,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 9,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:barrel_upgrade"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 7413140393321125386,
+     "questIDLow:4": -6535905228070687601
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 2616
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Make a §6Barrel Upgrade (UHV)§r.\n\n§eWhy:§r Your circuits now ask for billions of small parts. Keep each kind in one barrel, and the machines draw it by its tag.\n\n1. Recipe: 4 neutronium plates in the corners, 3 pistons, a chest in the middle and a neutronium rod. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it, an item, fluid or essentia barrel. It keeps everything in it.\n3. It now holds 8,589,934,592 stacks: 8,589,934,592,000 mB as a fluid barrel.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 10,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:barrel_upgrade"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§4§lUHV Barrels",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 8153320714804023668,
+   "questIDLow:4": -9106671763486476266,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 41,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 10,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:barrel_upgrade"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 8153320714804023668,
+     "questIDLow:4": -9106671763486476266
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Make a §6Barrel Upgrade (UEV)§r.\n\n§eWhy:§r Large machines read a barrel in one look, however full it is. One big barrel costs the server less than many small ones.\n\n1. Recipe: 4 infinity plates in the corners, 3 pistons, a chest in the middle and a infinity rod. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it, an item, fluid or essentia barrel. It keeps everything in it.\n3. It now holds 68,719,476,736 stacks: 68,719,476,736,000 mB as a fluid barrel.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 11,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:barrel_upgrade"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lUEV Barrels",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 3238095409589803255,
+   "questIDLow:4": -4926534429851121538,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 41,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 11,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:barrel_upgrade"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 3238095409589803255,
+     "questIDLow:4": -4926534429851121538
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Make a §6Barrel Upgrade (UIV)§r.\n\n§eWhy:§r Stockpiles for UMV take weeks. A full barrel stops the line that fills it, so leave it room.\n\n1. Recipe: 4 transcendent metal plates in the corners, 3 pistons, a chest in the middle and a transcendent metal rod. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it, an item, fluid or essentia barrel. It keeps everything in it.\n3. It now holds 549,755,813,888 stacks: 549,755,813,888,000 mB as a fluid barrel.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 12,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:barrel_upgrade"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§9§lUIV Barrels",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 8643375637872597473,
+   "questIDLow:4": -8753163026304101965,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 41,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 12,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:barrel_upgrade"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 8643375637872597473,
+     "questIDLow:4": -8753163026304101965
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 3242
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Make a §6Barrel Upgrade (UMV)§r.\n\n§eWhy:§r A single batch at this tier can take more than an old barrel held.\n\n1. Recipe: 4 spacetime plates in the corners, 3 pistons, a chest in the middle and a spacetime rod. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it, an item, fluid or essentia barrel. It keeps everything in it.\n3. It now holds 4,398,046,511,104 stacks: 4,398,046,511,104,000 mB as a fluid barrel.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 13,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:barrel_upgrade"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lUMV Barrels",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 9134885983433218833,
+   "questIDLow:4": -6069440250342601210,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 41,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 13,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:barrel_upgrade"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 9134885983433218833,
+     "questIDLow:4": -6069440250342601210
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 3244
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Make a §6Barrel Upgrade (UXV)§r.\n\n§eWhy:§r There is nothing you can make in this world that fills it.\n\n1. Recipe: 4 magmatter plates in the corners, 3 pistons, a chest in the middle and a magmatter rod. The assembler needs only 2 plates and 2 pistons.\n2. Right-click a barrel of the tier below with it, an item, fluid or essentia barrel. It keeps everything in it.\n3. It now holds 35,184,372,088,832 stacks: 35,184,372,088,832,000 mB as a fluid barrel.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 14,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:barrel_upgrade"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§f§lUXV Barrels",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 2031463864577580790,
+   "questIDLow:4": -4717819304897963208,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 41,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 14,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:barrel_upgrade"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
      "questIDHigh:4": -6116582967261242733,
      "questIDLow:4": -7353412893166052931
     },
@@ -5629,7 +7272,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Craft an LV §6Grid Cell§r.\n\n1. Recipe: LV hull, an LV battery and 2 LV circuits.\n2. A cell stores EU for its network: 1,000,000 EU at LV, 4 times more each tier (16,384,000,000 at UV).\n3. It charges from what plugs give and nothing takes, and gives back when points need more.\n4. Broken or picked up, it keeps its energy.",
+     "desc:8": "§eGoal:§r Craft an LV §6Grid Cell§r.\n\n1. Recipe: LV hull, an LV battery and 2 LV circuits.\n2. A cell stores EU for its network: 1,000,000 EU at LV, 4 times more each tier (16,384,000,000 at UV), then 8 times more each to UXV.\n3. It charges from what plugs give and nothing takes, and gives back when points need more.\n4. Broken or picked up, it keeps its energy.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -5855,7 +7498,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Make an MV Grid Plug or Point.\n\n1. The same recipe as LV, with the MV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to MV voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. MV cells store 4 times more than the tier before.",
+     "desc:8": "§eGoal:§r Make an MV Grid Plug or Point.\n\n1. The same recipe as LV, with the MV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to MV voltage, 16 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. MV cells store 4 times more than the tier before.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -5974,7 +7617,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Make an HV Grid Plug or Point.\n\n1. The same recipe as LV, with the HV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to HV voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. HV cells store 4 times more than the tier before.",
+     "desc:8": "§eGoal:§r Make an HV Grid Plug or Point.\n\n1. The same recipe as LV, with the HV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to HV voltage, 16 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. HV cells store 4 times more than the tier before.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -6093,7 +7736,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Make an EV Grid Plug or Point.\n\n1. The same recipe as LV, with the EV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to EV voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. EV cells store 4 times more than the tier before.",
+     "desc:8": "§eGoal:§r Make an EV Grid Plug or Point.\n\n1. The same recipe as LV, with the EV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to EV voltage, 16 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. EV cells store 4 times more than the tier before.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -6212,7 +7855,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Make an IV Grid Plug or Point.\n\n1. The same recipe as LV, with the IV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to IV voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. IV cells store 4 times more than the tier before.",
+     "desc:8": "§eGoal:§r Make an IV Grid Plug or Point.\n\n1. The same recipe as LV, with the IV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to IV voltage, 64 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. IV cells store 4 times more than the tier before.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -6331,7 +7974,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Make an LuV Grid Plug or Point.\n\n1. The same recipe as LV, with the LuV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to LuV voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. LuV cells store 4 times more than the tier before.",
+     "desc:8": "§eGoal:§r Make an LuV Grid Plug or Point.\n\n1. The same recipe as LV, with the LuV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to LuV voltage, 64 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. LuV cells store 4 times more than the tier before.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -6450,7 +8093,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Make an ZPM Grid Plug or Point.\n\n1. The same recipe as LV, with the ZPM hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to ZPM voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. ZPM cells store 4 times more than the tier before.",
+     "desc:8": "§eGoal:§r Make an ZPM Grid Plug or Point.\n\n1. The same recipe as LV, with the ZPM hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to ZPM voltage, 64 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. ZPM cells store 4 times more than the tier before.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -6569,7 +8212,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Make an UV Grid Plug or Point.\n\n1. The same recipe as LV, with the UV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to UV voltage, 4 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. UV cells store 4 times more than the tier before.",
+     "desc:8": "§eGoal:§r Make an UV Grid Plug or Point.\n\n1. The same recipe as LV, with the UV hull, emitter or sensor, circuits and cables.\n2. It takes and gives up to UV voltage, 64 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. UV cells store 4 times more than the tier before.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -6657,6 +8300,593 @@
       "1:10": {
        "Count:3": 1,
        "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grid_point"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 8409023948998269414,
+     "questIDLow:4": -8274593778688077826
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 2616
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Make a UHV Grid Plug or Point.\n\n§eWhy:§r One plug takes 256 amps, four times a UV plug, so one block carries what a big battery bank gives.\n\n1. The same recipe as LV, with the UHV hull, emitter or sensor and circuits, and superconductor wire for the cable.\n2. It takes and gives up to UHV voltage, 256 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. A cable beside a point only carries its own amps. Put the point right against the machine, or use a thick cable.\n4. A UHV cell stores 131,072,000,000 EU. It is made from its hull, 4 cells of the tier below and 2 circuits. Empty those four first: what they hold is lost.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 8,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grid_plug"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§4§lUHV Grid",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -6938402742436012520,
+   "questIDLow:4": -8664810712839033559,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 41,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 8,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grid_plug"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 8,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grid_point"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -6938402742436012520,
+     "questIDLow:4": -8664810712839033559
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Make a UEV Grid Plug or Point.\n\n§eWhy:§r Lossless superconductor cable is dear at this tier. A plug and a point need none between them, however far apart.\n\n1. The same recipe as LV, with the UEV hull, emitter or sensor and circuits, and superconductor wire for the cable.\n2. It takes and gives up to UEV voltage, 256 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. A cable beside a point only carries its own amps. Put the point right against the machine, or use a thick cable.\n4. A UEV cell stores 1,048,576,000,000 EU. It is made from its hull, 4 cells of the tier below and 2 circuits. Empty those four first: what they hold is lost.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 9,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grid_plug"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lUEV Grid",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -9029941542224961677,
+   "questIDLow:4": -6303476121453531760,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 41,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 9,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grid_plug"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 9,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grid_point"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -9029941542224961677,
+     "questIDLow:4": -6303476121453531760
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Make a UIV Grid Plug or Point.\n\n§eWhy:§r A large machine with two energy hatches can draw hundreds of amps. One point beside each hatch feeds it.\n\n1. The same recipe as LV, with the UIV hull, emitter or sensor and circuits, and superconductor wire for the cable.\n2. It takes and gives up to UIV voltage, 256 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. A cable beside a point only carries its own amps. Put the point right against the machine, or use a thick cable.\n4. A UIV cell stores 8,388,608,000,000 EU. It is made from its hull, 4 cells of the tier below and 2 circuits. Empty those four first: what they hold is lost.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 10,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grid_plug"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§9§lUIV Grid",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 1644434347782199445,
+   "questIDLow:4": -4873537756767881810,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 41,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 10,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grid_plug"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 10,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grid_point"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 1644434347782199445,
+     "questIDLow:4": -4873537756767881810
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 3242
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Make a UMV Grid Plug or Point.\n\n§eWhy:§r A cell of this tier carries your base through a night with the reactors off.\n\n1. The same recipe as LV, with the UMV hull, emitter or sensor and circuits, and superconductor wire for the cable.\n2. It takes and gives up to UMV voltage, 256 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. A cable beside a point only carries its own amps. Put the point right against the machine, or use a thick cable.\n4. A UMV cell stores 67,108,864,000,000 EU. It is made from its hull, 4 cells of the tier below and 2 circuits. Empty those four first: what they hold is lost.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 11,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grid_plug"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lUMV Grid",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -9055938576115148380,
+   "questIDLow:4": -6821006578081399765,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 41,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 11,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grid_plug"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 11,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grid_point"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -9055938576115148380,
+     "questIDLow:4": -6821006578081399765
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 3244
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Make a UXV Grid Plug or Point.\n\n§eWhy:§r The top of the Grid: 256 amps of 536,870,912 volts through one block.\n\n1. The same recipe as LV, with the UXV hull, emitter or sensor and circuits, and superconductor wire for the cable.\n2. It takes and gives up to UXV voltage, 256 amps a tick by default. Plugs still refuse more than their tier, and Points still give each machine its own voltage.\n3. A cable beside a point only carries its own amps. Put the point right against the machine, or use a thick cable.\n4. A UXV cell stores 536,870,912,000,000 EU. It is made from its hull, 4 cells of the tier below and 2 circuits. Empty those four first: what they hold is lost.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 12,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grid_plug"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§f§lUXV Grid",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -1634206773912249941,
+   "questIDLow:4": -5636753557195169858,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 41,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardIII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 12,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grid_plug"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 12,
        "OreDict:8": "",
        "id:8": "valiertweaks:grid_point"
       }
@@ -37699,5 +39929,5 @@
    }
   }
  ],
- "version": "c5c3872ce8e37464"
+ "version": "9961d72d26c26c03"
 }

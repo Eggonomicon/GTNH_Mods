@@ -65,7 +65,7 @@ final class ElectricImplosionWork extends ImplosionWork {
     /** Exact plain hardware only. Compare the unit ID in the active registry, never a bootstrap tag. */
     private boolean barrel(ItemStack s) {
         if (s==null || s.getItem()!=Item.getItemFromBlock(ModBlocks.barrel) || s.getMaxStackSize()!=1
-            || s.stackSize!=1 || s.getItemDamage()<BarrelTier.BASIC || s.getItemDamage()>=BarrelTier.COUNT
+            || s.stackSize!=1 || !BarrelTier.crafted(s.getItemDamage())
             || !s.hasTagCompound() || BarrelTier.stacks(s.getItemDamage())*shell.getMaxStackSize()<230) return false;
         NBTTagCompound root=s.getTagCompound();
         if (!root.hasKey(BarrelClicks.ITEM_TAG,10) || root.func_150296_c().size()!=(root.hasKey(BarrelSkin.TAG,1)?2:1)) return false;

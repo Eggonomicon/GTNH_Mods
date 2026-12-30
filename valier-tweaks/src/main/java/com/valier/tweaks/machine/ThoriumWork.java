@@ -106,7 +106,7 @@ final class ThoriumWork extends SoloWork {
 
     private static Run inspect(ItemStack b) {
         if (b == null || b.stackSize != 1 || b.getItem() != Item.getItemFromBlock(ModBlocks.barrel)
-            || b.getItemDamage() < BarrelTier.MV || b.getItemDamage() >= BarrelTier.COUNT
+            || b.getItemDamage() < BarrelTier.MV || !BarrelTier.crafted(b.getItemDamage())
             || !b.hasTagCompound() || b.getMaxStackSize() != 1) return null;
         NBTTagCompound root = b.getTagCompound();
         if (!root.hasKey(BarrelClicks.ITEM_TAG, 10) || root.hasKey("BlockEntityTag") || root.hasKey("Store")

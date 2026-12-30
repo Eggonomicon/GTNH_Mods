@@ -59,8 +59,8 @@ public class BlockTankBarrel extends BlockContainer {
         return t;
     }
 
-    static int tier(int meta) {
-        return Math.max(0, Math.min(BarrelTier.COUNT - 1, meta));
+    public static int tier(int meta) {
+        return meta == BarrelTier.CREATIVE ? BarrelTier.LUV : BarrelTier.clamp(meta);
     }
 
     @Override
@@ -71,7 +71,7 @@ public class BlockTankBarrel extends BlockContainer {
     @Override
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void getSubBlocks(Item item, CreativeTabs tab, List list) {
-        for (int t = 0; t < BarrelTier.COUNT; t++) list.add(new ItemStack(item, 1, t));
+        for (int t : BarrelTier.ALL) list.add(new ItemStack(item, 1, t));
     }
 
     // ---- looks ------------------------------------------------------------------------------------------------------
@@ -79,13 +79,13 @@ public class BlockTankBarrel extends BlockContainer {
     @Override
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister r) {
-        side = new IIcon[BarrelSkin.COUNT][BarrelTier.COUNT];
-        top = new IIcon[BarrelSkin.COUNT][BarrelTier.COUNT];
-        front = new IIcon[BarrelSkin.COUNT][BarrelTier.COUNT];
+        side = new IIcon[BarrelSkin.COUNT][BarrelTier.METAS];
+        top = new IIcon[BarrelSkin.COUNT][BarrelTier.METAS];
+        front = new IIcon[BarrelSkin.COUNT][BarrelTier.METAS];
         for (int k = 0; k < BarrelSkin.COUNT; k++) {
             String name = ValierTweaks.MODID + ":barrel_" + BarrelSkin.KEYS[k];
             String own = ValierTweaks.MODID + ":" + KINDS[kind] + "_barrel_" + BarrelSkin.KEYS[k];
-            for (int t = 0; t < BarrelTier.COUNT; t++) {
+            for (int t : BarrelTier.ALL) {
                 side[k][t] = r.registerIcon(name + "side_" + t);
                 top[k][t] = r.registerIcon(name + "top_" + t);
                 front[k][t] = r.registerIcon(own + "front_" + t);

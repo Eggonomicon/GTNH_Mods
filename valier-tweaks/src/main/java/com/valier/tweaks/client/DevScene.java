@@ -143,7 +143,7 @@ public final class DevScene {
         baseY = w.getHeightValue(0, 0);
         int y = baseY;
         // Every tier, item then fluid, standing alone (just the core).
-        for (int t = 0; t < PipeTier.COUNT; t++) {
+        for (int t = 0; t < PipeTier.ASTRAL; t++) {
             pipe(w, baseX + t * 2, y, baseZ, ModBlocks.itemPipe, t);
             pipe(w, baseX + t * 2, y, baseZ + 2, ModBlocks.fluidPipe, t);
         }
@@ -210,7 +210,7 @@ public final class DevScene {
     static void barrels(WorldServer w, int y, EntityPlayerMP p) {
         ItemStack[] fill = { new ItemStack(Blocks.cobblestone), new ItemStack(Items.iron_ingot), new ItemStack(Items.redstone),
             new ItemStack(Blocks.log, 1, 2), new ItemStack(Items.diamond), new ItemStack(Blocks.glass), new ItemStack(Items.gold_ingot) };
-        for (int t = 0; t < BarrelTier.COUNT; t++) {
+        for (int t = 0; t < BarrelTier.CREATIVE; t++) {
             TileBarrel b = barrel(w, baseX + BARRELS_X + t, y, baseZ, t);
             if (b != null) b.store()
                 .insert(fill[t], b.store()
@@ -245,7 +245,7 @@ public final class DevScene {
     /** Every tier: cells (part full), plugs above them, points on top; the controller and two docks beside. */
     static void grid(WorldServer w, int y, EntityPlayerMP p) {
         int x0 = baseX + BARRELS_X, z = baseZ + GRID_Z;
-        for (int t = 0; t < GridTier.COUNT; t++) {
+        for (int t = 0; t < 8; t++) {
             TileGrid cell = gridBlock(w, p, x0 + t, y, z, ModBlocks.gridCell, t);
             if (cell instanceof TileGridCell) ((TileGridCell) cell).stored = ((TileGridCell) cell).capacity() * (t + 2) / 10;
             gridBlock(w, p, x0 + t, y + 1, z, ModBlocks.gridPlug, t);
