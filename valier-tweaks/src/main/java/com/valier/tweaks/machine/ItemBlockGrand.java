@@ -84,6 +84,11 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + (k == GrandKind.COMPONENT ? "Each casing tier above the recipe's halves the time." : "Crafts your network's crafting patterns, up to 64 at a time."));
             return;
         }
+        if (k == GrandKind.SIPHON) {
+            tip.add(g + "On a space station over a gas planet, EV core or better.");
+            tip.add(l + "Mining pipes and depth 1 to 4 pick the gas, better coils save time.");
+            return;
+        }
         if (k == GrandKind.COPIER) {
             tip.add(g + "Needs an EV core. Copies the element on a data orb, or carves blocks.");
             tip.add(l + "The orb stays. To carve, set a target in the filter or a circuit number.");

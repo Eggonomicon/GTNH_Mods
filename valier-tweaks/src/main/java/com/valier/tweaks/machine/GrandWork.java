@@ -48,6 +48,8 @@ abstract class GrandWork extends SoloWork {
                 return new PowerWork(k);
             case RAIN:
                 return new Rainspire();
+            case SIPHON:
+                return OrbitalWork.available() ? new OrbitalWork() : null;
             case COMPONENT:
                 return new ComponentWork();
             case MOLECULAR:

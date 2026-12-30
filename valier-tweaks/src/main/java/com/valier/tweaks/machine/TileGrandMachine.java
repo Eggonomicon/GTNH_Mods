@@ -82,7 +82,7 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     public int parallel() {
         GrandKind k = kind();
-        if (k == GrandKind.RESEARCH) return 1;
+        if (k == GrandKind.RESEARCH || k == GrandKind.SIPHON) return 1;
         if (k == GrandKind.MOLECULAR) return MachineProfile.patterns() ? MolecularBridge.parallel(tier()) : 1;
         int base = Math.max(1, k.each * (1 + tier()));
         return base + base / 4 * k.shape.sections(length);
@@ -196,6 +196,12 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     void work() {
+        if (job != null && kind() == GrandKind.SIPHON && (!MachineProfile.gregTech() || !OrbitalWork.ready(this))) {
+            status = why == 0 ? STOPPED : why;
+            used = level = 0;
+            updateAlarm();
+            return;
+        }
         if (job != null && kind() == GrandKind.COMPONENT && (!MachineProfile.gregTech() || !ComponentWork.ready(this))) {
             status = why == 0 ? STOPPED : why;
             used = level = 0;

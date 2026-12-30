@@ -31,6 +31,8 @@ final class GrandCrafting {
                 return new Object[] { 3, ItemList.SteamTurbine, ItemList.Electric_Motor_HV };
             case STARFIRE:
                 return new Object[] { 3, ItemList.GasTurbine, ItemList.Electric_Motor_HV };
+            case SIPHON:
+                return new Object[] { 5, ItemList.PlanetarySiphon, ItemList.Electric_Pump_IV };
             case COMPONENT:
                 return new Object[] { 9, goodgenerator.loader.Loaders.CompAssline.copy(), ItemList.Robot_Arm_UHV };
             case MOLECULAR:
@@ -175,6 +177,7 @@ final class GrandCrafting {
             if (k == GrandKind.RESEARCH && !tectech.thing.CustomItemList.Machine_Multi_Research.hasBeenSet()) continue;
             if (k == GrandKind.COMPONENT && goodgenerator.loader.Loaders.CompAssline == null) continue;
             if (k == GrandKind.MOLECULAR && (!MachineProfile.patterns() || !ItemList.LargeMolecularAssembler.hasBeenSet())) continue;
+            if (k == GrandKind.SIPHON && !OrbitalWork.available()) continue;
             Object[] o = of(k);
             int t = (Integer) o[0];
             SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THT", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'H', SoloCrafting.HULL[t], 'B',

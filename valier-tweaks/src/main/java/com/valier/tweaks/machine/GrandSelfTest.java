@@ -73,6 +73,7 @@ public class GrandSelfTest {
             .unregister(this);
         step("crafting", this::crafting);
         step("expansion", this::expansion);
+        step("orbit14", this::orbit14);
         step("components13", this::components13);
         step("research12", this::research12);
         step("circuits11", this::circuits11);
@@ -193,7 +194,7 @@ public class GrandSelfTest {
             if (bank && made.add(crucible.getUnlocalizedName())) machines++;
             if (crucible.getDisplayName().contains("tile.")) names += crucible.getDisplayName() + "; ";
         }
-        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length - (MachineProfile.patterns() ? 0 : 1) && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
+        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length - (MachineProfile.patterns() ? 0 : 1) - (OrbitalWork.available() ? 0 : 1) && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
             "every controller, block and hatch can be crafted (" + machines + ", " + parts + ", " + hatches + "; missing " + SoloCrafting.MISSING + "; no name " + names + "; with a part nothing is " + none + ")");
     }
 
@@ -227,6 +228,14 @@ public class GrandSelfTest {
             check(ok, k.title + " facing " + f + " keeps the old core and steps through both additions");
             clear();
         }
+    }
+
+    private void orbit14() {
+        if (!OrbitalWork.available()) return;
+        TileGrandMachine m = machine(GrandKind.SIPHON, 3);
+        SoloSelfTest.tier(m, 4);
+        check(GrandWork.of(GrandKind.SIPHON) instanceof OrbitalWork && m.parallel() == 1, "one orbital stroke");
+        check(GrandWork.of(GrandKind.SIPHON).start(m) == null, "no gas from an empty stack");
     }
 
     private void components13() {

@@ -55,7 +55,8 @@ public enum GrandKind implements MachineKind {
     RESEARCH("astral_research_station", "Astral Research Station", 0xAC9CFF, 0, false, 1, 1, .8),
     ASSEMBLY("arcane_assembly_line", "Arcane Assembly Line", 0x6CDFEB, 0, true, 4, .4, .8),
     COMPONENT("lumen_component_line", "Lumen Component Line", 0xFFB958, 0, true, 1, .4, .8),
-    MOLECULAR("astral_pattern_loom", "Astral Pattern Loom", 0x74CFEF, 0, false, 1, .4, .8);
+    MOLECULAR("astral_pattern_loom", "Astral Pattern Loom", 0x74CFEF, 0, false, 1, .4, .8),
+    SIPHON("astral_gas_siphon", "Astral Gas Siphon", 0x67EEFA, 0, true, 1, 1, 1);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -139,6 +140,8 @@ public enum GrandKind implements MachineKind {
                 return "Steam, one GT turbine rotor and an outlet for distilled water. HV core or better.";
             case STARFIRE:
                 return "Feed GT gas fuel and a turbine rotor. HV core or better.";
+            case SIPHON:
+                return "Use in orbit around a gas giant. Set depth 1-4 and supply 64 mining pipes per level.";
             case COMPONENT:
                 return "Install the inner stack. Check casing grade and the numbered program.";
             case MOLECULAR:
