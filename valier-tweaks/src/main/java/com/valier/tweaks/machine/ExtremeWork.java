@@ -53,7 +53,7 @@ final class ExtremeWork extends SoloWork {
         return (ExtremeHeatExchangerRecipe) r;
     }
 
-    static int unit(String steam) {
+    private static int unit(String steam) {
         if ("steam".equals(steam)) return 4;
         if ("ic2superheatedsteam".equals(steam)) return 8;
         return "supercriticalsteam".equals(steam) ? 800 : 0;
@@ -107,7 +107,7 @@ final class ExtremeWork extends SoloWork {
             long waterPerTick = duty / 160;
             long steamPerTick = waterPerTick * 160 / (plasma ? 1000 : 1);
             long needed = 20 * waterPerTick, made = 20 * steamPerTick;
-            if (made <= 0 || needed <= 0 || made > steam.amount) return false;
+            if (made <= 0 || needed <= 0 || made > steam.amount * 1.001 + 20) return false; // the recipes were worked out in floats
             made = made * (110 + 10 * paid(m)) / 100; // it wastes less heat than GregTech's, and on magic still less
             if (needed > m.fluidCap() || made > m.fluidCap() || n > m.fluidCap()) continue;
             if (needed > m.fluidIn[water].amount) return false;

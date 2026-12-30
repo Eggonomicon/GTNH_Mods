@@ -424,7 +424,6 @@ final class SliceSelfTest {
     private void ember() {
         TileGrandMachine m = grand(GrandKind.EXTREME, t.bx + 16, t.bz + 16, 3, 8);
         int ran = 0;
-        List<String> left = new ArrayList<>();
         String s = "";
         net.minecraftforge.fluids.FluidStack water = gregtech.api.util.GTModHandler.getDistilledWater(1);
         long nanos = 0;
@@ -435,10 +434,6 @@ final class SliceSelfTest {
             m.own = new NBTTagCompound();
             SoloSelfTest.tier(m, 8);
             if (hot > m.fluidCap()) continue;
-            if ((long) ExtremeWork.unit(r.getNormalSteam().getName()) * r.mFluidInputs[1].amount > Integer.MAX_VALUE) { // more than GregTech's can count: it runs in neither
-                left.add(r.mFluidInputs[0].getLocalizedName());
-                continue;
-            }
             m.fluidIn[0] = r.mFluidInputs[0].copy();
             m.fluidIn[0].amount = hot;
             m.fluidIn[1] = water.copy();
@@ -460,7 +455,7 @@ final class SliceSelfTest {
             ran++;
             if (ran <= 5) SelfTest.log("RIVAL Emberfall Exchanger, " + r.mFluidInputs[0].getLocalizedName() + ": " + fed + " mB and " + wet + " water give " + steam + " " + (m.fluidOut[1] == null ? "" : m.fluidOut[1].getLocalizedName()) + " every 10 ticks; GregTech's gives 10/11 of it in 20");
         }
-        check(ran > 100 && left.size() < 3 && s.isEmpty(), "Emberfall Exchanger: all " + ran + " hot fluids give back as much cold and their steam in half GregTech's time; too much for either machine: " + left + " (" + cut(s) + ")");
+        check(ran > 100 && s.isEmpty(), "Emberfall Exchanger: all " + ran + " hot fluids give back as much cold and their steam in half GregTech's time (" + cut(s) + ")");
         SelfTest.log(String.format("TPS Emberfall Exchanger: %.2f us a conversion", nanos / 1000.0 / Math.max(1, ran)));
         // hot coolant, the quest's own numbers; then x4, a full outlet, no water
         long[] made = new long[2];
