@@ -11,6 +11,7 @@ public final class TweaksConfig {
     public static int maxExtraLogs = 1024;
     public static int logsPerTick = 128;
     public static boolean peacefulDimensions = true;
+    public static boolean pdimNoAnimals = true;
     public static boolean pdimReset = true;
     public static int pdimResetConfirmSeconds = 30;
     public static boolean pdimRealisticTerrain = true;
@@ -189,6 +190,12 @@ public final class TweaksConfig {
             "Let players make their own Personal Space dimension peaceful with /pdim peaceful on|off: no hostile mobs "
                 + "spawn there, and ones already there are removed (no drops). Anyone who could break blocks where they "
                 + "stand may switch it, so a claim keeps visitors from changing it; ops always may.");
+        pdimNoAnimals = c.getBoolean(
+            "pdimNoAnimals",
+            "pdim",
+            true,
+            "No wild animals, squid or other water creatures, or bats in Personal Space dimensions: none spawn by "
+                + "themselves and new land has none. Breeding, spawn eggs, spawners and animals brought in work as ever.");
         pdimReset = c.getBoolean(
             "pdimReset",
             "pdim",

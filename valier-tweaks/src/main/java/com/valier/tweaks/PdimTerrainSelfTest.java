@@ -44,7 +44,7 @@ public final class PdimTerrainSelfTest {
     final WorldServer world = DimensionManager.getWorld(0);
     final int cx = SelfTest.CX - 34, cz = SelfTest.CZ - 30;
     final int x = (cx << 4) + 8, z = (cz << 4) + 8;
-    int y, dim, ticks, stage;
+    int y, dim, ticks, stage, wait;
     PortalTileEntity portal;
     final List<String> said = new ArrayList<>();
     FakePlayer owner, arriving;
@@ -97,8 +97,12 @@ public final class PdimTerrainSelfTest {
                 }
                 afterReset();
                 stage = 1;
-            } else {
+            } else if (stage == 1) {
                 afterLoad();
+                stage = 2;
+                wait = ticks + 100; // the light of the land it loaded
+            } else if (ticks >= wait) {
+                animals(DimensionManager.getWorld(dim), portal.targetPosX, portal.targetPosZ);
                 finish();
             }
         } catch (Throwable t) {
@@ -238,6 +242,8 @@ public final class PdimTerrainSelfTest {
             check(wet > 0, "there is river water at the river it names (" + wet + " wet columns within 12 blocks of " + rx + "," + rz + ")");
         }
 
+        check(wild(d) == 0, "no animal came with the new land (" + wild(d) + " " + kinds + ")");
+
         String r = run("terrain", "flat");
         check(r.contains("generated already") && PdimTerrain.isRealistic(dim), "flat is refused now that it has generated (" + r + ")");
         NBTTagCompound tag = new NBTTagCompound();
@@ -250,6 +256,79 @@ public final class PdimTerrainSelfTest {
         copy2.readFromNBT(tag2);
         check(copy.realistic.contains(dim) && copy2.arrivalXZ.get(dim) != null && copy2.arrivalXZ.get(dim)[0] == tx,
             "the terrain and arrival data save and load");
+    }
+
+    /** 2.24.1: no wild animals in a personal dimension ({@link PdimAnimals}); with the rule off, there are. */
+    private void animals(WorldServer d, int tx, int tz) {
+        check(!PdimAnimals.spawns(d) && PdimAnimals.spawns(world), "its spawner skips animals; the overworld's doesn't");
+        FMLCommonHandler.instance()
+            .getMinecraftServerInstance()
+            .func_147139_a(world.difficultySetting); // what loading any world does
+        boolean on = PdimAnimals.spawns(d);
+        FMLCommonHandler.instance()
+            .bus()
+            .post(new TickEvent.ServerTickEvent(TickEvent.Phase.START));
+        check(on && !PdimAnimals.spawns(d), "switched back on by the game, it is off again before the next tick");
+
+        d.playerEntities.add(arriving);
+        int dark = d.skylightSubtracted;
+        d.skylightSubtracted = 0; // noon
+        try {
+            int born = spawner(d, PdimAnimals.spawns(d)), land = land(d, tx + 1024, tz);
+            check(land == 0 && born == 0, "with the rule, 100 new chunks and 400 rounds of the spawner bring no animal (" + land + ", " + born + ")");
+            TweaksConfig.pdimNoAnimals = false;
+            born = spawner(d, true);
+            String who = kinds.toString();
+            land = land(d, tx + 2048, tz);
+            check(land > 0, "without it, 100 new chunks bring " + land + " animals");
+            check(born > 0, "without it, 400 rounds of the spawner bring " + born + " animals (" + who + ")");
+        } finally {
+            d.skylightSubtracted = dark;
+            TweaksConfig.pdimNoAnimals = true;
+            d.playerEntities.remove(arriving);
+        }
+        clear(d);
+        net.minecraft.entity.passive.EntitySquid squid = new net.minecraft.entity.passive.EntitySquid(d);
+        net.minecraft.entity.passive.EntityCow cow = new net.minecraft.entity.passive.EntityCow(d);
+        squid.setPosition(tx + .5, 100, tz + .5);
+        cow.setPosition(tx + .5, 100, tz + .5);
+        check(d.spawnEntityInWorld(squid) && d.spawnEntityInWorld(cow) && wild(d) == 2, "one that is put there (bred, an egg, a spawner) stays");
+        clear(d);
+    }
+
+    private final java.util.Set<String> kinds = new java.util.TreeSet<>();
+
+    private static boolean animal(Object o) {
+        return o instanceof net.minecraft.entity.passive.IAnimals && !(o instanceof net.minecraft.entity.monster.IMob);
+    }
+
+    private int wild(WorldServer d) {
+        int n = 0;
+        for (Object o : d.loadedEntityList) if (animal(o) && !((net.minecraft.entity.Entity) o).isDead) {
+            n++;
+            kinds.add(net.minecraft.entity.EntityList.getEntityString((net.minecraft.entity.Entity) o));
+        }
+        return n;
+    }
+
+    private static void clear(WorldServer d) {
+        for (Object o : new ArrayList<Object>(d.loadedEntityList)) if (animal(o)) d.removePlayerEntityDangerously((net.minecraft.entity.Entity) o);
+    }
+
+    /** The animals that come with 100 new chunks. */
+    private int land(WorldServer d, int bx, int bz) {
+        clear(d);
+        for (int i = 0; i < 11; i++) for (int k = 0; k < 11; k++) d.theChunkProviderServer.loadChunk((bx >> 4) + i, (bz >> 4) + k);
+        return wild(d);
+    }
+
+    /** The animals that 400 rounds of the game's spawner bring round a player, on and by the water. */
+    private int spawner(WorldServer d, boolean peaceful) {
+        clear(d);
+        kinds.clear();
+        net.minecraft.world.SpawnerAnimals s = new net.minecraft.world.SpawnerAnimals();
+        for (int i = 0; i < 400; i++) s.findChunksForSpawning(d, false, peaceful, true);
+        return wild(d);
     }
 
     private void finish() {
