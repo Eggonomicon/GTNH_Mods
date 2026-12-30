@@ -75,6 +75,11 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "The ingredients go in the first seven slots. The coils stay.");
             return;
         }
+        if (k == GrandKind.BIO_CHAMBER) {
+            tip.add(g + "PCB front north? Place this controller eight blocks east. Match height and facing.");
+            tip.add(l + "Use the PCB controller for all inputs, core, power and magic.");
+            return;
+        }
         if (PowerRules.managed(k)) {
             if (PowerRules.source(k)) tip.add(g + "EU leaves the front. Other sides accept fuel or equipment.");
             else if (PowerRules.link(k)) tip.add(g + "Front out. Other sides in. A core sets the rated voltage.");

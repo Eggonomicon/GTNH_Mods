@@ -207,6 +207,9 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
             case SEISMIC:
                 if (p == SoloMesh.MOVER) move(0,.62-.94*Math.cos(t*.34),0);
                 break;
+            case BIO_LAB:
+                if (p==SoloMesh.MOVER) spin(8,0,7,3.16*t,0,1,0);
+                break;
             case RTG:
                 if (p == SoloMesh.MOVER) spin(8,0,7,t*1.57,0,1,0);
                 break;

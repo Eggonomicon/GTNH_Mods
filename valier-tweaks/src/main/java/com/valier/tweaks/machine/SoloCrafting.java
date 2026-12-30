@@ -284,6 +284,13 @@ final class SoloCrafting {
                     'H', HULL[4], 'B', "plateBrass", 'K', core);
                 continue;
             }
+            if (k == SoloKind.BIO_LAB) {
+                if (!BioLabWork.available()) continue;
+                craft(BlockSoloMachine.item(k,1),"XTX","CHC","BKB",
+                    'X',ItemList.Electric_Pump_HV,'T',BioLabWork.donor(),'C',ValierRecipes.circuit(3),
+                    'H',HULL[3],'B',"plateBrass",'K',core);
+                continue;
+            }
             if (k == SoloKind.BUCK) {
                 craft(BlockSoloMachine.item(k, 1), "XTX", "CHC", "BKB", 'X', MOTOR[5],
                     'T', tectech.thing.CustomItemList.Machine_BuckConverter_IV.get(1L),

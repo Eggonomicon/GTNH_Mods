@@ -68,6 +68,8 @@ abstract class GrandWork extends SoloWork {
                 return new LargeReactorWork();
             case NAQUADAH_REFINERY:
                 return RefineryWork.available() ? new RefineryWork() : null;
+            case BIO_CHAMBER:
+                return MachineProfile.gregTech() && BioChamberWork.available() ? new BioChamberWork() : null;
             case HARMONY:
                 return HarmonyWork.available() ? new HarmonyWork() : null;
             case STAR_FORGE:

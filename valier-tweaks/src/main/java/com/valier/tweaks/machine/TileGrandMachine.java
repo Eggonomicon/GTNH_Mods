@@ -92,6 +92,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.ASSEMBLY && slot >= 0 && slot < IN + OUT)
             return s != null && MachineProfile.canRun(this) && passes(s) && AssemblyWork.slot(this, slot, s);
         if (kind() == GrandKind.LARGE_REACTOR && slot >= 0 && slot < IN) return false;
+        if (kind()==GrandKind.BIO_CHAMBER) return false;
         if (!super.valid(slot, s)) return false;
         if (kind() == GrandKind.NAQUADAH_REFINERY && slot >= 0 && slot < IN)
             return MachineProfile.gregTech() && RefineryWork.slot(this,slot,s);
@@ -99,7 +100,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (slot >= 0 && slot < IN && kind() == GrandKind.FUSION)
             return MachineProfile.gregTech() && FusionWork.slot(slot, s);
         if (slot >= 0 && slot < IN && kind() == GrandKind.STAR_FORGE) return false;
-        if (slot >= 0 && slot < IN && (kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME)) return false;
+        if (slot >= 0 && slot < IN && (kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME)) return false;
         if (slot >= 0 && slot < IN && kind() == GrandKind.THERMAL_BOILER) return ThermalBoilerWork.filter(s);
         if (slot >= 0 && slot < IN && kind() == GrandKind.HARMONY) return false;
         if (slot >= 0 && slot < IN && kind() == GrandKind.RESEARCH)
@@ -110,12 +111,17 @@ public class TileGrandMachine extends TileSoloMachine {
     }
 
     @Override
+    public boolean wantsCharge(double n) {
+        return kind()!=GrandKind.BIO_CHAMBER && super.wantsCharge(n);
+    }
+
+    @Override
     public int parallel() {
         GrandKind k = kind();
         if (k == GrandKind.NAQUADAH_REFINERY)
             return MachineProfile.gregTech() ? RefineryWork.parallel(this) : 1;
         if (k == GrandKind.LARGE_REACTOR) return 1;
-        if (k == GrandKind.RESEARCH || k == GrandKind.SIPHON || k == GrandKind.ELEVATOR || k == GrandKind.FUSION || k == GrandKind.STAR_FORGE || k == GrandKind.HARMONY || PowerRules.rotating(k) || PowerRules.engine(k) || k == GrandKind.AIR_FILTER || k == GrandKind.THERMAL_BOILER || k == GrandKind.COOLING || k == GrandKind.EXTREME) return 1;
+        if (k == GrandKind.RESEARCH || k == GrandKind.SIPHON || k == GrandKind.ELEVATOR || k == GrandKind.FUSION || k == GrandKind.STAR_FORGE || k == GrandKind.HARMONY || PowerRules.rotating(k) || PowerRules.engine(k) || k == GrandKind.AIR_FILTER || k == GrandKind.THERMAL_BOILER || k == GrandKind.BIO_CHAMBER || k == GrandKind.COOLING || k == GrandKind.EXTREME) return 1;
         if (k == GrandKind.MOLECULAR) return MachineProfile.patterns() ? MolecularBridge.parallel(tier()) : 1;
         int base = Math.max(1, k.each * (1 + tier()));
         return base + base / 4 * k.shape.sections(length);
@@ -134,12 +140,12 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     public long injectEnergyUnits(net.minecraftforge.common.util.ForgeDirection side, long volts, long amps) {
-        return kind().kiln() || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN ? 0 : super.injectEnergyUnits(side, volts, amps);
+        return kind().kiln() || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN ? 0 : super.injectEnergyUnits(side, volts, amps);
     }
 
     @Override
     public boolean inputEnergyFrom(net.minecraftforge.common.util.ForgeDirection side) {
-        return !kind().kiln() && kind() != GrandKind.THERMAL_BOILER && kind() != GrandKind.COOLING && kind() != GrandKind.EXTREME && kind() != GrandKind.RAIN && super.inputEnergyFrom(side);
+        return !kind().kiln() && kind() != GrandKind.THERMAL_BOILER && kind() != GrandKind.BIO_CHAMBER && kind() != GrandKind.COOLING && kind() != GrandKind.EXTREME && kind() != GrandKind.RAIN && super.inputEnergyFrom(side);
     }
 
     @Override
@@ -161,7 +167,7 @@ public class TileGrandMachine extends TileSoloMachine {
     double euCap() {
         if (PowerRules.engine(kind())) return volts() * 130.0; // two ticks at x4
         if (PowerRules.source(kind())) return volts() * 256.0;
-        if (kind().kiln() || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN) return 0;
+        if (kind().kiln() || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN) return 0;
         return volts() * (double) STORE * AMPS / 2;
     }
 

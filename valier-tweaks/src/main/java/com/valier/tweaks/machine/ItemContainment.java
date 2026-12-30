@@ -15,7 +15,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 /** Stackable assembly intermediates. Append subtypes only. No GT classes on the common registration path. */
 public final class ItemContainment extends Item {
     private static final ItemContainment INSTANCE = new ItemContainment();
-    private static final int TYPES = 5;
+    private static final int TYPES = 6;
     @SideOnly(Side.CLIENT) private IIcon[] icons;
     private ItemContainment() {
         setHasSubtypes(true);

@@ -1690,6 +1690,36 @@ final class SoloMesh {
                 solid();
                 break;
             }
+            case BIO_LAB: {
+                powerFrame(0x89E8AC);
+                for(int i=-1;i<=1;i+=2){
+                    double x=8+2.66*i;
+                    double h=i<0?9.4:10.7;
+                    tube("steel",Y,x,0,7,4.98,5.58,1.35,1.07,10);
+                    tube("hull_dark",Y,x,0,7,5.57,h,.85,.85,10);
+                    tube("gold",Y,x,0,7,h,h+.57,1.13,1.13,10);
+                    tube("copper",Y,x,0,7,h+.57,12.62,.44,.44,8);
+                    in(HOT);
+                    lit(i>0 ? 0x74E8A9:0xEB9ABA);
+                    tube("glow",Y,x,0,7,5.68,h-.52,.92,.92,10);
+                    solid();
+                    in(BODY);
+                }
+                tube("gold",Y,8,0,7,5.05,6.08,1.42,.64,8);
+                crystal(8,5.9,9.53,7,1.21);
+                in(MOVER);
+                tube("copper",Y,8,0,7,9.58,12.3,.46,.46,8);
+                ring("gold",Y,8,0,7,9.3,9.75,.31,.31,1.24,1.42,8);
+                for(int i=-1;i<=1;i+=2) crystal(8+1.26*i,8.95,10.13,7,.37);
+                in(HOT);
+                lit(0x86F8AA);
+                crystal(8,5.87,9.57,7,1.32);
+                in(BOOST);
+                lit(0xD798FF);
+                ring("glow",Y,8,0,7,7.46,7.75,1.36,1.36,1.63,1.61,10);
+                solid();
+                break;
+            }
             case RTG: {
                 powerFrame(0x84EECC);
                 tube("steel",Y,8,0,7,4.84,5.72,2.13,1.6,12);

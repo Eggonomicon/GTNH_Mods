@@ -106,7 +106,8 @@ public enum SoloKind implements MachineKind {
     NAQUADAH_REACTOR_II("resonance_reactor_ii", "Resonance Reactor II", 0xE2B868, 0, false),
     NAQUADAH_REACTOR_III("resonance_reactor_iii", "Resonance Reactor III", 0x70B6F2, 0, false),
     NAQUADAH_REACTOR_V("resonance_reactor_v", "Resonance Reactor V", 0xFE859E, 0, false),
-    SEISMIC("echo_sounder", "Echo Sounder", 0x48DCD1, 0, false);
+    SEISMIC("echo_sounder", "Echo Sounder", 0x48DCD1, 0, false),
+    BIO_LAB("dewglass_lab", "Dewglass Lab", 0x89E8AC, 2, true);
 
     public static boolean genetics(MachineKind k) {
         return k == SEED_GENERATOR || k == CROP_BREEDER || k == GENE_EXTRACTOR || k == CROP_SYNTH;
@@ -228,6 +229,8 @@ public enum SoloKind implements MachineKind {
                 return "Burns naquadria rods or long tiberium rods and gives UV. It needs no core.";
             case SEISMIC:
                 return "Finds the ores and oil around it and writes them on a data stick, for 16 TNT.";
+            case BIO_LAB:
+                return "HV core or higher. Standard Bio Laboratory recipes only. No circuit or special module.";
             case RTG:
                 return "EU from radioactive pellets. The pellet sets the voltage; no core needed.";
             case NAQUADAH_REACTOR:
@@ -301,7 +304,7 @@ public enum SoloKind implements MachineKind {
 
     /** It does its work a few at a time, more with each core; the rest work in their own way. */
     public boolean batches() {
-        return this != SEISMIC && this != NAME_REMOVER && this != MODIFICATION_TABLE && this != AUTO_CHISEL && this != DRAWER_FRAMER && this != ITEM_ROUTER && this != RECIPE_FILTER && !genetics(this) && this != RAY_OVEN && this != FROST_PARLOUR && this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
+        return this != BIO_LAB && this != SEISMIC && this != NAME_REMOVER && this != MODIFICATION_TABLE && this != AUTO_CHISEL && this != DRAWER_FRAMER && this != ITEM_ROUTER && this != RECIPE_FILTER && !genetics(this) && this != RAY_OVEN && this != FROST_PARLOUR && this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
     }
 
     /** Null when there is none of that number. */

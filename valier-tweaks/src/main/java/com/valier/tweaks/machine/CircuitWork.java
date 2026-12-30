@@ -160,6 +160,7 @@ final class CircuitWork extends SoloWork {
             if (id == null || !n.hasKey(IMPRINT, 3) || id.id != n.getInteger(IMPRINT))
                 return stop(m, TileSoloMachine.PICK);
         }
+        if (board && !BioChamberWork.ready(m, j)) return stop(m, TileSoloMachine.LACKS);
         if (!hardware(m, j.total - j.done <= workTicks)) return stop(m, TileRecipeMachine.STOPPED);
         m.why = 0;
         return true;
@@ -197,7 +198,7 @@ final class CircuitWork extends SoloWork {
         PCBFactoryUpgrade upgrade = r.getMetadata(PCBFactoryUpgradeKey.INSTANCE);
         if (r.getMetadataOrDefault(PCBFactoryTierKey.INSTANCE, 1) != 1
             || r.getMetadata(GTRecipeConstants.PCB_NANITE_MATERIAL) != null
-            || upgrade != null && upgrade != PCBFactoryUpgrade.NONE) return TileSoloMachine.LACKS;
+            || upgrade != null && upgrade != PCBFactoryUpgrade.NONE && !(board && upgrade == PCBFactoryUpgrade.BIO)) return TileSoloMachine.LACKS;
         if (board) {
             if (r.mSpecialItems != null) return TileSoloMachine.LACKS;
         } else if (!(r.mSpecialItems instanceof ItemStack) || imprint == null
@@ -253,7 +254,8 @@ final class CircuitWork extends SoloWork {
             m.why = TileRecipeMachine.STOPPED;
             return null;
         }
-        int most = m.parallel(), p = m.atOnce(r.mEUt, map.getAmperage(), (int) Math.min(most, r.maxParallelCalculatedByInputs(most, liquids, items)));
+        boolean bio = pcb && BioChamberWork.required(r);
+        int most = bio ? 1 : m.parallel(), p = m.atOnce(r.mEUt, map.getAmperage(), (int) Math.min(most, r.maxParallelCalculatedByInputs(most, liquids, items)));
         while (p > 0 && !m.fits(r.mOutputs, r.mFluidOutputs, p * (fine ? 2 : 1))) p--;
         if (p < 1 || !(r.maxParallelCalculatedByInputs(1, liquids, items) >= 1)) {
             if (p < 1) m.why = TileRecipeMachine.FULL;
@@ -273,7 +275,12 @@ final class CircuitWork extends SoloWork {
         j.extra = new NBTTagCompound();
         j.extra.setInteger("CircuitWork", pcb ? 1 : 2);
         j.extra.setBoolean("NeedsCleanAir", clean(r));
-        m.plan(j, r.mEUt, map.getAmperage(), r.mDuration * (fine ? 4 : 1));
+        if (bio) {
+            if (!BioChamberWork.plan(m, r, j, fine)) {
+                m.why = TileSoloMachine.LACKS;
+                return null;
+            }
+        } else m.plan(j, r.mEUt, map.getAmperage(), r.mDuration * (fine ? 4 : 1));
         if (j.total < TileSoloMachine.BATCH) {
             int batch = (int) Math.min(100_000, Math.ceil(TileSoloMachine.BATCH / j.total) * p), all = Math.max(p, (int) r.maxParallelCalculatedByInputs(batch, liquids, items));
             while (all > p && !m.fits(j.out, j.fluid, all)) all = Math.max(p, all * 3 / 4);

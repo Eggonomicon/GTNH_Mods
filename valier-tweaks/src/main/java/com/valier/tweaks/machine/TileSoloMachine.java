@@ -191,6 +191,7 @@ public class TileSoloMachine extends TileRecipeMachine
     boolean pulls() {
         if (kind() == GrandKind.NAQUADAH_REFINERY) return false;
         if (kind() == GrandKind.LARGE_REACTOR) return false;
+        if (kind() == GrandKind.BIO_CHAMBER) return false;
         if (PowerRules.engine(kind())) return false; // spare controllers go in by hand
         if (RoutingWork.handles(kind()) || kind() == SoloKind.DRAWER_FRAMER) return false; // each of its slots has its own part
         return !SoloKind.genetics(kind()) && !GridWork.managed(kind()) && !PowerRules.solar(kind()) && kind() != SoloKind.INFUSER && kind() != GrandKind.CIRCUIT_LINE
@@ -217,6 +218,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     public int parallel() {
+        if (kind()==SoloKind.BIO_LAB) return 1;
         if (kind()==SoloKind.SEISMIC) return 1;
         return 1 + tier();
     }
@@ -357,6 +359,14 @@ public class TileSoloMachine extends TileRecipeMachine
     }
 
     private void tickWork() {
+        if (kind()==SoloKind.BIO_LAB && (!MachineProfile.gregTech() || !BioLabWork.available()
+            || job!=null && !BioLabWork.ready(this))) {
+            status = why==0 ? STOPPED : why;
+            level = 0;
+            onMagic = false;
+            used = 0;
+            return;
+        }
         if (SoloKind.genetics(kind()) && (!MachineProfile.gregTech() || !FarmWork.available() || job != null && !GeneticsWork.ready(this))) {
             status = why == 0 ? STOPPED : why;
             level = 0;
@@ -380,7 +390,7 @@ public class TileSoloMachine extends TileRecipeMachine
             if (!allowed()) {
                 status = STOPPED;
                 if (kind() == GrandKind.FUSION && this instanceof TileGrandMachine) FusionWork.quench((TileGrandMachine) this);
-                if (PowerRules.managed(kind()) || kind() == GrandKind.RESEARCH || kind() == GrandKind.MOLECULAR || kind() == GrandKind.ELEVATOR || kind() == GrandKind.STAR_FORGE || kind() == GrandKind.HARMONY || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.AIR_FILTER) {
+                if (PowerRules.managed(kind()) || kind() == GrandKind.RESEARCH || kind() == GrandKind.MOLECULAR || kind() == GrandKind.ELEVATOR || kind() == GrandKind.STAR_FORGE || kind() == GrandKind.HARMONY || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.AIR_FILTER) {
                     level = 0;
                     used = 0;
                     if (ledger != null) {
@@ -590,6 +600,10 @@ public class TileSoloMachine extends TileRecipeMachine
             return true;
         }
         if (ItemVoltageCore.is(held)) { // swaps it with the one in there
+            if (kind()==GrandKind.BIO_CHAMBER) {
+                p.addChatMessage(new ChatComponentText("Install the voltage core on the PCB Factory."));
+                return true;
+            }
             if (PowerRules.isotope(kind())) {
                 p.addChatMessage(new ChatComponentText("Its fuel sets the voltage: it needs no core."));
                 return true;
@@ -629,7 +643,7 @@ public class TileSoloMachine extends TileRecipeMachine
     @Override
     void show(NBTTagCompound t) {
         t.removeTag("C"); // drawn nowhere
-        t.setByte("O", PowerRules.managed(kind()) || RoutingWork.handles(kind()) || kind() == GrandKind.RAIN || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME ? PowerRules.shown(status == RUNNING, level)
+        t.setByte("O", kind()==GrandKind.BIO_CHAMBER || PowerRules.managed(kind()) || RoutingWork.handles(kind()) || kind() == GrandKind.RAIN || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME ? PowerRules.shown(status == RUNNING, level)
             : (byte) (level | (level > 0 && charge >= 1 || onMagic && status == RUNNING ? 8 : 0)));
         if (kind() == SoloKind.POLLUTION_DETECTOR) t.setByte("Dial", (byte) comparator());
         t.setBoolean("B", status == RUNNING);

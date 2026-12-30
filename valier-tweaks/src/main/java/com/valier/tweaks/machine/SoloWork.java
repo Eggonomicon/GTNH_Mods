@@ -87,6 +87,8 @@ abstract class SoloWork {
             case NAQUADAH_REACTOR_II:
             case NAQUADAH_REACTOR_III:
             case NAQUADAH_REACTOR_V:
+            case BIO_LAB:
+                return MachineProfile.gregTech() && BioLabWork.available() ? new BioLabWork() : null;
             case RTG:
             case NAQUADAH_REACTOR:
                 return new IsotopeWork((SoloKind) k);

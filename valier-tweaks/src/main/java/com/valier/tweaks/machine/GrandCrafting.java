@@ -222,6 +222,18 @@ final class GrandCrafting {
                     'C', ValierRecipes.circuit(9), 'K', core);
                 continue;
             }
+            if (k == GrandKind.BIO_CHAMBER) {
+                if (!BioChamberWork.available()) continue;
+                ValierRecipes.assembler(ItemContainment.pack(5,1),20,491520,
+                    containment(gregtech.api.casing.Casings.CleanStainlessSteelMachineCasing,33),
+                    gregtech.api.util.GTOreDictUnificator.get(gregtech.api.enums.OrePrefixes.frameGt,
+                        gregtech.api.enums.Materials.DamascusSteel,20),
+                    containment(gregtech.api.casing.Casings.BorosilicateGlassAny,36));
+                SoloCrafting.craft(BlockGrandMachine.item(k,1),"CDC","XHX","BKB",
+                    'C', ValierRecipes.circuit(8), 'D', BioChamberWork.donor(), 'X', ItemContainment.pack(5,1),
+                    'H', containment(gregtech.api.casing.Casings.CleanStainlessSteelMachineCasing,1), 'B', "plateBrass", 'K', core);
+                continue;
+            }
             if (k == GrandKind.ALLOY_CRUCIBLE) {
                 gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList machine =
                     gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Industrial_AlloyBlastSmelter;

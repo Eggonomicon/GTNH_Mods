@@ -97,6 +97,8 @@ See [Growing crops and trees](farms.md) for the LV Crop Manager.
 
 [Echo Sounder](survey.md) explains loaded survey coverage and stick recovery.
 
+[Dewglass Lab](bio.md) explains the ordinary inventory and recipe limits.
+
 ## Overclocking with magic
 
 | Level | Without magic | With magical charge |

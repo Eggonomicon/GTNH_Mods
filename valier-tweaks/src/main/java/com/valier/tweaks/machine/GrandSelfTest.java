@@ -79,6 +79,7 @@ public class GrandSelfTest {
         step("engines33", this::engines33);
         step("liquid36", this::liquid36);
         step("refinery37", this::refinery37);
+        step("bloom39", this::bloom39);
         step("thermal24", this::thermal24);
         step("harmony18", this::harmony18);
         step("starforge17", this::starforge17);
@@ -348,6 +349,15 @@ public class GrandSelfTest {
                 s += name + " x" + (level + 1) + ": " + m.fluidOut[0] + " in " + ticks + " for " + (long) paid + " of " + (long) theirs + ", " + left + ", stands at " + m.status + "; ";
         }
         check(tried > 8 && s.isEmpty(), "Astral Fractionator: all " + tried / 2 + " fuels in half the time for half the EU, in a quarter of that at x4, with the right coils, which stay (" + s + ")");
+        clear();
+    }
+
+    private void bloom39() {
+        GrandKind k=GrandKind.BIO_CHAMBER;
+        TileGrandMachine m=machine(k,3);
+        check(m.length==9 && !m.pulls() && k.shape.top()==7, "bloom frame");
+        check(BioChamberWork.available() && GrandWork.of(k) instanceof BioChamberWork, "bloom donor");
+        check(!m.wantsCharge(1) && m.euCap()==0 && !m.valid(0,BioChamberWork.donor()), "passive PCB companion");
         clear();
     }
 

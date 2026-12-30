@@ -204,6 +204,8 @@ public class SoloSelfTest {
                 check(b instanceof TileSurvey && TileSurvey.available() && !b.pulls() && b.machine()==null && b.room()==0 && b.getSizeInventory()==0, "owner survey");
             if (TileEngraving.handles(k)) check(b instanceof TileEngraving && TileEngraving.available(k) && !b.pulls() && b.getSizeInventory() == 0 && b.room() == 0, k.title + " is a bench without slots");
             if (PowerRules.isotope(k)) check(IsotopeWork.donor(k) != null && SoloWork.of(k) instanceof IsotopeWork && b.pulls() && b.volts() == ItemVoltageCore.volts(IsotopeWork.tier(k)), k.title + " has its own voltage");
+            if (k == SoloKind.BIO_LAB)
+                check(BioLabWork.available() && SoloWork.of(k) instanceof BioLabWork && b.parallel()==1,"one lab lane");
             if (GridWork.managed(k)) {
                 check(SoloWork.of(k) instanceof GridWork && !b.pulls(), "grid dispatch");
                 if (k == SoloKind.DIODE) {
@@ -220,7 +222,7 @@ public class SoloSelfTest {
             ItemStack s = BlockSoloMachine.item(k, 1);
             List<ItemStack> drops = world.getBlock(b.xCoord, y, b.zCoord)
                 .getDrops(world, b.xCoord, y, b.zCoord, world.getBlockMetadata(b.xCoord, y, b.zCoord), 0);
-            if (b.kind() != k || b.tier() != (k==SoloKind.SEISMIC ? 4 : PowerRules.isotope(k) ? IsotopeWork.tier(k) : 1) || b.parallel() != (k==SoloKind.SEISMIC ? 1 : 1 + b.tier()) || b.length != 1 || drops.size() != 1 || !TileMachine.same(drops.get(0), s) || s.getDisplayName()
+            if (b.kind() != k || b.tier() != (k==SoloKind.SEISMIC ? 4 : PowerRules.isotope(k) ? IsotopeWork.tier(k) : 1) || b.parallel() != (k==SoloKind.SEISMIC || k==SoloKind.BIO_LAB ? 1 : 1 + b.tier()) || b.length != 1 || drops.size() != 1 || !TileMachine.same(drops.get(0), s) || s.getDisplayName()
                 .contains("tile.") || !s.getDisplayName()
                     .equals(k.title)) bad += k + " (" + s.getDisplayName() + "); ";
         }

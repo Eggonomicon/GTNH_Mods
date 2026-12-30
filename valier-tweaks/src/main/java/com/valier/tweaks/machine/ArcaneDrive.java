@@ -22,6 +22,8 @@ final class ArcaneDrive {
         if (PowerRules.engine(k)) return k == GrandKind.EXTREME_ENGINE ? 5 : 4;
         if (k == GrandKind.LARGE_REACTOR) return 8;
         if (k == GrandKind.NAQUADAH_REFINERY) return 9;
+        if (k == SoloKind.BIO_LAB) return 3;
+        if (k == GrandKind.BIO_CHAMBER) return 0;
         if (k == GrandKind.COPIER) return 4;
         if (SoloKind.genetics(k)) return k == SoloKind.CROP_SYNTH || k == SoloKind.GENE_EXTRACTOR ? 4 : 1;
         if (k == SoloKind.ITEM_ROUTER || k == SoloKind.RECIPE_FILTER) return 1;
