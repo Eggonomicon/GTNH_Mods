@@ -133,6 +133,7 @@ public final class ModBlocks {
         }
         com.valier.tweaks.machine.TileSurvey.register();
         com.valier.tweaks.machine.TileSignal.register();
+        com.valier.tweaks.machine.TileFold.register();
         com.valier.tweaks.machine.TileEngraving.register();
         GameRegistry.registerTileEntity(com.valier.tweaks.machine.TileSoloMachine.class, ValierTweaks.MODID + ".SoloMachine");
         grandMachines = new com.valier.tweaks.machine.BlockGrandMachine[com.valier.tweaks.machine.GrandKind.PAGES]; // 2.22.0

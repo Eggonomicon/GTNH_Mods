@@ -8657,7 +8657,7 @@
     {
       "key": "machines.solo_pollution_detector",
       "name": "§b§lArcane Pollution Detector",
-      "desc": "§eWhy§r\nPollution brings sickness, dead plants and acid rain. Measure it before it does, and let the signal start a Scrubber.\n\n§eTry it§r\nPlace the Detector in the chunk you want to measure. Attach a comparator and start on the most sensitive range. It needs no EU.\n\n§eCheck the result§r\nRecord the signal before and after a cleanup pass. A charged overclock shortens the interval between readings.\n\n§eIf it stalls§r\nIf the signal stays at maximum, choose a wider range. A disabled pollution system reports its own status.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note] If its menu says that pollution is off, this world has none and you can do without it.",
+      "desc": "§eWhy§r\nRead the air in one chunk before deciding where to put a Scrubber. A comparator can turn a high reading into a redstone signal.\n\n§eTry it§r\nSet a Detector beside a working workshop in the same chunk. Attach a comparator and select 15k. At normal speed it samples once a second without EU.\n\n§eCheck the result§r\nCompare the panel and signal. A signal of 15 may mean the scale is full. Switch to 150k, 1.5M or 15M. A charged boost samples faster.\n\n§eIf it stalls§r\nA zero reading is fine. This pack has pollution switched off, so zero is all you will see. Nothing else needs this lesson.\n\n[note]At 420,000 pollution the four ranges read 15, 15, 5 and 1.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_4",
         "damage": 14
@@ -8684,7 +8684,7 @@
     {
       "key": "machines.solo_pollution_scrubber",
       "name": "§b§lArcane Pollution Scrubber",
-      "desc": "§eWhy§r\nBoilers and big furnaces foul their chunk. One Scrubber beside them keeps it clean, and sleeps when it is.\n\n§eTry it§r\nPlace the Scrubber in the affected chunk and install a serviceable air filter. Supply EU or magical charge and leave the Detector nearby.\n\n§eCheck the result§r\nWatch local pollution decline and filter wear increase. Test a paid boost only while the chunk needs cleaning.\n\n§eIf it stalls§r\nClean air requires no work. Check the filter, power and pollution setting if a dirty chunk stays unchanged.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note] If its menu says that pollution is off, this world has none and you can do without it.",
+      "desc": "§eWhy§r\nKeep a workshop clean by filtering the air in its own chunk. Each pass spends energy and wears the filter.\n\n§eTry it§r\nPlace a Scrubber in the Detector chunk. Fit a fresh air filter. Supply EU or magical charge. At LV it waits until the reading reaches 2,250.\n\n§eCheck the result§r\nStart at x1. A full LV pass removes 4,500 for 600 EU and one filter use. Watch the panel number. A broad comparator range can hide the change.\n\n§eIf it stalls§r\nClean air needs no work. Check filter life and power. Where pollution is switched off, as in this pack, it has nothing to do. A partial pass can remove less than the maximum.\n\n[note]At x4 a full LV pass removes 18,000 for the same 600 EU, 2 magical charge and four filter uses.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_4",
         "damage": 15
@@ -10176,7 +10176,7 @@
     {
       "key": "machines.grand_zephyr_sanctum",
       "name": "§b§lZephyr Sanctum",
-      "desc": "§eWhy§r\nSmog makes you ill and kills the trees. This tower takes it out of nine chunks at once, with 5 times the air of an Electric Air Filter for the same EU.\n\n§eTry it§r\nFit an LV core and give it power. Put a turbine rotor and eight LV muffler hatches in its slots. Leave the two blocks inside the tower empty.\n\n§eCheck the result§r\nAs soon as there are 10,000 pollution around it, the green columns rise and a Pollution Detector shows less every second. An Adsorption Filter doubles that for five minutes.\n\n§eIf it stalls§r\nBelow 10,000 it rests and costs nothing. It needs room for the used filter. For 25 or 49 chunks, put a better air filter controller in a slot; those need an HV or an IV core.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note] If its menu says that pollution is off, this world has none and you can do without it.",
+      "desc": "§eWhy§r\nClean a region with a single tower. Each active pass targets one dirty loaded chunk. The tower visits the others in turn.\n\n§eTry it§r\nProject the 3 by 4 by 3 tower. Leave the two shaft blocks clear. Fit an LV core, turbine rotor and one to eight muffler hatches. Supply EU.\n\n§eCheck the result§r\nAt 10,000 total pollution in the loaded 3 by 3 chunks, look for green columns. Use a Detector in the target chunk. A pass elsewhere may leave your reading unchanged.\n\n§eIf it stalls§r\nBelow threshold it rests. Leave room for a used Adsorption Filter. Check vents and rotor. Where pollution is switched off, as in this pack, you can do without it.\n\n[note]A fresh Adsorption Filter increases removal. The second and third air filter controllers expand coverage to 25 and 49 chunks with HV and IV cores respectively. Magical boost needs local charge and enough dirty air.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine_4",
         "damage": 7
@@ -11160,6 +11160,61 @@
             {
               "id": "valiertweaks:grand_machine_5",
               "damage": 9
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_fold_anchor",
+      "name": "§b§lArcane Fold Anchor",
+      "desc": "§eWhy§r\nA store in one place and the workshop in another means a lot of pipe. A Fold Anchor makes the block behind it reachable from anywhere, for a third of the EU of GregTech's tesseract, and for none while nobody uses it.\n\n§eTry it§r\nBuild GregTech's Tesseract Generator and upgrade it. Set the anchor down with its back against a chest. Write a name under Tags, such as store. Bring it HV power.\n\n§eCheck the result§r\nIts screen reads Ready.\n\n§eIf it stalls§r\nNothing to reach behind it? Turn it round: the back has to face the chest. Two anchors can't share a name. The chest's land has to be loaded.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_7",
+        "damage": 12
+      },
+      "x": 896,
+      "y": 616,
+      "requires": [
+        "machines.solo",
+        "machines.core_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_7",
+              "damage": 12
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_fold_mirror",
+      "name": "§b§lArcane Fold Mirror",
+      "desc": "§eWhy§r\nThe mirror is the other end. Whatever a pipe, a hopper or an ME storage bus does at it happens at the block behind the anchor.\n\n§eTry it§r\nBuild GregTech's Tesseract Terminal and upgrade it. Set it down in your workshop and give it the anchor's name under Tags. Put a hopper with some cobblestone on top of it.\n\n§eCheck the result§r\nThe cobblestone turns up in the chest behind the anchor.\n\n§eIf it stalls§r\nThe mirror needs no power, the anchor pays. If it stays shut, its screen says why: the name, the anchor's power, or land that isn't loaded. Another dimension costs four times as much.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_7",
+        "damage": 13
+      },
+      "x": 936,
+      "y": 616,
+      "requires": [
+        "machines.solo_fold_anchor"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_7",
+              "damage": 13
             }
           ],
           "consume": false

@@ -36,6 +36,7 @@ public class SoloMenu extends RecipeMenu {
             if (action != OVERCLOCK && action != REDSTONE || text != null) return false;
             return super.act(p, action, a, 0, null, null);
         }
+        if (TesseractWork.handles(kind) && action == TAG && a == 1) return super.act(p, TAG, TileSoloMachine.TAG_MAGIC, button, stack, text);
         if (!routing()) return super.act(p, action, a, button, stack, text);
         if (m == null || m.kind() != kind || p == null || p.openContainer != this || !canInteractWith(p)
             || stack != null || !MachineProfile.gregTech()) return false;
@@ -110,7 +111,7 @@ public class SoloMenu extends RecipeMenu {
 
     @Override
     void power(NBTTagCompound t) {
-        if (kind == SoloKind.BEAM) {
+        if (kind == SoloKind.BEAM || TesseractWork.handles(kind)) {
             t.setString("Tag1", m.tags[TileSoloMachine.TAG_MAGIC]);
             t.setBoolean("PowerFlow", true);
             t.setBoolean("ArcaneProcess", true);
@@ -141,7 +142,7 @@ public class SoloMenu extends RecipeMenu {
 
     @Override
     boolean mayGo(int slot, ItemStack st) {
-        if (kind == SoloKind.BEAM && (slot < TileRecipeMachine.IN + TileRecipeMachine.OUT || slot >= TileSoloMachine.CORE)) return false;
+        if ((kind == SoloKind.BEAM || TesseractWork.handles(kind)) && (slot < TileRecipeMachine.IN + TileRecipeMachine.OUT || slot >= TileSoloMachine.CORE)) return false;
         if (kind==GrandKind.CHEMICAL && slot>=0 && slot<TileRecipeMachine.IN) {
             if (!MachineProfile.gregTech() || st==null) return false;
             return m instanceof TileGrandMachine ? m.valid(slot,st) : ChemicalWork.slot(null,slot,st);
@@ -165,7 +166,7 @@ public class SoloMenu extends RecipeMenu {
 
     @Override
     boolean fits(int slot, ItemStack st) {
-        if (kind == SoloKind.BEAM && (slot < TileRecipeMachine.IN + TileRecipeMachine.OUT || slot >= TileSoloMachine.CORE)) return false;
+        if ((kind == SoloKind.BEAM || TesseractWork.handles(kind)) && (slot < TileRecipeMachine.IN + TileRecipeMachine.OUT || slot >= TileSoloMachine.CORE)) return false;
         if (kind==GrandKind.CHEMICAL && slot>=0 && slot<TileRecipeMachine.IN) {
             if (!MachineProfile.gregTech() || st==null) return false;
             return m instanceof TileGrandMachine ? m.valid(slot,st) : ChemicalWork.slot(null,slot,st);

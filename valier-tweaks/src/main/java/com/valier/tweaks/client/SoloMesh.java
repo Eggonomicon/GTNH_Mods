@@ -1880,6 +1880,78 @@ final class SoloMesh {
                 solid();
                 break;
             }
+            case TESSERACT_GENERATOR: {
+                powerFrame(0xFFAF54);
+                // Suspended hourglass on a paired brass fork. The rear bearings hold the rotor.
+                for(int s=-1;s<=1;s+=2){
+                    double x=8+3.99*s;
+                    tube("gold",Y,x,0,7.4,5,5.91,1.04,.75,8);
+                    tube("steel",Y,x,0,7.4,5.91,11.75,.49,.49,8);
+                    tube("gold",Y,x,0,7.4,11.75,12.6,.75,1.04,8);
+                    tube("copper",Z,x,8.8,0,3.5,11.77,.9,1.08,8);
+                    tube("gold",Z,x,8.8,0,3.22,3.5,.63,.92,8);
+                    tube("steel",Z,x,8.8,0,2.94,3.22,.27,.43,8);
+                }
+                tube("gold",Y,8,0,6.9,5,5.66,2.5,2.31,8);
+                tube("gold",Y,8,0,6.9,11.94,12.6,2.31,2.5,8);
+                tube("copper",Y,8,0,6.9,5.66,6.96,2.12,.96,8);
+                tube("copper",Y,8,0,6.9,10.64,11.94,.96,2.12,8);
+                crystal(8,7,10.6,6.9,1.5);
+                in(MOVER);
+                ring("gold",Y,8,0,6.9,8.53,9.07,1.82,1.82,2.36,2.36,12);
+                for(int i=0;i<3;i++){
+                    double a=i*2*Math.PI/3;
+                    tube("gold",Y,8+2.37*Math.cos(a),0,6.9+2.37*Math.sin(a),8.18,9.42,.37,.37,8);
+                }
+                in(HOT);lit(0xFFBD58);
+                tube("glow",Y,8,0,6.9,6.96,10.64,.54,.54,8);
+                lit(0xFFA13F);
+                ring("glow",Z,8,8.8,0,3.36,3.72,1.35,1.58,1.69,1.97,8);
+                tube("glow",Z,8,8.8,0,2.71,4.06,.46,.24,8);
+                for(int s=-1;s<=1;s+=2){
+                    tube("glow",Z,8+3.99*s,8.8,0,2.77,2.94,.21,.26,8);
+                    tube("glow",Z,8+2*s,8.8,0,1.21,2,.28,.46,8);
+                }
+                in(BOOST);lit(0xDB8BFF);
+                ring("glow",Z,8,8.8,0,1.35,1.68,2.76,2.88,3.05,3.21,8);
+                for(int i=0;i<3;i++)crystal(6.77+i*1.23,8.31,9.29,1.04,.38);
+                solid();
+                break;
+            }
+            case TESSERACT_TERMINAL: {
+                powerFrame(0x57FFE4);
+                // Recessed lens and a three-leaf iris seen edge-on from the side.
+                tube("steel",Z,8,8.8,0,9.32,11.78,2.95,2.05,12);
+                tube("hull_dark",Z,8,8.8,0,8.91,9.32,3.36,2.95,12);
+                ring("copper",Z,8,8.8,0,6.37,8.91,2.87,1.78,3.73,3.24,12);
+                ring("gold",Z,8,8.8,0,5.91,6.37,2.91,2.87,3.65,3.73,12);
+                for(int s=-1;s<=1;s+=2){
+                    double x=8+4.33*s;
+                    tube("gold",Y,x,0,6.05,5,7.38,1,.62,8);
+                    tube("gold",Y,x,0,6.05,10.22,12.6,.62,1,8);
+                    crystal(x,7.39,10.21,6.05,.85);
+                }
+                crystal(8,6.95,10.65,6.85,1.25);
+                in(MOVER);
+                ring("steel",Z,8,8.8,0,4.78,5.29,2.2,2.54,2.77,3.08,12);
+                for(int i=0;i<3;i++){
+                    double a=i*2*Math.PI/3;
+                    double x=8+2.44*Math.cos(a), y=8.8+2.44*Math.sin(a);
+                    tube("gold",Z,x,y,0,3.96,4.78,.47,.75,8);
+                    tube("copper",Z,x,y,0,3.73,3.96,.27,.4,8);
+                }
+                in(HOT);lit(0x5AFFD0);
+                ring("glow",Z,8,8.8,0,5.38,5.67,1.84,2,2.08,2.25,12);
+                tube("glow",Z,8,8.8,0,2.4,5.91,.44,.27,8);
+                in(BOOST);lit(0xC290FF);
+                for(int i=0;i<3;i++){
+                    double a=i*2*Math.PI/3;
+                    ring("glow",Z,8+1.91*Math.cos(a),8.8+1.91*Math.sin(a),0,.97,1.38,.44,.59,.78,1.03,8);
+                }
+                crystal(8,7.78,9.82,1.04,.74);
+                solid();
+                break;
+            }
             case BEAM: {
                 powerFrame(0x7FEAFF);
                 tube("steel",Z,8,8.8,0,9.81,11.79,1.45,2.74,10);

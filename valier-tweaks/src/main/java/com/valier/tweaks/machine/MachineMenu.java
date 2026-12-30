@@ -38,7 +38,7 @@ public abstract class MachineMenu extends Container implements ValierMenu {
         this.x = x;
         this.y = y;
         this.z = z;
-        inv = te != null ? (IInventory) te : new InventoryBasic("", false, at.length);
+        inv = te instanceof TileFold ? ((TileFold) te).inside() : te != null ? (IInventory) te : new InventoryBasic("", false, at.length);
         own = at.length;
         for (int i = 0; i < own; i++) {
             int n = i;

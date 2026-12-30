@@ -50,7 +50,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle }) {
+        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds }) {
             l.nanos = l.steps = 0;
             try {
                 q.go();
@@ -573,6 +573,88 @@ final class LateSelfTest {
         for (int i = 0; i < 4000; i++) tick(0);
     }
 
+    // ---- 56 ---------------------------------------------------------------------------------------------------------------------
+
+    private void folds() {
+        TileFold a = (TileFold) solo(SoloKind.TESSERACT_GENERATOR);
+        ForgeDirection b = ForgeDirection.getOrientation(a.facing ^ 1);
+        int x = a.xCoord + b.offsetX, y = a.yCoord, z = a.zCoord + b.offsetZ;
+        t.world.setBlock(x, y, z, Blocks.furnace, 0, 2);
+        net.minecraft.inventory.ISidedInventory far = (net.minecraft.inventory.ISidedInventory) t.world.getTileEntity(x, y, z);
+        TileFold c = (TileFold) t.machine(SoloKind.TESSERACT_TERMINAL, a.xCoord + 6, a.zCoord);
+        c.owner = SoloSelfTest.OWNER;
+        a.setTag(TileRecipeMachine.TAG_IN, "test fold");
+        c.setTag(TileRecipeMachine.TAG_IN, "Test Fold");
+        a.eu = 0;
+        String s = "";
+        for (int i = 0; i < 45; i++) {
+            a.updateEntity();
+            c.updateEntity();
+        }
+        if (c.getSizeInventory() != 0) s += "open without power; ";
+        a.eu = a.euCap();
+        for (int i = 0; i < 45; i++) {
+            a.updateEntity();
+            c.updateEntity();
+        }
+        if (a.eu != a.euCap()) s += "paid for nothing; ";
+        // the furnace's own rules hold: coal from the side is fuel, ore from above is for smelting
+        ItemStack coal = new ItemStack(Items.coal, 5), ore = new ItemStack(Blocks.iron_ore, 3);
+        if (c.getSizeInventory() != 3 || c.getAccessibleSlotsFromSide(1)[0] != 0 || !c.canInsertItem(0, ore, 1) || c.canInsertItem(1, ore, 2) || !c.canInsertItem(1, coal, 2)) s += "the furnace's rules; ";
+        c.setInventorySlotContents(0, ore);
+        c.setInventorySlotContents(1, coal);
+        if (far.getStackInSlot(0) != ore || far.getStackInSlot(1) != coal || c.decrStackSize(0, 1).stackSize != 1 || far.getStackInSlot(0).stackSize != 2) s += "goods; ";
+        if (c.inside().getStackInSlot(0) != null || a.inside().getStackInSlot(0) != null) s += "something was left on the way; ";
+        double[] cost = new double[2];
+        for (int level : new int[] { 0, 3 }) {
+            a.eu = a.euCap();
+            a.overclock = level;
+            a.charge = 1000;
+            double from = a.eu, magics = a.charge;
+            for (int i = 0; i < 200; i++) {
+                c.getStackInSlot(0);
+                a.updateEntity();
+                c.updateEntity();
+            }
+            cost[level == 0 ? 0 : 1] = (from - a.eu) / 200;
+            if (level > 0 != a.charge < magics) s += "magic at x" + (level + 1) + "; ";
+        }
+        a.overclock = 0;
+        long from = System.nanoTime();
+        for (int i = 0; i < 200_000; i++) c.getStackInSlot(i & 1);
+        double each = (System.nanoTime() - from) / 200_000 / 1000.0;
+        for (TileFold f : new TileFold[] { a, c }) { // a restart
+            NBTTagCompound tag = new NBTTagCompound();
+            f.writeToNBT(tag);
+            f.readFromNBT(tag);
+        }
+        for (int i = 0; i < 45; i++) {
+            a.updateEntity();
+            c.updateEntity();
+        }
+        if (c.getSizeInventory() != 3) s += "shut after a restart; ";
+        // another team's mirror, a block that is gone, and tanks
+        c.owner = new java.util.UUID(7, 7);
+        for (int i = 0; i < 25; i++) c.updateEntity();
+        if (c.getSizeInventory() != 0) s += "open to a stranger; ";
+        c.owner = SoloSelfTest.OWNER;
+        for (int i = 0; i < 25; i++) c.updateEntity();
+        t.world.setBlockToAir(x, y, z);
+        if (c.getSizeInventory() != 0 || c.getStackInSlot(0) != null || c.decrStackSize(0, 1) != null) s += "reached a block that is gone; ";
+        TileSoloMachine tank = t.machine(SoloKind.HEATER, x, z);
+        tank.owner = SoloSelfTest.OWNER;
+        net.minecraftforge.fluids.FluidStack water = new net.minecraftforge.fluids.FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER, 500);
+        int took = c.fill(ForgeDirection.UP, water, true);
+        if (took != 500 || tank.fluidIn[0] == null || tank.fluidIn[0].amount != 500) s += "water " + took + "; ";
+        m = c;
+        nanos = steps = 0;
+        for (int i = 0; i < 4000; i++) tick(0);
+        SelfTest.log(String.format("RIVAL Fold Mirror: %.0f EU a tick in use, %.0f at x4, 0 at rest (GregTech's %d always), %.3f us to look at a slot", cost[0], cost[1], TesseractWork.theirs(false), each));
+        check(s.isEmpty() && cost[0] < TesseractWork.theirs(false) * .35 && cost[1] < cost[0] / 3, "Fold Anchor and Mirror: a far block's own slots and tanks, for its team only, paid only when used, over a restart (" + s + ")");
+        t.world.setBlockToAir(c.xCoord, y, c.zCoord);
+        t.world.setBlockToAir(x, y, z);
+    }
+
     // ---- 55 ---------------------------------------------------------------------------------------------------------------------
 
     private void mantle() {
@@ -687,23 +769,28 @@ final class LateSelfTest {
         }
         boolean mine = other.eu > 0 && other.eu <= other.euCap() + 32;
         t.world.setBlock(x, y, z, Blocks.air);
-        other = t.machine(SoloKind.MASSFAB, x, z);
-        other.owner = SoloSelfTest.OWNER;
+        hatch = tectech.thing.CustomItemList.eM_energyMulti16_EV.get(1); // it takes 16 A and more
+        t.world.setBlock(x, y, z, GregTechAPI.sBlockMachines, GregTechAPI.METATILEENTITIES[hatch.getItemDamage()].getTileEntityBaseType(), 3);
+        to = (gregtech.api.metatileentity.BaseMetaTileEntity) t.world.getTileEntity(x, y, z);
+        to.setInitialValuesAsNBT(none, (short) hatch.getItemDamage());
+        SoloSelfTest.tier(bridge, 4);
         for (int level : new int[] { 0, 3 }) {
-            double most = 0;
+            double most = 0, paid = 0;
             magic = 0;
             for (int i = 0; i < 60; i++) {
                 bridge.eu = bridge.euCap();
                 bridge.charge = 1000;
                 bridge.overclock = level;
-                other.eu = 0;
+                to.decreaseStoredEnergyUnits(to.getStoredEU(), true);
                 t.world.getWorldInfo().incrementTotalWorldTime(t.world.getTotalWorldTime() + 1);
+                to.updateEntity();
                 bridge.updateEntity();
-                most = Math.max(most, other.eu);
+                if (to.getStoredEU() > most) paid = (bridge.euCap() - bridge.eu) / to.getStoredEU();
+                most = Math.max(most, to.getStoredEU());
                 magic += 1000 - bridge.charge;
             }
-            SelfTest.log(String.format("Lumen Bridge x%d: %.0f EU a tick into a machine that takes 8 A of 32 V, %.1f magic a tick", level + 1, most, magic / 60));
-            if (most < (level == 0 ? 4 : 8) * 32 || level > 0 != magic > 0) s += "x" + (level + 1) + " gave " + most + " for " + magic + "; ";
+            SelfTest.log(String.format("RIVAL Lumen Bridge x%d at EV: %.0f EU a tick into a hatch that takes %d A of 2,048 V, %.1f%% lost, %.1f magic a tick (GregTech's 2,048 a tick, 10%% lost)", level + 1, most, to.getInputAmperage(), paid * 100 - 100, magic / 60));
+            if (most < 2048 * Math.min(to.getInputAmperage(), level == 0 ? 4 : 16) || level > 0 != magic > 0) s += "x" + (level + 1) + " gave " + most + " for " + magic + "; ";
         }
         bridge.overclock = 0;
         t.world.setBlock(x, y, z, Blocks.air);

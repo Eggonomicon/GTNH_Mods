@@ -100,6 +100,11 @@ public class ItemBlockSoloMachine extends ItemBlock {
             tip.add(l + "A voltage core lets it charge better armour, 16 A at its back. Take the suit out before breaking it.");
             return;
         }
+        if (k == SoloKind.TESSERACT_GENERATOR || k == SoloKind.TESSERACT_TERMINAL) {
+            tip.add(g + k.tip());
+            tip.add(l + (k == SoloKind.TESSERACT_GENERATOR ? "Takes 164 EU/t for each mirror in use, four times that to another dimension." : "Needs no power itself. The anchor pays."));
+            return;
+        }
         if (k == SoloKind.BEAM) {
             tip.add(g + k.tip());
             tip.add(l + "HV as crafted, a voltage core for more. Set the receiver's coordinates in Tags.");

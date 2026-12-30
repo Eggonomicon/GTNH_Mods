@@ -238,6 +238,12 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
             case LOCKER:
                 if (p==SoloMesh.MOVER) move(0,.72*Math.sin(.13*t),0);
                 break;
+            case TESSERACT_GENERATOR:
+                if (p==SoloMesh.MOVER) spin(8,0,6.9,2.82*t,0,1,0);
+                break;
+            case TESSERACT_TERMINAL:
+                if (p==SoloMesh.MOVER) spin(8,8.8,0,-3.64*t,0,0,1);
+                break;
             case BEAM:
                 if (p==SoloMesh.MOVER) spin(8,8.8,0,-3.28*t,0,0,1);
                 break;

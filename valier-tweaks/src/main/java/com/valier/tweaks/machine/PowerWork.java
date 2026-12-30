@@ -353,17 +353,18 @@ final class PowerWork extends SoloWork {
             cut = Math.min(cut, used * PowerRules.filterUse(m.tier()));
             level = Math.min(level, used - 1);
             // A full OC wash may be too expensive. Try one normal pass before reporting no power.
-            long bill = PowerRules.washCost(cut);
+            long bill = PowerRules.washCost(Math.min(cut, normal)); // what is more than a plain wash goes on magic
             if (level > 0 && m.eu < bill && m.charge < bill / (double) TileSoloMachine.EU_PER_CHARGE + m.drain(level)) {
                 level = 0;
                 used = 1;
                 cut = normal;
+                bill = PowerRules.washCost(cut);
             }
             if (next.getTagCompound() == null) next.setTagCompound(new net.minecraft.nbt.NBTTagCompound());
             if (!next.getTagCompound().hasKey("AirFilter", 10))
                 next.getTagCompound().setTag("AirFilter", new net.minecraft.nbt.NBTTagCompound());
             if (!ItemAirFilter.setFilterDamage(next, before + used)) continue;
-            if (!m.pay(PowerRules.washCost(cut), m.drain(level))) {
+            if (!m.pay(bill, m.drain(level))) {
                 m.status = TileRecipeMachine.NO_POWER;
                 return;
             }

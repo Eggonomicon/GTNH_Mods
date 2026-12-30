@@ -109,6 +109,8 @@ See [Growing crops and trees](farms.md) for the LV Crop Manager.
 
 [Lumen Bridge](transfer.md) sends power to a far block without a cable.
 
+[A paired Fold link](tesseract.md) moves one stack or one fluid directly between machines.
+
 ## Overclocking with magic
 
 | Level | Without magic | With magical charge |

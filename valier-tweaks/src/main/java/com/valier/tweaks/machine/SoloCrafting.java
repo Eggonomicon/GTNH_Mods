@@ -296,6 +296,15 @@ final class SoloCrafting {
                     'B',"plateBrass",'R',"ringIron",'X',"plateIron",'L',LockerWork.donor(),'K',core);
                 continue;
             }
+            if (k == SoloKind.TESSERACT_GENERATOR || k == SoloKind.TESSERACT_TERMINAL) {
+                if (!MachineProfile.gregTech() || !TesseractWork.available()) continue;
+                ItemStack foldDonor = TesseractWork.donor(k);
+                if (foldDonor == null) continue;
+                SoloCrafting.craft(BlockSoloMachine.item(k,1),"EDE","CHC","BKB",
+                    'E',k == SoloKind.TESSERACT_GENERATOR ? ItemList.Emitter_EV : ItemList.Sensor_EV,
+                    'D',foldDonor,'C',ValierRecipes.circuit(4),'H',HULL[4],'B',"plateBrass",'K',core);
+                continue;
+            }
             if (k == SoloKind.BEAM) {
                 if (!MachineProfile.gregTech() || !TransferWork.available()) continue;
                 SoloCrafting.craft(BlockSoloMachine.item(k,1),"EDE","CHC","BKB",

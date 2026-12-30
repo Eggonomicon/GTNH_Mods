@@ -134,6 +134,8 @@ public class GuiSoloMachine extends GuiRecipeMachine {
     /** Two of them deal in essentia rather than fluids. */
     private static String[] tags(MachineKind k) {
         if (k == SoloKind.BEAM) return new String[] { "Send EU to", "Magic from" };
+        if (k == SoloKind.TESSERACT_GENERATOR) return new String[] { "Name", "Magic from" };
+        if (k == SoloKind.TESSERACT_TERMINAL) return new String[] { "Anchor's name" };
         String[] t = TAG.clone();
         if (uses(k)) t[2] = "Essentia from";
         if (k == SoloKind.TRANSPOSER) t[3] = "Essentia to";
@@ -141,6 +143,8 @@ public class GuiSoloMachine extends GuiRecipeMachine {
     }
 
     private static String[][] tips(MachineKind k) {
+        if (k == SoloKind.TESSERACT_GENERATOR) return new String[][] { { "Any name. Mirrors of your team with", "this name reach the block behind it." }, TAG_TIP[4] };
+        if (k == SoloKind.TESSERACT_TERMINAL) return new String[][] { { "The name of the anchor it opens to." } };
         if (k == SoloKind.BEAM) return new String[][] {
             { "The place of the block to power: x, y, z.", "A fourth number is another dimension, which", "needs a block of osmiridium under this one.", "Empty: it sends nothing." }, TAG_TIP[4] };
         String[][] t = TAG_TIP.clone();

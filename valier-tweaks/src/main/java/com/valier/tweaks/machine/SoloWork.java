@@ -99,6 +99,9 @@ abstract class SoloWork {
             case MAGIC_CONVERTER_MV:
             case MAGIC_CONVERTER_HV:
                 return MachineProfile.gregTech() ? new MagicConverterWork((SoloKind) k) : null;
+            case TESSERACT_GENERATOR:
+            case TESSERACT_TERMINAL:
+                return MachineProfile.gregTech() && TesseractWork.available() ? new TesseractWork() : null;
             case BEAM:
                 return MachineProfile.gregTech() && TransferWork.available() ? new TransferWork() : null;
             case BIO_LAB:
