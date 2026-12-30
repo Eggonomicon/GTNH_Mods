@@ -8494,7 +8494,7 @@
     {
       "key": "machines.solo_steam_turbine",
       "name": "§b§lArcane Steam Turbine",
-      "desc": "§eTry it§r\nPoint the front at a correctly rated battery or cable. Supply ordinary steam from the boiler and attach a separate distilled-water receiver.\n\n§eCheck the result§r\nThe electrical reserve rises under steam and condensate collects. Try a charged 2x setting with a consumer drawing power.\n\n§eIf it stalls§r\nCheck condensate space and electrical demand. A full reserve or less than a full electrical packet can pause delivery.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nThe first power from steam. It turns four times as much steam into EU as GregTech's LV turbine, a little more from each bucket, and gives back distilled water for the boiler.\n\n§eTry it§r\nPoint the front at a correctly rated battery or cable. Supply ordinary steam from the boiler and attach a separate distilled-water receiver.\n\n§eCheck the result§r\nThe electrical reserve rises under steam and condensate collects. Try a charged 2x setting with a consumer drawing power.\n\n§eIf it stalls§r\nCheck condensate space and electrical demand. A full reserve or less than a full electrical packet can pause delivery.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_4",
         "damage": 8
@@ -8522,7 +8522,7 @@
     {
       "key": "machines.solo_combustion_generator",
       "name": "§b§lArcane Combustion Generator",
-      "desc": "§eTry it§r\nChoose one diesel fuel from the engine fuel list. Pipe it in, connect the front to a compatible load and start at base speed.\n\n§eCheck the result§r\nFuel falls as the receiving buffer charges. Compare the fuel draw under the same load after enabling a paid boost.\n\n§eIf it stalls§r\nGas and semifluid lists are separate. Verify the fuel category, cable rating and receiving capacity.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nDiesel stores far better than steam. This is power for a base with no boiler, or for the hours when the boiler is off.\n\n§eTry it§r\nChoose one diesel fuel from the engine fuel list. Pipe it in, connect the front to a compatible load and start at base speed.\n\n§eCheck the result§r\nFuel falls as the receiving buffer charges. Compare the fuel draw under the same load after enabling a paid boost.\n\n§eIf it stalls§r\nGas and semifluid lists are separate. Verify the fuel category, cable rating and receiving capacity.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_4",
         "damage": 9
@@ -8549,7 +8549,7 @@
     {
       "key": "machines.solo_gas_turbine",
       "name": "§b§lArcane Gas Turbine",
-      "desc": "§eTry it§r\nPick a gas from the turbine fuel list and pipe it to the compact turbine. Point its front at a rated consumer.\n\n§eCheck the result§r\nObserve the gas and EU gauges together. A charged boost raises the available delivery rate when there is demand.\n\n§eIf it stalls§r\nCheck the turbine fuel list before feeding a gas. A full battery cannot accept another packet.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nGas is what oil and the Pyrolyser leave over. Burn it here and nothing from the refinery is wasted.\n\n§eTry it§r\nPick a gas from the turbine fuel list and pipe it to the compact turbine. Point its front at a rated consumer.\n\n§eCheck the result§r\nObserve the gas and EU gauges together. A charged boost raises the available delivery rate when there is demand.\n\n§eIf it stalls§r\nCheck the turbine fuel list before feeding a gas. A full battery cannot accept another packet.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_4",
         "damage": 10
@@ -8576,7 +8576,7 @@
     {
       "key": "machines.solo_semifluid_generator",
       "name": "§b§lArcane Semifluid Generator",
-      "desc": "§eTry it§r\nChoose a liquid on the semifluid fuel list, reserve a separate tank for it and cable the front to a compatible buffer.\n\n§eCheck the result§r\nWith a load connected, watch the buffer gain energy as this specific fuel falls.\n\n§eIf it stalls§r\nIf the generator ignores a liquid, check its fuel list and clear the previous fluid from the supply.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nCreosote, seed oil and other thick liquids pile up early. This makes them worth keeping.\n\n§eTry it§r\nChoose a liquid on the semifluid fuel list, reserve a separate tank for it and cable the front to a compatible buffer.\n\n§eCheck the result§r\nWith a load connected, watch the buffer gain energy as this specific fuel falls.\n\n§eIf it stalls§r\nIf the generator ignores a liquid, check its fuel list and clear the previous fluid from the supply.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_4",
         "damage": 11
@@ -8603,7 +8603,7 @@
     {
       "key": "machines.solo_transformer",
       "name": "§b§lArcane Transformer",
-      "desc": "§eTry it§r\nSelect Step down before connecting the network. Feed the higher voltage on a non-front face and use the front for lower-voltage output.\n\n§eCheck the result§r\nOne high packet splits into four lower packets. Disconnect power and choose Step up to reverse that ratio. The front remains the output.\n\n§eIf it stalls§r\nCheck the selected direction, both voltage limits and the cable amp rating before enabling a boost.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nMachines refuse a voltage above their core, and long cables lose less at a high one. Transform up for the trip and down at the machines.\n\n§eTry it§r\nSelect Step down before connecting the network. Feed the higher voltage on a non-front face and use the front for lower-voltage output.\n\n§eCheck the result§r\nOne high packet splits into four lower packets. Disconnect power and choose Step up to reverse that ratio. The front remains the output.\n\n§eIf it stalls§r\nCheck the selected direction, both voltage limits and the cable amp rating before enabling a boost.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_4",
         "damage": 12
@@ -8630,7 +8630,7 @@
     {
       "key": "machines.solo_battery_buffer",
       "name": "§b§lArcane Battery Buffer",
-      "desc": "§eTry it§r\nInsert a rechargeable cell at or below the core tier. Feed a non-front face, use Store to charge and watch the comparator.\n\n§eCheck the result§r\nSwitch to Supply with a load at the front. Stored energy now falls. Auto handles charging and discharge as the reserve changes.\n\n§eIf it stalls§r\nStore disables the front and Supply disables grid input. Check the mode before replacing a cable.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nGenerators are steady, machines are not. A buffer between them carries a heavy job that the generators alone could not.\n\n§eTry it§r\nInsert a rechargeable cell at or below the core tier. Feed a non-front face, use Store to charge and watch the comparator.\n\n§eCheck the result§r\nSwitch to Supply with a load at the front. Stored energy now falls. Auto handles charging and discharge as the reserve changes.\n\n§eIf it stalls§r\nStore disables the front and Supply disables grid input. Check the mode before replacing a cable.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_4",
         "damage": 13
@@ -8657,7 +8657,7 @@
     {
       "key": "machines.solo_pollution_detector",
       "name": "§b§lArcane Pollution Detector",
-      "desc": "§eTry it§r\nPlace the Detector in the chunk you want to measure. Attach a comparator and start on the most sensitive range. It needs no EU.\n\n§eCheck the result§r\nRecord the signal before and after a cleanup pass. A charged overclock shortens the interval between readings.\n\n§eIf it stalls§r\nIf the signal stays at maximum, choose a wider range. A disabled pollution system reports its own status.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nPollution brings sickness, dead plants and acid rain. Measure it before it does, and let the signal start a Scrubber.\n\n§eTry it§r\nPlace the Detector in the chunk you want to measure. Attach a comparator and start on the most sensitive range. It needs no EU.\n\n§eCheck the result§r\nRecord the signal before and after a cleanup pass. A charged overclock shortens the interval between readings.\n\n§eIf it stalls§r\nIf the signal stays at maximum, choose a wider range. A disabled pollution system reports its own status.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_4",
         "damage": 14
@@ -8684,7 +8684,7 @@
     {
       "key": "machines.solo_pollution_scrubber",
       "name": "§b§lArcane Pollution Scrubber",
-      "desc": "§eTry it§r\nPlace the Scrubber in the affected chunk and install a serviceable air filter. Supply EU or magical charge and leave the Detector nearby.\n\n§eCheck the result§r\nWatch local pollution decline and filter wear increase. Test a paid boost only while the chunk needs cleaning.\n\n§eIf it stalls§r\nClean air requires no work. Check the filter, power and pollution setting if a dirty chunk stays unchanged.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nBoilers and big furnaces foul their chunk. One Scrubber beside them keeps it clean, and sleeps when it is.\n\n§eTry it§r\nPlace the Scrubber in the affected chunk and install a serviceable air filter. Supply EU or magical charge and leave the Detector nearby.\n\n§eCheck the result§r\nWatch local pollution decline and filter wear increase. Test a paid boost only while the chunk needs cleaning.\n\n§eIf it stalls§r\nClean air requires no work. Check the filter, power and pollution setting if a dirty chunk stays unchanged.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_4",
         "damage": 15
@@ -8711,7 +8711,7 @@
     {
       "key": "machines.grand_tempest_steam_turbine",
       "name": "§b§lTempest Steam Turbine",
-      "desc": "§eTry it§r\nBuild the 5 by 4 by 5 shell with the projector. Install an HV or higher core and a serviceable steam rotor. Pipe in ordinary steam and provide a distilled-water outlet.\n\n§eCheck the result§r\nConnect a correctly rated load at the controller front. Follow the rotor, condensate and EU gauges together. Watch rotor wear under boost.\n\n§eIf it stalls§r\nA full water outlet, a spent rotor or low demand can stop the turbine. Check the rear service positions for access.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nOne turbine for a whole row of boilers. It wastes less steam than small turbines and costs the server one machine instead of ten.\n\n§eTry it§r\nBuild the 5 by 4 by 5 shell with the projector. Install an HV or higher core and a serviceable steam rotor. Pipe in ordinary steam and provide a distilled-water outlet.\n\n§eCheck the result§r\nConnect a correctly rated load at the controller front. Follow the rotor, condensate and EU gauges together. Watch rotor wear under boost.\n\n§eIf it stalls§r\nA full water outlet, a spent rotor or low demand can stop the turbine. Check the rear service positions for access.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine_2",
         "damage": 13
@@ -8739,7 +8739,7 @@
     {
       "key": "machines.grand_starfire_gas_turbine",
       "name": "§b§lStarfire Gas Turbine",
-      "desc": "§eTry it§r\nForm the 5 by 4 by 7 turbine. Install an HV or better core and a serviceable gas rotor. Pipe in a listed turbine gas.\n\n§eCheck the result§r\nDraw EU from the front into a rated load. Compare output and rotor wear before increasing the magical overclock.\n\n§eIf it stalls§r\nCheck gas compatibility, rotor condition and cable capacity. A high boost cannot make a full buffer accept more power.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nThe step from single gas turbines to real power: more EU from the same gas, for the price of a rotor.\n\n§eTry it§r\nForm the 5 by 4 by 7 turbine. Install an HV or better core and a serviceable gas rotor. Pipe in a listed turbine gas.\n\n§eCheck the result§r\nDraw EU from the front into a rated load. Compare output and rotor wear before increasing the magical overclock.\n\n§eIf it stalls§r\nCheck gas compatibility, rotor condition and cable capacity. A high boost cannot make a full buffer accept more power.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine_2",
         "damage": 14
@@ -8767,7 +8767,7 @@
     {
       "key": "machines.grand_duskwood_pyrolyser",
       "name": "§b§lDuskwood Pyrolyser",
-      "desc": "§eTry it§r\nFit an MV or higher core and 12 matching coils in one stack. Set circuit 5 and load 16 accepted logs. Reserve item space and a dedicated wood-gas tank.\n\n§eCheck the result§r\nCheck for 20 charcoal and 1,500 mB wood gas per operation. Send wood gas into the Fractionator in Tower mode for ethylene and the other gases.\n\n§eIf it stalls§r\nCheck log type and circuit, then clear both outlets. Leave the whole coil stack installed until the cycle ends.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nTrees become charcoal, tar and gas. It is the way to plastics for anyone without an oil field.\n\n§eTry it§r\nFit an MV or higher core and 12 matching coils in one stack. Set circuit 5 and load 16 accepted logs. Reserve item space and a dedicated wood-gas tank.\n\n§eCheck the result§r\nCheck for 20 charcoal and 1,500 mB wood gas per operation. Send wood gas into the Fractionator in Tower mode for ethylene and the other gases.\n\n§eIf it stalls§r\nCheck log type and circuit, then clear both outlets. Leave the whole coil stack installed until the cycle ends.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine_2",
         "damage": 15
@@ -8795,7 +8795,7 @@
     {
       "key": "machines.grand_aether_oil_cracker",
       "name": "§b§lAether Oil Cracker",
-      "desc": "§eTry it§r\nInstall an HV or higher core and a stack of 16 identical coils. Feed ordinary naphtha and steam separately. Use circuit 1 for the light steam route.\n\n§eCheck the result§r\nFor 1,000 mB each of naphtha and steam, expect 1,200 mB lightly steam-cracked naphtha. Send it to a Fractionator with room for every cut.\n\n§eIf it stalls§r\nDesulfurise sulfuric naphtha first. Verify reagent, circuit and coil bank before changing power.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nPlain distilling gives you what the oil holds. Cracking first gives you what you want, mostly ethylene, and far more of it.\n\n§eTry it§r\nInstall an HV or higher core and a stack of 16 identical coils. Feed ordinary naphtha and steam separately. Use circuit 1 for the light steam route.\n\n§eCheck the result§r\nFor 1,000 mB each of naphtha and steam, expect 1,200 mB lightly steam-cracked naphtha. Send it to a Fractionator with room for every cut.\n\n§eIf it stalls§r\nDesulfurise sulfuric naphtha first. Verify reagent, circuit and coil bank before changing power.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine_3",
         "damage": 0
@@ -8823,7 +8823,7 @@
     {
       "key": "machines.solo_dehydrator",
       "name": "§b§lArcane Dehydrator",
-      "desc": "§eTry it§r\nInstall an MV or higher core. Select a single-block Chemical Dehydrator recipe and match its solids, circuit and fluid. Leave the product slots clear.\n\n§eCheck the result§r\nCheck each dried fraction separately and recover any listed liquid from the outlet.\n\n§eIf it stalls§r\nCheck whether you selected a large-machine-only recipe. A minor solid or liquid byproduct can block the next cycle.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nMany GT++ salts and fuels only come out when the water is driven off. This does it without the large machine.\n\n§eTry it§r\nInstall an MV or higher core. Select a single-block Chemical Dehydrator recipe and match its solids, circuit and fluid. Leave the product slots clear.\n\n§eCheck the result§r\nCheck each dried fraction separately and recover any listed liquid from the outlet.\n\n§eIf it stalls§r\nCheck whether you selected a large-machine-only recipe. A minor solid or liquid byproduct can block the next cycle.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_5",
         "damage": 0
@@ -8850,7 +8850,7 @@
     {
       "key": "machines.grand_rainspire_coolant_tower",
       "name": "§b§lRainspire Coolant Tower",
-      "desc": "§eTry it§r\nForm the cooling tower with an HV or better core. Route ordinary steam to its own inlet and distilled water to a separate receiver. It needs no EU.\n\n§eCheck the result§r\nRecover one mB of distilled water per 160 mB steam. Smaller remainders wait in the inlet until another delivery arrives.\n\n§eIf it stalls§r\nCheck for a full receiver or a turbine taking all the steam. A paid boost only helps with enough incoming steam.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nSteam that no turbine takes would be lost. The tower gives the water back, with no power at all.\n\n§eTry it§r\nForm the cooling tower with an HV or better core. Route ordinary steam to its own inlet and distilled water to a separate receiver. It needs no EU.\n\n§eCheck the result§r\nRecover one mB of distilled water per 160 mB steam. Smaller remainders wait in the inlet until another delivery arrives.\n\n§eIf it stalls§r\nCheck for a full receiver or a turbine taking all the steam. A paid boost only helps with enough incoming steam.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine_3",
         "damage": 1
@@ -8878,7 +8878,7 @@
     {
       "key": "machines.solo_prospector",
       "name": "§b§lArcane Prospector",
-      "desc": "§eTry it§r\nPlace the LV Prospector directly above a surveyed natural ore block on unclaimed ground. Supply power and leave a free output route.\n\n§eCheck the result§r\nFollow the depth reading. It skips ordinary rock and drills straight down one column. Move the controller after the column finishes.\n\n§eIf it stalls§r\nCheck access, ServerUtilities readiness and outlet space. A cancelled break or a replaced target gives no drop.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nOre under your base without a mine shaft: it drills by itself, leaves no hole in protected land and brings the ore up.\n\n§eTry it§r\nPlace the LV Prospector above ore, on ground you may dig in. Supply power and leave a free output route.\n\n§eCheck the result§r\nFollow the depth reading. It drills in rings around itself, 12 blocks out at LV and 8 more for each better core, and takes only ore. Ordinary rock stays.\n\n§eIf it stalls§r\nGive it an output with room. It leaves the claimed land of other teams alone. When it says nothing is left below, move it.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_5",
         "damage": 1
@@ -8905,7 +8905,7 @@
     {
       "key": "machines.grand_lapidary_works",
       "name": "§b§lLapidary Works",
-      "desc": "§eTry it§r\nFit an EV core or better. Select Wash + sift and load one ore with a guaranteed crushing and washing path into a valid sifting recipe. Supply the wash fluid.\n\n§eCheck the result§r\nCompare with the same steps on separate machines. The guaranteed primary advances. Leftovers and secondary rolls go to the outputs.\n\n§eIf it stalls§r\nReserve room for every possible product. If stages need incompatible circuits or the next feed is uncertain, split the path.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nCrushing, washing, heating, spinning and sifting in one machine, for about half the EU of GregTech's ore factory.\n\n§eTry it§r\nFit an EV core or better. Select Wash + sift and load one ore with a guaranteed crushing and washing path into a valid sifting recipe. Supply the wash fluid.\n\n§eCheck the result§r\nCompare with the same steps on separate machines. The main product goes through every step. Leftovers and byproducts go to the outputs, and what does not fit there is held back until there is room.\n\n§eIf it stalls§r\nReserve room for every possible product. If stages need incompatible circuits or the next feed is uncertain, split the path.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine_3",
         "damage": 2
@@ -8933,7 +8933,7 @@
     {
       "key": "machines.grand_moonfall_mill",
       "name": "§b§lMoonfall Mill",
-      "desc": "§eTry it§r\nForm the mill, fit an EV or better core and install exactly one matching grinding ball. Select a milling circuit and its accepted ore feed.\n\n§eCheck the result§r\nCompare the ball before and after one accepted pass. Collect the milled material and keep it separate by species.\n\n§eIf it stalls§r\nA second ball, wrong grade, exhausted ball or blocked output prevents a new pass.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nMilling is the first step of the flotation line, which gives far more of a rare metal than washing does.\n\n§eTry it§r\nForm the mill, fit an EV or better core and install exactly one matching grinding ball. Select a milling circuit and its accepted ore feed.\n\n§eCheck the result§r\nCompare the ball before and after one accepted pass. Collect the milled material and keep it separate by species.\n\n§eIf it stalls§r\nA second ball, wrong grade, exhausted ball or blocked output prevents a new pass.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine_3",
         "damage": 3
@@ -8961,7 +8961,7 @@
     {
       "key": "machines.grand_foamglass_cell",
       "name": "§b§lFoamglass Cell",
-      "desc": "§eTry it§r\nDedicate an EV or better Cell to one milled material. Supply the listed reagent, milled feed and fluid from its flotation recipe.\n\n§eCheck the result§r\nThe first accepted job binds the Cell to that material. Capture the froth in its own tank and check its recovery recipe.\n\n§eIf it stalls§r\nRead the binding before changing lines. A different material needs its own Cell and an empty froth outlet.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nFlotation pulls the platinum group and other rare metals out of milled ore. It is the second half of the Mill.\n\n§eTry it§r\nDedicate an EV or better Cell to one milled material. Supply the listed reagent, milled feed and fluid from its flotation recipe.\n\n§eCheck the result§r\nThe first accepted job binds the Cell to that material. Capture the froth in its own tank and check its recovery recipe.\n\n§eIf it stalls§r\nRead the binding before changing lines. A different material needs its own Cell and an empty froth outlet.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine_3",
         "damage": 4
@@ -8988,7 +8988,7 @@
     {
       "key": "machines.solo_crop_manager",
       "name": "§b§lArcane Crop Manager",
-      "desc": "§eTry it§r\nPoint the LV controller away from a 3 by 3 field. Plant healthy CropsNH sticks one to three blocks behind it at controller height. Put soil and any required support below. Supply ordinary water and power.\n\n§eCheck the result§r\nFollow one plant through watering or harvest. Its genetics stay on the stick. Route its drops away and let an Aevitas worker and Dock handle new planting if available.\n\n§eIf it stalls§r\nCheck the owner's access, field height, water and output space. Keep the plot loaded. A machine-only crop needs a seed bed.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nHand harvests end here. One Manager waters, feeds and harvests a whole field for less power and server time than CropsNH's own.\n\n§eTry it§r\nPut the Manager in the middle of a field of crop sticks, at the height of the sticks. At LV it reaches 5 blocks each way, and 2 more for each better core. Give it water and power. Fertilizer and Weed-EX are welcome too.\n\n§eCheck the result§r\nFollow one plant through watering or harvest. The plant and its genes stay on the stick. With magic the crops also grow faster, for no EU.\n\n§eIf it stalls§r\nCheck the owner's access, field height, water and output space. Keep the plot loaded. A machine-only crop needs a seed bed.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_5",
         "damage": 2
@@ -9015,7 +9015,7 @@
     {
       "key": "machines.grand_arcane_farm",
       "name": "§b§lArcane Farm",
-      "desc": "§eTry it§r\nInstall an MV or higher core. In Crop sticks mode use the 5 by 5 interior at controller height. Supply water, power and accessible planted sticks.\n\n§eCheck the result§r\nFor Seed bed mode, install a real bed and one stack of analyzed seeds of one strain. Provide one matching support per active seed where required and enough hydration for the entire bed. Partial yields carry forward.\n\n§eIf it stalls§r\nMatch the bed tier to the crop and the core to the bed. A complete fertilizer dose helps. Leave seed, support and bed installed until completion.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nA field that needs no field. In Seed bed mode seeds turn straight into crops, two to three times as fast as an Industrial Farm for a third of its EU.\n\n§eTry it§r\nInstall an MV or higher core. In Crop sticks mode use the 5 by 5 interior at controller height. Supply water, power and accessible planted sticks.\n\n§eCheck the result§r\nFor Seed bed mode, put in a seed bed, analyzed seeds of one kind and water. Each seed plants four places of the bed. A crop that needs a block under it wants one of that block for every four plants. Parts of an item are kept for the next round.\n\n§eIf it stalls§r\nMatch the bed tier to the crop and the core to the bed. A complete fertilizer dose helps. Leave seed, support and bed installed until completion.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine_3",
         "damage": 5
@@ -9043,7 +9043,7 @@
     {
       "key": "machines.grand_arcane_greenhouse",
       "name": "§b§lArcane Greenhouse",
-      "desc": "§eTry it§r\nForm the Greenhouse with an EV or better core. Use its 3 by 3 interior in Crop sticks mode. Place eligible sticks at controller height and supply water. The controller also advances hydrated plants.\n\n§eCheck the result§r\nFor a special crop, switch to Seed bed. Try an analyzed Emberina seed with an Ember Crystal block, a suitable bed and the full hydration dose. Inspect accumulated yields over several cycles.\n\n§eIf it stalls§r\nOn sticks, check soil, light and sky. A machine-only crop belongs in the bed. Match its tier and support count, then keep the outlets clear.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nIt grows the crops that ask for a special block, tier or climate, among them Emberina, which feeds your magical fuel.\n\n§eTry it§r\nForm the Greenhouse with an EV or better core. Use its 3 by 3 interior in Crop sticks mode. Place eligible sticks at controller height and supply water. The controller also advances hydrated plants.\n\n§eCheck the result§r\nFor a special crop, switch to Seed bed. Try an analyzed Emberina seed with an Ember Crystal block, a good enough bed and water. Parts of an item add up over several rounds.\n\n§eIf it stalls§r\nOn sticks, check soil, light and sky. A machine-only crop belongs in the bed. Match its tier and support count, then keep the outlets clear.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine_3",
         "damage": 6
@@ -9071,7 +9071,7 @@
     {
       "key": "machines.grand_verdant_arboretum",
       "name": "§b§lVerdant Arboretum",
-      "desc": "§eTry it§r\nUse an EV or higher core and one ordinary registered sapling type. Start with oak. Supply one bone meal and 1,000 mB of plain water for the trial.\n\n§eCheck the result§r\nLook for logs, leaves and any fruit registered for the tree. The original sapling stays in place. No extra sapling is issued.\n\n§eIf it stalls§r\nKeep genetic or tagged saplings out of this machine. Clear all product slots and check that the next dose of bone meal and water is available.\n\n[note]Test at 1x first. Moving parts and working lights show activity. The violet crown marks a paid magical boost. Check charge and demand if the crown fades.[/note]",
+      "desc": "§eWhy§r\nWood without end from one sapling: logs, leaves and fruit, a quarter more than GregTech's Tree Growth Simulator with new tools.\n\n§eTry it§r\nUse an EV or higher core and one ordinary registered sapling type. Start with oak. Supply one bone meal and 1,000 mB of plain water for the trial.\n\n§eCheck the result§r\nLook for logs, leaves and any fruit registered for the tree. The sapling stays in place. Change the mode to With saplings if you want more of them too.\n\n§eIf it stalls§r\nKeep genetic or tagged saplings out of this machine. Clear all product slots and check that the next dose of bone meal and water is available.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine_3",
         "damage": 7
@@ -9089,6 +9089,396 @@
             {
               "id": "valiertweaks:grand_machine_3",
               "damage": 7
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_amplifabricator",
+      "name": "§b§lArcane Amplifabricator",
+      "desc": "§eWhy§r\nScrap is worth something after all. Amplifier makes UU-Matter much cheaper.\n\n§eTry it§r\nConnect the Arcane Recycler's scrap barrel to the powered Amplifabricator. Try nine IC2 scrap or one scrapbox as a single batch. Reserve a dedicated fluid tank.\n\n§eCheck the result§r\nCheck for 1 mB UU-Amplifier per batch. Route the amplifier to the Mass Fabricator's inlet.\n\n§eIf it stalls§r\nCheck the scrap item type and the registered amplifier recipe. A full fluid receiver stops intake.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_5",
+        "damage": 3
+      },
+      "x": 456,
+      "y": 536,
+      "requires": [
+        "machines.solo_recycler"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_5",
+              "damage": 3
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_mass_fabricator",
+      "name": "§b§lArcane Mass Fabricator",
+      "desc": "§eWhy§r\nUU-Matter becomes any element you have scanned. With amplifier each drop costs a fraction of the power.\n\n§eTry it§r\nPower the Fabricator, connect the amplifier tank and provide a separate UU-Matter outlet. Leave the circuit blank for automatic use of available amplifier.\n\n§eCheck the result§r\nCollect 1 mB of UU-Matter per completed cycle. Set circuit 1 to require amplifier and verify that it waits when the amplifier runs out.\n\n§eIf it stalls§r\nCheck the configured amplifier dose. A pack that requires it will also wait in automatic mode. Keep the two fluids separate.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_5",
+        "damage": 4
+      },
+      "x": 496,
+      "y": 536,
+      "requires": [
+        "machines.solo_amplifabricator"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_5",
+              "damage": 4
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_arcane_copier",
+      "name": "§b§lArcane Copier",
+      "desc": "§eWhy§r\nReplication gives you metals you cannot mine enough of. Carving gives builders every variant of a block.\n\n§eTry it§r\nFor replication, use an EV or better core, one real Elemental-Scan data orb in the input and plain UU-Matter. Compare the result with the element on the orb.\n\n§eCheck the result§r\nFor carving, switch mode and supply a supported plain block. Put the desired variant in the first non-empty ghost filter with the circuit off. Alternatively clear all filters and use circuit 1 through 24.\n\n§eIf it stalls§r\nChoose only one carving selector. A tagged block or an incompatible target can stop the job. An ordinary research stick cannot replace the scanned orb.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_3",
+        "damage": 8
+      },
+      "x": 576,
+      "y": 912,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_3",
+              "damage": 8
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_runic_pcb_factory",
+      "name": "§b§lRunic PCB Factory",
+      "desc": "§eWhy§r\nEvery circuit from HV on starts with a board. This makes them at least two and a half times as fast as GregTech's factory at a third of the EU.\n\n§eTry it§r\nProject the shell, then install three rows of glass, three Basic Photolithographic Frameworks and glass in the tray. Select circuit 1 and load a tier-one NEI board recipe with both fluids.\n\n§eCheck the result§r\nCollect the boards. Switch to Fine traces for twice the boards from the same parts, in four times the time. Magic makes it faster with no cooling tower.\n\n§eIf it stalls§r\nCheck the voltage, cleanroom, the outputs and every block of the tray. Boards that need nanites or a better framework are not made here.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_3",
+        "damage": 9
+      },
+      "x": 576,
+      "y": 960,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_3",
+              "damage": 9
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_arcane_circuit_line",
+      "name": "§b§lArcane Circuit Line",
+      "desc": "§eWhy§r\nCircuits are the bottleneck of every tier. A line that makes only one kind makes sixteen from the parts of a few, and never stops to change over.\n\n§eTry it§r\nBuild three tray rows. Put a grate casing between two assembly line casings and fit matching EV or better glass at both ends. Clear the numbered circuit. Insert the matching imprint into input nine.\n\n§eCheck the result§r\nLoad the recipe in exact order in inputs one through six and add solder. Collect one matching circuit. The first accepted job spends the imprint and binds this placed line to that circuit.\n\n§eIf it stalls§r\nOr name the barrels of its parts in the Items from tag: each part finds its own place. Check the glass, the cleanroom and the core. Build another line to bind a different circuit.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_3",
+        "damage": 10
+      },
+      "x": 624,
+      "y": 960,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_3",
+              "damage": 10
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_astral_research_station",
+      "name": "§b§lAstral Research Station",
+      "desc": "§eWhy§r\nThe best recipes must be researched before an assembly line can use them. This writes them to a data stick.\n\n§eTry it§r\nFind a Research Station entry in NEI. Form the projected shell, fit a UV or better core and enable wireless computation on your team. Place its sample in input one and a single blank unlabelled data stick in two.\n\n§eCheck the result§r\nKeep an output clear. Watch the computation counter climb and take the written stick to an Assembly Line. The sample is spent on completion. It uses all the computation there is, and on magic each unit counts two, three or four times.\n\n§eIf it stalls§r\nIf the counter slips back, restore team computation. For a power pause check voltage and amps. Use the Scanner instead for entries marked Scanner.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_3",
+        "damage": 11
+      },
+      "x": 576,
+      "y": 1008,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_3",
+              "damage": 11
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_arcane_assembly_line",
+      "name": "§b§lArcane Assembly Line",
+      "desc": "§eWhy§r\nFrom LuV on, motors, pumps, hulls and energy hatches come from an assembly line and nowhere else.\n\n§eTry it§r\nFit an IV or better core. Put the data stick from a Scanner or Research Station in the last place, at the end of the third row. Put the parts in NEI's order, from the top left, up to sixteen.\n\n§eCheck the result§r\nSupply only the specified fluids and leave room for the result. Collect the assembled item and reuse the stick. Without a stick it uses what your team's wireless data bank holds. With a stick and the barrels of the parts named in the Items from tag, it fills itself.\n\n§eIf it stalls§r\nKeep the same core, team access and ingredients through the final tick. Empty unused tanks and slots. A stick from an old version must be written again. Recipes above UMV are out of its reach.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_3",
+        "damage": 12
+      },
+      "x": 624,
+      "y": 1008,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_3",
+              "damage": 12
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_lumen_component_line",
+      "name": "§b§lLumen Component Line",
+      "desc": "§eWhy§r\nSixty-four motors in one go instead of one by one. From here on components stop being the thing you wait for.\n\n§eTry it§r\nBefore closing the roof, build the inner stack from the guide. Fit 30 matching UV or better glass, 43 matching line casings and two iridium casings. Use no program for LV motors.\n\n§eCheck the result§r\nLoad 24 long magnetic iron rods, 48 long iron rods, 12 copper wires of size 16 and six tin cables of size 16. Leave room for 64 LV motors. With more parts it makes several batches at once.\n\n§eIf it stalls§r\nIf it stalls, check both rear iridium sockets, casing tier, recipe voltage and the selector. Use the numbered programs in the guide from IV onward.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_3",
+        "damage": 13
+      },
+      "x": 576,
+      "y": 1056,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_3",
+              "damage": 13
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_astral_pattern_loom",
+      "name": "§b§lAstral Pattern Loom",
+      "desc": "§eWhy§r\nA network that crafts slowly is a network you wait for. The Loom does up to 64 crafting patterns at a time.\n\n§eTry it§r\nUse an MV or better core. Aim a powered full ME Interface at your controller. Use one owner for the Interface, controller and secured grid. Give that owner crafting, extraction and insertion access.\n\n§eCheck the result§r\nEncode a simple workbench crafting pattern in the Interface. Stock the ingredients in the network and order the product from a terminal with a free crafting CPU. Watch the nine shuttles and collect the result from storage.\n\n§eIf it stalls§r\nKeep the same port and network connected. Restore access, power and free storage if delivery stalls. Do not repeat a pending request. Processing patterns are unsupported.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_3",
+        "damage": 14
+      },
+      "x": 624,
+      "y": 1056,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_mv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_3",
+              "damage": 14
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_astral_gas_siphon",
+      "name": "§b§lAstral Gas Siphon",
+      "desc": "§eWhy§r\nGas giants hold hydrogen, helium and rarer gases in endless amounts, with nothing to electrolyse.\n\n§eTry it§r\nBuild on a station orbiting Jupiter. Fill the shaft as shown in the guide with twelve identical heating coils, six rhodium-plated palladium anchors and 27 siphon casings. Fit at least an EV core.\n\n§eCheck the result§r\nSet circuit 1, keep a stack of 64 IC2 mining pipes in the inputs and connect an empty gas tank. Collect hydrogen. Double the pipes and select 2 for helium. Look up deeper gases in NEI before changing depth.\n\n§eIf it stalls§r\nGive it an empty tank. If it stopped halfway, set the depth and the core back to what they were. It only works on a station. A better core turns all of its added power into gas.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_3",
+        "damage": 15
+      },
+      "x": 576,
+      "y": 1104,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_3",
+              "damage": 15
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_aether_elevator_relay",
+      "name": "§b§lAether Elevator Relay",
+      "desc": "§eWhy§r\nElevator modules drink power faster than the elevator can give it. The Relay fills them directly.\n\n§eTry it§r\nFirst run your real Space Elevator with at least one formed module. Measure exactly 24 blocks straight out from the elevator controller. Build the relay there at the same height facing back at the elevator.\n\n§eCheck the result§r\nFit an IV or better core. Supply energy and check that a working module gains power. Add charge when the demand exceeds the base rate and watch for the violet orbit.\n\n§eIf it stalls§r\nCheck the common owner, both faces, motor tier, loaded chunks and run switches. Full modules need no top-up. The native elevator still controls every project.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_4",
+        "damage": 0
+      },
+      "x": 624,
+      "y": 1104,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_4",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_aether_fusion_ring",
+      "name": "§b§lAether Fusion Ring",
+      "desc": "§eWhy§r\nFusion makes plasma, for power and for the metals that come from nothing else.\n\n§eTry it§r\nUse the fusion guide for the two internal rings, 98 casings and 32 coils. Build Mark I, fit a LuV core and four energy hatches. Keep input one empty and the circuit off.\n\n§eCheck the result§r\nSupply deuterium and tritium, 125 mB of each for a pulse, and an outlet for the plasma. It stores 40 million EU, lights, and gives 125 mB of helium plasma a pulse. With enough fuel it does several pulses in one go.\n\n§eIf it stalls§r\nKeep power and fuel coming: if either runs out it goes cold and must store the EU again. If the store stops short, add energy hatches or a better core.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_4",
+        "damage": 1
+      },
+      "x": 576,
+      "y": 1152,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_4",
+              "damage": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_stellar_fuel_chalice",
+      "name": "§b§lStellar Fuel Chalice",
+      "desc": "§eWhy§r\nThe Forge of the Gods must never run dry. The Chalice keeps its fuel hatch full, one whole burn at a time.\n\n§eTry it§r\nStart the real Forge of the Gods with a working module and a standard fuel hatch. Place your Chalice nine blocks in front at controller height, facing the same way as the Forge. Fit a UMV core.\n\n§eCheck the result§r\nSelect the Forge fuel and load only that kind. Compare the hatch before and after one burn is transferred. Add charge for larger transfers when there is room for extra burns.\n\n§eIf it stalls§r\nCheck owner, alignment, hatch cover, power, active module and loaded chunks. A full hatch waits. The Forge still handles ignition, unlocks and burn costs.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_4",
+        "damage": 2
+      },
+      "x": 624,
+      "y": 1152,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_4",
+              "damage": 2
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_aether_harmony_feeder",
+      "name": "§b§lAether Harmony Feeder",
+      "desc": "§eWhy§r\nThe Eye of Harmony wants billions of litres of hydrogen and helium before every run. The Feeder brings both, faster than pumps.\n\n§eTry it§r\nForm your Eye of Harmony, set a valid planet and field tier, and keep it enabled but idle. Place the Feeder seven blocks in front at controller height facing back at the Eye. Fit a UV or better core.\n\n§eCheck the result§r\nUse two separate ordinary input hatches and supply plain hydrogen and helium gas to the Feeder. Check both the hatches and internal reserves. Add charge to transfer a larger batch.\n\n§eIf it stalls§r\nCheck ownership, exposed intakes, planet, field strength and free room. Remove queued containers or special arrays. Let the Eye handle wireless payment and outputs.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_4",
+        "damage": 3
+      },
+      "x": 576,
+      "y": 1200,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_4",
+              "damage": 3
             }
           ],
           "consume": false

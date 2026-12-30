@@ -284,8 +284,12 @@ public final class TileMolecular extends TileGrandMachine implements ICraftingMa
         saveSoon();
     }
 
+    /** Ticks until it tries again after it could not go on. */
+    private int wait;
+
     void step() {
-        if (busy) return;
+        if (busy || wait-- > 0) return;
+        wait = 0;
         level = 0;
         used = 0;
         status = IDLE;
@@ -308,7 +312,7 @@ public final class TileMolecular extends TileGrandMachine implements ICraftingMa
             }
             int rise = Math.min(8, batchTier) - MolecularBridge.MIN_TIER;
             int ticks = 8 >> Math.min(2, rise);
-            double need = (64L << (2 * rise)) * power();
+            double need = 100.0 * pending.size() / ticks * power(); // the same for a craft on every core
             int boost = overclock > 0 && overclock <= 3 && stoked() && paid + 1 < ticks ? overclock : 0;
             if (boost > 0 && eu < need && charge < need / EU_PER_CHARGE + drain(boost)) boost = 0;
             if (!(need > 0) || !pay(need, boost == 0 ? 0 : drain(boost))) {
@@ -325,6 +329,7 @@ public final class TileMolecular extends TileGrandMachine implements ICraftingMa
         } catch (GridAccessException disconnected) {
             status = STOPPED;
         } finally {
+            if (status == STOPPED || status == FULL) wait = 10;
             busy = false;
         }
     }
