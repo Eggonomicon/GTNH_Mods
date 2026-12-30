@@ -34,6 +34,12 @@ public final class MachineProfile {
         return GT || steam != null ? steam : FluidRegistry.getFluid(LOCAL);
     }
 
+    /** Our own, or null while another mod's steam is used. */
+    public static Fluid ownSteam() {
+        Fluid own = GT ? null : FluidRegistry.getFluid(LOCAL);
+        return own == steam() ? own : null;
+    }
+
     static boolean supported(SteamKind kind) {
         return GT || kind == SteamKind.FURNACE || kind == SteamKind.WATER_PUMP;
     }

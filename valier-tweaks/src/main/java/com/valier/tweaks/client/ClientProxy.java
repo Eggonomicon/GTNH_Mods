@@ -14,6 +14,14 @@ public class ClientProxy extends CommonProxy {
     public void preInit(cpw.mods.fml.common.event.FMLPreInitializationEvent event) {
         super.preInit(event);
         com.valier.tweaks.client.art.ArtModel.load(); // 2.22.0: before the textures are stitched
+        StandaloneLook.register();
+    }
+
+    @Override
+    public void postInit(cpw.mods.fml.common.event.FMLPostInitializationEvent event) {
+        super.postInit(event);
+        StandaloneLook.apply();
+        if (cpw.mods.fml.common.Loader.isModLoaded("NotEnoughItems")) StandaloneLook.Nei.hide();
     }
 
     @Override
