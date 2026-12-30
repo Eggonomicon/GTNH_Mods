@@ -59,6 +59,19 @@ final class MachineMesh {
         s -= 0.12 * Math.abs(nx) * (1 - Math.abs(ny));
         float f = (float) s;
         Tessellator.instance.setColorOpaque_F(r * f, g * f, b * f);
+        faces(nx, ny, nz);
+    }
+
+    /** 2.24.3: which way what comes next faces. Only shader packs use it: without it a whole machine is lit as one flat side. */
+    static void faces(double nx, double ny, double nz) {
+        double l = Math.sqrt(nx * nx + ny * ny + nz * nz);
+        if (l > 0) Tessellator.instance.setNormal((float) (nx / l), (float) (ny / l), (float) (nz / l));
+    }
+
+    /** Starts drawing things of light: they all face up, so a shader pack lights them alike. */
+    static void startLight() {
+        Tessellator.instance.startDrawingQuads();
+        Tessellator.instance.setNormal(0, 1, 0);
     }
 
     /** A box, its texture laid in world units, so neighbouring boxes line up. */
@@ -129,6 +142,7 @@ final class MachineMesh {
                 if (a <= 0.001) continue;
                 if (axis == 1) shade(0, e == 0 ? -1 : 1, 0);
                 else shade(0, 0, 1);
+                if (axis != 1) faces(axis == 0 ? e * 2 - 1 : 0, 0, axis == 2 ? e * 2 - 1 : 0);
                 at(axis, cx, cy, cz, p, 0, 0, .5, .3);
                 at(axis, cx, cy, cz, p, a, t0, .5 + a * Math.cos(t0), .3 + a * Math.sin(t0) * .3);
                 at(axis, cx, cy, cz, p, a, t1, .5 + a * Math.cos(t1), .3 + a * Math.sin(t1) * .3);
@@ -151,9 +165,10 @@ final class MachineMesh {
     }
 
     /** A flat ring (a hoop's side) round the z axis, between two distances. */
-    static void ring(double cx, double cy, double z, double in, double out, int n) {
+    static void ring(double cx, double cy, double z, double in, double out, int n, int way) {
         double k = 1 / Math.cos(Math.PI / n), step = 2 * Math.PI / n, wide = 2 * out * Math.tan(Math.PI / n);
         shade(0, 0, 1);
+        faces(0, 0, way);
         for (int i = 0; i < n; i++) {
             double t0 = step * (i - 0.5), t1 = step * (i + 0.5);
             at(2, cx, cy, 0, z, out * k, t0, i * wide, .1);
@@ -171,8 +186,8 @@ final class MachineMesh {
 
     /** An upright picture facing a side ({@code x} below 0: left), from z0 to z1. */
     static void side(double x, double y0, double z0, double y1, double z1) {
-        shade(1, 0, 0);
         boolean left = x < 0;
+        shade(left ? -1 : 1, 0, 0);
         q(x, y0, z0, left ? 0 : 1, 1, x, y0, z1, left ? 1 : 0, 1, x, y1, z1, left ? 1 : 0, 0, x, y1, z0, left ? 0 : 1, 0);
     }
 }

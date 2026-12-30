@@ -178,8 +178,8 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
         for (int k = 1; k <= l; k++) {
             double z = k == 1 ? 1.14 : k == l ? l - .22 : k, h = k == 1 || k == l ? .11 : .09, a = R + .10;
             MachineMesh.tube(2, 0, CY, 0, z - h, z + h, a, a, N, true, false);
-            MachineMesh.ring(0, CY, z - h, R - .02, a, N);
-            MachineMesh.ring(0, CY, z + h, R - .02, a, N);
+            MachineMesh.ring(0, CY, z - h, R - .02, a, N, -1);
+            MachineMesh.ring(0, CY, z + h, R - .02, a, N, 1);
         }
         MachineMesh.tube(2, 0, CY, 0, l - .05, l - .01, .34, .28, N, true, true); // the back's boss
         // Frames of the fire windows and grates
@@ -241,10 +241,12 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
         MachineMesh.colour(0x201828);
         for (int s = -1; s <= 1; s += 2) for (int k = 1; k < l; k++) {
             double m = k == 1 ? 1.62 : k + .5;
+            MachineMesh.faces(s, 0, 0);
             MachineMesh.q(s * 1.125, CY - .28, m - .34, .4, .4, s * 1.125, CY - .28, m + .34, .6, .4, s * 1.125, CY + .28, m + .34, .6, .6,
                 s * 1.125, CY + .28, m - .34, .4, .6);
             MachineMesh.q(s * 1.204, .30, m - .3, .4, .4, s * 1.204, .30, m + .3, .6, .4, s * 1.204, .78, m + .3, .6, .6, s * 1.204, .78, m - .3, .4, .6);
         }
+        MachineMesh.faces(0, 0, -1);
         MachineMesh.q(-.42, .36, .80, .4, .4, .42, .36, .80, .6, .4, .42, 1.6, .80, .6, .6, -.42, 1.6, .80, .4, .6);
         MachineMesh.q(-.34, 4.9, .26, .4, .4, .34, 4.9, .26, .6, .4, .34, 4.9, .94, .6, .6, -.34, 4.9, .94, .4, .6);
     }
@@ -265,7 +267,7 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
         bright();
         if (burns) {
             MachineMesh.bind(magic ? MachineMesh.FIRE_VIOLET : MachineMesh.FIRE);
-            t.startDrawingQuads();
+            MachineMesh.startLight();
             float f = low ? .7F : 1;
             t.setColorOpaque_F(f, f, f);
             int fr = (int) (time / Math.max(1, 3 - level * .6));
@@ -283,7 +285,7 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
         // Levels in the glass: water, steam, magic
         MachineMesh.bind(MachineMesh.GLOW);
         double z = l - .5;
-        t.startDrawingQuads();
+        MachineMesh.startLight();
         liquid(-1, z, b.shownWater, 0x3A78F0);
         liquid(0, z, b.shownSteam, 0xE4E4F2);
         liquid(1, z, b.shownCharge, 0xB050FF);
@@ -308,7 +310,7 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
         rune(MachineMesh.RUNE_B, on, 2, l);
         // Glass
         MachineMesh.bind(MachineMesh.GLASS);
-        t.startDrawingQuads();
+        MachineMesh.startLight();
         t.setColorRGBA_F(1, 1, 1, 1);
         for (int k = -1; k <= 1; k++) glass(k, z);
         t.draw();
@@ -370,7 +372,7 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
     private static void rune(int which, float alpha, int kind, int l) {
         Tessellator t = Tessellator.instance;
         MachineMesh.bind(which);
-        t.startDrawingQuads();
+        MachineMesh.startLight();
         t.setColorRGBA_F(1, 1, 1, alpha);
         if (kind == 0) MachineMesh.q(.33, 1.75, .112, 0, 1, -.33, 1.75, .112, 1, 1, -.33, 2.39, .112, 1, 0, .33, 2.39, .112, 0, 0);
         else for (int s = -1; s <= 1; s += 2) for (int k = 2; k < l; k++) if (k % 2 == kind % 2) {
@@ -404,7 +406,7 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
     }
 
     static void disc(Tessellator t, double a, float alpha) {
-        t.startDrawingQuads();
+        MachineMesh.startLight();
         t.setColorRGBA_F(1, 1, 1, alpha);
         MachineMesh.q(-a, -a, 0, 0, 1, a, -a, 0, 1, 1, a, a, 0, 1, 0, -a, a, 0, 0, 0);
         t.draw();

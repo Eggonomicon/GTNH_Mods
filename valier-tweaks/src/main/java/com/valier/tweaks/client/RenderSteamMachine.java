@@ -473,7 +473,7 @@ public class RenderSteamMachine extends TileEntitySpecialRenderer {
         RenderArcaneBoiler.bright();
         // Things of light: windows, crystals, molten metal, water
         MachineMesh.bind(MachineMesh.GLOW);
-        t.startDrawingQuads();
+        MachineMesh.startLight();
         for (int s = -1; s <= 1; s += 2) {
             // Crystals on the front corners
             RenderArcaneBoiler.glow(0xB050FF, spell);
@@ -577,7 +577,7 @@ public class RenderSteamMachine extends TileEntitySpecialRenderer {
         GL11.glAlphaFunc(GL11.GL_GREATER, 0.02F);
         GL11.glDepthMask(false);
         MachineMesh.bind(MachineMesh.RUNES + k.ordinal());
-        t.startDrawingQuads();
+        MachineMesh.startLight();
         t.setColorRGBA_F(1, 1, 1, on ? (float) (.8 + .2 * pulse) : .5F);
         if (k == SteamKind.FURNACE) MachineMesh.q(.2, 1.82, .01, 0, 1, -.2, 1.82, .01, 1, 1, -.2, 2.22, .01, 1, 0, .2, 2.22, .01, 0, 0);
         else MachineMesh.q(.4, .98, .07, 0, 1, -.4, .98, .07, 1, 1, -.4, 1.78, .07, 1, 0, .4, 1.78, .07, 0, 0);
@@ -589,7 +589,7 @@ public class RenderSteamMachine extends TileEntitySpecialRenderer {
             else for (int d = 1; d < l; d += 2) spin(t, 0, 1.38, d + .5, 0, -turn * 5, .95, on ? 1 : .45F);
         }
         MachineMesh.bind(MachineMesh.GLASS);
-        t.startDrawingQuads();
+        MachineMesh.startLight();
         t.setColorRGBA_F(1, 1, 1, 1);
         if (k == SteamKind.WASHER) for (int d = 1; d < l; d += 2) for (int i = 0; i < 8; i++) {
             double a0 = Math.PI / 4 * (i - .5), a1 = a0 + Math.PI / 4, r = .46, z = d + .5;
@@ -633,7 +633,7 @@ public class RenderSteamMachine extends TileEntitySpecialRenderer {
         Tessellator t = Tessellator.instance;
         MachineMesh.bind(magic ? MachineMesh.FIRE_VIOLET : MachineMesh.FIRE);
         int fr = (int) (time / Math.max(1, 3 - level * .6));
-        t.startDrawingQuads();
+        MachineMesh.startLight();
         t.setColorOpaque_F(1, 1, 1);
         double v0 = (fr & 7) / 8.0, v1 = v0 + 1 / 8.0, u0 = ((fr + 3) & 7) / 8.0, u1 = u0 + 1 / 8.0;
         MachineMesh.q(-.5, .4, .7, 0, v1, .5, .4, .7, 1, v1, .5, 1.7, .7, 1, v0, -.5, 1.7, .7, 0, v0);

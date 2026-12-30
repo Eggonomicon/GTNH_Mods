@@ -1241,6 +1241,7 @@ Personal Space is optional: without it, `/pdim peaceful` simply finds no persona
 
 - **Make it longer**: a button on a finished Arcane Boiler or steam machine. One block a press, up to 7, from the player's inventory; its back moves along and it keeps what it holds.
 - With Angelica, every machine could lose its fire, runes, glass and circles until the game was restarted (`MachineMesh` kept a `Tessellator` that was only for recording a display list). Test client: `-PvalierDevClient=boiler -PvalierAngelica`.
+- With a shader pack, the boiler and steam machines are lit side by side like blocks (their surfaces had no direction, so all of a machine was dark or bright at once).
 - A boiler whose steam tank is full keeps a low fire and slow circles while it is hot; it burns nothing extra.
 - A finished boiler or steam machine no longer shows its plain controller block in front of its model (the chunk was never redrawn).
 - Every multiblock's guide page begins with a picture of the finished machine (`tools/guide_pictures.py`, run after the other guide tools).
