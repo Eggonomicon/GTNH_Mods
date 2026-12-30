@@ -376,7 +376,33 @@ public abstract class TileRecipeMachine extends TileMachine {
             status = FULL;
             return;
         }
+        if (this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.EXOTHERMIC_HEARTH) {
+            if (!MachineProfile.gregTech()) { status=STOPPED; return; }
+            if (EmberWork.step((TileGrandMachine)this)) {
+                finish();
+                next();
+            }
+            return;
+        }
+        if (this instanceof TileGrandMachine && (((TileGrandMachine)this).kind()==GrandKind.IMPLOSION
+            || ((TileGrandMachine)this).kind()==GrandKind.ELECTRIC_IMPLOSION)) {
+            if (!MachineProfile.gregTech()) { status=STOPPED; return; }
+            if (ImplosionWork.step((TileGrandMachine)this)) {
+                finish();
+                next();
+            }
+            return;
+        }
         int lvl = overclock;
+        boolean pond91 = this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.ALGAE_POND;
+        if (pond91) {
+            TileGrandMachine basin=(TileGrandMachine)this;
+            if (!MachineProfile.gregTech() || !PondWork.ready(basin)) {
+                status = why == 0 ? STOPPED : why;
+                return;
+            }
+            lvl=PondWork.boost(basin);
+        }
         boolean magic = lvl > 0 && charge >= Math.max(1, drain(lvl));
         if (!magic) lvl = 0; // 2.24.0: an overclock is paid in magic, never in more EU or steam
         if (!pay(lvl, magic)) {
@@ -397,6 +423,10 @@ public abstract class TileRecipeMachine extends TileMachine {
             FishingWork.paid((TileGrandMachine)this);
         if (this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.DIGESTER && MachineProfile.gregTech())
             DigesterWork.paid((TileGrandMachine)this);
+        if (pond91) {
+            PondWork.paid((TileGrandMachine)this);
+            if (magic) ((TileGrandMachine)this).onMagic = true;
+        }
         if (this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.NUCLEAR_SALT && MachineProfile.gregTech())
             NuclearSaltWork.paid((TileGrandMachine)this);
         double did = MULT[lvl] * (clock < helpUntil ? 1 + help : 1) + carry;

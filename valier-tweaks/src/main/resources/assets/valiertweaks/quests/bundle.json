@@ -2345,6 +2345,46 @@
       "sizeY:3": 24,
       "x:3": 1296,
       "y:3": 1488
+     },
+     "251:10": {
+      "questIDHigh:4": -6978475358789216421,
+      "questIDLow:4": -6225647360474950342,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 1344,
+      "y:3": 1488
+     },
+     "252:10": {
+      "questIDHigh:4": -8410934966592449252,
+      "questIDLow:4": -6131857533688334921,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 1392,
+      "y:3": 1488
+     },
+     "253:10": {
+      "questIDHigh:4": -7153925633075159873,
+      "questIDLow:4": -6779394844506780381,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 1440,
+      "y:3": 1488
+     },
+     "254:10": {
+      "questIDHigh:4": 163876076001976160,
+      "questIDLow:4": -7912615564283478938,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 1488,
+      "y:3": 1488
+     },
+     "255:10": {
+      "questIDHigh:4": -7707209067406404683,
+      "questIDLow:4": -7219060521298154056,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 1536,
+      "y:3": 1488
      }
     }
    }
@@ -33851,7 +33891,433 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 6875415669092668156,
+     "questIDLow:4": -8457518170086124654
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nSmelt large batches of blast furnace recipes. Coil heat and voltage decide which recipes can run. Dry mode needs no Pyrotheum. Use that fluid to reach high throughput sooner and magic to finish a paid batch faster.\n\n§eTry it§r\nUpgrade the Exothermic Hearth in a ZPM assembler. Project the nine-block cube and keep the roof centre vent clear. Hold G for the nine packed service barrels. Fit a ZPM or better core and glass rated for it.\n\n§eCheck the result§r\nStart in Dry at x1. With UV power and Trinium coils check 9,801 K. Try sixteen Neutronium Borosilicate Glass with 64,000 mB hydrofluoric acid. Reserve space for sixteen transparent glass. Check NEI before starting.\n\n§eIf it stalls§r\nConfirm coil grade, glass rating and each packed count first. Pyrotheum helps the heat ramp. Magic accelerates paid work. Amber means active heat and violet means an extra paid step. Check power and output room if the chamber stalls.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 14,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_6"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lAether Ember Hearth",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -6978475358789216421,
+   "questIDLow:4": -6225647360474950342,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 14,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_6"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": -6620809385830362782,
+     "questIDLow:4": -6041867688182322278
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nUse the Ray Vault for a mixed microwave batch. Keep the compact Ray Oven for a single feed. The formed vault can handle several compatible ingredients in one pulse and leaves an open loading well.\n\n§eTry it§r\nUpgrade the Microwave Grinder. Project five wide, four high and five deep. Leave the centre three by three open above the floor. Fit an HV or better core. Stack 64 Clean Stainless Steel Machine Casings in slot 8 and five in slot 9.\n\n§eCheck the result§r\nCheck two plain microwave recipes in NEI. Put eight raw potatoes and four raw beef in separate trays if those recipes exist. Leave room for both outputs. At x1 confirm a 3,200 EU pulse and count both results before refilling.\n\n§eIf it stalls§r\nIf it stalls, check chamber air, casing stacks and output room. Use plain ingredients with a safe recipe. Amber emitters show work. A violet lens and corner seals mark a pulse paid for with magic. Hold G for the optional owner drop test.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 15,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_6"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lAether Ray Vault",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -8410934966592449252,
+   "questIDLow:4": -6131857533688334921,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 15,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_6"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nKeep the compact Void Compressor for a single feed. This press gives a busy material line a separate formed chamber with room for bulk inputs and their byproducts.\n\n§eTry it§r\nUpgrade the Implosion Compressor. Build the three-block cube. Leave the middle empty and the block above the roof centre clear. Install an LV or better core. Keep 20 Solid Steel Machine Casings in slot 9.\n\n§eCheck the result§r\nLook up industrial diamond in the implosion map. For the TNT route feed one compressed coal chunk and eight TNT into the input tray. Start at x1. Collect one industrial diamond and four tiny piles of dark ashes.\n\n§eIf it stalls§r\nIf it stalls check the roof outlet, centre air, casing count and space for ashes. Keep the compact press on its own feed. Amber columns show work. A violet crown means extra speed was paid for with magic.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_7"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lAether Implosion Press",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -7153925633075159873,
+   "questIDLow:4": -6779394844506780381,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_7"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 6875415669092668156,
+     "questIDLow:4": -8457518170086124654
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nTurn dense feed into high-tier products with electric containment. The installed piston material limits parallel work. Start with one lane pair before investing in stronger pistons.\n\n§eTry it§r\nResearch and make the Electric Implosion Compressor. Hold G for its UV assembler upgrade. Project the full bank, fifteen wide and seven high and deep. Install a UEV or higher core. Keep the barrel, robust casings and matching pistons in slots 7 through 9.\n\n§eCheck the result§r\nLook up the high-density thorium route. Start with five of its nuggets and 72 mB molten neutronium for one press. Leave room for the result. Add a second full set for the Neutronium piston pair test.\n\n§eIf it stalls§r\nIf power limits production check the voltage and amperage before upgrading the pistons. Make sure the casing barrel is unlinked and every piston is the same type. Cyan means work. Violet means magic paid for extra throughput.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 1,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_7"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lAether Containment Press",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 163876076001976160,
+   "questIDLow:4": -7912615564283478938,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_7"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": -6026066687932738805,
+     "questIDLow:4": -7106250899783070877
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nTurn a pond into a steady supply of algae. The Bloom Basin runs on water and power alone. Use compost when you need the next richer crop at the same voltage.\n\n§eTry it§r\nUpgrade a GT Algae Farm. Project five wide, three high and five deep. Fill both inner layers with 18 still water sources. Use an MV core. Put 24 algae casings in slot 5, five filter casings in 6, six stainless frames in 7, 64 MV or better glass in 8 and an MV energy hatch in 9.\n\n§eCheck the result§r\nStart with slots 1 to 4 empty. Supply 92 EU per tick for 640 ticks. Look for ten biomass and at least seven green algae. Put two GT compost in slot 1 for a richer 560 tick crop with brown algae. No circuit is needed to run.\n\n§eIf it stalls§r\nCheck for flowing water, a mismatched hatch and full outputs. The green filters show growth. Violet rings mark paid acceleration. Extra speed keeps the same output rolls. Hold G for higher compost costs.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 2,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_7"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lBloom Basin",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -7707209067406404683,
+   "questIDLow:4": -7219060521298154056,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_7"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
   }
  ],
- "version": "814f53a66a2513f0"
+ "version": "53a3c8143b4761e8"
 }

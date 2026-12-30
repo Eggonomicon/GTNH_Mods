@@ -102,7 +102,12 @@ public enum GrandKind implements MachineKind {
     ACTIVE_TRANSFORMER("aether_switchyard", "Aether Switchyard", 0xA6E2FF, 0, false, 1, 1, 0, "Both", "Left", "Right"),
     UNIVERSAL_ENGINE("trifold_engine", "Trifold Engine", 0xFFB653, 1, true, 0, 1, 0),
     ROCKETDYNE("comet_drive", "Comet Drive", 0x76E2F7, 1, true, 0, 1, 0),
-    NEUTRAL_ENGINE("aether_caustic_engine", "Aether Caustic Engine", 0x8BE588, 1, true, 0, 1, 0, "50 mB", "200 mB", "800 mB", "3200 mB");
+    NEUTRAL_ENGINE("aether_caustic_engine", "Aether Caustic Engine", 0x8BE588, 1, true, 0, 1, 0, "50 mB", "200 mB", "800 mB", "3200 mB"),
+    EXOTHERMIC_HEARTH("aether_ember_hearth", "Aether Ember Hearth", 0xFF8A42, 0, true, 1, .5, .9, "Dry", "Pyrotheum"),
+    MICROWAVE_GRINDER("aether_ray_vault", "Aether Ray Vault", 0xFFB346, 0, false, 1, .4, .8),
+    IMPLOSION("aether_implosion_press", "Aether Implosion Press", 0xC483FA, 2, false, 1, .5, .9),
+    ELECTRIC_IMPLOSION("aether_containment_press", "Aether Containment Press", 0x57DEEF, 2, true, 1, .5, .9),
+    ALGAE_POND("bloom_basin", "Bloom Basin", 0x71DE94, 0, false, 1, .4, .8);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -275,6 +280,16 @@ public enum GrandKind implements MachineKind {
                 return "Clear all twelve side intakes and the rear exhaust before ignition.";
             case NEUTRAL_ENGINE:
                 return "Feed acid, clear residue and match the dynamo grade. Watch the dose.";
+            case EXOTHERMIC_HEARTH:
+                return "Use matching coils, heat-rated glass and an open top flue. Dry works without Pyrotheum.";
+            case MICROWAVE_GRINDER:
+                return "Leave the centre clear. Use slots 1 to 7 for safe loads, 8 and 9 for the casings.";
+            case IMPLOSION:
+                return "Keep the centre hollow and the flue clear. Retain the steel casing stack in slot 9.";
+            case ELECTRIC_IMPLOSION:
+                return "Use a UEV or higher core and 24 matching containment blocks. Check the barrel and service stack.";
+            case ALGAE_POND:
+                return "Fill both inner layers with source water. Keep fittings in slots 5 to 9.";
             case OXIDE:
                 return "Fit an electrolyte and maintenance hatch. Feed oxygen and fuel gas for EU, then steam.";
             case THERMAL_WELL:

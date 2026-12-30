@@ -92,6 +92,8 @@ abstract class GrandWork extends SoloWork {
                 return MachineProfile.gregTech() && ChemicalWork.available() ? new ChemicalWork() : null;
             case BACKFILL:
                 return MachineProfile.gregTech() && BackfillWork.available() ? new BackfillWork() : null;
+            case ALGAE_POND:
+                return MachineProfile.gregTech() && PondWork.available() ? new PondWork() : null;
             case NUCLEAR_SALT:
                 return MachineProfile.gregTech() && NuclearSaltWork.available() ? new NuclearSaltWork() : null;
             case LFTR:
@@ -120,8 +122,16 @@ abstract class GrandWork extends SoloWork {
                 return MachineProfile.gregTech() && LapotronicWork.available() ? new LapotronicWork() : null;
             case ACTIVE_TRANSFORMER:
                 return MachineProfile.gregTech() && ActiveWork.available() ? new ActiveWork() : null;
+            case MICROWAVE_GRINDER:
+                return MachineProfile.gregTech() && RayVaultWork.available() ? new RayVaultWork() : null;
             case NEUTRAL_ENGINE:
                 return MachineProfile.gregTech() && NeutralWork.available() ? new NeutralWork() : null;
+            case EXOTHERMIC_HEARTH:
+                return MachineProfile.gregTech() && EmberWork.available() ? new EmberWork() : null;
+            case ELECTRIC_IMPLOSION:
+                return MachineProfile.gregTech() && ElectricImplosionWork.available() ? new ElectricImplosionWork() : null;
+            case IMPLOSION:
+                return MachineProfile.gregTech() && ImplosionWork.available() ? new ImplosionWork() : null;
             case OXIDE:
                 return MachineProfile.gregTech() && MachineProfile.loaded() && OxideWork.available() ? new OxideWork() : null;
             case THERMAL_WELL:

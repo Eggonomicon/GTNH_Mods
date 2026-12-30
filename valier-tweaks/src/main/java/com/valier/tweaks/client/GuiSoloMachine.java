@@ -95,9 +95,9 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         { "Fluid barrels, and Wireless fluid pipe", "faces on Push with this tag." }, { "Item barrels with ember, shards or wisp", "essence, or essentia barrels." } };
 
     public GuiSoloMachine(SoloMenu c) {
-        super(c, c.kind.title(), tags(c.kind), tips(c.kind), c.kind instanceof GrandKind ? ((GrandKind) c.kind).shape : LongShape.SHAPE, (c.kind == GrandKind.COMPONENT || c.kind == GrandKind.HTGR || com.valier.tweaks.machine.PowerRules.xl(c.kind) > 0) ? TileGrandMachine.COMPONENT_SLOTS : TileSoloMachine.SLOTS,
+        super(c, c.kind.title(), tags(c.kind), tips(c.kind), c.kind instanceof GrandKind ? ((GrandKind) c.kind).shape : LongShape.SHAPE, (c.kind == GrandKind.COMPONENT || c.kind == GrandKind.EXOTHERMIC_HEARTH || c.kind == GrandKind.HTGR || com.valier.tweaks.machine.PowerRules.xl(c.kind) > 0) ? TileGrandMachine.COMPONENT_SLOTS : TileSoloMachine.SLOTS,
             c.kind.modes(), c.kind.colour());
-        if (large()) tanks((c.kind == GrandKind.COMPONENT || c.kind == GrandKind.HTGR || com.valier.tweaks.machine.PowerRules.xl(c.kind) > 0) ? TileGrandMachine.COMPONENT_TANKS : TileGrandMachine.TANKS_IN, TileGrandMachine.TANKS_OUT);
+        if (large()) tanks((c.kind == GrandKind.COMPONENT || c.kind == GrandKind.EXOTHERMIC_HEARTH || c.kind == GrandKind.HTGR || com.valier.tweaks.machine.PowerRules.xl(c.kind) > 0) ? TileGrandMachine.COMPONENT_TANKS : TileGrandMachine.TANKS_IN, TileGrandMachine.TANKS_OUT);
         if (routing() || targetAddress()) tanks(0, 0);
     }
 
@@ -293,6 +293,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         if (((SoloMenu)c).kind == GrandKind.LAPOTRONIC) return c.s.getString("Note");
         if (((SoloMenu)c).kind == GrandKind.ACTIVE_TRANSFORMER) return c.s.getString("Note");
         if (((SoloMenu)c).kind == GrandKind.NEUTRAL_ENGINE) return c.s.getString("Note");
+        if (((SoloMenu)c).kind == GrandKind.EXOTHERMIC_HEARTH) return c.s.getString("Note");
         if (targetAddress()) return c.s.getString("Note");
         if (routing()) return c.s.getString("Note");
         if (energyWork()) {
@@ -315,6 +316,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         if (((SoloMenu)c).kind == GrandKind.LAPOTRONIC) return "Charge raises accepted amps only.";
         if (c.s.getBoolean("ArcaneProcess")) return "Magic boosts work up to x4. Empty returns to x1.";
         if (energyWork()) return "Charge raises the work rate. Empty returns to x1.";
+        if (((SoloMenu)c).kind == GrandKind.EXOTHERMIC_HEARTH) return "Faster smelting, same heat and Pyrotheum per tick.";
         return kiln() ? "Boosts firing speed. Recipe fuel is still required." : super.magicBenefit();
     }
 

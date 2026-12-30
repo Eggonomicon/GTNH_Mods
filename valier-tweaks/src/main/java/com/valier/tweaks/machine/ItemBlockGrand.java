@@ -234,6 +234,19 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "Liquid hydrogen improves rich feeds. Magic pays for the extra packets.");
             return;
         }
+        if (k == GrandKind.MICROWAVE_GRINDER) {
+            tip.add(g + "HV+. Keep 64 and 5 clean stainless casings in slots 8 and 9.");
+            tip.add(l + "Slots 1 to 7 take mixed safe microwave loads. Clear the whole output first.");
+            tip.add(l + "One prepaid pulse. Keep all 27 inner cells clear. No creature damage.");
+            tip.add(l + "Optional owner Q-drop singles only. See the guide for security checks.");
+            return;
+        }
+        if (k == GrandKind.ALGAE_POND) {
+            tip.add(g + "MV+. Match the energy hatch and core. Glass must reach this tier.");
+            tip.add(l + "5 to 9: 24 algae casings, 5 filters, 6 stainless frames, 64 glass, hatch.");
+            tip.add(l + "Fill both open layers with 18 still water sources. Optional compost in 1 to 4.");
+            return;
+        }
         if (k == GrandKind.XL_PLASMA) {
             tip.add(g + "ZPM+. Fit twelve matched GT rotors. Leave room for cooled fluid.");
             tip.add(l + "Three barrels. 352 reinforced plasma turbine casings, 72 tungstensteel pipe casings and 100 Naquadah coils.");

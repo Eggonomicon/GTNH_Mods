@@ -30,6 +30,11 @@ For the fuel-fired pair see [Fire and first steel](kilns.md). The electric machi
 - **[Trifold Engine](trifold_engine.md)** burns fuel with a measured dose of promoter.
 - **[Comet Drive](comet_drive.md)** converts rocket fuel into electric power.
 - **[Aether Caustic Engine](aether_caustic_engine.md)** uses metered acid to power a line.
+- **[Aether Ember Hearth](aether_ember_hearth.md)** smelts blast recipes with retained heat hardware and optional Pyrotheum.
+- **[Aether Ray Vault](aether_ray_vault.md)** heats mixed microwave batches in a single pulse.
+- **[Aether Implosion Press](aether_implosion_press.md)** compresses paired inputs in a formed impact chamber.
+- **[Aether Containment Press](aether_containment_press.md)** presses high-density products with a matched containment bank.
+- **[Bloom Basin](bloom_basin.md)** grows algae in a powered pool with optional compost.
 - **[High heat machines](high_heat.md)** need an MV, HV or EV core before work can start.
 - **[Tempest and Starfire](power.md)** need a turbine rotor and at least an HV core. EU leaves the controller front.
 - **[Oil and wood gas](oil.md)** uses the pyrolyser and cracker. Rainspire returns distilled water.

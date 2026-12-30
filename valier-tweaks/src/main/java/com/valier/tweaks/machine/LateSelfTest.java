@@ -50,7 +50,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic }) {
+        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond }) {
             l.nanos = l.steps = 0;
             try {
                 q.go();
@@ -1583,6 +1583,230 @@ final class LateSelfTest {
             if (Math.abs(per / (level == 0 ? 30.8 : 123.2) - 1) > .001 || acid < 380_000 || acid > 400_000 || (magic > 0) != (level > 0)) s += "x" + (level + 1) + " " + per + " EU a mB, " + acid + " mB, status " + g.status + " " + GrandWork.of(GrandKind.NEUTRAL_ENGINE).note(g) + "; ";
         }
         check(s.isEmpty(), "Aether Caustic Engine: twice GregTech's rate with a tenth more EU from the same acid, four times the EU on magic for no more acid (" + s + ")");
+    }
+
+    /** One tick with full power and, on magic, a full charge: what it took is added up. */
+    private void pulse(int level) {
+        double cap = m.eu = m.euCap(), had = m.charge = level > 0 ? Math.min(1000, m.chargeCap()) : 0;
+        m.overclock = level;
+        time();
+        eu += cap - m.eu;
+        magic += had - m.charge;
+        ticks++;
+    }
+
+    /** Runs dry: every thing it made is taken out and counted, items and mB alike. */
+    private long drain(int level, int most) {
+        eu = magic = ticks = 0;
+        long got = 0;
+        int quiet = 0;
+        do {
+            pulse(level);
+            for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + m.outs(); i++) if (m.slots[i] != null) {
+                got += m.slots[i].stackSize;
+                m.slots[i] = null;
+                m.changed = true;
+            }
+            for (int i = 0; i < m.fluidOut.length; i++) if (m.fluidOut[i] != null) {
+                got += m.fluidOut[i].amount;
+                m.fluidOut[i] = null;
+                m.changed = true;
+            }
+            quiet = m.job == null && !m.holding ? quiet + 1 : 0;
+        } while (quiet < 3 && ticks < most);
+        ticks -= quiet;
+        return got;
+    }
+
+    /**
+     * Many recipes of a map, each in a batch, beside GregTech's own machine: its time and EU by GregTech's calculator, on the
+     * same core and amps. Ours must be twice as fast on less EU, and four times that on magic for a quarter of the EU.
+     */
+    private void beside(String name, gregtech.api.recipe.RecipeMap<?> map, int batch, int slots, int skipSpecial, java.util.function.BiFunction<gregtech.api.util.GTRecipe, Integer, double[]> theirs) {
+        int n = 0, seen = 0;
+        double slow = 99, dear = 0, slowMagic = 99, dearMagic = 0, fast = 0;
+        String s = "", worst = "";
+        nanos = steps = 0;
+        TileGrandMachine g = (TileGrandMachine) m;
+        java.util.List<gregtech.api.util.GTRecipe> all = new java.util.ArrayList<>(map.getAllRecipes());
+        int every = Math.max(1, all.size() / 60);
+        for (int k = 0; k < all.size(); k += every) {
+            gregtech.api.util.GTRecipe r = all.get(k);
+            if (!r.mEnabled || r.mFakeRecipe || r.mHidden || r.mEUt < 1 || r.mEUt > g.volts() || r.mSpecialValue > skipSpecial || r.mSpecialItems != null || r.mFluidInputs.length > g.fluidIn.length) continue;
+            int want = batch;
+            for (ItemStack i : r.mInputs) if (i != null && i.stackSize > 0) want = Math.min(want, i.getMaxStackSize() / i.stackSize);
+            for (net.minecraftforge.fluids.FluidStack f : r.mFluidInputs) if (f != null) want = Math.min(want, 1_000_000 / f.amount);
+            if (want < 1 || r.mInputs.length == 0) continue;
+            long[] made = new long[2];
+            double[] time = new double[2], cost = new double[2];
+            boolean ran = true;
+            for (int magicOn = 0; magicOn < 2 && ran; magicOn++) {
+                for (int i = 0; i < slots; i++) g.slots[i] = null;
+                java.util.Arrays.fill(g.fluidIn, null);
+                g.circuit = 0;
+                int at = 0;
+                for (ItemStack i : r.mInputs) if (i != null) {
+                    if (i.stackSize == 0) {
+                        g.circuit = i.getItemDamage();
+                        continue;
+                    }
+                    if (at == slots) { ran = false; break; }
+                    g.slots[at] = i.copy();
+                    if (!g.valid(at, g.slots[at])) ran = false;
+                    g.slots[at++].stackSize = i.stackSize * want;
+                }
+                for (int i = 0; i < r.mFluidInputs.length; i++) if (r.mFluidInputs[i] != null) {
+                    g.fluidIn[i] = r.mFluidInputs[i].copy();
+                    g.fluidIn[i].amount *= want;
+                }
+                if (!ran) break;
+                g.changed = true;
+                g.job = null;
+                made[magicOn] = drain(magicOn * 3, 40_000);
+                time[magicOn] = ticks;
+                cost[magicOn] = eu;
+                for (int i = 0; i < slots; i++) if (g.slots[i] != null) ran = false;
+            }
+            seen++;
+            if (!ran || made[0] == 0) {
+                if (s.length() < 400) s += "left " + java.util.Arrays.toString(r.mInputs) + " status " + g.status + "/" + g.why + "; ";
+                continue;
+            }
+            n++;
+            double[] gt = theirs.apply(r, want);
+            double q = gt[0] / time[0], e = cost[0] / gt[1], qm = gt[0] / time[1], em = cost[1] / gt[1];
+            if (q < slow) worst = want + " x " + java.util.Arrays.toString(r.mInputs) + " " + r.mDuration + " t at " + r.mEUt + " EU/t: " + time[0] + " t and " + cost[0] + " EU, GregTech's " + gt[0] + " and " + gt[1];
+            slow = Math.min(slow, q);
+            fast = Math.max(fast, q);
+            dear = Math.max(dear, e);
+            slowMagic = Math.min(slowMagic, qm);
+            dearMagic = Math.max(dearMagic, em);
+            if (made[0] != made[1] && s.length() < 400) s += made[0] + " without and " + made[1] + " with magic from " + java.util.Arrays.toString(r.mInputs) + "; ";
+        }
+        SelfTest.log(String.format("RIVAL %s: %d of %d recipes, %.2f to %.1f times as fast as GregTech's, at most %.0f%% of its EU; x4 at least %.2f times and at most %.0f%%; %.2f us a tick; slowest %s", name, n, seen, slow, fast, 100 * dear, slowMagic, 100 * dearMagic, nanos / 1000.0 / Math.max(1, steps), worst));
+        check(n >= 5 && slow >= 1.99 && dear < 1 && dearMagic <= dear && s.isEmpty(), name + ": twice GregTech's speed for less EU, nothing extra taken or made on magic (" + n + " of " + seen + ", " + slow + ", " + dear + ", " + dearMagic + "; " + worst + "; " + s + ")");
+    }
+
+    private void ember() {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.EXOTHERMIC_HEARTH);
+        for (int d = 1; d < 8; d++) for (int a = -3; a < 4; a++) for (int h = 0; h < 7; h++) if (d == 4 && a == 0) air(g, d, a, 8);
+        fresh(8);
+        for (int i = 0; i < 9; i++) {
+            int at = ComponentSlots.FIRST + i;
+            ItemStack p = packed(EmberWork.stock(i), EmberWork.NEED[i], com.valier.tweaks.storage.BarrelTier.HV);
+            check(g.valid(at, p), "Aether Ember Hearth takes its bank " + (i + 1));
+            g.slots[at] = p;
+        }
+        int heat = 9801;
+        beside("Aether Ember Hearth, cold", gregtech.api.recipe.RecipeMaps.blastFurnaceRecipes, 16, 9, heat, (r, n) -> {
+            gregtech.api.util.OverclockCalculator oc = new gregtech.api.util.OverclockCalculator().setRecipeEUt(r.mEUt).setDuration(r.mDuration).setEUt(g.volts()).setAmperage(g.amps()).setParallel(n)
+                .setRecipeHeat(r.mSpecialValue).setMachineHeat(EmberWork.capacity(g)).setHeatOC(true).setHeatDiscount(true).calculate();
+            return new double[] { oc.getDuration(), (double) oc.getConsumption() * oc.getDuration() };
+        });
+        // Hot: twice the lanes after half an hour of work, or five minutes on Pyrotheum.
+        g.own.setInteger("EmberWarm87", 36_000);
+        g.own.setLong("EmberAt87", t.world.getTotalWorldTime());
+        check(EmberWork.parallel(g) == 2 * Math.min(1_000_000, bartworks.common.configs.Configuration.Multiblocks.megaMachinesMax), "Aether Ember Hearth: hot, twice as many at once (" + EmberWork.parallel(g) + ")");
+    }
+
+    private void press() {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.IMPLOSION);
+        air(g, 1, 0, 0);
+        air(g, 1, 0, 2);
+        fresh(5);
+        g.slots[8] = ImplosionWork.steel();
+        g.slots[8].stackSize = 20;
+        beside("Aether Implosion Press", gregtech.api.recipe.RecipeMaps.implosionRecipes, 6, 8, Integer.MAX_VALUE, (r, n) -> {
+            gregtech.api.util.OverclockCalculator oc = new gregtech.api.util.OverclockCalculator().setRecipeEUt(r.mEUt).setDuration(r.mDuration).setEUt(g.volts()).setAmperage(1).calculate();
+            return new double[] { (double) oc.getDuration() * n, (double) oc.getConsumption() * oc.getDuration() * n };
+        });
+    }
+
+    private void containment() {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.ELECTRIC_IMPLOSION);
+        fresh(12);
+        g.slots[6] = packed(ElectricImplosionWork.reinforced(), 230, com.valier.tweaks.storage.BarrelTier.HV);
+        g.slots[7] = ElectricImplosionWork.robust();
+        g.slots[7].stackSize = 36;
+        g.slots[8] = ElectricImplosionWork.neutronium();
+        g.slots[8].stackSize = 24;
+        for (int i = 6; i < 9; i++) check(g.valid(i, g.slots[i]), "Aether Containment Press takes its stock " + (i + 1));
+        beside("Aether Containment Press", bartworks.API.recipe.BartWorksRecipeMaps.electricImplosionCompressorRecipes, 8, 6, Integer.MAX_VALUE, (r, n) -> {
+            gregtech.api.util.OverclockCalculator oc = new gregtech.api.util.OverclockCalculator().setRecipeEUt(r.mEUt).setDuration(r.mDuration).setEUt(g.volts()).setAmperage(1).calculate();
+            return new double[] { (double) oc.getDuration() * n, (double) oc.getConsumption() * oc.getDuration() * n };
+        });
+    }
+
+    private void rays() {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.MICROWAVE_GRINDER);
+        for (int d = 1; d < 4; d++) for (int a = -1; a < 2; a++) for (int h = 0; h < 3; h++) air(g, d, a, h);
+        String s = "";
+        for (int level = 0; level < 4; level += 3) {
+            fresh(3);
+            g.slots[7] = RayVaultWork.casing();
+            g.slots[7].stackSize = 64;
+            g.slots[8] = RayVaultWork.casing();
+            g.slots[8].stackSize = 5;
+            nanos = steps = 0;
+            eu = magic = 0;
+            long made = 0;
+            for (int i = 0; i < 400; i++) {
+                for (int k = 0; k < 7; k++) if (g.slots[k] == null) {
+                    g.slots[k] = new ItemStack(k % 2 == 0 ? net.minecraft.init.Items.potato : net.minecraft.init.Items.beef, 64);
+                    g.changed = true;
+                }
+                pulse(level);
+                for (int k = TileRecipeMachine.IN; k < TileRecipeMachine.IN + g.outs(); k++) if (g.slots[k] != null) {
+                    if (g.slots[k].getItem() == net.minecraft.init.Items.baked_potato || g.slots[k].getItem() == net.minecraft.init.Items.cooked_beef) made += g.slots[k].stackSize;
+                    g.slots[k] = null;
+                }
+            }
+            // GregTech's takes what lies in it, a minute and a half at most for one load: by the recipe 32 ticks at 4 EU each.
+            SelfTest.log(String.format("RIVAL Aether Ray Vault x%d: %.1f items a tick, %.2f EU each (128 in the oven), %.1f magic a tick, %.2f us a tick", level + 1, made / 400.0, eu / made, magic / 400, nanos / 1000.0 / steps));
+            if (made < (level == 0 ? 448 * 48 : 448 * 190) || eu / made > 8 || (magic > 0) != (level > 0)) s += "x" + (level + 1) + " " + made + " made for " + eu + ", status " + g.status + " " + GrandWork.of(GrandKind.MICROWAVE_GRINDER).note(g) + "; ";
+        }
+        check(s.isEmpty(), "Aether Ray Vault: seven full trays every eight ticks, every two on magic (" + s + ")");
+    }
+
+    private void pond() {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.ALGAE_POND);
+        for (int d = 1; d < 4; d++) for (int a = -1; a < 2; a++) for (int h = 1; h < 3; h++) {
+            int[] o = Shape.offset(g.facing, a, h, d);
+            t.world.setBlock(g.xCoord + o[0], g.yCoord + o[1], g.zCoord + o[2], Blocks.water, 0, 2);
+        }
+        String s = "";
+        long[] took = new long[4], got = new long[4];
+        for (int run = 0; run < 4; run++) {
+            fresh(2);
+            int[] stock = { 24, 5, 6, 64, 1 };
+            for (int i = 0; i < 5; i++) {
+                ItemStack p = i == 3 ? bartworks.API.BorosilicateGlass.getGlassBlock() == null ? null : new ItemStack(bartworks.API.BorosilicateGlass.getGlassBlock(), 1, 0) : PondWork.stock(i == 4 ? 8 : 4 + i);
+                p.stackSize = stock[i];
+                if (!g.valid(4 + i, p)) s += "refuses " + p + "; ";
+                g.slots[4 + i] = p;
+            }
+            if (run % 2 == 1) {
+                g.slots[0] = PondWork.compost();
+                g.slots[0].stackSize = 2;
+            }
+            nanos = steps = 0;
+            eu = magic = ticks = 0;
+            // Only the first crop: the next one starts at once.
+            do {
+                pulse(run < 2 ? 0 : 3);
+                for (int k = TileRecipeMachine.IN; k < TileRecipeMachine.IN + g.outs(); k++) if (g.slots[k] != null) got[run] += g.slots[k].stackSize;
+            } while (got[run] == 0 && ticks < 3000);
+            took[run] = (long) ticks;
+            SelfTest.log(String.format("RIVAL Bloom Basin x%d, %s: %d ticks (GregTech's %d), %.0f EU, %.0f magic, %d made, %.2f us a tick", run < 2 ? 1 : 4, run % 2 == 0 ? "no compost" : "2 compost", took[run], run % 2 == 0 ? 1600 : 1400, eu, magic, got[run], nanos / 1000.0 / steps));
+            if (got[run] == 0 || g.slots[0] != null) s += "run " + run + " status " + g.status + "/" + g.why + " " + GrandWork.of(GrandKind.ALGAE_POND).note(g) + "; ";
+        }
+        if (Math.abs(took[0] - 640) > 3 || Math.abs(took[1] - 560) > 3 || Math.abs(took[2] - 160) > 3 || Math.abs(took[3] - 140) > 3) s += java.util.Arrays.toString(took);
+        check(s.isEmpty(), "Bloom Basin: 2.5 times GregTech's farm, ten times on magic (" + s + ")");
     }
 
     /** What works in pulses pays for a whole pulse of magic or for none. */

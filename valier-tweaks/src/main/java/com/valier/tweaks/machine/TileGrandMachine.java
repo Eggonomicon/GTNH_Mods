@@ -55,7 +55,7 @@ public class TileGrandMachine extends TileSoloMachine {
             if (k != null) kind = k;
         }
         // Older tile data has no extension marker. Grow in place once its actual block is known.
-        if ((kind == GrandKind.COMPONENT || kind == GrandKind.HTGR || PowerRules.xl(kind) > 0) && slots.length == ComponentSlots.FIRST) ComponentSlots.prepare(this);
+        if ((kind == GrandKind.COMPONENT || kind == GrandKind.EXOTHERMIC_HEARTH || kind == GrandKind.HTGR || PowerRules.xl(kind) > 0) && slots.length == ComponentSlots.FIRST) ComponentSlots.prepare(this);
         return kind == null ? GrandKind.SIFTER : kind;
     }
 
@@ -77,6 +77,8 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.NUCLEAR_SALT) return false;
         if (kind() == GrandKind.UNIVERSAL_ENGINE) return false;
         if (kind() == GrandKind.ROCKETDYNE) return false;
+        if (kind() == GrandKind.MICROWAVE_GRINDER) return false;
+        if (kind() == GrandKind.ALGAE_POND) return false;
         if (kind() == GrandKind.LFTR) return false;
         if (kind() == GrandKind.SPARGE) return false;
         if (PowerRules.xl(kind()) > 0) return false;
@@ -87,6 +89,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.LAPOTRONIC) return false;
         if (kind() == GrandKind.ACTIVE_TRANSFORMER) return false;
         if (kind() == GrandKind.NEUTRAL_ENGINE) return false;
+        if (kind() == GrandKind.IMPLOSION || kind() == GrandKind.ELECTRIC_IMPLOSION) return false;
         if (kind() == GrandKind.OXIDE) return false;
         return kind() == GrandKind.GREENHOUSE && mode == MixedGarden.MODE ? false : super.pulls();
     }
@@ -102,6 +105,8 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     int pour(net.minecraftforge.fluids.FluidStack f, boolean real) {
+        if (kind() == GrandKind.ELECTRIC_IMPLOSION && (!MachineProfile.gregTech()
+            || f == null || f.tag != null || f.amount <= 0 || !pours(f.getFluid()))) return 0;
         if (kind() == GrandKind.SOLAR_TOWER && (f == null || f.tag != null || f.amount <= 0 || !pours(f.getFluid()))) return 0;
         if (kind() == GrandKind.NUCLEAR_SALT && (!MachineProfile.gregTech() || !NuclearSaltWork.intake(this, f))) return 0;
         if (PowerRules.xl(kind()) > 0 && (!MachineProfile.gregTech() || f == null || f.tag != null
@@ -110,6 +115,8 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.ROCKETDYNE && (!MachineProfile.gregTech() || !RocketWork.intake(this, f))) return 0;
         if (kind() == GrandKind.LFTR && (!MachineProfile.gregTech() || !LFTRWork.intake(this, f))) return 0;
         if (kind() == GrandKind.SPARGE && f != null && f.tag != null) return 0;
+        if (kind() == GrandKind.EXOTHERMIC_HEARTH && (!MachineProfile.gregTech() || f == null
+            || f.tag != null || f.amount <= 0 || !pours(f.getFluid()))) return 0;
         if (kind() == GrandKind.HTGR && (!MachineProfile.gregTech() || mode != 0 || f == null || f.tag != null || !pours(f.getFluid()))) return 0;
         if (kind() == GrandKind.THORIUM && (mode != 0 || f == null || f.tag != null)) return 0;
         if (kind() == GrandKind.FUEL_PROCESSING && (!MachineProfile.gregTech() || !FuelProcessingWork.intake(this, f))) return 0;
@@ -122,7 +129,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     int partSlot(int part) {
-        if (kind() == GrandKind.COMPONENT || kind() == GrandKind.HTGR || PowerRules.xl(kind()) > 0) return ComponentSlots.index(part);
+        if (kind() == GrandKind.COMPONENT || kind() == GrandKind.EXOTHERMIC_HEARTH || kind() == GrandKind.HTGR || PowerRules.xl(kind()) > 0) return ComponentSlots.index(part);
         return kind() == GrandKind.ASSEMBLY ? AssemblyWork.slotOf(part) : part;
     }
 
@@ -130,6 +137,7 @@ public class TileGrandMachine extends TileSoloMachine {
     int wants(net.minecraft.item.ItemStack s) {
         if (!MachineProfile.gregTech()) return 0;
         GrandKind k = kind();
+        if (k == GrandKind.IMPLOSION || k == GrandKind.ELECTRIC_IMPLOSION) return ImplosionWork.wants(this,s);
         if (k == GrandKind.COMPONENT) return ComponentWork.wants(this, s);
         if (k.focus58(mode)) return FocusWork.wants(this, s);
         if (k == GrandKind.GREENHOUSE && mode == MixedGarden.MODE) return MixedGarden.wants(this, s);
@@ -155,6 +163,9 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.MANUAL && slot >= 0 && slot < IN)
             return MachineProfile.gregTech() && MachineProfile.canRun(this)
                 && ManualWork.slot(this, slot, s) && passes(s);
+        if (kind() == GrandKind.EXOTHERMIC_HEARTH && (slot >= 0 && slot < IN || ComponentSlots.extra(slot)))
+            return MachineProfile.gregTech() && MachineProfile.canRun(this) && slot < slots.length
+                && s != null && (ComponentSlots.extra(slot) || passes(s)) && EmberWork.slot(slot,s);
         if (kind() == GrandKind.HTGR && (slot >= 0 && slot < IN || ComponentSlots.extra(slot)))
             return MachineProfile.gregTech() && MachineProfile.canRun(this) && slot < slots.length && s != null
                 && (slot != ComponentSlots.SIZE - 1 || job == null) && passes(s) && GasCooledWork.slot(slot, s);
@@ -175,6 +186,10 @@ public class TileGrandMachine extends TileSoloMachine {
             return MachineProfile.gregTech() && MachineProfile.canRun(this) && s != null && passes(s) && UniversalWork.slot(slot, s);
         if (slot >= 0 && slot < IN && kind() == GrandKind.ROCKETDYNE)
             return MachineProfile.gregTech() && MachineProfile.canRun(this) && s != null && passes(s) && RocketWork.slot(slot, s);
+        if (slot >= 0 && slot < IN && kind() == GrandKind.MICROWAVE_GRINDER)
+            return MachineProfile.gregTech() && MachineProfile.canRun(this) && s != null && (slot >= 7 || passes(s)) && RayVaultWork.slot(slot, s);
+        if (slot >= 0 && slot < IN && kind() == GrandKind.ALGAE_POND)
+            return MachineProfile.gregTech() && MachineProfile.canRun(this) && s != null && (slot >= 4 || passes(s)) && PondWork.slot(slot, s);
         if (slot >= 0 && slot < IN && kind() == GrandKind.LFTR)
             return MachineProfile.gregTech() && MachineProfile.canRun(this) && s != null && passes(s) && LFTRWork.slot(slot, s);
         if (slot >= 0 && slot < IN && kind() == GrandKind.SPARGE)
@@ -192,6 +207,9 @@ public class TileGrandMachine extends TileSoloMachine {
             return MachineProfile.gregTech() && MachineProfile.canRun(this) && s != null && passes(s) && ActiveWork.slot(slot, s);
         if (slot >= 0 && slot < IN && kind() == GrandKind.NEUTRAL_ENGINE)
             return MachineProfile.gregTech() && MachineProfile.canRun(this) && s != null && passes(s) && NeutralWork.slot(slot, s);
+        if (slot >= 0 && slot < IN && (kind() == GrandKind.IMPLOSION || kind() == GrandKind.ELECTRIC_IMPLOSION))
+            return MachineProfile.gregTech() && MachineProfile.canRun(this) && s!=null && passes(s)
+                && ImplosionWork.slot(kind(),slot,s);
         if (slot >= 0 && slot < IN && kind() == GrandKind.OXIDE)
             return MachineProfile.gregTech() && MachineProfile.canRun(this) && s != null && passes(s) && OxideWork.slot(slot, s);
         if (slot >= 0 && slot < IN && PowerRules.engine(kind())) return EngineWork.slot(kind(), slot, s);
@@ -253,9 +271,12 @@ public class TileGrandMachine extends TileSoloMachine {
             return MachineProfile.gregTech() ? 2 * NuclearSaltWork.grade(this) : 0;
         if (kind()==GrandKind.UNIVERSAL_ENGINE) return 1;
         if (kind()==GrandKind.ROCKETDYNE) return 1;
+        if (kind()==GrandKind.MICROWAVE_GRINDER) return 1;
+        if (kind()==GrandKind.ALGAE_POND) return 1;
         if (kind()==GrandKind.LFTR) return 1;
         if (kind()==GrandKind.SPARGE) return 1;
         if (PowerRules.xl(kind()) > 0) return 1;
+        if (kind()==GrandKind.EXOTHERMIC_HEARTH) return MachineProfile.gregTech() ? EmberWork.parallel(this) : 1;
         if (kind()==GrandKind.HTGR) return 1;
         if (kind()==GrandKind.THORIUM) return 1;
         if (kind()==GrandKind.FUEL_PROCESSING) return 1;
@@ -263,6 +284,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind()==GrandKind.LAPOTRONIC) return 1;
         if (kind()==GrandKind.ACTIVE_TRANSFORMER) return 1;
         if (kind()==GrandKind.NEUTRAL_ENGINE) return 1;
+        if (kind()==GrandKind.IMPLOSION || kind()==GrandKind.ELECTRIC_IMPLOSION) return MachineProfile.gregTech() ? Math.max(1,ImplosionWork.parallel(this)) : 1;
         if (kind()==GrandKind.OXIDE) return 1;
         if (kind()==GrandKind.THERMAL_WELL) return 1;
         if (kind()==GrandKind.BACKFILL) return 1;
@@ -296,6 +318,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     long ampsWanted(long voltage) {
+        if (kind() == GrandKind.MICROWAVE_GRINDER) return MachineProfile.gregTech() && tier() >= 3 && length == 5 && checkIn == 0 && job == null ? 1 : 0;
         if (kind() == GrandKind.NEUTRAL_ENGINE) return 0;
         if (kind() == GrandKind.ACTIVE_TRANSFORMER) return 0;
         if (kind() == GrandKind.LAPOTRONIC) return MachineProfile.gregTech() ? LapotronicWork.requested(this, voltage) : 0;
@@ -306,6 +329,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.THORIUM) return MachineProfile.gregTech() && ThoriumWork.supply(this, voltage) ? amps() : 0;
         if (kind() == GrandKind.XL_EXCHANGER) return 0;
         if (kind() == GrandKind.FUEL_PROCESSING) return MachineProfile.gregTech() && FuelProcessingWork.supply(this, voltage) ? 2 : 0;
+        if (kind() == GrandKind.ALGAE_POND) return MachineProfile.gregTech() && PondWork.supply(this, voltage) ? 1 : 0;
         if (kind() == GrandKind.NUCLEAR_SALT) return MachineProfile.gregTech() && NuclearSaltWork.supply(this, voltage) ? 4 : 0;
         return super.ampsWanted(voltage);
     }
@@ -358,11 +382,13 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     int amps() {
+        if (kind() == GrandKind.MICROWAVE_GRINDER) return 1;
         if (kind() == GrandKind.NEUTRAL_ENGINE) return 0;
         if (kind() == GrandKind.ACTIVE_TRANSFORMER) return MachineProfile.gregTech() ? ActiveWork.inputAmps(this) : 0;
         if (kind() == GrandKind.LAPOTRONIC) return mode == 2 ? 0 : 16;
         if (kind() == GrandKind.XL_EXCHANGER) return 0;
         if (kind() == GrandKind.SOLAR_TOWER) return 0;
+        if (kind() == GrandKind.ALGAE_POND) return 1;
         if (kind() == GrandKind.NUCLEAR_SALT) return 4;
         if (kind() == GrandKind.UNIVERSAL_ENGINE) return MachineProfile.gregTech() ? UniversalWork.amps(this) : 0;
         if (kind() == GrandKind.ROCKETDYNE) return MachineProfile.gregTech() ? RocketWork.amps(this) : 0;
@@ -544,7 +570,7 @@ public class TileGrandMachine extends TileSoloMachine {
             updateAlarm();
             return;
         }
-        if (kind() == GrandKind.NEUTRAL_ENGINE) {
+        if (kind() == GrandKind.MICROWAVE_GRINDER || kind() == GrandKind.NEUTRAL_ENGINE) {
             int before = status == RUNNING ? level + 1 : 0;
             SoloWork passBus = MachineProfile.gregTech() && MachineProfile.canRun(this) ? GrandWork.of(kind()) : null;
             if (passBus == null) {
@@ -555,6 +581,40 @@ public class TileGrandMachine extends TileSoloMachine {
             int display = status == RUNNING ? level + 1 : 0;
             if (display != lastCoilDisplay || display != before) {
                 lastCoilDisplay = display;
+                sync();
+            }
+            updateAlarm();
+            return;
+        }
+        if (kind() == GrandKind.EXOTHERMIC_HEARTH) {
+            if (MachineProfile.gregTech() && MachineProfile.canRun(this) && GrandWork.of(kind())!=null) {
+                onMagic=false;
+                super.work();
+            } else {
+                status=STOPPED;
+                used=level=0;
+                onMagic=false;
+            }
+            int display=status==RUNNING ? level+1 : 0;
+            if (display!=lastCoilDisplay) {
+                lastCoilDisplay=display;
+                sync();
+            }
+            updateAlarm();
+            return;
+        }
+        if (kind() == GrandKind.IMPLOSION || kind() == GrandKind.ELECTRIC_IMPLOSION) {
+            if (MachineProfile.gregTech() && MachineProfile.canRun(this) && ImplosionWork.ofPress(kind())!=null) {
+                onMagic=false;
+                super.work();
+            } else {
+                status=STOPPED;
+                used=level=0;
+                onMagic=false;
+            }
+            int display=status==RUNNING ? level+1 : 0;
+            if (display!=lastCoilDisplay) {
+                lastCoilDisplay=display;
                 sync();
             }
             updateAlarm();
@@ -587,6 +647,21 @@ public class TileGrandMachine extends TileSoloMachine {
             } else coil.tick(this);
             if ((clock & 3) == 0 && lastCoilDisplay != (status == RUNNING ? 1 + level : 0)) {
                 lastCoilDisplay = status == RUNNING ? 1 + level : 0;
+                sync();
+            }
+            updateAlarm();
+            return;
+        }
+        if (kind() == GrandKind.ALGAE_POND) {
+            onMagic = false;
+            if (!MachineProfile.gregTech() || !PondWork.local(this) || GrandWork.of(kind()) == null) {
+                status = STOPPED;
+                level = 0;
+                used = 0;
+            } else super.work();
+            int display = status == RUNNING ? level + 1 : 0;
+            if (display != lastMist) {
+                lastMist = display;
                 sync();
             }
             updateAlarm();
@@ -850,11 +925,15 @@ public class TileGrandMachine extends TileSoloMachine {
         else if (PowerRules.xl(kind()) > 0) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.UNIVERSAL_ENGINE) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.ROCKETDYNE) t.setByte("O", PowerRules.shown(true, level));
+        else if (kind() == GrandKind.MICROWAVE_GRINDER) t.setByte("O", PowerRules.shown(true, level));
+        else if (kind() == GrandKind.ALGAE_POND) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.LFTR) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.XL_EXCHANGER) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.LAPOTRONIC) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.ACTIVE_TRANSFORMER) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.NEUTRAL_ENGINE) t.setByte("O", PowerRules.shown(true, level));
+        else if (kind() == GrandKind.EXOTHERMIC_HEARTH) t.setByte("O", PowerRules.shown(true, level));
+        else if (kind() == GrandKind.IMPLOSION || kind() == GrandKind.ELECTRIC_IMPLOSION) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.SOLAR_TOWER || kind() == GrandKind.MANUAL || kind() == GrandKind.SPARGE || kind() == GrandKind.NUCLEAR_SALT || kind() == GrandKind.FUEL_PROCESSING || kind() == GrandKind.THORIUM || kind() == GrandKind.HTGR || kind().focus58(mode)) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.CONDENSER && level > 0) t.setByte("O", (byte) (level | 8));
     }

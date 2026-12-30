@@ -632,6 +632,84 @@ final class GrandCrafting {
                     'C', ValierRecipes.circuit(4), 'H', ItemList.Hull_EV, 'B', brass, 'K', core);
                 continue;
             }
+            if (k == GrandKind.EXOTHERMIC_HEARTH) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!EmberWork.available()) continue;
+                ItemStack pillars = EmberWork.frame().copy();
+                if (pillars.getMaxStackSize() < 56) continue;
+                pillars.stackSize = 56;
+                ValierRecipes.assembler(BlockGrandMachine.item(k, 1), 60, 122880,
+                    EmberWork.donor(), pillars, EmberWork.energy(), EmberWork.maintenance(), EmberWork.muffler(),
+                    EmberWork.input(), EmberWork.output(), ValierRecipes.ore(ValierRecipes.circuit(7), 1), core.copy());
+                continue;
+            }
+            if (k == GrandKind.MICROWAVE_GRINDER) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!RayVaultWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "IXO", "CMC", "BKB",
+                    'I', RayVaultWork.input(), 'X', RayVaultWork.donor(), 'O', RayVaultWork.output(),
+                    'C', ValierRecipes.circuit(3), 'M', RayVaultWork.maintenance(), 'B', brass, 'K', core);
+                continue;
+            }
+            if (k == GrandKind.IMPLOSION) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!ImplosionWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "IMU", "EXO", "BKB",
+                    'I', ItemList.Hatch_Input_Bus_LV, 'M', ItemList.Hatch_Muffler_LV, 'U', ItemList.Hatch_Maintenance,
+                    'E', ItemList.Hatch_Energy_LV, 'X', ImplosionWork.donor(), 'O', ItemList.Hatch_Output_Bus_LV,
+                    'B', brass, 'K', core);
+                continue;
+            }
+            if (k == GrandKind.ELECTRIC_IMPLOSION) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!ElectricImplosionWork.available()) continue;
+                ItemStack ducts = ElectricImplosionWork.pipes().copy();
+                ItemStack supports = ElectricImplosionWork.frames().copy();
+                ItemStack panes = ElectricImplosionWork.glass().copy();
+                if (ducts.getMaxStackSize() < 10 || supports.getMaxStackSize() < 2 || panes.getMaxStackSize() < 22) continue;
+                ducts.stackSize = 10;
+                supports.stackSize = 2;
+                panes.stackSize = 22;
+                ItemStack result = BlockGrandMachine.item(k, 1);
+                net.minecraftforge.fluids.FluidStack braze = gregtech.api.enums.Materials.Brass.getMolten(288L);
+                if (braze == null || braze.getFluid() == null || braze.amount != 288) continue;
+                if (!gregtech.api.enums.GTValues.RA.stdBuilder()
+                    .itemInputs(ElectricImplosionWork.donor(), ducts, supports, panes,
+                        ElectricImplosionWork.energy(), ElectricImplosionWork.maintenance(),
+                        ElectricImplosionWork.input(), ElectricImplosionWork.output(), core.copy())
+                    .fluidInputs(braze)
+                    .itemOutputs(result.copy()).duration(1200).eut(491520)
+                    .addTo(gregtech.api.recipe.RecipeMaps.assemblerRecipes).isEmpty()) ValierRecipes.made.add(result.copy());
+                continue;
+            }
+            if (k == GrandKind.ALGAE_POND) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!PondWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "IXO", "CMC", "BKB",
+                    'I', PondWork.input(), 'X', PondWork.donor(), 'O', PondWork.output(),
+                    'C', ValierRecipes.circuit(2), 'M', PondWork.maintenance(), 'B', brass, 'K', core);
+                continue;
+            }
             Object[] o = of(k);
             int t = (Integer) o[0];
             SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THT", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'H', SoloCrafting.HULL[t], 'B',

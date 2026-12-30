@@ -223,7 +223,7 @@ for i, l in re.findall(r'"([a-z_]+)"\.equals\(id\)\) return\s+"([^"]+)"', open(o
 LESSON = {l: re.search(r'title: "([^"]+)"', open(os.path.join(g.OUT, l + '.md'), encoding='utf-8').read()).group(1) for l in {p[0] for p in PAGES.values()}}
 late = [i for i, _ in kinds][[i for i, _ in kinds].index('tempest_steam_turbine'):]
 # These dedicated pages teach nonstandard energy and service ports.
-CURATED = ['runic_step_tower', 'aether_oxide_cell', 'heliostat_spire', 'aether_sparge_tower', 'prismatic_salt_works', 'aether_fuel_refinery', 'aether_salt_reactor', 'aether_thorium_reactor', 'aether_gas_reactor', 'aether_cascade', 'tempest_choir', 'gale_choir', 'sunspire_choir', 'starfire_choir', 'astral_choir', 'aether_lapotronic_bank', 'aether_switchyard', 'trifold_engine', 'comet_drive', 'aether_caustic_engine']
+CURATED = ['runic_step_tower', 'aether_oxide_cell', 'heliostat_spire', 'aether_sparge_tower', 'prismatic_salt_works', 'aether_fuel_refinery', 'aether_salt_reactor', 'aether_thorium_reactor', 'aether_gas_reactor', 'aether_cascade', 'tempest_choir', 'gale_choir', 'sunspire_choir', 'starfire_choir', 'astral_choir', 'aether_lapotronic_bank', 'aether_switchyard', 'trifold_engine', 'comet_drive', 'aether_caustic_engine', 'aether_ember_hearth', 'aether_ray_vault', 'aether_implosion_press', 'aether_containment_press', 'bloom_basin']
 assert late == list(PAGES) + CURATED, 'PAGES and GrandKind differ'
 for i in CURATED:
     path = os.path.join(g.OUT, i + '.md')

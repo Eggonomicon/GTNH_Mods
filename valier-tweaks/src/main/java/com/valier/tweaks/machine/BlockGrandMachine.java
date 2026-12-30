@@ -46,7 +46,7 @@ public class BlockGrandMachine extends BlockArcaneBoiler {
     public TileEntity createNewTileEntity(World w, int meta) {
         if (GrandKind.at(page, meta) == GrandKind.MOLECULAR && MachineProfile.patterns()) return MolecularBridge.create();
         TileGrandMachine machine = new TileGrandMachine();
-        if (GrandKind.at(page, meta) == GrandKind.COMPONENT || GrandKind.at(page, meta) == GrandKind.HTGR || PowerRules.xl(GrandKind.at(page, meta)) > 0) ComponentSlots.prepare(machine);
+        if (GrandKind.at(page, meta) == GrandKind.COMPONENT || GrandKind.at(page, meta) == GrandKind.EXOTHERMIC_HEARTH || GrandKind.at(page, meta) == GrandKind.HTGR || PowerRules.xl(GrandKind.at(page, meta)) > 0) ComponentSlots.prepare(machine);
         return machine;
     }
 
@@ -116,6 +116,11 @@ public class BlockGrandMachine extends BlockArcaneBoiler {
             && (GrandKind.at(page, i) != GrandKind.UNIVERSAL_ENGINE || !MachineProfile.loaded() || UniversalWork.available())
             && (GrandKind.at(page, i) != GrandKind.ROCKETDYNE || !MachineProfile.loaded() || RocketWork.available())
             && (GrandKind.at(page, i) != GrandKind.NEUTRAL_ENGINE || !MachineProfile.loaded() || NeutralWork.available())
+            && (GrandKind.at(page, i) != GrandKind.EXOTHERMIC_HEARTH || !MachineProfile.loaded() || EmberWork.available())
+            && (GrandKind.at(page, i) != GrandKind.MICROWAVE_GRINDER || !MachineProfile.loaded() || RayVaultWork.available())
+            && (GrandKind.at(page, i) != GrandKind.IMPLOSION || !MachineProfile.loaded() || ImplosionWork.available())
+            && (GrandKind.at(page, i) != GrandKind.ELECTRIC_IMPLOSION || !MachineProfile.loaded() || ElectricImplosionWork.available())
+            && (GrandKind.at(page, i) != GrandKind.ALGAE_POND || !MachineProfile.loaded() || PondWork.available())
             && (GrandKind.at(page, i) != GrandKind.MOLECULAR || MachineProfile.patterns())) list.add(new ItemStack(item, 1, i));
     }
 }

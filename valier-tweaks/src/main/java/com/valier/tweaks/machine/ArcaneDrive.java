@@ -23,6 +23,8 @@ final class ArcaneDrive {
         if (PowerRules.xl(k) > 0) return PowerRules.xl(k);
         if (k == GrandKind.UNIVERSAL_ENGINE) return 6;
         if (k == GrandKind.ROCKETDYNE) return 5;
+        if (k == GrandKind.MICROWAVE_GRINDER) return 3;
+        if (k == GrandKind.ALGAE_POND) return 2;
         if (k == GrandKind.LFTR) return 4;
         if (k == GrandKind.SPARGE) return 5;
         if (k == GrandKind.HTGR) return 5;
@@ -32,6 +34,9 @@ final class ArcaneDrive {
         if (k == GrandKind.LAPOTRONIC) return 4;
         if (k == GrandKind.ACTIVE_TRANSFORMER) return 6;
         if (k == GrandKind.NEUTRAL_ENGINE) return 4;
+        if (k == GrandKind.EXOTHERMIC_HEARTH) return 7;
+        if (k == GrandKind.ELECTRIC_IMPLOSION) return 10;
+        if (k == GrandKind.IMPLOSION) return 1;
         if (k == GrandKind.OXIDE) return 4;
         if (PowerRules.engine(k)) return k == GrandKind.EXTREME_ENGINE ? 5 : 4;
         if (k == GrandKind.LARGE_REACTOR) return 8;
