@@ -207,6 +207,33 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "Clear the central column. Feed gas and salt, drain all seven fluids.");
             return;
         }
+        if (k == GrandKind.XL_GAS) {
+            tip.add(g + "LuV+. Fit twelve matched GT rotors. Keep four vents clear.");
+            tip.add(l + "Four barrels. 346 reinforced gas turbine casings, 76 steel pipe casings, 104 tiered glass, 80 stainless frames.");
+            tip.add(l + "20 MV solenoids and 16 turbine shafts. GT turbine gases except benzene.");
+            return;
+        }
+        if (k == GrandKind.XL_SC) {
+            tip.add(g + "ZPM+. Fit 12 matched GT rotors across both trays.");
+            tip.add(l + "Two barrels. 440 reinforced SC turbine casings, 100 black plutonium item pipe casings.");
+            tip.add(l + "36 tiered glass, 34 naquadah frames, 20 MV solenoids, 16 turbine shafts.");
+            tip.add(l + "Supercritical to superheated. Dense stays dense. Send returns to a Gale Choir.");
+            return;
+        }
+        if (k == GrandKind.XL_HP) {
+            tip.add(g + "IV+. Fit 12 turbine rotors of one size and material, across both trays.");
+            tip.add(l + "Two barrels. 440 reinforced HP steam turbine casings and 100 titanium pipe casings.");
+            tip.add(l + "36 tiered glass, 34 titanium frames, 20 MV solenoids, 16 turbine shafts.");
+            tip.add(l + "Superheated to steam. Dense stays dense. Send the return to a Tempest Choir.");
+            return;
+        }
+        if (k == GrandKind.XL_STEAM) {
+            tip.add(g + "EV+. Fit 12 turbine rotors of the same size and material in order across both trays.");
+            tip.add(l + "Two barrels first. 440 reinforced steam turbine casings, then 100 steel pipe casings.");
+            tip.add(l + "36 tiered glass, 34 steel frames, 20 MV solenoids, 16 turbine shafts.");
+            tip.add(l + "Ordinary or dense steam, distilled water out. Front EU output. Loose trades efficiency for speed.");
+            return;
+        }
         if (k == GrandKind.HTGR) {
             tip.add(g + "IV pump. Two trays for parts. Use slot 18 for a packed LV+ barrel of 100 to 10,000 finished TRISO fuel.");
             tip.add(l + "Fill 512,000 mB helium. Separate IC2 coolant and distilled water lines speed the cycle.");

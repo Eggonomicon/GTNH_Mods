@@ -110,12 +110,10 @@ final class GasCooledWork extends SoloWork {
         steam=Materials.Steam.getGas(1).getFluid();
 
     private final ItemStack[] parts=new ItemStack[COUNT.length];
-    private final NBTTagCompound[] packed=new NBTTagCompound[4];
 
     GasCooledWork() {
         for (int i=0;i<parts.length;i++) {
             parts[i]=stock(i);
-            if (i<4) packed[i]=parts[i].writeToNBT(new NBTTagCompound());
         }
     }
 
@@ -184,7 +182,7 @@ final class GasCooledWork extends SoloWork {
         if (i>=4) return plain(s) && s.isItemEqual(parts[i]);
         NBTTagCompound t=barrel(s,false);
         return t!=null && t.getLong("Amount")==COUNT[i] && t.getLong("Amount")<=BarrelTier.stacks(s.getItemDamage())*parts[i].getMaxStackSize()
-            && packed[i].equals(t.getCompoundTag("Item"));
+            && parts[i].writeToNBT(new NBTTagCompound()).equals(t.getCompoundTag("Item"));
     }
 
     static boolean slot(int id,ItemStack s) {

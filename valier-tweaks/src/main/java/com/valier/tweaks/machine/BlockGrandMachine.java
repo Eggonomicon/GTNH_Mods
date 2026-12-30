@@ -46,7 +46,7 @@ public class BlockGrandMachine extends BlockArcaneBoiler {
     public TileEntity createNewTileEntity(World w, int meta) {
         if (GrandKind.at(page, meta) == GrandKind.MOLECULAR && MachineProfile.patterns()) return MolecularBridge.create();
         TileGrandMachine machine = new TileGrandMachine();
-        if (GrandKind.at(page, meta) == GrandKind.COMPONENT || GrandKind.at(page, meta) == GrandKind.HTGR) ComponentSlots.prepare(machine);
+        if (GrandKind.at(page, meta) == GrandKind.COMPONENT || GrandKind.at(page, meta) == GrandKind.HTGR || PowerRules.xl(GrandKind.at(page, meta)) > 0) ComponentSlots.prepare(machine);
         return machine;
     }
 
@@ -106,6 +106,10 @@ public class BlockGrandMachine extends BlockArcaneBoiler {
             && (GrandKind.at(page, i) != GrandKind.THORIUM || !MachineProfile.loaded() || ThoriumWork.available())
             && (GrandKind.at(page, i) != GrandKind.HTGR || !MachineProfile.loaded() || GasCooledWork.available())
             && (GrandKind.at(page, i) != GrandKind.XL_EXCHANGER || !MachineProfile.loaded() || CascadeWork.available())
+            && (GrandKind.at(page, i) != GrandKind.XL_STEAM || !MachineProfile.loaded() || XLTurbineWork.available())
+            && (GrandKind.at(page, i) != GrandKind.XL_HP || !MachineProfile.loaded() || XLTurbineWork.available(GrandKind.XL_HP))
+            && (GrandKind.at(page, i) != GrandKind.XL_SC || !MachineProfile.loaded() || XLTurbineWork.available(GrandKind.XL_SC))
+            && (GrandKind.at(page, i) != GrandKind.XL_GAS || !MachineProfile.loaded() || XLTurbineWork.available(GrandKind.XL_GAS))
             && (GrandKind.at(page, i) != GrandKind.MOLECULAR || MachineProfile.patterns())) list.add(new ItemStack(item, 1, i));
     }
 }

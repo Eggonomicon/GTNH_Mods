@@ -49,13 +49,14 @@ public class ItemVoltageCore extends Item {
     }
 
     public static boolean is(ItemStack s) {
-        return s != null && s.getItem() instanceof ItemVoltageCore
-            && s.getItemDamage() >= MIN && s.getItemDamage() <= MAX;
+        return tier(s) > 1;
     }
 
     /** The tier a machine with this in it has. */
     public static int tier(ItemStack s) {
-        return is(s) ? s.getItemDamage() : 1;
+        if (s == null || !(s.getItem() instanceof ItemVoltageCore)) return 1;
+        int t = s.getItemDamage();
+        return t >= MIN && t <= MAX ? t : 1;
     }
 
     @Override

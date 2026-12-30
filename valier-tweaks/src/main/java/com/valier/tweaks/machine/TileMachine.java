@@ -397,29 +397,63 @@ public abstract class TileMachine extends TileMachineIO {
 
     // ---- what touches it ------------------------------------------------------------------------------------------------
 
-    /** What touches it: {tile, its side towards us, steam may go there}. */
-    private void scan() {
+    /** 2.24.0: the faces that look out of a machine, by shape, length and facing: x, y, z, side, layer. */
+    private static final java.util.Map<Shape, java.util.Map<Integer, int[]>> FACES = new java.util.IdentityHashMap<>();
+
+    private static int[] faces(Shape shape, int l, int facing) {
+        return FACES.computeIfAbsent(shape, k -> new java.util.HashMap<>()).computeIfAbsent(l * 8 + facing, k -> {
+            java.util.Set<Long> own = new java.util.HashSet<>();
+            for (int pass = 0;; pass++) {
+                int[] f = new int[64];
+                int n = 0;
+                for (int h = shape.bottom(); h <= shape.top(); h++) for (int d = 0; d < l; d++) for (int a = shape.low(); a <= shape.high(); a++) {
+                    int part = shape.part(a, h, d, l);
+                    if (part == -2) continue;
+                    int[] o = Shape.offset(facing, a, h, d);
+                    if (pass == 0) {
+                        if (part >= 0) own.add(cell(o[0], o[1], o[2]));
+                        continue;
+                    }
+                    for (ForgeDirection s : ForgeDirection.VALID_DIRECTIONS) {
+                        int x = o[0] + s.offsetX, y = o[1] + s.offsetY, z = o[2] + s.offsetZ;
+                        if (own.contains(cell(x, y, z))) continue; // a part of its own
+                        if (n + 5 > f.length) f = java.util.Arrays.copyOf(f, f.length * 2);
+                        f[n++] = x;
+                        f[n++] = y;
+                        f[n++] = z;
+                        f[n++] = s.ordinal();
+                        f[n++] = h;
+                    }
+                }
+                if (pass == 1) return java.util.Arrays.copyOf(f, n);
+            }
+        });
+    }
+
+    private static long cell(int x, int y, int z) {
+        return (x + 512L) << 40 | (y + 512L) << 20 | z + 512L;
+    }
+
+    /** What touches it: {tile, its side towards us, steam may go there}. True if it looked. */
+    private boolean scan() {
         around.clear();
         if (this instanceof TileGrandMachine && ((TileGrandMachine) this).kind() == GrandKind.SOLAR_TOWER
             && (overclock == 0 || charge >= chargeCap() || !MachineProfile.gregTech()
                 || !SolarTowerWork.enabled((TileGrandMachine) this) || worldObj.provider == null
-                || worldObj.provider.hasNoSky || !worldObj.isDaytime())) return;
+                || worldObj.provider.hasNoSky || !worldObj.isDaytime())) return false;
         if (this instanceof TileGrandMachine && ((TileGrandMachine) this).kind() == GrandKind.MANUAL
-            && (((TileGrandMachine) this).eu <= 0 || overclock == 0 || charge >= chargeCap() || !allowed())) return;
-        int l = length;
-        Shape shape = shape();
-        for (int h = shape.bottom(); h <= shape.top(); h++) for (int d = 0; d < l; d++) for (int a = shape.low(); a <= shape.high(); a++) {
-            if (shape.part(a, h, d, l) == -2) continue;
-            int[] o = Shape.offset(facing, a, h, d);
-            for (ForgeDirection s : ForgeDirection.VALID_DIRECTIONS) {
-                int x = xCoord + o[0] + s.offsetX, y = yCoord + o[1] + s.offsetY, z = zCoord + o[2] + s.offsetZ;
-                if (!worldObj.blockExists(x, y, z)) continue;
-                TileEntity te = worldObj.getTileEntity(x, y, z);
-                if (te == null || te instanceof TileMachineIO) continue;
-                boolean essentia = Loader.isModLoaded("Thaumcraft") && Tc.is(te);
-                if (te instanceof IFluidHandler || essentia) around.add(new Object[] { te, s.getOpposite(), h >= 1, essentia });
-            }
+            && (((TileGrandMachine) this).eu <= 0 || overclock == 0 || charge >= chargeCap() || !allowed())) return false;
+        boolean tc = Loader.isModLoaded("Thaumcraft");
+        int[] f = faces(shape(), length, facing);
+        for (int i = 0; i < f.length; i += 5) {
+            int x = xCoord + f[i], y = yCoord + f[i + 1], z = zCoord + f[i + 2];
+            if (!worldObj.blockExists(x, y, z)) continue;
+            TileEntity te = worldObj.getTileEntity(x, y, z);
+            if (te == null || te instanceof TileMachineIO) continue;
+            boolean essentia = tc && Tc.is(te);
+            if (te instanceof IFluidHandler || essentia) around.add(new Object[] { te, ForgeDirection.getOrientation(f[i + 3]).getOpposite(), f[i + 4] >= 1, essentia });
         }
+        return true;
     }
 
     /** Thaumcraft's tubes don't push: like a jar, it draws. */
@@ -456,8 +490,7 @@ public abstract class TileMachine extends TileMachineIO {
         if (checkIn > 0 && --checkIn == 0) check();
         if (length > 0) {
             if (--scanIn <= 0) {
-                scan();
-                scanIn = 100;
+                scanIn = scan() ? 300 : 100; // a neighbour that changes brings it forward
             }
             if (clock % 10 == 0) {
                 pullTags();

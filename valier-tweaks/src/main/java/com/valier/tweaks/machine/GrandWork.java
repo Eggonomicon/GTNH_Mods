@@ -98,6 +98,11 @@ abstract class GrandWork extends SoloWork {
                 return MachineProfile.gregTech() && LFTRWork.available() ? new LFTRWork() : null;
             case SPARGE:
                 return MachineProfile.gregTech() && SpargeWork.available() ? new SpargeWork() : null;
+            case XL_GAS:
+            case XL_SC:
+            case XL_HP:
+            case XL_STEAM:
+                return MachineProfile.gregTech() && XLTurbineWork.available(k) ? new XLTurbineWork(k) : null;
             case HTGR:
                 return MachineProfile.gregTech() && GasCooledWork.available() ? new GasCooledWork() : null;
             case THORIUM:

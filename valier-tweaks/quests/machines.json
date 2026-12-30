@@ -11558,6 +11558,118 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "key": "machines.grand_tempest_choir",
+      "name": "§b§lTempest Choir",
+      "desc": "§eWhy§r\nUse ordinary steam twice. The Tempest Choir drives a generator and sends distilled water back to the boiler. A stopped return line stops the generator too.\n\n§eTry it§r\nUpgrade an XL Steam Turbine. Build the 9 by 9 by 9 projection. Fit the EV core. Fill the first tray and the first three slots of the second with twelve Small Steel Turbine Rotors. Hold G for the six remaining fittings.\n\n§eCheck the result§r\nChoose Tight, attach an EV receiver at the front and drain distilled water. Feed ordinary steam. Every 160 mB spent returns 1 mB water. Let the wheel spin up. Try Loose for a faster but less efficient setting.\n\n§eIf it stalls§r\nCheck all twelve rotors for wear and matching size and metal. Drain the water and make room for power. Superheated steam belongs on another line. The violet rim lights only when magic pays for extra power delivered.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_6",
+        "damage": 4
+      },
+      "x": 864,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_6",
+              "damage": 4
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_gale_choir",
+      "name": "§b§lGale Choir",
+      "desc": "§eWhy§r\nRecover power before ordinary steam reaches the Tempest Choir. The Gale Choir takes high-pressure steam and gives you a second chance to drive a turbine with its exhaust.\n\n§eTry it§r\nUpgrade the XL HP Steam Turbine. Build the 9 by 9 by 9 projection and fit an IV or higher core. Use twelve Small Steel Turbine Rotors across two trays. Hold G for the two barrels and four service stacks.\n\n§eCheck the result§r\nStart in Tight. Connect the front to an IV receiver and feed IC2 superheated steam. For each bucket spent expect a bucket of ordinary steam. Pipe it to the Tempest Choir for the next stage.\n\n§eIf it stalls§r\nCheck rotor wear and match the inlet grade. Dense feed needs its own dense return line. Make room for power and steam. Violet light means extra power reached the receiver and magic was spent.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_6",
+        "damage": 5
+      },
+      "x": 912,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_6",
+              "damage": 5
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_sunspire_choir",
+      "name": "§b§lSunspire Choir",
+      "desc": "§eWhy§r\nMake one steam supply work in three stages. The Sunspire Choir turns supercritical steam into superheated steam for the Gale Choir. The Gale feeds the Tempest, which returns distilled water.\n\n§eTry it§r\nUpgrade the XL SC Steam Turbine. Build the 9 by 9 by 9 projection and fit a ZPM or higher core. Use twelve Small Steel Turbine Rotors across two trays. Hold G for the two barrels and four service stacks.\n\n§eCheck the result§r\nStart in Tight. Connect the front to a ZPM receiver and feed supercritical steam. For each bucket spent expect a bucket of IC2 superheated steam. Pipe it to the Gale Choir for the next stage.\n\n§eIf it stalls§r\nCheck rotor wear and match the inlet grade. Dense feed needs its own dense return line. Make room for power and steam. Violet light means extra power reached the receiver and magic was spent.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_6",
+        "damage": 6
+      },
+      "x": 960,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_luv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_6",
+              "damage": 6
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_starfire_choir",
+      "name": "§b§lStarfire Choir",
+      "desc": "§eWhy§r\nPower a line from surplus fuel gas. The Starfire Choir uses twelve rotors and four roof vents. It sends power forward without a steam or water return.\n\n§eTry it§r\nUpgrade an XL Gas Turbine in the assembler. Build the 9 by 9 by 9 projection. Fit a LuV core and twelve matching rotors. Hold G for four packed barrels and two service stacks. Leave air above all four roof vents.\n\n§eCheck the result§r\nTry hydrogen on Tight with twelve Small Steel rotors. Attach a rated receiver at the front. The shaft spins up and the amber vents light. Compare fuel spent with accepted EU. No fluid comes out.\n\n§eIf it stalls§r\nCheck for a covered vent and worn blades. Benzene is barred. If the violet rim stays dark, check the charge reserve and whether the receiver can accept more packets.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_6",
+        "damage": 7
+      },
+      "x": 1008,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_luv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_6",
+              "damage": 7
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
     }
   ]
 }

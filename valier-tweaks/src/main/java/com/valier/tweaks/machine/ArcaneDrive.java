@@ -20,6 +20,7 @@ final class ArcaneDrive {
         if (k == GrandKind.AIR_FILTER) return 1;
         if (PowerRules.rotating(k)) return k == GrandKind.PLASMA_TURBINE ? 8 : 5;
         if (k == GrandKind.NUCLEAR_SALT) return 5;
+        if (PowerRules.xl(k) > 0) return PowerRules.xl(k);
         if (k == GrandKind.LFTR) return 4;
         if (k == GrandKind.SPARGE) return 5;
         if (k == GrandKind.HTGR) return 5;

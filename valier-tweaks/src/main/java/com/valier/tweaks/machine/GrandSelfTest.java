@@ -89,6 +89,10 @@ public class GrandSelfTest {
         step("chemical48", this::chemical48);
         step("grout51", this::grout51);
         step("prism70", this::prism70);
+        step("gas79", this::gas79);
+        step("sc78", this::sc78);
+        step("hp77", this::hp77);
+        step("steam76", this::steam76);
         step("gas74", this::gas74);
         step("thorium73", this::thorium73);
         step("cascade75", this::cascade75);
@@ -216,6 +220,28 @@ public class GrandSelfTest {
                 .contains("tile.")) names += out.getDisplayName() + "; ";
             for (Object in : ((net.minecraftforge.oredict.ShapedOreRecipe) o).getInput()) if (in instanceof List && ((List<?>) in).isEmpty()) none += out.getDisplayName() + "; ";
         }
+        if (XLTurbineWork.available(GrandKind.XL_GAS)) {
+            GrandKind stage = GrandKind.XL_GAS;
+            ItemStack built = BlockGrandMachine.item(stage, 1);
+            ItemStack[] service = { XLTurbineWork.donor(stage), XLTurbineWork.input(stage),
+                XLTurbineWork.muffler(), XLTurbineWork.dynamo(stage), XLTurbineWork.maintenance(), XLTurbineWork.gearbox() };
+            int[] count = { 1, 1, 4, 1, 1, 7 };
+            int hits = 0;
+            for (GTRecipe r : RecipeMaps.assemblerRecipes.getAllRecipes()) {
+                if (!r.mEnabled || r.mFakeRecipe || r.mOutputs.length == 0 || !built.isItemEqual(r.mOutputs[0])) continue;
+                hits++;
+                check(r.mOutputs.length == 1 && r.mOutputs[0].stackSize == 1 && r.mDuration == 1200
+                    && r.mEUt == 30720 && r.mInputs.length == 9, "XL_GAS assembly quote");
+                for (int i = 0; i < service.length; i++) {
+                    int total = 0;
+                    for (ItemStack part : r.mInputs) if (part != null && service[i].isItemEqual(part)) total += part.stackSize;
+                    check(total == count[i], "XL_GAS service count " + i);
+                }
+            }
+            check(hits == 1, "XL_GAS one counted assembler route");
+            if (hits == 1 && made.add(built.getUnlocalizedName())) machines++;
+            if (built.getDisplayName().contains("tile.")) names += built.getDisplayName() + "; ";
+        }
         ItemStack crucible = BlockGrandMachine.item(GrandKind.ALLOY_CRUCIBLE, 1);
         for (GTRecipe r : RecipeMaps.assemblerRecipes.getAllRecipes()) {
             if (!r.mEnabled || r.mFakeRecipe || r.mOutputs.length == 0 || !crucible.isItemEqual(r.mOutputs[0])) continue;
@@ -225,7 +251,7 @@ public class GrandSelfTest {
             if (bank && made.add(crucible.getUnlocalizedName())) machines++;
             if (crucible.getDisplayName().contains("tile.")) names += crucible.getDisplayName() + "; ";
         }
-        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length - (MachineProfile.patterns() ? 0 : 1) - (OrbitalWork.available() ? 0 : 1) - (ElevatorWork.available() ? 0 : 1) - (StarForgeWork.available() ? 0 : 1) - (HarmonyWork.available() ? 0 : 1) - (ManualWork.available() ? 0 : 1) - (OxideWork.available() ? 0 : 1) - (SolarTowerWork.available() ? 0 : 1) - (SpargeWork.available() ? 0 : 1) - (NuclearSaltWork.available() ? 0 : 1) - (FuelProcessingWork.available() ? 0 : 1) - (LFTRWork.available() ? 0 : 1) - (ThoriumWork.available() ? 0 : 1) - (GasCooledWork.available() ? 0 : 1) - (CascadeWork.available() ? 0 : 1) && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
+        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length - (MachineProfile.patterns() ? 0 : 1) - (OrbitalWork.available() ? 0 : 1) - (ElevatorWork.available() ? 0 : 1) - (StarForgeWork.available() ? 0 : 1) - (HarmonyWork.available() ? 0 : 1) - (ManualWork.available() ? 0 : 1) - (OxideWork.available() ? 0 : 1) - (SolarTowerWork.available() ? 0 : 1) - (SpargeWork.available() ? 0 : 1) - (NuclearSaltWork.available() ? 0 : 1) - (FuelProcessingWork.available() ? 0 : 1) - (LFTRWork.available() ? 0 : 1) - (ThoriumWork.available() ? 0 : 1) - (GasCooledWork.available() ? 0 : 1) - (CascadeWork.available() ? 0 : 1) - (XLTurbineWork.available() ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_HP) ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_SC) ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_GAS) ? 0 : 1) && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
             "every controller, block and hatch can be crafted (" + machines + ", " + parts + ", " + hatches + "; missing " + SoloCrafting.MISSING + "; no name " + names + "; with a part nothing is " + none + ")");
     }
 
@@ -579,6 +605,68 @@ public class GrandSelfTest {
             tested++;
         }
         check(tested > 0, "cell-free plant rows tested " + tested);
+    }
+
+    private void gas79() {
+        GrandKind k = GrandKind.XL_GAS;
+        TileGrandMachine b = machine(k, 2);
+        SoloSelfTest.tier(b, 6);
+        b.checkIn = 0;
+        check(GrandWork.of(k) instanceof XLTurbineWork && XLTurbineWork.available(k)
+            && XLTurbineWork.donor(k).getItemDamage() == 15522, "native XL gas controller");
+        check(b.length == 9 && b.slots.length == ComponentSlots.SIZE && b.ampsWanted(32768) == 0
+            && PowerRules.xl(k) == 6 && !b.pulls(), "gas tray and power");
+        for (int i=4;i<6;i++) check(b.valid(ComponentSlots.index(12+i), XLTurbineWork.stock(k,i)), "gas service "+i);
+        check(!b.valid(ComponentSlots.index(14),XLTurbineWork.stock(k,2)), "gas needs packed glass");
+        check(b.pours(gregtech.api.enums.Materials.Hydrogen.getGas(1).getFluid())
+            && !b.pours(gregtech.api.enums.Materials.Benzene.getFluid(1).getFluid()), "gas grade");
+    }
+
+    private void sc78() {
+        GrandKind k = GrandKind.XL_SC;
+        TileGrandMachine b = machine(k, 2);
+        SoloSelfTest.tier(b, 7);
+        b.checkIn = 0;
+        check(GrandWork.of(k) instanceof XLTurbineWork && XLTurbineWork.available(k)
+            && XLTurbineWork.donor(k).getItemDamage() == 15521, "native XL SC controller");
+        check(b.length == 9 && b.slots.length == ComponentSlots.SIZE && b.ampsWanted(131072) == 0
+            && PowerRules.xl(k) == 7 && !b.pulls(), "SC tray and power");
+        for (int i = 2; i < 6; i++) check(b.valid(ComponentSlots.index(12 + i), XLTurbineWork.stock(k,i)), "SC service " + i);
+        check(!b.valid(ComponentSlots.index(15), XLTurbineWork.stock(GrandKind.XL_HP,3)), "SC uses Naquadah");
+        check(b.pours(net.minecraftforge.fluids.FluidRegistry.getFluid("supercriticalsteam"))
+            && !b.pours(net.minecraftforge.fluids.FluidRegistry.getFluid("ic2superheatedsteam")), "SC steam grade");
+    }
+
+    private void hp77() {
+        GrandKind k = GrandKind.XL_HP;
+        TileGrandMachine b = machine(k, 2);
+        SoloSelfTest.tier(b, 5);
+        b.checkIn = 0;
+        check(GrandWork.of(k) instanceof XLTurbineWork && XLTurbineWork.available(k)
+            && XLTurbineWork.donor(k).getItemDamage() == 15520, "native XL HP controller");
+        check(b.length == 9 && b.slots.length == ComponentSlots.SIZE && b.ampsWanted(8192) == 0
+            && PowerRules.xl(k) == 5 && !b.pulls(), "HP wide slots and power");
+        for (int i = 2; i < 6; i++) check(b.valid(ComponentSlots.index(12 + i), XLTurbineWork.stock(k,i)), "HP service " + i);
+        check(!b.valid(ComponentSlots.index(15), XLTurbineWork.stock(3)), "HP uses titanium");
+        check(b.pours(net.minecraftforge.fluids.FluidRegistry.getFluid("ic2superheatedsteam"))
+            && !b.pours(gregtech.api.enums.Materials.Steam.getGas(1).getFluid()), "HP steam grade");
+    }
+
+    private void steam76() {
+        GrandKind k = GrandKind.XL_STEAM;
+        TileGrandMachine b = machine(k, 2);
+        SoloSelfTest.tier(b, 4);
+        b.checkIn = 0;
+        check(GrandWork.of(k) instanceof XLTurbineWork && XLTurbineWork.available()
+            && XLTurbineWork.donor().getItemDamage() == 15519, "native XL steam controller");
+        check(b.length == 9 && k.shape.width() == 9 && k.shape.top() == 9 && b.slots.length == ComponentSlots.SIZE
+            && !b.pulls() && b.amps() == 16 && b.ampsWanted(2048) == 0 && b.euCap() == 0, "wide XL tray and power");
+        for (int i = 2; i < 6; i++) check(b.valid(ComponentSlots.index(12 + i), XLTurbineWork.stock(i)), "steam service " + i);
+        check(!b.valid(0, XLTurbineWork.stock(3)) && !b.valid(ComponentSlots.index(12), XLTurbineWork.stock(0)),
+            "rotors and barrels required");
+        check(b.pours(gregtech.api.enums.Materials.Steam.getGas(1).getFluid())
+            && !b.pours(gregtech.api.util.GTModHandler.getDistilledWater(1).getFluid()), "steam feed");
+        check(XLTurbineWork.surge(10000, 0) == 100 && XLTurbineWork.surge(10000, 9997) == 10000, "XL spin");
     }
 
     private void gas74() {

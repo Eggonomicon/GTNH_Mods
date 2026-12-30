@@ -1135,3 +1135,7 @@ tile.valiertweaks.aether_salt_reactor.name=Aether Salt Reactor
 tile.valiertweaks.aether_thorium_reactor.name=Aether Thorium Reactor
 tile.valiertweaks.aether_gas_reactor.name=Aether Gas Reactor
 tile.valiertweaks.aether_cascade.name=Aether Cascade
+tile.valiertweaks.tempest_choir.name=Tempest Choir
+tile.valiertweaks.gale_choir.name=Gale Choir
+tile.valiertweaks.sunspire_choir.name=Sunspire Choir
+tile.valiertweaks.starfire_choir.name=Starfire Choir
