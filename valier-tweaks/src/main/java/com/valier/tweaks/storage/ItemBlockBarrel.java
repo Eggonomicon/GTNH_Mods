@@ -49,6 +49,7 @@ public class ItemBlockBarrel extends ItemBlock {
     @Override
     public boolean placeBlockAt(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side, float hx, float hy,
         float hz, int meta) {
+        if (stack.hasTagCompound() && stack.getTagCompound().hasKey("ValierHeat73")) return false;
         if (!super.placeBlockAt(stack, player, world, x, y, z, side, hx, hy, hz, meta)) return false;
         TileEntity te = world.getTileEntity(x, y, z);
         if (!(te instanceof TileBarrel)) return true;
@@ -94,6 +95,8 @@ public class ItemBlockBarrel extends ItemBlock {
     @Override
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean advanced) {
+        if (stack.hasTagCompound() && stack.getTagCompound().hasKey("ValierHeat73"))
+            list.add(EnumChatFormatting.GOLD + "Sealed cycle. Resume in slot 9 of the Aether Thorium Reactor.");
         int t = BarrelTier.clamp(stack.getItemDamage());
         boolean creative = t == BarrelTier.CREATIVE;
         if (creative) {

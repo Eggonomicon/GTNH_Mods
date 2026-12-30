@@ -164,12 +164,16 @@ public abstract class TileMachine extends TileMachineIO {
     /** A machine block was placed at x, y, z: unfinished machines near it look again. */
     static void changedNear(World w, int x, int y, int z) {
         if (w.isRemote) return;
-        int r = Shape.REACH;
-        for (int cx = x - r >> 4; cx <= x + r >> 4; cx++) for (int cz = z - r >> 4; cz <= z + r >> 4; cz++) {
+        int r = Shape.REACH, range = Math.max(r, 10);
+        for (int cx = x - range >> 4; cx <= x + range >> 4; cx++) for (int cz = z - range >> 4; cz <= z + range >> 4; cz++) {
             if (!w.blockExists(cx << 4, 0, cz << 4)) continue;
             for (Object o : w.getChunkFromChunkCoords(cx, cz).chunkTileEntityMap.values()) {
                 if (!(o instanceof TileMachine)) continue;
                 TileMachine b = (TileMachine) o;
+                // The back row and crown of G81 alone are beyond the old neighbour radius.
+                if (b instanceof TileGrandMachine && Math.abs(b.xCoord - x) <= 10 && Math.abs(b.zCoord - z) <= 10
+                    && y >= b.yCoord && y - b.yCoord <= 11 && ((TileGrandMachine)b).kind() == GrandKind.THORIUM)
+                    b.checkIn = 2;
                 if (Math.abs(b.xCoord - x) <= r && Math.abs(b.zCoord - z) <= r && (Math.abs(b.yCoord - y) <= r
                     || y - b.yCoord == 10 && b instanceof TileGrandMachine
                         && ((TileGrandMachine)b).kind() == GrandKind.LARGE_REACTOR)) b.checkIn = 2;

@@ -75,7 +75,9 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.SOLAR_TOWER) return false;
         if (kind() == GrandKind.MANUAL) return false;
         if (kind() == GrandKind.NUCLEAR_SALT) return false;
+        if (kind() == GrandKind.LFTR) return false;
         if (kind() == GrandKind.SPARGE) return false;
+        if (kind() == GrandKind.THORIUM) return false;
         if (kind() == GrandKind.FUEL_PROCESSING) return false;
         if (kind() == GrandKind.OXIDE) return false;
         return kind() == GrandKind.GREENHOUSE && mode == MixedGarden.MODE ? false : super.pulls();
@@ -93,7 +95,9 @@ public class TileGrandMachine extends TileSoloMachine {
     int pour(net.minecraftforge.fluids.FluidStack f, boolean real) {
         if (kind() == GrandKind.SOLAR_TOWER && (f == null || f.tag != null || f.amount <= 0 || !pours(f.getFluid()))) return 0;
         if (kind() == GrandKind.NUCLEAR_SALT && (!MachineProfile.gregTech() || !NuclearSaltWork.intake(this, f))) return 0;
+        if (kind() == GrandKind.LFTR && (!MachineProfile.gregTech() || !LFTRWork.intake(this, f))) return 0;
         if (kind() == GrandKind.SPARGE && f != null && f.tag != null) return 0;
+        if (kind() == GrandKind.THORIUM && (mode != 0 || f == null || f.tag != null)) return 0;
         if (kind() == GrandKind.FUEL_PROCESSING && (!MachineProfile.gregTech() || !FuelProcessingWork.intake(this, f))) return 0;
         if (kind() == GrandKind.OXIDE && f != null && f.tag != null) return 0;
         if (kind() == GrandKind.GREENHOUSE && mode == MixedGarden.MODE && !GardenWork.ordinaryWater(f)) return 0;
@@ -145,8 +149,13 @@ public class TileGrandMachine extends TileSoloMachine {
                 && FocusWork.slot(kind(), mode, slot, s);
         if (slot >= 0 && slot < IN && kind() == GrandKind.NUCLEAR_SALT)
             return MachineProfile.gregTech() && MachineProfile.canRun(this) && s != null && passes(s) && NuclearSaltWork.slot(slot, s);
+        if (slot >= 0 && slot < IN && kind() == GrandKind.LFTR)
+            return MachineProfile.gregTech() && MachineProfile.canRun(this) && s != null && passes(s) && LFTRWork.slot(slot, s);
         if (slot >= 0 && slot < IN && kind() == GrandKind.SPARGE)
             return MachineProfile.gregTech() && MachineProfile.canRun(this) && s != null && passes(s) && SpargeWork.slot(slot, s);
+        if (slot >= 0 && slot < IN && kind() == GrandKind.THORIUM)
+            return MachineProfile.gregTech() && MachineProfile.canRun(this) && (slot != 8 || job == null)
+                && s != null && passes(s) && ThoriumWork.slot(slot, s);
         if (slot >= 0 && slot < IN && kind() == GrandKind.FUEL_PROCESSING)
             return MachineProfile.gregTech() && MachineProfile.canRun(this) && s != null && passes(s) && FuelProcessingWork.slot(slot, s);
         if (slot >= 0 && slot < IN && kind() == GrandKind.OXIDE)
@@ -208,7 +217,9 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.SOLAR_TOWER) return 1;
         if (kind()==GrandKind.NUCLEAR_SALT)
             return MachineProfile.gregTech() ? 2 * NuclearSaltWork.grade(this) : 0;
+        if (kind()==GrandKind.LFTR) return 1;
         if (kind()==GrandKind.SPARGE) return 1;
+        if (kind()==GrandKind.THORIUM) return 1;
         if (kind()==GrandKind.FUEL_PROCESSING) return 1;
         if (kind()==GrandKind.OXIDE) return 1;
         if (kind()==GrandKind.THERMAL_WELL) return 1;
@@ -243,6 +254,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     long ampsWanted(long voltage) {
+        if (kind() == GrandKind.THORIUM) return MachineProfile.gregTech() && ThoriumWork.supply(this, voltage) ? amps() : 0;
         if (kind() == GrandKind.FUEL_PROCESSING) return MachineProfile.gregTech() && FuelProcessingWork.supply(this, voltage) ? 2 : 0;
         if (kind() == GrandKind.NUCLEAR_SALT) return MachineProfile.gregTech() && NuclearSaltWork.supply(this, voltage) ? 4 : 0;
         return super.ampsWanted(voltage);
@@ -252,6 +264,7 @@ public class TileGrandMachine extends TileSoloMachine {
     public long injectEnergyUnits(net.minecraftforge.common.util.ForgeDirection side, long volts, long amps) {
         if (kind() == GrandKind.SOLAR_TOWER) return 0;
         if (kind() == GrandKind.NUCLEAR_SALT && (!MachineProfile.gregTech() || !NuclearSaltWork.supply(this, volts))) return 0;
+        if (kind() == GrandKind.THORIUM && (!MachineProfile.gregTech() || !ThoriumWork.supply(this, volts))) return 0;
         if (kind() == GrandKind.FUEL_PROCESSING && (!MachineProfile.gregTech() || !FuelProcessingWork.supply(this, volts))) return 0;
         if (kind() == GrandKind.MANUAL) return 0; // only the service pair can inject
         return kind()==GrandKind.PILE || kind()==GrandKind.WINDMILL || kind().kiln() || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN ? 0 : super.injectEnergyUnits(side, volts, amps);
@@ -278,6 +291,7 @@ public class TileGrandMachine extends TileSoloMachine {
     int amps() {
         if (kind() == GrandKind.SOLAR_TOWER) return 0;
         if (kind() == GrandKind.NUCLEAR_SALT) return 4;
+        if (kind() == GrandKind.THORIUM) return 2 * (1 + energyHatches);
         if (kind() == GrandKind.FUEL_PROCESSING) return 2;
         if (kind() == GrandKind.MANUAL) return 2;
         return AMPS * (1 + energyHatches);
@@ -285,6 +299,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     double euCap() {
+        if (kind() == GrandKind.LFTR) return 0;
         if (kind() == GrandKind.SOLAR_TOWER) return 0;
         if (kind() == GrandKind.MANUAL) return MachineProfile.gregTech() ? ManualWork.capacity(this) : 0;
         if (PowerRules.engine(kind())) return volts() * 130.0; // two ticks at x4
@@ -384,6 +399,8 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     void dropAll() {
         // The block may already be air. Use only the marker on this server tile.
+        if (job != null && job.extra != null && job.extra.hasKey("ValierHeat73", 10) && MachineProfile.gregTech())
+            ThoriumWork.broken(this);
         if (own.hasKey("Reserve49") && MachineProfile.gregTech()) CondenserWork.broken(this);
         super.dropAll();
     }
@@ -439,6 +456,24 @@ public class TileGrandMachine extends TileSoloMachine {
             updateAlarm();
             return;
         }
+        if (kind() == GrandKind.LFTR) {
+            SoloWork reactor = MachineProfile.gregTech() ? SoloWork.of(kind()) : null;
+            if (reactor == null || job != null) {
+                status = STOPPED;
+                used = level = 0;
+                onMagic = false;
+                if (ledger != null) ledger.sent = ledger.rotorLimit = 0;
+            } else {
+                if (clock % 5 == 0) giveOut();
+                reactor.tick(this);
+            }
+            if ((clock & 3) == 0 && lastCoilDisplay != (status == RUNNING ? 1 + level : 0)) {
+                lastCoilDisplay = status == RUNNING ? 1 + level : 0;
+                sync();
+            }
+            updateAlarm();
+            return;
+        }
         if (kind() == GrandKind.SPARGE) {
             if (!MachineProfile.gregTech() || !SpargeWork.ready(this)) {
                 status = why == 0 ? STOPPED : why;
@@ -447,6 +482,25 @@ public class TileGrandMachine extends TileSoloMachine {
                 onMagic = false;
                 if (status == FULL && clock % 5 == 0) giveOut();
             } else super.work();
+            int display = status == RUNNING ? level + 1 : 0;
+            if (display != lastMist) {
+                lastMist = display;
+                sync();
+            }
+            updateAlarm();
+            return;
+        }
+        if (kind() == GrandKind.THORIUM) {
+            SoloWork w = MachineProfile.gregTech() ? GrandWork.of(kind()) : null;
+            if (w == null || redstone < 0 || redstone > 2 || !allowed()) {
+                status = STOPPED;
+                level = 0;
+                used = 0;
+                onMagic = false;
+            } else {
+                if (clock % 5 == 0) giveOut();
+                w.tick(this);
+            }
             int display = status == RUNNING ? level + 1 : 0;
             if (display != lastMist) {
                 lastMist = display;
@@ -641,7 +695,8 @@ public class TileGrandMachine extends TileSoloMachine {
     void show(NBTTagCompound t) {
         super.show(t);
         if (status != RUNNING) t.setByte("O", (byte) 0);
-        else if (kind() == GrandKind.SOLAR_TOWER || kind() == GrandKind.MANUAL || kind() == GrandKind.SPARGE || kind() == GrandKind.NUCLEAR_SALT || kind() == GrandKind.FUEL_PROCESSING || kind().focus58(mode)) t.setByte("O", PowerRules.shown(true, level));
+        else if (kind() == GrandKind.LFTR) t.setByte("O", PowerRules.shown(true, level));
+        else if (kind() == GrandKind.SOLAR_TOWER || kind() == GrandKind.MANUAL || kind() == GrandKind.SPARGE || kind() == GrandKind.NUCLEAR_SALT || kind() == GrandKind.FUEL_PROCESSING || kind() == GrandKind.THORIUM || kind().focus58(mode)) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.CONDENSER && level > 0) t.setByte("O", (byte) (level | 8));
     }
 
@@ -674,6 +729,8 @@ public class TileGrandMachine extends TileSoloMachine {
         super.writeToNBT(t);
         if (slots.length == ComponentSlots.SIZE) t.setBoolean(ComponentSlots.MARKER, true);
         else t.removeTag(ComponentSlots.MARKER);
+        if (length == 11) t.setBoolean("Tall73", true);
+        else t.removeTag("Tall73");
         if (length == 10) t.setString("LongEngine", "wyrmheart_engine");
         else t.removeTag("LongEngine");
         if (live != null && MachineProfile.gregTech()) SolarTowerWork.save(this);
@@ -688,6 +745,10 @@ public class TileGrandMachine extends TileSoloMachine {
         // The last occupied depth of a 10-block body is offset nine. Recheck before use.
         if (t.getByte("Length") == 10 && "wyrmheart_engine".equals(t.getString("LongEngine"))) {
             length = 10;
+            checkIn = 1;
+        }
+        if (t.getByte("Length") == 11 && t.getBoolean("Tall73")) {
+            length = 11;
             checkIn = 1;
         }
         own = t.getCompoundTag("Own");

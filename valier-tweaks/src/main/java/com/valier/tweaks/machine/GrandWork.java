@@ -94,8 +94,12 @@ abstract class GrandWork extends SoloWork {
                 return MachineProfile.gregTech() && BackfillWork.available() ? new BackfillWork() : null;
             case NUCLEAR_SALT:
                 return MachineProfile.gregTech() && NuclearSaltWork.available() ? new NuclearSaltWork() : null;
+            case LFTR:
+                return MachineProfile.gregTech() && LFTRWork.available() ? new LFTRWork() : null;
             case SPARGE:
                 return MachineProfile.gregTech() && SpargeWork.available() ? new SpargeWork() : null;
+            case THORIUM:
+                return MachineProfile.gregTech() && ThoriumWork.available() ? new ThoriumWork() : null;
             case FUEL_PROCESSING:
                 return MachineProfile.gregTech() && FuelProcessingWork.available() ? new FuelProcessingWork() : null;
             case OXIDE:

@@ -89,7 +89,9 @@ public class GrandSelfTest {
         step("chemical48", this::chemical48);
         step("grout51", this::grout51);
         step("prism70", this::prism70);
+        step("thorium73", this::thorium73);
         step("refinery71", this::refinery71);
+        step("lftr72", this::lftr72);
         step("sparge69", this::sparge69);
         step("oxide66", this::oxide66);
         step("mantle55", this::mantle55);
@@ -221,7 +223,7 @@ public class GrandSelfTest {
             if (bank && made.add(crucible.getUnlocalizedName())) machines++;
             if (crucible.getDisplayName().contains("tile.")) names += crucible.getDisplayName() + "; ";
         }
-        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length - (MachineProfile.patterns() ? 0 : 1) - (OrbitalWork.available() ? 0 : 1) - (ElevatorWork.available() ? 0 : 1) - (StarForgeWork.available() ? 0 : 1) - (HarmonyWork.available() ? 0 : 1) - (ManualWork.available() ? 0 : 1) - (OxideWork.available() ? 0 : 1) - (SolarTowerWork.available() ? 0 : 1) - (SpargeWork.available() ? 0 : 1) - (NuclearSaltWork.available() ? 0 : 1) - (FuelProcessingWork.available() ? 0 : 1) && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
+        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length - (MachineProfile.patterns() ? 0 : 1) - (OrbitalWork.available() ? 0 : 1) - (ElevatorWork.available() ? 0 : 1) - (StarForgeWork.available() ? 0 : 1) - (HarmonyWork.available() ? 0 : 1) - (ManualWork.available() ? 0 : 1) - (OxideWork.available() ? 0 : 1) - (SolarTowerWork.available() ? 0 : 1) - (SpargeWork.available() ? 0 : 1) - (NuclearSaltWork.available() ? 0 : 1) - (FuelProcessingWork.available() ? 0 : 1) - (LFTRWork.available() ? 0 : 1) - (ThoriumWork.available() ? 0 : 1) && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
             "every controller, block and hatch can be crafted (" + machines + ", " + parts + ", " + hatches + "; missing " + SoloCrafting.MISSING + "; no name " + names + "; with a part nothing is " + none + ")");
     }
 
@@ -577,6 +579,27 @@ public class GrandSelfTest {
         check(tested > 0, "cell-free plant rows tested " + tested);
     }
 
+    private void thorium73() {
+        GrandKind k = GrandKind.THORIUM;
+        TileGrandMachine b = machine(k, 3);
+        SoloSelfTest.tier(b, 5);
+        b.checkIn = 0;
+        check(b.length == 11 && k.shape.width() == 11 && k.shape.top() == 12 && b.amps() == 2,
+            "thorium depth, crown and IV power");
+        check(GrandWork.of(k) instanceof ThoriumWork && ThoriumWork.available() && ThoriumWork.donor().getItemDamage() == 12733
+            && !b.pulls() && b.parallel() == 1 && b.ampsWanted(8192) == 2 && b.ampsWanted(32768) == 0, "thorium serial grade");
+        int n = 0;
+        for (int i = 0; i < 8; i++) {
+            ItemStack s = ThoriumWork.stock(i);
+            check(b.valid(i, s) && !b.valid(8, s), "thorium casing slots");
+            n += s.stackSize;
+        }
+        ThoriumWork.Run high = new ThoriumWork.Run(675000), low = new ThoriumWork.Run(100000);
+        check(n == 500 && high.burn == 3375 && high.heat(ThoriumWork.TIME) == 3110400000L && low.burn == 5
+            && low.packets() == 5 && high.packets() == 1, "thermal budget and casing count");
+        clear();
+    }
+
     private void refinery71() {
         GrandKind k = GrandKind.FUEL_PROCESSING;
         TileGrandMachine b = machine(k, 3);
@@ -611,6 +634,31 @@ public class GrandSelfTest {
             }
         check(tested == 1, "real EV fuel row");
         clear();
+    }
+
+    private void lftr72() {
+        GrandKind k = GrandKind.LFTR;
+        TileGrandMachine b = machine(k, 2);
+        SoloSelfTest.tier(b, 4);
+        b.checkIn = b.circuit = b.mode = 0;
+        b.eu = 0;
+        SoloWork w = GrandWork.of(k);
+        check(w instanceof LFTRWork && LFTRWork.available() && LFTRWork.donor().getItemDamage() == 751
+            && b.length == 7 && k.shape.width() == 7 && k.shape.top() == 4 && !b.pulls(), "reactor and native donor");
+        if (!(w instanceof LFTRWork)) return;
+        boolean installed = true;
+        for (int i = 0; i < 9; i++) {
+            ItemStack s = LFTRWork.stock(i);
+            installed &= b.valid(i, s);
+            b.slots[i] = s;
+        }
+        check(installed && !PowerRules.input(k, 0, 2, 2) && PowerRules.output(k, 0, 2, 2)
+            && !PowerRules.output(k, 0, 2, 3) && LFTRWork.outputVolts(b) == 0, "retained fittings and output face");
+        check(LFTRWork.rows() == 3, "three enabled GT fuel grades");
+        b.ampTick = Long.MIN_VALUE;
+        b.changed = true;
+        w.tick(b);
+        check(b.ledger().sent == 0 && !b.onMagic && b.own.getInteger("LFTRHeat72") == 0, "empty reactor inert");
     }
 
     private void sparge69() {
@@ -956,7 +1004,7 @@ public class GrandSelfTest {
             b.each((x, yy, z) -> {
                 if (GrandShape.port(world.getBlockMetadata(x, yy, z) & 7)) at.add(new int[] { x, yy, z });
             });
-            if (at.size() != (k == GrandKind.BIO_CHAMBER ? 0 : k == GrandKind.PRECISE ? 7 : k == GrandKind.TRANSFORM ? 6 : k == GrandKind.FISHING ? 5 : k == GrandKind.DIGESTER ? 8 : k == GrandKind.CHEMICAL ? 2 : k == GrandKind.FUSION ? 21 : k == GrandKind.EXTREME ? 5 : k == GrandKind.THERMAL_BOILER ? 7 : PowerRules.rotating(k) ? 6 : k == GrandKind.FUEL_PROCESSING ? 7 : k == GrandKind.SPARGE ? 11 : (PowerRules.engine(k) || k == GrandKind.OXIDE) ? 4 : k == GrandKind.LARGE_REACTOR ? 5 : k == GrandKind.NAQUADAH_REFINERY ? 6 : 2)) bad += k + " has " + at.size() + " places for hatches; ";
+            if (at.size() != (k == GrandKind.BIO_CHAMBER ? 0 : k == GrandKind.PRECISE ? 7 : k == GrandKind.TRANSFORM ? 6 : k == GrandKind.FISHING ? 5 : k == GrandKind.DIGESTER ? 8 : k == GrandKind.CHEMICAL ? 2 : k == GrandKind.FUSION ? 21 : k == GrandKind.EXTREME ? 5 : k == GrandKind.THERMAL_BOILER ? 7 : PowerRules.rotating(k) ? 6 : k == GrandKind.THORIUM ? 6 : k == GrandKind.FUEL_PROCESSING ? 7 : k == GrandKind.SPARGE ? 11 : (PowerRules.engine(k) || k == GrandKind.OXIDE) ? 4 : k == GrandKind.LARGE_REACTOR ? 5 : k == GrandKind.NAQUADAH_REFINERY ? 6 : 2)) bad += k + " has " + at.size() + " places for hatches; ";
             for (int h = 0; h < BlockGrandPart.HATCHES.length; h++) for (int[] p : at) {
                 world.setBlock(p[0], p[1], p[2], ModBlocks.grandHatch, h, 3);
                 b.check();

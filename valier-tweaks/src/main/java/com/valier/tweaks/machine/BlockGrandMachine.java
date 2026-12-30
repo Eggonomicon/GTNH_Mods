@@ -102,6 +102,8 @@ public class BlockGrandMachine extends BlockArcaneBoiler {
             && (GrandKind.at(page, i) != GrandKind.SPARGE || !MachineProfile.loaded() || SpargeWork.available())
             && (GrandKind.at(page, i) != GrandKind.NUCLEAR_SALT || !MachineProfile.loaded() || NuclearSaltWork.available())
             && (GrandKind.at(page, i) != GrandKind.FUEL_PROCESSING || !MachineProfile.loaded() || FuelProcessingWork.available())
+            && (GrandKind.at(page, i) != GrandKind.LFTR || !MachineProfile.loaded() || LFTRWork.available())
+            && (GrandKind.at(page, i) != GrandKind.THORIUM || !MachineProfile.loaded() || ThoriumWork.available())
             && (GrandKind.at(page, i) != GrandKind.MOLECULAR || MachineProfile.patterns())) list.add(new ItemStack(item, 1, i));
     }
 }

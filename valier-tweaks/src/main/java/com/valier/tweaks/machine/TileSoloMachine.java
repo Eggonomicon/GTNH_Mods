@@ -385,6 +385,23 @@ public class TileSoloMachine extends TileRecipeMachine
         return pay(needs(lvl, magic), magic ? drain(lvl) : 0);
     }
 
+    /** Work that is paid in discrete intervals. Keep the paid display until the next interval. */
+    private static int aidPeriod(MachineKind k) {
+        if (k == SoloKind.CHARGER || k == GrandKind.EXCHANGER) return 5;
+        if (k == SoloKind.REGULATOR) return 10;
+        if (k == SoloKind.STATION || k == GrandKind.CLEANROOM) return 20;
+        return 0;
+    }
+
+    /** Reserve the whole boost cost, including any charge needed instead of ordinary EU. */
+    final double aidFee(int ticks, double ordinary) {
+        if (overclock < 1 || overclock > 3 || ticks <= 0 || !Double.isFinite(ordinary) || ordinary < 0
+            || !Double.isFinite(eu) || eu < 0 || !Double.isFinite(charge)) return 0;
+        double fee = drain(overclock) * ticks;
+        double bill = fee + (eu >= ordinary ? 0 : ordinary / EU_PER_CHARGE);
+        return fee > 0 && Double.isFinite(fee) && charge >= bill ? fee : 0;
+    }
+
     /** Its overclock has the magic for it. */
     boolean stoked() {
         return overclock > 0 && charge >= Math.max(1, drain(overclock));
@@ -409,7 +426,7 @@ public class TileSoloMachine extends TileRecipeMachine
         if (posed()) return;
         MachineKind type = kind();
         tickWork();
-        if ((clock & 3) == 0 && worldObj != null && (type == SoloKind.BEAM || type == SoloKind.LOCKER || type == GrandKind.RAIN || type == GrandKind.THERMAL_BOILER || type == GrandKind.COOLING || type == GrandKind.EXTREME || PowerRules.managed(type) || RoutingWork.handles(type))) {
+        if ((clock & 3) == 0 && worldObj != null && (aidPeriod(type) > 0 || type == SoloKind.BEAM || type == SoloKind.LOCKER || type == GrandKind.RAIN || type == GrandKind.THERMAL_BOILER || type == GrandKind.COOLING || type == GrandKind.EXTREME || PowerRules.managed(type) || RoutingWork.handles(type))) {
             int display = status == RUNNING ? level + 1 + (kind() == SoloKind.POLLUTION_DETECTOR ? 4 * comparator() : 0) : 0;
             if (display != lastDisplay) {
                 lastDisplay = display;
@@ -489,13 +506,22 @@ public class TileSoloMachine extends TileRecipeMachine
         if (tooHigh > 0) tooHigh--;
         SoloWork w = SoloWork.of(kind());
         if (w != null && w.ticks() && MachineProfile.gregTech()) {
+            int period = aidPeriod(kind());
             if (clock % 5 == 0) {
-                level = 0;
-                used = 0;
+                if (period == 0 || clock % period == 0) {
+                    level = 0;
+                    used = 0;
+                    if (period != 0) onMagic = false;
+                }
                 if (!GridWork.managed(kind()) && kind() != GrandKind.STAR_FORGE && kind() != GrandKind.HARMONY) giveOut();
             }
             if (!allowed()) {
-
+                if (period != 0) {
+                    if (kind() == GrandKind.CLEANROOM && status != STOPPED) w.stopped(this);
+                    level = 0;
+                    used = 0;
+                    onMagic = false;
+                }
                 status = STOPPED;
                 if (kind() == GrandKind.FUSION && this instanceof TileGrandMachine) FusionWork.quench((TileGrandMachine) this);
                 if (PowerRules.managed(kind()) || kind() == GrandKind.RESEARCH || kind() == GrandKind.MOLECULAR || kind() == GrandKind.ELEVATOR || kind() == GrandKind.STAR_FORGE || kind() == GrandKind.HARMONY || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.AIR_FILTER) {
@@ -809,7 +835,7 @@ public class TileSoloMachine extends TileRecipeMachine
     @Override
     void show(NBTTagCompound t) {
         t.removeTag("C"); // drawn nowhere
-        t.setByte("O", kind() == SoloKind.BEAM || kind()==GrandKind.BIO_CHAMBER || PowerRules.managed(kind()) || RoutingWork.handles(kind()) || kind() == GrandKind.RAIN || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME ? PowerRules.shown(status == RUNNING, level)
+        t.setByte("O", aidPeriod(kind()) > 0 || kind() == SoloKind.BEAM || kind()==GrandKind.BIO_CHAMBER || PowerRules.managed(kind()) || RoutingWork.handles(kind()) || kind() == GrandKind.RAIN || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME ? PowerRules.shown(status == RUNNING, level)
             : (byte) (level | (level > 0 && charge >= 1 || onMagic && status == RUNNING ? 8 : 0)));
         if (kind() == SoloKind.POLLUTION_DETECTOR) t.setByte("Dial", (byte) comparator());
         t.setBoolean("B", status == RUNNING);

@@ -57,17 +57,19 @@ final class SoloAid {
                 m.status = TileRecipeMachine.IDLE;
                 return;
             }
-            boolean magic = m.stoked();
-            int lvl = magic ? m.overclock : 0;
-            if (!m.pay(m.volts() / 2.0 * EVERY, magic ? m.drain(lvl) * EVERY : 0)) {
+            double bill = m.volts() / 2.0 * EVERY;
+            double fee = m.aidFee(EVERY, bill);
+            int lvl = fee > 0 ? m.overclock : 0;
+            if (!m.pay(bill, fee)) {
                 m.status = TileRecipeMachine.NO_POWER;
                 return;
             }
+            if (fee > 0 || m.onMagic) m.saveSoon();
             m.used = m.volts() / 2.0;
             m.level = lvl;
             m.status = TileRecipeMachine.RUNNING;
             m.finished++;
-            for (TileRecipeMachine t : near) if (t != null) t.help(FASTER[lvl], EVERY + 1);
+            for (TileRecipeMachine t : near) if (t != null) t.help(FASTER[lvl], EVERY);
         }
     }
 
@@ -118,8 +120,15 @@ final class SoloAid {
                 return;
             }
             m.status = TileRecipeMachine.IDLE;
-            boolean magic = m.stoked(), any = false, short_ = false;
-            int lvl = magic ? m.overclock : Math.min(1, m.overclock);
+            boolean any = false, short_ = false;
+            double fee = m.aidFee(EVERY, 0);
+            if (m.eu < 1 && m.charge - fee < 1) fee = 0;
+            if (fee > 0 && m.charge - fee < 1 / VIS) {
+                for (int i = 0; i < TileSoloMachine.IN; i++)
+                    if (m.slots[i] != null && wand(m.slots[i])) { fee = 0; break; }
+            }
+            double available = m.charge - fee;
+            int lvl = fee > 0 ? m.overclock : (m.overclock > 0 ? 1 : 0);
             double may = (double) AMPS_IN * m.volts() * TileSoloMachine.MULT[lvl] * EVERY, gave = 0;
             for (int i = 0; i < TileSoloMachine.IN; i++) {
                 ItemStack s = m.slots[i];
@@ -131,10 +140,10 @@ final class SoloAid {
                     m.slots[free] = s.splitStack(s.stackSize - 1);
                 }
                 if (wand(s)) {
-                    int most = (int) Math.min(m.charge * VIS, 30 * m.tier() * TileSoloMachine.MULT[lvl] * EVERY);
+                    int most = (int) Math.min(available * VIS, 30 * m.tier() * TileSoloMachine.MULT[lvl] * EVERY);
                     int n = most <= 0 ? 0 : Tc.fill(s, most);
                     if (n > 0) {
-                        m.charge = Math.max(0, m.charge - n / VIS);
+                        available = Math.max(0, available - n / VIS);
                         any = true;
                         continue;
                     }
@@ -143,19 +152,20 @@ final class SoloAid {
                         continue;
                     }
                 } else {
-                    if (m.eu < 1 && m.charge >= 1) { // no EU: its magic
-                        double c = Math.min(m.charge, may / TileSoloMachine.EU_PER_CHARGE);
-                        m.charge -= c;
-                        m.eu += c * TileSoloMachine.EU_PER_CHARGE;
-                        m.onMagic = true;
-                    }
-                    long most = (long) Math.min(m.eu, may - gave);
+                    // Never turn an unused charge reserve into EU for a full device.
+                    boolean convert = m.eu < 1 && available >= 1;
+                    double budget = m.eu + (convert ? available * TileSoloMachine.EU_PER_CHARGE : 0);
+                    long most = (long) Math.min(budget, may - gave);
                     if (most <= 0) {
-                        short_ |= m.eu < 1;
+                        short_ |= budget < 1;
                         continue;
                     }
                     long n = GridEnergy.chargeItem(s, most);
                     if (n > 0) {
+                        if (n > m.eu) {
+                            available = Math.max(0, available - (n - m.eu) / TileSoloMachine.EU_PER_CHARGE);
+                            m.onMagic = true;
+                        }
                         m.eu = Math.max(0, m.eu - n);
                         gave += n;
                         any = true;
@@ -172,9 +182,9 @@ final class SoloAid {
             }
             if (any) {
                 m.status = TileRecipeMachine.RUNNING;
-                m.level = lvl;
+                m.level = fee > 0 ? lvl : 0;
                 m.used = gave / EVERY;
-                if (magic) m.charge = Math.max(0, m.charge - m.drain(lvl) * EVERY);
+                m.charge = available;
                 m.saveSoon();
             } else if (short_) m.status = TileRecipeMachine.NO_POWER;
         }
@@ -248,8 +258,17 @@ final class SoloAid {
                 return;
             }
             m.status = TileRecipeMachine.IDLE;
-            boolean magic = m.stoked(), did = false, poor = false;
-            int lvl = magic ? m.overclock : Math.min(1, m.overclock);
+            double fee = m.aidFee(EVERY, POINT);
+            if (!service(m, fee) && fee > 0) service(m, 0);
+        }
+
+        /** Retry at ordinary speed only when no repair landed and the reserve held it back. */
+        private boolean service(TileSoloMachine m, double fee) {
+            boolean did = false, poor = false;
+            int lvl = fee > 0 ? m.overclock : (m.overclock > 0 ? 1 : 0);
+            // Hold the pulse cost away from the individual repair and service calls.
+            double priorCharge = m.charge;
+            m.charge -= fee;
             double spent = 0;
             int points = 2 * m.tier() * TileSoloMachine.MULT[lvl], theirs = near(m, points);
             if (theirs > 0) {
@@ -300,11 +319,14 @@ final class SoloAid {
             }
             if (did) {
                 m.status = TileRecipeMachine.RUNNING;
-                m.level = lvl;
+                m.level = fee > 0 ? lvl : 0;
                 m.used = spent / EVERY;
-                if (magic) m.charge = Math.max(0, m.charge - m.drain(lvl) * EVERY);
                 m.saveSoon();
-            } else if (poor) m.status = TileRecipeMachine.NO_POWER;
+            } else {
+                m.charge = priorCharge;
+                if (poor) m.status = TileRecipeMachine.NO_POWER;
+            }
+            return did || !poor;
         }
 
         static boolean broken(MTEMultiBlockBase b) {

@@ -41,6 +41,7 @@ final class GrandAid {
         static final class Room implements ICleanroom {
 
             boolean on;
+            int radius;
             final List<ICleanroomReceiver> of = new ArrayList<>();
 
             @Override
@@ -79,11 +80,11 @@ final class GrandAid {
                 m.keep();
                 return;
             }
-            boolean magic = m.stoked();
-            m.level = magic ? m.overclock : 0;
             double need = 24.0 * m.tier();
+            double fee = m.aidFee(EVERY, need * EVERY);
+            m.level = fee > 0 ? m.overclock : 0;
             Room r = g.live instanceof Room ? (Room) g.live : null;
-            if (!m.pay(need * EVERY, magic ? m.drain(m.level) * EVERY : 0)) {
+            if (!m.pay(need * EVERY, fee)) {
                 m.level = 0;
                 m.status = TileRecipeMachine.NO_POWER;
                 if (r != null) r.on = false;
@@ -92,8 +93,11 @@ final class GrandAid {
             m.used = need;
             m.status = TileRecipeMachine.RUNNING;
             if (r == null) g.live = r = new Room();
+            boolean changed = !r.on || r.radius != reach(m);
             r.on = true;
-            if (m.clock % 100 == 0 || r.of.isEmpty()) look(m, r);
+            r.radius = reach(m);
+            if (changed || m.clock % 100 == 0 || r.of.isEmpty()) look(m, r);
+            if (fee > 0 || m.onMagic) m.saveSoon();
         }
 
         private static void look(TileSoloMachine m, Room r) {
@@ -125,6 +129,7 @@ final class GrandAid {
             if (!(l instanceof Room)) return;
             ((Room) l).on = false;
             for (ICleanroomReceiver q : ((Room) l).of) if (q.getCleanroom() == l) q.setCleanroom(null);
+            ((Room) l).of.clear();
         }
 
         @Override
@@ -233,8 +238,15 @@ final class GrandAid {
             m.status = TileRecipeMachine.IDLE;
             boolean superheated = m.mode == 1;
             Fluid steam = FluidRegistry.getFluid(superheated ? "ic2superheatedsteam" : "steam");
-            boolean magic = m.stoked();
-            int lvl = magic ? m.overclock : 0;
+            m.level = 0;
+            m.onMagic = false;
+            m.used = 0;
+            // pay(0,d) alone clamps to zero even without d. Fund all five ticks or run at base rate.
+            int requested = m.overclock;
+            double cost = requested > 0 && requested < MORE.length ? m.drain(requested) * EVERY : 0;
+            boolean magic = cost > 0 && Double.isFinite(cost) && Double.isFinite(m.charge)
+                && m.charge >= cost && m.stoked();
+            int lvl = magic ? requested : 0;
             for (FluidStack f : m.fluidIn) {
                 LHECoolantRegistry.LHECoolantInfo c = f == null ? null : hot(f.getFluid());
                 if (c == null || f.amount <= 0 || steam == null || c.getColdFluid() == null) continue;
@@ -252,11 +264,34 @@ final class GrandAid {
                     m.status = TileRecipeMachine.FULL;
                     continue;
                 }
-                m.add(m.fluidOut, new FluidStack(steam, 1), (int) (n * out), true);
-                m.add(m.fluidOut, new FluidStack(c.getColdFluid(), 1), (int) n, true);
-                GrandWork.use(m, distilled(), (int) Math.ceil(n * each / WATER));
-                GrandWork.use(m, f.getFluid(), (int) n);
-                if (magic) m.pay(0, m.drain(lvl) * EVERY);
+                int water = (int) Math.ceil(n * each / WATER);
+                Fluid hot = f.getFluid();
+                FluidStack[] results = { new FluidStack(steam, (int) (n * out)),
+                    new FluidStack(c.getColdFluid(), (int) n) };
+                // Independent room() probes can promise the very same final socket twice.
+                if (water <= 0 || results[0].amount <= 0 || hot == distilled()
+                    || GrandWork.has(m, distilled()) < water || !m.fits(null, results, 1)) {
+                    m.status = TileRecipeMachine.FULL;
+                    continue;
+                }
+                if (magic) {
+                    double before = m.charge;
+                    if (!(before >= cost) || !m.pay(0d, cost) || m.charge != before - cost
+                        || GrandWork.has(m, distilled()) < water || GrandWork.has(m, hot) < n
+                        || !m.fits(null, results, 1)) {
+                        m.charge = before;
+                        m.used = 0;
+                        m.onMagic = false;
+                        m.status = TileRecipeMachine.IDLE;
+                        return;
+                    }
+                }
+                // No external calls between the final joint simulation and these owner-local mutations.
+                for (FluidStack result : results) m.add(m.fluidOut, result, result.amount, true);
+                GrandWork.use(m, distilled(), water);
+                GrandWork.use(m, hot, (int) n);
+                m.saveSoon();
+                m.onMagic = magic;
                 m.level = lvl;
                 m.finished += n;
                 m.status = TileRecipeMachine.RUNNING;

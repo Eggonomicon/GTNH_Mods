@@ -44,7 +44,7 @@ public final class DevGuide {
         "solstice_digester", "special_blocks", "starfire_gas_turbine", "starforge", "stellar_fuel_chalice", "stellar_neutron_activator",
         "storm", "sunspire_turbine", "thaumic_heat_exchanger", "thaumic_solidification_chamber", "tideglass_fishery", "transform",
         "verdant_arboretum", "void_matter_condenser", "void_matter_condenser#300", "wind", "wyrmheart_engine",
-        "runic_step_tower", "aether_oxide_cell", "salt_processing", "heliostat_spire", "heliostat_spire#400", "aether_sparge_tower", "prismatic_salt_works", "prismatic_salt_works#400", "aether_fuel_refinery" };
+        "runic_step_tower", "aether_oxide_cell", "salt_processing", "heliostat_spire", "heliostat_spire#400", "aether_sparge_tower", "prismatic_salt_works", "prismatic_salt_works#400", "aether_fuel_refinery", "aether_salt_reactor", "aether_thorium_reactor", "aether_thorium_reactor#400" };
     /** VALIER_GUIDE_FROM: a page to begin with, to look at the newest ones only. */
     private static final int FROM = Math.max(0, java.util.Arrays.asList(PAGE)
         .indexOf(System.getenv("VALIER_GUIDE_FROM")));

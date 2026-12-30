@@ -448,6 +448,31 @@ final class GrandCrafting {
                     'C', ValierRecipes.circuit(6), 'H', SoloCrafting.HULL[6], 'B', brass, 'K', core);
                 continue;
             }
+            if (k == GrandKind.LFTR) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!LFTRWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "IXI", "OCO", "OKO",
+                    'I', LFTRWork.input(), 'X', LFTRWork.donor(), 'O', LFTRWork.output(),
+                    'C', ValierRecipes.circuit(5), 'K', core);
+                continue;
+            }
+            if (k == GrandKind.THORIUM) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!ThoriumWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "IXO", "LEM", "CKR",
+                    'I', ThoriumWork.input(), 'X', ThoriumWork.donor(), 'O', ThoriumWork.output(),
+                    'L', ThoriumWork.inputBus(), 'E', ThoriumWork.energy(), 'M', ThoriumWork.maintenance(),
+                    'C', ValierRecipes.circuit(5), 'K', core, 'R', ThoriumWork.outputBus());
+                continue;
+            }
             Object[] o = of(k);
             int t = (Integer) o[0];
             SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THT", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'H', SoloCrafting.HULL[t], 'B',

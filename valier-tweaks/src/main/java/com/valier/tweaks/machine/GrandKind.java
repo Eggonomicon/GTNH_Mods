@@ -88,7 +88,9 @@ public enum GrandKind implements MachineKind {
     SOLAR_TOWER("heliostat_spire", "Heliostat Spire", 0xFFBD56, 0, true, 0, 1, 0),
     SPARGE("aether_sparge_tower", "Aether Sparge Tower", 0x7CDDE3, 0, true, 1, .4, .8),
     NUCLEAR_SALT("prismatic_salt_works", "Prismatic Salt Works", 0x8BD9F2, 0, true, 2, .2, .8),
-    FUEL_PROCESSING("aether_fuel_refinery", "Aether Fuel Refinery", 0xB2E88E, 0, true, 1, .4, .8);
+    FUEL_PROCESSING("aether_fuel_refinery", "Aether Fuel Refinery", 0xB2E88E, 0, true, 1, .4, .8),
+    LFTR("aether_salt_reactor", "Aether Salt Reactor", 0x7FEBD5, 0, true, 1, .4, .8),
+    THORIUM("aether_thorium_reactor", "Aether Thorium Reactor", 0xED9D4E, 0, true, 1, .95, .95, "Heat", "Drain");
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -233,6 +235,10 @@ public enum GrandKind implements MachineKind {
                 return "Separate reactor salts in bulk without filled cells. Keep both top flues clear.";
             case FUEL_PROCESSING:
                 return "Blend two to four fluid feeds into reactor fuel. Keep the exhaust clear.";
+            case LFTR:
+                return "Heat liquid fuel and dispatch EU out the front. Leave all four flues clear.";
+            case THORIUM:
+                return "Transfer heat into coolant and recover spent pellets. Use Drain to empty the reservoir.";
             case OXIDE:
                 return "Fit an electrolyte and maintenance hatch. Feed oxygen and fuel gas for EU, then steam.";
             case THERMAL_WELL:

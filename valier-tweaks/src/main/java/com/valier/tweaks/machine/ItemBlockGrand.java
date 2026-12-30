@@ -196,9 +196,21 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "Set the dial. Feed two fluids directly from the plant recipe.");
             return;
         }
+        if (k == GrandKind.LFTR) {
+            tip.add(g + "Core and four matched dynamos rated for the feed (EV, IV or LuV). Keep four roof vents open.");
+            tip.add(g + "Reactor I 64 + 18, Reactor II 48, dynamos 4-7, four IV mufflers in 8 and maintenance in 9.");
+            tip.add(g + "Warms up in 2,500 ticks. 32 A out of the front, up to 128 A on magic.");
+            return;
+        }
         if (k == GrandKind.SPARGE) {
             tip.add(g + "IV. 45 sparge tower exteriors in slot 1, maintenance hatch in slot 2.");
             tip.add(l + "Clear the central column. Feed gas and salt, drain all seven fluids.");
+            return;
+        }
+        if (k == GrandKind.THORIUM) {
+            tip.add(g + "IV. 500 radiation-proof casings, packed MV+ pellet barrel in slot 9.");
+            tip.add(l + "Keep 730,000 mB helium. Pump IC2 coolant and drain hot coolant.");
+            tip.add(l + "Use Drain before moving. Low stock needs extra IV energy hatches.");
             return;
         }
         if (k == GrandKind.FUEL_PROCESSING) {

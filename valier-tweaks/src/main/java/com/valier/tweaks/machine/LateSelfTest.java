@@ -50,7 +50,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery }) {
+        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing }) {
             l.nanos = l.steps = 0;
             try {
                 q.go();
@@ -1063,6 +1063,130 @@ final class LateSelfTest {
             if (got != r.mFluidOutputs[0].amount || ticks > r.mDuration / (level == 0 ? 2.4 : 9) || eu > all * .35) s += r.mFluidOutputs[0].getLocalizedName() + " x" + (level + 1) + ": " + got + " mB in " + ticks + " of " + r.mDuration + ", EU " + eu / all + ", status " + g.status + " " + GrandWork.of(GrandKind.FUEL_PROCESSING).note(g) + "; ";
         }
         check(s.isEmpty(), "Aether Fuel Refinery: all its fuels 2.4 times as fast and more for a third of the EU, nine times on magic, through a reload (" + s + ")");
+    }
+
+    private void saltReactor() {
+        TileGrandMachine g = stand(GrandKind.LFTR);
+        for (int d = 1; d < 6; d++) for (int a = -2; a < 3; a++) for (int h = 1; h < 3; h++) air(g, d, a, h);
+        for (int d = 2; d < 5; d += 2) for (int a = -1; a < 2; a += 2) air(g, d, a, 4);
+        Sink out = sink(g, 1000);
+        String s = "";
+        for (GTRecipe r : RecipeMaps.liquidFluorineThoriumReactorRecipes.getAllRecipes()) for (int level = 0; level < 4; level += 3) {
+            long theirs = r.getMetadataOrDefault(gregtech.api.util.GTRecipeConstants.LFTR_OUTPUT_POWER, 0) * 4L; // four dynamos
+            int grade = 4;
+            while (ItemVoltageCore.volts(grade) * 16 < theirs) grade++;
+            fresh(grade);
+            for (int i = 0; i < 9; i++) g.slots[i] = LFTRWork.stock(i);
+            for (int i = 3; i < 7; i++) g.slots[i] = (grade == 4 ? gregtech.api.enums.ItemList.Hatch_Dynamo_EV : grade == 5 ? gregtech.api.enums.ItemList.Hatch_Dynamo_IV : gregtech.api.enums.ItemList.Hatch_Dynamo_LuV).get(1);
+            for (int i = 0; i < 2; i++) (g.fluidIn[i] = r.mFluidInputs[i].copy()).amount *= 2;
+            g.changed = true;
+            out.got = out.most = out.volts = 0;
+            int warm = 0, n = 0;
+            while (out.got == 0 && warm++ < 9000) {
+                g.charge = 0;
+                time();
+            }
+            out.got = out.most = 0;
+            nanos = steps = 0;
+            g.own.removeTag("LFTR72"); // from the beginning of a burn
+            for (int i = 0; i < 2; i++) (g.fluidIn[i] = r.mFluidInputs[i].copy()).amount *= 2;
+            while ((g.fluidIn[0] != null || g.own.hasKey("LFTR72")) && n++ < 9000) {
+                g.overclock = level;
+                g.charge = level > 0 ? 10_000 : 0;
+                time();
+                if (n == 100) reload();
+            }
+            int bad = 0;
+            for (int i = 0; i < 4; i++) {
+                int want = 0, got = 0;
+                for (int k = 0; k < 4; k++) if (r.mFluidOutputs[k].isFluidEqual(r.mFluidOutputs[i])) want += 2 * r.mFluidOutputs[k].amount;
+                for (net.minecraftforge.fluids.FluidStack q : g.fluidOut) if (q != null && q.isFluidEqual(r.mFluidOutputs[i])) got += q.amount;
+                if (want != got) bad++;
+            }
+            double raw = 2.0 * theirs * r.mDuration;
+            SelfTest.log(String.format("RIVAL Aether Salt Reactor x%d, %s: warm in %d ticks (5000), %.0f EU a tick (GregTech's %d), %.0f%% of its EU from a burn, at most %d A, %.2f us a tick", level + 1, r.mFluidInputs[0].getLocalizedName(), warm, (double) out.got / n, theirs, 100 * out.got / raw, out.most, nanos / 1000.0 / steps));
+            if (bad > 0 || Math.abs(out.got / raw - 1.1) > .001 || (double) out.got / n < theirs * (level == 0 ? 1.9 : 7) || out.volts != ItemVoltageCore.volts(grade) || warm > 2600) s += grade + " x" + (level + 1) + ": " + out.got + " of " + raw + " in " + n + ", " + bad + " fluids wrong, warm " + warm + ", status " + g.status + " " + GrandWork.of(GrandKind.LFTR).note(g) + "; ";
+        }
+        t.world.setBlockToAir(out.xCoord, out.yCoord, out.zCoord);
+        check(s.isEmpty(), "Aether Salt Reactor: twice the power of GregTech's and a tenth more from its fuel, four times that on magic, all its fluids back, through a reload (" + s + ")");
+    }
+
+    private void bed() {
+        TileGrandMachine g = stand(GrandKind.THORIUM);
+        for (int d = 1; d < 10; d++) for (int a = -4; a < 5; a++) for (int h = 1; h < 11; h++) if (Math.abs(d - 5) < 4 || Math.abs(a) < 4) air(g, d, a, h);
+        net.minecraftforge.fluids.Fluid helium = gregtech.api.enums.Materials.Helium.getGas(1).getFluid(), cold = gregtech.api.util.GTModHandler.getIC2Coolant(1).getFluid();
+        String s = "";
+        for (int level = 0; level < 4; level += 3) {
+            fresh(5);
+            for (int i = 0; i < 8; i++) g.slots[i] = ThoriumWork.stock(i);
+            ItemStack b = new ItemStack(com.valier.tweaks.ModBlocks.barrel, 1, com.valier.tweaks.storage.BarrelTier.HV);
+            NBTTagCompound root = new NBTTagCompound(), tag = new NBTTagCompound(), store = new NBTTagCompound();
+            store.setTag("Item", new ItemStack(bartworks.common.tileentities.multis.MTEThoriumHighTempReactor.THTRMaterials.aTHTR_Materials, 1, 4).writeToNBT(new NBTTagCompound()));
+            store.setLong("Amount", 675_000);
+            tag.setTag("Store", store);
+            root.setTag(com.valier.tweaks.storage.BarrelClicks.ITEM_TAG, tag);
+            b.setTagCompound(root);
+            if (!g.valid(8, b)) s += "refuses the barrel; ";
+            g.slots[8] = b;
+            g.fluidIn[0] = new net.minecraftforge.fluids.FluidStack(helium, 730_000);
+            g.changed = true;
+            nanos = steps = 0;
+            double hot = 0, paid = 0;
+            int n = 0;
+            do {
+                g.fluidIn[1] = new net.minecraftforge.fluids.FluidStack(cold, 1_000_000);
+                g.overclock = level;
+                g.charge = level > 0 ? 10_000 : 0;
+                g.eu = g.euCap();
+                time();
+                paid += g.euCap() - g.eu;
+                for (int i = 0; i < g.fluidOut.length; i++) if (g.fluidOut[i] != null) {
+                    hot += g.fluidOut[i].amount;
+                    g.fluidOut[i] = null;
+                }
+                if (n == 500) reload();
+            } while (n++ < 400_000 && g.finished == 0);
+            int balls = 0, loose = 0;
+            for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + g.outs(); i++) if (g.slots[i] != null) {
+                if (g.slots[i].getItemDamage() == 5) balls += g.slots[i].stackSize;
+                if (g.slots[i].getItemDamage() == 6) loose += g.slots[i].stackSize;
+            }
+            long left = g.slots[8] == null ? 0 : g.slots[8].getTagCompound().getCompoundTag(com.valier.tweaks.storage.BarrelClicks.ITEM_TAG).getCompoundTag("Store").getLong("Amount");
+            SelfTest.log(String.format("RIVAL Aether Thorium Reactor x%d: a cycle in %d ticks (GregTech's 648000), %.0f mB of hot coolant a tick (4800), %.0f M EU (2488 M), %d balls, %d pellets, %d left, %.2f us a tick", level + 1, n, hot / n, paid / 1e6, balls, loose, left, nanos / 1000.0 / steps));
+            if (hot != 3_110_400_000D || balls != 52 || loose != 47 || left != 671_625 || n > (level == 0 ? 324_100 : 81_100) || paid > 1.25e9) s += "x" + (level + 1) + " " + hot + " mB in " + n + ", " + paid + " EU, " + balls + "/" + loose + "/" + left + ", status " + g.status + " " + GrandWork.of(GrandKind.THORIUM).note(g) + "; ";
+        }
+        check(s.isEmpty(), "Aether Thorium Reactor: the same heat from the same pellets as GregTech's in half the time for half the EU, an eighth on magic; the barrel comes back, through a reload (" + s + ")");
+    }
+
+    /** What works in pulses pays for a whole pulse of magic or for none. */
+    private void billing() {
+        String s = "";
+        TileGrandMachine g = stand(GrandKind.CLEANROOM);
+        for (int i = 0; i < 3; i++) {
+            fresh(5);
+            double fee = g.drain(3) * 20, had = i == 0 ? fee - 1 : i == 1 ? fee : 0;
+            int top = 0;
+            g.charge = had;
+            g.level = 0; // shown until the next pulse
+            for (int n = 0; n < 20; n++) {
+                g.eu = g.euCap();
+                g.overclock = 3;
+                time();
+                top = Math.max(top, g.level);
+            }
+            if (g.status != TileRecipeMachine.RUNNING || top != (i == 1 ? 3 : 0) || Math.abs(g.charge - (i == 1 ? 0 : had)) > .001) s += "cleanroom with " + had + " of " + fee + ": level " + top + ", " + g.charge + " left, status " + g.status + "; ";
+        }
+        t.clear();
+        m = solo(SoloKind.CHARGER);
+        fresh(5);
+        m.charge = 5000;
+        for (int n = 0; n < 40; n++) {
+            m.eu = m.euCap();
+            m.overclock = 3;
+            time();
+        }
+        if (m.charge != 5000) s += "an empty charger spends " + (5000 - m.charge) + "; ";
+        check(s.isEmpty(), "Machines that work in pulses pay for a whole pulse of magic or for none (" + s + ")");
     }
 
     /** Clears a place of its own that a taller machine before it may have left full: this deep, this far across, this high. */

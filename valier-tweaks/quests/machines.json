@@ -2532,7 +2532,7 @@
     {
       "key": "machines.solo_charger",
       "name": "§2§lTake Charge",
-      "desc": "Batteries, drills, jetpacks, and a wand that has been empty since Tuesday.\n\nThe §6Arcane Charger§r fills anything that holds power, one after the other, and sends the full ones on by pipe or tag. §6Wands§r it fills with vis, out of magical charge.\n\n§eHow to use it:§r\n1. Put in anything with a battery icon on it. Full ones move to the output.\n2. Its §6voltage§r must be as high as the item's. A jetpack of HV needs an HV core.\n3. For §6wands§r, give it magical charge: blaze powder, shards or an ember pipe.\n\n§eTry it§r\nInsert one partly discharged device rated for this charger and record its starting charge.\n\n§eCheck the result§r\nIts charge rises and the full device moves to the output.\n\n§eIf it stalls§r\nMatch the charger voltage to the device tier before testing another battery.",
+      "desc": "Batteries, drills, jetpacks, and a wand that has been empty since Tuesday.\n\nThe §6Arcane Charger§r fills anything that holds power, one after the other, and sends the full ones on by pipe or tag. §6Wands§r it fills with vis, out of magical charge.\n\n§eHow to use it:§r\n1. Put in anything with a battery icon on it. Full ones move to the output.\n2. Its §6voltage§r must be as high as the item's. A jetpack of HV needs an HV core.\n3. For §6wands§r, give it magical charge: blaze powder, shards or an ember pipe.\n\n§eTry it§r\nInsert one partly discharged device rated for this charger and record its starting charge.\n\n§eCheck the result§r\nIts charge rises and the full device moves to the output.\n\n§eIf it stalls§r\nMatch the charger voltage to the device tier before testing another battery.\n\n§eCheck the charge§r\nKeep five ticks of boost charge in reserve. A device charged from magic needs extra charge for its contents. An empty tray or a full device spends no boost charge.",
       "icon": {
         "id": "valiertweaks:arcane_machine_4",
         "damage": 1
@@ -2594,7 +2594,7 @@
     {
       "key": "machines.solo_station",
       "name": "§2§lPercussive Maintenance",
-      "desc": "Your wrench is one good knock away from being two halves of a wrench.\n\nThe §6Arcane Maintenance Station§r repairs tools and armour for 200 EU a point. Put them in, or just walk past: it takes care of what you §6wear§r and what is on your §6hotbar§r within 8 blocks. Each tier of Voltage Core adds 2 blocks.\n\n[note]Tinkers' tools, powered tools and turbine rotors are not its line of work.[/note]\n\n§eHow to use it:§r\n1. Give it EU and put it where you walk by often.\n2. Or send worn tools in from a barrel by §6Items from§r, and back by §6Items to§r.\n3. It costs 200 EU for each point of damage. A nearly broken drill is a big bill, so let it take its time.\n\n§eTry it§r\nFeed a worn supported tool into the powered station and compare its durability before and after repair.\n\n§eCheck the result§r\nCollect it from the output and keep the return barrel separate.\n\n§eIf it stalls§r\nCheck that the tool can be serviced and the station has enough EU.",
+      "desc": "Your wrench is one good knock away from being two halves of a wrench.\n\nThe §6Arcane Maintenance Station§r repairs tools and armour for 200 EU a point. Put them in, or just walk past: it takes care of what you §6wear§r and what is on your §6hotbar§r within 8 blocks. Each tier of Voltage Core adds 2 blocks.\n\n[note]Tinkers' tools, powered tools and turbine rotors are not its line of work.[/note]\n\n§eHow to use it:§r\n1. Give it EU and put it where you walk by often.\n2. Or send worn tools in from a barrel by §6Items from§r, and back by §6Items to§r.\n3. It costs 200 EU for each point of damage. A nearly broken drill is a big bill, so let it take its time.\n\n§eTry it§r\nFeed a worn supported tool into the powered station and compare its durability before and after repair.\n\n§eCheck the result§r\nCollect it from the output and keep the return barrel separate.\n\n§eIf it stalls§r\nCheck that the tool can be serviced and the station has enough EU.\n\n§eCheck the charge§r\nReserve 20 ticks of boost charge as well as the energy for repairs. Check one worn tool first. If there is no repair the reserve stays in the station.",
       "icon": {
         "id": "valiertweaks:arcane_machine_4",
         "damage": 2
@@ -2967,7 +2967,7 @@
     {
       "key": "machines.solo_regulator",
       "name": "§6§lGoldilocks",
-      "desc": "Too hot, and it warps. Too cold, and it cracks. Machines are as fussy as bears.\n\nEvery Valier machine that touches an §6Arcane Temperature Regulator§r works §620% faster§r, and up to 50% when you overclock it with magic. Put it in the middle: it has six sides. Multiblocks count too.\n\n§eHow to use it:§r\n1. Place it so that it touches as many machines as it can. Six is the most.\n2. Give it power. The menu says how many it helps.\n3. It is worth most beside slow machines: autoclave, fermenter, blast furnace parts.\n4. Two regulators on one machine don't add up.\n\n§eTry it§r\nPlace the regulator directly against a slow active machine and give it power.\n\n§eCheck the result§r\nCheck the assisted-machine count, then compare two identical batches with the regulator on and off.\n\n§eIf it stalls§r\nA diagonal neighbour does not share a face. Move the regulator against the machine.",
+      "desc": "Too hot, and it warps. Too cold, and it cracks. Machines are as fussy as bears.\n\nEvery Valier machine that touches an §6Arcane Temperature Regulator§r works §620% faster§r, and up to 50% when you overclock it with magic. Put it in the middle: it has six sides. Multiblocks count too.\n\n§eHow to use it:§r\n1. Place it so that it touches as many machines as it can. Six is the most.\n2. Give it power. The menu says how many it helps.\n3. It is worth most beside slow machines: autoclave, fermenter, blast furnace parts.\n4. Two regulators on one machine don't add up.\n\n§eTry it§r\nPlace the regulator directly against a slow active machine and give it power.\n\n§eCheck the result§r\nCheck the assisted-machine count, then compare two identical batches with the regulator on and off.\n\n§eIf it stalls§r\nA diagonal neighbour does not share a face. Move the regulator against the machine.\n\n§eCheck the charge§r\nTest the same job with no boost and with a full 10-tick charge. A powered regulator falls back to its ordinary rate when magic is short. Keep the assisted machine in contact on one face.",
       "icon": {
         "id": "valiertweaks:arcane_machine_3",
         "damage": 12
@@ -7463,7 +7463,7 @@
     {
       "key": "machines.grand_arcane_cleanroom",
       "name": "§5§lNot a Speck",
-      "desc": "GregTech's cleanroom is a sealed hall of plascrete, filters, one door and an hour of looking for the leak. This one is a machine.\n\n§eHow to use it:§r\n1. Build it, give it EU, and every GregTech single block and every Valier machine near it counts as being in a §6clean room§r.\n2. It reaches 12 blocks each way at LV and 4 more with each §6Voltage Core§r, up to 48. Magic adds to it.\n3. There are no walls. Pipes, cables and players may come and go.\n4. The menu says how many machines it keeps clean.\n\n§eIf it stops:§r\n- The power goes, and so does the clean air. Give it a buffer.\n- It doesn't make low gravity. Some wafers still want a space station.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]\n\n§eTry it§r\nForm the Cleanroom and power it. Place a compatible engraver inside its listed reach and select a cleanroom recipe.\n\n§eCheck the result§r\nThe nearby engraver can clear its cleanroom requirement. Move it closer if the requirement persists.\n\n§eIf it stalls§r\nCheck the room's power and distance. A missing low-gravity condition is separate.",
+      "desc": "GregTech's cleanroom is a sealed hall of plascrete, filters, one door and an hour of looking for the leak. This one is a machine.\n\n§eHow to use it:§r\n1. Build it, give it EU, and every GregTech single block and every Valier machine near it counts as being in a §6clean room§r.\n2. It reaches 12 blocks each way at LV and 4 more with each §6Voltage Core§r, up to 48. Magic adds to it.\n3. There are no walls. Pipes, cables and players may come and go.\n4. The menu says how many machines it keeps clean.\n\n§eIf it stops:§r\n- The power goes, and so does the clean air. Give it a buffer.\n- It doesn't make low gravity. Some wafers still want a space station.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]\n\n§eTry it§r\nForm the Cleanroom and power it. Place a compatible engraver inside its listed reach and select a cleanroom recipe.\n\n§eCheck the result§r\nThe nearby engraver can clear its cleanroom requirement. Move it closer if the requirement persists.\n\n§eIf it stalls§r\nCheck the room's power and distance. A missing low-gravity condition is separate.\n\n§eCheck the charge§r\nTest a receiver near the edge of the field. Overclocking requires 20 ticks of magic. When it runs out, machines outside ordinary reach lose the cleanroom service. Restore charge or move them closer.",
       "icon": {
         "id": "valiertweaks:grand_machine_2",
         "damage": 0
@@ -7802,7 +7802,7 @@
     {
       "key": "machines.grand_thaumic_heat_exchanger",
       "name": "§8§lHot Stuff",
-      "desc": "Reactors, plasma and lava make heat. Turbines want steam. GregTech's heat exchanger joins the two, and explodes if the water stops.\n\n§eHow to use it:§r\n1. Bring a hot fluid: §6lava§r, hot coolant, molten salt. And §6distilled water§r, 1 L for each 160 L of steam.\n2. §6Steam§r gives steam. §6Superheated§r gives superheated steam, for the turbines that take it.\n3. It uses no EU. It gives a tenth more steam than GregTech's, and up to half more with magic.\n4. The cooled fluid comes out too. Send coolant back to the reactor. Lava comes out as pahoehoe lava.\n\n§eIf it stops:§r\n- §6No water§r: it waits. It §6never§r explodes.\n- Distilled water, not plain water.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]\n\n§eTry it§r\nSelect Steam and supply a supported hot liquid plus distilled water. Connect separate steam and cooled-fluid outlets.\n\n§eCheck the result§r\nCheck that both streams leave before trying the superheated mode.\n\n§eIf it stalls§r\nOrdinary water cannot replace a specified distilled-water input.",
+      "desc": "Reactors, plasma and lava make heat. Turbines want steam. GregTech's heat exchanger joins the two, and explodes if the water stops.\n\n§eHow to use it:§r\n1. Bring a hot fluid: §6lava§r, hot coolant, molten salt. And §6distilled water§r, 1 L for each 160 L of steam.\n2. §6Steam§r gives steam. §6Superheated§r gives superheated steam, for the turbines that take it.\n3. It uses no EU. It gives a tenth more steam than GregTech's, and up to half more with magic.\n4. The cooled fluid comes out too. Send coolant back to the reactor. Lava comes out as pahoehoe lava.\n\n§eIf it stops:§r\n- §6No water§r: it waits. It §6never§r explodes.\n- Distilled water, not plain water.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]\n\n§eTry it§r\nSelect Steam and supply a supported hot liquid plus distilled water. Connect separate steam and cooled-fluid outlets.\n\n§eCheck the result§r\nCheck that both streams leave before trying the superheated mode.\n\n§eIf it stalls§r\nOrdinary water cannot replace a specified distilled-water input.\n\n§eCheck the charge§r\nKeep one outlet for steam and a separate outlet for cooled fluid. Five ticks of magic pay for a boosted pulse. Below that amount it runs at normal speed. The exchanger waits if either product cannot fit.",
       "icon": {
         "id": "valiertweaks:grand_machine_2",
         "damage": 4
@@ -11439,6 +11439,63 @@
             {
               "id": "valiertweaks:grand_machine_5",
               "damage": 15
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_aether_salt_reactor",
+      "name": "§b§lAether Salt Reactor",
+      "desc": "§eWhy§r\nTurn prepared fuel into EU: twice the power of the reactor it replaces and a tenth more from the same fuel. Magic makes it up to four times stronger again.\n\n§eTry it§r\nUpgrade the Liquid Fluoride Thorium Reactor. Project 7 wide, 7 deep and 4 high. Clear both 5 by 5 cavities and all four roof vents. Put 64 and 18 Reactor I casings in slots 1 and 2, 48 Reactor II shields in 3, four matching EV dynamos in 4 to 7, four IV mufflers in 8 and maintenance in 9.\n\n§eCheck the result§r\nFit an EV core. Place a rated EU receiver at the front. Meter 100 mB LFTR Fuel 1 and 200 mB Lithium Tetrafluoroberyllate. Allow 2,500 ticks to warm. Check the receiver for 72,089,600 EU and keep separate product tanks ready.\n\n§eIf it stalls§r\nStart with 32 EV amps. At charged x4 the receiver must take 128 amps for the full boost. Budget cables accordingly. The violet orbit means magic paid for faster discharge. If the machine stops, check the outputs, roof, cavity, dynamo tier and receiver before feeding more.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_6",
+        "damage": 0
+      },
+      "x": 672,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_iv",
+        "machines.grand_aether_fuel_refinery"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_6",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_aether_thorium_reactor",
+      "name": "§b§lAether Thorium Reactor",
+      "desc": "§eWhy§r\nRun a second power route through hot coolant, twice as much of it as from the reactor this replaces, for half the EU. Store the coolant for heat exchange and recover burned pellets from each cycle.\n\n§eTry it§r\nUpgrade the Thorium High Temperature Reactor. Project an 11 by 11 cylinder, 12 high. Keep the centre air clear. Load slots 1 to 7 with 64 radiation-proof casings each and 52 in slot 8. In 9 use an unlinked packed HV barrel with 675,000 TRISO pellets. Install an IV core.\n\n§eCheck the result§r\nIn Heat mode retain 730,000 mB helium, supply IC2 coolant continuously and pipe hot coolant to heat exchange. A full-stock order consumes 3,375 pellets for 52 burned balls and 47 singles. Normal operation takes 324,000 ticks at 3,648 EU per tick.\n\n§eIf it stalls§r\nKeep both fluid lines clear. Violet hoops mean paid acceleration. At x4 supply four times the coolant and 40 magic per tick for 81,000 ticks. If power stalls check your pellet count. A smaller load takes more power. Use Drain before a move.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_6",
+        "damage": 1
+      },
+      "x": 720,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_6",
+              "damage": 1
             }
           ],
           "consume": false

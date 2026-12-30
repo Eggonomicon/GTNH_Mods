@@ -1131,3 +1131,5 @@ tile.valiertweaks.heliostat_spire.name=Heliostat Spire
 tile.valiertweaks.aether_sparge_tower.name=Aether Sparge Tower
 tile.valiertweaks.prismatic_salt_works.name=Prismatic Salt Works
 tile.valiertweaks.aether_fuel_refinery.name=Aether Fuel Refinery
+tile.valiertweaks.aether_salt_reactor.name=Aether Salt Reactor
+tile.valiertweaks.aether_thorium_reactor.name=Aether Thorium Reactor

@@ -136,6 +136,8 @@ public class SoloMenu extends RecipeMenu {
                 t.setBoolean("DryFront", TransformerFlow.port(m.mode, m.facing, m.facing, true));
             }
             t.setLong("OutV", GridWork.managed(kind) ? GridWork.voltage(m, false) : PowerRules.voltage(kind, m.mode, m.volts(), false));
+            if (kind == GrandKind.LFTR && MachineProfile.gregTech() && m instanceof TileGrandMachine)
+                t.setLong("OutV", LFTRWork.outputVolts((TileGrandMachine)m));
             t.setLong("InV", GridWork.managed(kind) ? GridWork.voltage(m, true) : PowerRules.voltage(kind, m.mode, m.volts(), true));
         }
         t.setDouble("EU", m.eu);
@@ -185,8 +187,14 @@ public class SoloMenu extends RecipeMenu {
             if (!MachineProfile.gregTech() || st == null) return false;
             return m instanceof TileGrandMachine ? m.valid(slot, st) : NuclearSaltWork.slot(slot, st);
         }
+        if (kind == GrandKind.LFTR && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : LFTRWork.slot(slot, st));
         if (kind == GrandKind.SPARGE && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && SpargeWork.slot(slot, st);
+        if (kind == GrandKind.THORIUM && slot >= 0 && slot < TileRecipeMachine.IN) {
+            if (!MachineProfile.gregTech() || st == null) return false;
+            return m instanceof TileGrandMachine ? m.valid(slot, st) : ThoriumWork.slot(slot, st);
+        }
         if (kind == GrandKind.FUEL_PROCESSING && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && FuelProcessingWork.slot(slot, st);
         if (kind == GrandKind.OXIDE && slot >= 0 && slot < TileRecipeMachine.IN)
@@ -227,8 +235,14 @@ public class SoloMenu extends RecipeMenu {
             if (!MachineProfile.gregTech() || st == null) return false;
             return m instanceof TileGrandMachine ? m.valid(slot, st) : NuclearSaltWork.slot(slot, st);
         }
+        if (kind == GrandKind.LFTR && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : LFTRWork.slot(slot, st));
         if (kind == GrandKind.SPARGE && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && SpargeWork.slot(slot, st);
+        if (kind == GrandKind.THORIUM && slot >= 0 && slot < TileRecipeMachine.IN) {
+            if (!MachineProfile.gregTech() || st == null) return false;
+            return m instanceof TileGrandMachine ? m.valid(slot, st) : ThoriumWork.slot(slot, st);
+        }
         if (kind == GrandKind.FUEL_PROCESSING && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && FuelProcessingWork.slot(slot, st);
         if (kind == GrandKind.OXIDE && slot >= 0 && slot < TileRecipeMachine.IN)
