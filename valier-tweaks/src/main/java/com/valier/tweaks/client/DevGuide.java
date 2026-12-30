@@ -22,7 +22,8 @@ public final class DevGuide {
     static final boolean ENABLED = "guide".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
     /** Pages, some scrolled down so far. */
     private static final String[] PAGE = { "arcane_boiler", "arcane_boiler#60", "arcane_boiler#250", "arcane_boiler#440", "arcane_boiler#700", "arcane_macerator", "arcane_macerator#1000",
-        "blocks#120", "single_blocks#160", "single_blocks#420", "voltage_cores", "voltage_cores#250", "index" };
+        "blocks#120", "single_blocks#160", "single_blocks#420", "voltage_cores", "voltage_cores#250", "index", "grand", "grand#400", "grand_blocks", "grand_hatches",
+        "runic_cryogenic_condenser", "runic_cryogenic_condenser#300", "runic_cryogenic_condenser#700", "celestial_beam_line", "thaumic_ore_drilling_rig", "arcane_cleanroom" };
 
     private int wait, shot = -1;
 

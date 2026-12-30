@@ -229,6 +229,14 @@ public final class QuestSelfTest {
                 return com.valier.tweaks.machine.SoloKind.PAGE - 1;
             case "arcane_machine_4":
                 return (com.valier.tweaks.machine.SoloKind.ALL.length - 1) % com.valier.tweaks.machine.SoloKind.PAGE;
+            case "grand_machine":
+                return com.valier.tweaks.machine.GrandKind.PAGE - 1;
+            case "grand_machine_2":
+                return (com.valier.tweaks.machine.GrandKind.ALL.length - 1) % com.valier.tweaks.machine.GrandKind.PAGE;
+            case "grand_part":
+                return com.valier.tweaks.machine.GrandShape.KINDS - 1;
+            case "grand_hatch":
+                return com.valier.tweaks.machine.BlockGrandPart.HATCHES.length - 1;
             case "steam_machine":
                 return com.valier.tweaks.machine.SteamKind.ALL.length - 1;
             default:
