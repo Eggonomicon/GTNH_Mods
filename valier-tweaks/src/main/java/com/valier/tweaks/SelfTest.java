@@ -177,7 +177,7 @@ public final class SelfTest {
             && !"xpcrafter".equals(step) && !"railboiler".equals(step) && !"mod".equals(step) && !"pipes".equals(step) && !"pipeperf".equals(step)
             && !"barrels".equals(step) && !"barrelperf".equals(step) && !"barrelcontroller".equals(step) && !"barrelskins".equals(step) && !"tankbarrels".equals(step) && !"tankcontroller".equals(step) && !"aestorage".equals(step) && !"conduits".equals(step) && !"conduitperf".equals(step) && !"machines".equals(step) && !"steammachines".equals(step) && !"solomachines".equals(step) && !"soloworks".equals(step) && !"grandmachines".equals(step) && !"recipedump".equals(step) && !"satchels".equals(step)
             && !"grid".equals(step) && !"gridperf".equals(step) && !"gridbalance".equals(step) && !"gtpipes".equals(step) && !"cost".equals(step) && !"pipebench".equals(step)
-            && !"oplock".equals(step) && !"quests".equals(step) && !"wand".equals(step) && !"pdimreset".equals(step) && !"pdimterrain".equals(step) && !"spectate".equals(step)
+            && !"oplock".equals(step) && !"quests".equals(step) && !"wand".equals(step) && !"pdimreset".equals(step) && !"pdimterrain".equals(step) && !"spectate".equals(step) && !"chunkstream".equals(step)
             && !"filterpages".equals(step) && !"filterperf".equals(step) && !"moon".equals(step) && !"space".equals(step)
             && !"prism".equals(step) && !"essentia".equals(step) && !"essentiaperf".equals(step) && !"trades".equals(step)
             && !"planets".equals(step) && !"planettrades".equals(step) && !"bosses".equals(step) && !"lamps".equals(step)) {
@@ -222,6 +222,7 @@ public final class SelfTest {
             else if ("pdimreset".equals(step)) new PdimResetSelfTest().start();
             else if ("pdimterrain".equals(step)) new PdimTerrainSelfTest().start();
             else if ("spectate".equals(step)) new SpectateSelfTest().start();
+            else if ("chunkstream".equals(step)) new ChunkStreamSelfTest().start(); // 2.24.2, not in "all": needs saved land
             else if ("moon".equals(step)) { // 2.6.0, with Galacticraft (not in "all": three runs, see MoonSelfTest)
                 if (cpw.mods.fml.common.Loader.isModLoaded("GalacticraftCore")) new com.valier.tweaks.moon.MoonSelfTest().start();
                 else summary();
