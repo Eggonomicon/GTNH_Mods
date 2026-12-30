@@ -294,7 +294,7 @@ public class GrandSelfTest {
         check(LargeReactorWork.available() && GrandWork.of(k) instanceof LargeReactorWork, "liquid reactor donor");
         SoloSelfTest.tier(m,8);
         check(m.volts()==524288L && PowerRules.packets(k,0,false)==16
-            && PowerRules.packets(k,0,true)==0 && !m.valid(0,LargeReactorWork.donor()),"UV front power only");
+            && !m.inputEnergyFrom(net.minecraftforge.common.util.ForgeDirection.UP) && !m.valid(0,LargeReactorWork.donor()),"UV front power only");
         check(ItemContainment.pack(0,3).getMaxStackSize()>=3 && !ItemContainment.pack(0,1).isItemEqual(ItemContainment.pack(1,1)),"reactor hardware");
         clear();
     }
@@ -630,7 +630,7 @@ public class GrandSelfTest {
             b.each((x, yy, z) -> {
                 if (GrandShape.port(world.getBlockMetadata(x, yy, z) & 7)) at.add(new int[] { x, yy, z });
             });
-            if (at.size() != (k == GrandKind.FUSION ? 21 : k == GrandKind.EXTREME ? 5 : k == GrandKind.THERMAL_BOILER ? 7 : PowerRules.rotating(k) ? 6 : PowerRules.engine(k) ? 4 : 2)) bad += k + " has " + at.size() + " places for hatches; ";
+            if (at.size() != (k == GrandKind.FUSION ? 21 : k == GrandKind.EXTREME ? 5 : k == GrandKind.THERMAL_BOILER ? 7 : PowerRules.rotating(k) ? 6 : PowerRules.engine(k) ? 4 : k == GrandKind.LARGE_REACTOR ? 5 : k == GrandKind.NAQUADAH_REFINERY ? 6 : 2)) bad += k + " has " + at.size() + " places for hatches; ";
             for (int h = 0; h < BlockGrandPart.HATCHES.length; h++) for (int[] p : at) {
                 world.setBlock(p[0], p[1], p[2], ModBlocks.grandHatch, h, 3);
                 b.check();

@@ -373,6 +373,21 @@ final class FarmSelfTest {
             if (v != null && v.getItem() == Items.wheat) wheat += v.stackSize;
         }
         check(wheat == 4 * GardenWork.HARVESTS && b.slots[0] != null && b.slots[0].stackSize == 4 && b.fluidIn[0] == null, "one watered wheat round");
+        t.clear();
+        // a full IV bed of melons fills more than 32 stacks; all of them must live through a restart
+        b = large(GrandKind.GREENHOUSE, 2, 5);
+        b.mode = 2;
+        for (int i = 0; i < 9; i++) b.slots[i] = new ItemStack(Items.melon_seeds, 64);
+        b.fluidIn[0] = new FluidStack(FluidRegistry.WATER, b.fluidCap());
+        b.changed = true;
+        step(b, 1);
+        int before = 0, after = 0, stacks = b.job == null ? 0 : b.job.out.length;
+        if (b.job != null) for (ItemStack i : b.job.out) before += i == null ? 0 : i.stackSize;
+        NBTTagCompound n = new NBTTagCompound();
+        b.writeToNBT(n);
+        b.readFromNBT(n);
+        if (b.job != null) for (ItemStack i : b.job.out) after += i == null ? 0 : i.stackSize;
+        check(stacks > 32 && before > 2048 && before == after, "Garden: " + before + " melon slices in " + stacks + " stacks live through a restart (" + after + ")");
     }
 
     private void inside() {
