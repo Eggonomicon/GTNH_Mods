@@ -202,9 +202,47 @@ public final class MachineSelfTest {
         for (int k = 0; k < 4; k++) used[k] = 64 - (player.inventory.getStackInSlot(k) == null ? 0 : player.inventory.getStackInSlot(k).stackSize);
         check(left == 0 && b.length == 5 && java.util.Arrays.equals(used, java.util.Arrays.copyOf(n5, 4)), "Build it: placed from the player's inventory, exactly the blocks it needs ("
             + left + " missing, used " + java.util.Arrays.toString(used) + ")");
+        longer(b);
         player.capabilities.isCreativeMode = op;
         for (int k = 0; k < 4; k++) player.inventory.setInventorySlotContents(k, null);
         clear();
+    }
+
+    /** 2.24.3: "Make it longer" on a finished one, 5 to 6 to 7, and what stops it. */
+    private void longer(TileArcaneBoiler b) {
+        b.steam = 9_000_000;
+        player.inventory.clearInventory(null, -1);
+        player.inventory.mainInventory[0] = new ItemStack(ModBlocks.machinePart, 6, BlockMachinePart.CASING);
+        player.inventory.mainInventory[1] = new ItemStack(ModBlocks.machinePart, 11, BlockMachinePart.SHELL);
+        String no = b.extend(player, 6), no2 = b.extend(player, 6);
+        check(no == null && b.length == 6 && Shape.is(b.getWorldObj(), b.xCoord + Shape.offset(b.facing, 0, 3, 5)[0], b.yCoord + 2, b.zCoord + Shape.offset(b.facing, 0, 3, 5)[2], BlockMachinePart.TANK)
+            && player.inventory.mainInventory[0].stackSize == 3 && player.inventory.mainInventory[1].stackSize == 5,
+            "Make it longer: 5 to 6 for 3 casings and 6 shells, its tanks move back (" + no + ")");
+        check(no2 != null && b.steam == 9_000_000, "it keeps its steam");
+        String lacks = b.extend(player, 7);
+        check(lacks != null && lacks.contains("1 x") && b.length == 6 && player.inventory.mainInventory[1].stackSize == 5, "one shell short: nothing is touched (" + lacks + ")");
+        player.inventory.mainInventory[1].stackSize = 6;
+        int[] o = Shape.offset(b.facing, 1, 2, 6);
+        b.getWorldObj().setBlock(b.xCoord + o[0], b.yCoord + o[1], b.zCoord + o[2], net.minecraft.init.Blocks.stone);
+        String blocked = b.extend(player, 7);
+        check(blocked != null && blocked.contains("in the way") && b.length == 6, "a block in the way: nothing is touched, and it says where (" + blocked + ")");
+        b.getWorldObj().setBlockToAir(b.xCoord + o[0], b.yCoord + o[1], b.zCoord + o[2]);
+        String last = b.extend(player, 7);
+        check(last == null && b.length == 7 && player.inventory.mainInventory[0] == null && player.inventory.mainInventory[1] == null
+            && b.steam == 9_000_000 && b.extend(player, 8) != null, "6 to 7, and 7 is the most (" + last + ")");
+        // back to 5 for what follows
+        b.unform();
+        for (int h = 0; h <= 3; h++) for (int d = 5; d < 7; d++) for (int a = -1; a <= 1; a++) {
+            int[] q = Shape.offset(b.facing, a, h, d);
+            b.getWorldObj().setBlockToAir(b.xCoord + q[0], b.yCoord + q[1], b.zCoord + q[2]);
+        }
+        for (int a = -1; a <= 1; a++) {
+            int[] q = Shape.offset(b.facing, a, 3, 4);
+            b.getWorldObj().setBlock(b.xCoord + q[0], b.yCoord + q[1], b.zCoord + q[2], ModBlocks.machinePart, BlockMachinePart.TANK, 3);
+        }
+        b.find();
+        b.steam = 0;
+        check(b.length == 5, "and 5 long again without its last two rows");
     }
 
     /** What the later checks use, so pipes have joined up by then. */

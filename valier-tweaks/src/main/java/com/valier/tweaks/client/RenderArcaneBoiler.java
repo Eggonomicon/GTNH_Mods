@@ -258,13 +258,16 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
     private static void moving(TileArcaneBoiler b, int l, float time) {
         Tessellator t = Tessellator.instance;
         int level = b.shownLevel & 7;
-        boolean magic = (b.shownLevel & 8) != 0 && b.shownFire;
+        boolean low = !b.shownFire && b.shownBanked(), burns = b.shownFire || low; // 2.24.3: low while its tank is full
+        boolean magic = (b.shownLevel & 8) != 0 && burns;
+        if (low) time *= .35F;
         double pulse = .5 + .5 * Math.sin(time * .09);
         bright();
-        if (b.shownFire) {
+        if (burns) {
             MachineMesh.bind(magic ? MachineMesh.FIRE_VIOLET : MachineMesh.FIRE);
             t.startDrawingQuads();
-            t.setColorOpaque_F(1, 1, 1);
+            float f = low ? .7F : 1;
+            t.setColorOpaque_F(f, f, f);
             int fr = (int) (time / Math.max(1, 3 - level * .6));
             fireFront(-.42, .42, .40, 1.52, .62, fr);
             fireFront(-.42, .42, .36, 1.2, .44, fr + 3);
@@ -299,7 +302,7 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
         OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, 1, 0);
         GL11.glAlphaFunc(GL11.GL_GREATER, 0.02F);
         GL11.glDepthMask(false);
-        float on = b.shownFire ? (float) (.75 + .25 * pulse) : .45F;
+        float on = burns ? (float) (.75 + .25 * pulse) : .45F;
         rune(MachineMesh.RUNE_FLAME, on, 0, l);
         rune(MachineMesh.RUNE_A, on, 1, l);
         rune(MachineMesh.RUNE_B, on, 2, l);
@@ -309,7 +312,7 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
         t.setColorRGBA_F(1, 1, 1, 1);
         for (int k = -1; k <= 1; k++) glass(k, z);
         t.draw();
-        if (magic) circles(l, level, time, (float) pulse);
+        if (magic) circles(l, level, time, (float) pulse, low ? .6F : 1);
         GL11.glDepthMask(true);
         GL11.glAlphaFunc(GL11.GL_GREATER, 0.1F);
         GL11.glDisable(GL11.GL_BLEND);
@@ -378,7 +381,7 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
     }
 
     /** Circles of runes turning round the barrel, one more at each level, and one lying over the chimney. */
-    private static void circles(int l, int level, float time, float pulse) {
+    private static void circles(int l, int level, float time, float pulse, float strong) {
         OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE, 1, 0);
         MachineMesh.bind(MachineMesh.CIRCLE);
         Tessellator t = Tessellator.instance;
@@ -388,14 +391,14 @@ public class RenderArcaneBoiler extends TileEntitySpecialRenderer {
             GL11.glPushMatrix();
             GL11.glTranslated(0, CY, z);
             GL11.glRotatef(time * (1.1F + .5F * i) * (i % 2 == 0 ? 1 : -1), 0, 0, 1);
-            disc(t, 2.05 + .05 * pulse, .55F + .3F * pulse);
+            disc(t, 2.05 + .05 * pulse, (.55F + .3F * pulse) * strong);
             GL11.glPopMatrix();
         }
         GL11.glPushMatrix();
         GL11.glTranslated(0, 5.25, .6);
         GL11.glRotatef(90, 1, 0, 0);
         GL11.glRotatef(time * 1.7F, 0, 0, 1);
-        disc(t, .85, .7F);
+        disc(t, .85, .7F * strong);
         GL11.glPopMatrix();
         OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, 1, 0);
     }

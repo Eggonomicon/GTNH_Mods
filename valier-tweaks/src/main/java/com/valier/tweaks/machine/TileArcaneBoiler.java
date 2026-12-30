@@ -365,9 +365,19 @@ public class TileArcaneBoiler extends TileMachine {
 
     // ---- players see it ------------------------------------------------------------------------------------------------
 
+    /** 2.24.3: its steam tank is full and it is still hot: it waits with a low fire. */
+    private boolean banked() {
+        return status == FULL && heat >= BOILING;
+    }
+
+    /** The same, as a player's client knows it. */
+    public boolean shownBanked() {
+        return shownStatus == FULL && shownHeat * 10 >= BOILING;
+    }
+
     @Override
     void show(NBTTagCompound t) {
-        t.setByte("O", (byte) (made > 0 || status == HEATING || status == RUNNING ? level + (charge > 0 && level > 0 ? 8 : 0) : 0));
+        t.setByte("O", (byte) (made > 0 || status == HEATING || status == RUNNING || banked() ? level + (charge > 0 && level > 0 ? 8 : 0) : 0));
         t.setBoolean("B", status == RUNNING || status == HEATING);
         t.setByte("H", (byte) (heat / 10));
         t.setByte("W", (byte) (water * 50L / WATER_CAP));

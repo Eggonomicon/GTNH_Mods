@@ -10,6 +10,8 @@ import com.valier.tweaks.ValierTweaks;
  * 2.18.0: boxes, many-sided tubes and quads for the big machines' models, in blocks. Every material is its own
  * repeating texture (one repeat a block), and each side is shaded as Minecraft shades blocks. Draw between
  * {@link #start} and {@link #end}, once, into a display list.
+ * 2.24.3: never keep {@link Tessellator#instance}: with Angelica it is another one while a display list is recorded, and what
+ * was kept from then drew nothing afterwards (no fire, runes, glass or circles until the game was restarted).
  */
 final class MachineMesh {
 
@@ -26,7 +28,6 @@ final class MachineMesh {
             TEX[RUNES + k.ordinal()] = new ResourceLocation(ValierTweaks.MODID, "textures/models/rune_" + k.id + ".png");
     }
 
-    static final Tessellator T = Tessellator.instance;
     /** Colour of what comes next, under the shading. */
     static float r = 1, g = 1, b = 1;
 
@@ -40,11 +41,11 @@ final class MachineMesh {
 
     static void start() {
         colour(0xFFFFFF);
-        T.startDrawingQuads();
+        Tessellator.instance.startDrawingQuads();
     }
 
     static void end() {
-        T.draw();
+        Tessellator.instance.draw();
     }
 
     static void colour(int c) {
@@ -57,7 +58,7 @@ final class MachineMesh {
         double s = ny > 0 ? 0.80 + 0.20 * ny : 0.80 + 0.32 * ny;
         s -= 0.12 * Math.abs(nx) * (1 - Math.abs(ny));
         float f = (float) s;
-        T.setColorOpaque_F(r * f, g * f, b * f);
+        Tessellator.instance.setColorOpaque_F(r * f, g * f, b * f);
     }
 
     /** A box, its texture laid in world units, so neighbouring boxes line up. */
@@ -94,10 +95,10 @@ final class MachineMesh {
 
     static void q(double ax, double ay, double az, double au, double av, double bx, double by, double bz, double bu, double bv, double cx,
         double cy, double cz, double cu, double cv, double dx, double dy, double dz, double du, double dv) {
-        T.addVertexWithUV(ax, ay, az, au, av);
-        T.addVertexWithUV(bx, by, bz, bu, bv);
-        T.addVertexWithUV(cx, cy, cz, cu, cv);
-        T.addVertexWithUV(dx, dy, dz, du, dv);
+        Tessellator.instance.addVertexWithUV(ax, ay, az, au, av);
+        Tessellator.instance.addVertexWithUV(bx, by, bz, bu, bv);
+        Tessellator.instance.addVertexWithUV(cx, cy, cz, cu, cv);
+        Tessellator.instance.addVertexWithUV(dx, dy, dz, du, dv);
     }
 
     /**
@@ -144,9 +145,9 @@ final class MachineMesh {
 
     private static void at(int axis, double cx, double cy, double cz, double along, double rad, double t, double u, double v) {
         double c = Math.cos(t) * rad, s = Math.sin(t) * rad;
-        if (axis == 1) T.addVertexWithUV(cx + c, along, cz + s, u, v);
-        else if (axis == 2) T.addVertexWithUV(cx + c, cy + s, along, u, v);
-        else T.addVertexWithUV(along, cy + s, cz + c, u, v);
+        if (axis == 1) Tessellator.instance.addVertexWithUV(cx + c, along, cz + s, u, v);
+        else if (axis == 2) Tessellator.instance.addVertexWithUV(cx + c, cy + s, along, u, v);
+        else Tessellator.instance.addVertexWithUV(along, cy + s, cz + c, u, v);
     }
 
     /** A flat ring (a hoop's side) round the z axis, between two distances. */
