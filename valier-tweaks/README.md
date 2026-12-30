@@ -9,6 +9,7 @@ The newest version is always at https://github.com/Eggonomicon/GTNH_Mods/release
 ## Boiler fixes (2.24.3)
 
 - With Angelica, every machine could lose its fire, runes, glass and circles until the game was restarted (`MachineMesh` kept a `Tessellator` that was only for recording a display list).
+- With a shader pack, the boiler and steam machines are lit side by side like blocks (their surfaces had no direction, so all of a machine was dark or bright at once).
 - A boiler whose steam tank is full keeps a low fire and slow circles while it is hot; it burns nothing extra.
 - A finished boiler or steam machine no longer shows its plain controller block in front of its model.
 - **Make it longer**: a button on a finished Arcane Boiler or steam machine. One block a press, up to 7, from the player's inventory.
