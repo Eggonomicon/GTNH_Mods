@@ -47,6 +47,8 @@ dependencies {
         "${gtnh}/mods/structurelib-1.4.47.jar", // 2.20.0: our multiblocks in the hologram projector, the guide and NEI (only used when loaded)
         // 2.13.1: bosses give MobsInfo their drops (so NEI's Mob Drops map needn't try every roll; only used when loaded).
         "${gtnh}/mods/cropsnh-2.0.142.jar", // 2.24.0: the Crop Manager, the Arcane Farm and the Greenhouse
+        "${gtnh}/mods/InfernalMobs-1.10.7-GTNH.jar", // 2.25.0: the Duskbell Arena
+        "${gtnh}/mods/BloodMagic-1.9.19.jar",
         "${gtnh}/mods/mobsinfo-0.6.2.jar"))
     compileOnly("it.unimi.dsi:fastutil:8.5.18") // 2.24.0: GregTech's mechanical armour names its pairs (the pack has it)
     // 2.6.0: Moon biomes extend Galacticraft's Moon generator (only used when Galacticraft is loaded). Deobfuscated,

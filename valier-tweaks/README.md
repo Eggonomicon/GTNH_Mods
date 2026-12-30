@@ -1225,7 +1225,7 @@ dimension peaceful:
 - **Only personal dimensions:** it refuses everywhere else (the overworld, the Nether, planets).
 - **Saved** with the world (`data/valiertweaks_peaceful.dat`).
 
-**No wild animals** (2.25.0): in every personal dimension, farm animals, squid and other water creatures, and bats don't
+**No wild animals** (2.24.1): in every personal dimension, farm animals, squid and other water creatures, and bats don't
 spawn by themselves, and new land comes without them. Bred animals, spawn eggs, spawners and animals you bring work as
 ever, and animals already there stay. Setting: `pdimNoAnimals` (default true).
 

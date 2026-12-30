@@ -29,7 +29,7 @@ The whole story, step by step: [Ore and byproducts](ore.md).
 
 | Core | EV | IV | LuV | ZPM | UV |
 | --- | --- | --- | --- | --- | --- |
-| Recipes at once | 320 | 384 | 448 | 512 | 576 |
+| At once | 320 | 384 | 448 | 512 | 576 |
 
 One recipe takes 20% of the time and 80% of the EU a tick that GregTech lists.
 

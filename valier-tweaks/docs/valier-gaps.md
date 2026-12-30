@@ -42,6 +42,7 @@ Each recipe is run in our machine and must give GregTech's goods and chances, in
 | Industrial Apiary, Apicultural Acclimatiser | Apiary |
 | Electric Auto Workbench | Worktable |
 | Teleporter | Fold Anchor and Mirror move goods; nothing of ours moves people |
+| Extreme Entity Crusher (14201) | Duskbell Arena (2.25.0): every mob of its table compared, no mob in the world |
 
 ## Recheck: nothing of ours
 
@@ -51,7 +52,6 @@ Monster Repellator, Large Essentia Smeltery, Wireless Charger. The first two are
 
 | GregTech's | Made at | Why |
 |---|---|---|
-| Extreme Entity Crusher (14201) | crafting | the first large machine players miss: mob drops; must keep its entities off the world, for TPS |
 | Decay Warehouse (15751) | EV | one recipe list, passive |
 | Spinmatron-2737 (1033) | ZPM | centrifuge at a scale the Separatorium does not reach |
 | Compact Fusion Computer (32019), FusionTech (965) | LuV, UHV | more tiers for the Aether Fusion Ring rather than a new machine |

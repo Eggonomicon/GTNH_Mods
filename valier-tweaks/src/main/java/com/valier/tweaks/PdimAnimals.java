@@ -14,7 +14,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 
 /**
- * 2.25.0: no wild animals in Personal Space dimensions: farm animals, squid and other water creatures, bats. The game's
+ * 2.24.1: no wild animals in Personal Space dimensions: farm animals, squid and other water creatures, bats. The game's
  * spawner is told to skip its peaceful kinds there, so it doesn't look for places either, and new land comes without
  * its herds. Bred animals, spawn eggs, spawners and animals brought in stay as they are; so do hostile mobs.
  */

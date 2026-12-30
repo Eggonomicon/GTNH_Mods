@@ -244,6 +244,7 @@ public class SoloMenu extends RecipeMenu {
         if (kind == GrandKind.SOLAR_FACTORY && (slot >= 0 && slot < TileRecipeMachine.IN || ComponentSlots.extra(slot)))
             return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : SolarFactoryWork.slot(slot, st));
         if (kind == GrandKind.QUANTUM && slot >= 0 && slot < TileRecipeMachine.IN) return QuantumWork.slot(st);
+        if (kind == GrandKind.ARENA && slot >= 0 && slot < TileRecipeMachine.IN) return MachineProfile.gregTech() && ArenaWork.slot(slot, st);
         if (kind == GrandKind.SCRIPTORIUM && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && (m instanceof TileGrandMachine ? m.valid(slot, st) : ScriptoriumWork.slot(slot, st));
         if (kind == GrandKind.LFTR && slot >= 0 && slot < TileRecipeMachine.IN)
@@ -355,6 +356,7 @@ public class SoloMenu extends RecipeMenu {
         if (kind == GrandKind.SOLAR_FACTORY && (slot >= 0 && slot < TileRecipeMachine.IN || ComponentSlots.extra(slot)))
             return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : SolarFactoryWork.slot(slot, st));
         if (kind == GrandKind.QUANTUM && slot >= 0 && slot < TileRecipeMachine.IN) return QuantumWork.slot(st);
+        if (kind == GrandKind.ARENA && slot >= 0 && slot < TileRecipeMachine.IN) return MachineProfile.gregTech() && ArenaWork.slot(slot, st);
         if (kind == GrandKind.SCRIPTORIUM && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && (m instanceof TileGrandMachine ? m.valid(slot, st) : ScriptoriumWork.slot(slot, st));
         if (kind == GrandKind.LFTR && slot >= 0 && slot < TileRecipeMachine.IN)

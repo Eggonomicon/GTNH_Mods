@@ -28,7 +28,7 @@ The whole story, step by step: [Making your first copy](mass.md).
 
 | Core | EV | IV | LuV | ZPM | UV |
 | --- | --- | --- | --- | --- | --- |
-| Recipes at once | 20 | 24 | 28 | 32 | 36 |
+| At once | 20 | 24 | 28 | 32 | 36 |
 
 One recipe takes 40% of the time and 70% of the EU a tick that GregTech lists.
 

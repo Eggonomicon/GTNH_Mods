@@ -130,7 +130,8 @@ public enum GrandKind implements MachineKind {
     METALWORKS("runic_metalworks", "Runic Metalworks", 0xFF9A3C, 2, true, 32, .16, .8, "Bend", "Lathe", "Draw wire", "Cut", "Press", "Hammer", "Macerate"),
     SEPARATORIUM("astral_separatorium", "Astral Separatorium", 0x5CE0FF, 2, true, 24, .12, .8, "Centrifuge", "Electrolyze", "Mix", "Bathe", "Wash", "Simple wash", "Autoclave",
         "Thermal spin"),
-    MANUFACTORY("cinder_manufactory", "Cinder Manufactory", 0xFF7A3C, 2, true, 32, .16, .8, "Assemble", "Can", "Arc smelt", "Smelt", "Alloy", "Insulate");
+    MANUFACTORY("cinder_manufactory", "Cinder Manufactory", 0xFF7A3C, 2, true, 32, .16, .8, "Assemble", "Can", "Arc smelt", "Smelt", "Alloy", "Insulate"),
+    ARENA("duskbell_arena", "Duskbell Arena", 0xC79BFF, 0, true, 1, .4, .8, "All drops", "No gear", "Infernal", "Altar");
 
     /** The Cinder Manufactory's furnace. */
     static final int SMELT = 3;
@@ -350,6 +351,8 @@ public enum GrandKind implements MachineKind {
                 return "UV+. Retain the recipe schematic and the two tiers of fusion hardware. Keep liquids separate.";
             case QUANTUM:
                 return "ZPM+. The circuits of a computer rack, in stacks. Its computation goes to your team.";
+            case ARENA:
+                return "EV+. Powered Spawners and a weapon. Whole rounds of kills, and no mob in the world.";
             case SCRIPTORIUM:
                 return "MV+. Unfinished research notes, and nodes in jars. The nodes are used up.";
             case OXIDE:

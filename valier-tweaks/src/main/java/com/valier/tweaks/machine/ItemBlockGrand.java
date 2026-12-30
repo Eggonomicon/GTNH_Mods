@@ -344,6 +344,12 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "On magic 2, 3 or 4 times the computation for the same EU.");
             return;
         }
+        if (k == GrandKind.ARENA) {
+            tip.add(g + "EV+ | The drops and experience of the mobs in up to 8 Powered Spawners, and no mob in the world.");
+            tip.add(l + "21 kills at once on an EV core, 4 times more with each core. A weapon adds damage and Looting, and doesn't wear.");
+            tip.add(l + "Rare drops come up to 3 times as often on magic. An altar within 8 blocks can have the blood.");
+            return;
+        }
         if (k == GrandKind.SCRIPTORIUM) {
             tip.add(g + "MV+ | Finishes research notes with the vis of nodes in jars.");
             tip.add(l + "Takes a tenth less vis than a Research Completer. Magic saves up to two thirds more.");

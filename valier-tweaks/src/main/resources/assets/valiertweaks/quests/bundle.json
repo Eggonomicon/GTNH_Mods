@@ -2553,6 +2553,14 @@
       "sizeY:3": 24,
       "x:3": 2544,
       "y:3": 1488
+     },
+     "277:10": {
+      "questIDHigh:4": 4716582230483426543,
+      "questIDLow:4": -6146701573283634825,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 2592,
+      "y:3": 1488
      }
     }
    }
@@ -36249,7 +36257,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eWhy§r\nCasings, hatches, cables and hulls all come from an assembler, by the stack. This hall assembles 128 at once on an HV core. It also cans, smelts, alloys, insulates cable and runs as an arc furnace that needs no electrodes, in place of five of GregTech's large machines.\n\n§eTry it§r\nPut your Arcane Assembler, Canner, Arc Furnace, Furnace, Alloy Smelter and Plating Machine into an HV assembler with an HV hull and a Runic Brass Core. The hall is seven wide, five deep and four high. Fit a core.\n\n§eUse it§r\n1. Choose the work in the menu: Assemble, Can, Arc smelt, Smelt, Alloy or Insulate.\n2. Set the circuit number NEI shows.\n3. Smelt takes everything a furnace does, all kinds at once. Feed it straight from your ore barrels.\n\n§eCheck the result§r\nPut stacks of iron ore and sand in on Smelt: both come out, side by side.\n\n§eOverclock it§r\nOn magic it goes up to four times as fast for the same EU.\n\n§eIf it stalls§r\nArc smelt needs oxygen and Insulate needs molten rubber. When you assemble, keep one hall for one product: parts for two can fill every place.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "desc:8": "§eWhy§r\nCasings, hatches, cables and hulls all come from an assembler, by the stack. This hall assembles 128 at once on an HV core. It also cans, smelts, alloys, insulates cable and runs as an arc furnace that needs no electrodes, in place of five of GregTech's large machines.\n\n§eTry it§r\nPut your Arcane Assembler, Canner, Arc Furnace, Furnace, Alloy Smelter and Plating Machine into an HV assembler with an HV hull and a Runic Brass Core. The hall is seven wide, five deep and four high. Fit a core.\n\n§eUse it§r\n1. Choose the work in the menu: Assemble, Can, Arc smelt, Smelt, Alloy or Insulate.\n2. Set the circuit number NEI shows.\n3. Smelt takes everything a furnace does, all kinds at once. Feed it straight from your ore barrels.\n\n§eCheck the result§r\nPut stacks of iron ore and cobblestone in on Smelt: both come out, side by side.\n\n§eOverclock it§r\nOn magic it goes up to four times as fast for the same EU.\n\n§eIf it stalls§r\nArc smelt needs oxygen and Insulate needs molten rubber. When you assemble, keep one hall for one product: parts for two can fill every place.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -36311,7 +36319,89 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nA mob farm slows the whole server: every mob in it walks, looks for you and drops things on the floor. This machine works out what a round of kills gives without a single mob in the world. It kills 21 at once on an EV core, for less EU than GregTech's Extreme Entity Crusher, and takes over from it.\n\n§eTry it§r\nPut an Extreme Entity Crusher with two EV Robot Arms, an EV hull, EV circuits, Runic Brass and a Runic Brass Core on a crafting table. The arena is five wide, five deep and six high. Hold G on it for the floors. Fit an EV core.\n\n§eUse it§r\n1. Join an EnderIO Powered Spawner to a broken spawner in an anvil: now it holds that mob. For another mob, catch one in a Soul Vial and change the broken spawner in the Soul Binder.\n2. Put up to eight of them in the first places. They take turns and stay there.\n3. Put a weapon with Looting in the last place. It doesn't wear.\n4. Tag Items to for your barrels and Fluid to for the liquid experience.\n\n§eCheck the result§r\nWith a blaze in the spawner, blaze rods come out within two seconds. The menu names the mob and the kills a round. NEI's mob page shows every drop.\n\n§eOverclock it§r\nOn magic it goes up to four times as fast for the same EU, and rare drops such as wither skulls come up to three times as often.\n\n§eIf it stalls§r\nIt waits until the last round's drops are out. Armour and bows fill places fast: choose No gear to leave them. The Altar setting needs a Blood Altar within eight blocks.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 8,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_8"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lDuskbell Arena",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 4716582230483426543,
+   "questIDLow:4": -6146701573283634825,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 8,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_8"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
   }
  ],
- "version": "bf61c1a9e7c4d359"
+ "version": "839940812a655fdc"
 }

@@ -51,7 +51,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls }) {
+        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::arena }) {
             l.nanos = l.steps = 0;
             try {
                 q.go();
@@ -2576,6 +2576,238 @@ final class LateSelfTest {
             if (places > 0 && places <= 8 && still < 2) return n;
         }
         return 0;
+    }
+
+    private static ItemStack spawner(String mob) {
+        ItemStack s = new ItemStack((Block) Block.blockRegistry.getObject("EnderIO:blockPoweredSpawner"));
+        s.setTagCompound(new NBTTagCompound());
+        s.getTagCompound().setString("mobType", mob);
+        return s;
+    }
+
+    /** What rounds of at least that many kills give, by item: the first entry is the kills. */
+    private java.util.Map<String, Integer> rounds(int level, int kills) {
+        java.util.Map<String, Integer> got = new java.util.TreeMap<>();
+        double e = 0, c = 0;
+        int k = 0, n = 0;
+        while (k < kills && n < 60_000) {
+            long had = m.finished;
+            eu = magic = ticks = 0;
+            do {
+                step(level);
+            } while (m.finished == had && ticks < 20_000 && m.status != TileRecipeMachine.IDLE);
+            e += eu;
+            c += magic;
+            n += ticks;
+            if (m.finished == had) break;
+            k += m.finished - had;
+            for (int pass = 0; pass < 40; pass++) {
+                for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + m.outs(); i++) if (m.slots[i] != null) {
+                    got.merge(name(m.slots[i]), m.slots[i].stackSize, Integer::sum);
+                    m.slots[i] = null;
+                    m.changed = true;
+                }
+                if (!m.holding) break;
+                m.spill();
+            }
+        }
+        eu = e;
+        magic = c;
+        ticks = n;
+        got.put("", k);
+        return got;
+    }
+
+    private static String name(ItemStack s) {
+        return Item.itemRegistry.getNameForObject(s.getItem()) + (s.getItem().isDamageable() ? "" : ":" + s.getItemDamage());
+    }
+
+    /** Every mob of GregTech's Extreme Entity Crusher, beside its own rolls; then time, EU, modes and what a round costs the server. */
+    private void arena() throws Exception {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.ARENA);
+        gregtech.api.metatileentity.BaseMetaTileEntity base = new gregtech.api.metatileentity.BaseMetaTileEntity();
+        base.setWorldObj(t.world);
+        base.setInitialValuesAsNBT(new NBTTagCompound(), (short) ArenaWork.donor().getItemDamage());
+        kubatech.tileentity.gregtech.multiblock.MTEExtremeEntityCrusher theirs = (kubatech.tileentity.gregtech.multiblock.MTEExtremeEntityCrusher) base.getMetaTileEntity();
+        java.lang.reflect.Method over = theirs.getClass().getDeclaredMethod("calculateMobOverclock", int.class, long.class, long.class);
+        over.setAccessible(true);
+        java.util.Random rnd = new java.util.Random(120);
+        Class<?> person = Class.forName(theirs.getClass().getName() + "$EECFakePlayer"); // as it has one from its first kill on
+        java.lang.reflect.Constructor<?> birth = person.getDeclaredConstructor(theirs.getClass());
+        java.lang.reflect.Field holds = person.getDeclaredField("currentWeapon");
+        birth.setAccessible(true);
+        holds.setAccessible(true);
+        Object killer = birth.newInstance(theirs);
+        // Its class has fields of client types: only this one is asked for
+        java.lang.invoke.MethodHandles.Lookup in = (java.lang.invoke.MethodHandles.Lookup) java.lang.invoke.MethodHandles.class
+            .getMethod("privateLookupIn", Class.class, java.lang.invoke.MethodHandles.Lookup.class).invoke(null, theirs.getClass(), java.lang.invoke.MethodHandles.lookup());
+        try {
+            in.findSetter(theirs.getClass(), "EECPlayer", person).invokeWithArguments(theirs, killer);
+        } catch (Throwable e) {
+            throw new IllegalStateException(e);
+        }
+        java.util.Map<String, kubatech.loaders.MobHandlerLoader.MobEECRecipe> all = new java.util.TreeMap<>(kubatech.loaders.MobHandlerLoader.recipeMap);
+        int living = t.world.loadedEntityList.size(), mobs = 0, kinds = 0;
+        String s = "";
+        long theirNanos = 0, theirKills = 0;
+        ItemStack sword = new ItemStack(net.minecraft.init.Items.diamond_sword);
+        sword.addEnchantment(net.minecraft.enchantment.Enchantment.looting, 3);
+        check(all.size() > 50, all.size() + " mobs in GregTech's table");
+        for (java.util.Map.Entry<String, kubatech.loaders.MobHandlerLoader.MobEECRecipe> q : all.entrySet()) {
+            if (q.getValue().recipe.alwaysinfernal) continue; // theirs rolls its loot for each kill
+            for (int armed = 0; armed < 2; armed++) {
+                fresh(8);
+                g.setMode(ArenaWork.ALL);
+                g.slots[0] = spawner(q.getKey());
+                if (armed == 1) g.slots[ArenaWork.SPAWNERS] = sword.copy();
+                if (!g.valid(0, g.slots[0])) s += "no place for " + q.getKey() + "; ";
+                java.util.Map<String, Integer> ours = rounds(0, 3000);
+                int k = ours.remove("");
+                if (k < 3000) {
+                    s += q.getKey() + " only " + k + " kills, status " + g.status + "/" + g.why + "; ";
+                    continue;
+                }
+                holds.set(killer, g.slots[ArenaWork.SPAWNERS]);
+                java.util.Map<String, Integer> its = new java.util.TreeMap<>();
+                java.util.Map<String, Integer> most = new java.util.HashMap<>();
+                long from = System.nanoTime();
+                try {
+                    q.getValue().generateOutputs(rnd, theirs, 9, 0, false, false);
+                } catch (RuntimeException e) {
+                    if (armed == 0) SelfTest.log("ARENA GregTech's crusher can't do " + q.getKey() + " (" + e + "); ours: " + ours);
+                    q.getValue().entityCopy.worldObj = null;
+                    continue;
+                }
+                for (int i = 0; i < 3000; i++) for (ItemStack o : q.getValue().generateOutputs(rnd, theirs, ArenaWork.damage(g.slots[ArenaWork.SPAWNERS]), armed * 3, false, false)) {
+                    its.merge(name(o), o.stackSize, Integer::sum);
+                    most.merge(name(o), o.stackSize, Math::max);
+                }
+                theirNanos += System.nanoTime() - from;
+                theirKills += 3000;
+                java.util.Set<String> names = new java.util.TreeSet<>(ours.keySet());
+                names.addAll(its.keySet());
+                for (String o : names) {
+                    kinds++;
+                    double a = ours.getOrDefault(o, 0) / (double) k, z = its.getOrDefault(o, 0) / 3000.0, big = most.getOrDefault(o, 1);
+                    if (Math.abs(a - z) > 6 * Math.sqrt(Math.max(z, a) * big / 3000) + .003) s += q.getKey() + (armed == 1 ? " with a sword" : "") + ": " + o + " " + a + " a kill against " + z + "; ";
+                }
+            }
+            mobs++;
+        }
+        SelfTest.log(String.format("ARENA %d mobs, %d drops compared with GregTech's rolls over 3,000 kills each", mobs, kinds));
+        check(s.isEmpty() && mobs > 50, "Duskbell Arena: the same drops a kill as the Extreme Entity Crusher, with and without Looting (" + s + ")");
+        check(t.world.loadedEntityList.size() == living, "no mob was ever in the world");
+
+        s = "";
+        String slow = "";
+        for (String mob : new String[] { "Cow", "Zombie", "Blaze" }) for (int tier = 4; tier <= 12; tier++) for (int level = 0; level < 4; level += 3) {
+            boolean strong = all.get(mob).recipe.alwaysinfernal;
+            if (strong && (tier < 5 || tier > 9)) continue;
+            fresh(tier);
+            g.setMode(ArenaWork.ALL);
+            g.slots[0] = spawner(mob);
+            rounds(level, 1); // its stand-in for a player is made once, in some 5 ms
+            nanos = steps = 0;
+            java.util.Map<String, Integer> ours = rounds(level, 60 * (int) Math.min(1000, ArenaWork.kills(g)));
+            double kills = ours.get("");
+            Object oc = over.invoke(null, (int) ArenaWork.ticks(all.get(mob), ArenaWork.SPIKES), 1920L, (long) g.amps() * ItemVoltageCore.volts(tier));
+            java.lang.reflect.Field f1 = oc.getClass().getDeclaredField("duration"), f2 = oc.getClass().getDeclaredField("multiplier"), f3 = oc.getClass().getDeclaredField("eut");
+            f1.setAccessible(true);
+            f2.setAccessible(true);
+            f3.setAccessible(true);
+            double rate = f2.getInt(oc) / (double) f1.getInt(oc), each = f3.getLong(oc) / rate, mine = kills / ticks;
+            if (strong) { // its kills cost 8 times the EU, and take as much longer as the crusher's
+                each *= 8 * ArenaWork.Elite.longer(0);
+                rate /= 4 * ArenaWork.Elite.longer(0);
+            }
+            if (tier < ("Cow".equals(mob) ? 10 : 9) && (mine < rate * (level == 0 ? "Cow".equals(mob) ? 2 : 1 : 4) || eu / kills > each)) s += "core " + tier + " x" + (level + 1) + ": " + mine + " kills a tick for " + eu / kills + " against " + rate + ", " + each + "; ";
+            if (nanos / 1000.0 / steps > 100) slow += mob + ", core " + tier + " x" + (level + 1) + ": " + nanos / 1000 / steps + " us; ";
+            SelfTest.log(String.format("RIVAL Duskbell Arena x%d, core %d: %.2f %ss a tick for %.0f EU each, %.0f things from 100 (GregTech's crusher on as much power: %.2f for %.0f), %.1f magic a second, %.2f us a tick", level + 1, tier, mine, mob,
+                eu / kills, 100 * (ours.values().stream().mapToInt(i -> i).sum() - kills) / kills, rate, each, magic * 20 / ticks, nanos / 1000.0 / steps));
+        }
+        check(s.isEmpty(), "Duskbell Arena: at least twice the kills for less EU on every core (" + s + ")");
+        check(slow.isEmpty(), "a round is light on the server (" + slow + ")");
+        SelfTest.log(String.format("ARENA GregTech's roll costs %.2f us a kill", theirNanos / 1000.0 / theirKills));
+
+        // Magic brings the rare things more often; the weapon is as new
+        fresh(8);
+        g.slots[0] = spawner("WitherSkeleton");
+        String wither = all.containsKey("witherSkeleton") ? "witherSkeleton" : null;
+        if (wither != null) {
+            g.slots[0] = spawner(wither);
+            g.slots[ArenaWork.SPAWNERS] = sword.copy();
+            java.util.Map<String, Integer> plain = rounds(0, 6000), boosted = rounds(3, 6000);
+            double a = plain.getOrDefault("minecraft:skull:1", 0) / (double) plain.get(""), z = boosted.getOrDefault("minecraft:skull:1", 0) / (double) boosted.get("");
+            check(a > 0 && (z > 2.5 * a || z > .99), String.format("wither skulls: %.3f a kill, %.3f on magic", a, z));
+            check(TileMachine.same(g.slots[ArenaWork.SPAWNERS], sword) && g.slots[ArenaWork.SPAWNERS].getItemDamage() == 0 && g.slots[0] != null, "the sword and the spawner are as they were");
+        }
+
+        // No gear; infernal ones; every spawner has its turn
+        fresh(8);
+        g.setMode(ArenaWork.PLAIN);
+        g.slots[0] = spawner("Zombie");
+        java.util.Map<String, Integer> got = rounds(0, 5000);
+        s = "";
+        for (com.kuba6000.mobsinfo.api.MobDrop o : all.get("Zombie").mOutputs) if ((o.enchantable != null || o.damages != null) && got.containsKey(name(o.stack))) s += name(o.stack) + "; ";
+        check(s.isEmpty() && got.getOrDefault("minecraft:rotten_flesh:0", 0) > 0, "without gear, a zombie's flesh and no armour (" + s + got + ")");
+        fresh(8);
+        double plainEu;
+        g.slots[0] = spawner("Zombie");
+        got = rounds(0, 3000);
+        plainEu = eu / got.get("");
+        fresh(8);
+        g.setMode(ArenaWork.INFERNAL);
+        g.slots[0] = spawner("Zombie");
+        int elite = 0, kills = 0;
+        double paid = 0;
+        for (int i = 0; i < 40; i++) {
+            step(0);
+            if (g.job == null || g.job.extra == null) continue;
+            for (int e : g.job.extra.getIntArray("Elites")) elite += e;
+            kills += rounds(0, 1).get("");
+            paid += eu;
+        }
+        double want = ArenaWork.Elite.allowed(t.world) && all.get("Zombie").recipe.infernalityAllowed ? 1d / atomicstryker.infernalmobs.common.InfernalMobsCore.instance().getEliteRarity() : 0;
+        SelfTest.log(String.format("ARENA infernal: %d of %d kills (1 in %.0f), %.0f EU a kill against %.0f", elite, kills, 1 / want, paid / kills, plainEu));
+        check(want == 0 ? elite == 0 : elite > 0 && elite <= kills * want * 1.5 + 5 && paid / kills > plainEu, "infernal ones come as often as they should and cost their EU");
+        fresh(4);
+        g.setMode(ArenaWork.ALL);
+        g.slots[0] = spawner("Cow");
+        g.slots[3] = spawner("Chicken");
+        got = rounds(0, 40);
+        check(got.containsKey("minecraft:beef:0") && got.containsKey("minecraft:chicken:0"), "a cow and a chicken take turns (" + got + ")");
+
+        // Kept over a restart, too weak a core, tags
+        fresh(4);
+        g.slots[0] = spawner("Cow");
+        for (int i = 0; i < 5; i++) step(0);
+        reload();
+        long had = g.finished;
+        got = rounds(0, 1);
+        check(got.get("") > 0 && got.size() > 1 && g.finished > had, "after a reload the round goes on (" + got + ")");
+        fresh(3);
+        g.slots[0] = spawner("Cow");
+        step(0);
+        check(g.job == null && g.why == TileSoloMachine.BETTER_CORE, "an HV core is too weak");
+        fresh(4);
+        check(g.wants(spawner("Cow")) == 1 && g.wants(sword) == 1 << ArenaWork.SPAWNERS && g.wants(new ItemStack(net.minecraft.init.Items.beef)) == 0
+            && !g.valid(0, sword) && !g.valid(ArenaWork.SPAWNERS, spawner("Cow")) && !g.valid(0, new ItemStack((Block) Block.blockRegistry.getObject("EnderIO:blockPoweredSpawner"))), "a tag puts spawners and weapons in their places, and nothing else");
+
+        // An altar has the blood
+        Block altar = (Block) Block.blockRegistry.getObject("AWWayofTime:Altar");
+        if (altar != null) {
+            fresh(4);
+            g.setMode(ArenaWork.ALTAR);
+            g.slots[0] = spawner("Cow");
+            put(5, 0, 2, altar, 0);
+            WayofTime.alchemicalWizardry.api.tile.IBloodAltar a = (WayofTime.alchemicalWizardry.api.tile.IBloodAltar) t.world.getTileEntity(g.xCoord + 5, g.yCoord, g.zCoord + 2);
+            int before = a.getCurrentBlood();
+            got = rounds(0, 1);
+            check(a.getCurrentBlood() - before >= Math.min(a.getCapacity(), got.get("") * ArenaWork.BLOOD) * .99 && got.size() > 1, a.getCurrentBlood() - before + " blood in the altar for " + got.get("") + " kills in " + ticks + " ticks, and the drops");
+            SelfTest.log(String.format("RIVAL Duskbell Arena, altar: %.0f LP a tick at EV (GregTech's ritual 40)", (a.getCurrentBlood() - before) / (double) ticks));
+            put(5, 0, 2, net.minecraft.init.Blocks.air, 0);
+        } else check(false, "Blood Magic's altar is there");
     }
 
     private void halls() {

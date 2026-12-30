@@ -134,6 +134,8 @@ abstract class GrandWork extends SoloWork {
                 return MachineProfile.gregTech() && SolarFactoryWork.available() ? new SolarFactoryWork() : null;
             case QUANTUM:
                 return MachineProfile.gregTech() && QuantumWork.available() ? new QuantumWork() : null;
+            case ARENA:
+                return MachineProfile.gregTech() && ArenaWork.available() ? new ArenaWork() : null;
             case SCRIPTORIUM:
                 return MachineProfile.gregTech() && ScriptoriumWork.available() ? new ScriptoriumWork() : null;
             case NUCLEAR_SALT:

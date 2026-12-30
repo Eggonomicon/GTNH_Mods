@@ -29,7 +29,7 @@ The whole story, step by step: [Oil, wood gas and plastics](oil.md).
 
 | Core | HV | EV | IV | LuV | ZPM | UV |
 | --- | --- | --- | --- | --- | --- | --- |
-| Recipes at once | 16 | 20 | 24 | 28 | 32 | 36 |
+| At once | 16 | 20 | 24 | 28 | 32 | 36 |
 
 One recipe takes 40% of the time and 80% of the EU a tick that GregTech lists.
 

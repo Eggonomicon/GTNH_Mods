@@ -91,7 +91,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.MEGA_ALLOY) return false;
         if (kind() == GrandKind.PROCESSION) return false;
         if (kind() == GrandKind.SOLAR_FACTORY) return false;
-        if (kind() == GrandKind.SCRIPTORIUM || kind() == GrandKind.QUANTUM) return false;
+        if (kind() == GrandKind.SCRIPTORIUM || kind() == GrandKind.QUANTUM || kind() == GrandKind.ARENA) return false;
         if (kind() == GrandKind.LFTR) return false;
         if (kind() == GrandKind.SPARGE) return false;
         if (PowerRules.xl(kind()) > 0) return false;
@@ -168,6 +168,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (!MachineProfile.gregTech()) return 0;
         GrandKind k = kind();
         if (k == GrandKind.DEEP_RIG) return 0;
+        if (k == GrandKind.ARENA) return ArenaWork.wants(this, s);
         if (k == GrandKind.SCRIPTORIUM) return ScriptoriumWork.wants(this, s);
         if (k == GrandKind.MASS_ARRAY) return MachineProfile.gregTech() ? MatterArrayWork.wants(this,s) : 0;
         if (k == GrandKind.ZYNGEN) return MachineProfile.gregTech() ? ZyngenWork.wants(this,s) : 0;
@@ -227,6 +228,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.SOLAR_FACTORY && (slot >= 0 && slot < IN || ComponentSlots.extra(slot)))
             return MachineProfile.gregTech() && MachineProfile.canRun(this) && slot < slots.length && s != null && (ComponentSlots.extra(slot) || passes(s)) && SolarFactoryWork.slot(slot, s);
         if (kind() == GrandKind.QUANTUM && slot >= 0 && slot < IN) return MachineProfile.canRun(this) && passes(s) && QuantumWork.slot(s);
+        if (kind() == GrandKind.ARENA && slot >= 0 && slot < IN) return MachineProfile.gregTech() && MachineProfile.canRun(this) && passes(s) && ArenaWork.slot(slot, s);
         if (kind() == GrandKind.SCRIPTORIUM && slot >= 0 && slot < IN)
             return MachineProfile.gregTech() && MachineProfile.canRun(this)
                 && s != null && passes(s) && ScriptoriumWork.slot(slot, s);
@@ -355,6 +357,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind()==GrandKind.PROCESSION) return 16;
         if (kind()==GrandKind.SOLAR_FACTORY) return MachineProfile.gregTech() ? Math.max(1, SolarFactoryWork.parallel(this)) : 1;
         if (kind()==GrandKind.SCRIPTORIUM || kind()==GrandKind.QUANTUM) return 1;
+        if (kind()==GrandKind.ARENA) return MachineProfile.gregTech() ? ArenaWork.kills(this) : 1;
         if (kind()==GrandKind.LFTR) return 1;
         if (kind()==GrandKind.SPARGE) return 1;
         if (PowerRules.xl(kind()) > 0) return 1;
@@ -541,6 +544,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.XL_EXCHANGER || kind() == GrandKind.DEEP_RIG) return 32_768_000;
         if (kind() == GrandKind.FRACTIONATOR) return 128_000_000; // liquid air comes by the hundred million
         if (kind() == GrandKind.CONDENSER) return Integer.MAX_VALUE; // and water for its singularity by two thousand
+        if (kind() == GrandKind.ARENA) return 4_096_000;
         if (kind() == GrandKind.SEPARATORIUM && tier() >= 12) return 1_024_000_000;
         if (kind() == GrandKind.METALWORKS || kind() == GrandKind.SEPARATORIUM || kind() == GrandKind.MANUFACTORY) return 4_096_000;
         return kind() == GrandKind.EXTREME ? 256_000_000 : kind() == GrandKind.HARMONY || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.THERMAL_WELL ? 32_768_000 : FLUID_CAP;
