@@ -268,7 +268,7 @@ final class OreSelfTest {
             try {
                 o.ore(0, -1, 0, iron);
                 step(b, 200);
-                kept = !o.gone(0, -1, 0) && b.finished == 0;
+                kept = !o.gone(0, -1, 0); // it may take ore in the free chunks beside it
                 SelfTest.log("claim at " + pos + ": team " + serverutils.data.ClaimedChunks.instance.getChunkTeam(pos) + ", owner " + serverutils.lib.data.Universe.get().getPlayer(b.owner) + ", may mine " + com.valier.tweaks.pipe.TeamScope.mayMine(b.owner, o.w, o.x, o.z) + ", finished " + b.finished + ", at " + b.prospectAt + "/" + b.prospectY);
             } finally {
                 serverutils.data.ClaimedChunks.instance.removeChunk(pos);

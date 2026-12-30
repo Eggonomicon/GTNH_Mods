@@ -48,7 +48,8 @@ public enum GrandKind implements MachineKind {
     FROTH("foamglass_cell", "Foamglass Cell", 0x67EBCD, 0, true, 1, .4, .8),
     FARM("arcane_farm", "Arcane Farm", 0x80D773, 0, true, 1, .4, .8, "Crop sticks", "Seed bed"),
     GREENHOUSE("arcane_greenhouse", "Arcane Greenhouse", 0x66FFDD, 0, true, 1, .3, .8, "Crop sticks", "Seed bed"),
-    ARBOR("verdant_arboretum", "Verdant Arboretum", 0xF9C460, 0, true, 1, .4, .8, "Timber", "With saplings");
+    ARBOR("verdant_arboretum", "Verdant Arboretum", 0xF9C460, 0, true, 1, .4, .8, "Timber", "With saplings"),
+    COPIER("arcane_copier", "Arcane Copier", 0x81F2EF, 0, true, 4, .4, .7, "Element replication", "Carving");
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -109,7 +110,7 @@ public enum GrandKind implements MachineKind {
 
     @Override
     public boolean makes() {
-        return this == CRAFTER;
+        return this == CRAFTER || this == COPIER;
     }
 
     @Override
@@ -132,6 +133,8 @@ public enum GrandKind implements MachineKind {
                 return "Steam, one GT turbine rotor and an outlet for distilled water. HV core or better.";
             case STARFIRE:
                 return "Feed GT gas fuel and a turbine rotor. HV core or better.";
+            case COPIER:
+                return "EV+. Elemental scan orb and UU-Matter, or a carving input with a ghost target or circuit.";
             case FARM:
                 return "MV+. Plant the 5x5 court or select Seed bed with an analyzed CropsNH seed and its support.";
             case GREENHOUSE:

@@ -73,6 +73,7 @@ public class GrandSelfTest {
             .unregister(this);
         step("crafting", this::crafting);
         step("expansion", this::expansion);
+        step("masschain", this::masschain);
         step("gardens", this::gardens);
         step("orechain", this::orechain);
         step("rainspire", this::rainspire);
@@ -223,6 +224,18 @@ public class GrandSelfTest {
             check(ok, k.title + " facing " + f + " keeps the old core and steps through both additions");
             clear();
         }
+    }
+
+    private void masschain() {
+        check(SoloWork.of(SoloKind.AMPLIFAB) instanceof MassWork && SoloWork.of(SoloKind.MASSFAB) instanceof MassWork
+            && GrandWork.of(GrandKind.COPIER) instanceof MassWork, "Mass chain dispatch");
+        check(GrandKind.COPIER.makes() && GrandKind.COPIER.modes().length == 2
+            && !RecipeMaps.amplifierRecipes.getAllRecipes().isEmpty()
+            && !RecipeMaps.industrialChiselRecipes.getAllRecipes().isEmpty(), "Carving, amplifier and target filter loaded");
+        TileGrandMachine m = machine(GrandKind.COPIER, 2);
+        SoloSelfTest.tier(m, 3);
+        check(GrandWork.of(GrandKind.COPIER).start(m) == null && m.why == TileSoloMachine.BETTER_CORE,
+            "Copier rejects an HV core");
     }
 
     private void gardens() {

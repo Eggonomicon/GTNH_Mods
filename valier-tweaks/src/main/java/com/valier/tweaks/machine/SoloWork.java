@@ -64,6 +64,9 @@ abstract class SoloWork {
                 return new SoloAid.Regulator();
             case CHARGER:
                 return new SoloAid.Charger();
+            case AMPLIFAB:
+            case MASSFAB:
+                return new MassWork(k);
             case CROP_MANAGER:
                 return new FarmWork(0, false);
             case PROSPECTOR:

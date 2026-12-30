@@ -127,6 +127,12 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
             case CROP_MANAGER:
                 if (p == SoloMesh.MOVER) spin(8, 0, 7, t * 3.25, 0, 1, 0);
                 break;
+            case AMPLIFAB:
+                if (p == SoloMesh.MOVER) move(0, .55 * wave, 0);
+                break;
+            case MASSFAB:
+                if (p != SoloMesh.HOT) spin(8, 0, 7, s * t * 5.7, 0, 1, 0);
+                break;
             case SIPHON:
                 if (p == SoloMesh.MOVER) move(0, wave * 1.45, 0);
                 if (p == SoloMesh.MOVER2) move(0, wave * .94, 0);
@@ -435,7 +441,7 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
                 items[n] = GLAllocation.generateDisplayLists(1);
                 GL11.glNewList(items[n], GL11.GL_COMPILE);
                 Tessellator.instance.startDrawingQuads();
-                for (int p = 0; p < (com.valier.tweaks.machine.PowerRules.managed(k) || k == SoloKind.DEHYDRATOR || k == SoloKind.PROSPECTOR || k == SoloKind.CROP_MANAGER ? SoloMesh.HOT : SoloMesh.BOOST); p++) for (int g = 0; g < 2; g++) SoloMesh.of(k)
+                for (int p = 0; p < (com.valier.tweaks.machine.PowerRules.managed(k) || k == SoloKind.DEHYDRATOR || k == SoloKind.PROSPECTOR || k == SoloKind.CROP_MANAGER || k == SoloKind.AMPLIFAB || k == SoloKind.MASSFAB ? SoloMesh.HOT : SoloMesh.BOOST); p++) for (int g = 0; g < 2; g++) SoloMesh.of(k)
                     .draw(p, 3, -.5, -.5, -.5, g, 0);
                 Tessellator.instance.draw();
                 GL11.glEndList();

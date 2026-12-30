@@ -69,6 +69,11 @@ public class ItemBlockGrand extends ItemBlock {
         tip.add(g + "Controller, " + k.shape.width() + " wide, " + k.shape.baseHeight() + " high, " + k.shape.min() + " deep.");
         if (k.shape.max() > k.shape.min()) tip.add(g + (k == GrandKind.BASIN ? "Rear banks" : "Crown trays")
             + " (0-2): each adds 25% of base capacity. Hold 1-3 projectors.");
+        if (k == GrandKind.COPIER) {
+            tip.add(g + "Needs an EV core. Copies the element on a data orb, or carves blocks.");
+            tip.add(l + "The orb stays. To carve, set a target in the filter or a circuit number.");
+            return;
+        }
         if (k == GrandKind.FARM || k == GrandKind.GREENHOUSE || k == GrandKind.ARBOR) {
             tip.add(g + (k == GrandKind.ARBOR ? "The sapling stays. It wears out no tools." : "Tends CropsNH sticks inside, or grows in a seed bed."));
             tip.add(l + "Magic makes it 2x, 3x or 4x as fast for no more EU.");

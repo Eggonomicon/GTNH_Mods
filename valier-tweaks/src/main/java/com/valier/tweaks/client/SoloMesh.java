@@ -1076,6 +1076,45 @@ final class SoloMesh {
                 ring("glow", Y, 8, 0, 7, 5.99, 6.32, 3.08, 3.19, 3.19, 3.33, 10);
                 break;
             }
+            case AMPLIFAB: {
+                powerFrame(0xFFAA41);
+                tube("copper", Y, 8, 0, 7, 5, 6.6, 3.6, 3.83, 10);
+                ring("gold", Y, 8, 0, 7, 6.6, 7.44, 2.36, 2.74, 3.86, 4, 10);
+                tube("hull_dark", Y, 8, 0, 7, 6.61, 6.84, 2.32, 2.41, 10);
+                both("gold", 3.56, 5.13, 4.89, 4.36, 12.56, 5.93);
+                tube("steel", Y, 8, 0, 7, 11.68, 12.5, 1.53, 2.92, 8);
+                in(MOVER);
+                tube("steel", Y, 8, 0, 7, 9.38, 12.05, .87, .87, 8);
+                tube("copper", Y, 8, 0, 7, 8.57, 9.44, 2.66, 2.15, 8);
+                tube("gold", Y, 8, 0, 7, 8.03, 8.57, 2.29, 2.67, 8);
+                in(HOT);
+                lit(0xFFAA35);
+                tube("glow", Y, 8, 0, 7, 6.9, 7.33, 2.27, 2.45, 10);
+                both("glow", 3.72, 6.06, 4.75, 4.23, 11.32, 4.88);
+                break;
+            }
+            case MASSFAB: {
+                powerFrame(0xC078FF);
+                for (int i = 0; i < 2; i++) {
+                    double y = i == 0 ? 5.05 : 11.7;
+                    tube("gold", Y, 8, 0, 7, y, y+.86, i == 0 ? 3.61 : 2.04, i == 0 ? 2.04 : 3.61, 10);
+                }
+                tube("lens", Y, 8, 0, 7, 6.54, 8.67, .08, 1.28, 6);
+                tube("lens", Y, 8, 0, 7, 8.67, 11.07, 1.28, .08, 6);
+                for (int i=0; i<6; i++) {
+                    double a = i * Math.PI / 3;
+                    double x=8+3.05*Math.cos(a), z=7+3.05*Math.sin(a);
+                    in(i%2==0 ? MOVER : MOVER2);
+                    double y=i%2==0?6.19:9.15;
+                    tube("copper", Y, x, 0, z, y, y+1.55, .41, .63, 6);
+                    tube("gold", Y, x, 0, z, y+1.55, y+2.13, .74, .25, 6);
+                }
+                in(HOT);
+                lit(0xCE86FF);
+                crystal(8, 6.43, 11.18, 7, 1.59);
+                ring("glow", Y, 8, 0, 7, 8.58, 8.92, 2.08, 2.08, 3.89, 3.89, 12);
+                break;
+            }
             case SIPHON:
                 frame(true);
                 tube("gold", Y, 8, 0, 6.5, 5, 5.9, 3.1, 2.7, 10);

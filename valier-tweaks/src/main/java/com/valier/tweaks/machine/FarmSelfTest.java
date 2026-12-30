@@ -59,6 +59,7 @@ final class FarmSelfTest {
 
     static void run(SoloWorkSelfTest t) {
         FarmSelfTest p = new FarmSelfTest(t);
+        SelfTest.log("the plain crop: " + (Loader.isModLoaded("cropsnh") && plain() != null ? plain().getId() + ", tier " + plain().getTier() + ", needs " + plain().getGrowthRequirements() : "none of " + (Loader.isModLoaded("cropsnh") ? CropRegistry.instance.getAllInRegistrationOrder().size() : 0)));
         for (Part q : new Part[] { p::trees, p::round, p::guarded, p::seasons, p::inside, p::beds, p::cards }) {
             if (!Loader.isModLoaded("cropsnh")) return;
             try {
@@ -75,14 +76,18 @@ final class FarmSelfTest {
         SelfTest.check(ok, what);
     }
 
+    /** The lowest crop that grows on farmland over anything, one with a single drop if there is one. */
     private static ICropCard plain() {
-        for (ICropCard c : CropRegistry.instance.getAllInRegistrationOrder()) if (c.getTier() == 1 && (c.getGrowthRequirements() == null || c.getGrowthRequirements()
-            .isEmpty()) && c.getDropTable() != null && c.getDropTable()
-                .size() == 1
-            && c.getSoilTypes()
-                .isRegistered(Blocks.farmland, 7))
-            return c;
-        return null;
+        ICropCard best = null;
+        int least = Integer.MAX_VALUE;
+        for (ICropCard c : CropRegistry.instance.getAllInRegistrationOrder()) {
+            if (c.getDropTable() == null || c.getDropTable().isEmpty() || c.getSoilTypes() == null || !c.getSoilTypes().isRegistered(Blocks.farmland, 7)) continue;
+            int n = c.getTier() * 10 + c.getDropTable().size() + (c.getGrowthRequirements() == null ? 0 : 100 * c.getGrowthRequirements().size());
+            if (n >= least) continue;
+            least = n;
+            best = c;
+        }
+        return best;
     }
 
     private static SeedData seed(ICropCard c) {
@@ -535,6 +540,7 @@ final class FarmSelfTest {
                             e.getValue()
                                 .get(Mode.LOG))) logs += b.slots[q].stackSize;
                         b.slots[q] = null;
+                        b.changed = true;
                     }
                 }
                 double rival = 4 * ArborWork.multiplier(tier) * 20.0 * e.getValue()

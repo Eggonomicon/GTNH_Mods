@@ -47,6 +47,11 @@ public class ItemBlockSoloMachine extends ItemBlock {
             tip.add(l + "2x / 3x / 4x on magical charge. Empty charge returns to 1x.");
             return;
         }
+        if (k == SoloKind.AMPLIFAB || k == SoloKind.MASSFAB) {
+            tip.add(g + (k == SoloKind.AMPLIFAB ? "Scrap in, UU-Amplifier out." : "Makes UU-Matter from power. UU-Amplifier makes it four times as fast."));
+            tip.add(l + "Magic makes it 2x, 3x or 4x as fast for no more EU.");
+            return;
+        }
         if (k == SoloKind.CROP_MANAGER) {
             tip.add(g + "Harvests, waters, feeds and weeds CropsNH sticks all round it.");
             tip.add(l + "Magic makes the crops grow faster and give more.");

@@ -211,7 +211,7 @@ public class TileSoloMachine extends TileRecipeMachine
         if (kind() == SoloKind.TRANSFORMER) return volts() * 256.0;
         if (kind() == SoloKind.POLLUTION_DETECTOR) return 0;
         if (PowerRules.source(kind())) return volts() * 64.0;
-        return volts() * (double) STORE * (kind() == SoloKind.CHARGER ? 4 : 1);
+        return volts() * (double) STORE * (kind() == SoloKind.CHARGER || kind() == SoloKind.MASSFAB ? 4 : 1);
     }
 
     /** How long a recipe takes and the EU a tick it uses, beside GregTech's machines; the most amps it works with. */
@@ -224,7 +224,7 @@ public class TileSoloMachine extends TileRecipeMachine
     }
 
     int amps() {
-        return AMPS;
+        return kind() == SoloKind.MASSFAB ? 8 : AMPS; // as GregTech's at LV
     }
 
     /** How many of its overclocks cost no more EU a recipe. */

@@ -181,7 +181,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     void work() {
-        if (job != null && FarmKinds.minimum(kind()) > 0 && tier() < FarmKinds.required(kind(), job)) {
+        if (job != null && ArcaneDrive.minimum(kind()) > 0 && tier() < ArcaneDrive.required(kind(), job)) {
             status = BETTER_CORE;
             used = level = 0;
             updateAlarm();

@@ -130,7 +130,9 @@ final class OreLine extends SoloWork {
         for (int i = 0; i < TileRecipeMachine.IN; i++) if (same(m.slots[slot], m.slots[i])) have += m.slots[i].stackSize;
         int p = have / each;
         for (int i = 0; i < tanks.length; i++) if (tanks[i] != null && m.fluidIn[i].amount > tanks[i].amount) p = Math.min(p, m.fluidIn[i].amount / (m.fluidIn[i].amount - tanks[i].amount));
-        p = Math.min(p, m.parallel());
+        // The steps' own EU, but never more than half of what GregTech's ore factory takes for the same route
+        double one = Math.min(energy * m.power(), each * SECONDS[m.mode] * 300.0), rate = m.amps() * (double) m.volts();
+        p = Math.min(p, Math.max(m.parallel(), (int) Math.ceil(TileSoloMachine.BATCH * rate / one)));
         ItemStack[] out = items.toArray(new ItemStack[0]);
         FluidStack[] wet = liquids.toArray(new FluidStack[0]);
         while (p > 0 && !m.fits(out, wet, p)) p = p * 3 / 4;
@@ -141,10 +143,8 @@ final class OreLine extends SoloWork {
         int[] rates = chances.stream().mapToInt(Integer::intValue).toArray();
         int[] fluidRates = odds.stream().mapToInt(Integer::intValue).toArray();
         TileRecipeMachine.Job job = GrandWork.parts(m, items, rates, liquids, fluidRates, p, 0, peak, Math.ceil(energy / peak));
-        // The steps' own EU, but never more than half of what GregTech's ore factory takes for the same route; its whole input goes into speed
-        double use = p * Math.min(energy * m.power(), each * SECONDS[m.mode] * 300.0);
-        job.total = Math.max(5, use / (m.amps() * (double) m.volts()));
-        job.power = use / job.total;
+        job.total = Math.max(5, p * one / rate); // all its amps go into speed
+        job.power = p * one / job.total;
         ItemStack like = m.slots[slot].copy();
         int left = p * each;
         for (int i = 0; i < TileRecipeMachine.IN && left > 0; i++) if (same(like, m.slots[i])) {

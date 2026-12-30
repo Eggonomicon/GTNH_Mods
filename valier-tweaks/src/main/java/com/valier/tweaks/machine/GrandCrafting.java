@@ -31,6 +31,8 @@ final class GrandCrafting {
                 return new Object[] { 3, ItemList.SteamTurbine, ItemList.Electric_Motor_HV };
             case STARFIRE:
                 return new Object[] { 3, ItemList.GasTurbine, ItemList.Electric_Motor_HV };
+            case COPIER:
+                return new Object[] { 4, ItemList.IndustrialPrinter, ItemList.Machine_EV_Replicator };
             case FARM:
                 return new Object[] { 2, FarmWork.donor(1), ItemList.Electric_Pump_MV };
             case GREENHOUSE:

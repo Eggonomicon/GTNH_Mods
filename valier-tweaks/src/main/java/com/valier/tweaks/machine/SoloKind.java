@@ -75,7 +75,9 @@ public enum SoloKind implements MachineKind {
     SCRUBBER("pollution_scrubber", "Pollution Scrubber", 0xB9F985, 1, false),
     DEHYDRATOR("dehydrator", "Dehydrator", 0xFFA866, 0, true),
     PROSPECTOR("prospector", "Prospector", 0x79DDFF, 1, false),
-    CROP_MANAGER("crop_manager", "Crop Manager", 0x7EEFA7, 1, true);
+    CROP_MANAGER("crop_manager", "Crop Manager", 0x7EEFA7, 1, true),
+    AMPLIFAB("amplifabricator", "Amplifabricator", 0xFBA954, 0, true),
+    MASSFAB("mass_fabricator", "Mass Fabricator", 0xD58DFF, 0, true);
 
     public static final SoloKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -164,6 +166,10 @@ public enum SoloKind implements MachineKind {
                 return "Copies the element on a data orb out of UU-Matter.";
             case CHARGER:
                 return "Charges batteries, tools and armour, and wands from magic.";
+            case AMPLIFAB:
+                return "Turns scrap into UU-Amplifier for the Mass Fabricator.";
+            case MASSFAB:
+                return "Makes UU-Matter from power, faster with UU-Amplifier. Circuit 1 makes it wait for that.";
             case PROSPECTOR:
                 return "Mines the natural ore under and around it. No pipes, no drilling fluid.";
             case DEHYDRATOR:
@@ -205,7 +211,7 @@ public enum SoloKind implements MachineKind {
 
     /** It does its work a few at a time, more with each core; the rest work in their own way. */
     public boolean batches() {
-        return this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
+        return this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
     }
 
     /** Null when there is none of that number. */

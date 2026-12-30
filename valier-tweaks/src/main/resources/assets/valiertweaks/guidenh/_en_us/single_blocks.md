@@ -71,6 +71,8 @@ See [Ore and byproducts](ore.md) for the LV Prospector.
 
 See [Growing crops and trees](farms.md) for the LV Crop Manager.
 
+[Making your first copy](mass.md) starts with scrap, amplifier and power.
+
 ## Overclocking with magic
 
 | Level | Without magic | With magical charge |

@@ -21,6 +21,7 @@ final class GrandKilns {
         if ("arcane_farm".equals(id)) return "BBBCBBB/B-----B/B-----B/B-----B/B-----B/B-----B/BBHHBBB|FGK-KGF/G-----G/K-----K/G-----G/K-----K/G-----G/FGKGKGF|F-----F/-------/-------/K-----K/-------/-------/F-----F";
         if ("arcane_greenhouse".equals(id)) return "BBCBB/B---B/B---B/B---B/BHHBB|FG-GF/G---G/G---G/G---G/FGKGF|FK-KF/G---G/G---G/G---G/FGGGF|FGGGF/G---G/G---G/G---G/FGGGF|-FFF-/FGGGF/FGKGF/FGGGF/-FFF-";
         if ("verdant_arboretum".equals(id)) return "BBCBB/BBBBB/BBBBB/BBBBB/BHHBB|FGBGF/GKKKG/BKKKB/GKKKG/FGBGF|FGGGF/G-K-G/GKKKG/G-K-G/FGGGF|FGGGF/G-K-G/GKKKG/G-K-G/FGGGF|BBFBB/BFGFB/FGKGF/BFGFB/BBFBB";
+        if ("arcane_copier".equals(id)) return "BBCBB/BBBBB/BBBBB/BBBBB/BHHBB|FGBGF/GKKKG/BKKKB/GKKKG/FGBGF|FGGGF/GFKFG/GKKKG/GFKFG/FGGGF|FGBGF/GFKFG/BKKKB/GFKFG/FGBGF|BBFBB/BFGFB/FGKGF/BFGFB/BBFBB";
         return GrandLayouts.of(id);
     }
 
