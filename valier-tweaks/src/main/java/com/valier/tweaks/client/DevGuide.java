@@ -23,9 +23,14 @@ public final class DevGuide {
     /** Pages, some scrolled down so far. */
     private static final String[] PAGE = { "arcane_boiler", "arcane_boiler#60", "arcane_boiler#250", "arcane_boiler#440", "arcane_boiler#700", "arcane_macerator", "arcane_macerator#1000",
         "blocks#120", "single_blocks#160", "single_blocks#420", "voltage_cores", "voltage_cores#250", "index", "grand", "grand#400", "grand_blocks", "grand_hatches",
-        "runic_cryogenic_condenser", "runic_cryogenic_condenser#300", "runic_cryogenic_condenser#700", "celestial_beam_line", "thaumic_ore_drilling_rig", "arcane_cleanroom" };
+        "runic_cryogenic_condenser", "runic_cryogenic_condenser#300", "runic_cryogenic_condenser#700", "celestial_beam_line", "thaumic_ore_drilling_rig", "arcane_cleanroom", "early_processing", "early_processing#300", "kilns", "kilns#300", "high_heat", "high_heat#300", "ember_cokery",
+        "firebrick_bloomery", "infernal_furnace", "infernal_furnace#300", "arcane_coke_retort", "crucible_of_alloys", "arcane_water_pump", "arcane_skywell" };
+    /** VALIER_GUIDE_FROM: a page to begin with, to look at the newest ones only. */
+    private static final int FROM = Math.max(0, java.util.Arrays.asList(PAGE)
+        .indexOf(System.getenv("VALIER_GUIDE_FROM")));
 
-    private int wait, shot = -1;
+    private int wait, shot = FROM - 1;
+    private boolean open;
 
     static void register() {
         FMLCommonHandler.instance()
@@ -47,8 +52,8 @@ public final class DevGuide {
             return;
         }
         wait++;
-        if (shot < 0 && wait < 160) return; // the guide reads the structures in the background first
-        if (shot >= 0 && wait == 30 && PAGE[shot].indexOf('#') > 0) for (String f : new String[] { "scrollY", "visualScrollY" }) try {
+        if (!open && wait < 160) return; // the guide reads the structures in the background first
+        if (open && wait == 30 && PAGE[shot].indexOf('#') > 0) for (String f : new String[] { "scrollY", "visualScrollY" }) try {
             java.lang.reflect.Field at = mc.currentScreen.getClass()
                 .getDeclaredField(f);
             at.setAccessible(true);
@@ -58,12 +63,13 @@ public final class DevGuide {
         } catch (ReflectiveOperationException e) {
             ValierTweaks.LOG.error("[DevGuide] can't scroll", e);
         }
-        if (shot >= 0 && wait == 50) {
+        if (open && wait == 50) {
             ScreenShotHelper.saveScreenshot(mc.mcDataDir, "valier-guide-" + PAGE[shot].replace('#', '-') + ".png", mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
             ValierTweaks.LOG.info("[DevGuide] screenshot {}", PAGE[shot]);
         }
-        if (shot >= 0 && wait < 55) return;
+        if (open && wait < 55) return;
         wait = 0;
+        open = true;
         if (++shot >= PAGE.length) {
             mc.shutdown();
             return;

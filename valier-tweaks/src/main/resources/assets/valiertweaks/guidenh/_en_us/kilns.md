@@ -1,7 +1,5 @@
 ---
 item_ids:
-  - valiertweaks:grand_machine_2:8
-  - valiertweaks:grand_machine_2:9
   - valiertweaks:grand_part:5
   - valiertweaks:grand_part:6
   - valiertweaks:grand_part:7
@@ -16,13 +14,13 @@ navigation:
 
 Keep your first ovens. Each can be crafted into its matching controller. Look up that controller in NEI for recipes, including the exact fuel, material counts and byproducts.
 
-## Ember Cokery
+## [Ember Cokery](ember_cokery.md)
 
 Build a 3 by 3 by 3 cube. Put the controller in the middle of the bottom front row. Place two Kiln Taps at the back, one in the middle of the bottom row and one directly above it. Leave the middle of the cube empty and fill the other 23 positions with Coke Oven Linings. The roof is solid.
 
 Try a coal recipe. Pipe away the creosote and take out the coke before the outputs fill.
 
-## Firebrick Bloomery
+## [Firebrick Bloomery](firebrick_bloomery.md)
 
 Build a 3 by 3 base, four blocks tall. Put the controller and the two taps in the same positions as on the Cokery. Leave a vertical shaft of air above the centre of the base, all the way through the roof. Fill the other 30 positions with Bloomery Firebricks.
 
