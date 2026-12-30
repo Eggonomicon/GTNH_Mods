@@ -132,6 +132,8 @@ public final class SoloWorkSelfTest extends SoloSelfTest {
         info.setRaining(false);
         world.rainingStrength = world.prevRainingStrength = 0; // it ebbs away slowly
         info.setThundering(false);
+        int dark0 = world.skylightSubtracted;
+        world.skylightSubtracted = 0; // the world only works this out on its own tick
         try {
             SoloKind[] kinds = { SoloKind.SOLAR_BOILER, SoloKind.SOLAR_ADVANCED, SoloKind.SOLAR_PANEL };
             int[] want = { 1200, 3600, 200 }, theirs = { 480, 1440, 80 };
@@ -173,6 +175,7 @@ public final class SoloWorkSelfTest extends SoloSelfTest {
             check(dark && night && b.finished > 0, "no steam under a roof (" + dark + ") or at night (" + night + "), and it goes on by itself in the sun (" + b.finished + " pulses)");
         } finally {
             world.setWorldTime(was);
+            world.skylightSubtracted = dark0;
             info.setRaining(rain);
             info.setThundering(storm);
         }

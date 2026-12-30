@@ -402,7 +402,7 @@ final class PowerSelfTest {
         TileSoloMachine b = large(GrandKind.LARGE_ENGINE, 4);
         for (gregtech.api.util.GTRecipe r : gregtech.api.recipe.RecipeMaps.dieselFuels.getAllRecipes()) {
             FluidStack f = r.mFluidInputs != null && r.mFluidInputs.length > 0 ? r.mFluidInputs[0] : r.mInputs != null && r.mInputs.length > 0 ? gregtech.api.util.GTUtility.getFluidForFilledItem(r.mInputs[0], true) : null;
-            if (f != null && GrandWork.of(b.kind()).takes(f.getFluid())) b.fluidIn[0] = new FluidStack(f.getFluid(), 100_000);
+            if (f != null && r.mSpecialValue >= 1000 && GrandWork.of(b.kind()).takes(f.getFluid())) b.fluidIn[0] = new FluidStack(f.getFluid(), 100_000);
         }
         b.changed = true;
         GrandWork.of(b.kind()).tick(b);
@@ -623,6 +623,9 @@ final class PowerSelfTest {
         b.work();
         boolean none = b.status == TileSoloMachine.FILTER;
         b.slots[0] = new ItemStack(filter(), 1, 0);
+        net.minecraft.nbt.NBTTagCompound tag = new net.minecraft.nbt.NBTTagCompound();
+        tag.setTag("AirFilter", new net.minecraft.nbt.NBTTagCompound());
+        b.slots[0].setTagCompound(tag); // without it a new filter keeps no damage
         ItemAirFilter.setFilterDamage(b.slots[0], 49);
         for (int i = 0; i < 21; i++) b.work();
         String left = String.valueOf(b.slots[0]);
