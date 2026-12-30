@@ -116,6 +116,12 @@ public class ValierTweaks {
             .bus()
             .register(peaceful); // the sweep, on server ticks
         if (Loader.isModLoaded("personalspace")) {
+            PdimAnimals animals = new PdimAnimals();
+            MinecraftForge.EVENT_BUS.register(animals); // worlds
+            MinecraftForge.TERRAIN_GEN_BUS.register(animals); // new land
+            FMLCommonHandler.instance()
+                .bus()
+                .register(animals); // server ticks
             PdimReset reset = new PdimReset();
             MinecraftForge.EVENT_BUS.register(reset); // a reset dimension loading again, chunk loads (its portals)
             FMLCommonHandler.instance()
