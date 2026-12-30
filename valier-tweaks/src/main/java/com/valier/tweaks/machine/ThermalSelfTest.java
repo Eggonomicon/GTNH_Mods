@@ -515,15 +515,15 @@ final class ThermalSelfTest {
                     plain = t[0];
                     eu = t[1];
                 }
-                int mult = o == 0 ? 1 : magic > 0 ? TileRecipeMachine.MULT[o] : 2;
-                double want = eu * (o > 0 && magic == 0 ? TileSoloMachine.STOKED_EU : 1) / mult, paid = magic * 190_000 - b.charge, charge = magic * b.drain(o) * t[0];
+                int mult = o == 0 ? 1 : magic > 0 ? TileRecipeMachine.MULT[o] : 1;
+                double want = eu / mult, paid = magic * 190_000 - b.charge, charge = magic * b.drain(o) * t[0];
                 said += String.format("%s x%d%s: %.0f ticks, %,.0f EU, %.0f charge; ", k.title, mult, magic > 0 ? " magic" : "", t[0], t[1], paid);
                 if (!made(b, r, 4) || Math.abs(t[0] - plain / mult) > 2 || Math.abs(t[1] - want) > want * .05 + eu / plain * 5 || Math.abs(paid - charge) > charge * .1 + 20) s += k + " x" + (o + 1) + " magic " + magic + "; ";
             }
             clear();
         }
         SelfTest.log("at IV, four at once: " + said);
-        check(s.isEmpty(), "the three with x2, x3 and x4 by magic at the same EU a tick, x2 without at 2.5 times (" + s + ")");
+        check(s.isEmpty(), "the three with x2, x3 and x4 by magic at the same EU a tick, x1 without (" + s + ")");
     }
 
     private void edges() {

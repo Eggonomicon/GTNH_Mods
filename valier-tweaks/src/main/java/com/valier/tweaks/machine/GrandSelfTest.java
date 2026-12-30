@@ -73,6 +73,7 @@ public class GrandSelfTest {
             .unregister(this);
         step("crafting", this::crafting);
         step("expansion", this::expansion);
+        step("orechain", this::orechain);
         step("rainspire", this::rainspire);
         step("power turbines", this::powerTurbines);
         step("thermal gates", this::thermalGates);
@@ -220,6 +221,22 @@ public class GrandSelfTest {
             }
             check(ok, k.title + " facing " + f + " keeps the old core and steps through both additions");
             clear();
+        }
+    }
+
+    private void orechain() {
+        check(GrandWork.of(GrandKind.LAPIDARY) instanceof OreLine
+            && GrandWork.of(GrandKind.LAPIDARY).pages().length == 8
+            && GrandWork.of(GrandKind.MILL) instanceof OreFinishing
+            && GrandWork.of(GrandKind.FROTH) instanceof OreFinishing
+            && SoloWork.of(SoloKind.PROSPECTOR) instanceof Prospector, "Ore chain work dispatch");
+        check(!RecipeMaps.millingRecipes.getAllRecipes().isEmpty()
+            && !RecipeMaps.flotationCellRecipes.getAllRecipes().isEmpty(), "Milling and flotation recipes loaded");
+        for (GrandKind k : new GrandKind[]{GrandKind.LAPIDARY, GrandKind.MILL, GrandKind.FROTH}) {
+            TileGrandMachine m = machine(k, 2);
+            SoloSelfTest.tier(m, 3);
+            check(GrandWork.of(k).start(m) == null && m.why == TileSoloMachine.BETTER_CORE,
+                k.title + " rejects sub-EV cores");
         }
     }
 

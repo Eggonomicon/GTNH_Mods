@@ -1014,6 +1014,33 @@ final class SoloMesh {
                 both("glow", 3.57, 6.32, 5.03, 3.98, 11.38, 5.32);
                 break;
             }
+            case PROSPECTOR: {
+                powerFrame(0x79DDFF);
+                tube("hull_dark", Y, 8, 0, 7, 5, 5.28, 3.8, 3.48, 12);
+                ring("gold", Y, 8, 0, 7, 5.28, 5.64, 1.52, 1.52, 3.52, 3.25, 12);
+                tube("copper", Y, 8, 0, 7, 11.46, 12.6, 2.6, 3.46, 12);
+                both("steel", 3.42, 5.1, 5.22, 4.24, 12.54, 6.72);
+                in(MOVER);
+                tube("steel", Y, 8, 0, 7, 5.38, 9.44, .14, 1.66, 8);
+                tube("gold", Y, 8, 0, 7, 9.44, 10.2, 1.68, 2.81, 8);
+                tube("steel", Y, 8, 0, 7, 10.2, 11.45, 2.53, 2.53, 8);
+                for (int i=0; i<24; i++) {
+                    double a = i * Math.PI / 6;
+                    double y = 5.81 + .165 * i, r = .22 + .087 * i;
+                    tube(i < 11 ? "gold" : "copper", Y, 8 + r*Math.cos(a), 0, 7 + r*Math.sin(a), y, y+.43, .22+.017*i, .27+.019*i, 6);
+                }
+                in(MOVER2);
+                for (int j=0; j<4; j++) {
+                    double a = j * Math.PI * .5;
+                    tube("gold", Y, 8+Math.cos(a)*2.57, 0, 7+Math.sin(a)*2.57, 10.27, 11.36, .53, .53, 6);
+                }
+                in(HOT);
+                lit(0x74DBFF);
+                both("glow", 3.48, 6.12, 5.07, 4.18, 11.57, 5.22);
+                ring("glow", Y, 8, 0, 7, 5.66, 6, 1.43, 1.43, 2.58, 2.84, 12);
+                ring("glow", Y, 8, 0, 7, 10.19, 10.46, 2.55, 2.55, 2.87, 2.87, 12);
+                break;
+            }
             case SIPHON:
                 frame(true);
                 tube("gold", Y, 8, 0, 6.5, 5, 5.9, 3.1, 2.7, 10);

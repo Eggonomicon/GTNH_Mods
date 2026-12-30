@@ -214,8 +214,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         if (k == 0) return lines(head, "On EU, or on magic without any.");
         String magic = p + "On magic: " + times((large() ? TileGrandMachine.DRAIN : TileSoloMachine.DRAIN)[k] * tier()) + " charge a tick,", saves = p + "no more EU a tick (up to 40% less), and",
             more = p + "byproducts " + times(TileSoloMachine.BONUS[k]) + "x as likely (up to 100%).";
-        if (k == 1) return lines(head, "Without magic: 2.5x the EU.", magic, saves, more);
-        return lines(head, magic, saves, more, g + "Out of magic, it falls back to x2.");
+        return lines(head, magic, saves, more, g + "Out of magic, it goes on at x1.");
     }
 
     @Override

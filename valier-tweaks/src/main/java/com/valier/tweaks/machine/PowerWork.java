@@ -12,6 +12,8 @@ import net.minecraftforge.fluids.FluidStack;
 
 import com.valier.tweaks.grid.GridEnergy;
 
+import cpw.mods.fml.common.Loader;
+import cpw.mods.fml.common.LoaderState;
 import gregtech.GTMod;
 import gregtech.api.items.MetaGeneratedTool;
 import gregtech.api.recipe.RecipeMap;
@@ -33,6 +35,7 @@ final class PowerWork extends SoloWork {
     private final boolean steam, large;
     private final RecipeMap<?> map;
     private final Map<Fluid, Integer> fuels = new HashMap<>();
+    private boolean known;
 
     PowerWork(MachineKind k) {
         this.k = k;
@@ -40,25 +43,34 @@ final class PowerWork extends SoloWork {
         large = k instanceof GrandKind;
         map = k == SoloKind.COMBUSTION ? RecipeMaps.dieselFuels : k == SoloKind.SEMIFLUID ? RecipeMaps.semiFluidFuels
             : k == SoloKind.GAS_TURBINE || k == GrandKind.STARFIRE ? RecipeMaps.gasTurbineFuels : null;
-        if (map != null) for (GTRecipe r : map.getAllRecipes()) {
+    }
+
+    /** GregTech's list, read when it is first asked for with the game loaded: NEI asks for this machine long before the fuels are there. */
+    private Map<Fluid, Integer> fuels() {
+        if (known || map == null) return fuels;
+        known = Loader.instance()
+            .hasReachedState(LoaderState.AVAILABLE);
+        fuels.clear();
+        for (GTRecipe r : map.getAllRecipes()) {
             if (!r.mEnabled || r.mFakeRecipe || r.mSpecialValue <= 0) continue;
             FluidStack f = LiquidFuels.FuelCell.fluid(r);
             if (f != null && f.getFluid() != null && f.getFluid() != net.minecraftforge.fluids.FluidRegistry.WATER
                 && f.getFluid() != TileArcaneBoiler.steam()) fuels.merge(f.getFluid(), r.mSpecialValue, Math::min);
         }
+        return fuels;
     }
 
     int fuelCount() {
-        return fuels.size();
+        return fuels().size();
     }
 
     /** EU in a mB by GregTech's list, 0: not a fuel here. */
     int value(Fluid f) {
-        return fuels.getOrDefault(f, 0);
+        return fuels().getOrDefault(f, 0);
     }
 
     Fluid sample() {
-        return steam ? TileArcaneBoiler.steam() : fuels.isEmpty() ? null : fuels.keySet().iterator().next();
+        return steam ? TileArcaneBoiler.steam() : fuels().isEmpty() ? null : fuels().keySet().iterator().next();
     }
 
     @Override
@@ -73,7 +85,7 @@ final class PowerWork extends SoloWork {
 
     @Override
     boolean takes(Fluid f) {
-        return f != null && (steam ? f == TileArcaneBoiler.steam() : fuels.containsKey(f));
+        return f != null && (steam ? f == TileArcaneBoiler.steam() : fuels().containsKey(f));
     }
 
     static boolean rotor(ItemStack s) {
@@ -185,13 +197,13 @@ final class PowerWork extends SoloWork {
         } else held = TileRecipeMachine.FULL;
         m.eu += made;
         l.sent = push(m, level);
-        if (made > 0 || l.sent > 0) active(m, made > l.rotorLimit || l.sent > base ? level : 0);
+        if (made > 0 || l.sent > 0) active(m, made > 0 || l.sent > base ? level : 0);
         else m.status = held;
     }
 
     private long burn(TileSoloMachine m, PowerLedger l, int tank, int slot, long goal, int level) {
         FluidStack f = tank < 0 ? null : m.fluidIn[tank];
-        long raw = f == null || steam ? 0 : fuels.get(f.getFluid());
+        long raw = f == null || steam ? 0 : fuels().get(f.getFluid());
         long yieldMilli = steam ? 500 : raw * 1000L; // all of it: GregTech's lose 5 to 50%
         ItemStack tool = null;
         if (large) {
@@ -204,6 +216,7 @@ final class PowerWork extends SoloWork {
             goal = Math.min(goal, l.rotorLimit * (1L + level));
             yieldMilli = (long) ((steam ? 500L : raw * 1000L) * eff * GAIN);
         }
+        yieldMilli *= 1 + level; // the magic pays for the rest: no more fuel
         FluidStack water = steam ? GTModHandler.getDistilledWater(1) : null;
         int room = 0;
         if (steam) {
@@ -213,19 +226,18 @@ final class PowerWork extends SoloWork {
         }
         long made = l.reserve(goal, f == null || steam && room == 0 ? 0 : f.amount, yieldMilli, steam, room);
         if (l.take > 0) {
-            int speed = made > l.rotorLimit ? 1 + level : 1;
-            if (large && l.wear + speed >= 20) {
+            if (large && l.wear + 1 >= 20) {
                 // Wear a copy first. A rejected damage operation cannot spend fuel or alter the installed rotor.
                 ItemStack next = tool.copy();
                 if (!((MetaGeneratedTool) next.getItem()).doDamage(next, 1L)) return -TileSoloMachine.ROTOR;
                 m.slots[slot] = next.stackSize <= 0 ? null : next;
             }
-            if (large) l.wear = (l.wear + speed) % 20;
+            if (large) l.wear = (l.wear + 1) % 20;
             f.amount -= l.take;
             if (f.amount == 0) m.fluidIn[tank] = null;
             if (l.water > 0) m.add(m.fluidOut, water, l.water, true);
             if (!steam && GTMod.proxy.mPollution) {
-                l.exhaust += (large ? 4 : 1) * speed;
+                l.exhaust += large ? 4 : 1;
                 if (l.exhaust >= 20) {
                     Pollution.addPollution(m.getWorldObj(), m.xCoord >> 4, m.zCoord >> 4, l.exhaust / 20 * 10);
                     l.exhaust %= 20;

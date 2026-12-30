@@ -235,12 +235,11 @@ final class PumpSelfTest {
             double cost = b.drain(o) * SteamWaterPump.PERIOD;
             b.charge = magic * cost * 3;
             step(b, 10);
-            int mult = o == 0 ? 1 : magic > 0 ? TileRecipeMachine.MULT[o] : 2;
-            int steam = (int) Math.ceil(160 * (o == 0 ? 1 : magic > 0 ? mult : TileSteamMachine.STOKED_STEAM));
+            int mult = o == 0 ? 1 : magic > 0 ? TileRecipeMachine.MULT[o] : 1, steam = 160;
             if (water(b) != 1000 * mult || 100_000 - b.steam != steam || Math.abs(b.charge - magic * cost * (o == 0 ? 3 : 2)) > 1e-6)
                 s += "x" + (o + 1) + (magic > 0 ? " with" : " without") + " magic: " + water(b) + " mB for " + (100_000 - b.steam) + ", charge " + b.charge + "; ";
         }
-        check(s.isEmpty(), "x1 to x4: with magic so many times the water for as many times the steam; without, x2 at 2.5 times (" + s + ")");
+        check(s.isEmpty(), "x1 to x4: with magic so many times the water for the same steam; without, x1 (" + s + ")");
         empty(b, 100_000);
         b.overclock = 3;
         b.charge = b.drain(3) * SteamWaterPump.PERIOD * 1.5;

@@ -76,12 +76,11 @@ public class GuiSteamMachine extends GuiRecipeMachine {
     List<String> levelTip(int k) {
         String w = EnumChatFormatting.WHITE.toString(), p = EnumChatFormatting.LIGHT_PURPLE.toString(), g = EnumChatFormatting.GRAY.toString();
         String head = w + LEVEL[k] + ": " + TileSteamMachine.MULT[k] + "x speed";
-        if (pump) return lines(head, "Pumps once per half second.", "Steam only up to x2. Magic up to x4.", "Stops when the next pulse will not fit.");
+        if (pump) return lines(head, "Pumps once per half second.", "x2 to x4 on magic, for no more steam.", "Stops when the next pulse will not fit.");
         if (k == 0) return lines(head, "Steam only.");
         String magic = p + "On magic: " + String.format("%.1f", TileSteamMachine.DRAIN[k] * i("Max") / 16) + " charge a tick,",
-            saves = p + "saves up to 40% of the steam, and makes", more = p + "byproducts " + times(TileSteamMachine.BONUS[k]) + "x as likely (up to 100%).";
-        if (k == 1) return lines(head, "Without magic: 2.5x the steam.", magic, saves, more);
-        return lines(head, magic, saves, more, g + "Out of magic, it falls back to x2.");
+            saves = p + "no more steam a tick (up to 40% less), and", more = p + "byproducts " + times(TileSteamMachine.BONUS[k]) + "x as likely (up to 100%).";
+        return lines(head, magic, saves, more, g + "Out of magic, it goes on at x1.");
     }
 
     @Override

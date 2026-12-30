@@ -55,10 +55,10 @@ final class SteamWaterPump {
         int level = b.overclock;
         double cost = level == 0 ? 0 : b.drain(level) * PERIOD;
         boolean magic = level > 0 && b.charge >= cost;
-        if (!magic && level > 1) level = 1;
+        if (!magic) level = 0;
         int sections = b.length - 1;
         int water = 25 * PERIOD * sections * TileRecipeMachine.MULT[level];
-        double factor = level == 0 ? 1 : magic ? TileRecipeMachine.MULT[level] * (1 - b.saving) : TileSteamMachine.STOKED_STEAM;
+        double factor = magic ? 1 - b.saving : 1;
         int steam = (int) Math.ceil(4 * PERIOD * sections * factor);
         if (b.add(b.fluidOut, WATER, water, false) != water) {
             pause(b, TileRecipeMachine.FULL);

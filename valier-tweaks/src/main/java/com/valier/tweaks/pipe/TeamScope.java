@@ -61,6 +61,16 @@ public final class TeamScope {
         }
     }
 
+    /** 2.24.0, for a machine that takes blocks: nobody's land, or its owner's or an ally's. No answer from ServerUtilities: no. */
+    public static boolean mayMine(UUID owner, World w, int x, int z) {
+        if (!SU) return true;
+        try {
+            return Su.mayMine(owner, w.provider.dimensionId, x >> 4, z >> 4);
+        } catch (RuntimeException | LinkageError unavailable) {
+            return false;
+        }
+    }
+
     private static void warn(Throwable e) {
         if (warned) return;
         warned = true;
@@ -76,6 +86,10 @@ public final class TeamScope {
                 .getPlayer(id);
             if (p == null || !p.hasTeam() || p.team == null || !p.team.isValid()) return null;
             return "t:" + p.team.getUID();
+        }
+
+        static boolean mayMine(UUID id, int dim, int cx, int cz) {
+            return Universe.loaded() && mayUse(id, dim, cx, cz);
         }
 
         static boolean mayUse(UUID id, int dim, int cx, int cz) {

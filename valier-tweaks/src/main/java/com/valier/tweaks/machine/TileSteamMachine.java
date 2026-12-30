@@ -19,7 +19,7 @@ import com.valier.tweaks.storage.ChannelAccess;
  * less steam a recipe, and with <b>every</b> output of the recipe, byproducts too (GregTech's steam macerator gives only the
  * first).
  * <p>
- * Overclock works as the Arcane Boiler's: x2 on 2.5 times the steam, or x2 to x4 on magical charge. On magic the chance of
+ * Overclock works as the Arcane Boiler's: x2 to x4 on magical charge, on no more steam a tick. On magic the chance of
  * each second, third... output also rises ({@link #BONUS}), never over 100%: no recipe gives more than it lists, so mixing
  * and separating the same thing can't make matter.
  */
@@ -32,7 +32,6 @@ public class TileSteamMachine extends TileRecipeMachine {
     public static final double TIME = 0.64;
     /** mB of steam for each EU of a recipe (GregTech's steam multiblocks: 2). */
     public static final double STEAM_PER_EU = 1.6;
-    public static final double STOKED_STEAM = 2.5;
     /** Magical charge a tick at each level, for each 16 recipes at once. */
     public static final double[] DRAIN = { 0, 2, 4, 8 };
     public static final int STEAM_CAP = 1_000_000;
@@ -152,7 +151,7 @@ public class TileSteamMachine extends TileRecipeMachine {
     /** Steam and charge a tick at a level, for a job. */
     double[] rates(Job j, int lvl, boolean magic) {
         double base = j.eut * j.parallel * STEAM_PER_EU / TIME;
-        return new double[] { base * (lvl == 0 ? 1 : magic ? MULT[lvl] * (1 - saving) : STOKED_STEAM), magic ? drain(lvl) : 0 };
+        return new double[] { base * (magic ? 1 - saving : 1), magic ? drain(lvl) : 0 };
     }
 
     @Override

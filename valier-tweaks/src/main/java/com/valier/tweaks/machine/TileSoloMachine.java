@@ -31,7 +31,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * in 4/5 of the time on 4/5 of the EU a tick. Running more at once comes before running them faster, as that wastes no EU;
  * both together never use more than two amps.
  * <p>
- * They run on EU, or on magical charge by itself ({@link #EU_PER_CHARGE}) when there is no EU. Overclock: x2 on 2.5 times the EU,
+ * They run on EU, or on magical charge by itself ({@link #EU_PER_CHARGE}) when there is no EU. Overclock: x2 to x4 on magical charge at the same EU a tick,
  * or x2 to x4 on charge, which costs no EU at all; byproducts get likelier on it as in the steam machines.
  * <p>
  * Nothing explodes: too high a voltage is refused.
@@ -53,7 +53,8 @@ public class TileSoloMachine extends TileRecipeMachine
 
     /** Length of a recipe, and its EU a tick, beside GregTech's machines. */
     public static final double TIME = 0.8, POWER = 0.8;
-    public static final double STOKED_EU = 2.5;
+    /** 2.24.0: a job shorter than this many ticks takes more recipes instead: as fast, for far less of the server's time. */
+    static final int BATCH = 64;
     /** Magical charge a tick at each overclock level, for each tier. */
     public static final double[] DRAIN = { 0, 0.5, 1, 2 };
     /** What a charge is worth when it runs on magic alone. */
@@ -70,6 +71,7 @@ public class TileSoloMachine extends TileRecipeMachine
         }
     };
 
+    int prospectY = -1, prospectAt;
     PowerLedger ledger;
 
     PowerLedger ledger() {
@@ -225,7 +227,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     /** How many of its overclocks cost no more EU a recipe. */
     int perfect() {
-        return 0;
+        return 99; // 2.24.0: a better core costs no more EU a recipe
     }
 
     @Override
@@ -239,7 +241,7 @@ public class TileSoloMachine extends TileRecipeMachine
         eut = Math.max(1, eut);
         double power = eut * power() * j.count(), may = amps() * (double) volts(), time = Math.max(1, duration * time());
         int good = perfect();
-        // As GregTech overclocks: four times the EU for half the time, and nothing counts as less than LV
+        // Four times the EU for a quarter of the time (GregTech: half), and nothing counts as less than LV
         for (long v = Math.max(eut, ItemVoltageCore.volts(1)) * 4; v <= volts() && power * 4 <= may && time >= 2; v *= 4) {
             power *= 4;
             time /= good-- > 0 && time >= 4 ? 4 : 2;
@@ -256,7 +258,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     /** EU a tick of the job at a level. */
     double needs(int lvl, boolean magic) {
-        return job == null ? 0 : job.power * (lvl > 0 && !magic ? STOKED_EU : 1) * (magic ? 1 - saving : 1);
+        return job == null ? 0 : job.power * (magic ? 1 - saving : 1);
     }
 
     @Override
@@ -568,6 +570,8 @@ public class TileSoloMachine extends TileRecipeMachine
     @Override
     public void writeToNBT(NBTTagCompound t) {
         super.writeToNBT(t);
+        if (prospectY >= 0) t.setInteger("ProspectBelow", prospectY);
+        if (prospectAt > 0) t.setInteger("ProspectAt", prospectAt);
         if (ledger != null) t.setTag("ArcanePower", ledger.write());
         t.setDouble("EU", eu);
         if (essentia.isEmpty()) return;
@@ -580,6 +584,8 @@ public class TileSoloMachine extends TileRecipeMachine
     public void readFromNBT(NBTTagCompound t) {
         super.readFromNBT(t);
         if (shape() == ONE) length = 1;
+        prospectAt = Math.max(0, t.getInteger("ProspectAt"));
+        prospectY = t.hasKey("ProspectBelow") ? Math.max(0, t.getInteger("ProspectBelow")) : -1;
         ledger = null;
         if (t.hasKey("ArcanePower")) ledger().read(t.getCompoundTag("ArcanePower"));
         eu = Math.max(0, t.getDouble("EU"));

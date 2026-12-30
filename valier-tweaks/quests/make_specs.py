@@ -472,8 +472,8 @@ m("tags", "Look, No Pipes!", 240, 96,
 
 m("magic", "Not Quite Coal", 192, 48,
   "Any boiler burns coal. This one also has a slot for §5magic§r.\n\n"
-  "The §6Overclock§r buttons run a machine at 2, 3 or 4 times its speed. Without magic you can only reach x2, and a boiler pays "
-  "for it with 2.5 times the fuel. With magical charge, all three cost nothing extra, and good magic even saves some of the "
+  "The §6Overclock§r buttons run a machine at 2, 3 or 4 times its speed. That speed is paid in magic alone: "
+  "all three use no more fuel, steam or EU a tick than before, and good magic even saves some of the "
   "ordinary fuel.\n\n"
   "Blaze powder is the easiest to begin with. Ember, Thaumcraft shards and the Ethereal Essence of wisps are all better. §6Order "
   "shards§r save the most: 40%.\n\n"
@@ -610,7 +610,7 @@ m("byproducts", "The More the Merrier", 336, 144,
   "A 10% byproduct at x4 comes out 30% of the time, and anything over 33% becomes certain. A recipe never gives more than it "
   "lists, and its first output stays as it is.\n\n"
   "Hover over the arrow in a working machine's menu to see every chance as it is now.\n\n"
-  "[note]x2 without magic is only faster. It costs a quarter more steam and gives no bonus.[/note]",
+  "[note]An overclock runs on magic alone. When the charge is gone, the machine goes on at x1.[/note]",
   it("steam_machine", 3), CHECK, ["machines.orechain", "machines.magic"], MAGIC, main=True)
 
 m("long", "Seven Blocks of Trouble", 144, 240,
@@ -693,7 +693,7 @@ m("solo_power", "Plugged In, or Not", 48, 336,
   "Your new machines eat EU. They are also perfectly happy without it.\n\n"
   "- §6EU§r comes by GregTech cable on any side, or from the Valier Grid.\n"
   "- With no EU, a machine runs on §6magical charge§r alone. Each charge does the work of 32 EU.\n\n"
-  "For the overclock you have two choices. §6x2§r without magic costs 2.5 times the EU a tick. With magic you can have §6x2, x3 "
+  "The overclock runs on magic. Put magical fuel in and you can have §6x2, x3 "
   "or x4§r for no more EU a tick than before, and the byproducts become more likely too.\n\n"
   "[note]Better magic also saves some of the EU itself, up to 40%.[/note]",
   {"id": "minecraft:blaze_powder", "damage": 0}, CHECK, ["machines.solo", "machines.magic"], MAGIC, tier="lv")
@@ -1018,7 +1018,7 @@ m("grand_power", "Sixteen Amps", 96, GY + 40,
            "It takes *16 A* of its voltage, and 16 more for each Energy Hatch. A 16x cable on any block does it, and so does a Grid Point beside it.",
            "It first runs as many recipes as the power allows. Only when there is some left does it make them faster.",
            "Too little power? It runs fewer recipes and doesn't stop.",
-           "Magic for the overclock: x2 without magic costs 2.5 times the EU. With magic x2, x3 and x4 cost none, and small chances get 1.5, 2 and 3 times as good."], "Power and overclock"),
+           "Magic for the overclock: x2, x3 and x4 cost no EU at all, and small chances get 1.5, 2 and 3 times as good."], "Power and overclock"),
   it("voltage_core", 2), CHECK, ["machines.grand_blocks", "machines.magic"], MAGIC, tier="mv")
 
 assert len(GRANDS) == 24

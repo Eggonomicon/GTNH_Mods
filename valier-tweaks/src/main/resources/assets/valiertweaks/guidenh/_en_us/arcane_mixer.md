@@ -67,9 +67,9 @@ You can make it longer later. Add the blocks and it notices by itself.
 
 | Level | Without magic | With magical charge |
 | --- | --- | --- |
-| x2 | 2.5 times the steam | No extra steam, byproducts 1.5 times as likely |
-| x3 | Not possible | No extra steam, byproducts twice as likely |
-| x4 | Not possible | No extra steam, byproducts three times as likely |
+| x2 | Runs at x1 | No more steam a tick, byproducts 1.5 times as likely |
+| x3 | Runs at x1 | No more steam a tick, byproducts twice as likely |
+| x4 | Runs at x1 | No more steam a tick, byproducts three times as likely |
 
 Put blaze powder, Ember, shards or wisp essence in the machine, name a barrel of them in **Magic from**, or bring Ember or essentia by its own pipes. See [Magical fuel](magic.md).
 

@@ -69,6 +69,10 @@ public class ItemBlockGrand extends ItemBlock {
         tip.add(g + "Controller, " + k.shape.width() + " wide, " + k.shape.baseHeight() + " high, " + k.shape.min() + " deep.");
         if (k.shape.max() > k.shape.min()) tip.add(g + (k == GrandKind.BASIN ? "Rear banks" : "Crown trays")
             + " (0-2): each adds 25% of base capacity. Hold 1-3 projectors.");
+        if (OreKinds.contains(k)) {
+            tip.add(g + "Needs an EV core or better, and room for every product.");
+            tip.add(g + (k == GrandKind.LAPIDARY ? "A whole ore line in one: 320 ores at once at EV." : k == GrandKind.MILL ? "One ball lasts longer: a whole batch costs one use." : "Keeps to the first milled ore it is given."));
+        }
         if (k == GrandKind.RAIN) {
             tip.add(g + "Needs an HV core or higher, and no EU. Up to 8 buckets of steam a tick for each tier.");
             tip.add(l + "Magic makes that x2, x3 or x4.");

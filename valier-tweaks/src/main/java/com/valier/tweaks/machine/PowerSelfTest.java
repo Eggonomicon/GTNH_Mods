@@ -111,7 +111,7 @@ final class PowerSelfTest {
             TileSoloMachine b = solo(kinds[k], tier);
             Fluid f = ((PowerWork) SoloWork.of(kinds[k])).sample();
             double[] a = run(b, f, 200, 0), four = run(b, f, 200, 3);
-            boolean ok = Math.abs(four[0] / a[0] - 4) < .1 && Math.abs(four[1] / a[1] - 1) < .02 && a[0] >= b.volts() * 3.9;
+            boolean ok = Math.abs(four[0] / a[0] - 4) < .1 && Math.abs(four[1] / a[1] - 4) < .1 && a[0] >= b.volts() * 3.9;
             String g = "";
             if (k < 3) {
                 MTEBasicGenerator m = (MTEBasicGenerator) gregtech.api.GregTechAPI.METATILEENTITIES[theirs[k][tier - 1].get(1)
@@ -125,7 +125,7 @@ final class PowerSelfTest {
             SelfTest.log(String.format("RIVAL %s at %s on %s: %.0f EU a tick at %.2f EU a mB, %.0f at x4%s", kinds[k].title, ItemVoltageCore.NAME[tier], f.getName(), a[0], a[1], four[0], g));
             if (!ok) s += kinds[k].title + " at " + ItemVoltageCore.NAME[tier] + "; ";
         }
-        check(s.isEmpty(), "each generator makes at least 2.5 times what GregTech's makes and gets more from its fuel; x4 is four times the power from four times the fuel (" + s + ")");
+        check(s.isEmpty(), "each generator makes at least 2.5 times what GregTech's makes and gets more from its fuel; x4 is four times the power from the same fuel (" + s + ")");
     }
 
     private void turbines() {
@@ -258,6 +258,7 @@ final class PowerSelfTest {
         w.setBlockToAir(x, y, z - 1);
         b = solo(SoloKind.TRANSFORMER, 3);
         b.mode = 1;
+        b.ampTick = -1; // the same tick, but a tick of its own
         sink = ready(t.machine(SoloKind.ACCUMULATOR, x, z - 1), 3);
         over = b.injectEnergyUnits(ForgeDirection.UP, 512, 1);
         in = b.injectEnergyUnits(ForgeDirection.UP, 128, 40);

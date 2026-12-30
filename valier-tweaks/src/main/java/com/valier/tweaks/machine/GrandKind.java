@@ -41,7 +41,11 @@ public enum GrandKind implements MachineKind {
     STARFIRE("starfire_gas_turbine", "Starfire Gas Turbine", 0xCC84FF, 1, true, 0, 1, 0),
     PYRO("duskwood_pyrolyser", "Duskwood Pyrolyser", 0xFFAB58, 0, true, 4, .4, .8),
     OIL("aether_oil_cracker", "Aether Oil Cracker", 0xA788FF, 0, true, 4, .4, .8),
-    RAIN("rainspire_coolant_tower", "Rainspire Coolant Tower", 0x75CEFF, 1, true, 0, 1, 0);
+    RAIN("rainspire_coolant_tower", "Rainspire Coolant Tower", 0x75CEFF, 1, true, 0, 1, 0),
+    LAPIDARY("lapidary_works", "Lapidary Works", 0xFFBD55, 0, true, 64, .2, .8,
+        "Wash + heat", "Wash + spin", "Dry spin", "Wash + sift", "Bath + spin", "Bath + heat", "Hammer wash"),
+    MILL("moonfall_mill", "Moonfall Mill", 0xA28BFF, 0, false, 1, .4, .8),
+    FROTH("foamglass_cell", "Foamglass Cell", 0x67EBCD, 0, true, 1, .4, .8);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -125,6 +129,12 @@ public enum GrandKind implements MachineKind {
                 return "Steam, one GT turbine rotor and an outlet for distilled water. HV core or better.";
             case STARFIRE:
                 return "Feed GT gas fuel and a turbine rotor. HV core or better.";
+            case LAPIDARY:
+                return "EV+. One ore stack and process fluids. Select a route. Keep the byproduct slots clear.";
+            case MILL:
+                return "EV+. Install one grinding ball and choose its milling circuit.";
+            case FROTH:
+                return "EV+. The first paid batch binds this cell to a milled material.";
             case PYRO:
                 return "MV+. 12 heating coils. Set the circuit and collect charcoal and wood gases.";
             case OIL:

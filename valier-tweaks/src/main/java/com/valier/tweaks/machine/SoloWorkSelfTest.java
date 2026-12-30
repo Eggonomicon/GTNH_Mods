@@ -105,6 +105,7 @@ public final class SoloWorkSelfTest extends SoloSelfTest {
         part("charger", this::charger);
         part("power flow", this::powerFlow);
         part("power", () -> PowerSelfTest.run(this));
+        part("ore", () -> OreSelfTest.run(this));
         part("siphon", this::siphon);
         part("rock bed", this::rockBed);
         part("fluid canner", this::fluidCanner);

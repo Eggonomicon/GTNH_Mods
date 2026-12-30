@@ -173,6 +173,12 @@ final class SteamRecipes {
         for (int i = 0; i < j.fluid.length; i++) j.fluidChance[i] = r.getFluidOutputChance(i);
         j.parallel = p;
         m.plan(j, r.mEUt, amps, r.mDuration);
+        if (solo != null && j.total < TileSoloMachine.BATCH) {
+            int most = (int) Math.min(100_000, Math.ceil(TileSoloMachine.BATCH / j.total) * p), all = Math.max(p, (int) r.maxParallelCalculatedByInputs(most, fl, in));
+            while (all > p && !m.fits(r.mOutputs, r.mFluidOutputs, all)) all = Math.max(p, all * 3 / 4);
+            j.total *= (double) all / p;
+            j.parallel = p = all;
+        }
         r.consumeInput(p, fl, in);
         for (int i = 0; i < TileRecipeMachine.IN; i++) if (m.slots[i] != null && m.slots[i].stackSize <= 0) m.slots[i] = null;
         for (int i = 0; i < m.fluidIn.length; i++) if (m.fluidIn[i] != null && m.fluidIn[i].amount <= 0) m.fluidIn[i] = null;

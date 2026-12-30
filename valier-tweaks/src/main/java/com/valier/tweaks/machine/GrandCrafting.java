@@ -31,6 +31,12 @@ final class GrandCrafting {
                 return new Object[] { 3, ItemList.SteamTurbine, ItemList.Electric_Motor_HV };
             case STARFIRE:
                 return new Object[] { 3, ItemList.GasTurbine, ItemList.Electric_Motor_HV };
+            case LAPIDARY:
+                return new Object[] { 4, ItemList.IntegratedOreFactory, ItemList.Electric_Piston_EV };
+            case MILL:
+                return new Object[] { 4, gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Controller_IsaMill, ItemList.Electric_Motor_EV };
+            case FROTH:
+                return new Object[] { 4, ItemList.FlotationCell, ItemList.Electric_Pump_EV };
             case PYRO:
                 return new Object[] { 2, ItemList.PyrolyzeOven, ItemList.Electric_Piston_MV };
             case OIL:

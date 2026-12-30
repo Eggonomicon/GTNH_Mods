@@ -48,6 +48,11 @@ abstract class GrandWork extends SoloWork {
                 return new PowerWork(k);
             case RAIN:
                 return new Rainspire();
+            case LAPIDARY:
+                return new OreLine();
+            case MILL:
+            case FROTH:
+                return new OreFinishing(k);
             case OIL:
             case PYRO:
             case INFERNAL:

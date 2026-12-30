@@ -457,7 +457,7 @@ public class SoloSelfTest {
         b.overclock = 3;
         double[] m = measure(b, bend, 20_000, false, true);
         s += String.format("without magic: %.2fx, %.2fx the EU a tick", m[0] / plain[0], m[0] * m[1] / plain[0] / plain[1]);
-        ok &= Math.abs(m[0] / plain[0] - 2) < .1 && Math.abs(m[0] * m[1] / plain[0] / plain[1] - 2.5) < .1;
+        ok &= Math.abs(m[0] / plain[0] - 1) < .05 && Math.abs(m[1] / plain[1] - 1) < .03;
         check(ok, "overclock: " + s);
         fresh(b);
         m = measure(b, bend, 4000, true, false);

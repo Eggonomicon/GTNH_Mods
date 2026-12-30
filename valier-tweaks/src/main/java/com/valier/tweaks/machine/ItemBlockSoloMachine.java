@@ -47,6 +47,11 @@ public class ItemBlockSoloMachine extends ItemBlock {
             tip.add(l + "2x / 3x / 4x on magical charge. Empty charge returns to 1x.");
             return;
         }
+        if (k == SoloKind.PROSPECTOR) {
+            tip.add(g + "12 blocks each way at LV, 8 more a tier, up to 40. Leaves other teams' land alone.");
+            tip.add(l + "2x / 3x / 4x on magical charge.");
+            return;
+        }
         if (k == SoloKind.DEHYDRATOR) {
             tip.add(g + "MV or better. Select the circuit in the menu.");
             tip.add(l + "Use magical fuel for 2x to 4x. Empty returns to 1x.");

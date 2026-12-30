@@ -13,6 +13,7 @@ For the fuel-fired pair see [Fire and first steel](kilns.md). The electric machi
 - **[High heat machines](high_heat.md)** need an MV, HV or EV core before work can start.
 - **[Tempest and Starfire](power.md)** need a turbine rotor and at least an HV core. EU leaves the controller front.
 - **[Oil and wood gas](oil.md)** uses the pyrolyser and cracker. Rainspire returns distilled water.
+- **[Ore and byproducts](ore.md)** covers the Lapidary Works, Moonfall Mill and Foamglass Cell.
 - **One controller for every tier.** It is LV as crafted. Put in a [Voltage Core](voltage_cores.md) for MV and up. Each core makes it do more at once.
 - **16 A**, and 16 more for each energy hatch. Without EU it runs on magical charge, 32 EU for each.
 - **No hatch is needed.** Any block takes and gives everything. A [hatch](grand_hatches.md) is for when you want only one thing to go through.
@@ -22,9 +23,9 @@ For the fuel-fired pair see [Fire and first steel](kilns.md). The electric machi
 
 | Level | Without magic | With magical charge |
 | --- | --- | --- |
-| x2 | 2.5 times the EU | No extra EU, byproducts 1.5 times as likely |
-| x3 | Not possible | No extra EU, byproducts twice as likely |
-| x4 | Not possible | No extra EU, byproducts three times as likely |
+| x2 | Runs at x1 | No more EU a tick, byproducts 1.5 times as likely |
+| x3 | Runs at x1 | No more EU a tick, byproducts twice as likely |
+| x4 | Runs at x1 | No more EU a tick, byproducts three times as likely |
 
 Put blaze powder, Ember, shards or wisp essence in the machine, name a barrel of them in **Magic from**, or bring Ember or essentia by its own pipes. See [Magical fuel](magic.md).
 

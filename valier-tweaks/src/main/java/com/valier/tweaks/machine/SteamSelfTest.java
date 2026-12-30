@@ -362,9 +362,9 @@ public final class SteamSelfTest {
             fresh(b);
             b.overclock = lvl;
             double[] m = measure(b, ore, 40_000, magic == 1);
-            int runs = magic == 1 ? lvl : Math.min(1, lvl);
+            int runs = magic == 1 ? lvl : 0;
             double want = 40_000.0 * 16 * TileSteamMachine.MULT[runs] / (ore.mDuration * TileSteamMachine.TIME),
-                steam = ore.mEUt * ore.mDuration * TileSteamMachine.STEAM_PER_EU * (runs == 1 && magic == 0 ? TileSteamMachine.STOKED_STEAM / 2 : 1);
+                steam = ore.mEUt * ore.mDuration * TileSteamMachine.STEAM_PER_EU / TileSteamMachine.MULT[runs];
             double chance = Math.min(1, ore.getOutputChance(1) / 10_000.0 * (magic == 1 ? TileSteamMachine.BONUS[lvl] : 1));
             check(Math.abs(m[0] / want - 1) < .03 && Math.abs(m[1] / steam - 1) < .03, String.format("overclock x%d%s: %.0f recipes in 33 minutes (%.0f expected), %.0f mB of steam each (%.0f)",
                 TileSteamMachine.MULT[lvl], magic == 1 ? " on magic" : "", m[0], want, m[1], steam));

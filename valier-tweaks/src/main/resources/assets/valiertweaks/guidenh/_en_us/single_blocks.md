@@ -67,13 +67,15 @@ See [Power and clean air](power.md) for the generators, storage, transformer and
 
 See [Oil and wood gas](oil.md) for the MV Dehydrator. Its boost needs magical charge.
 
+See [Ore and byproducts](ore.md) for the LV Prospector.
+
 ## Overclocking with magic
 
 | Level | Without magic | With magical charge |
 | --- | --- | --- |
-| x2 | 2.5 times the EU | No extra EU, byproducts 1.5 times as likely |
-| x3 | Not possible | No extra EU, byproducts twice as likely |
-| x4 | Not possible | No extra EU, byproducts three times as likely |
+| x2 | Runs at x1 | No more EU a tick, byproducts 1.5 times as likely |
+| x3 | Runs at x1 | No more EU a tick, byproducts twice as likely |
+| x4 | Runs at x1 | No more EU a tick, byproducts three times as likely |
 
 Put blaze powder, Ember, shards or wisp essence in the machine, name a barrel of them in **Magic from**, or bring Ember or essentia by its own pipes. See [Magical fuel](magic.md).
 

@@ -105,11 +105,6 @@ public class TileGrandMachine extends TileSoloMachine {
     }
 
     @Override
-    int perfect() {
-        return spare / 1800;
-    }
-
-    @Override
     int amps() {
         return AMPS * (1 + energyHatches);
     }
@@ -186,6 +181,12 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     void work() {
+        if (OreKinds.contains(kind()) && job != null && tier() < 4) {
+            status = BETTER_CORE;
+            used = level = 0;
+            updateAlarm();
+            return;
+        }
         if (kind().thermal() && job != null && MachineProfile.gregTech()) {
             int lock = GrandThermal.hold(this);
             if (lock != 0) {

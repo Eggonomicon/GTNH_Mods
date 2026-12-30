@@ -64,9 +64,8 @@ public class GuiArcaneBoiler extends GuiMachine {
         String head = w + LEVEL[k] + ": " + TileArcaneBoiler.MULT[k] + "x steam";
         if (k == 0) return lines(head, "Ordinary fuel only.");
         double d = TileArcaneBoiler.DRAIN[k] * (i("Length") - 1) / 4;
-        String magic = p + "On magic: " + String.format("%.1f", d) + " charge a tick,", saves = p + "and it saves up to 40% of the fuel.";
-        if (k == 1) return lines(head, "Without magic: 2.5x the fuel.", magic, saves);
-        return lines(head, magic, saves, g + "Out of magic, it falls back to x2.");
+        String magic = p + "On magic: " + String.format("%.1f", d) + " charge a tick,", saves = p + "on no more fuel, or up to 40% less.";
+        return lines(head, magic, saves, g + "Out of magic, it goes on at x1.");
     }
 
     @Override

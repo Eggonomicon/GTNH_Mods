@@ -462,14 +462,14 @@ public final class ProgressionSelfTest {
                     plain = r[0];
                     eu = r[1];
                 }
-                int mult = o == 0 ? 1 : magic > 0 ? TileRecipeMachine.MULT[o] : 2;
-                double cost = eu * (o > 0 && magic == 0 ? TileSoloMachine.STOKED_EU : 1) / mult, charge = 15_000 * magic - b.charge, want = o == 0 || magic == 0 ? 0 : b.drain(o) * r[0];
+                int mult = o == 0 ? 1 : magic > 0 ? TileRecipeMachine.MULT[o] : 1;
+                double cost = eu / mult, charge = 15_000 * magic - b.charge, want = o == 0 || magic == 0 ? 0 : b.drain(o) * r[0];
                 said.append(String.format("mode %d x%d%s: %.0f ticks, %,.0f EU, %.1f charge; ", m, mult, magic > 0 ? " magic" : "", r[0], r[1], charge));
                 if (!just(b, m, 1) || Math.abs(r[0] - plain / mult) > 2 || Math.abs(r[1] - cost) > cost * .04 + 2000 || Math.abs(charge - want) > want * .05 + 5) s += "mode " + m + " x" + (o + 1) + (magic > 0 ? " magic" : "") + "; ";
             }
         }
         SelfTest.log("Skywell at HV: " + said);
-        check(s.isEmpty(), "x2, x3 and x4 with magic at the same EU a tick, x2 without at 2.5 times; the products stay the same (" + s + ")");
+        check(s.isEmpty(), "x2, x3 and x4 with magic at the same EU a tick, x1 without; the products stay the same (" + s + ")");
         TileSoloMachine b = well(4, 3, 4);
         b.overclock = 3;
         b.charge = b.drain(3) * 5 + .5;

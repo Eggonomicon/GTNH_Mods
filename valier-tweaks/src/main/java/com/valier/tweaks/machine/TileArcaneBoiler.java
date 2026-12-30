@@ -56,7 +56,6 @@ public class TileArcaneBoiler extends TileMachine {
     static final double HEAT_UP = 0.2, COOL = 0.05;
     /** By overclock level: how much more steam; ordinary fuel without magic; charge a tick for each 4 blocks of length. */
     public static final int[] MULT = { 1, 2, 3, 4 };
-    public static final double STOKED_FUEL = 2.5;
     public static final double[] DRAIN = { 0, 2, 4, 8 };
     public static final int CHARGE_CAP = 20_000, WATER_CAP = 32_000, LIQUID_CAP = 16_000, STEAM_PER_LENGTH = 4_000_000;
     public static final int OFF = 0, RUNNING = 1, HEATING = 2, NO_FUEL = 3, NO_WATER = 4, FULL = 5, STOPPED = 6;
@@ -287,7 +286,7 @@ public class TileArcaneBoiler extends TileMachine {
     double[] rates(int lvl, boolean magic) {
         int n = Math.max(0, length - 1);
         double steamMade = STEAM_RATE * n * MULT[lvl];
-        double fuel = STEAM_RATE * n * FUEL_PER_MB * (lvl == 0 ? 1 : magic ? MULT[lvl] * (1 - saving) : STOKED_FUEL);
+        double fuel = STEAM_RATE * n * FUEL_PER_MB * (magic ? 1 - saving : 1);
         return new double[] { fuel, steamMade, magic ? DRAIN[lvl] * n / 4 : 0 };
     }
 
@@ -295,7 +294,7 @@ public class TileArcaneBoiler extends TileMachine {
         made = 0;
         int lvl = overclock;
         boolean magic = lvl > 0 && charge >= DRAIN[lvl] * (length - 1) / 4;
-        if (!magic && lvl > 1) lvl = 1;
+        if (!magic) lvl = 0;
         level = lvl;
         double[] r = rates(lvl, magic);
         boolean dry = water <= 0, full = steam >= steamCap();

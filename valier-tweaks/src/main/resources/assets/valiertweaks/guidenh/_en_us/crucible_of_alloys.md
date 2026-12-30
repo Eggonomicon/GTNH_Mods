@@ -76,8 +76,8 @@ Seen from above, bottom layer first, back row on top. **C** controller, **A** Ar
 
 | Level | Without magic | With magical charge |
 | --- | --- | --- |
-| x2 | 2.5 times the EU | No extra EU |
-| x3, x4 | Not possible | No extra EU |
+| x2 | Runs at x1 | No more EU a tick |
+| x3, x4 | Runs at x1 | No more EU a tick |
 
 Put blaze powder, Ember, shards or wisp essence in the machine, name a barrel of them in **Magic from**, or bring Ember or essentia by its own pipes. See [Magical fuel](magic.md).
 

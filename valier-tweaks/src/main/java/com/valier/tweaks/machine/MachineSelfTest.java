@@ -543,14 +543,14 @@ public final class MachineSelfTest {
             hot(b);
             b.overclock = l;
             double[] r = measure(b, 200);
-            check(b.level == 1 && Math.abs(r[0] - 4320) < 3 && Math.abs(r[1] - plain * 2.5) < .1,
-                String.format("level %d without magic: x2, %.0f mB for %.1f burn ticks", l, r[0], r[1]));
+            check(b.level == 0 && Math.abs(r[0] - 2160) < 3 && Math.abs(r[1] - plain) < .1,
+                String.format("level %d without magic: x1, %.0f mB for %.1f burn ticks", l, r[0], r[1]));
             hot(b);
             b.overclock = l;
             b.addCharge(10_000, .25);
             r = measure(b, 1000);
             double used = 10_000 - b.charge, drain = TileArcaneBoiler.DRAIN[l] * 1000;
-            check(b.level == l && Math.abs(r[0] - 2160 * TileArcaneBoiler.MULT[l]) < 5 && Math.abs(r[1] - plain * TileArcaneBoiler.MULT[l] * .75) < .1 && Math.abs(used - drain) < 1,
+            check(b.level == l && Math.abs(r[0] - 2160 * TileArcaneBoiler.MULT[l]) < 5 && Math.abs(r[1] - plain * .75) < .1 && Math.abs(used - drain) < 1,
                 String.format("level %d on magic: x%d, %.0f mB for %.1f burn ticks, %.0f charge a second", l, TileArcaneBoiler.MULT[l], r[0], r[1], used / 50));
         }
         hot(b);

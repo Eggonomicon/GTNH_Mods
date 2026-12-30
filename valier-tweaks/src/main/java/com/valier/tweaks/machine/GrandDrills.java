@@ -254,7 +254,7 @@ final class GrandDrills {
                 && p != OrePrefixes.gemFlawed && p != OrePrefixes.gemFlawless && !(d.mMaterial != null && d.mMaterial.mMaterial == Materials.Oilsands);
         }
 
-        private static boolean ore(Block b, int meta) {
+        static boolean ore(Block b, int meta) {
             if (b == Blocks.air || b == Blocks.stone || b == Blocks.dirt || b == Blocks.bedrock || b == Blocks.netherrack || b == Blocks.end_stone) return false;
             long k = (long) Block.getIdFromBlock(b) << 32 | meta;
             Boolean is = ORES.get(k);
