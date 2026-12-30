@@ -93,7 +93,7 @@ final class LineSelfTest {
                 if (!r.mEnabled || r.mFakeRecipe || r.mHidden || r.mOutputs.length != 1 || r.mOutputs[0] == null || mode == 1 && (r.mInputs.length > 9 || r.mFluidInputs.length > 1 || seen++ % 25 != 0)) continue;
                 if (r.mEUt > ItemVoltageCore.volts(9)) { // a UHV floor lets a better core use its own voltage
                     above++;
-                    if (r.mEUt > ItemVoltageCore.volts(11)) continue;
+                    if (r.mEUt > ItemVoltageCore.volts(ItemVoltageCore.MAX)) continue;
                 }
                 int tier = Math.max(5, SoloSelfTest.tierFor(r)), n = 0;
                 boolean room = true;
@@ -277,7 +277,7 @@ final class LineSelfTest {
             + " advanced to execution after the independent core gate. Peak inputs " + maxSlots + "/" + maxFluids);
         SelfTest.check(big == 0 && m.slots.length == ComponentSlots.SIZE && m.fluidIn.length == ComponentSlots.TANKS,
             "registered Lumen inputs fit the two trays and eight tanks");
-        SelfTest.log(String.format("RIVAL Lumen Component Line: %d recipes, %d too large for it and %d above a UMV core, %d run, at least %.1f times as fast as GregTech's, at most %.0f%% of its EU. Too large: %s", all, big, high, ran, faster, use * 100, large));
+        SelfTest.log(String.format("RIVAL Lumen Component Line: %d recipes, %d too large for it and %d above a UXV core, %d run, at least %.1f times as fast as GregTech's, at most %.0f%% of its EU. Too large: %s", all, big, high, ran, faster, use * 100, large));
         SelfTest.check(ran > 0 && s.isEmpty() && odd.isEmpty(), "all " + ran + " component recipes that fit are made whole, faster and for less EU, and not with a casing gone (" + odd + (s.length() > 600 ? s.substring(0, 600) : s) + ")");
     }
 
@@ -401,8 +401,8 @@ final class LineSelfTest {
                 for (int depth : r.depths.keySet()) {
                     FluidStack gas = r.depths.get(depth);
                     long raw = (16L << (2 * sky)) * depth;
-                    int tier = 4;
-                    while (tier < ItemVoltageCore.MAX && ItemVoltageCore.volts(tier) < raw) tier++;
+                    int tier = Math.max(4, ItemVoltageCore.requiredTier(raw));
+                    if (raw <= 0 || tier > ItemVoltageCore.MAX) continue;
                     fresh(tier);
                     m.circuit = depth;
                     pipes(depth);
@@ -548,7 +548,7 @@ final class LineSelfTest {
             if (up != null && !bio && !"NONE".equals(up.toString()) || r.mFluidInputs.length > m.fluidIn.length) continue;
             boolean one = false;
             for (ItemStack q : r.mInputs) one |= q != null && q.stackSize == 0 && TileMachine.same(q, SteamRecipes.circuit(1));
-            if (!one) continue; // circuits 2 and 3 are the better frameworks' recipes
+            if (!one || SoloSelfTest.tierFor(r) > ItemVoltageCore.MAX) continue; // circuits 2 and 3 are the better frameworks' recipes
             all++;
             for (int fine = 0; fine < 2; fine++) {
                 fresh(SoloSelfTest.tierFor(r));
@@ -703,7 +703,7 @@ final class LineSelfTest {
             CircuitImprint id = CircuitImprint.findCircuitImprintByImprintStack((ItemStack) r.mSpecialItems);
             if (id == null) continue;
             all++;
-            fresh(Math.min(13, SoloSelfTest.tierFor(r)));
+            fresh(Math.min(ItemVoltageCore.MAX, SoloSelfTest.tierFor(r)));
             boolean low = m.volts() < r.mEUt;
             if (low) continue;
             m.slots[8] = id.imprint.get(2);
@@ -749,8 +749,7 @@ final class LineSelfTest {
                 big++;
                 continue;
             }
-            int tier = 5;
-            while (tier < 14 && ItemVoltageCore.volts(tier) < r.mEUt) tier++;
+            int tier = Math.max(5, ItemVoltageCore.requiredTier(r.mEUt));
             if (tier > ItemVoltageCore.MAX) {
                 high++;
                 continue;
@@ -759,6 +758,9 @@ final class LineSelfTest {
             for (ItemStack q : r.mInputs) fits &= q != null && q.stackSize > 0 && q.stackSize <= q.getMaxStackSize();
             if (!fits) {
                 big++;
+                String w = r.mOutput.getDisplayName() + ":";
+                for (ItemStack q : r.mInputs) if (q == null || q.stackSize <= 0 || q.stackSize > q.getMaxStackSize()) w += " " + (q == null ? "nothing" : q.stackSize + " " + q.getDisplayName() + " of " + q.getMaxStackSize());
+                SelfTest.log("Assembly recipe with a missing part " + w);
                 continue;
             }
             tried++;
@@ -790,7 +792,7 @@ final class LineSelfTest {
                 }
             }
         }
-        SelfTest.log(String.format("RIVAL Arcane Assembly Line: %d recipes, %d of them too large for it and %d above a UMV core, %d run, at least %.1f times as fast as GregTech's, at most %.0f%% of its EU", all, big, high, tried, faster, use * 100));
+        SelfTest.log(String.format("RIVAL Arcane Assembly Line: %d recipes, %d of them broken in the pack and %d above a UXV core, %d run, at least %.1f times as fast as GregTech's, at most %.0f%% of its EU", all, big, high, tried, faster, use * 100));
         SelfTest.check(tried > 0 && s.isEmpty(), "all " + tried + " assembly line recipes that fit are made whole, faster and for less EU, and the stick stays (" + (s.length() > 600 ? s.substring(0, 600) : s) + ")");
         tagged();
         SelfTest.check(odd.isEmpty(), "out of order or without its stick it doesn't start, and with a part taken away it gives nothing (" + odd + ")");
@@ -844,9 +846,8 @@ final class LineSelfTest {
         ResearchWork.testClock = 1_000_000_000L;
         try {
             for (TTResearchStationALRecipe r : TecTechRecipeMaps.researchableALRecipeList) {
-                int tier = 8;
-                while (tier < 14 && ItemVoltageCore.volts(tier) < Math.abs(r.mEUt)) tier++;
-                if (ItemVoltageCore.volts(tier) < Math.abs(r.mEUt) || r.mAmperage > m.amps() || r.mResearchItem == null || r.mOutput == null) continue;
+                int tier = Math.max(8, ItemVoltageCore.requiredTier(Math.abs((long) r.mEUt)));
+                if (r.mEUt == 0 || tier > ItemVoltageCore.MAX || r.mAmperage > m.amps() || r.mResearchItem == null || r.mOutput == null) continue;
                 Collection<RecipeAssemblyLine> lines = AssemblyLineUtils.findALRecipeByOutput(r.mOutput);
                 if (lines == null || lines.isEmpty() || all >= 12) continue;
                 all++;

@@ -69,7 +69,7 @@ public enum SoloKind implements MachineKind {
     COMBUSTION("combustion_generator", "Combustion Generator", 0xFFA344, 1, true),
     GAS_TURBINE("gas_turbine", "Gas Turbine", 0x88FFD1, 1, true),
     SEMIFLUID("semifluid_generator", "Semifluid Generator", 0xF3976A, 1, true),
-    TRANSFORMER("transformer", "Transformer", 0xD094FF, 1, false, "Step down", "Step up"),
+    TRANSFORMER("transformer", "Transformer", 0xD094FF, 1, false, "Step down", "Step up", "Half down", "Half up", "Front in", "Half front in"),
     ACCUMULATOR("battery_buffer", "Battery Buffer", 0x69CAFF, 0, false, "Auto", "Store", "Supply"),
     POLLUTION_DETECTOR("pollution_detector", "Pollution Detector", 0x92E397, 1, false, "15k", "150k", "1.5M", "15M"),
     SCRUBBER("pollution_scrubber", "Pollution Scrubber", 0xB9F985, 1, false),
@@ -314,7 +314,7 @@ public enum SoloKind implements MachineKind {
             case SEMIFLUID:
                 return "Semifluid fuels to EU, out of its front.";
             case TRANSFORMER:
-                return "One tier up or down. The core sets the high side.";
+                return "Step down or up at 4:16 A or 2:8 A. Front in puts the high input on its front.";
             case ACCUMULATOR:
                 return "Stores EU, more with cells: Auto, Store or Supply.";
             case POLLUTION_DETECTOR:

@@ -32,7 +32,7 @@ The whole story, step by step: [Research and assembly](research.md).
 
 - **Lacks**: a part in the wrong place, or too few of it.
 - A stick from an old version must be written again.
-- Recipes above UMV are out of its reach.
+- A UXV core admits up to 536,870,912 V. Check research and the exact input order as well as voltage. Higher voltages still require native hardware.
 
 ## Blocks
 

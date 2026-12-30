@@ -60,7 +60,7 @@ public final class MachineWaila implements IWailaDataProvider {
                 t.setInteger("SoloStatus", s.status);
                 t.setInteger("Tier", s.tier());
                 t.setDouble("EU", s.eu);
-                t.setInteger("Used", (int) Math.round(s.used));
+                RecipeMenu.usage(t, s.used);
                 t.setBoolean("OnMagic", s.onMagic);
                 t.setInteger("Charge", (int) s.charge);
                 t.setInteger("Level", s.level);
@@ -108,7 +108,7 @@ public final class MachineWaila implements IWailaDataProvider {
             tip.add((TileSoloMachine.trouble(st) ? EnumChatFormatting.RED : w) + SOLO_STATUS[st]
                 + (t.hasKey("At") ? g + ", " + t.getInteger("At") + " at once, " + t.getInteger("Percent") + "%" : ""));
             tip.add(w + ItemVoltageCore.NAME[Math.max(1, t.getInteger("Tier")) % ItemVoltageCore.NAME.length] + g + String.format(", %,.0f EU", t.getDouble("EU"))
-                + (st != TileSoloMachine.RUNNING ? "" : t.getBoolean("OnMagic") ? p + ", on magic" : g + String.format(", uses %,d EU/t", t.getInteger("Used")))
+                + (st != TileSoloMachine.RUNNING ? "" : t.getBoolean("OnMagic") ? p + ", on magic" : g + String.format(", uses %,d EU/t", RecipeMenu.usage(t)))
                 + (t.getInteger("Level") > 0 ? p + ", x" + TileSoloMachine.MULT[t.getInteger("Level") & 3] : ""));
             if (t.getInteger("Charge") > 0) tip.add(p + String.format("Magic %,d", t.getInteger("Charge")));
             return tip;

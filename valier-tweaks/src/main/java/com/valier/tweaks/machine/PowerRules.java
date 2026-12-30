@@ -71,6 +71,7 @@ public final class PowerRules {
     }
 
     static boolean input(MachineKind k, int mode, int face, int side) {
+        if (k == SoloKind.TRANSFORMER) return TransformerFlow.port(mode, face, side, true);
         if (GridWork.managed(k)) return GridWork.port(k, mode, face, side, true);
         if (side < 0 || side >= 6 || solar(k) || source(k) || k == SoloKind.POLLUTION_DETECTOR) return false;
         if (link(k) && side == face) return false;
@@ -78,6 +79,7 @@ public final class PowerRules {
     }
 
     static boolean output(MachineKind k, int mode, int face, int side) {
+        if (k == SoloKind.TRANSFORMER) return TransformerFlow.port(mode, face, side, false);
         if (GridWork.managed(k)) return GridWork.port(k, mode, face, side, false);
         return side == face && (source(k) || link(k)) && (k != SoloKind.ACCUMULATOR || mode != 1);
     }
@@ -87,13 +89,13 @@ public final class PowerRules {
         if (vesper(k) != 0) return input ? 0 : 4;
         if (storm(k)) return input ? 0 : (k == SoloKind.LIGHTNING ? 512 : 8);
         if (solar(k)) return !input && k == SoloKind.SOLAR_PANEL ? 2 : 0;
-        if (k == SoloKind.TRANSFORMER) return (mode == 0) == input ? 4 : 16;
+        if (k == SoloKind.TRANSFORMER) return TransformerFlow.packets(mode, input);
         return k == SoloKind.ACCUMULATOR || k instanceof GrandKind ? 16 : 4;
     }
 
     static long voltage(MachineKind k, int mode, long rated, boolean input) {
         if (solar(k)) return !input && k == SoloKind.SOLAR_PANEL ? 8 : 0;
-        return k == SoloKind.TRANSFORMER && (mode == 0) != input ? rated / 4 : rated;
+        return k == SoloKind.TRANSFORMER ? TransformerFlow.voltage(mode, rated, input) : rated;
     }
 
     static long accept(long volts, long amps, long limit, long used, long max, double room) {

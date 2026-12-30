@@ -169,7 +169,8 @@ final class CircuitWork extends SoloWork {
                 return stop(m, TileSoloMachine.PICK);
         }
         int grade = n.getInteger("BoardGrade");
-        if (grade > 1 && (m.circuit != grade || PcbWing.more(m, probe(m).wing, false) == 0)) return stop(m, TileSoloMachine.LACKS);
+        if (grade > 1 && (m.circuit != grade || PcbWing.more(m, probe(m).wing, j.total - j.done <= workTicks)
+            < Math.max(1, n.getInteger("BoardExtraLanes")))) return stop(m, TileSoloMachine.LACKS);
         if (board && !BioChamberWork.ready(m, j)) return stop(m, TileSoloMachine.LACKS);
         if (!hardware(m, j.total - j.done <= workTicks)) return stop(m, TileRecipeMachine.STOPPED);
         m.why = 0;
@@ -297,6 +298,8 @@ final class CircuitWork extends SoloWork {
         }
         int time = r.mDuration * (fine ? 4 : 1);
         j.parallel = p = SteamRecipes.quickest(m, eut, map.getAmperage(), time, p, null);
+        // Bind the simultaneous bonus before a short-job group extends the duration.
+        if (pcb && m.circuit > 1) j.extra.setInteger("BoardExtraLanes", Math.max(1, p - (most - more)));
         m.plan(j, eut, map.getAmperage(), time);
         j.eut = r.mEUt;
         if (j.total < TileSoloMachine.BATCH) {

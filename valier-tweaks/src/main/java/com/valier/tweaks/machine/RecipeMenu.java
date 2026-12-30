@@ -46,6 +46,16 @@ public abstract class RecipeMenu extends MachineMenu {
         return slot < TileRecipeMachine.IN && (MachineProfile.gregTech() || this instanceof SteamMenu) && takes(s.getInteger("Mode"), st);
     }
 
+    static void usage(NBTTagCompound t, double amount) {
+        long used = Math.max(0L, Math.round(amount));
+        t.setInteger("Used", (int) Math.min(Integer.MAX_VALUE, used));
+        t.setLong("UsedEU", used);
+    }
+
+    public static long usage(NBTTagCompound t) {
+        return t.hasKey("UsedEU", 4) ? t.getLong("UsedEU") : t.getInteger("Used");
+    }
+
     @Override
     NBTTagCompound state() {
         NBTTagCompound t = new NBTTagCompound();
@@ -53,7 +63,7 @@ public abstract class RecipeMenu extends MachineMenu {
         power(t);
         t.setInteger("Circuit", b.circuit);
         t.setInteger("Mode", b.mode);
-        t.setInteger("Used", (int) Math.round(b.used));
+        usage(t, b.used);
         t.setInteger("Max", b.parallel());
         t.setInteger("ChargeCap", b.chargeCap());
         t.setInteger("FluidCap", b.fluidCap());

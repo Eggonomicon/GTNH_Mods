@@ -226,7 +226,7 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(g + "Requires " + ItemVoltageCore.NAME[t] + " core or higher.");
             tip.add(l + "Up to " + ((t + 1) * k.each) + " at that tier, " + k.each + " more per tier.");
         } else if (k.batches()) tip.add(g + String.valueOf(2 * k.each) + " recipes at once at LV, " + k.each + " more each tier.");
-        tip.add(g + "A Voltage Core raises it, up to UMV.");
+        tip.add(g + "Compatible Voltage Cores reach UXV.");
         tip.add(g + "Takes EU, items and fluids through any block, or by tag.");
         tip.add(l + "Runs on magic alone too, and overclocks on it, up to x4.");
         tip.add(d + "Hold G for how to build it.");

@@ -30,6 +30,7 @@ final class FarmWork extends SoloWork {
 
     @Override
     boolean takes(ItemStack[] make, int mode, ItemStack s) {
+        if (mode == MixedGarden.MODE) return growth && available() && MachineProfile.gregTech() && GardenWork.accepts(s);
         if (mode == 2) return growth && GardenWork.accepts(s);
         return mode == 1 && available() && CropBed.accepts(s);
     }
@@ -43,6 +44,8 @@ final class FarmWork extends SoloWork {
     String note(TileSoloMachine m) {
         if (!available()) return "CropsNH unavailable";
         if (m.tier() < FarmKinds.minimum(m.kind())) return "Upgrade voltage core";
+        if (m.mode == MixedGarden.MODE && growth)
+            return m.tier() < 5 ? "Mixed garden needs IV" : "2+ plain crops | max 64 each | 9 products | water";
         if (m.mode == 2 && growth) return "Garden | keep one seed type and supply plain water";
         if (m.mode == 1) return "Analyzed seed, bed + support";
         return "Tending " + CropPlot.sticks(m) + " sticks" + (width == 0 ? ", " + CropPlot.reach(m.tier()) + " blocks each way" : " inside");
@@ -55,6 +58,8 @@ final class FarmWork extends SoloWork {
             m.why = TileSoloMachine.BETTER_CORE;
             return null;
         }
+        if (m.mode == MixedGarden.MODE) return growth && m instanceof TileGrandMachine
+            ? MixedGarden.start((TileGrandMachine) m) : null;
         if (m.mode == 2) return growth && m instanceof TileGrandMachine && m.kind() == GrandKind.GREENHOUSE
             ? GardenWork.start((TileGrandMachine) m) : null;
         if (m.mode != 0 && m.mode != 1) return null;

@@ -348,7 +348,7 @@ final class LateSelfTest {
                 continue;
             }
             int tier = Math.max(least, SoloSelfTest.tierFor(r));
-            if (r.mEUt > ItemVoltageCore.volts(11)) {
+            if (tier > ItemVoltageCore.MAX) {
                 above++;
                 continue;
             }
@@ -368,7 +368,7 @@ final class LateSelfTest {
                     s += r.mOutputs[0].getDisplayName() + " x" + (level + 1) + " " + got + "/" + r.mOutputs[0].stackSize + " and " + wet + " mB in " + ticks + " of " + (int) theirs + ", " + (int) (eu / raw * 100) + "% EU, status " + m.status + "; ";
             }
         }
-        SelfTest.log(String.format("RIVAL %s: %d recipes, at least %.1f times as fast as the %s, at least %.1f times on magic, at most %.0f%% of its EU; %d above UMV, %d switched off", m.kind().title(), all, faster, rival, boost, use * 100, above, off));
+        SelfTest.log(String.format("RIVAL %s: %d recipes, at least %.1f times as fast as the %s, at least %.1f times on magic, at most %.0f%% of its EU; %d above UXV, %d switched off", m.kind().title(), all, faster, rival, boost, use * 100, above, off));
         check(all > 0 && s.isEmpty(), m.kind().title() + ": all " + all + " recipes, at least twice as fast for half the EU (" + (s.length() > 700 ? s.substring(0, 700) : s) + ")");
     }
 
@@ -1206,7 +1206,7 @@ final class LateSelfTest {
         for (GTRecipe r : RecipeMaps.chemicalPlantRecipes.getAllRecipes()) {
             if (r.mFakeRecipe || r.mHidden || !r.mEnabled) continue;
             int tier = Math.max(2, SoloSelfTest.tierFor(r));
-            if (tier > 11) {
+            if (tier > ItemVoltageCore.MAX) {
                 above++;
                 continue;
             }
@@ -1232,7 +1232,7 @@ final class LateSelfTest {
             if ((r.mOutputs.length > 0 && r.getOutputChance(0) == 10000 && got < due) || wet < want && r.mFluidOutputs.length > 0 && r.getFluidOutputChance(0) == 10000 || ticks > Math.max(2, theirs / 2) || eu > raw * .5)
                 s += (r.mOutputs.length > 0 ? r.mOutputs[0].getDisplayName() : r.mFluidOutputs[0].getLocalizedName()) + " " + got + "/" + due + " and " + wet + "/" + want + " mB in " + ticks + " of " + (int) theirs + ", " + (int) (eu / raw * 100) + "% EU, tier " + r.mSpecialValue + ", status " + m.status + "; ";
         }
-        SelfTest.log(String.format("RIVAL Alembic Court: %d recipes, at least %.1f times as fast as the Chemical Plant with the same blocks, at most %.0f%% of its EU; %d with more than a stack, %d above UMV", all, faster, use * 100, wide, above));
+        SelfTest.log(String.format("RIVAL Alembic Court: %d recipes, at least %.1f times as fast as the Chemical Plant with the same blocks, at most %.0f%% of its EU; %d with more than a stack, %d above UXV", all, faster, use * 100, wide, above));
         check(all > 20 && s.isEmpty(), "Alembic Court: " + all + " Chemical Plant recipes, at least twice as fast for half the EU (" + (s.length() > 700 ? s.substring(0, 700) : s) + ")");
 
         // a catalyst lasts fifty runs with the first pipes, and its carrier comes back once

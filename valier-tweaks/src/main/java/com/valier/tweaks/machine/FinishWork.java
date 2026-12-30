@@ -179,7 +179,7 @@ final class FinishWork extends SoloWork {
     TileRecipeMachine.Job start(TileSoloMachine m) {
         m.why = TileSoloMachine.PICK;
         if (m.kind() != kind || !available(kind) || m.job != null || m.mode != 0 || m.circuit != 0
-            || m.tier() < 1 || m.tier() > 12 || !unique(m)) return null;
+            || m.tier() < 1 || m.tier() > ItemVoltageCore.MAX || !unique(m)) return null;
         boolean chisel = kind == SoloKind.AUTO_CHISEL;
         ItemStack target = null;
         if (chisel) for (ItemStack s : m.filter) if (s != null) {

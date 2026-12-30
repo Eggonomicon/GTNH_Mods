@@ -71,6 +71,24 @@ public class TileGrandMachine extends TileSoloMachine {
     }
 
     @Override
+    boolean pulls() {
+        return kind() == GrandKind.GREENHOUSE && mode == MixedGarden.MODE ? false : super.pulls();
+    }
+
+    @Override
+    boolean pours(net.minecraftforge.fluids.Fluid f) {
+        if (kind() == GrandKind.GREENHOUSE && mode == MixedGarden.MODE)
+            return f == net.minecraftforge.fluids.FluidRegistry.WATER && MachineProfile.gregTech() && FarmWork.available();
+        return super.pours(f);
+    }
+
+    @Override
+    int pour(net.minecraftforge.fluids.FluidStack f, boolean real) {
+        if (kind() == GrandKind.GREENHOUSE && mode == MixedGarden.MODE && !GardenWork.ordinaryWater(f)) return 0;
+        return super.pour(f, real);
+    }
+
+    @Override
     int partSlot(int part) {
         if (kind() == GrandKind.COMPONENT) return ComponentSlots.index(part);
         return kind() == GrandKind.ASSEMBLY ? AssemblyWork.slotOf(part) : part;
@@ -82,6 +100,7 @@ public class TileGrandMachine extends TileSoloMachine {
         GrandKind k = kind();
         if (k == GrandKind.COMPONENT) return ComponentWork.wants(this, s);
         if (k.focus58(mode)) return FocusWork.wants(this, s);
+        if (k == GrandKind.GREENHOUSE && mode == MixedGarden.MODE) return MixedGarden.wants(this, s);
         if (k==GrandKind.CHEMICAL) return MachineProfile.gregTech() ? ChemicalWork.wants(this,s) : 0;
         if (k == GrandKind.NAQUADAH_REFINERY) return RefineryWork.wants(this,s);
         if (k==GrandKind.WINDMILL)
@@ -341,6 +360,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (job != null && kind() == GrandKind.GREENHOUSE && (!MachineProfile.gregTech() || !GardenWork.ready(this))) {
             status = why == 0 ? STOPPED : why;
             used = level = 0;
+            onMagic = false;
             updateAlarm();
             return;
         }

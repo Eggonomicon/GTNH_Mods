@@ -1121,4 +1121,5 @@ item.valiertweaks.voltage_core.9.name=UHV Voltage Core
 item.valiertweaks.voltage_core.10.name=UEV Voltage Core
 item.valiertweaks.voltage_core.11.name=UIV Voltage Core
 item.valiertweaks.voltage_core.12.name=UMV Voltage Core
+item.valiertweaks.voltage_core.13.name=UXV Voltage Core
 fluid.valiertweaks.steam=Steam

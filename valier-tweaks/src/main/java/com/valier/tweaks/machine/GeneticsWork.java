@@ -237,7 +237,7 @@ final class GeneticsWork extends SoloWork {
         }
         int tier = j.extra.getInteger(TIER), expected = j.extra.getInteger("GenHolds");
         int minimum = m.kind() == SoloKind.CROP_SYNTH || m.kind() == SoloKind.GENE_EXTRACTOR ? 4 : 1;
-        if (tier < minimum || tier > 12 || expected > 0 && expected != j.extra.getTagList(HOLD, 10).tagCount()
+        if (tier < minimum || tier > ItemVoltageCore.MAX || expected > 0 && expected != j.extra.getTagList(HOLD, 10).tagCount()
             || (m.kind() == SoloKind.CROP_SYNTH ? expected != 4
                 : m.kind() == SoloKind.SEED_GENERATOR ? expected != 1 && expected != 2 : expected != 0)) {
             m.why = TileSoloMachine.LACKS;
@@ -294,7 +294,7 @@ final class GeneticsWork extends SoloWork {
     TileRecipeMachine.Job start(TileSoloMachine m) {
         if (m.kind() != kind || !Loader.isModLoaded("cropsnh")) return null;
         int tier = m.tier(), occupied = 0;
-        if (tier < (kind == SoloKind.GENE_EXTRACTOR || kind == SoloKind.CROP_SYNTH ? 4 : 1) || tier > 12)
+        if (tier < (kind == SoloKind.GENE_EXTRACTOR || kind == SoloKind.CROP_SYNTH ? 4 : 1) || tier > ItemVoltageCore.MAX)
             return fail(m, TileSoloMachine.BETTER_CORE);
         for (int i = 0; i < IN; i++) if (m.slots[i] != null) {
             ItemStack s = m.slots[i];

@@ -223,8 +223,6 @@ final class MassSelfTest {
     }
 
     private static int tierOf(long eut) {
-        int t = 1;
-        while (ItemVoltageCore.volts(t) < eut) t++;
-        return t;
+        return ItemVoltageCore.requiredTier(eut);
     }
 }

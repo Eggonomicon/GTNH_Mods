@@ -130,6 +130,11 @@ public class SoloMenu extends RecipeMenu {
         if (PowerRules.managed(kind)) {
             t.setBoolean("PowerFlow", true);
             t.setLong("SentEU", m.ledger == null ? 0 : m.ledger.sent);
+            if (kind == SoloKind.TRANSFORMER) {
+                t.setInteger("Amps", TransformerFlow.packets(m.mode, false));
+                t.setInteger("DryIn", TransformerFlow.packets(m.mode, true));
+                t.setBoolean("DryFront", TransformerFlow.port(m.mode, m.facing, m.facing, true));
+            }
             t.setLong("OutV", GridWork.managed(kind) ? GridWork.voltage(m, false) : PowerRules.voltage(kind, m.mode, m.volts(), false));
             t.setLong("InV", GridWork.managed(kind) ? GridWork.voltage(m, true) : PowerRules.voltage(kind, m.mode, m.volts(), true));
         }

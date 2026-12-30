@@ -30,9 +30,17 @@ Use the projector. Fit an MV or higher core to the [Arcane Farm](arcane_farm.md)
 
 Empty the EV Greenhouse and select Garden. Put four plain wheat seeds in the item inputs and add 4,000 mB ordinary water. Leave the outlets clear. Collect 24 wheat after one round: each plant gives six harvests, with no fertilizer. The original four seeds stay in place. Surplus seeds accumulate over repeated rounds.
 
-Try plain carrots, potatoes, nether wart, cactus, sugar cane or flowers in separate runs. For fruit load melon or pumpkin seeds. Keep one species per job. Named or modified items are refused. Missing stock pauses work. Restore the seed type and amount to resume. Use Seed bed for analyzed crops.
+Try plain carrots, potatoes, nether wart, cactus, sugar cane or flowers in separate runs. For fruit load melon or pumpkin seeds. Keep one species per job in Garden. Named or modified items are refused. Missing stock pauses work. Restore the seed type and amount to resume. Use Seed bed for analyzed crops.
 
 Allow one bucket per plant per round. Higher tiers may group several rounds. Check water, room and power before enabling a magical boost.
+
+## Mixed garden
+
+Leave the inside of the Greenhouse empty and install an IV core. Switch to **Mixed garden**. Use two plain wheat seeds and two pumpkin seeds together. Add 4,000 mB of ordinary water and leave three empty output slots. A new bed gives 12 wheat, 12 pumpkins and 7 extra wheat seeds. Your original four seeds remain planted. One fifth of an extra seed carries over to later rounds.
+
+Each plant costs one bucket per round. The controller shares limited water between types. With ample stock, it can group several rounds. Count up to 64 plants per kind. Use IV for two kinds, LuV for four, ZPM for eight, UV or better for nine. Keep the number of different products at nine or fewer. Count spare seeds and poisonous potatoes separately. Leave named or modified stock out of this mode. Keep analyzed CropsNH seeds in Seed bed.
+
+If work stops, restore the same stock, core and program and clear the outputs before adding water. Water for a running job was paid at the start. Missing stock pauses it.
 
 ## Trees
 

@@ -390,7 +390,7 @@ public final class SoloWorkSelfTest extends SoloSelfTest {
     private void algae() {
         TileSoloMachine b = at(SoloKind.ALGAE);
         String s = "", bad = "";
-        for (int t = 1; t <= 12; t++) for (int with = 0; with < 2; with++) {
+        for (int t = 1; t <= ItemVoltageCore.MAX; t++) for (int with = 0; with < 2; with++) {
             fresh(b);
             tier(b, t);
             int need = SoloGreg.Algae.compostFor(t);

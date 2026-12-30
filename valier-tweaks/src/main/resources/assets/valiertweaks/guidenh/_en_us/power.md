@@ -34,7 +34,11 @@ Pipe the fluid in at any side but the front. They only send what the cable in fr
 
 ## Distribution
 
-- **Arcane Transformer** uses the core as its high side. Step down takes up to four amps at the high voltage and gives sixteen at the low one. Step up does the reverse. At LV, the two voltages are 32 and 8. The front is always the output. Select a mode before connecting cables.
+- **Arcane Transformer** uses the core as its high side. Step down takes up to four amps at the high voltage and gives sixteen at the low one. Step up does the reverse. At LV, the two voltages are 32 and 8. Use the front as the output on both settings. **Half down** and **Half up** carry two high amps for eight low, also with front output.
+
+For a high-voltage input at the front, use **Front in** (four high amps for sixteen low) or **Half front in** (two high amps for eight low). All remaining faces share one low-voltage output budget. Step up and Half up already give a high-voltage output at the front.
+
+Test with an HV core on Half down. Two 512 V packets become eight 128 V packets, 1,024 EU in each direction. Use a receiver rated for 128 V and enough cable capacity for all eight packets. An overclock can increase the packet count. You may change the setting at any time. What it holds goes out at the new voltage, so check first that the cables and machines on that side can take it.
 - **Arcane Battery Buffer** holds 2048 packets internally plus up to nine rechargeable cells rated for its tier or lower. It moves up to 16 amps in and 16 out. Auto charges cells above 75% and draws from cells when the reserve drops below one output tick. Store disables front output. Supply disables grid input. Comparator strength shows the internal reserve.
 - For both machines connect inputs to the other faces. Check cable amps as well as voltage before overclocking.
 

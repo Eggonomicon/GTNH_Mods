@@ -403,7 +403,7 @@ final class PreciseWork extends GrandWork {
         int lanes = (int) Math.min(Math.min(cap, available), f.budget / (r.mEUt * m.power()));
         if (lanes < 1) return null;
         // GregTech's: all of the time for Precision, half of it for Assembler
-        double rate = lanes * r.mEUt * m.power(), ticks = r.mDuration * m.time() * (m.mode == 0 ? 1 : .5);
+        double rate = (double) lanes * r.mEUt * m.power(), ticks = r.mDuration * m.time() * (m.mode == 0 ? 1 : .5);
         while (rate <= f.budget / 4.0 && ticks > 1) {
             rate *= 4;
             ticks /= 4;

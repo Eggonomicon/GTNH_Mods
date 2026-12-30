@@ -24,6 +24,7 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 2. **Crop sticks**: plant the 3x3 inside. It also helps them grow.
 3. **Seed bed**: as in the [Farm](arcane_farm.md).
 4. **Garden**: plain seeds, carrots, potatoes, nether wart, cactus, sugar cane or flowers of one kind, and a bucket of water for each. The plants stay, and each gives six harvests a round.
+5. **Mixed garden**: start at IV. Put in two wheat seeds and two pumpkin seeds. Add four buckets of water and leave three output slots free.
 
 The whole story, step by step: [Growing crops and trees](farms.md).
 
@@ -46,7 +47,7 @@ And one controller. It is 5 wide, 5 deep and 5 high.
 
 ## Inside
 
-The **-** places are the field. In Seed bed and Garden they can stay empty.
+The **-** places are the field. In Seed bed, Garden and Mixed garden they can stay empty.
 
 ## Layers
 

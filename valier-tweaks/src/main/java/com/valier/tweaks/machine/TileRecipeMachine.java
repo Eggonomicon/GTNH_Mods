@@ -370,6 +370,12 @@ public abstract class TileRecipeMachine extends TileMachine {
             carry = 0;
             return;
         }
+        // Older large paid seed-bed jobs rely on their nine visible outputs as well as the spill buffer.
+        // Let normal extraction run before retrying. A jam must not charge the next tick or lose credit.
+        if (!roomForBed()) {
+            status = FULL;
+            return;
+        }
         int lvl = overclock;
         boolean magic = lvl > 0 && charge >= Math.max(1, drain(lvl));
         if (!magic) lvl = 0; // 2.24.0: an overclock is paid in magic, never in more EU or steam
@@ -557,6 +563,25 @@ public abstract class TileRecipeMachine extends TileMachine {
         changed = true;
     }
 
+    /** A CropsNH seed bed commits up to 9 + 64 - 1 output stacks. All other jobs retain their old cap. */
+    private static int savedOutputs(NBTTagCompound j) {
+        int n = j.getInteger("Items");
+        if (n > HOLD && n <= HOLD + OUT - 1 && j.hasKey("Extra", 10)) {
+            NBTTagCompound extra = j.getCompoundTag("Extra");
+            if (extra.hasKey("BedTier", 3) && !extra.hasKey("GardenPlant") && !extra.hasKey("MixedGarden63")
+                && j.getInteger("Parallel") == 1 && j.getIntArray("Chance").length == n) return n;
+        }
+        return Math.max(0, Math.min(HOLD, n));
+    }
+
+    private boolean roomForBed() {
+        if (job.out == null || job.out.length <= HOLD) return true;
+        if (holding) return false;
+        int needed = job.out.length - HOLD;
+        for (int i = IN; i < IN + outs(); i++) if (slots[i] == null && --needed == 0) return true;
+        return fits(job.out, job.fluid, job.parallel);
+    }
+
     // ---- saving -------------------------------------------------------------------------------------------------------
 
     private static NBTTagList fluids(FluidStack[] a) {
@@ -610,7 +635,7 @@ public abstract class TileRecipeMachine extends TileMachine {
         if (!t.hasKey("Job")) return;
         NBTTagCompound j = t.getCompoundTag("Job");
         Job n = new Job();
-        n.out = new ItemStack[Math.max(0, Math.min(HOLD, j.getInteger("Items")))];
+        n.out = new ItemStack[savedOutputs(j)];
         stacks(j.getTagList("Out", 10), n.out);
         n.chance = java.util.Arrays.copyOf(j.getIntArray("Chance"), n.out.length);
         n.fluid = new FluidStack[Math.max(0, Math.min(32, j.getInteger("Fluids")))];

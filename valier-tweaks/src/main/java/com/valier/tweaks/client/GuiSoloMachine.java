@@ -193,7 +193,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
     }
 
     private int tier() {
-        return Math.max(1, i("Tier"));
+        return Math.min(ItemVoltageCore.MAX, Math.max(1, i("Tier")));
     }
 
     private String tierName() {
@@ -231,6 +231,13 @@ public class GuiSoloMachine extends GuiRecipeMachine {
             MachineKind k = ((SoloMenu) c).kind;
             if (k == SoloKind.POLLUTION_DETECTOR) return lines("Reads this chunk. No EU needed.", "Signal scales with the selected range.");
             if (k == SoloKind.SCRUBBER) return lines("EU or magic, one air filter.", "Removes pollution from this chunk.");
+            if (k == SoloKind.TRANSFORMER) {
+                boolean front = c.s.getBoolean("DryFront");
+                return lines((front ? "Front" : "Other faces") + " in: " + c.s.getLong("InV") + " V, " + i("DryIn") + " A",
+                    (front ? "Other faces" : "Front") + " out: " + c.s.getLong("OutV") + " V, " + i("Amps") + " A",
+                    "Base limits shared by all faces.",
+                    String.format("%,.0f of %,.0f EU", c.s.getDouble("EU"), c.s.getDouble("Cap")));
+            }
             String input = com.valier.tweaks.machine.PowerRules.link(k) ? "Other faces: " + c.s.getLong("InV") + " V in." : "Fuel only. No EU input.";
             return lines("Front: " + c.s.getLong("OutV") + " V out.", input,
                 String.format("%,.0f of %,.0f EU", c.s.getDouble("EU"), c.s.getDouble("Cap")));
@@ -273,7 +280,8 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         if (rain()) return "Passive condensation";
         if (kiln()) return String.format("Firing, %.1f s", i("Ticks") / 20.0);
         if (c.s.getBoolean("OnMagic")) return String.format("On magic alone, %.1f s", i("Ticks") / 20.0);
-        return String.format("%,d EU/t, %.1f A, %.1f s", i("Used"), i("Used") / (double) ItemVoltageCore.volts(tier()), i("Ticks") / 20.0);
+        long used = com.valier.tweaks.machine.RecipeMenu.usage(c.s);
+        return String.format("%,d EU/t, %.1f A, %.1f s", used, used / (double) ItemVoltageCore.volts(tier()), i("Ticks") / 20.0);
     }
 
     @Override
@@ -347,7 +355,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
             return lines("No core needed. No EU input.");
         ItemStack core = ((net.minecraft.inventory.Slot) inventorySlots.inventorySlots.get(TileSoloMachine.CORE)).getStack();
         if (core == null && gx >= 236 && gx < 254 && gy >= 127 && gy < 145) return lines(EnumChatFormatting.WHITE + "Voltage Core", "None: it is LV.",
-            EnumChatFormatting.GRAY + "One in here makes it MV to UMV.");
+            EnumChatFormatting.GRAY + "MV to UXV on compatible machines.");
         if (((SoloMenu) c).kind == SoloKind.TRANSPOSER && gx >= FLUID_X[2] && gx < FLUID_X[2] + 14 && gy >= GAUGE_Y && gy < GAUGE_Y + GAUGE_H) {
             List<String> l = lines(EnumChatFormatting.WHITE + "Essentia", String.format("%,d of 4,096", essentia()));
             net.minecraft.nbt.NBTTagCompound e = c.s.getCompoundTag("Essentia");

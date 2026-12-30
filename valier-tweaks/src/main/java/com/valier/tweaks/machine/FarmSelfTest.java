@@ -60,7 +60,7 @@ final class FarmSelfTest {
     static void run(SoloWorkSelfTest t) {
         FarmSelfTest p = new FarmSelfTest(t);
         SelfTest.log("the plain crop: " + (Loader.isModLoaded("cropsnh") && plain() != null ? plain().getId() + ", tier " + plain().getTier() + ", needs " + plain().getGrowthRequirements() : "none of " + (Loader.isModLoaded("cropsnh") ? CropRegistry.instance.getAllInRegistrationOrder().size() : 0)));
-        for (Part q : new Part[] { p::trees, p::round, p::guarded, p::seasons, p::inside, p::beds, p::cards, p::garden }) {
+        for (Part q : new Part[] { p::trees, p::round, p::guarded, p::seasons, p::inside, p::beds, p::cards, p::garden, p::mixedGarden }) {
             if (!Loader.isModLoaded("cropsnh")) return;
             try {
                 q.go();
@@ -350,6 +350,37 @@ final class FarmSelfTest {
         b.eu = b.euCap();
         b.fluidIn[0] = new FluidStack(FluidRegistry.WATER, b.fluidCap());
         return b;
+    }
+
+    private void mixedGarden() {
+        TileGrandMachine b = large(GrandKind.GREENHOUSE, 2, 5);
+        b.mode = MixedGarden.MODE;
+        b.slots[0] = new ItemStack(Items.wheat_seeds, 2);
+        b.slots[8] = new ItemStack(Items.pumpkin_seeds, 2);
+        b.fluidIn[0] = new FluidStack(FluidRegistry.WATER, 4000);
+        b.changed = true;
+        step(b, 1);
+        check(b.job != null && b.fluidIn[0] == null && b.job.total == 64, "Mixed garden shared its four buckets");
+        if (b.job == null) return;
+        double done = b.job.done;
+        NBTTagCompound save = new NBTTagCompound();
+        b.writeToNBT(save);
+        b.readFromNBT(save);
+        b.slots[8] = null;
+        step(b, 4);
+        check(b.job != null && b.job.done == done, "Mixed garden pauses on lost stock after reload");
+        b.slots[8] = new ItemStack(Items.pumpkin_seeds, 2);
+        step(b, 70);
+        int wheat = 0, fruit = 0, spare = 0;
+        for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + TileRecipeMachine.OUT; i++) {
+            ItemStack s = b.slots[i];
+            if (s == null) continue;
+            if (s.getItem() == Items.wheat) wheat += s.stackSize;
+            if (s.getItem() == Items.wheat_seeds) spare += s.stackSize;
+            if (s.getItem() == Item.getItemFromBlock(Blocks.pumpkin)) fruit += s.stackSize;
+        }
+        check(wheat == 12 && fruit == 12 && spare == 7 && b.own.getInteger("GardenWheatSeed") == 20
+            && b.slots[0].stackSize == 2 && b.slots[8].stackSize == 2, "Mixed garden pays, yields and keeps both stocks once");
     }
 
     private void garden() {

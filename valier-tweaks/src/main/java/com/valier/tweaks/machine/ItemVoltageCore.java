@@ -16,13 +16,13 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * 2.20.0: raises a single block machine to a voltage, MV to UMV; its damage is GregTech's number for the tier (2 to 12). A
+ * 2.20.0: raises a single block machine to a voltage, MV to UXV; its damage is GregTech's number for the tier (2 to 13). A
  * machine is LV without one. It can be taken out again and moved to another machine.
  */
 public class ItemVoltageCore extends Item {
 
-    public static final String[] NAME = { "ULV", "LV", "MV", "HV", "EV", "IV", "LuV", "ZPM", "UV", "UHV", "UEV", "UIV", "UMV" };
-    public static final int MIN = 2, MAX = 12;
+    public static final String[] NAME = { "ULV", "LV", "MV", "HV", "EV", "IV", "LuV", "ZPM", "UV", "UHV", "UEV", "UIV", "UMV", "UXV" };
+    public static final int MIN = 2, MAX = 13;
 
     @SideOnly(Side.CLIENT)
     private IIcon[] icons;
@@ -35,16 +35,27 @@ public class ItemVoltageCore extends Item {
 
     /** GregTech's voltage of a tier: 8, 32, 128, ... */
     public static long volts(int tier) {
-        return 8L << 2 * tier;
+        // The GT MAX voltage is a comparison threshold only. No tier-14 item.
+        if (tier == 14) return 2_147_483_640L;
+        return tier < 0 || tier > MAX ? 0L : 8L << (2 * tier);
+    }
+
+    /** MAX+1 is an unsupported result, never an index or a craftable core. */
+    static int requiredTier(long eut) {
+        if (eut > volts(MAX)) return MAX + 1;
+        int t = 1;
+        while (t < MAX && volts(t) < eut) t++;
+        return t;
     }
 
     public static boolean is(ItemStack s) {
-        return s != null && s.getItem() instanceof ItemVoltageCore;
+        return s != null && s.getItem() instanceof ItemVoltageCore
+            && s.getItemDamage() >= MIN && s.getItemDamage() <= MAX;
     }
 
     /** The tier a machine with this in it has. */
     public static int tier(ItemStack s) {
-        return is(s) ? Math.max(MIN, Math.min(MAX, s.getItemDamage())) : 1;
+        return is(s) ? s.getItemDamage() : 1;
     }
 
     @Override
@@ -63,7 +74,7 @@ public class ItemVoltageCore extends Item {
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIconFromDamage(int damage) {
-        return icons[Math.max(MIN, Math.min(MAX, damage))];
+        return icons[damage >= MIN && damage <= MAX ? damage : MIN];
     }
 
     @Override
@@ -77,9 +88,9 @@ public class ItemVoltageCore extends Item {
     public void addInformation(ItemStack s, EntityPlayer p, List tip, boolean adv) {
         int t = tier(s);
         String g = EnumChatFormatting.GRAY.toString();
-        tip.add(EnumChatFormatting.WHITE + String.format("Makes an Arcane single block machine %s (%,d V):", NAME[t], volts(t)));
-        tip.add(g + "recipes up to " + NAME[t] + ", " + (t + 1) + " at once,");
-        tip.add(g + "and cheaper ones faster.");
+        tip.add(EnumChatFormatting.WHITE + String.format("Sets a compatible Arcane machine to %s (%,d V):", NAME[t], volts(t)));
+        tip.add(g + "recipes up to " + NAME[t] + " on ordinary machines,");
+        tip.add(g + "with each machine's own lane and hardware limits.");
         tip.add(g + "Right-click a machine with it, or put it in its menu.");
         tip.add(g + "It comes out again whole.");
     }

@@ -124,7 +124,8 @@ public class ItemBlockSoloMachine extends ItemBlock {
         }
         if (PowerRules.managed(k)) {
             if (PowerRules.source(k)) tip.add(g + "EU leaves the front. Other sides accept fuel or equipment.");
-            else if (PowerRules.link(k)) tip.add(g + "Front out. Other sides in. A core sets the rated voltage.");
+            else if (k == SoloKind.TRANSFORMER) tip.add(g + "4:16 or 2:8 A. Front out unless set to Front in.");
+        else if (PowerRules.link(k)) tip.add(g + "Front out. Other sides in. A core sets the rated voltage.");
             tip.add(l + "2x / 3x / 4x on magical charge. Empty charge returns to 1x.");
             return;
         }
@@ -149,7 +150,7 @@ public class ItemBlockSoloMachine extends ItemBlock {
             return;
         }
         if (k.batches()) tip.add(g + "LV: 2 recipes at once, each faster and on less EU.");
-        tip.add(g + "A Voltage Core raises it, up to UMV.");
+        tip.add(g + "Compatible Voltage Cores reach UXV.");
         tip.add(g + "Takes EU, items and fluids through any side, or by tag.");
         tip.add(l + "Runs on magic alone too: ember, shards, essentia.");
         tip.add(l + "Overclocks on it, up to x4, with likelier byproducts.");

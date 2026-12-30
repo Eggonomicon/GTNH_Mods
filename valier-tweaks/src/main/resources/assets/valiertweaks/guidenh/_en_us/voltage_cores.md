@@ -11,6 +11,7 @@ item_ids:
   - valiertweaks:voltage_core:10
   - valiertweaks:voltage_core:11
   - valiertweaks:voltage_core:12
+  - valiertweaks:voltage_core:13
 navigation:
   title: "Voltage Cores"
   parent: index.md
@@ -35,6 +36,7 @@ Raises any Arcane single block machine to its tier. Right-click a machine with i
 | <ItemImage id="valiertweaks:voltage_core:10"/> <ItemLink id="valiertweaks:voltage_core:10"/> | UEV | 11 |
 | <ItemImage id="valiertweaks:voltage_core:11"/> <ItemLink id="valiertweaks:voltage_core:11"/> | UIV | 12 |
 | <ItemImage id="valiertweaks:voltage_core:12"/> <ItemLink id="valiertweaks:voltage_core:12"/> | UMV | 13 |
+| <ItemImage id="valiertweaks:voltage_core:13"/> <ItemLink id="valiertweaks:voltage_core:13"/> | UXV | 14 |
 
 ## Recipes
 
@@ -59,4 +61,6 @@ Raises any Arcane single block machine to its tier. Right-click a machine with i
 <RecipesFor id="valiertweaks:voltage_core:11" />
 
 <RecipesFor id="valiertweaks:voltage_core:12" />
+
+<RecipesFor id="valiertweaks:voltage_core:13" />
 

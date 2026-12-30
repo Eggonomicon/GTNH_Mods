@@ -30,7 +30,7 @@ final class PcbWing {
     /** What was found last, for one factory; looked at again every two seconds. */
     static final class Probe {
 
-        int tick, facing, circuit, more;
+        int tick, facing, circuit, more, count;
         boolean seen;
     }
 
@@ -48,25 +48,46 @@ final class PcbWing {
 
     /** Jobs at once its nanites add, by GregTech's rule; 0: no annex, or no such nanites. */
     static int more(TileGrandMachine m, Probe p, boolean now) {
-        if (m.circuit < 2) return 0;
-        if (!now && p.seen && p.facing == m.facing && p.circuit == m.circuit && m.clock - p.tick >= 0 && m.clock - p.tick < AGAIN) return p.more;
+        if (m.circuit < 2 || m.circuit > 3 || m.facing < 2 || m.facing > 5) return 0;
+        // A structural result may be cached. A paid tick must still see a usable bus.
+        int n = nanites(m);
+        if (n <= 0) {
+            p.seen = false;
+            return p.more = 0;
+        }
+        if (!now && p.seen && p.facing == m.facing && p.circuit == m.circuit && m.clock - p.tick >= 0 && m.clock - p.tick < AGAIN) {
+            if (p.more != 0 && n != p.count) {
+                p.more = lanes(n);
+                p.count = n;
+            }
+            return p.more;
+        }
         p.seen = true;
         p.tick = m.clock;
         p.facing = m.facing;
         p.circuit = m.circuit;
-        int n = nanites(m);
-        return p.more = n > 0 && scan(m) >= m.circuit ? (int) Math.min(256, Math.ceil(Math.pow(n, .75))) : 0;
+        p.count = n;
+        return p.more = scan(m) >= m.circuit ? lanes(n) : 0;
+    }
+
+    private static int lanes(int n) {
+        return (int) Math.min(256, Math.ceil(Math.pow(n, .75)));
     }
 
     private static int nanites(TileGrandMachine m) {
         World w = m.getWorldObj();
         ForgeDirection f = ForgeDirection.getOrientation(m.facing);
         int x = m.xCoord - 14 * f.offsetX, z = m.zCoord - 14 * f.offsetZ;
-        if (w == null || m.owner == null || !w.checkChunksExist(Math.min(m.xCoord, x) - 3, m.yCoord, Math.min(m.zCoord, z) - 3, Math.max(m.xCoord, x) + 3, m.yCoord, Math.max(m.zCoord, z) + 3)
+        int sideX = f.offsetX == 0 ? 3 : 0, sideZ = f.offsetZ == 0 ? 3 : 0;
+        if (w == null || m.owner == null || !w.checkChunksExist(Math.min(m.xCoord, x) - sideX, m.yCoord, Math.min(m.zCoord, z) - sideZ, Math.max(m.xCoord, x) + sideX, m.yCoord, Math.max(m.zCoord, z) + sideZ)
             || !TeamScope.mayMine(m.owner, w, x, z)) return 0;
         TileEntity te = w.getTileEntity(x, m.yCoord, z);
         IMetaTileEntity bus = te instanceof IGregTechTileEntity ? ((IGregTechTileEntity) te).getMetaTileEntity() : null;
-        if (!(bus instanceof MTEHatchNanite) || !((IGregTechTileEntity) te).isAllowedToWork()) return 0;
+        if (!(bus instanceof MTEHatchNanite) || te.isInvalid() || te.getWorldObj() != w || te.xCoord != x || te.yCoord != m.yCoord || te.zCoord != z)
+            return 0;
+        IGregTechTileEntity gt = (IGregTechTileEntity) te;
+        if (!gt.isAllowedToWork() || gt.getMetaTileID() != 9415 || gt.getFrontFacing() != f.getOpposite()
+            || bus.getBaseMetaTileEntity() != gt) return 0;
         MTEHatchNanite b = (MTEHatchNanite) bus;
         return b.getItemStack() != null && b.getStoredNaniteMaterial() == (m.circuit == 2 ? Materials.Silver : Materials.Gold) ? b.getItemCount() : 0;
     }

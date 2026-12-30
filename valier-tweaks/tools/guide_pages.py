@@ -296,11 +296,11 @@ def main():
           + OC % '| x2 | 2.5 times the EU | No extra EU, byproducts 1.5 times as likely |\n| x3 | Not possible | No extra EU, byproducts twice as likely |\n| x4 | Not possible | No extra EU, byproducts three times as likely |\n'
           + TAGS + '## All of them\n\n| Machine | Does what |\n| --- | --- |\n' + ''.join('| %s | %s |\n' % (item(sid(n)), d) for n, (_, d) in enumerate(solo)))
     special(solo, sid)
-    tiers = ['MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV', 'UHV', 'UEV', 'UIV', 'UMV']
-    write('voltage_cores.md', head('Voltage Cores', ['valiertweaks:voltage_core:%d' % t for t in range(2, 13)], 'index.md', 'valiertweaks:voltage_core:2', 31)
+    tiers = ['MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV', 'UHV', 'UEV', 'UIV', 'UMV', 'UXV']
+    write('voltage_cores.md', head('Voltage Cores', ['valiertweaks:voltage_core:%d' % t for t in range(2, 14)], 'index.md', 'valiertweaks:voltage_core:2', 31)
           + 'Raises any Arcane single block machine to its tier. Right-click a machine with it, or put it in the menu\'s core place. The old core comes back to you.\n\n'
           '| Core | Voltage | Recipes at once |\n| --- | --- | --- |\n' + ''.join('| %s | %s | %d |\n' % (item('valiertweaks:voltage_core:%d' % (n + 2)), t, n + 3) for n, t in enumerate(tiers))
-          + '\n## Recipes\n\n' + ''.join('<RecipesFor id="valiertweaks:voltage_core:%d" />\n\n' % t for t in range(2, 13)))
+          + '\n## Recipes\n\n' + ''.join('<RecipesFor id="valiertweaks:voltage_core:%d" />\n\n' % t for t in range(2, 14)))
     write('magic.md', head('Magical Fuel', ['valiertweaks:magic_source:0', 'valiertweaks:magic_source:1'], 'index.md', 'valiertweaks:magic_source:0', 40)
           + 'Magic overclocks every Valier machine without costing any more fuel, steam or EU. The better the magic, the more ordinary fuel it saves too.\n\n'
           'Blaze powder is the easiest to begin with. Ember, Thaumcraft shards, the Ethereal Essence of wisps and essentia are all better. NEI shows what each one is worth on its tooltip.\n\n'

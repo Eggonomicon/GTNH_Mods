@@ -37,13 +37,13 @@ final class SoloCrafting {
     private SoloCrafting() {}
 
     static final ItemList[] HULL = { null, ItemList.Hull_LV, ItemList.Hull_MV, ItemList.Hull_HV, ItemList.Hull_EV, ItemList.Hull_IV, ItemList.Hull_LuV,
-        ItemList.Hull_ZPM, ItemList.Hull_UV, ItemList.Hull_MAX, ItemList.Hull_UEV, ItemList.Hull_UIV, ItemList.Hull_UMV },
+        ItemList.Hull_ZPM, ItemList.Hull_UV, ItemList.Hull_MAX, ItemList.Hull_UEV, ItemList.Hull_UIV, ItemList.Hull_UMV, ItemList.Hull_UXV },
         MOTOR = { null, ItemList.Electric_Motor_LV, ItemList.Electric_Motor_MV, ItemList.Electric_Motor_HV, ItemList.Electric_Motor_EV, ItemList.Electric_Motor_IV,
             ItemList.Electric_Motor_LuV, ItemList.Electric_Motor_ZPM, ItemList.Electric_Motor_UV, ItemList.Electric_Motor_UHV, ItemList.Electric_Motor_UEV,
-            ItemList.Electric_Motor_UIV, ItemList.Electric_Motor_UMV },
+            ItemList.Electric_Motor_UIV, ItemList.Electric_Motor_UMV, ItemList.Electric_Motor_UXV },
         PISTON = { null, ItemList.Electric_Piston_LV, ItemList.Electric_Piston_MV, ItemList.Electric_Piston_HV, ItemList.Electric_Piston_EV,
             ItemList.Electric_Piston_IV, ItemList.Electric_Piston_LuV, ItemList.Electric_Piston_ZPM, ItemList.Electric_Piston_UV, ItemList.Electric_Piston_UHV,
-            ItemList.Electric_Piston_UEV, ItemList.Electric_Piston_UIV, ItemList.Electric_Piston_UMV };
+            ItemList.Electric_Piston_UEV, ItemList.Electric_Piston_UIV, ItemList.Electric_Piston_UMV, ItemList.Electric_Piston_UXV };
 
     /** {X, T} of a machine's recipe. */
     private static Object[] works(SoloKind k) {

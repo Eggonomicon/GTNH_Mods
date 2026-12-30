@@ -17,14 +17,14 @@ final class GardenWork {
     // Stable codes are part of a running job. The low nibble of a flower encodes its colour.
     private static final int WHEAT = 1, PUMPKIN = 2, MELON = 3, CARROT = 4, POTATO = 5, WART = 6;
     private static final int CANE = 7, CACTUS = 8, YELLOW = 9, RED = 16, TALL = 32;
-    private static final int WATER = 1000, EV = 4, UMV = 12, PER_SEED = 2880;
+    static final int WATER = 1000, EV = 4, BEST = ItemVoltageCore.MAX, PER_SEED = 2880;
     /** Harvests of a plant each round. GregTech's greenhouse gives one, and five with all the fertilizer it takes; this one needs none. */
     static final int HARVESTS = 6;
     /** The most stacks of one job: nine in the slots, the rest held back until they empty. */
-    private static final int STACKS = 40;
+    static final int STACKS = 40;
     private static final String PLANT = "GardenPlant", COUNT = "GardenCount", CORE = "BedTier";
 
-    private static int type(ItemStack s) {
+    static int type(ItemStack s) {
         if (s == null || s.stackSize <= 0 || s.stackSize > 64 || s.hasTagCompound()) return 0;
         Item item = s.getItem();
         if (item == null) return 0;
@@ -52,7 +52,7 @@ final class GardenWork {
         return type(seed) != 0;
     }
 
-    private static boolean ordinaryWater(FluidStack f) {
+    static boolean ordinaryWater(FluidStack f) {
         return f != null && f.tag == null && f.amount > 0 && f.getFluid() == FluidRegistry.WATER;
     }
 
@@ -64,9 +64,10 @@ final class GardenWork {
     /** Recheck reusable stock every paid tick, including the first one after a reload or core swap. */
     static boolean ready(TileGrandMachine m) {
         NBTTagCompound n = m.job == null ? null : m.job.extra;
+        if (MixedGarden.isTicket(n)) return MixedGarden.ready(m, n);
         if (n == null || !n.hasKey(PLANT)) return true;
         int tier = n.getInteger(CORE);
-        if (tier < EV || tier > UMV || m.tier() < tier) {
+        if (tier < EV || tier > BEST || m.tier() < tier) {
             m.why = TileSoloMachine.BETTER_CORE;
             return false;
         }
@@ -88,7 +89,7 @@ final class GardenWork {
     static TileRecipeMachine.Job start(TileGrandMachine m) {
         if (m.mode != 2 || m.kind() != GrandKind.GREENHOUSE) return waitFor(m, TileSoloMachine.LACKS);
         int tier = m.tier();
-        if (tier < EV || tier > UMV) return waitFor(m, TileSoloMachine.BETTER_CORE);
+        if (tier < EV || tier > BEST) return waitFor(m, TileSoloMachine.BETTER_CORE);
         ItemStack seed = null;
         int count = 0, id = 0;
         for (int i = 0; i < TileRecipeMachine.IN; i++) {
@@ -106,42 +107,10 @@ final class GardenWork {
         for (FluidStack tank : m.fluidIn) if (ordinaryWater(tank)) water += tank.amount;
         if (water < WATER) return waitFor(m, TileSoloMachine.NO_WATER);
 
-        // Net mature yields after retaining planting stock, in hundredths. Stem fruits need no replant.
-        ItemStack main = seed.copy(), side = null;
-        main.stackSize = 1;
-        int rate = 100, by = 0;
-        String remain = null, extra = null;
-        switch (id) {
-            case WHEAT:
-                main = new ItemStack(Items.wheat);
-                side = new ItemStack(Items.wheat_seeds);
-                by = 60;
-                extra = "GardenWheatSeed";
-                break;
-            case PUMPKIN:
-                main = new ItemStack(Blocks.pumpkin);
-                break;
-            case MELON:
-                main = new ItemStack(Items.melon);
-                rate = 500;
-                break;
-            case CARROT:
-                rate = 160;
-                remain = "GardenCarrot";
-                break;
-            case POTATO:
-                rate = 160;
-                remain = "GardenPotato";
-                side = new ItemStack(Items.poisonous_potato);
-                by = 2;
-                extra = "GardenPoison";
-                break;
-            case WART:
-                rate = 200;
-                break;
-            default:
-                break; // clone a single flower, reed or cactus with its exact metadata
-        }
+        Yield y = new Yield(seed, id);
+        ItemStack main = y.main, side = y.side;
+        int rate = y.rate, by = y.by;
+        String remain = y.remain, extra = y.extra;
         int a = fraction(m.own, remain), b = fraction(m.own, extra);
         int period = Math.max(20, 96 / (tier - 3));
         int batch = (TileSoloMachine.BATCH + period - 1) / period;
@@ -220,16 +189,68 @@ final class GardenWork {
         return j;
     }
 
-    private static int fraction(NBTTagCompound n, String key) {
+    /** One yield table and one set of fractional balances across both Garden modes. */
+    static final class Yield {
+        final ItemStack main, side;
+        final int rate, by;
+        final String remain, extra;
+
+        Yield(ItemStack seed, int id) {
+            // Net mature yields after retaining planting stock, in hundredths. Stem fruits need no replant.
+            ItemStack main = seed.copy(), side = null;
+            main.stackSize = 1;
+            int rate = 100, by = 0;
+            String remain = null, extra = null;
+            switch (id) {
+                case WHEAT:
+                    main = new ItemStack(Items.wheat);
+                    side = new ItemStack(Items.wheat_seeds);
+                    by = 60;
+                    extra = "GardenWheatSeed";
+                    break;
+                case PUMPKIN:
+                    main = new ItemStack(Blocks.pumpkin);
+                    break;
+                case MELON:
+                    main = new ItemStack(Items.melon);
+                    rate = 500;
+                    break;
+                case CARROT:
+                    rate = 160;
+                    remain = "GardenCarrot";
+                    break;
+                case POTATO:
+                    rate = 160;
+                    remain = "GardenPotato";
+                    side = new ItemStack(Items.poisonous_potato);
+                    by = 2;
+                    extra = "GardenPoison";
+                    break;
+                case WART:
+                    rate = 200;
+                    break;
+                default:
+                    break; // clone a single flower, reed or cactus with its exact metadata
+            }
+            this.main = main;
+            this.side = side;
+            this.rate = rate;
+            this.by = by;
+            this.remain = remain;
+            this.extra = extra;
+        }
+    }
+
+    static int fraction(NBTTagCompound n, String key) {
         int amount = key == null ? 0 : n.getInteger(key);
         return amount < 0 || amount > 99 ? 0 : amount;
     }
 
-    private static int stacks(int n, int max) {
+    static int stacks(int n, int max) {
         return n <= 0 ? 0 : (n + max - 1) / max;
     }
 
-    private static void stack(ItemStack[] out, int from, ItemStack item, int count, int max) {
+    static void stack(ItemStack[] out, int from, ItemStack item, int count, int max) {
         for (int i = from; count > 0; i++, count -= max) {
             out[i] = item.copy();
             out[i].stackSize = Math.min(count, max);

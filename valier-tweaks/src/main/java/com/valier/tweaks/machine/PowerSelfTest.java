@@ -47,7 +47,7 @@ final class PowerSelfTest {
 
     static void run(SoloWorkSelfTest t) {
         PowerSelfTest p = new PowerSelfTest(t);
-        for (Part q : new Part[] { p::generators, p::fuelled, p::isotopes, p::turbines, p::trains, p::engines, p::crucible, p::rotors, p::kept, p::water, p::cables, p::transformer, p::cells, p::air, p::cost }) {
+        for (Part q : new Part[] { p::generators, p::fuelled, p::isotopes, p::turbines, p::trains, p::engines, p::crucible, p::rotors, p::kept, p::water, p::cables, p::transformer, p::transformerHalf, p::cells, p::air, p::cost }) {
             try {
                 q.go();
             } catch (Throwable e) {
@@ -77,6 +77,11 @@ final class PowerSelfTest {
         SoloSelfTest.tier(b, tier);
         b.ledger = null;
         b.check();
+        // Reused synthetic test tile, independent one-tick trials.
+        if (b.kind() == SoloKind.TRANSFORMER) {
+            b.dryFlow = null;
+            b.ampTick = Long.MIN_VALUE;
+        }
         b.eu = 0;
         return b;
     }
@@ -605,6 +610,27 @@ final class PowerSelfTest {
         check(down && over == 0 && in == 16 && sink.eu == 2048 && b.eu == 0, "the Transformer: 4 amps of HV become 16 of MV, 16 of MV become 4 of HV, none lost, nothing over its voltage or by its front (" + down + ", " + in + ", " + sink.eu + ")");
     }
 
+    private void transformerHalf() {
+        TileSoloMachine b = solo(SoloKind.TRANSFORMER, 3);
+        b.mode = 5;
+        TileSoloMachine sink = ready(t.machine(SoloKind.ACCUMULATOR, x + 1, z), 2);
+        sink.ampTick = Long.MIN_VALUE;
+        long back = b.injectEnergyUnits(ForgeDirection.UP, 512, 3);
+        long front = b.injectEnergyUnits(ForgeDirection.NORTH, 512, 8);
+        NBTTagCompound n = new NBTTagCompound();
+        b.writeToNBT(n);
+        b.readFromNBT(n);
+        long again = b.injectEnergyUnits(ForgeDirection.NORTH, 512, 1);
+        b.mode = 1;
+        b.work();
+        check(b.eu == 1024 && sink.eu == 0, "Transformer switched to front out sends nothing to its side");
+        b.mode = 5;
+        if (b.dryFlow != null) b.dryFlow.sentTick = Long.MIN_VALUE; // a tick later
+        b.work();
+        check(back == 0 && front == 2 && again == 0 && b.eu == 0 && sink.eu == 1024,
+            "Half front in keeps the 2:8 limit through reload and outputs to a side");
+    }
+
     private void cells() {
         TileSoloMachine b = solo(SoloKind.ACCUMULATOR, 1);
         ItemStack cell = ItemList.Battery_RE_LV_Lithium.get(1);
@@ -733,6 +759,13 @@ final class PowerSelfTest {
                             if (f != null) {
                                 if (b.fluidIn[0] == null || b.fluidIn[0].amount < b.fluidCap() / 2) b.fluidIn[0] = new FluidStack(f, b.fluidCap());
                                 b.fluidOut[0] = null;
+                            } else if (k == SoloKind.TRANSFORMER) {
+                                // The microbench iterates inside one world tick. Supply a fresh synthetic packet budget.
+                                b.eu = 0;
+                                b.ampTick = Long.MIN_VALUE;
+                                if (b.dryFlow != null) b.dryFlow.sentTick = Long.MIN_VALUE;
+                                sink.ampTick = Long.MIN_VALUE;
+                                b.injectEnergyUnits(ForgeDirection.UP, b.volts(), 4);
                             } else if (PowerRules.link(k)) b.eu = b.euCap() / 2;
                             if (big && b.slots[0] == null) b.slots[0] = rotor(Materials.TungstenSteel);
                         }

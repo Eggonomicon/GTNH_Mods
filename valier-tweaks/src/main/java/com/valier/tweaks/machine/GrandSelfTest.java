@@ -819,7 +819,7 @@ public class GrandSelfTest {
     private static List<GTRecipe> some(RecipeMap<?> map, int n, boolean free) {
         List<GTRecipe> l = new ArrayList<>();
         for (GTRecipe r : map.getAllRecipes()) {
-            boolean ok = r.mEnabled && !r.mFakeRecipe && (free || r.mEUt > 0) && r.mDuration <= 200_000 && r.mEUt <= ItemVoltageCore.volts(12) && r.mFluidInputs.length <= TileGrandMachine.TANKS_IN
+            boolean ok = r.mEnabled && !r.mFakeRecipe && (free || r.mEUt > 0) && r.mDuration <= 200_000 && r.mEUt <= ItemVoltageCore.volts(ItemVoltageCore.MAX) && r.mFluidInputs.length <= TileGrandMachine.TANKS_IN
                 && r.mFluidOutputs.length <= TileGrandMachine.TANKS_OUT && r.mSpecialItems == null && r.mInputs.length <= 9 && r.mOutputs.length <= 9
                 && r.mInputs.length + r.mFluidInputs.length > 0 && r.mOutputs.length + r.mFluidOutputs.length > 0 && r.mSpecialValue > -100
                 && r.getMetadataOrDefault(gregtech.api.util.GTRecipeConstants.COMPRESSION_TIER, 0) == 0;
@@ -894,7 +894,7 @@ public class GrandSelfTest {
             run(b, k.title + (k.modes().length > 0 ? " (" + k.modes()[mode] + ")" : ""), map, mode, k.kiln());
             if (mode == 0) { // how many at once
                 String s = "";
-                for (int t = 1; t <= 12; t += 1) {
+                for (int t = 1; t <= ItemVoltageCore.MAX; t += 1) {
                     SoloSelfTest.tier(b, t);
                     if (b.parallel() != k.each * (1 + t)) s += t + ": " + b.parallel() + "; ";
                 }

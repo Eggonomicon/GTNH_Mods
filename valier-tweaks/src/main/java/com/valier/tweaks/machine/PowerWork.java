@@ -132,8 +132,7 @@ final class PowerWork extends SoloWork {
         PowerLedger l = m.ledger;
         if (k == SoloKind.POLLUTION_DETECTOR) return l == null ? "Waiting for sample" : "Air " + l.pollution + "  Signal " + l.signal;
         if (k == SoloKind.SCRUBBER) return l == null ? "Waiting for sample" : "Local pollution: " + l.pollution;
-        if (k == SoloKind.TRANSFORMER) return PowerRules.voltage(k, m.mode, m.volts(), true) + " V to "
-            + PowerRules.voltage(k, m.mode, m.volts(), false) + " V";
+        if (k == SoloKind.TRANSFORMER) return TransformerFlow.note(m);
         if (k == SoloKind.ACCUMULATOR) return "Cell bank / front EU output";
         if (m.tier() < PowerRules.floor(k)) return ItemVoltageCore.NAME[PowerRules.floor(k)] + " core or higher";
         if (large && rotorSlot(m) < 0) return "Needs a GT turbine rotor";
@@ -142,6 +141,10 @@ final class PowerWork extends SoloWork {
 
     @Override
     void tick(TileSoloMachine m) {
+        if (k == SoloKind.TRANSFORMER) {
+            TransformerFlow.tick(m);
+            return;
+        }
         PowerLedger l = m.ledger();
         l.sent = 0;
         m.used = 0;

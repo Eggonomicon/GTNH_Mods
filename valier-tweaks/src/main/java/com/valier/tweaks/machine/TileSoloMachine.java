@@ -26,7 +26,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * 2.20.0: Valier's single block machines ({@link SoloKind}), in place of GregTech's. LV as they come, up to UMV with a
+ * 2.20.0: Valier's single block machines ({@link SoloKind}), in place of GregTech's. LV as they come, up to UXV with a
  * {@link ItemVoltageCore} in them. Beside GregTech's of the same tier: 2 recipes at once at LV and one more each tier, each
  * in 4/5 of the time on 4/5 of the EU a tick. Running more at once comes before running them faster, as that wastes no EU;
  * both together never use more than two amps.
@@ -130,6 +130,7 @@ public class TileSoloMachine extends TileRecipeMachine
     }
     GridWork.State gridState;
     long gridBand;
+    TransformerFlow.State dryFlow;
 
     PowerLedger ledger() {
         if (ledger == null) ledger = new PowerLedger();
@@ -344,7 +345,7 @@ public class TileSoloMachine extends TileRecipeMachine
         double power = eut * rate * j.count(), may = amps() * (double) volts(), time = Math.max(1, duration * speed);
         int good = perfect();
         // Four times the EU for a quarter of the time (GregTech: half), and nothing counts as less than LV
-        for (long v = Math.max(eut, ItemVoltageCore.volts(1)) * 4; v <= limit && power * 4 <= may && time >= 2; v *= 4) {
+        for (long v = Math.max(eut, ItemVoltageCore.volts(1)) * 4L; v > 0 && v <= limit && power * 4 <= may && time >= 2; v *= 4) {
             // A final 2-3 tick perfect step cannot spend four ticks of
             // power in one tick. Move exactly the remaining work instead.
             boolean precise = good-- > 0;
@@ -619,7 +620,9 @@ public class TileSoloMachine extends TileRecipeMachine
                 ampsIn = 0;
             }
             long accepted;
-            if (GridWork.managed(kind())) {
+            if (kind() == SoloKind.TRANSFORMER) {
+                accepted = TransformerFlow.accept(this, volts, amps, ampsIn);
+            } else if (GridWork.managed(kind())) {
                 accepted = GridWork.accept(this, volts, amps, ampsIn);
             } else {
                 int boost = PowerRules.boost(overclock, charge, drain(overclock));
@@ -643,7 +646,8 @@ public class TileSoloMachine extends TileRecipeMachine
             ampTick = now;
             ampsIn = 0;
         }
-        long n = Math.min(Math.min(amps, ampsWanted(volts) - ampsIn), (long) Math.ceil((euCap() - eu) / volts));
+        // A complete GT packet must fit. Do not round a partial gap up to an extra amp.
+        long n = PowerRules.accept(volts, amps, volts(), ampsIn, ampsWanted(volts), euCap() - eu);
         if (n <= 0) return 0;
         ampsIn += n;
         eu += n * volts;
@@ -856,6 +860,8 @@ public class TileSoloMachine extends TileRecipeMachine
         if (parlour != null) t.setTag("ParlourTicket", parlour.copy());
         if (ledger != null) t.setTag("ArcanePower", ledger.write());
         t.setDouble("EU", eu);
+        if (dryFlow != null || kind() == SoloKind.TRANSFORMER)
+            TransformerFlow.write(this, t, ampTick, ampsIn);
         if (eu > 0 && gridBand > 0) t.setLong("GridBand", gridBand);
         if (essentia.isEmpty()) return;
         NBTTagCompound e = new NBTTagCompound();
@@ -879,9 +885,15 @@ public class TileSoloMachine extends TileRecipeMachine
         parlour = t.hasKey("ParlourTicket", 10) ? t.getCompoundTag("ParlourTicket") : null;
         ledger = null;
         if (t.hasKey("ArcanePower")) ledger().read(t.getCompoundTag("ArcanePower"));
-        eu = Math.max(0, t.getDouble("EU"));
+        double stored = t.getDouble("EU");
+        eu = Double.isFinite(stored) ? Math.max(0, stored) : 0;
         gridState = null;
         gridBand = eu > 0 ? t.getLong("GridBand") : 0;
+        NBTTagCompound dry = TransformerFlow.read(this, t);
+        if (dry != null) {
+            ampTick = dry.hasKey("IntakeAt", 4) ? dry.getLong("IntakeAt") : Long.MIN_VALUE;
+            ampsIn = Math.max(0, Math.min(64L, dry.getLong("Accepted")));
+        }
         essentia.clear();
         NBTTagCompound e = t.getCompoundTag("Essentia");
         for (Object k : e.func_150296_c()) if (e.getInteger((String) k) > 0) essentia.put((String) k, e.getInteger((String) k));

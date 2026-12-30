@@ -261,17 +261,22 @@ public class SoloSelfTest {
         check(bad.isEmpty(), SoloKind.ALL.length + " machines: each placed as itself, LV with 2 recipes at once, drops itself, and has its name (" + bad + ")");
         clear();
         int made = 0, cores = 0;
+        boolean[] recipeByTier = new boolean[ItemVoltageCore.MAX + 1];
         String none = "";
         for (Object o : CraftingManager.getInstance()
             .getRecipeList()) {
             ItemStack out = ((IRecipe) o).getRecipeOutput();
             if (out == null) continue;
             if (net.minecraft.block.Block.getBlockFromItem(out.getItem()) instanceof BlockSoloMachine) made++;
-            if (out.getItem() == ModBlocks.voltageCore) cores++;
+            if (out.getItem() == ModBlocks.voltageCore) {
+                if (!ItemVoltageCore.is(out) || recipeByTier[out.getItemDamage()]) none += "bad core " + out.getItemDamage() + " ";
+                else recipeByTier[out.getItemDamage()] = true;
+                cores++;
+            }
             else if (!(net.minecraft.block.Block.getBlockFromItem(out.getItem()) instanceof BlockSoloMachine)) continue;
             for (Object in : ((net.minecraftforge.oredict.ShapedOreRecipe) o).getInput()) if (in instanceof List && ((List<?>) in).isEmpty()) none += out.getDisplayName() + "; ";
         }
-        check(SoloCrafting.MISSING.isEmpty() && made == SoloKind.ALL.length && cores == 11 && none.isEmpty(), "every machine and voltage core can be crafted (" + made + ", " + cores + "; missing " + SoloCrafting.MISSING + "; with a part nothing is " + none + ")");
+        check(SoloCrafting.MISSING.isEmpty() && made == SoloKind.ALL.length && cores == ItemVoltageCore.MAX - ItemVoltageCore.MIN + 1 && none.isEmpty(), "every machine and voltage core can be crafted (" + made + ", " + cores + "; missing " + SoloCrafting.MISSING + "; with a part nothing is " + none + ")");
     }
 
     // ---- recipes ------------------------------------------------------------------------------------------------------------
@@ -292,7 +297,7 @@ public class SoloSelfTest {
     static List<GTRecipe> some(RecipeMap<?> map, int n) {
         List<GTRecipe> l = new ArrayList<>();
         for (GTRecipe r : map.getAllRecipes()) {
-            boolean ok = r.mEnabled && !r.mFakeRecipe && r.mEUt > 0 && r.mDuration <= 100_000 && r.mEUt <= ItemVoltageCore.volts(12) && r.mFluidInputs.length <= 2 && r.mFluidOutputs.length <= 2
+            boolean ok = r.mEnabled && !r.mFakeRecipe && r.mEUt > 0 && r.mDuration <= 100_000 && r.mEUt <= ItemVoltageCore.volts(ItemVoltageCore.MAX) && r.mFluidInputs.length <= 2 && r.mFluidOutputs.length <= 2
                 && r.mSpecialItems == null && r.mInputs.length <= 9 && r.mOutputs.length <= 9 && r.mInputs.length + r.mFluidInputs.length > 0
                 && r.mOutputs.length + r.mFluidOutputs.length > 0 && r.mSpecialValue > -100
                 && r.getMetadataOrDefault(gregtech.api.util.GTRecipeConstants.COMPRESSION_TIER, 0) == 0;
@@ -315,9 +320,7 @@ public class SoloSelfTest {
     }
 
     static int tierFor(GTRecipe r) {
-        int t = 1;
-        while (ItemVoltageCore.volts(t) < r.mEUt) t++;
-        return t;
+        return ItemVoltageCore.requiredTier(r.mEUt);
     }
 
     /** What is needed for p of a recipe; things it doesn't use up once, a programmed circuit as its number. */
@@ -511,7 +514,7 @@ public class SoloSelfTest {
         String s = "";
         double before = 0;
         boolean ok = bend != null;
-        for (int t = 1; t <= 12; t++) {
+        for (int t = 1; t <= ItemVoltageCore.MAX; t++) {
             fresh(b);
             tier(b, t);
             double[] m = measure(b, bend, 4000, false, true);

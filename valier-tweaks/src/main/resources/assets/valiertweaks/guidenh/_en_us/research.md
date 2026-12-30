@@ -18,7 +18,7 @@ A jam or a lack of power pauses work. Restore computation promptly if the counte
 
 ## [Arcane Assembly Line](arcane_assembly_line.md)
 
-Use an IV or better core. Choose a registered assembly recipe. Put its recorded stick in its own place after the parts, and up to sixteen parts in NEI's order from the top left. Without a stick it uses your team's wireless data bank, for as long as that holds the recipe. Supply the listed fluids, up to six. Recipes above UMV are out of its reach.
+Use an IV or better core. Choose a registered assembly recipe. Put its recorded stick in its own place after the parts, and up to sixteen parts in NEI's order from the top left. Without a stick it uses your team's wireless data bank, for as long as that holds the recipe. Supply the listed fluids, up to six. A UXV core admits up to 536,870,912 V. Check research and the exact input order as well as voltage. Higher voltages still require native hardware.
 
 Start with one batch and a clear output. The physical stick is reusable. Display-only sticks cannot authorize a job. Re-record old data that has no timestamp. Keep the parts, access and data in place until the product arrives. The line checks the order and payment again before collecting anything. Unused slots and tanks should be empty. With a stick and the barrels of the parts named in **Items from**, it fills itself in the right order.
 
