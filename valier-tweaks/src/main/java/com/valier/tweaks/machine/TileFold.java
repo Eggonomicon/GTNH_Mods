@@ -30,6 +30,8 @@ public final class TileFold extends TileSoloMachine {
     /** A third of what GregTech's takes. */
     static final double SHARE = .32;
     static final int SECOND = 20;
+    /** Ticks' worth of magic a mirror's second takes: it does no hard work. */
+    static final int STRAIN = 4;
     private static final int[] NONE = {};
     private static final FluidTankInfo[] NO_TANKS = {};
     private static final Map<String, WeakReference<TileFold>> ANCHORS = new HashMap<>();
@@ -39,6 +41,8 @@ public final class TileFold extends TileSoloMachine {
     private int wait;
     /** A mirror: its anchor can pay; somebody used it since the last bill. An anchor: a mirror paid since the last look. */
     private boolean open, asked;
+    /** The block behind an anchor stands on land its owner may use. */
+    private boolean mine;
     private double bill;
     /** Goods pass through one mirror at a time: a ring of folds ends here. */
     private static boolean busy;
@@ -53,15 +57,26 @@ public final class TileFold extends TileSoloMachine {
 
     private String key() {
         String name = tags[TAG_IN] == null ? "" : tags[TAG_IN].trim().toLowerCase(java.util.Locale.ROOT);
-        return name.isEmpty() || owner == null ? null : TeamScope.of(owner) + "|" + name;
+        String team = name.isEmpty() || owner == null ? null : TeamScope.debitScope(owner);
+        return team == null ? null : team + "|" + name;
     }
 
     private boolean here() {
         return !isInvalid() && !unloaded && worldObj != null && worldObj.blockExists(xCoord, yCoord, zCoord) && worldObj.getTileEntity(xCoord, yCoord, zCoord) == this;
     }
 
+    /** Another name counts at once, not a second later. */
+    @Override
+    void setTag(int i, String s) {
+        super.setTag(i, s);
+        open = false;
+        wait = 0;
+        ANCHORS.values().removeIf(r -> r.get() == null || r.get() == this);
+    }
+
     /** The block an anchor stands with its back to. */
     private TileEntity behind() {
+        if (!mine) return null;
         ForgeDirection f = ForgeDirection.getOrientation(facing ^ 1);
         int x = xCoord + f.offsetX, y = yCoord + f.offsetY, z = zCoord + f.offsetZ;
         if (!worldObj.blockExists(x, y, z)) return null;
@@ -74,6 +89,8 @@ public final class TileFold extends TileSoloMachine {
         if (--wait > 0) return;
         wait = SECOND;
         double eu20 = 0;
+        ForgeDirection back = ForgeDirection.getOrientation(facing ^ 1);
+        mine = mirror() || owner != null && TeamScope.mayMine(owner, worldObj, xCoord + back.offsetX, zCoord + back.offsetZ);
         if (!mirror()) {
             String k = key();
             WeakReference<TileFold> r = k == null ? null : ANCHORS.get(k);
@@ -82,7 +99,7 @@ public final class TileFold extends TileSoloMachine {
             else if (other != null && other != this && other.here() && k.equals(other.key())) note = "Another anchor has this name";
             else {
                 if (other != this) ANCHORS.put(k, new WeakReference<>(this));
-                note = behind() == null ? "Nothing to reach behind it" : bill > 0 ? "In use" : "Ready";
+                note = !mine ? "That land isn't yours" : behind() == null ? "Nothing to reach behind it" : bill > 0 ? "In use" : "Ready";
             }
             eu20 = bill;
             bill = 0;
@@ -118,13 +135,13 @@ public final class TileFold extends TileSoloMachine {
 
     /** A mirror's second: true when there is power for it. It is paid only when the mirror was used. */
     private boolean charge(boolean cross, boolean real) {
-        int lvl = PowerRules.boost(overclock, charge, drain(overclock) * SECOND);
+        int lvl = PowerRules.boost(overclock, charge, drain(overclock) * STRAIN);
         double cost = TesseractWork.theirs(cross) * SHARE * SECOND / (lvl + 1);
         if (eu < cost) return false;
         if (real) {
             eu -= cost;
             bill += cost;
-            if (lvl > 0) charge -= drain(lvl) * SECOND;
+            if (lvl > 0) charge -= drain(lvl) * STRAIN;
             level = lvl;
             onMagic = lvl > 0;
             saveSoon();

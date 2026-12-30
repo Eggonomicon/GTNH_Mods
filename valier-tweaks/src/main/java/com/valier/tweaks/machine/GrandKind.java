@@ -11,8 +11,8 @@ public enum GrandKind implements MachineKind {
     DISSECTOR("alchemical_dissection_apparatus", "Alchemical Dissection Apparatus", 0xC275FF, 0, false, 16, .3, .8, "Extract", "Unpack"),
     BREWERY("enchanted_brewery", "Enchanted Brewery", 0xFFB030, 2, true, 16, .4, .7, "Brew", "Ferment", "Heat"),
     SHAPER("magical_fluid_shaper", "Magical Fluid Shaper", 0x50D0FF, 2, true, 8, .3, .8, "Extrude", "Melt"),
-    POLARIZER("runic_polarizer", "Runic Polarizer", 0xB070FF, 0, false, 24, .4, .6, "Polarize", "Separate"),
-    ENGRAVER("runic_laser_engraver", "Runic Laser Engraver", 0xE060FF, 2, true, 8, .28, .75),
+    POLARIZER("runic_polarizer", "Runic Polarizer", 0xB070FF, 0, false, 24, .4, .6, "Polarize", "Separate", "Field Polarize", "Field Separate"),
+    ENGRAVER("runic_laser_engraver", "Runic Laser Engraver", 0xE060FF, 2, true, 8, .28, .75, "Standard", "Focus"),
     FRACTIONATOR("prismatic_fractionator", "Prismatic Fractionator", 0xC860FF, 2, true, 20, .33, .8, "Tower", "Distillery"),
     CRYO("runic_cryogenic_condenser", "Runic Cryogenic Condenser", 0x60D8FF, 2, true, 20, .4, .8),
     SOLIDIFIER("thaumic_solidification_chamber", "Thaumic Solidification Chamber", 0xFFA040, 2, true, 20, .3, .75),
@@ -151,6 +151,15 @@ public enum GrandKind implements MachineKind {
         return modes;
     }
 
+    /** Opt-in settings only. Stored mode numbers of all base machines stay fixed. */
+    boolean focus58(int mode) {
+        return this == ENGRAVER && mode == 1 || this == POLARIZER && (mode == 2 || mode == 3);
+    }
+
+    int stock58(int mode) {
+        return !focus58(mode) ? mode : this == ENGRAVER ? 0 : mode - 2;
+    }
+
     public boolean thermal() {
         return this == PYRO || this == OIL || this == INFERNAL || this == RETORT || this == ALLOY_CRUCIBLE;
     }
@@ -271,9 +280,9 @@ public enum GrandKind implements MachineKind {
             case SHAPER:
                 return "GregTech's extruder and fluid extractor recipes.";
             case POLARIZER:
-                return "GregTech's polarizer and magnetic separator recipes.";
+                return "Polarize or Separate. Field modes reserve inputs 6–9 for glass, housing, magnet and Exhibitor.";
             case ENGRAVER:
-                return "GregTech's laser engraver recipes.";
+                return "Engrave normally. Focus reserves inputs 6–9 for plate, glass, laser source and Engraver.";
             case FRACTIONATOR:
                 return "GregTech's distillation tower and distillery recipes.";
             case CRYO:

@@ -75,6 +75,7 @@ public class TileGrandMachine extends TileSoloMachine {
     int wants(net.minecraft.item.ItemStack s) {
         if (!MachineProfile.gregTech()) return 0;
         GrandKind k = kind();
+        if (k.focus58(mode)) return FocusWork.wants(this, s);
         if (k==GrandKind.CHEMICAL) return MachineProfile.gregTech() ? ChemicalWork.wants(this,s) : 0;
         if (k == GrandKind.NAQUADAH_REFINERY) return RefineryWork.wants(this,s);
         if (k==GrandKind.WINDMILL)
@@ -91,6 +92,9 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     boolean valid(int slot, net.minecraft.item.ItemStack s) {
+        if (slot >= 5 && slot < IN && kind().focus58(mode))
+            return MachineProfile.gregTech() && s != null && MachineProfile.canRun(this) && passes(s)
+                && FocusWork.slot(kind(), mode, slot, s);
         if (slot >= 0 && slot < IN && PowerRules.engine(kind())) return EngineWork.slot(kind(), slot, s);
         if (kind() == GrandKind.ASSEMBLY && slot >= 0 && slot < IN + OUT)
             return s != null && MachineProfile.canRun(this) && passes(s) && AssemblyWork.slot(this, slot, s);
@@ -138,6 +142,12 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     public int parallel() {
+        if (kind().focus58(mode)) return MachineProfile.gregTech() ? Math.max(1, FocusWork.parallel(this)) : 1;
+        return lanes();
+    }
+
+    /** What it does at once without a second setting's parts. */
+    int lanes() {
         if (kind()==GrandKind.THERMAL_WELL) return 1;
         if (kind()==GrandKind.BACKFILL) return 1;
         if (kind()==GrandKind.CHEMICAL) return MachineProfile.gregTech() ? ChemicalWork.parallel(this) : 1;
@@ -297,6 +307,14 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     void work() {
         if (posed()) return;
+        if (job != null && job.extra != null && job.extra.hasKey("Focus58")
+            && (!MachineProfile.gregTech() || !FocusWork.ready(this))) {
+            status = why == 0 ? STOPPED : why;
+            used = level = 0;
+            onMagic = false;
+            updateAlarm();
+            return;
+        }
         if (kind() == GrandKind.CONDENSER && MachineProfile.gregTech() && CondenserWork.tick(this)) {
             updateAlarm();
             return;
@@ -446,6 +464,7 @@ public class TileGrandMachine extends TileSoloMachine {
     void show(NBTTagCompound t) {
         super.show(t);
         if (status != RUNNING) t.setByte("O", (byte) 0);
+        else if (kind().focus58(mode)) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.CONDENSER && level > 0) t.setByte("O", (byte) (level | 8));
     }
 

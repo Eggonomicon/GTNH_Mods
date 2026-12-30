@@ -28,7 +28,7 @@ final class SoloRecipes {
     private SoloRecipes() {}
 
     static RecipeMap<?> map(MachineKind any, int mode) {
-        if (any instanceof GrandKind) return GrandRecipes.map((GrandKind) any, mode);
+        if (any instanceof GrandKind) return GrandRecipes.map((GrandKind) any, ((GrandKind) any).stock58(mode));
         SoloKind k = (SoloKind) any;
         switch (k) {
             case BENDER:
@@ -126,6 +126,7 @@ final class SoloRecipes {
         if (crafts(k, mode)) return craft(mode, s) != null;
         RecipeMap<?> m = map(k, mode);
         if (m == null) return false;
+        if (k == SoloKind.BREWER) return m.containsInput(s) || BrewerWork.reagent(s);
         return alone(k, mode) ? SteamRecipes.known(m, mode, s) : m.containsInput(s);
     }
 

@@ -70,6 +70,19 @@ Seen from above, bottom layer first, back row on top. **C** controller, **A** Ar
 2. Right-click it. The menu lists the missing blocks and outlines them in the world, and **Build it** places the ones you carry.
 3. Or use the <ItemImage id="structurelib:item.structurelib.constructableTrigger"/> <ItemLink id="structurelib:item.structurelib.constructableTrigger"/> on the controller. Sneak and right-click to build from your inventory.
 
+## The Field settings
+
+With GregTech's Magnetic Flux Exhibitor built in, it does more at once for at least a tenth less EU. It needs an EV core. Put the parts into the lower input places, and leave them there:
+
+| Place | Part |
+| --- | --- |
+| 6 | Twelve glass blocks of one kind |
+| 7 | One electromagnet housing |
+| 8 | One electromagnet: iron adds 8 jobs at once, steel 24, neodymium 48, samarium 96, tengam 256 |
+| 9 | The Magnetic Flux Exhibitor |
+
+**Field Polarize** and **Field Separate** do what Polarize and Separate do. Stock goes into places 1 to 5; pipes and tags fill only those. The parts are never used up.
+
 ## In and out
 
 - **Pipes, hoppers, AE2:** use any block of it.

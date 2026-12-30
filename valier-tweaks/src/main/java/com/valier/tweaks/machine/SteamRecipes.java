@@ -60,7 +60,8 @@ final class SteamRecipes {
         SoloWork w = m instanceof TileSoloMachine ? SoloWork.of(((TileSoloMachine) m).kind()) : null;
         if (w != null) return f != null && m.wet() && w.takes(f);
         RecipeMap<?> map = map(m);
-        return map != null && f != null && m.wet() && map.containsInput(f);
+        return map != null && f != null && m.wet() && (map.containsInput(f)
+            || m instanceof TileSoloMachine && ((TileSoloMachine) m).kind() == SoloKind.BREWER && BrewerWork.potion(f));
     }
 
     static boolean takes(SteamKind k, int mode, ItemStack s) {
@@ -116,6 +117,8 @@ final class SteamRecipes {
      */
     static TileRecipeMachine.Job start(TileRecipeMachine m) {
         m.why = 0;
+        if (m instanceof TileGrandMachine && ((TileGrandMachine) m).kind().focus58(m.mode))
+            return FocusWork.start((TileGrandMachine) m);
         SoloWork w = m instanceof TileSoloMachine ? SoloWork.of(((TileSoloMachine) m).kind()) : null;
         if (w != null) return w.start((TileSoloMachine) m);
         RecipeMap<?> map = map(m);
@@ -144,18 +147,25 @@ final class SteamRecipes {
     private static TileRecipeMachine.Job start(TileRecipeMachine m, RecipeMap<?> map, ItemStack[] in, FluidStack[] fl) {
         TileSoloMachine solo = m instanceof TileSoloMachine ? (TileSoloMachine) m : null;
         GTRecipe r = solo != null && SoloRecipes.crafts(solo.kind(), m.mode) ? SoloRecipes.craft(m.mode, in[0]) : find(map, in, fl, m.volts(), alone(m) ? null : m.last);
-        return r == null ? null : run(m, r, map.getAmperage(), in, fl);
+        if (r != null) return run(m, r, map.getAmperage(), in, fl);
+        return solo != null && solo.kind() == SoloKind.BREWER ? BrewerWork.start(solo) : null;
     }
 
     /** Starts a recipe that was found, as many at once as it can. */
     static TileRecipeMachine.Job run(TileRecipeMachine m, GTRecipe r, int amps, ItemStack[] in, FluidStack[] fl) {
+        return run(m, r, amps, in, fl, null);
+    }
+
+    static TileRecipeMachine.Job run(TileRecipeMachine m, GTRecipe r, int amps, ItemStack[] in, FluidStack[] fl,
+        FocusWork.Rating optics) {
         TileSoloMachine solo = m instanceof TileSoloMachine ? (TileSoloMachine) m : null;
         int clean = 10_000;
         if (solo != null) {
             if ((m.why = SoloRecipes.refuses(solo, r)) != 0) return null;
             clean = SoloRecipes.clean(solo, r);
         }
-        int p = (int) Math.min(m.parallel(), r.maxParallelCalculatedByInputs(m.parallel(), fl, in));
+        int lanes = optics == null ? m.parallel() : optics.lanes;
+        int p = (int) Math.min(lanes, r.maxParallelCalculatedByInputs(lanes, fl, in));
         if (p <= 0) return null;
         p = m.atOnce(r.mEUt, amps, p);
         while (p > 0 && !m.fits(r.mOutputs, r.mFluidOutputs, p)) p--;
@@ -172,7 +182,8 @@ final class SteamRecipes {
         j.fluidChance = new int[j.fluid.length];
         for (int i = 0; i < j.fluid.length; i++) j.fluidChance[i] = r.getFluidOutputChance(i);
         j.parallel = p;
-        m.plan(j, r.mEUt, amps, r.mDuration);
+        if (optics == null) m.plan(j, r.mEUt, amps, r.mDuration);
+        else solo.planAt(j, r.mEUt, amps, r.mDuration, optics.volts, optics.power, solo.time() * .95);
         if (solo != null && j.total < TileSoloMachine.BATCH) {
             int most = (int) Math.min(100_000, Math.ceil(TileSoloMachine.BATCH / j.total) * p), all = Math.max(p, (int) r.maxParallelCalculatedByInputs(most, fl, in));
             while (all > p && !m.fits(r.mOutputs, r.mFluidOutputs, all)) all = Math.max(p, all * 3 / 4);

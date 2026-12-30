@@ -248,6 +248,7 @@ public class TileSoloMachine extends TileRecipeMachine
     /** An infusion may have more parts than it has slots: it takes those straight from the barrels. */
     @Override
     boolean pulls() {
+        if (kind() instanceof GrandKind && ((GrandKind) kind()).focus58(mode)) return false;
         if (kind() == SoloKind.BEAM) return false;
         if (kind() == SoloKind.LOCKER) return false;
         if (kind()==GrandKind.FISHING) return false;
@@ -333,11 +334,16 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     void plan(Job j, int eut, int amps, int duration) {
+        planAt(j, eut, amps, duration, volts(), power(), time());
+    }
+
+    /** Limit process voltage independently of the electrical inlet. */
+    final void planAt(Job j, int eut, int amps, int duration, long limit, double rate, double speed) {
         eut = Math.max(1, eut);
-        double power = eut * power() * j.count(), may = amps() * (double) volts(), time = Math.max(1, duration * time());
+        double power = eut * rate * j.count(), may = amps() * (double) volts(), time = Math.max(1, duration * speed);
         int good = perfect();
         // Four times the EU for a quarter of the time (GregTech: half), and nothing counts as less than LV
-        for (long v = Math.max(eut, ItemVoltageCore.volts(1)) * 4; v <= volts() && power * 4 <= may && time >= 2; v *= 4) {
+        for (long v = Math.max(eut, ItemVoltageCore.volts(1)) * 4; v <= limit && power * 4 <= may && time >= 2; v *= 4) {
             // A final 2-3 tick perfect step cannot spend four ticks of
             // power in one tick. Move exactly the remaining work instead.
             boolean precise = good-- > 0;

@@ -50,7 +50,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds }) {
+        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions }) {
             l.nanos = l.steps = 0;
             try {
                 q.go();
@@ -573,6 +573,126 @@ final class LateSelfTest {
         for (int i = 0; i < 4000; i++) tick(0);
     }
 
+    // ---- 58, 59 -----------------------------------------------------------------------------------------------------------------
+
+    /** Ticks and EU for one of its recipe, over a long run. */
+    private double[] rate(gregtech.api.util.GTRecipe r, int level) {
+        eu = magic = ticks = 0;
+        nanos = steps = 0;
+        long made = 0;
+        for (int i = 0; i < 6000; i++) {
+            for (int k = 0; k < r.mInputs.length; k++) {
+                m.slots[k] = r.mInputs[k].copy();
+                m.slots[k].stackSize = r.mInputs[k].stackSize == 0 ? 1 : 64;
+            }
+            m.changed = true;
+            step(level);
+            for (int k = TileRecipeMachine.IN; k < TileRecipeMachine.IN + TileRecipeMachine.OUT; k++) if (m.slots[k] != null) {
+                if (TileMachine.same(m.slots[k], r.mOutputs[0])) made += m.slots[k].stackSize;
+                m.slots[k] = null;
+            }
+            if (i == 3000) reload();
+        }
+        double n = Math.max(1e-9, made / (double) r.mOutputs[0].stackSize);
+        return new double[] { 6000 / n, eu / n, magic / n };
+    }
+
+    private void focus() {
+        ItemStack glass = null;
+        for (org.apache.commons.lang3.tuple.Pair<Block, Integer> p : gregtech.api.util.GlassTier.getGlassList()) {
+            Integer n = gregtech.api.util.GlassTier.getGlassBlockTier(p.getLeft(), p.getRight());
+            if (n != null && n >= 5 && net.minecraft.item.Item.getItemFromBlock(p.getLeft()) != null) {
+                glass = new ItemStack(p.getLeft(), 12, p.getRight());
+                break;
+            }
+        }
+        for (GrandKind k : new GrandKind[] { GrandKind.ENGRAVER, GrandKind.POLARIZER }) {
+            boolean beam = k == GrandKind.ENGRAVER;
+            stand(k);
+            String s = "";
+            gregtech.api.util.GTRecipe r = null;
+            for (gregtech.api.util.GTRecipe q : GrandRecipes.map(k, 0).getAllRecipes()) {
+                if (q.mFakeRecipe || !q.mEnabled || q.mSpecialValue != 0 || q.mEUt > 512 || q.mOutputs.length != 1 || q.mOutputs[0] == null || q.mFluidInputs.length > 0 || q.mInputs.length != (beam ? 2 : 1)) continue;
+                boolean plain = true;
+                for (ItemStack i : q.mInputs) if (i == null || i.stackSize > 4) plain = false;
+                if (!plain || beam && q.mInputs[0].stackSize == 0 == (q.mInputs[1].stackSize == 0)) continue;
+                r = q;
+                break;
+            }
+            if (r == null) {
+                check(false, k.title() + ": no recipe to try");
+                continue;
+            }
+            int[] modes = beam ? new int[] { 0, 1 } : new int[] { 0, 2 };
+            double[][] got = new double[4][];
+            ItemStack[] parts = beam
+                ? new ItemStack[] { new ItemStack(GregTechAPI.sLaserRender), glass, tectech.thing.CustomItemList.eM_dynamoTunnel1_IV.get(1), gregtech.api.enums.ItemList.Machine_Multi_IndustrialLaserEngraver.get(1) }
+                : new ItemStack[] { glass, gregtech.api.enums.ItemList.Hatch_Electromagnet.get(1), gregtech.api.enums.ItemList.Electromagnet_Samarium.get(1), gregtech.api.enums.ItemList.Machine_Multi_IndustrialElectromagneticSeparator.get(1) };
+            for (int n = 0; n < 4; n++) {
+                fresh(4);
+                TileGrandMachine g = (TileGrandMachine) m;
+                g.setMode(modes[n >> 1]);
+                if (n > 1) for (int i = 0; i < 4; i++) {
+                    if (!g.valid(5 + i, parts[i])) s += "part " + (6 + i) + " doesn't go in; ";
+                    m.slots[5 + i] = parts[i].copy();
+                    if (g.valid(5 + i, r.mInputs[0])) s += "stock goes into " + (6 + i) + "; ";
+                }
+                m.changed = true;
+                got[n] = rate(r, n % 2 * 3);
+                if (n > 1) {
+                    for (int i = 0; i < 4; i++) if (!ItemStack.areItemStacksEqual(m.slots[5 + i], parts[i])) s += "part " + (6 + i) + " is gone; ";
+                    m.slots[0] = null;
+                    if (g.wants(r.mInputs[0]) != 1 || g.wants(parts[3]) != 0) s += "tags; ";
+                }
+                SelfTest.log(String.format("RIVAL %s %s x%d: %.3f ticks, %.0f EU and %.4f magic an item, %.2f us a tick", k.title(), k.modes()[modes[n >> 1]], n % 2 * 3 + 1, got[n][0], got[n][1], got[n][2], nanos / 1000.0 / steps));
+            }
+            // GregTech's with the same parts take 80% (a Samarium magnet 60%) of the recipe's EU before overclocks
+            if (got[2][1] > got[0][1] * .92 || got[2][0] > got[0][0] * 1.01 || got[2][1] > r.mEUt * (double) r.mDuration * .8 || got[3][0] > got[2][0] / 2.5 || got[3][1] > got[2][1] * 1.01) s += "rates; ";
+            fresh(4);
+            ((TileGrandMachine) m).setMode(modes[1]);
+            m.slots[0] = r.mInputs[0].copy();
+            for (int i = 0; i < 60; i++) step(0);
+            if (m.job != null) s += "ran without its parts; ";
+            check(s.isEmpty(), k.title() + "'s second setting: its parts stay, tags fill only the stock, less EU an item, over a restart (" + s + ")");
+        }
+    }
+
+    private void potions() {
+        TileSoloMachine b = solo(SoloKind.BREWER);
+        String s = "", none = "";
+        Object[][] all = { { "potion.regen", new ItemStack(Items.glowstone_dust), "potion.regen.strong" }, { "potion.regen", new ItemStack(Items.gunpowder), "potion.regen.splash" },
+            { "potion.regen", new ItemStack(Items.fermented_spider_eye), "potion.poison" }, { "potion.speed", new ItemStack(Items.redstone), "potion.speed.long" }, { "potion.awkward", new ItemStack(Items.ghast_tear), "potion.regen" } };
+        for (Object[] o : all) {
+            net.minecraftforge.fluids.Fluid from = net.minecraftforge.fluids.FluidRegistry.getFluid((String) o[0]);
+            if (from == null) {
+                none += o[0] + " ";
+                continue;
+            }
+            for (int doses : new int[] { 1, 8 }) {
+                SoloSelfTest.fresh(b);
+                b.slots[0] = ((ItemStack) o[1]).copy();
+                b.slots[0].stackSize = doses;
+                if (!b.pours(from)) s += o[0] + " doesn't go in; ";
+                b.fluidIn[0] = new net.minecraftforge.fluids.FluidStack(from, 750 * doses);
+                b.changed = true;
+                int n = 0;
+                for (; n < 5000 && (b.fluidIn[0] != null || b.job != null || n < 3); n++) {
+                    b.eu = b.euCap();
+                    b.updateEntity();
+                    if (n == 20) {
+                        NBTTagCompound tag = new NBTTagCompound();
+                        b.writeToNBT(tag);
+                        b.readFromNBT(tag);
+                    }
+                }
+                net.minecraftforge.fluids.FluidStack f = b.fluidOut[0];
+                if (f == null || !f.getFluid().getName().equals(o[2]) || f.amount != 750 * doses || b.slots[0] != null) s += o[0] + " x" + doses + " gave " + (f == null ? "nothing" : f.getFluid().getName() + " " + f.amount) + "; ";
+            }
+        }
+        SelfTest.log("Arcane Brewer potions: not registered here: " + (none.isEmpty() ? "none" : none));
+        check(s.isEmpty() && none.isEmpty(), "Arcane Brewer: a dose with one modifier becomes the right potion, one or eight at once, over a restart (" + s + none + ")");
+    }
+
     // ---- 56 ---------------------------------------------------------------------------------------------------------------------
 
     private void folds() {
@@ -613,6 +733,7 @@ final class LateSelfTest {
             double from = a.eu, magics = a.charge;
             for (int i = 0; i < 200; i++) {
                 c.getStackInSlot(0);
+                a.charge += level > 0 && i % 20 == 0 ? 1000 - a.charge : 0;
                 a.updateEntity();
                 c.updateEntity();
             }
@@ -633,6 +754,9 @@ final class LateSelfTest {
             c.updateEntity();
         }
         if (c.getSizeInventory() != 3) s += "shut after a restart; ";
+        c.setTag(TileRecipeMachine.TAG_IN, "other");
+        if (c.getSizeInventory() != 0) s += "open under another name; ";
+        c.setTag(TileRecipeMachine.TAG_IN, "test fold");
         // another team's mirror, a block that is gone, and tanks
         c.owner = new java.util.UUID(7, 7);
         for (int i = 0; i < 25; i++) c.updateEntity();

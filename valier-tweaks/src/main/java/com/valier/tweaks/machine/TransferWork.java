@@ -212,6 +212,8 @@ final class TransferWork extends SoloWork {
             int level = PowerRules.boost(m.overclock, m.charge, m.drain(m.overclock));
             double each = cost(v, m.volts(), l.pct, level);
             long n = (long) Math.min(Math.min(room / v, m.eu / each), PACKETS * (level + 1L));
+            double plain = cost(v, m.volts(), l.pct, 0); // up to two packets go at this price
+            if (m.eu < plain * (PACKETS / 2)) n = Math.min(n, (long) (m.eu / plain));
             if (n < 1) {
                 m.status = TileRecipeMachine.NO_POWER;
                 l.note = "Needs " + (long) Math.ceil(each) + " EU a packet";
@@ -226,7 +228,7 @@ final class TransferWork extends SoloWork {
                 return;
             }
             boolean magic = level > 0 && got > v * PACKETS / 2.0; // a trickle isn't worth magic: it goes at the plain price
-            m.used = got / v * (magic ? each : cost(v, m.volts(), l.pct, 0));
+            m.used = got / v * (magic ? each : plain);
             m.eu = Math.max(0, m.eu - m.used);
             if (magic) {
                 m.charge -= m.drain(level);

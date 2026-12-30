@@ -72,6 +72,19 @@ Seen from above, bottom layer first, back row on top. **C** controller, **A** Ar
 2. Right-click it. The menu lists the missing blocks and outlines them in the world, and **Build it** places the ones you carry.
 3. Or use the <ItemImage id="structurelib:item.structurelib.constructableTrigger"/> <ItemLink id="structurelib:item.structurelib.constructableTrigger"/> on the controller. Sneak and right-click to build from your inventory.
 
+## Focus, its second setting
+
+With GregTech's best engraver built in, it does more at once for a tenth less EU. It needs an EV core. Put the parts into the lower input places, and leave them there:
+
+| Place | Part |
+| --- | --- |
+| 6 | One laser plate |
+| 7 | Three glass blocks, at least as good as the laser source |
+| 8 | One laser source hatch, IV or better. A 256 A one adds 12 jobs at once, a stronger one more |
+| 9 | The Hyper-Intensity Laser Engraver |
+
+Then choose **Focus** in its menu. Stock and lens go into places 1 to 5; pipes and tags fill only those. The machine never uses the parts up. If you take one out during a job, the job waits until it is back.
+
 ## In and out
 
 - **Pipes, hoppers, AE2:** use any block of it.

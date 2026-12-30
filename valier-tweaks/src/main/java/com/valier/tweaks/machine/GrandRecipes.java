@@ -10,6 +10,7 @@ final class GrandRecipes {
     private GrandRecipes() {}
 
     static RecipeMap<?> map(GrandKind k, int mode) {
+        if (k.focus58(mode)) return null;
         switch (k) {
             case PYRO:
                 return RecipeMaps.pyrolyseRecipes;

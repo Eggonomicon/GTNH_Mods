@@ -133,6 +133,8 @@ public class SoloMenu extends RecipeMenu {
         t.setBoolean("OnMagic", m.onMagic);
         SoloWork w = SoloWork.of(kind);
         String note = w == null || m.length <= 0 ? null : w.note(m);
+        if (m instanceof TileGrandMachine && MachineProfile.gregTech()
+            && (kind == GrandKind.ENGRAVER || kind == GrandKind.POLARIZER)) note = FocusWork.note((TileGrandMachine) m);
         if (note != null) t.setString("Note", note);
         if (m.essentia.isEmpty()) return;
         NBTTagCompound e = new NBTTagCompound();
@@ -142,6 +144,12 @@ public class SoloMenu extends RecipeMenu {
 
     @Override
     boolean mayGo(int slot, ItemStack st) {
+        if (kind instanceof GrandKind && slot >= 5 && slot < TileRecipeMachine.IN
+            && ((GrandKind) kind).focus58(m == null ? s.getInteger("Mode") : m.mode)) {
+            if (!MachineProfile.gregTech()) return false;
+            return m instanceof TileGrandMachine ? m.valid(slot, st)
+                : FocusWork.slot((GrandKind) kind, s.getInteger("Mode"), slot, st);
+        }
         if ((kind == SoloKind.BEAM || TesseractWork.handles(kind)) && (slot < TileRecipeMachine.IN + TileRecipeMachine.OUT || slot >= TileSoloMachine.CORE)) return false;
         if (kind==GrandKind.CHEMICAL && slot>=0 && slot<TileRecipeMachine.IN) {
             if (!MachineProfile.gregTech() || st==null) return false;

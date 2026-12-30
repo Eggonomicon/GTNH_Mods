@@ -82,18 +82,22 @@ final class ThermalWellWork extends GrandWork {
             m.why = TileRecipeMachine.IDLE;
             return null;
         }
-        World w = m.getWorldObj();
-        int[] mid = Shape.offset(m.facing, 0, 0, 1);
-        int x = m.xCoord + mid[0], z = m.zCoord + mid[2], y = 0;
-        while (y < 6 && w.getBlock(x, y, z) != Blocks.bedrock) y++;
-        if (y == 6) {
-            m.why = TileSoloMachine.DRY; // no bedrock, no heat
-            return null;
-        }
         Fluid out = FluidRegistry.getFluid(steam ? "ic2superheatedsteam" : "ic2hotcoolant");
         while (n > 0 && !m.fits(new ItemStack[0], new FluidStack[] { new FluidStack(out, make * n) }, 1)) n /= 2;
         if (n == 0) {
             m.why = TileRecipeMachine.FULL;
+            return null;
+        }
+        World w = m.getWorldObj();
+        int[] mid = Shape.offset(m.facing, 0, 0, 1);
+        int x = m.xCoord + mid[0], z = m.zCoord + mid[2], y = 0;
+        if (w == null || !w.blockExists(x, 0, z)) {
+            m.why = TileSoloMachine.DRY;
+            return null;
+        }
+        while (y < 6 && w.getBlock(x, y, z) != Blocks.bedrock) y++;
+        if (y == 6) {
+            m.why = TileSoloMachine.DRY; // no bedrock, no heat
             return null;
         }
         int left = n * need;
