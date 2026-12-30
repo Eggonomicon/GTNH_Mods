@@ -44,7 +44,7 @@ public class TileSoloMachine extends TileRecipeMachine
     public static final int CORE = IN + OUT + MAGIC, SLOTS = CORE + 1, TAG_MAGIC = 4, TAGS = 5;
     public static final int NO_CLEANROOM = 6, NO_LOW_GRAVITY = 7, TOO_HIGH = 8, TOO_MANY = 9, PICK = 10, NO_ESSENTIA = 11, NO_RESEARCH = 12, BETTER_CORE = 13, NO_MAGIC = 14;
     /** 2.22.0, the large machines': the last is a part of its batch missing. */
-    public static final int NO_WATER = 15, SEEKING = 16, DRY = 17, NO_MUD = 18, LACKS = 19;
+    public static final int NO_WATER = 15, SEEKING = 16, DRY = 17, NO_MUD = 18, LACKS = 19, COILS = 20, COLD = 21;
 
     /** Something keeps it from working. */
     public static boolean trouble(int status) {

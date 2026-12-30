@@ -56,6 +56,7 @@ For EU and magic. [How they all work](grand.md).
 
 ## One block
 
+- [Heat, coke and liquid alloys](high_heat.md)
 - [Fire and first steel](kilns.md)
 - [Compact fluid and ore processing](early_processing.md)
 - [Arcane single block machines](single_blocks.md)

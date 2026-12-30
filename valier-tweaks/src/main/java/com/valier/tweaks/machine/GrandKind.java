@@ -33,7 +33,10 @@ public enum GrandKind implements MachineKind {
     PURIFIER("magical_purification_array", "Magical Purification Array", 0x60C0FF, 0, true, 0, .5, .8, "Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6", "Grade 7", "Grade 8"),
     BEAM("celestial_beam_line", "Celestial Beam Line", 0xE0A0FF, 2, false, 4, .5, .8),
     COKERY("ember_cokery", "Ember Cokery", 0xF79840, 1, true, 1, .9, 0),
-    BLOOM("firebrick_bloomery", "Firebrick Bloomery", 0xFF5B3D, 2, false, 1, .9, 0);
+    BLOOM("firebrick_bloomery", "Firebrick Bloomery", 0xFF5B3D, 2, false, 1, .9, 0),
+    INFERNAL("infernal_furnace", "Infernal Furnace", 0xFF8951, 0, true, 1, .9, .95),
+    RETORT("arcane_coke_retort", "Arcane Coke Retort", 0xE39A49, 0, true, 4, .9, .95),
+    ALLOY_CRUCIBLE("crucible_of_alloys", "Crucible of Alloys", 0xA683FF, 0, true, 1, .9, .95);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -102,6 +105,10 @@ public enum GrandKind implements MachineKind {
         return modes;
     }
 
+    public boolean thermal() {
+        return this == INFERNAL || this == RETORT || this == ALLOY_CRUCIBLE;
+    }
+
     public boolean kiln() {
         return this == COKERY || this == BLOOM;
     }
@@ -109,6 +116,12 @@ public enum GrandKind implements MachineKind {
     /** What it does, for its tooltip and the guide. */
     public String tip() {
         switch (this) {
+            case INFERNAL:
+                return "Electric blast recipes. Keep 16 identical heating coils in one input slot.";
+            case RETORT:
+                return "Industrial coke recipes. Keep 8 identical heating coils in one input slot.";
+            case ALLOY_CRUCIBLE:
+                return "Molten alloy recipes. Containment coils are built into the controller.";
             case COKERY:
                 return "Bakes coal and wood. Keep a creosote outlet free.";
             case BLOOM:

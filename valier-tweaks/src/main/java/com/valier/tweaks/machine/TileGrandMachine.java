@@ -178,6 +178,16 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     void work() {
+        if (kind().thermal() && job != null && MachineProfile.gregTech()) {
+            int lock = GrandThermal.hold(this);
+            if (lock != 0) {
+                if (clock % 5 == 0) giveOut();
+                status = lock;
+                used = level = 0;
+                updateAlarm();
+                return;
+            }
+        }
         if (kind().kiln()) {
             // No free electric fallback on a fuel-fired machine. Preserve the requested setting across ticks.
             if (clock % 20 == 0 && !kind().shape.clearFlue(worldObj, xCoord, yCoord, zCoord, facing)) {
@@ -196,6 +206,10 @@ public class TileGrandMachine extends TileSoloMachine {
                 overclock = requested;
             }
         } else super.work();
+        updateAlarm();
+    }
+
+    private void updateAlarm() {
         if (alarms.isEmpty() || clock % 10 != 0 || stuck() == alarm) return;
         alarm = !alarm;
         for (int[] p : alarms) worldObj.notifyBlocksOfNeighborChange(p[0], p[1], p[2], ModBlocks.grandHatch);

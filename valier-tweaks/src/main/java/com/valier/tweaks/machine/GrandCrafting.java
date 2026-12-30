@@ -27,6 +27,10 @@ final class GrandCrafting {
     /** {age, X, T} of a controller. */
     private static Object[] of(GrandKind k) {
         switch (k) {
+            case INFERNAL:
+                return new Object[] { 2, ItemList.Machine_Multi_BlastFurnace, ItemList.Electric_Pump_MV };
+            case RETORT:
+                return new Object[] { 3, ItemList.IndustrialCokeOven, ItemList.Electric_Piston_HV };
             case SIFTER:
                 return new Object[] { 3, ItemList.Machine_HV_Sifter, ItemList.Electric_Piston_HV };
             case DISSECTOR:
@@ -116,6 +120,17 @@ final class GrandCrafting {
                 SoloCrafting.craft(BlockGrandMachine.item(k, 1), "BRB", "CXC", "BGB", 'B', "plateBronze",
                     'R', "dustRedstone", 'G', "dustGlowstone", 'C', coke ? ItemList.CokeOvenCasing : ItemList.Casing_Firebricks,
                     'X', coke ? ItemList.CokeOvenController : ItemList.Machine_Bricked_BlastFurnace);
+                continue;
+            }
+            if (k == GrandKind.ALLOY_CRUCIBLE) {
+                gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList machine =
+                    gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Industrial_AlloyBlastSmelter;
+                gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList coil =
+                    gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Casing_Coil_BlastSmelter;
+                if (machine.hasBeenSet() && coil.hasBeenSet()) {
+                    ValierRecipes.assembler(BlockGrandMachine.item(k, 1), 60, 1920, machine.get(1), coil.get(16),
+                        ItemList.Hull_EV.get(1), ItemList.Electric_Pump_EV.get(2), core, ValierRecipes.ore(brass, 4));
+                }
                 continue;
             }
             Object[] o = of(k);

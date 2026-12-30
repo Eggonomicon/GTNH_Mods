@@ -7,6 +7,9 @@ final class GrandKilns {
     static String layout(String id) {
         if ("ember_cokery".equals(id)) return "WCW/WWW/WVW|WWW/W.W/WVW|WWW/WWW/WWW";
         if ("firebrick_bloomery".equals(id)) return "RCR/RRR/RVR|RRR/R.R/RVR|RRR/R.R/RRR|RRR/R.R/RRR";
+        if ("infernal_furnace".equals(id)) return "BBCBB/BBBBB/BBBBB/BBBBB/BHHBB|FGBGF/GKKKG/BKKKB/GKKKG/FGBGF|FGBGF/GKKKG/BKKKB/GKKKG/FGBGF|BBFBB/BFGFB/FGKGF/BFGFB/BBFBB|...../.BBB./.BKB./.BBB./.....";
+        if ("arcane_coke_retort".equals(id)) return "BBCBB/BBBBB/BBBBB/BHHBB|FGBGF/GKKKG/GKKKG/FBGBF|FGBGF/GKKKG/GKKKG/FBGBF|BBBBB/BFKFB/BFKFB/BBBBB";
+        if ("crucible_of_alloys".equals(id)) return "BBCBB/BBBBB/BBBBB/BBBBB/BHHBB|FGBGF/GKKKG/BKBKB/GKKKG/FGBGF|FGBGF/GKKKG/BKBKB/GKKKG/FGBGF|BBFBB/BFGFB/FGKGF/BFGFB/BBFBB";
         return GrandLayouts.of(id);
     }
 

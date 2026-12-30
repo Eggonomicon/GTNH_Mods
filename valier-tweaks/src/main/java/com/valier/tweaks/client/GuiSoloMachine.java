@@ -21,7 +21,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     static final String[] STATUS = { "Not finished", "Working", "Nothing to do", "Needs EU or magic", "Output full", "Off (redstone)", "Needs a cleanroom",
         "Needs low gravity", "Voltage too high", "Needs the cell setting", "Choose what to make", "Needs essentia",
-        "Not researched yet", "Needs a better core", "Needs magic: radiation", "Out of water", "Looking for ore", "Nothing left below", "Needs drilling fluid", "Needs more for a batch" };
+        "Not researched yet", "Needs a better core", "Needs magic: radiation", "Out of water", "Looking for ore", "Nothing left below", "Needs drilling fluid", "Needs more for a batch", "Check the coil stack", "Needs more heat" };
     static final String[] TAG = { "Items from", "Items to", "Fluid from", "Fluid to", "Magic from" };
     static final String[][] TAG_TIP = { { "Item barrels holding what it works on." },
         { "Item barrels: each output goes to the barrel", "holding it, or to an empty unlocked one." }, { "Fluid barrels its recipes use." },

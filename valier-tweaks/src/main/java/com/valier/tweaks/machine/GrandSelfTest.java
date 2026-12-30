@@ -73,6 +73,7 @@ public class GrandSelfTest {
             .unregister(this);
         step("crafting", this::crafting);
         step("expansion", this::expansion);
+        step("thermal gates", this::thermalGates);
         step("kilns", this::kilns);
         step("shapes", this::shapes);
         step("hatches", this::hatches);
@@ -175,6 +176,15 @@ public class GrandSelfTest {
                 .contains("tile.")) names += out.getDisplayName() + "; ";
             for (Object in : ((net.minecraftforge.oredict.ShapedOreRecipe) o).getInput()) if (in instanceof List && ((List<?>) in).isEmpty()) none += out.getDisplayName() + "; ";
         }
+        ItemStack crucible = BlockGrandMachine.item(GrandKind.ALLOY_CRUCIBLE, 1);
+        for (GTRecipe r : RecipeMaps.assemblerRecipes.getAllRecipes()) {
+            if (!r.mEnabled || r.mFakeRecipe || r.mOutputs.length == 0 || !crucible.isItemEqual(r.mOutputs[0])) continue;
+            boolean bank = false;
+            for (ItemStack s : r.mInputs) if (s != null && s.stackSize == 16
+                && s.isItemEqual(gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Casing_Coil_BlastSmelter.get(1))) bank = true;
+            if (bank && made.add(crucible.getUnlocalizedName())) machines++;
+            if (crucible.getDisplayName().contains("tile.")) names += crucible.getDisplayName() + "; ";
+        }
         check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
             "every controller, block and hatch can be crafted (" + machines + ", " + parts + ", " + hatches + "; missing " + SoloCrafting.MISSING + "; no name " + names + "; with a part nothing is " + none + ")");
     }
@@ -207,6 +217,42 @@ public class GrandSelfTest {
                 ok &= b.length == l;
             }
             check(ok, k.title + " facing " + f + " keeps the old core and steps through both additions");
+            clear();
+        }
+    }
+
+    private void thermalGates() {
+        for (GrandKind k : new GrandKind[] { GrandKind.INFERNAL, GrandKind.RETORT }) {
+            TileGrandMachine b = machine(k, 2);
+            int need = k == GrandKind.RETORT ? 8 : 16;
+            SoloSelfTest.tier(b, 3);
+            b.eu = b.euCap();
+            b.charge = 100;
+            b.overclock = 3;
+            TileRecipeMachine.Job j = new TileRecipeMachine.Job();
+            b.job = j;
+            j.total = 4000;
+            j.power = 32;
+            j.eut = 32;
+            j.extra = new NBTTagCompound();
+            j.extra.setInteger("PlanTier", 3);
+            j.extra.setInteger("Kelvin", k == GrandKind.INFERNAL ? 2701 : 0);
+            if (k == GrandKind.RETORT) j.extra.setInteger("RetortHeat", 2701);
+            b.slots[0] = ItemList.Casing_Coil_Cupronickel.get(need);
+            double eu = b.eu;
+            b.work();
+            boolean ok = b.status == TileSoloMachine.COLD && b.charge == 100 && j.done == 0 && b.eu == eu;
+            b.slots[0] = ItemList.Casing_Coil_Kanthal.get(need - 1);
+            b.work();
+            ok &= b.status == TileSoloMachine.COILS && b.charge == 100 && j.done == 0;
+            b.slots[0].stackSize++;
+            b.work();
+            ok &= b.job == j && j.done == 4 && b.charge == 76 && b.slots[0].stackSize == need;
+            b.slots[0] = null;
+            b.work();
+            ok &= b.status == TileSoloMachine.COILS && j.done == 4 && b.charge == 76;
+            b.job = null;
+            check(ok, k.title + " rejects cold or incomplete coils and stalls without paying when the bank is removed");
             clear();
         }
     }
@@ -396,8 +442,12 @@ public class GrandSelfTest {
             fresh(b);
             b.mode = mode;
             int t = own ? 9 : SoloSelfTest.tierFor(r);
+            if (b.kind().thermal()) t = Math.max(4, t);
             SoloSelfTest.tier(b, t);
             SoloSelfTest.load(b, r, 2);
+            if (b.kind() == GrandKind.INFERNAL || b.kind() == GrandKind.RETORT) {
+                b.slots[TileRecipeMachine.IN - 1] = ItemList.Casing_Coil_Eternal.get(b.kind() == GrandKind.INFERNAL ? 16 : 8);
+            }
             String what = (r.mOutputs.length > 0 ? r.mOutputs[0].getDisplayName() : r.mFluidOutputs[0].getLocalizedName()) + " at " + r.mEUt + " EU/t";
             b.updateEntity();
             if (!own && b.last != r) {
