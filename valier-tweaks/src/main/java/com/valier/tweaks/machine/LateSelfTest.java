@@ -892,6 +892,8 @@ final class LateSelfTest {
         int dark = t.world.skylightSubtracted;
         t.world.setWorldTime(6000);
         t.world.skylightSubtracted = 0;
+        t.world.prevRainingStrength = t.world.rainingStrength = 0; // rain halves the mirrors, as it does GregTech's
+        t.world.getWorldInfo().setRaining(false);
         java.util.List<int[]> field = new java.util.ArrayList<>();
         for (int i = 0; i < 88; i++) field.add(SolarTowerWork.mirror(g, i));
         for (int[] p : field) {
