@@ -39,6 +39,7 @@ public final class ChunkStreamSelfTest {
     final double[][] cross = new double[4][STEPS];
     final double[] worstTick = new double[4];
     final int[] missing = new int[4], unsent = new int[4], late = new int[4];
+    final boolean[] away = new boolean[4], finished = new boolean[4];
     boolean was;
 
     static int z(int lane) {
@@ -52,6 +53,13 @@ public final class ChunkStreamSelfTest {
             if (((net.minecraft.world.chunk.storage.AnvilChunkLoader) cps.currentChunkLoader).chunkExists(world, X0 + i, z(l))) saved++;
         check(saved == 4 * (STEPS + 1), "the land to fly over is saved: " + saved + " of " + 4 * (STEPS + 1) + " chunks on the way");
         check(new ChunkStream().tracks(), "Hodgepodge's list of unfinished chunks can be told");
+        // At the end of every strip, one chunk is saved as if its trees and ores were still missing.
+        for (int l = 0; l < 4; l++) {
+            net.minecraft.world.chunk.Chunk c = cps.loadChunk(X0 + STEPS, z(l));
+            c.isTerrainPopulated = false;
+            c.setChunkModified();
+            cps.unloadChunksIfNotNearSpawn(X0 + STEPS, z(l));
+        }
         FMLCommonHandler.instance().bus().register(this);
     }
 
@@ -78,6 +86,7 @@ public final class ChunkStreamSelfTest {
             }
             if (ticks++ % EVERY != 0 || step >= STEPS) return;
             if (step > 0) look();
+            if (step == 5) away[lane] = !cps.chunkExists(X0 + STEPS, z(lane));
             p.setPosition(((X0 + step + 1) << 4) + 8, 200, (z(lane) << 4) + 8);
             long t = System.nanoTime();
             world.getPlayerManager().updatePlayerPertinentChunks(p);
@@ -104,6 +113,7 @@ public final class ChunkStreamSelfTest {
             if (!cps.chunkExists(x + dx, z(lane) + dz)) missing[lane]++;
             else if (!waiting.contains(new ChunkCoordIntPair(x + dx, z(lane) + dz))) unsent[lane]++;
         }
+        finished[lane] = cps.chunkExists(x, z(lane)) && cps.provideChunk(x, z(lane)).isTerrainPopulated;
         world.getPlayerManager().removePlayer(p);
         world.playerEntities.remove(p);
         if (lane < 3) {
@@ -123,6 +133,8 @@ public final class ChunkStreamSelfTest {
         check(missing[1] + missing[3] == 0, "all land in view is loaded after the flight");
         check(unsent[1] + unsent[3] == 0, "all of it is on the player's list to be sent");
         check(late[1] + late[3] <= late[0] + late[2] + 21, "it doesn't come in later: " + (late[1] + late[3]) + " chunks over half a second, " + (late[0] + late[2]) + " before");
+        check(away[1] && away[3] && finished[1] && finished[3], "a chunk saved without its trees and ores gets them on arrival (unloaded before: "
+            + Arrays.toString(away) + ", finished: " + Arrays.toString(finished) + ")");
         check(ChunkStream.later > 0, "land was left to the background loader: " + ChunkStream.later + " chunks, " + ChunkStream.waited + " waited for near the player");
         SelfTest.summary();
     }
