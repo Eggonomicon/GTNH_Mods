@@ -195,7 +195,7 @@
           "machines.grand_aether_containment_press",
           "machines.grand_astral_prism",
           "machines.grand_aether_wyrm_spire",
-          "machines.grand_astral_worldheart", "machines.grand_celestial_collider", "machines.grand_runelight_chipworks"
+          "machines.grand_astral_worldheart", "machines.grand_celestial_collider", "machines.grand_runelight_chipworks", "machines.grand_stillpoint_forge"
         ],
         "machines.grand_brimstone_boiler": [
           "machines.grand_cinderheart_engine",

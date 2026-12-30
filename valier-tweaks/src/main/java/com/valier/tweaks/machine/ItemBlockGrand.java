@@ -357,6 +357,12 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "To essentia barrels by the Essentia to tag, or by tube from a hatch. No aura node, no flux.");
             return;
         }
+        if (k == GrandKind.STILLPOINT) {
+            tip.add(g + "UMV+ | Every recipe of the five Bose-Einstein machines, straight from molten fluids and parts.");
+            tip.add(l + "Twice as fast as those with the same nanites, for half the EU.");
+            tip.add(l + "Nanites stay in it. More of them make it faster, up to 30,720. Better ones do every step.");
+            return;
+        }
         if (k == GrandKind.CHIPWORKS) {
             tip.add(g + "UHV+ | Every circuit of the Nanochip Assembly Complex, straight from its real parts.");
             tip.add(l + "Half the EU that one takes with all of its bonuses at once, and no modules, conveyors or colours.");

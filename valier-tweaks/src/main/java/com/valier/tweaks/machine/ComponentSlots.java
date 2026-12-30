@@ -41,6 +41,11 @@ final class ComponentSlots {
     static final String WIDE = "Tanks121";
     static final int WIDE_TANKS = 20;
 
+    /** Those that keep their parts in drawers: {@link DrawerWork}. */
+    public static boolean drawers(MachineKind k) {
+        return k == GrandKind.CHIPWORKS || k == GrandKind.STILLPOINT;
+    }
+
     /** Those with twenty tanks for what comes in, and two places in the middle. */
     public static boolean wide(MachineKind k) {
         return k == GrandKind.PLASMA || k == GrandKind.CHIPWORKS;

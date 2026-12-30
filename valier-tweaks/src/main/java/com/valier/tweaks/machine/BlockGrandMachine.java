@@ -142,6 +142,7 @@ public class BlockGrandMachine extends BlockArcaneBoiler {
             && (GrandKind.at(page, i) != GrandKind.DECAY || !MachineProfile.loaded() || DecayWork.available())
             && (GrandKind.at(page, i) != GrandKind.SMELTERY || !MachineProfile.loaded() || SmelteryWork.available())
             && (GrandKind.at(page, i) != GrandKind.PLASMA || !MachineProfile.loaded() || PlasmaWork.available())
+            && (GrandKind.at(page, i) != GrandKind.STILLPOINT || !MachineProfile.loaded() || StillWork.available())
             && (GrandKind.at(page, i) != GrandKind.CHIPWORKS || !MachineProfile.loaded() || ChipWork.available())
             && (GrandKind.at(page, i) != GrandKind.COLLIDER || !MachineProfile.loaded() || CollideWork.available())
             && (GrandKind.at(page, i) != GrandKind.ARENA || !MachineProfile.loaded() || ArenaWork.available())

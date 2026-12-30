@@ -885,6 +885,83 @@ def chipworks():
                    '.###.#.##.#.###.', '...#.#....#.#...', '.###.######.###.', '...#........#...', '.##############.', '...#.#.##.#.#...', '...#.#.##.#.#...', '................'])
 
 
+def stillpoint():
+    """A drop of matter held perfectly still: a cold sphere between two horns, caged in slow rings, under a crown of ice."""
+    m = Model('stillpoint_forge', 9, 7, 9, 0x9FDCFF)
+    c = 72
+    m.plate(144, 144)
+    m.panel(c)
+    # a round dais in three steps, a channel of light between them
+    m.tube('hull_dark', Y, c, 0, c, 13, 18, 50, 48, sides=16)
+    m.tube('gold', Y, c, 0, c, 17.4, 19, 48.6, sides=16)
+    m.tube('hull', Y, c, 0, c, 19, 25, 38, 36, sides=16)
+    m.tube('gold', Y, c, 0, c, 24.4, 26, 36.6, sides=16)
+    m.tube('hull_dark', Y, c, 0, c, 26, 31, 25, 22, sides=16)
+    m.part = 3
+    m.tube('glow', Y, c, 0, c, 18.6, 19.6, 43.6, inner=41.4, sides=32, light=0x4CB0FF)
+    m.tube('glow', Y, c, 0, c, 25.6, 26.6, 31.4, inner=29.6, sides=32, light=0x3C98F8)
+    m.part = 0
+    # the lower horn and, from the roof, the upper one
+    m.tube('hull', Y, c, 0, c, 31, 42, 14, 5, sides=16)
+    m.tube('gold', Y, c, 0, c, 31, 32.6, 14.6, sides=16)
+    m.tube('gold', Y, c, 0, c, 40.6, 42.4, 6, sides=16)
+    m.crystal('lens', c, 41, 47, c, 2.6)
+    m.tube('hull', Y, c, 0, c, 78, 98, 5, 17, sides=16)
+    m.tube('gold', Y, c, 0, c, 77.6, 79.4, 6, sides=16)
+    m.tube('gold', Y, c, 0, c, 96.6, 98.4, 17.6, sides=16)
+    m.crystal('lens', c, 73, 79, c, 2.6)
+    # eight cold coils on the dais, each with a pipe in
+    for k in range(8):
+        a = (k + .5) * math.pi / 4
+        x, z = c + 44 * math.cos(a), c + 44 * math.sin(a)
+        m.tube('hull_dark', Y, x, 0, z, 18, 22, 5.6, 5, sides=8)
+        m.tube('chamber_ice', Y, x, 0, z, 22, 36, 4, sides=8)
+        for y in (24, 28, 32):
+            m.tube('copper', Y, x, 0, z, y, y + 1.6, 4.9, sides=8)
+        m.tube('gold', Y, x, 0, z, 36, 38, 5, 3.4, sides=8)
+        m.crystal('glow', x, 38, 44, z, 1.7, 0x5CC0FF)
+        px, pz = c + 32 * math.cos(a), c + 32 * math.sin(a)
+        m.tube('copper', Y, px, 0, pz, 25, 29, 2.4, sides=8)
+        m.tube('gold', Y, px, 0, pz, 29, 30, 3, sides=8)
+    # four pillars, and beams to the roof ring
+    for x in (10, 134):
+        for z in (10, 134):
+            m.tube('hull_dark', Y, x, 0, z, 12, 96, 6, 4.6, sides=8)
+            for y in (18, 50, 90):
+                m.tube('gold', Y, x, 0, z, y, y + 2, 6.8, sides=8)
+            m.tube('steel', Y, x, 0, z, 96, 106, 7.4, 6, sides=8)
+            m.tube('gold', Y, x, 0, z, 106, 107.4, 6.4, sides=8)
+            m.crystal('chamber_ice', x, 107, 111.5, z, 2.8)
+    for q in (10, 134):
+        m.box('hull', 10, 97, q - 3.4, 134, 103, q + 3.4)
+        m.box('gold', 10, 102.4, q - 4, 134, 104, q + 4)
+        m.box('hull', q - 3.4, 97, 10, q + 3.4, 103, 134)
+        m.box('gold', q - 4, 102.4, 10, q + 4, 104, 134)
+    m.box('hull_dark', 10, 98, c - 4, 134, 102, c + 4)
+    m.box('hull_dark', c - 4, 98.2, 10, c + 4, 101.8, 134)
+    m.tube('hull', Y, c, 0, c, 97, 105, 20, sides=16)
+    m.tube('gold', Y, c, 0, c, 104.4, 106, 20.6, sides=16)
+    # what is stilled: a sphere in slices, bright at the heart
+    m.part = 3
+    for k in range(8):
+        y0, y1 = 48 + k * 3, 51 + k * 3
+        r = lambda y: math.sqrt(max(4, 13 ** 2 - (y - 60) ** 2))
+        m.tube('glow', Y, c, 0, c, y0, y1, r(y0), r(y1), sides=16, light=(0x1C58D8, 0x2C78E8, 0x3C98F8, 0x5CB8FF, 0x5CB8FF, 0x3C98F8, 0x2C78E8, 0x1C58D8)[k])
+    m.tube('glow', Y, c, 0, c, 98.6, 100.4, 20.8, sides=16, light=0x4CB0FF)
+    # its cage: rings that hardly turn, and frost at rest between them
+    for part, turn, r, y, light in ((1, 2, 24, 60, 0x5CC0FF), (2, -3, 30, 66, 0x4CB0FF), (2, -3, 30, 54, 0x4CB0FF)):
+        m.part = part
+        m.m[part] = [0, Y, c, 0, c, turn]
+        m.tube('gold', Y, c, 0, c, y - .9, y + .9, r + .8, inner=r - .8, sides=32)
+        for k in range(12):
+            a = k * math.pi / 6
+            m.crystal('glow', c + r * math.cos(a), y - 3.2, y + 3.2, c + r * math.sin(a), 1.3, light)
+    m.crown([(x, 111, z, 1.6) for x in (10, 134) for z in (10, 134)] + [(c - 14, 106, c, 1.8), (c + 14, 106, c, 1.8), (c, 106, c - 14, 1.8), (c, 106, c + 14, 1.8)])
+    m.save()
+    glyph(m.name, ['.......##.......', '....#..##..#....', '.....#.##.#.....', '..#...####...#..', '...#...##...#...', '......####......', '...#.######.#...', '####.######.####',
+                   '####.######.####', '...#.######.#...', '......####......', '...#...##...#...', '..#...####...#..', '.....#.##.#.....', '....#..##..#....', '.......##.......'])
+
+
 metalworks()
 separatorium()
 manufactory()
@@ -894,3 +971,4 @@ worldheart()
 smeltery()
 collider()
 chipworks()
+stillpoint()

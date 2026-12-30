@@ -71,6 +71,8 @@ final class GrandCrafting {
                 return new Object[] { 3, SmelteryWork.donor(), ItemList.Electric_Pump_HV };
             case DECAY:
                 return new Object[] { 4, DecayWork.donor(), ItemList.Conveyor_Module_EV };
+            case STILLPOINT:
+                return new Object[] { 12, StillWork.donor(), ItemList.Field_Generator_UMV };
             case CHIPWORKS:
                 return new Object[] { 9, ChipWork.donor(), ItemList.Robot_Arm_UHV };
             case COLLIDER:
@@ -985,9 +987,14 @@ final class GrandCrafting {
                 continue;
             }
             if (k == GrandKind.QUANTUM && !QuantumWork.available() || k == GrandKind.ARENA && !ArenaWork.available() || k == GrandKind.DECAY && !DecayWork.available() || k == GrandKind.SMELTERY && !SmelteryWork.available()
-                || k == GrandKind.PLASMA && !PlasmaWork.available() || k == GrandKind.COLLIDER && !CollideWork.available() || k == GrandKind.CHIPWORKS && !ChipWork.available()) continue;
+                || k == GrandKind.PLASMA && !PlasmaWork.available() || k == GrandKind.COLLIDER && !CollideWork.available() || k == GrandKind.CHIPWORKS && !ChipWork.available() || k == GrandKind.STILLPOINT && !StillWork.available()) continue;
             Object[] o = of(k);
             int t = (Integer) o[0];
+            if (k == GrandKind.STILLPOINT) { // what stills the fluids and what builds with them
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THM", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'M', StillWork.second(), 'H', SoloCrafting.HULL[t], 'B', brass,
+                    'K', core);
+                continue;
+            }
             if (k == GrandKind.CHIPWORKS) { // the complex and the one module every circuit needs
                 SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THM", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'M', ItemList.NanoChipModule_AssemblyMatrix, 'H',
                     SoloCrafting.HULL[t], 'B', brass, 'K', core);

@@ -138,6 +138,8 @@ abstract class GrandWork extends SoloWork {
                 return MachineProfile.gregTech() && SmelteryWork.available() ? new SmelteryWork() : null;
             case DECAY:
                 return MachineProfile.gregTech() && DecayWork.available() ? new DecayWork() : null;
+            case STILLPOINT:
+                return MachineProfile.gregTech() && StillWork.available() ? new StillWork() : null;
             case CHIPWORKS:
                 return MachineProfile.gregTech() && ChipWork.available() ? new ChipWork() : null;
             case COLLIDER:

@@ -61,7 +61,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips };
+        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still };
         for (Part q : LAST > 0 ? java.util.Arrays.copyOfRange(all, all.length - LAST, all.length) : all) {
             l.nanos = l.steps = 0;
             try {
@@ -3127,7 +3127,7 @@ final class LateSelfTest {
         for (ItemStack i : r.in.values()) for (int left = i.stackSize * n; left > 0; left -= 64) {
             ItemStack s = new ItemStack(i.getItem(), Math.min(64, left), i.getItemDamage());
             if (g.valid(0, s)) g.slots[0] = s;
-            ChipWork.sweep(g);
+            DrawerWork.sweep(g);
         }
         for (int i = 0; i < r.fluid.size(); i++) g.fluidIn[i] = new FluidStack(r.fluid.get(i), r.fluid.get(i).amount * n);
     }
@@ -3137,12 +3137,12 @@ final class LateSelfTest {
         Map<Integer, Long> pool = new HashMap<>();
         Map<String, Integer> real = new HashMap<>();
         for (gregtech.common.tileentities.machines.multi.nanochip.util.CircuitComponent c : gregtech.common.tileentities.machines.multi.nanochip.util.CircuitComponent.VALUES)
-            if (!c.isProcessed && c.realComponent != null && c.realComponent.get() != null) real.put(ChipWork.name((ItemStack) c.realComponent.get()), c.metaId);
+            if (!c.isProcessed && c.realComponent != null && c.realComponent.get() != null) real.put(DrawerWork.name((ItemStack) c.realComponent.get()), c.metaId);
         for (Map.Entry<String, ItemStack> e : r.in.entrySet()) pool.merge(real.get(e.getKey()), (long) e.getValue().stackSize, Long::sum);
         Map<Fluid, Long> wet = new HashMap<>();
         for (FluidStack f : r.fluid) wet.put(f.getFluid(), (long) f.amount);
         java.util.Set<Integer> goal = new java.util.HashSet<>();
-        for (ItemStack o : r.out) goal.add(real.get(ChipWork.name(o)));
+        for (ItemStack o : r.out) goal.add(real.get(DrawerWork.name(o)));
         int cosmic = gregtech.common.tileentities.machines.multi.nanochip.util.CircuitComponent.CosmologicalStrands.metaId;
         if (goal.contains(gregtech.common.tileentities.machines.multi.nanochip.util.CircuitComponent.PlanckCircuit.metaId)) pool.put(cosmic, 4L); // spun with the other two kinds, for the rack
         double eu = 0;
@@ -3166,7 +3166,7 @@ final class LateSelfTest {
             }
         }
         String odd = "";
-        for (ItemStack o : r.out) if (pool.getOrDefault(real.get(ChipWork.name(o)), 0L) != o.stackSize) odd += pool.getOrDefault(real.get(ChipWork.name(o)), 0L) + " of " + o.stackSize + " " + o.getDisplayName() + ", ";
+        for (ItemStack o : r.out) if (pool.getOrDefault(real.get(DrawerWork.name(o)), 0L) != o.stackSize) odd += pool.getOrDefault(real.get(DrawerWork.name(o)), 0L) + " of " + o.stackSize + " " + o.getDisplayName() + ", ";
         for (Map.Entry<Integer, Long> e : pool.entrySet()) if (e.getValue() != 0 && !goal.contains(e.getKey()) && !(e.getKey() == cosmic && r.out.length == 3 && e.getValue() == 4))
             odd += e.getValue() + " " + gregtech.common.tileentities.machines.multi.nanochip.util.CircuitComponent.tryGetFromMetaId(e.getKey()) + " left, ";
         for (Map.Entry<Fluid, Long> e : wet.entrySet()) if (e.getValue() != 0) odd += e.getValue() + " mB " + e.getKey().getName() + " left, ";
@@ -3181,14 +3181,14 @@ final class LateSelfTest {
         java.util.Set<String> all = new java.util.HashSet<>(), kinds = new java.util.HashSet<>();
         int most = 0, wet = 0;
         for (ChipWork.Row r : rows) {
-            for (ItemStack o : r.out) kinds.add(ChipWork.name(o));
+            for (ItemStack o : r.out) kinds.add(DrawerWork.name(o));
             most = Math.max(most, r.in.size());
             wet = Math.max(wet, r.fluid.size());
             hand += byHand(r);
         }
         for (GTRecipe q : RecipeMaps.nanochipAssemblyMatrixRecipes.getAllRecipes()) {
             ItemStack o = gregtech.common.tileentities.machines.multi.nanochip.util.CircuitComponent.tryGetRealStack(q.mOutputs[0]);
-            if (o != null) all.add(ChipWork.name(o));
+            if (o != null) all.add(DrawerWork.name(o));
         }
         check(rows.size() >= 39 && kinds.containsAll(all) && all.size() >= 20, "Runelight Chipworks: " + rows.size() + " ways to all " + all.size() + " circuits of the Nanochip Complex, up to " + most + " kinds of parts and " + wet + " fluids");
         check(hand.isEmpty(), "Runelight Chipworks: GregTech's own steps make the same from the same parts, with nothing over (" + (hand.length() > 900 ? hand.substring(0, 900) : hand) + ")");
@@ -3210,7 +3210,7 @@ final class LateSelfTest {
             }
             String left = "";
             for (FluidStack f : g.fluidIn) if (f != null) left += f.amount + " " + f.getLocalizedName();
-            if (!ChipWork.parts(g).hasNoTags()) left += ChipWork.parts(g);
+            if (!DrawerWork.parts(g).hasNoTags()) left += DrawerWork.parts(g);
             if (g.finished != 4 || eu / 4 > r.best * .51 || time * 4 > Math.ceil(4 * theirs / (level == 0 ? 2 : 8)) + 1 || got < want || got > want * (level == 0 ? 1 : 2) || !left.isEmpty())
                 s += line + " " + got + " of " + want + " left " + left + " status " + g.status + "/" + g.why + "; ";
         }
@@ -3245,13 +3245,13 @@ final class LateSelfTest {
         step(0);
         boolean shut = !g.valid(0, one) && g.why == TileSoloMachine.PICK;
         chips(g, big, 1);
-        boolean open = g.valid(0, one) && !g.valid(0, new ItemStack(Items.redstone)) && ChipWork.parts(g).func_150296_c().size() == big.in.size();
-        String full = ChipWork.name(one);
-        int keep = ChipWork.keeps(g.filter, full);
-        ChipWork.parts(g).setInteger(full, keep);
+        boolean open = g.valid(0, one) && !g.valid(0, new ItemStack(Items.redstone)) && DrawerWork.parts(g).func_150296_c().size() == big.in.size();
+        String full = DrawerWork.name(one);
+        int keep = DrawerWork.at(g).keeps(g.filter, full);
+        DrawerWork.parts(g).setInteger(full, keep);
         boolean stops = !g.valid(0, one);
         check(shut && open && stops, "Runelight Chipworks: lets in the parts of what it was told to make and no others, up to its fill (" + shut + open + stops + ", " + big.in.size() + " kinds)");
-        ChipWork.parts(g).setInteger(full, part.stackSize);
+        DrawerWork.parts(g).setInteger(full, part.stackSize);
         g.fluidIn[0] = null;
         step(0);
         String says = GrandWork.of(GrandKind.CHIPWORKS).note(g);
@@ -3260,11 +3260,11 @@ final class LateSelfTest {
         g = (TileGrandMachine) m;
         long before = 0, after = 0;
         for (ItemStack i : big.in.values()) before += i.stackSize;
-        for (Object o : ChipWork.parts(g).func_150296_c()) after += ChipWork.parts(g).getInteger((String) o);
+        for (Object o : DrawerWork.parts(g).func_150296_c()) after += DrawerWork.parts(g).getInteger((String) o);
         boolean kept = before == after;
         g.filter[0] = null;
         after = 0;
-        for (int i = 0; i < 2000 && !ChipWork.parts(g).hasNoTags(); i++) {
+        for (int i = 0; i < 2000 && !DrawerWork.parts(g).hasNoTags(); i++) {
             step(0);
             for (int k = TileRecipeMachine.IN; k < TileRecipeMachine.IN + TileRecipeMachine.OUT; k++) if (g.slots[k] != null) {
                 after += g.slots[k].stackSize;
@@ -3277,6 +3277,219 @@ final class LateSelfTest {
         chips(g, high, 1);
         step(0);
         check(g.job == null && g.why == TileSoloMachine.BETTER_CORE, "Runelight Chipworks: too weak a core makes nothing");
+    }
+
+    // ---- the Stillpoint Forge -----------------------------------------------------------------------------------------------------
+
+    private static final String STILL_IN = "vtstill_in", STILL_OUT = "vtstill_out";
+
+    /** Parts and fluids for n, straight into its drawers, and so many nanites of the grade it asks for. */
+    private void still(TileGrandMachine g, StillWork.Row r, int n, int nanites, int grade) {
+        for (int i = 0; i < 4; i++) g.filter[i] = i == 0 ? r.out[0].copy() : null;
+        for (ItemStack i : r.in.values()) DrawerWork.add(g, DrawerWork.PARTS, DrawerWork.name(i), i.stackSize * n);
+        for (int i = 0; i < r.fluid.size(); i++) g.fluidIn[i] = new FluidStack(r.fluid.get(i), r.fluid.get(i).amount * n);
+        if (nanites > 0) DrawerWork.add(g, StillWork.NANITES, nanite(grade), nanites);
+    }
+
+    private static String nanite(int grade) {
+        for (gregtech.api.enums.NaniteTier t : gregtech.api.enums.NaniteTier.values()) if (t.tier == grade) return DrawerWork.name(t.getStack());
+        return null;
+    }
+
+    private void still() {
+        TileGrandMachine g = stand(GrandKind.STILLPOINT);
+        StillWork w = (StillWork) DrawerWork.at(g);
+        List<StillWork.Row> rows = StillWork.rows();
+        // Every recipe of theirs is there, with all of its parts, its fluids as they come and its nanite steps
+        Map<Fluid, GTRecipe> makes = new HashMap<>();
+        for (GTRecipe q : tectech.recipe.TecTechRecipeMaps.condensateGeneratorRecipes.getAllRecipes()) makes.put(q.mFluidOutputs[0].getFluid(), q);
+        String odd = "";
+        int n = 0, kinds = 0, fluids = 0;
+        double[] cold = new double[tectech.recipe.TecTechRecipeMaps.condensateAssemblingRecipes.getAllRecipes().size()];
+        Map<StillWork.Row, GTRecipe> of = new java.util.IdentityHashMap<>();
+        for (GTRecipe q : tectech.recipe.TecTechRecipeMaps.condensateAssemblingRecipes.getAllRecipes()) {
+            StillWork.Row r = null;
+            for (StillWork.Row o : rows) if (TileMachine.same(o.out[0], q.mOutputs[0]) && o.out[0].stackSize == q.mOutputs[0].stackSize && !of.containsKey(o)) r = o;
+            if (r == null) {
+                odd += "no " + name(q.mOutputs[0]) + "; ";
+                continue;
+            }
+            of.put(r, q);
+            n++;
+            long want = 0, has = 0;
+            for (ItemStack i : q.mInputs) if (i != null) want += i.stackSize;
+            for (ItemStack i : r.in.values()) has += i.stackSize;
+            if (want != has || r.ticks() != q.mDuration || r.eut != q.mEUt) odd += name(q.mOutputs[0]) + ": " + has + " of " + want + " parts, " + r.ticks() + " of " + q.mDuration + " ticks; ";
+            FluidStack[] c = q.getMetadata(gregtech.api.util.GTRecipeConstants.CONDENSATE_INPUT);
+            double eu = 0;
+            for (FluidStack f : c) {
+                GTRecipe k = makes.get(f.getFluid());
+                boolean found = false;
+                for (FluidStack x : r.fluid) found |= x.getFluid() == k.mFluidInputs[0].getFluid() && x.amount == f.amount;
+                if (!found) odd += name(q.mOutputs[0]) + ": no " + k.mFluidInputs[0].getLocalizedName() + "; ";
+                eu += f.amount / (double) k.mFluidOutputs[0].amount * k.mEUt * k.mDuration;
+            }
+            if (Math.abs(eu - r.stills) > eu * 1e-9) odd += name(q.mOutputs[0]) + ": " + r.stills + " EU of " + eu + "; ";
+            kinds = Math.max(kinds, r.in.size());
+            fluids = Math.max(fluids, r.fluid.size());
+        }
+        check(odd.isEmpty() && n > 100 && n == rows.size(), "Stillpoint Forge: all " + n + " recipes of the Bose-Einstein machines, up to " + kinds + " kinds of parts and " + fluids + " fluids (" + (odd.length() > 900 ? odd.substring(0, 900) : odd) + ")");
+
+        // Against GregTech's with as many nanites of the right grades and the same power
+        String bad = "";
+        nanos = steps = 0;
+        double least = 99, dearest = 0;
+        for (StillWork.Row r : rows) for (int level = 0; level < 4; level += 3) {
+            fresh(13);
+            int sets = 16;
+            for (ItemStack i : r.in.values()) if (i.stackSize > 100_000) sets = 1;
+            for (FluidStack f : r.fluid) sets = Math.min(sets, 4_000_000 / f.amount);
+            if (r.ticks() > 10_000_000) sets = 1;
+            int nan = r.ticks() < 100_000 ? 256 : StillWork.SWARM;
+            still(g, r, sets, nan, r.best);
+            eu = ticks = 0;
+            while (g.finished < sets && ticks < 600_000 && (ticks < 60 || g.job != null)) step(level);
+            double power = g.amps() * (double) g.volts(), asm = r.ticks() / (double) nan;
+            double theirEu = asm * r.eut + r.stills, theirs = Math.max(asm, theirEu / power) * sets;
+            double fast = theirs / ticks, part = eu / sets / theirEu;
+            if (level == 0) {
+                least = Math.min(least, ticks > 40 ? fast : 99);
+                dearest = Math.max(dearest, part);
+            }
+            int got = 0, want = sets * r.out[0].stackSize, time = ticks;
+            for (int i = 0; i < 40; i++) {
+                got += take(g, r.out[0]);
+                step(level);
+            }
+            String left = "";
+            for (FluidStack f : g.fluidIn) if (f != null) left += f.amount + " " + f.getLocalizedName();
+            if (!DrawerWork.parts(g).hasNoTags()) left += DrawerWork.parts(g);
+            if (StillWork.swarm(g, r.best) != nan) left += " nanites " + StillWork.swarm(g, r.best);
+            if (g.finished != sets || time > Math.ceil(theirs / (level == 0 ? 2 : 8) * 1.01) + 2 || part > .51 || got < want || got > want * (level == 0 ? 1 : 2) || !left.isEmpty())
+                bad += String.format("%s x%d, %d sets, %d nanites: %d ticks of %.1f, %.3f of the EU, %d of %d, left %s, %d/%d; ", name(r.out[0]), level + 1, sets, nan, time, theirs, part, got, want, left, g.status, g.why);
+        }
+        check(bad.isEmpty(), String.format("Stillpoint Forge: every recipe whole, at least %.2f times as fast and at most %.3f of the EU with the same nanites and power (%s)", least, dearest, bad.length() > 1200 ? bad.substring(0, 1200) : bad));
+        check(nanos / 1000.0 / steps < 50, String.format("Stillpoint Forge: %.2f us a tick", nanos / 1000.0 / steps));
+
+        fresh(13);
+        double held = g.euCap();
+        g.energyHatches = 2;
+        check(g.amps() == 768 && g.euCap() == 3 * held && held >= 8.0 * 4 * 256 * g.volts(), "Stillpoint Forge: 256 A, and 256 more for each energy hatch (" + g.amps() + ")");
+        g.energyHatches = 0;
+
+        // What it lacks, and which nanites will do
+        StillWork.Row fine = null, circuit = null, chips = null;
+        for (StillWork.Row r : rows) {
+            if (r.best >= 4 && r.best < 9 && r.ticks() <= 6000 && fine == null) fine = r;
+            for (ItemStack i : r.in.values()) {
+                if (i.stackSize == 33_554_432) chips = r;
+                if (circuit == null && i.getDisplayName().startsWith("Any ")) circuit = r;
+            }
+        }
+        fresh(13);
+        still(g, fine, 1, 64, fine.best - 1);
+        step(0);
+        String says = w.note(g);
+        boolean waits = g.job == null && g.why == TileSoloMachine.LACKS && says != null && says.startsWith("Lacks ") && says.contains("or better");
+        DrawerWork.add(g, StillWork.NANITES, nanite(fine.best + 1), 1);
+        step(0);
+        check(waits && g.job != null, "Stillpoint Forge: waits for nanites good enough, and better ones do too (" + says + ")");
+
+        // More nanites join a long job
+        double one = g.job.total;
+        for (int i = 0; i < 20; i++) step(0);
+        double at = g.job.done / g.job.total;
+        ItemStack more = DrawerWork.stack(nanite(fine.best), 63);
+        g.slots[0] = more;
+        for (int i = 0; i < 5; i++) step(0);
+        double now = g.job == null ? 1 : g.job.done / g.job.total;
+        check(g.slots[0] == null && g.job != null && g.job.total < one / 2 && now >= at && now < at + 10 / g.job.total, "Stillpoint Forge: nanites added in the middle speed up the job (" + one + " ticks, then " + (g.job == null ? 0 : g.job.total) + "; " + at + ", " + now + ")");
+        reload();
+        g = (TileGrandMachine) m;
+        long nan = StillWork.swarm(g, 1);
+        while (g.finished < 1 && ticks < 40_000) step(0);
+        check(nan == 128 && StillWork.swarm(g, 1) == 128 && g.finished == 1, "Stillpoint Forge: a reload in the middle loses nothing, and the nanites are not used up (" + nan + ")");
+        g.filter[0] = null;
+        int back = 0;
+        for (int i = 0; i < 200; i++) {
+            step(0);
+            for (int k = TileRecipeMachine.IN; k < TileRecipeMachine.IN + TileRecipeMachine.OUT; k++) if (g.slots[k] != null) {
+                if (StillWork.grade(DrawerWork.name(g.slots[k])) > 0) back += g.slots[k].stackSize;
+                g.slots[k] = null;
+            }
+        }
+        check(back == 128 && g.own.hasNoTags(), "Stillpoint Forge: with nothing under Make the nanites come back (" + back + ", " + g.own + ")");
+
+        // Any circuit of a tier
+        fresh(13);
+        g.filter[0] = circuit.out[0].copy();
+        String any = "", no = "";
+        int same = 0;
+        for (ItemStack i : circuit.in.values()) if (i.getDisplayName().startsWith("Any ")) {
+            any = i.getDisplayName();
+            for (int id : net.minecraftforge.oredict.OreDictionary.getOreIDs(i)) for (ItemStack o : net.minecraftforge.oredict.OreDictionary.getOres(net.minecraftforge.oredict.OreDictionary.getOreName(id))) {
+                if (o.getItemDamage() == net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE) continue;
+                if (g.valid(0, new ItemStack(o.getItem(), 1, o.getItemDamage()))) same++;
+                else no += name(o) + ", ";
+            }
+        }
+        check(same > 1 && no.isEmpty(), "Stillpoint Forge: " + any + " may be any of " + same + " (" + no + ")");
+
+        // 33 million chips from a barrel, and back
+        World world = t.world;
+        int x = g.xCoord + 8, z = g.zCoord + 12;
+        String key = null, sc = String.valueOf(com.valier.tweaks.pipe.TeamScope.of(SoloSelfTest.OWNER));
+        ItemStack chip = null;
+        for (Map.Entry<String, ItemStack> e : chips.in.entrySet()) if (e.getValue().stackSize == 33_554_432) {
+            key = e.getKey();
+            chip = new ItemStack(e.getValue().getItem(), 1, e.getValue().getItemDamage());
+        }
+        String err = "";
+        serverutils.lib.data.Universe u = serverutils.lib.data.Universe.get();
+        boolean mine = u.getPlayer(SoloSelfTest.OWNER) == null;
+        if (mine) u.players.put(SoloSelfTest.OWNER, new serverutils.lib.data.ForgePlayer(u, SoloSelfTest.OWNER, "vtlate"));
+        com.valier.tweaks.storage.ChannelRig.clear("vtstill_");
+        for (int i = 0; i < 20; i++) { // two million in each
+            String a = com.valier.tweaks.storage.ChannelRig.items(world, x + i % 5, t.y + i / 5, z, SoloSelfTest.OWNER, STILL_IN, chip, 2_000_000),
+                b = com.valier.tweaks.storage.ChannelRig.items(world, x + i % 5, t.y + i / 5, z + 1, SoloSelfTest.OWNER, STILL_OUT, i == 0 ? chip : null, 1);
+            if (a != null) err += a;
+            if (b != null) err += b;
+        }
+        fresh(13);
+        g.filter[0] = chips.out[0].copy();
+        g.setTag(TileRecipeMachine.TAG_IN, STILL_IN);
+        for (int i = 0; i < 60; i++) step(0);
+        long in = w.stock(g).getOrDefault(key, 0L), left = com.valier.tweaks.storage.ChannelRig.items(sc, STILL_IN);
+        check(in == 40_000_000 && left == 0, "Stillpoint Forge: 40 million chips go from a barrel to the drawers in three seconds (" + in + ", " + left + " left, " + err + ")");
+        g.setTag(TileRecipeMachine.TAG_IN, "");
+        g.filter[0] = null;
+        g.setTag(TileRecipeMachine.TAG_OUT, STILL_OUT);
+        for (int i = 0; i < 60; i++) step(0);
+        long out = com.valier.tweaks.storage.ChannelRig.items(sc, STILL_OUT);
+        check(out == 40_000_001 && DrawerWork.parts(g).hasNoTags(), "Stillpoint Forge: and back to a barrel at once (" + out + ")");
+        g.setTag(TileRecipeMachine.TAG_OUT, "");
+        // Broken with millions inside
+        DrawerWork.add(g, DrawerWork.PARTS, DrawerWork.name(chip), 33_554_432);
+        DrawerWork.add(g, StillWork.NANITES, nanite(3), 100);
+        net.minecraft.util.AxisAlignedBB box = net.minecraft.util.AxisAlignedBB.getBoundingBox(g.xCoord - 3, g.yCoord - 3, g.zCoord - 3, g.xCoord + 4, g.yCoord + 4, g.zCoord + 4);
+        for (Object o : world.getEntitiesWithinAABB(net.minecraft.entity.item.EntityItem.class, box)) ((net.minecraft.entity.item.EntityItem) o).setDead();
+        world.updateEntities();
+        DrawerWork.broken(g, DrawerWork.PARTS, StillWork.NANITES);
+        long chipsIn = 0, drops = 0, loose = 0;
+        for (Object o : world.getEntitiesWithinAABB(net.minecraft.entity.item.EntityItem.class, box)) {
+            net.minecraft.entity.item.EntityItem e = (net.minecraft.entity.item.EntityItem) o;
+            ItemStack s = e.getEntityItem();
+            drops++;
+            if (s.getItem() == Item.getItemFromBlock(com.valier.tweaks.ModBlocks.barrel)) {
+                NBTTagCompound store = s.getTagCompound().getCompoundTag(com.valier.tweaks.storage.BarrelClicks.ITEM_TAG).getCompoundTag("Store");
+                chipsIn += TileMachine.same(ItemStack.loadItemStackFromNBT(store.getCompoundTag("Item")), chip) ? store.getLong("Amount") : 0;
+            } else if (StillWork.grade(DrawerWork.name(s)) == 3) loose += s.stackSize;
+            e.setDead();
+        }
+        com.valier.tweaks.storage.ChannelRig.clear("vtstill_");
+        for (int i = 0; i < 40; i++) world.setBlockToAir(x + i % 5, t.y + i / 5 % 4, z + i / 20);
+        if (mine) u.players.remove(SoloSelfTest.OWNER);
+        check(chipsIn == 33_554_432 && loose == 100 && drops <= 4 && !g.own.hasKey(DrawerWork.PARTS), "Stillpoint Forge: broken, 33 million chips drop in one barrel (" + chipsIn + ", " + loose + ", " + drops + " drops)");
     }
 
     // ---- the Nightward ------------------------------------------------------------------------------------------------------------

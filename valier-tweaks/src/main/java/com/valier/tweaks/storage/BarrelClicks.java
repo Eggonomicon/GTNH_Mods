@@ -167,6 +167,22 @@ public final class BarrelClicks {
      * The barrel as an item: it leaves its channel first (keeping what the others can't hold) and the item remembers the
      * channel, so placed again it joins it again, and its skin. The tile is emptied.
      */
+    /** 2.25.0: the smallest barrel that holds so many, with them in it: for a machine that breaks with millions of parts inside. */
+    public static ItemStack filled(ItemStack one, long n) {
+        int tier = 0;
+        while (tier < BarrelTier.LUV && BarrelTier.stacks(tier) * Math.max(1, one.getMaxStackSize()) < n) tier++;
+        NBTTagCompound store = new NBTTagCompound(), tag = new NBTTagCompound(), root = new NBTTagCompound();
+        ItemStack s = one.copy();
+        s.stackSize = 1;
+        store.setTag("Item", s.writeToNBT(new NBTTagCompound()));
+        store.setLong("Amount", n);
+        tag.setTag("Store", store);
+        root.setTag(ITEM_TAG, tag);
+        ItemStack b = new ItemStack(ModBlocks.barrel, 1, tier);
+        b.setTagCompound(root);
+        return b;
+    }
+
     static ItemStack toItem(TileBarrel t) {
         String scope = t.scope, channel = t.channel();
         if (!channel.isEmpty()) {

@@ -1231,6 +1231,14 @@ ever, and animals already there stay. Setting: `pdimNoAnimals` (default true).
 
 Personal Space is optional: without it, `/pdim peaceful` simply finds no personal dimensions.
 
+## Stillpoint Forge (2.25.0)
+
+- **Stillpoint Forge** (9 x 9 x 7): GregTech's five Bose-Einstein machines in one. Every recipe straight from molten fluids and parts, for half the EU and twice as fast with the same nanites.
+- Its nanites are its speed and are not used up, up to 30,720 of each kind. More of them speed up a running job. Better ones do every step without a penalty.
+- It draws up to 256 A, and 256 more for each energy hatch.
+- Parts wait in drawers. Barrels fill the drawers directly, here and in the Runelight Chipworks: 40 million in three seconds.
+- On magic up to x4 for no more EU, and one in ten is made twice.
+
 ## Runelight Chipworks (2.25.0)
 
 - **Runelight Chipworks** (7 x 7 x 5): GregTech's Nanochip Assembly Complex and its ten modules in one. All 25 circuits straight from their real parts, with every step between added up from GregTech's own recipes. Half the EU GregTech's takes with every bonus at once, so at least twice as fast on the same power. Up to 64 at once in one job.

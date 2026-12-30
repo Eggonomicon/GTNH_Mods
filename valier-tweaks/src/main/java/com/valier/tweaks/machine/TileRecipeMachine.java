@@ -267,7 +267,24 @@ public abstract class TileRecipeMachine extends TileMachine {
         return true;
     }
 
+    /** One with drawers fills them from a barrel itself. */
+    boolean draw(String scope, String barrel) {
+        return false;
+    }
+
+    /** To the barrels for what it makes, at once; how many went. */
+    int away(ItemStack s) {
+        int went = 0;
+        if (!tags[TAG_OUT].isEmpty()) for (String n : names(tags[TAG_OUT])) if (s.stackSize > went) {
+            ItemStack left = s.copy();
+            left.stackSize -= went;
+            went += ChannelAccess.putItem(scope(), n, left);
+        }
+        return went;
+    }
+
     private void pullItem(String sc, String name) {
+        if (draw(sc, name)) return;
         ItemStack p = ChannelAccess.peekItem(sc, name);
         if (!pulls()) {
             int to = p == null || !passes(p) ? 0 : wants(p);

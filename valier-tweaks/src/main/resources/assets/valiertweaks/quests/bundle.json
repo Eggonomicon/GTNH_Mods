@@ -1843,23 +1843,23 @@
       "questIDLow:4": -5242846202198726487,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 1080,
-      "y:3": 156
+      "x:3": 912,
+      "y:3": 198
      },
      "26:10": {
       "questIDHigh:4": -5344919698276066235,
       "questIDLow:4": -6814081462886173261,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 1038,
-      "y:3": 114
+      "x:3": 996,
+      "y:3": 156
      },
      "27:10": {
       "questIDHigh:4": -5030120891902175003,
       "questIDLow:4": -5011556726649759156,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 1080,
+      "x:3": 912,
       "y:3": 114
      },
      "28:10": {
@@ -2283,8 +2283,8 @@
       "questIDLow:4": -5560443709012034059,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 1080,
-      "y:3": 240
+      "x:3": 912,
+      "y:3": 30
      },
      "81:10": {
       "questIDHigh:4": -8521733992794925301,
@@ -2299,16 +2299,16 @@
       "questIDLow:4": -6967938255067587982,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 1080,
-      "y:3": 198
+      "x:3": 912,
+      "y:3": 72
      },
      "83:10": {
       "questIDHigh:4": -4580421951601355525,
       "questIDLow:4": -5210490532961326220,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 1122,
-      "y:3": 198
+      "x:3": 870,
+      "y:3": 72
      },
      "84:10": {
       "questIDHigh:4": 4495262109687697813,
@@ -2331,8 +2331,8 @@
       "questIDLow:4": -8064732624289309196,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 1122,
-      "y:3": 240
+      "x:3": 870,
+      "y:3": 30
      },
      "87:10": {
       "questIDHigh:4": 4783886751652797501,
@@ -2355,7 +2355,7 @@
       "questIDLow:4": -4624693243612302418,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 1038,
+      "x:3": 996,
       "y:3": 240
      },
      "90:10": {
@@ -2363,8 +2363,8 @@
       "questIDLow:4": -8964417394693700793,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 996,
-      "y:3": 282
+      "x:3": 1038,
+      "y:3": 198
      },
      "91:10": {
       "questIDHigh:4": 1035418503778294509,
@@ -2372,7 +2372,7 @@
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 1038,
-      "y:3": 282
+      "y:3": 240
      },
      "92:10": {
       "questIDHigh:4": -1783019202910396710,
@@ -2380,22 +2380,22 @@
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 996,
-      "y:3": 240
+      "y:3": 198
      },
      "93:10": {
       "questIDHigh:4": -4916413628001200089,
       "questIDLow:4": -6283923448349554695,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 954,
-      "y:3": 282
+      "x:3": 1038,
+      "y:3": 156
      },
      "94:10": {
       "questIDHigh:4": 657987835512639847,
       "questIDLow:4": -8522807231714275595,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 996,
+      "x:3": 954,
       "y:3": 198
      },
      "95:10": {
@@ -2419,8 +2419,8 @@
       "questIDLow:4": -6225647360474950342,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 912,
-      "y:3": 240
+      "x:3": 1038,
+      "y:3": 72
      },
      "98:10": {
       "questIDHigh:4": -8410934966592449252,
@@ -2443,8 +2443,8 @@
       "questIDLow:4": -7912615564283478938,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 870,
-      "y:3": 198
+      "x:3": 996,
+      "y:3": 30
      },
      "101:10": {
       "questIDHigh:4": -7707209067406404683,
@@ -2491,64 +2491,64 @@
       "questIDLow:4": -9072876505263968183,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 954,
-      "y:3": 114
+      "x:3": 828,
+      "y:3": 198
      },
      "107:10": {
       "questIDHigh:4": 7344632517993650061,
       "questIDLow:4": -5985587070930366979,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 996,
-      "y:3": 72
+      "x:3": 870,
+      "y:3": 240
      },
      "108:10": {
       "questIDHigh:4": -6869980995312329242,
       "questIDLow:4": -5426186224592011628,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 1122,
-      "y:3": 156
+      "x:3": 870,
+      "y:3": 114
      },
      "109:10": {
       "questIDHigh:4": 1219862348569924513,
       "questIDLow:4": -7508724156313633669,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 996,
-      "y:3": 114
+      "x:3": 870,
+      "y:3": 198
      },
      "110:10": {
       "questIDHigh:4": 6210651780450570995,
       "questIDLow:4": -6348085720386608596,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 954,
-      "y:3": 72
+      "x:3": 828,
+      "y:3": 240
      },
      "111:10": {
       "questIDHigh:4": -7484615595845789045,
       "questIDLow:4": -7973755007298223405,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 1038,
-      "y:3": 72
+      "x:3": 912,
+      "y:3": 240
      },
      "112:10": {
       "questIDHigh:4": -1891892942738401392,
       "questIDLow:4": -7381015951602853990,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 1038,
-      "y:3": 198
+      "x:3": 954,
+      "y:3": 72
      },
      "113:10": {
       "questIDHigh:4": -3331581383767927263,
       "questIDLow:4": -6477994821459040811,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 870,
-      "y:3": 240
+      "x:3": 996,
+      "y:3": 72
      },
      "114:10": {
       "questIDHigh:4": 6458157113811226677,
@@ -2563,8 +2563,8 @@
       "questIDLow:4": -4661354673976942314,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 912,
-      "y:3": 198
+      "x:3": 1038,
+      "y:3": 30
      },
      "116:10": {
       "questIDHigh:4": -6509933654325634136,
@@ -2579,8 +2579,8 @@
       "questIDLow:4": -6709042634560040826,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 828,
-      "y:3": 198
+      "x:3": 954,
+      "y:3": 30
      },
      "118:10": {
       "questIDHigh:4": -2274521554240972815,
@@ -2643,26 +2643,34 @@
       "questIDLow:4": -6334166627620749749,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 870,
-      "y:3": 282
+      "x:3": 996,
+      "y:3": 114
      },
      "126:10": {
       "questIDHigh:4": 141843299733561019,
       "questIDLow:4": -8433306321068370149,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 912,
-      "y:3": 282
+      "x:3": 1038,
+      "y:3": 114
      },
      "127:10": {
+      "questIDHigh:4": 6023665502480717183,
+      "questIDLow:4": -7180316523988422407,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 954,
+      "y:3": 114
+     },
+     "128:10": {
       "questIDHigh:4": 2853141444246327787,
       "questIDLow:4": -7792177897245570790,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 828,
-      "y:3": 282
+      "x:3": 1080,
+      "y:3": 30
      },
-     "128:10": {
+     "129:10": {
       "questIDHigh:4": 8068170767399935831,
       "questIDLow:4": -4645118649726540563,
       "sizeX:3": 24,
@@ -2670,7 +2678,7 @@
       "x:3": 534,
       "y:3": 72
      },
-     "129:10": {
+     "130:10": {
       "questIDHigh:4": -6026066687932738805,
       "questIDLow:4": -7106250899783070877,
       "sizeX:3": 36,
@@ -2678,7 +2686,7 @@
       "x:3": 66,
       "y:3": 150
      },
-     "130:10": {
+     "131:10": {
       "questIDHigh:4": -6620809385830362782,
       "questIDLow:4": -6041867688182322278,
       "sizeX:3": 36,
@@ -2686,7 +2694,7 @@
       "x:3": 276,
       "y:3": 150
      },
-     "131:10": {
+     "132:10": {
       "questIDHigh:4": 6206588324264632302,
       "questIDLow:4": -7235763486233491840,
       "sizeX:3": 36,
@@ -2694,7 +2702,7 @@
       "x:3": 486,
       "y:3": 150
      },
-     "132:10": {
+     "133:10": {
       "questIDHigh:4": 8890548198443143926,
       "questIDLow:4": -5783336493201444722,
       "sizeX:3": 36,
@@ -2702,12 +2710,12 @@
       "x:3": 696,
       "y:3": 150
      },
-     "133:10": {
+     "134:10": {
       "questIDHigh:4": 6875415669092668156,
       "questIDLow:4": -8457518170086124654,
       "sizeX:3": 36,
       "sizeY:3": 36,
-      "x:3": 1032,
+      "x:3": 948,
       "y:3": 150
      }
     }
@@ -35597,7 +35605,8 @@
    "preRequisites:9": {
     "0:10": {
      "questIDHigh:4": 6875415669092668156,
-     "questIDLow:4": -8457518170086124654
+     "questIDLow:4": -8457518170086124654,
+     "type:1": 1
     },
     "1:10": {
      "questIDHigh:4": 1219862348569924513,
@@ -35770,8 +35779,7 @@
    "preRequisites:9": {
     "0:10": {
      "questIDHigh:4": 6875415669092668156,
-     "questIDLow:4": -8457518170086124654,
-     "type:1": 1
+     "questIDLow:4": -8457518170086124654
     },
     "1:10": {
      "questIDHigh:4": -2959904918766789691,
@@ -36031,8 +36039,7 @@
    "preRequisites:9": {
     "0:10": {
      "questIDHigh:4": 6875415669092668156,
-     "questIDLow:4": -8457518170086124654,
-     "type:1": 1
+     "questIDLow:4": -8457518170086124654
     },
     "1:10": {
      "questIDHigh:4": 1219862348569924513,
@@ -36118,7 +36125,8 @@
    "preRequisites:9": {
     "0:10": {
      "questIDHigh:4": 6875415669092668156,
-     "questIDLow:4": -8457518170086124654
+     "questIDLow:4": -8457518170086124654,
+     "type:1": 1
     },
     "1:10": {
      "questIDHigh:4": -2959904918766789691,
@@ -36383,7 +36391,8 @@
    "preRequisites:9": {
     "0:10": {
      "questIDHigh:4": 6875415669092668156,
-     "questIDLow:4": -8457518170086124654
+     "questIDLow:4": -8457518170086124654,
+     "type:1": 1
     },
     "1:10": {
      "questIDHigh:4": -3331581383767927263,
@@ -37261,8 +37270,7 @@
    "preRequisites:9": {
     "0:10": {
      "questIDHigh:4": 6875415669092668156,
-     "questIDLow:4": -8457518170086124654,
-     "type:1": 1
+     "questIDLow:4": -8457518170086124654
     },
     "1:10": {
      "questIDHigh:4": -3331581383767927263,
@@ -37348,8 +37356,7 @@
    "preRequisites:9": {
     "0:10": {
      "questIDHigh:4": 6875415669092668156,
-     "questIDLow:4": -8457518170086124654,
-     "type:1": 1
+     "questIDLow:4": -8457518170086124654
     },
     "1:10": {
      "questIDHigh:4": -3331581383767927263,
@@ -37423,6 +37430,92 @@
       "0:10": {
        "Count:3": 1,
        "Damage:2": 12,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_8"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 6875415669092668156,
+     "questIDLow:4": -8457518170086124654
+    },
+    "1:10": {
+     "questIDHigh:4": -3331581383767927263,
+     "questIDLow:4": -6477994821459040811
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nThe last machines of all are built from matter so cold that it stands still. GregTech needs five halls for that, one of them 61 blocks wide, and a stray fluid clogs them. This one takes the plain molten fluids and does it all inside, twice as fast with the same nanites and for half the EU.\n\n§eTry it§r\nPut an Entanglement Apparatus and an Observation Array on a crafting table with a UMV Field Generator, a UMV hull, UMV circuits, Runic Brass and a Runic Brass Core. It is nine wide, nine deep and seven high. Hold G on it for the floors. Fit a UMV core.\n\n§eUse it§r\n1. Put the item to make under Make. A Rough Wave Focus is a good first one.\n2. Look it up in NEI. Bring the parts, and the plain molten fluid for each condensate.\n3. Put in one nanite of the grade NEI shows, or a better one. It is not used up.\n4. Name a barrel under Items to.\n\n§eCheck the result§r\nThe menu says how many nanites are at work. Add more, and the job that is running gets faster at once: twice as many, twice as fast.\n\n§eOverclock it§r\nOn magic it goes up to four times as fast for the same EU, and at x4 one in ten is made twice from the parts for one.\n\n§eIf it stalls§r\nLacks names what is missing. A nanite or better means none of yours is good enough for one of the steps. Better core means the recipe wants UXV. Take the item out of Make and all the parts and nanites come back.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 14,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_8"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§d§lStillpoint Forge",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "OR",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 6023665502480717183,
+   "questIDLow:4": -7180316523988422407,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 14,
        "OreDict:8": "",
        "id:8": "valiertweaks:grand_machine_8"
       }
@@ -37606,5 +37699,5 @@
    }
   }
  ],
- "version": "d73fcd851bd61f01"
+ "version": "c5c3872ce8e37464"
 }
