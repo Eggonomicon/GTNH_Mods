@@ -49,11 +49,13 @@ Open both vents and put back the core and hatches it began with. Check the suppl
 
 9 wide, 3 deep and 5 high. Use one controller at C. Assemble from the floor up.
 
-- **B** 41 <ItemLink id="valiertweaks:grand_part:0"/>
-- **F** 38 <ItemLink id="valiertweaks:grand_part:1"/>
-- **G** 38 <ItemLink id="valiertweaks:grand_part:2"/>
-- **K** 15 <ItemLink id="valiertweaks:grand_part:3"/>
-- **H** 2 <ItemLink id="valiertweaks:grand_part:4"/>
+| Block | Letter | How many | What may replace it |
+| --- | --- | --- | --- |
+| <ItemImage id="valiertweaks:grand_part:0"/> <ItemLink id="valiertweaks:grand_part:0"/> | **B** | 41 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:1"/> <ItemLink id="valiertweaks:grand_part:1"/> | **F** | 38 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:2"/> <ItemLink id="valiertweaks:grand_part:2"/> | **G** | 38 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:3"/> <ItemLink id="valiertweaks:grand_part:3"/> | **K** | 15 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:4"/> <ItemLink id="valiertweaks:grand_part:4"/> | **H** | 2 | Any [hatch](grand_hatches.md) |
 
 Each line reads front to back. Separate rows at each slash. Dots are empty. H marks the service positions.
 

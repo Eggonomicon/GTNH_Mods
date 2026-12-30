@@ -26,7 +26,7 @@ Build the three by three projection five high. Keep the middle of each of the th
 
 ## Make a gas sample
 
-Start with a LuV core and hatch and Naquadah coils. The coils supply 7,201 K for a 7,200 K recipe. Select Vacuum furnace and clear any program. Check the recipe in NEI, then add one Prismatic Crystal and 100 mB of Boron Plasma. Use an empty output tank. With no magic assist the single reaction takes 640 ticks at 13,824 EU per tick. Collect 1,000 mB of Prismatic Gas.
+Start with a LuV core and hatch and Naquadah coils. The coils supply 7,201 K for a 7,200 K recipe. Select Vacuum furnace and clear any program. Check the recipe in NEI, then add one Prismatic Crystal and 100 mB of Boron Plasma. Use an empty output tank. With no magic assist the single reaction takes 320 ticks at 27,648 EU per tick. Collect 1,000 mB of Prismatic Gas.
 
 Let the job finish. Drain the return and change to Dehydrate. Use the non-cell recipe page and start with one set. Check its temperature before increasing the feed. The Retort works on up to eight sets at once, twice as many as the Utupu-Tanuri, and draws up to 4 A.
 
@@ -38,10 +38,12 @@ A cold bell and still collars mean idle. Amber in the bell and cyan in the retur
 
 3 wide, 3 deep and 5 high. Use one controller at C. Assemble from the floor up.
 
-- **B** 14 <ItemLink id="valiertweaks:grand_part:0"/>
-- **F** 1 <ItemLink id="valiertweaks:grand_part:1"/>
-- **K** 24 <ItemLink id="valiertweaks:grand_part:3"/>
-- **H** 2 <ItemLink id="valiertweaks:grand_part:4"/>
+| Block | Letter | How many | What may replace it |
+| --- | --- | --- | --- |
+| <ItemImage id="valiertweaks:grand_part:0"/> <ItemLink id="valiertweaks:grand_part:0"/> | **B** | 14 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:1"/> <ItemLink id="valiertweaks:grand_part:1"/> | **F** | 1 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:3"/> <ItemLink id="valiertweaks:grand_part:3"/> | **K** | 24 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:4"/> <ItemLink id="valiertweaks:grand_part:4"/> | **H** | 2 | Any [hatch](grand_hatches.md) |
 
 Each line reads front to back. Separate rows at each slash. Dots are empty. H marks the service positions.
 

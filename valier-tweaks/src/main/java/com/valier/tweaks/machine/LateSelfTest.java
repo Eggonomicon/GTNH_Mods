@@ -1678,7 +1678,7 @@ final class LateSelfTest {
             }
             seen++;
             if (!ran || made[0] == 0) {
-                if (s.length() < 400) s += "left " + java.util.Arrays.toString(r.mInputs) + " status " + g.status + "/" + g.why + "; ";
+                if (s.length() < 700) s += "left " + java.util.Arrays.toString(r.mInputs) + " for " + java.util.Arrays.toString(r.mOutputs) + java.util.Arrays.toString(r.mFluidOutputs) + " status " + g.status + "/" + g.why + "; ";
                 continue;
             }
             n++;
@@ -2080,6 +2080,10 @@ final class LateSelfTest {
         for (int c : new int[] { 1, 2, 9 }) {
             g.mode = 0;
             g.circuit = c;
+            g.job = null;
+            g.live = null;
+            Arrays.fill(g.fluidIn, null);
+            Arrays.fill(g.fluidOut, null);
             GTRecipe r = SteamRecipes.find(RecipeMaps.multiblockMassFabricatorRecipes, c == 9 ? new ItemStack[] { gregtech.api.enums.ItemList.IC2_Scrap.get(64), SteamRecipes.circuit(9) } : new ItemStack[] { SteamRecipes.circuit(c) },
                 c == 2 ? new net.minecraftforge.fluids.FluidStack[] { gregtech.api.enums.Materials.UUAmplifier.getFluid(1000) } : new net.minecraftforge.fluids.FluidStack[0], g.volts(), null);
             check(r != null, "Aether Matter Array finds program " + c);
@@ -2095,9 +2099,18 @@ final class LateSelfTest {
         g.mode = 1;
         g.circuit = 0;
         for (int i = 0; i < 6; i++) g.slots[i] = null;
-        flow(0, 2000, () -> { for (int i = 0; i < 6; i++) if (g.slots[i] != null && g.slots[i].getItem() != Item.getItemFromBlock(Blocks.cobblestone)) g.slots[i] = null; });
-        double chance = .625, items = 64 * chance / 40 * 16;
-        paced("Aether Matter Array, recycling", 1000, items, 32 * .8 * 40 / chance * 4 / 4, () -> { for (int i = 0; i < 6; i++) full(i, new ItemStack(Blocks.cobblestone)); });
+        g.job = null;
+        g.live = null;
+        ItemStack junk = null; // the pack's recycler refuses some
+        for (Object o : new Object[] { Blocks.cobblestone, Blocks.dirt, Blocks.planks, Items.string, Items.feather, Items.rotten_flesh, Items.leather, Items.bone, Items.flint }) {
+            ItemStack q = o instanceof Block ? new ItemStack((Block) o) : new ItemStack((Item) o);
+            if (junk == null && g.valid(0, q)) junk = q;
+        }
+        check(junk != null, "Aether Matter Array takes something to recycle");
+        if (junk == null) return;
+        ItemStack scrap = junk;
+        double chance = .625, items = 64 * chance / 10; // one overclock fits its 2 A
+        paced("Aether Matter Array, recycling", 1000, items, 32 * .8 * 40 / chance, () -> { for (int i = 0; i < 6; i++) full(i, scrap); });
     }
 
     private void orrery() {

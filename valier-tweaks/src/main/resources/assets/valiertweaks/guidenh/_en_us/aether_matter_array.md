@@ -38,11 +38,13 @@ The centre pearl brightens and the copper gates turn while a job runs. Violet ar
 
 5 wide, 5 deep and 4 high. Use one controller at C. Assemble from the floor up.
 
-- **B** 41 <ItemLink id="valiertweaks:grand_part:0"/>
-- **F** 1 <ItemLink id="valiertweaks:grand_part:1"/>
-- **G** 24 <ItemLink id="valiertweaks:grand_part:2"/>
-- **K** 9 <ItemLink id="valiertweaks:grand_part:3"/>
-- **H** 6 <ItemLink id="valiertweaks:grand_part:4"/>
+| Block | Letter | How many | What may replace it |
+| --- | --- | --- | --- |
+| <ItemImage id="valiertweaks:grand_part:0"/> <ItemLink id="valiertweaks:grand_part:0"/> | **B** | 41 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:1"/> <ItemLink id="valiertweaks:grand_part:1"/> | **F** | 1 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:2"/> <ItemLink id="valiertweaks:grand_part:2"/> | **G** | 24 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:3"/> <ItemLink id="valiertweaks:grand_part:3"/> | **K** | 9 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:4"/> <ItemLink id="valiertweaks:grand_part:4"/> | **H** | 6 | Any [hatch](grand_hatches.md) |
 
 Each line reads front to back. Separate rows at each slash. Dots are empty. H marks the service positions.
 

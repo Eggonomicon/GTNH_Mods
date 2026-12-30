@@ -57,11 +57,13 @@ Clear stray fluids and start with only the ingredients shown in NEI. Two differe
 
 3 wide, 3 deep and 8 high. Use one controller at C. Assemble from the floor up.
 
-- **B** 5 <ItemLink id="valiertweaks:grand_part:0"/>
-- **F** 8 <ItemLink id="valiertweaks:grand_part:1"/>
-- **G** 16 <ItemLink id="valiertweaks:grand_part:2"/>
-- **K** 7 <ItemLink id="valiertweaks:grand_part:3"/>
-- **H** 7 <ItemLink id="valiertweaks:grand_part:4"/>
+| Block | Letter | How many | What may replace it |
+| --- | --- | --- | --- |
+| <ItemImage id="valiertweaks:grand_part:0"/> <ItemLink id="valiertweaks:grand_part:0"/> | **B** | 5 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:1"/> <ItemLink id="valiertweaks:grand_part:1"/> | **F** | 8 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:2"/> <ItemLink id="valiertweaks:grand_part:2"/> | **G** | 16 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:3"/> <ItemLink id="valiertweaks:grand_part:3"/> | **K** | 7 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:4"/> <ItemLink id="valiertweaks:grand_part:4"/> | **H** | 7 | Any [hatch](grand_hatches.md) |
 
 Each line reads front to back. Separate rows at each slash. Dots are empty. H marks the service positions.
 

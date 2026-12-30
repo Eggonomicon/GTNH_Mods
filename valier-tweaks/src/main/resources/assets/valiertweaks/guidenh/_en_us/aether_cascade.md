@@ -64,11 +64,13 @@ If the machine is cold or stopped, check both stocked inputs, all four hardware 
 
 5 wide, 5 deep and 9 high. Use one controller at C. Assemble from the floor up.
 
-- **B** 81 <ItemLink id="valiertweaks:grand_part:0"/>
-- **F** 24 <ItemLink id="valiertweaks:grand_part:1"/>
-- **G** 47 <ItemLink id="valiertweaks:grand_part:2"/>
-- **K** 6 <ItemLink id="valiertweaks:grand_part:3"/>
-- **H** 5 <ItemLink id="valiertweaks:grand_part:4"/>
+| Block | Letter | How many | What may replace it |
+| --- | --- | --- | --- |
+| <ItemImage id="valiertweaks:grand_part:0"/> <ItemLink id="valiertweaks:grand_part:0"/> | **B** | 81 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:1"/> <ItemLink id="valiertweaks:grand_part:1"/> | **F** | 24 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:2"/> <ItemLink id="valiertweaks:grand_part:2"/> | **G** | 47 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:3"/> <ItemLink id="valiertweaks:grand_part:3"/> | **K** | 6 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:4"/> <ItemLink id="valiertweaks:grand_part:4"/> | **H** | 5 | Any [hatch](grand_hatches.md) |
 
 Each line reads front to back. Separate rows at each slash. Dots are empty. H marks the service positions.
 

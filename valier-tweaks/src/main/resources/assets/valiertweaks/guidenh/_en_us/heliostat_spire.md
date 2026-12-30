@@ -52,11 +52,13 @@ Every mirror gives a tenth more heat than on a Solar Tower, and warm-up takes ha
 
 ## Layers
 
-- **B** 45 <ItemLink id="valiertweaks:grand_part:0"/>
-- **F** 36 <ItemLink id="valiertweaks:grand_part:1"/>
-- **G** 56 <ItemLink id="valiertweaks:grand_part:2"/>
-- **K** 10 <ItemLink id="valiertweaks:grand_part:3"/>
-- **H** 2 <ItemLink id="valiertweaks:grand_part:4"/>
+| Block | Letter | How many | What may replace it |
+| --- | --- | --- | --- |
+| <ItemImage id="valiertweaks:grand_part:0"/> <ItemLink id="valiertweaks:grand_part:0"/> | **B** | 45 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:1"/> <ItemLink id="valiertweaks:grand_part:1"/> | **F** | 36 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:2"/> <ItemLink id="valiertweaks:grand_part:2"/> | **G** | 56 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:3"/> <ItemLink id="valiertweaks:grand_part:3"/> | **K** | 10 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:4"/> <ItemLink id="valiertweaks:grand_part:4"/> | **H** | 2 | Any [hatch](grand_hatches.md) |
 
 Each layer is five rows from front to back. C marks the controller. Dots must stay clear. H can take hatches.
 

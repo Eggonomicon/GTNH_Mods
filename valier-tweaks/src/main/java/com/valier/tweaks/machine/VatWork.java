@@ -308,7 +308,7 @@ final class VatWork extends GrandWork {
             Active active=m.live instanceof Active ? (Active)m.live:null;
             boolean load=active==null || active.job!=j;
             // The chamber, the claim, the fittings and the radiation: once a second, and before the batch is delivered.
-            boolean look=load || m.changed || m.clock<active.looked || m.clock-active.looked>=20 || j.total-j.done<=10;
+            boolean look=load || m.changed || m.clock<active.looked || m.clock-active.looked>=20 || last(m,j);
             if (!(look ? hardware(m,load?null:active) : m.allowed()) || m.own.hasKey(LAST) && (!m.own.hasKey(LAST,4)
                 || m.own.getLong(LAST)>=m.getWorldObj().getTotalWorldTime())) return false;
             if (load) {
@@ -322,7 +322,7 @@ final class VatWork extends GrandWork {
                 if (!access(m,active.row,false)) return false;
                 active.looked=m.clock;
             }
-            boolean end=j.total-j.done<=10;
+            boolean end=last(m,j);
             if (end && !unchanged(m,active.row,j,active.cap)) return false;
             int held=fill(m,j.fluid[0],active.cap);
             if (held<0 || j.fluid[0].amount>active.cap-held

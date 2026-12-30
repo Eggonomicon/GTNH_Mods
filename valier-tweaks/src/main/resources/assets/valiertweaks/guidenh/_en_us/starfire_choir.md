@@ -51,11 +51,13 @@ At x4, four accepted packets give 35,904 EU per tick for the same hydrogen and 4
 
 9 wide, 9 deep and 9 high. Use one controller at C. Assemble from the floor up.
 
-- **B** 370 <ItemLink id="valiertweaks:grand_part:0"/>
-- **F** 116 <ItemLink id="valiertweaks:grand_part:1"/>
-- **G** 122 <ItemLink id="valiertweaks:grand_part:2"/>
-- **K** 118 <ItemLink id="valiertweaks:grand_part:3"/>
-- **H** 2 <ItemLink id="valiertweaks:grand_part:4"/>
+| Block | Letter | How many | What may replace it |
+| --- | --- | --- | --- |
+| <ItemImage id="valiertweaks:grand_part:0"/> <ItemLink id="valiertweaks:grand_part:0"/> | **B** | 370 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:1"/> <ItemLink id="valiertweaks:grand_part:1"/> | **F** | 116 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:2"/> <ItemLink id="valiertweaks:grand_part:2"/> | **G** | 122 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:3"/> <ItemLink id="valiertweaks:grand_part:3"/> | **K** | 118 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:4"/> <ItemLink id="valiertweaks:grand_part:4"/> | **H** | 2 | Any [hatch](grand_hatches.md) |
 
 Each line reads front to back. Separate rows at each slash. Dots are empty. H marks the service positions.
 

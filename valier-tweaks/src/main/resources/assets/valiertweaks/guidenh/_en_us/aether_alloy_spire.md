@@ -38,10 +38,12 @@ Feed slots 1 to 4 with tags. Use direct slot access or load slots 5 to 8 by hand
 
 3 wide, 3 deep and 5 high. Use one controller at C. Assemble from the floor up.
 
-- **B** 12 <ItemLink id="valiertweaks:grand_part:0"/>
-- **G** 8 <ItemLink id="valiertweaks:grand_part:2"/>
-- **K** 16 <ItemLink id="valiertweaks:grand_part:3"/>
-- **H** 5 <ItemLink id="valiertweaks:grand_part:4"/>
+| Block | Letter | How many | What may replace it |
+| --- | --- | --- | --- |
+| <ItemImage id="valiertweaks:grand_part:0"/> <ItemLink id="valiertweaks:grand_part:0"/> | **B** | 12 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:2"/> <ItemLink id="valiertweaks:grand_part:2"/> | **G** | 8 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:3"/> <ItemLink id="valiertweaks:grand_part:3"/> | **K** | 16 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:4"/> <ItemLink id="valiertweaks:grand_part:4"/> | **H** | 5 | Any [hatch](grand_hatches.md) |
 
 Each line reads front to back. Separate rows at each slash. Dots are empty. H marks the service positions.
 

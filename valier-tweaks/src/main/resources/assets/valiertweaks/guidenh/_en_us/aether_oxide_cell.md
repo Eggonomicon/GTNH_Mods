@@ -42,11 +42,13 @@ Check both gas feeds, a full batch of free exhaust space and the front load. Cha
 
 ## Blocks and layers
 
-- **B** 22 <ItemLink id="valiertweaks:grand_part:0"/> (Arcane Machine Casing)
-- **F** 8 <ItemLink id="valiertweaks:grand_part:1"/> (Reinforced Brass Frame)
-- **G** 6 <ItemLink id="valiertweaks:grand_part:2"/> (Arcane Sight Frame)
-- **K** 4 <ItemLink id="valiertweaks:grand_part:3"/> (Spindle Housing)
-- **H** 4 <ItemLink id="valiertweaks:grand_part:4"/> (Service Casing)
+| Block | Letter | How many | What may replace it |
+| --- | --- | --- | --- |
+| <ItemImage id="valiertweaks:grand_part:0"/> <ItemLink id="valiertweaks:grand_part:0"/> | **B** | 22 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:1"/> <ItemLink id="valiertweaks:grand_part:1"/> | **F** | 8 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:2"/> <ItemLink id="valiertweaks:grand_part:2"/> | **G** | 6 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:3"/> <ItemLink id="valiertweaks:grand_part:3"/> | **K** | 4 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:4"/> <ItemLink id="valiertweaks:grand_part:4"/> | **H** | 4 | Any [hatch](grand_hatches.md) |
 
 **C** is the controller. Read from the floor up. Back row at the top, front row at the bottom.
 

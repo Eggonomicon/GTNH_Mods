@@ -68,11 +68,13 @@ Check the steam outlet first. Drain the hot coolant separately. If the pump is s
 
 15 wide, 9 deep and 10 high. Use one controller at C. Assemble from the floor up.
 
-- **B** 309 <ItemLink id="valiertweaks:grand_part:0"/>
-- **F** 120 <ItemLink id="valiertweaks:grand_part:1"/>
-- **G** 180 <ItemLink id="valiertweaks:grand_part:2"/>
-- **K** 10 <ItemLink id="valiertweaks:grand_part:3"/>
-- **H** 2 <ItemLink id="valiertweaks:grand_part:4"/>
+| Block | Letter | How many | What may replace it |
+| --- | --- | --- | --- |
+| <ItemImage id="valiertweaks:grand_part:0"/> <ItemLink id="valiertweaks:grand_part:0"/> | **B** | 309 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:1"/> <ItemLink id="valiertweaks:grand_part:1"/> | **F** | 120 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:2"/> <ItemLink id="valiertweaks:grand_part:2"/> | **G** | 180 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:3"/> <ItemLink id="valiertweaks:grand_part:3"/> | **K** | 10 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:4"/> <ItemLink id="valiertweaks:grand_part:4"/> | **H** | 2 | Any [hatch](grand_hatches.md) |
 
 Each line reads front to back. Separate rows at each slash. Dots are empty. H marks the service positions.
 

@@ -114,7 +114,7 @@ public enum GrandKind implements MachineKind {
     ZYNGEN("aether_alloy_spire", "Aether Alloy Spire", 0xF58C38, 2, false, 1, .5, .9),
     VOID_MINER("astral_vein_loom", "Astral Vein Loom", 0x8BEAFF, 0, true, 1, .4, .8, "Allow", "Block", "Batch allow", "Batch block"),
     DEEP_RIG("aether_eternal_well", "Aether Eternal Well", 0x3ADFE7, 0, false, 1, .5, .9, "8x8", "4x4", "2x2", "1x1"),
-    VACUUM("aether_retort", "Aether Retort", 0xFF8A39, 0, true, 1, .4, .45, "Vacuum furnace", "Dehydrate"),
+    VACUUM("aether_retort", "Aether Retort", 0xFF8A39, 0, true, 1, .2, .9, "Vacuum furnace", "Dehydrate"),
     MASS_ARRAY("aether_matter_array", "Aether Matter Array", 0xDF76DE, 0, true, 1, .5, .72, "Fabricate", "Recycle"),
     ORRERY("aether_orrery", "Aether Orrery", 0x60EADB, 0, true, 8, .3, .85),
     NANO_FORGE("astral_nanoforge", "Astral Nanoforge", 0x68BBFF, 0, true, 1, .4, .8),

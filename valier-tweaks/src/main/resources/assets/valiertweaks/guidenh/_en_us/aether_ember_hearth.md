@@ -63,11 +63,13 @@ If it stops, check the vent, barrel counts, core and glass pairing, recipe heat,
 
 9 wide, 9 deep and 9 high. Use one controller at C. Assemble from the floor up.
 
-- **B** 365 <ItemLink id="valiertweaks:grand_part:0"/>
-- **F** 106 <ItemLink id="valiertweaks:grand_part:1"/>
-- **G** 60 <ItemLink id="valiertweaks:grand_part:2"/>
-- **K** 189 <ItemLink id="valiertweaks:grand_part:3"/>
-- **H** 8 <ItemLink id="valiertweaks:grand_part:4"/>
+| Block | Letter | How many | What may replace it |
+| --- | --- | --- | --- |
+| <ItemImage id="valiertweaks:grand_part:0"/> <ItemLink id="valiertweaks:grand_part:0"/> | **B** | 365 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:1"/> <ItemLink id="valiertweaks:grand_part:1"/> | **F** | 106 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:2"/> <ItemLink id="valiertweaks:grand_part:2"/> | **G** | 60 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:3"/> <ItemLink id="valiertweaks:grand_part:3"/> | **K** | 189 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:4"/> <ItemLink id="valiertweaks:grand_part:4"/> | **H** | 8 | Any [hatch](grand_hatches.md) |
 
 Each line reads front to back. Separate rows at each slash. Dots are empty. H marks the service positions.
 

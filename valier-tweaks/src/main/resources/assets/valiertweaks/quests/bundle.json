@@ -35591,7 +35591,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eWhy§r\nChoose an output to favour in a Quantum Force Transformer reaction. Focus plasma changes the odds. More speed uses magic.\n\n§eTry it§r\nUpgrade a Quantum Force Transformer in a UIV assembler. Project seven wide, ten high and seven deep. Fit a UV core. Hold G for five hardware barrels. Put one Platinum Group Catalyst in slot six of the second tray.\n\n§eCheck the result§r\nUse Matter, tier one pulses and shields. Add 32 PD Metallic Powder without plasma. Each of three dusts rolls separately and a batch can yield nothing. For the next single lane set circuit 2 and supply 40 mB Neptunium plasma in tank seven to favour platinum.\n\n§eIf it stalls§r\nCheck catalyst, barrel counts, plasma and room for every result. The cyan core shows work. Violet crowns show paid speed.",
+     "desc:8": "§eWhy§r\nChoose an output to favour in a Quantum Force Transformer reaction. Focus plasma changes the odds. More speed uses magic.\n\n§eTry it§r\nUpgrade a Quantum Force Transformer in a UIV assembler. Project seven wide, ten high and seven deep. Fit a UV core. Hold G for five hardware barrels. Put one Platinum Group Catalyst in slot six of the second tray.\n\n§eCheck the result§r\nUse Matter, tier one pulses and shields. Add 32 PD Metallic Powder without plasma. Each of three dusts rolls separately and a batch can yield nothing. For the next single lane set circuit 2 and supply 40 mB Neptunium plasma in tank seven to favour platinum.\n\n§eIf it stalls§r\nCheck catalyst, barrel counts, plasma and room for every result. The cyan core shows work. Violet crowns show paid speed, which also makes every product up to three times as likely.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -35827,5 +35827,5 @@
    }
   }
  ],
- "version": "5d4fd7bf8238c27a"
+ "version": "b8df1518cbd63f7a"
 }

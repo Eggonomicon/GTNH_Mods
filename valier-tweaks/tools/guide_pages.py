@@ -252,7 +252,7 @@ def grands(out):
     h = lambda k: item('valiertweaks:grand_hatch:%d' % k)
     write('grand_hatches.md', head('Hatches', ['valiertweaks:grand_hatch:%d' % k for k in range(7)], 'grand.md', 'valiertweaks:grand_hatch:0', 41)
           + 'A large machine needs **none** of them. Every block of it takes and gives items, fluids, essentia and power.\n\n'
-          'A hatch lets only its own kind through. That is useful when one pipe would take what is not meant for it. It goes in the place of a %s, one of the two at the back.\n\n| Hatch | What it is for |\n| --- | --- |\n' % gpart(4)
+          'A hatch lets only its own kind through. That is useful when one pipe would take what is not meant for it. It goes in the place of a %s. Each page says how many places there are, and which hatches fit.\n\n| Hatch | What it is for |\n| --- | --- |\n' % gpart(4)
           + '| %s | Only takes items |\n| %s | Only gives items |\n| %s | Only takes fluids |\n| %s | Only gives fluids |\n| %s | Only essentia, for overclocking |\n| %s | EU and Ember. Each one adds 16 A |\n| %s | Gives a redstone signal while the machine has something to do and can\'t. There is no maintenance |\n\n'
           % tuple(h(k) for k in range(7)) + '## Recipes\n\n' + ''.join('<RecipesFor id="valiertweaks:grand_hatch:%d" />\n\n' % k for k in range(7)))
     return ''.join('- [%s](%s.md)\n' % (t, i) for i, t, *_ in kinds_)

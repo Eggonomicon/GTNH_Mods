@@ -77,7 +77,12 @@ final class ZyngenWork extends ImplosionWork {
     }
 
     @Override boolean takes(ItemStack[] make,int mode,ItemStack s) {
-        return plain(s) && s.getItem()!=stock.getItem() && map.containsInput(s);
+        return fed(s) && s.getItem()!=stock.getItem() && map.containsInput(s);
+    }
+
+    /** Like {@link #plain}, but tool parts come with their material in NBT, as GregTech's own takes them. */
+    private static boolean fed(ItemStack s) {
+        return s!=null && s.getItem()!=null && s.stackSize>0 && s.stackSize<=Math.min(64,s.getMaxStackSize());
     }
     static boolean slot(int i,ItemStack s) {
         return ImplosionWork.slot(GrandKind.ZYNGEN,i,s);
@@ -121,7 +126,7 @@ final class ZyngenWork extends ImplosionWork {
         ItemStack[] buffer=new ItemStack[5];
         int n=0;
         for (int i=first;i<first+4;i++) if (m.slots[i]!=null) {
-            if (!plain(m.slots[i]) || m.slots[i].getItem()==stock.getItem()) return null;
+            if (!fed(m.slots[i]) || m.slots[i].getItem()==stock.getItem()) return null;
             buffer[n++]=m.slots[i];
         }
         if (n==0) return null;

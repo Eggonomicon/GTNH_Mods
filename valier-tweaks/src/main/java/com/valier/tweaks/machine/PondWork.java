@@ -286,7 +286,7 @@ final class PondWork extends GrandWork {
             } else if (!s.owner.equals(m.owner) || s.tier!=m.tier() || s.row.mSpecialValue!=target
                 || !s.row.mEnabled || s.row.mHidden || s.row.mFakeRecipe) return false;
             // The water, the claim and the fittings: once a second, and before the crop is delivered.
-            if (restore || m.changed || m.clock<s.looked || m.clock-s.looked>=20 || j.total-j.done<=10) {
+            if (restore || m.changed || m.clock<s.looked || m.clock-s.looked>=20 || last(m,j)) {
                 m.why=((PondWork)w).requirements(m,restore ? null:s);
                 if (m.why!=0) { if (!restore) s.looked=m.clock-20; return false; }
                 if (!restore) s.looked=m.clock;
@@ -295,8 +295,8 @@ final class PondWork extends GrandWork {
                 m.why=0;
             }
             if (restore) m.live=s=new State(m,j,restored);
-            if (j.total-j.done<=10 && !matches(m,s.row,j)) { m.why=TileRecipeMachine.STOPPED;return false; }
-            if ((restore || m.changed || m.status==TileRecipeMachine.FULL || j.total-j.done<=10)
+            if (last(m,j) && !matches(m,s.row,j)) { m.why=TileRecipeMachine.STOPPED;return false; }
+            if ((restore || m.changed || m.status==TileRecipeMachine.FULL || last(m,j))
                 && !m.fits(j.out,DRY,1)) { m.why=TileRecipeMachine.FULL;return false; }
             m.changed=false;
             return true;

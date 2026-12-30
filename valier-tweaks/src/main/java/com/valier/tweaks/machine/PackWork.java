@@ -264,17 +264,17 @@ final class PackWork extends GrandWork {
             }else{
                 if(!a.valid(m))return false;
                 // The vent and the claim: once a second, and before the batch is delivered.
-                if(m.changed || m.status!=TileRecipeMachine.RUNNING || m.clock<a.looked || m.clock-a.looked>=20 || j.total-j.done<=10){
+                if(m.changed || m.status!=TileRecipeMachine.RUNNING || m.clock<a.looked || m.clock-a.looked>=20 || last(m,j)){
                     if(!chamber(m))return false;
                     a.looked=m.clock;
                 }
             }
-            if(load || j.total-j.done<=10){
+            if(load){ // from a save: is it still the batch that was paid for?
                 if(!j.extra.equals(proof(m,j,a.empty)))return false;
                 for(int i=0;i<j.out.length;i++)if(!stack(j.out[i]) || j.chance[i]<0 || j.chance[i]>10000)return false;
             }
             if(m.holding || a.empty && !empty(m) || (load || m.changed || m.status==TileRecipeMachine.FULL
-                || j.total-j.done<=10) && !m.fits(j.out,null,j.parallel)){
+                || last(m,j)) && !m.fits(j.out,null,j.parallel)){
                 m.why=TileRecipeMachine.FULL;return false;
             }
             if(load)m.live=a;
@@ -327,7 +327,8 @@ final class PackWork extends GrandWork {
         int ghost=program==0?0:trial[n].stackSize;
         ItemStack[] input=java.util.Arrays.copyOf(trial,n+(program==0?0:1));
         RecipeMap<?> map=state==0?RecipeMaps.packagerRecipes:RecipeMaps.unpackagerRecipes;
-        GTRecipe r=map.findRecipeQuery().items(input).fluids(DRY).voltage(m.volts()).find();
+        GTRecipe r=SteamRecipes.find(map,input,DRY,m.volts(),state==0?m.last:null); // unpacking can roll
+        m.last=state==0?r:null;
         if(r==null && state==0)r=schematic(java.util.Arrays.copyOf(input,n));
         if(!valid(r))return null;
         if(r.mEUt>m.volts()){m.why=TileSoloMachine.BETTER_CORE;return null;}
@@ -362,7 +363,7 @@ final class PackWork extends GrandWork {
             if(state==0 && grid(start)>0 && debit!=0)return null;
             spent+=debit;
         }
-        if(spent<p || !hardware(m) || !m.fits(j.out,null,p) || clear && !empty(m)
+        if(spent<p || !m.fits(j.out,null,p) || clear && !empty(m)
             || m.job!=null || m.mode!=state || m.tier()!=grade || m.circuit!=program || !owner.equals(m.owner)
             || m.eu<j.power && m.charge<j.power/TileSoloMachine.EU_PER_CHARGE)return null;
         for(int i=0;i<before.length;i++){

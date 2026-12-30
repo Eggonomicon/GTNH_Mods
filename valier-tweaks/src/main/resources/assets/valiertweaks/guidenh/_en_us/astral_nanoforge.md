@@ -40,11 +40,13 @@ At UEV, budget 8,000,000 EU per tick over 4,000 ticks. The full run costs 32 bil
 
 9 wide, 9 deep and 9 high. Use one controller at C. Assemble from the floor up.
 
-- **B** 286 <ItemLink id="valiertweaks:grand_part:0"/>
-- **F** 112 <ItemLink id="valiertweaks:grand_part:1"/>
-- **G** 192 <ItemLink id="valiertweaks:grand_part:2"/>
-- **K** 129 <ItemLink id="valiertweaks:grand_part:3"/>
-- **H** 2 <ItemLink id="valiertweaks:grand_part:4"/>
+| Block | Letter | How many | What may replace it |
+| --- | --- | --- | --- |
+| <ItemImage id="valiertweaks:grand_part:0"/> <ItemLink id="valiertweaks:grand_part:0"/> | **B** | 286 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:1"/> <ItemLink id="valiertweaks:grand_part:1"/> | **F** | 112 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:2"/> <ItemLink id="valiertweaks:grand_part:2"/> | **G** | 192 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:3"/> <ItemLink id="valiertweaks:grand_part:3"/> | **K** | 129 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:4"/> <ItemLink id="valiertweaks:grand_part:4"/> | **H** | 2 | Any [hatch](grand_hatches.md) |
 
 Each line reads front to back. Separate rows at each slash. Dots are empty. H marks the service positions.
 

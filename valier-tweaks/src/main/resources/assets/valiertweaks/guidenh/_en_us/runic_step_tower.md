@@ -43,11 +43,13 @@ The copper coil stays dark at rest. Violet windows and amber contacts show trans
 
 ## Blocks and layers
 
-- **B** 15 <ItemLink id="valiertweaks:grand_part:0"/> (Arcane Machine Casing)
-- **F** 8 <ItemLink id="valiertweaks:grand_part:1"/> (Reinforced Brass Frame)
-- **G** 8 <ItemLink id="valiertweaks:grand_part:2"/> (Arcane Sight Frame)
-- **K** 2 <ItemLink id="valiertweaks:grand_part:3"/> (Spindle Housing)
-- **H** 2 <ItemLink id="valiertweaks:grand_part:4"/> (Service Casing)
+| Block | Letter | How many | What may replace it |
+| --- | --- | --- | --- |
+| <ItemImage id="valiertweaks:grand_part:0"/> <ItemLink id="valiertweaks:grand_part:0"/> | **B** | 15 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:1"/> <ItemLink id="valiertweaks:grand_part:1"/> | **F** | 8 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:2"/> <ItemLink id="valiertweaks:grand_part:2"/> | **G** | 8 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:3"/> <ItemLink id="valiertweaks:grand_part:3"/> | **K** | 2 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:4"/> <ItemLink id="valiertweaks:grand_part:4"/> | **H** | 2 | An energy [hatch](grand_hatches.md), no other |
 
 **C** is the controller. Read from the floor up. Back row at the top, front row at the bottom.
 

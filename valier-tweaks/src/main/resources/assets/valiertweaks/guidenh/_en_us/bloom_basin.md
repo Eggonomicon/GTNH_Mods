@@ -46,9 +46,11 @@ Green filters and a turning seed dial mean growth. Violet rings mean magic paid 
 
 5 wide, 5 deep and 3 high. Use one controller at C. Assemble from the floor up.
 
-- **B** 30 <ItemLink id="valiertweaks:grand_part:0"/>
-- **F** 24 <ItemLink id="valiertweaks:grand_part:1"/>
-- **H** 2 <ItemLink id="valiertweaks:grand_part:4"/>
+| Block | Letter | How many | What may replace it |
+| --- | --- | --- | --- |
+| <ItemImage id="valiertweaks:grand_part:0"/> <ItemLink id="valiertweaks:grand_part:0"/> | **B** | 30 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:1"/> <ItemLink id="valiertweaks:grand_part:1"/> | **F** | 24 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:4"/> <ItemLink id="valiertweaks:grand_part:4"/> | **H** | 2 | Any [hatch](grand_hatches.md) |
 
 Each line reads front to back. Separate rows at each slash. Fill each dot with still source water before starting. H marks the service positions.
 

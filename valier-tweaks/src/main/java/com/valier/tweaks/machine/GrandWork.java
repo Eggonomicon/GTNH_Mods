@@ -24,6 +24,11 @@ import gtPlusPlus.core.item.chemistry.IonParticles;
  */
 abstract class GrandWork extends SoloWork {
 
+    /** 2.24.0: whether this tick can finish the batch: the time to look at everything once more. */
+    static boolean last(TileGrandMachine m, TileRecipeMachine.Job j) {
+        return j.total - j.done <= TileRecipeMachine.MULT[m.overclock] + m.carry;
+    }
+
     private static final SoloWork[] OF = new SoloWork[GrandKind.ALL.length];
     private static final boolean[] ASKED = new boolean[OF.length];
 

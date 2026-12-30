@@ -56,11 +56,13 @@ With a loaded receiver, eight ordinary IV dynamos and a charged IV core at x4, t
 
 7 wide, 3 deep and 5 high. Use one controller at C. Assemble from the floor up.
 
-- **B** 40 <ItemLink id="valiertweaks:grand_part:0"/>
-- **F** 23 <ItemLink id="valiertweaks:grand_part:1"/>
-- **G** 24 <ItemLink id="valiertweaks:grand_part:2"/>
-- **K** 7 <ItemLink id="valiertweaks:grand_part:3"/>
-- **H** 4 <ItemLink id="valiertweaks:grand_part:4"/>
+| Block | Letter | How many | What may replace it |
+| --- | --- | --- | --- |
+| <ItemImage id="valiertweaks:grand_part:0"/> <ItemLink id="valiertweaks:grand_part:0"/> | **B** | 40 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:1"/> <ItemLink id="valiertweaks:grand_part:1"/> | **F** | 23 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:2"/> <ItemLink id="valiertweaks:grand_part:2"/> | **G** | 24 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:3"/> <ItemLink id="valiertweaks:grand_part:3"/> | **K** | 7 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:4"/> <ItemLink id="valiertweaks:grand_part:4"/> | **H** | 4 | Any [hatch](grand_hatches.md) |
 
 Each line reads front to back. Separate rows at each slash. Dots are empty. H marks the service positions.
 

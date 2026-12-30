@@ -62,11 +62,13 @@ Check available packets before paying for more capacity. A UEV line at 16 amps h
 
 15 wide, 7 deep and 7 high. Use one controller at C. Assemble from the floor up.
 
-- **B** 314 <ItemLink id="valiertweaks:grand_part:0"/>
-- **F** 259 <ItemLink id="valiertweaks:grand_part:1"/>
-- **G** 60 <ItemLink id="valiertweaks:grand_part:2"/>
-- **K** 95 <ItemLink id="valiertweaks:grand_part:3"/>
-- **H** 6 <ItemLink id="valiertweaks:grand_part:4"/>
+| Block | Letter | How many | What may replace it |
+| --- | --- | --- | --- |
+| <ItemImage id="valiertweaks:grand_part:0"/> <ItemLink id="valiertweaks:grand_part:0"/> | **B** | 314 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:1"/> <ItemLink id="valiertweaks:grand_part:1"/> | **F** | 259 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:2"/> <ItemLink id="valiertweaks:grand_part:2"/> | **G** | 60 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:3"/> <ItemLink id="valiertweaks:grand_part:3"/> | **K** | 95 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:4"/> <ItemLink id="valiertweaks:grand_part:4"/> | **H** | 6 | Any [hatch](grand_hatches.md) |
 
 Each line reads front to back. Separate rows at each slash. Dots are empty. H marks the service positions.
 

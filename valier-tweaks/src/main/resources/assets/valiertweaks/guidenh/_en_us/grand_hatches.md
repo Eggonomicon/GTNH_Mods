@@ -18,7 +18,7 @@ navigation:
 
 A large machine needs **none** of them. Every block of it takes and gives items, fluids, essentia and power.
 
-A hatch lets only its own kind through. That is useful when one pipe would take what is not meant for it. It goes in the place of a <ItemImage id="valiertweaks:grand_part:4"/> <ItemLink id="valiertweaks:grand_part:4"/>, one of the two at the back.
+A hatch lets only its own kind through. That is useful when one pipe would take what is not meant for it. It goes in the place of a <ItemImage id="valiertweaks:grand_part:4"/> <ItemLink id="valiertweaks:grand_part:4"/>. Each page says how many places there are, and which hatches fit.
 
 | Hatch | What it is for |
 | --- | --- |

@@ -261,7 +261,7 @@ final class NuclearSaltWork extends SoloWork {
             if (a==null || a.job!=j) return false;
         }
         if (!a.row.mEnabled || a.row.mFakeRecipe || a.row.mHidden) return false;
-        boolean commit=j.total-j.done<=10;
+        boolean commit=GrandWork.last(m,j);
         if (restore || commit || m.status==TileRecipeMachine.FULL || m.changed && m.clock%20==0) {
             if (commit && !same(a.row,j)) return false;
             if (!m.fits(j.out,j.fluid,j.parallel)) { m.why=TileRecipeMachine.FULL; return false; }

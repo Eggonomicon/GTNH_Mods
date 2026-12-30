@@ -34,11 +34,13 @@ Only matching loaded cells with mining permission count. A larger setting cannot
 
 9 wide, 9 deep and 14 high. Use one controller at C. Assemble from the floor up.
 
-- **B** 432 <ItemLink id="valiertweaks:grand_part:0"/>
-- **F** 300 <ItemLink id="valiertweaks:grand_part:1"/>
-- **G** 224 <ItemLink id="valiertweaks:grand_part:2"/>
-- **K** 173 <ItemLink id="valiertweaks:grand_part:3"/>
-- **H** 4 <ItemLink id="valiertweaks:grand_part:4"/>
+| Block | Letter | How many | What may replace it |
+| --- | --- | --- | --- |
+| <ItemImage id="valiertweaks:grand_part:0"/> <ItemLink id="valiertweaks:grand_part:0"/> | **B** | 432 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:1"/> <ItemLink id="valiertweaks:grand_part:1"/> | **F** | 300 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:2"/> <ItemLink id="valiertweaks:grand_part:2"/> | **G** | 224 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:3"/> <ItemLink id="valiertweaks:grand_part:3"/> | **K** | 173 | Nothing |
+| <ItemImage id="valiertweaks:grand_part:4"/> <ItemLink id="valiertweaks:grand_part:4"/> | **H** | 4 | Any [hatch](grand_hatches.md) |
 
 Each line reads front to back. Separate rows at each slash. Dots are empty. H marks the service positions.
 
