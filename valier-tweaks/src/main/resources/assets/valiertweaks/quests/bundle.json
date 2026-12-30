@@ -1985,6 +1985,14 @@
       "sizeY:3": 24,
       "x:3": 672,
       "y:3": 1344
+     },
+     "206:10": {
+      "questIDHigh:4": -8237804544667001023,
+      "questIDLow:4": -4744201534775179663,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 720,
+      "y:3": 1344
      }
     }
    }
@@ -29657,7 +29665,93 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -1404281593000405419,
+     "questIDLow:4": -4665646769080147443
+    },
+    "1:10": {
+     "questIDHigh:4": 4338938880765940188,
+     "questIDLow:4": -5128487994952522566
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nMk III fuel and better give the Celestial Crucible ten times the EU of Mk I and more. The Astral Fractionator makes them in half the time of GregTech's refinery, for half the EU, in a cube of nine blocks.\n\n§eTry it§r\nIn a UHV assembler make eight Refinery Window Banks, four Shielded Refinery Frames and the Refinery Heart. Craft it with GregTech's Naquadah Fuel Refinery and build what the projector shows. Fit a UHV core, and put 64 field coils of grade 1 in slot 8 and 8 in slot 9.\n\n§eCheck the result§r\nPut 4 extremely unstable naquadah dust, 27 tiberium dust, 2 high density uranium and 1 high density plutonium in the first slots. Pipe in 800 mB of heavy and 1,000 mB of light naquadah fuel. After two and a half seconds it has 100 mB of Mk III.\n\n§eIf it stalls§r\nIt needs 1,100,000 EU a tick. All 72 coils must be of one grade, and at least the grade the fuel asks for. They are not used up. Leave the circuit at 0.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 15,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_4"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lAstral Fractionator",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -8237804544667001023,
+   "questIDLow:4": -4744201534775179663,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 15,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_4"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
   }
  ],
- "version": "d52eba40765c0832"
+ "version": "f7c4dfbeb0b73d3d"
 }

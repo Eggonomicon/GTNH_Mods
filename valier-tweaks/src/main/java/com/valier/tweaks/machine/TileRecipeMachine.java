@@ -587,7 +587,7 @@ public abstract class TileRecipeMachine extends TileMachine {
         if (!t.hasKey("Job")) return;
         NBTTagCompound j = t.getCompoundTag("Job");
         Job n = new Job();
-        n.out = new ItemStack[Math.max(0, Math.min(32, j.getInteger("Items")))];
+        n.out = new ItemStack[Math.max(0, Math.min(HOLD, j.getInteger("Items")))];
         stacks(j.getTagList("Out", 10), n.out);
         n.chance = java.util.Arrays.copyOf(j.getIntArray("Chance"), n.out.length);
         n.fluid = new FluidStack[Math.max(0, Math.min(32, j.getInteger("Fluids")))];

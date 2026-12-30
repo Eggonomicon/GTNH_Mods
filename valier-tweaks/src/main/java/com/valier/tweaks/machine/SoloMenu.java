@@ -122,6 +122,11 @@ public class SoloMenu extends RecipeMenu {
 
     @Override
     boolean mayGo(int slot, ItemStack st) {
+        if (kind == GrandKind.NAQUADAH_REFINERY && slot >= 0 && slot < TileRecipeMachine.IN) {
+            if (!MachineProfile.gregTech() || st == null) return false;
+            if (m instanceof TileGrandMachine) return m.valid(slot,st);
+            return slot >= 7 ? RefineryWork.coil(st)>0 : RefineryWork.coil(st)==0;
+        }
         if (PowerRules.engine(kind) && slot >= 0 && slot < TileRecipeMachine.IN) return EngineWork.slot((GrandKind) kind, slot, st);
         if (routing() && slot == TileSoloMachine.CORE) return false;
         if (routing() && slot < TileRecipeMachine.IN) return st != null; // the server knows its samples
@@ -132,6 +137,11 @@ public class SoloMenu extends RecipeMenu {
 
     @Override
     boolean fits(int slot, ItemStack st) {
+        if (kind == GrandKind.NAQUADAH_REFINERY && slot >= 0 && slot < TileRecipeMachine.IN) {
+            if (!MachineProfile.gregTech() || st == null) return false;
+            if (m instanceof TileGrandMachine) return m.valid(slot,st);
+            return slot >= 7 ? RefineryWork.coil(st)>0 : RefineryWork.coil(st)==0;
+        }
         if (PowerRules.engine(kind) && slot >= 0 && slot < TileRecipeMachine.IN) return EngineWork.slot((GrandKind) kind, slot, st);
         if (routing() && slot == TileSoloMachine.CORE) return false;
         if (kind == SoloKind.DRAWER_FRAMER && slot >= 0 && slot < TileRecipeMachine.IN) return MachineProfile.gregTech() && FinishWork.slot(slot, st);

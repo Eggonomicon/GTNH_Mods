@@ -128,6 +128,9 @@ PAGES = {
     'celestial_crucible': ('large_reactor', None, 'EU by the million from liquid naquadah fuels, twice as fast as GregTech\'s large reactor.',
         [CORE % 'UV', 'Pipe in a liquid naquadah fuel, and liquid air.', 'If you like, pipe in a coolant for more EU, and an exciter to burn more at once.', 'Take the EU from the **front** of the controller.', 'Take the spent fuel out of any side.'],
         ['Nothing takes the EU, or the cable is too thin.', 'The spent fuel has no room.', 'Liquid air or the exciter ran out.'], None),
+    'astral_fractionator': ('refinery', None, 'Liquid naquadah fuels, Mk III to Mk VI, in half the time for half the EU.',
+        [CORE % 'UHV', 'Put 64 field restriction coils in slot 8 and 8 of the same grade in slot 9.', 'Put the ingredients in the first seven slots and pipe in the fuels.', 'Take the finished fuel out of any side.'],
+        ['The coils are missing, mixed, or of too low a grade.', 'It needs a better core for this fuel.', 'The finished fuel has no room.'], None),
 }
 OC = '| x2, x3, x4 | Not possible | That many times the speed, for no more EU, steam or fuel |\n'
 MORE = {'astral_research_station': 'Each unit of computation counts that many times', 'aether_elevator_relay': 'Sends that many times as much. The extra EU is made of magic: one charge for every 32 EU',

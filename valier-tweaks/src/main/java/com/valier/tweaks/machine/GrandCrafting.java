@@ -204,6 +204,24 @@ final class GrandCrafting {
                     'B', "plateBrass", 'K', core);
                 continue;
             }
+            if (k == GrandKind.NAQUADAH_REFINERY) {
+                if (!RefineryWork.available()) continue;
+                ValierRecipes.assembler(ItemContainment.pack(2,1),20,1966080,
+                    containment(gregtech.api.casing.Casings.NaquadahFuelRefineryCasing,60),
+                    containment(gregtech.api.casing.Casings.FieldRestrictionGlass,24));
+                ValierRecipes.assembler(ItemContainment.pack(3,1),40,1966080,
+                    ItemContainment.pack(2,2),
+                    containment(gregtech.api.casing.Casings.EuropiumReinforcedRadiationProofMachineCasing,31),
+                    containment(gregtech.api.casing.Casings.RadiantProofSteelFrameBox,16));
+                ValierRecipes.assembler(ItemContainment.pack(4,1),60,1966080,
+                    ItemContainment.pack(3,4), containment(gregtech.api.casing.Casings.NaquadahFuelRefineryCasing,3),
+                    ItemList.Hatch_Dynamo_UHV.get(1), ItemList.Hatch_Energy_UHV.get(1), ItemList.Hatch_Maintenance.get(1));
+                SoloCrafting.craft(BlockGrandMachine.item(k,1),"ADX","LBY","CKC",
+                    'A', ItemList.Hatch_Input_Bus_UV, 'D', RefineryWork.donor(), 'X', "plateBrass",
+                    'L', ItemList.Hatch_Output_UHV, 'B', ItemContainment.pack(4,1), 'Y', ItemList.Hatch_Input_UHV,
+                    'C', ValierRecipes.circuit(9), 'K', core);
+                continue;
+            }
             if (k == GrandKind.ALLOY_CRUCIBLE) {
                 gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList machine =
                     gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Industrial_AlloyBlastSmelter;

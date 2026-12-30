@@ -88,13 +88,13 @@ public final class DevProgress {
     /** One row of machines a tick, so that no tick is long. */
     private static int laid;
 
-    /** The client only gets the chunks around its spawn, so the rows lie in three blocks beside each other. */
+    /** The client only gets the chunks around its spawn, so the rows lie in blocks of eight around it. */
     private static int ox(int k) {
-        return k >= 8 && k < 16 ? 130 : 0;
+        return k >= 32 ? -140 : k / 8 % 2 * 130;
     }
 
     private static int oz(int k) {
-        return k < 16 ? BACK + k % 8 * BACK : -56 - (k - 16) * BACK;
+        return k / 16 == 1 || k >= 40 ? -56 - k % 8 * BACK : BACK + k % 8 * BACK;
     }
 
     private static int fx(int k) {

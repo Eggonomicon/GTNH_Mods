@@ -75,6 +75,7 @@ public class TileGrandMachine extends TileSoloMachine {
     int wants(net.minecraft.item.ItemStack s) {
         if (!MachineProfile.gregTech()) return 0;
         GrandKind k = kind();
+        if (k == GrandKind.NAQUADAH_REFINERY) return RefineryWork.wants(this,s);
         return k == GrandKind.ASSEMBLY ? AssemblyWork.wants(this, s) : k == GrandKind.CIRCUIT_LINE ? CircuitWork.wants(this, s) : k == GrandKind.RESEARCH ? ResearchWork.wants(this, s) : 0;
     }
 
@@ -92,6 +93,8 @@ public class TileGrandMachine extends TileSoloMachine {
             return s != null && MachineProfile.canRun(this) && passes(s) && AssemblyWork.slot(this, slot, s);
         if (kind() == GrandKind.LARGE_REACTOR && slot >= 0 && slot < IN) return false;
         if (!super.valid(slot, s)) return false;
+        if (kind() == GrandKind.NAQUADAH_REFINERY && slot >= 0 && slot < IN)
+            return MachineProfile.gregTech() && RefineryWork.slot(this,slot,s);
         if (slot >= 0 && slot < IN && (kind() == GrandKind.MOLECULAR || kind() == GrandKind.ELEVATOR)) return false;
         if (slot >= 0 && slot < IN && kind() == GrandKind.FUSION)
             return MachineProfile.gregTech() && FusionWork.slot(slot, s);
@@ -109,6 +112,8 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     public int parallel() {
         GrandKind k = kind();
+        if (k == GrandKind.NAQUADAH_REFINERY)
+            return MachineProfile.gregTech() ? RefineryWork.parallel(this) : 1;
         if (k == GrandKind.LARGE_REACTOR) return 1;
         if (k == GrandKind.RESEARCH || k == GrandKind.SIPHON || k == GrandKind.ELEVATOR || k == GrandKind.FUSION || k == GrandKind.STAR_FORGE || k == GrandKind.HARMONY || PowerRules.rotating(k) || PowerRules.engine(k) || k == GrandKind.AIR_FILTER || k == GrandKind.THERMAL_BOILER || k == GrandKind.COOLING || k == GrandKind.EXTREME) return 1;
         if (k == GrandKind.MOLECULAR) return MachineProfile.patterns() ? MolecularBridge.parallel(tier()) : 1;
@@ -231,6 +236,13 @@ public class TileGrandMachine extends TileSoloMachine {
         if (job != null && kind() == GrandKind.GREENHOUSE && (!MachineProfile.gregTech() || !GardenWork.ready(this))) {
             status = why == 0 ? STOPPED : why;
             used = level = 0;
+            updateAlarm();
+            return;
+        }
+        if (job != null && kind() == GrandKind.NAQUADAH_REFINERY && (!MachineProfile.gregTech() || !RefineryWork.ready(this))) {
+            status = why == 0 ? STOPPED : why;
+            used = level = 0;
+            onMagic = false;
             updateAlarm();
             return;
         }

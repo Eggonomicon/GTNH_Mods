@@ -78,6 +78,7 @@ public class GrandSelfTest {
         step("turbines32", this::turbines32);
         step("engines33", this::engines33);
         step("liquid36", this::liquid36);
+        step("refinery37", this::refinery37);
         step("thermal24", this::thermal24);
         step("harmony18", this::harmony18);
         step("starforge17", this::starforge17);
@@ -295,6 +296,58 @@ public class GrandSelfTest {
         check(m.volts()==524288L && PowerRules.packets(k,0,false)==16
             && PowerRules.packets(k,0,true)==0 && !m.valid(0,LargeReactorWork.donor()),"UV front power only");
         check(ItemContainment.pack(0,3).getMaxStackSize()>=3 && !ItemContainment.pack(0,1).isItemEqual(ItemContainment.pack(1,1)),"reactor hardware");
+        clear();
+    }
+
+    private void refinery37() {
+        GrandKind k=GrandKind.NAQUADAH_REFINERY;
+        TileGrandMachine m=machine(k,3);
+        check(m.length==9 && !m.pulls() && k.shape.top()==9, "refinery frame");
+        check(RefineryWork.available() && GrandWork.of(k) instanceof RefineryWork, "refinery donor");
+        SoloSelfTest.tier(m,9);
+        check(m.volts()==2097152L && !m.valid(7,RefineryWork.donor()) && !m.valid(8,RefineryWork.donor()), "reserved coils");
+        check(!ItemContainment.pack(4,1).isItemEqual(ItemContainment.pack(3,1)), "UHV hardware");
+        // Mk III plain and at x4, and Mk IV that needs better coils
+        String s = "";
+        net.minecraft.block.Block[] coils = { goodgenerator.loader.Loaders.FRF_Coil_1, goodgenerator.loader.Loaders.FRF_Coil_2, goodgenerator.loader.Loaders.FRF_Coil_3, goodgenerator.loader.Loaders.FRF_Coil_4 };
+        int tried = 0;
+        for (GTRecipe r : goodgenerator.api.recipe.GoodGeneratorRecipeMaps.naquadahFuelRefineFactoryRecipes.getAllRecipes()) for (int level = 0; level < 4; level += 3) {
+            if (!r.mEnabled || r.mFakeRecipe) continue;
+            tried++;
+            SoloSelfTest.fresh(m);
+            SoloSelfTest.tier(m, 12);
+            for (int i = 0; i < r.mInputs.length; i++) m.slots[i] = r.mInputs[i].copy();
+            for (int i = 0; i < r.mFluidInputs.length; i++) m.fluidIn[i] = r.mFluidInputs[i].copy();
+            FluidStack out = r.mFluidOutputs[0];
+            String name = out.getFluid().getName() + " " + out.amount;
+            m.overclock = level;
+            m.charge = 100_000;
+            if (r.mSpecialValue > 1) { // weaker coils won't do
+                m.slots[7] = new ItemStack(coils[r.mSpecialValue - 2], 64);
+                m.slots[8] = new ItemStack(coils[r.mSpecialValue - 2], 8);
+                m.changed = true;
+                for (int i = 0; i < 3; i++) m.updateEntity();
+                if (m.job != null) s += name + " runs on weaker coils; ";
+            }
+            m.slots[7] = new ItemStack(coils[r.mSpecialValue - 1], 64);
+            m.slots[8] = new ItemStack(coils[r.mSpecialValue - 1], 8);
+            m.changed = true;
+            double paid = 0;
+            int ticks = 0;
+            while (m.fluidOut[0] == null && ticks < 1000) {
+                m.eu = m.euCap();
+                m.updateEntity();
+                paid += m.euCap() - m.eu;
+                ticks++;
+            }
+            double theirs = (double) r.mEUt * r.mDuration;
+            SelfTest.log(String.format("RIVAL Astral Fractionator %s at x%d: %d ticks, %,.0f EU; GregTech's %d and %,.0f", name, level + 1, ticks, paid, r.mDuration, theirs));
+            boolean left = m.slots[7] != null && m.slots[7].stackSize == 64 && m.slots[8] != null && m.slots[8].stackSize == 8;
+            for (int i = 0; i < 7; i++) left &= m.slots[i] == null;
+            if (m.fluidOut[0] == null || !m.fluidOut[0].isFluidStackIdentical(out) || !left || paid > theirs * .56 || ticks > Math.max(4, r.mDuration * .5 / (level + 1) + 4))
+                s += name + " x" + (level + 1) + ": " + m.fluidOut[0] + " in " + ticks + " for " + (long) paid + " of " + (long) theirs + ", " + left + ", stands at " + m.status + "; ";
+        }
+        check(tried > 8 && s.isEmpty(), "Astral Fractionator: all " + tried / 2 + " fuels in half the time for half the EU, in a quarter of that at x4, with the right coils, which stay (" + s + ")");
         clear();
     }
 

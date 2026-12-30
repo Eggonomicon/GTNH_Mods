@@ -70,6 +70,11 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "Take the EU from the front (16 A, 64 A at x4) and the spent fuel out of any side.");
             return;
         }
+        if (k == GrandKind.NAQUADAH_REFINERY) {
+            tip.add(g + "Needs a UHV core, and 72 field restriction coils of one grade: 64 in slot 8, 8 in slot 9.");
+            tip.add(l + "The ingredients go in the first seven slots. The coils stay.");
+            return;
+        }
         if (PowerRules.managed(k)) {
             if (PowerRules.source(k)) tip.add(g + "EU leaves the front. Other sides accept fuel or equipment.");
             else if (PowerRules.link(k)) tip.add(g + "Front out. Other sides in. A core sets the rated voltage.");

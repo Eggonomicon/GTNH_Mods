@@ -10587,6 +10587,34 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "key": "machines.grand_astral_fractionator",
+      "name": "§b§lAstral Fractionator",
+      "desc": "§eWhy§r\nMk III fuel and better give the Celestial Crucible ten times the EU of Mk I and more. The Astral Fractionator makes them in half the time of GregTech's refinery, for half the EU, in a cube of nine blocks.\n\n§eTry it§r\nIn a UHV assembler make eight Refinery Window Banks, four Shielded Refinery Frames and the Refinery Heart. Craft it with GregTech's Naquadah Fuel Refinery and build what the projector shows. Fit a UHV core, and put 64 field coils of grade 1 in slot 8 and 8 in slot 9.\n\n§eCheck the result§r\nPut 4 extremely unstable naquadah dust, 27 tiberium dust, 2 high density uranium and 1 high density plutonium in the first slots. Pipe in 800 mB of heavy and 1,000 mB of light naquadah fuel. After two and a half seconds it has 100 mB of Mk III.\n\n§eIf it stalls§r\nIt needs 1,100,000 EU a tick. All 72 coils must be of one grade, and at least the grade the fuel asks for. They are not used up. Leave the circuit at 0.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_4",
+        "damage": 15
+      },
+      "x": 720,
+      "y": 1344,
+      "requires": [
+        "machines.grand_celestial_crucible",
+        "machines.solo_resonance_reactor_v"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_4",
+              "damage": 15
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
     }
   ]
 }
