@@ -281,7 +281,7 @@ final class PreciseWork extends GrandWork {
                 return TileRecipeMachine.IDLE;
             if (GTUtility.isAnyIntegratedCircuit(s)) {
                 if (s.stackSize != 0 || selector == null || !TileMachine.same(s, selector)) return TileSoloMachine.PICK;
-            } else if (s.stackSize == 0) return TileRecipeMachine.IDLE;
+            } // else none of it is used up: a mold
             consumed += s.stackSize;
         }
         if (consumed == 0) return TileRecipeMachine.IDLE;

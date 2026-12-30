@@ -79,7 +79,7 @@ final class LateSaveTest {
     /** Those that work tick by tick in their own way never hold a job's outputs back. */
     private static boolean holds(TileSoloMachine b) {
         SoloWork w = SoloWork.of(b.kind());
-        return w == null || !w.ticks();
+        return !(b instanceof TileSignal) && (w == null || !w.ticks());
     }
 
     private static String text(TileMachine b) {

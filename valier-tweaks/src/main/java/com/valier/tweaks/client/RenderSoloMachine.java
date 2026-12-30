@@ -84,6 +84,13 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
     }
 
     /** Where a part is after t ticks at work. */
+    private static boolean visibleFor(TileSoloMachine b, int p, boolean on, boolean magic, int level) {
+        if (p==SoloMesh.MOVER2 && b instanceof com.valier.tweaks.machine.TileSignal)
+            return b.kind()==SoloKind.OWNER_DETECTOR ?
+                ((com.valier.tweaks.machine.TileSignal)b).isArmed() : b.shownSignal>=9;
+        return visible(p,on,magic,level);
+    }
+
     static boolean visible(int p, boolean on, boolean magic, int level) {
         if (p == SoloMesh.BOOST) return on && magic && level > 0;
         return p != SoloMesh.HOT || on;
@@ -206,6 +213,18 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
                 break;
             case SEISMIC:
                 if (p == SoloMesh.MOVER) move(0,.62-.94*Math.cos(t*.34),0);
+                break;
+            case ABSORBER:
+                if (p==SoloMesh.MOVER) spin(8,8.66,0,2.94*t,0,0,1);
+                break;
+            case OWNER_DETECTOR:
+                if (p==SoloMesh.MOVER) spin(8,0,7,1.44*t,0,1,0);
+                break;
+            case SIGNAL_LAMP:
+                if (p==SoloMesh.MOVER) move(0,(signal-8)*.28,0);
+                break;
+            case LIGHTNING:
+                if (p==SoloMesh.MOVER) spin(8,0,7,-3.2*t,0,1,0);
                 break;
             case BIO_LAB:
                 if (p==SoloMesh.MOVER) spin(8,0,7,3.16*t,0,1,0);
@@ -420,12 +439,12 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
         int light = w.getLightBrightnessForSkyBlocks(te.xCoord, te.yCoord, te.zCoord, 8);
         for (int g = 0; g < 2; g++) {
             boolean any = false;
-            for (int p = 1; p < SoloMesh.PARTS; p++) any |= l[p][g] != 0 && visible(p, on, magic, level);
+            for (int p = 1; p < SoloMesh.PARTS; p++) any |= l[p][g] != 0 && visibleFor(b, p, on, magic, level);
             if (!any) continue;
             int bright = g == 0 ? light : 0xF000F0;
             OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, bright & 0xFFFF, bright >> 16);
             for (int p = 1; p < SoloMesh.PARTS; p++) {
-                if (l[p][g] == 0 || !visible(p, on, magic, level)) continue;
+                if (l[p][g] == 0 || !visibleFor(b, p, on, magic, level)) continue;
                 GL11.glPushMatrix();
                 if (on && p != SoloMesh.BOOST) place(k, p, t, b.shownSignal);
                 GL11.glCallList(l[p][g]);

@@ -296,6 +296,24 @@ final class SoloCrafting {
                     'H', HULL[4], 'B', "plateBrass", 'K', core);
                 continue;
             }
+            if (TileSignal.handles(k)) {
+                if (!MachineProfile.gregTech()) continue;
+                boolean oath = k == SoloKind.OWNER_DETECTOR;
+                if (oath && !tectech.thing.CustomItemList.Machine_OwnerDetector.hasBeenSet()) continue;
+                craft(BlockSoloMachine.item(k, 1), "PGP", "RDR", "BKB", 'P', "plateBrass", 'G', "blockGlass", 'R', "dustRedstone", 'D',
+                    oath ? tectech.thing.CustomItemList.Machine_OwnerDetector.get(1) : net.minecraft.init.Blocks.redstone_lamp, 'B', net.minecraft.init.Items.comparator, 'K', core);
+                continue;
+            }
+            if (k == SoloKind.ABSORBER || k == SoloKind.LIGHTNING) {
+                if (!MachineProfile.gregTech()) continue;
+                boolean rod = k == SoloKind.LIGHTNING;
+                ItemList item = rod ? ItemList.Machine_HV_LightningRod : ItemList.MagicEnergyAbsorber_LV;
+                if (!item.hasBeenSet()) continue;
+                int v = rod ? 3 : 1;
+                craft(BlockSoloMachine.item(k, 1), "XTX", "CHC", "BKB", 'X', rod ? ItemList.Emitter_HV : ItemList.Emitter_LV, 'T', item.get(1), 'C',
+                    ValierRecipes.circuit(v), 'H', HULL[v], 'B', "plateBrass", 'K', core);
+                continue;
+            }
             if (k == SoloKind.BIO_LAB) {
                 if (!BioLabWork.available()) {
                     LATER.add(k);

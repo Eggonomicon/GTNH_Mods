@@ -76,6 +76,16 @@ abstract class GrandWork extends SoloWork {
                     && WindWork.available() ? new WindWork() : null;
             case PRECISE:
                 return MachineProfile.gregTech() && PreciseWork.available() ? new PreciseWork() : null;
+            case PILE:
+                return MachineProfile.gregTech() && PileWork.available() ? new PileWork() : null;
+            case TRANSFORM:
+                return MachineProfile.gregTech() && TransformWork.available() ? new TransformWork() : null;
+            case FISHING:
+                return MachineProfile.gregTech() && FishingWork.available() ? new FishingWork() : null;
+            case DIGESTER:
+                return MachineProfile.gregTech() && DigesterWork.available() ? new DigesterWork() : null;
+            case CHEMICAL:
+                return MachineProfile.gregTech() && ChemicalWork.available() ? new ChemicalWork() : null;
             case HARMONY:
                 return HarmonyWork.available() ? new HarmonyWork() : null;
             case STAR_FORGE:

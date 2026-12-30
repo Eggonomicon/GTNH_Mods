@@ -99,6 +99,10 @@ See [Growing crops and trees](farms.md) for the LV Crop Manager.
 
 [Dewglass Lab](bio.md) explains the ordinary inventory and recipe limits.
 
+[Rune Siphon and Storm Spire](storm.md) covers fixed-voltage enchantment and storm power.
+
+[Beacon and Lantern](signals.md) shows how to pair a presence signal with a lamp.
+
 ## Overclocking with magic
 
 | Level | Without magic | With magical charge |

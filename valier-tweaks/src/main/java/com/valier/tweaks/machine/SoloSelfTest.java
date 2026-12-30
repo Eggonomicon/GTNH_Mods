@@ -204,9 +204,16 @@ public class SoloSelfTest {
                 check(b instanceof TileSurvey && TileSurvey.available() && !b.pulls() && b.machine()==null && b.room()==0 && b.getSizeInventory()==0, "owner survey");
             if (TileEngraving.handles(k)) check(b instanceof TileEngraving && TileEngraving.available(k) && !b.pulls() && b.getSizeInventory() == 0 && b.room() == 0, k.title + " is a bench without slots");
             if (PowerRules.isotope(k)) check(IsotopeWork.donor(k) != null && SoloWork.of(k) instanceof IsotopeWork && b.pulls() && b.volts() == ItemVoltageCore.volts(IsotopeWork.tier(k)), k.title + " has its own voltage");
-            if (k == SoloKind.BIO_LAB && !BioLabWork.available()) for (int id : new int[] { 730, 12698, 12699, 32018 }) {
-                gregtech.api.interfaces.metatileentity.IMetaTileEntity g = gregtech.api.GregTechAPI.METATILEENTITIES[id];
-                SelfTest.log("machine " + id + " is " + (g == null ? null : g.getClass() + " " + g.getStackForm(1) + (g instanceof gregtech.api.metatileentity.implementations.MTEBasicMachine ? " " + ((gregtech.api.metatileentity.implementations.MTEBasicMachine) g).getRecipeMap() + " " + bartworks.API.recipe.BartWorksRecipeMaps.bioLabRecipes : "")));
+            if (TileSignal.handles(k)) {
+                check(b instanceof TileSignal && !b.pulls() && !b.burnsEssentia() && b.machine() == null && b.room() == 0 && b.euCap() == 0 && b.getSizeInventory() == 0, "signal block, no services");
+                check(!((TileSignal) b).isArmed() && b.comparator() == 0, "signal off on placement");
+            }
+            if (PowerRules.storm(k)) {
+                boolean rod = k == SoloKind.LIGHTNING;
+                check(rod || !b.pulls(), "no automatic enchantment feed");
+                check(SoloWork.of(k) instanceof StormWork && SoloWork.of(k).ticks(), "storm tick dispatch");
+                check(!b.burnsEssentia() && b.volts() == (rod ? 512 : 32) && b.euCap() == (rod ? StormWork.HV_CAP : StormWork.LV_CAP), "storm fixed storage");
+                check(PowerRules.source(k) && PowerRules.packets(k, 0, true) == 0 && PowerRules.packets(k, 0, false) == (rod ? 512 : 8), "storm output only");
             }
             if (k == SoloKind.BIO_LAB)
                 check(BioLabWork.available() && SoloWork.of(k) instanceof BioLabWork && b.parallel()==1,"one lab lane");
@@ -226,7 +233,7 @@ public class SoloSelfTest {
             ItemStack s = BlockSoloMachine.item(k, 1);
             List<ItemStack> drops = world.getBlock(b.xCoord, y, b.zCoord)
                 .getDrops(world, b.xCoord, y, b.zCoord, world.getBlockMetadata(b.xCoord, y, b.zCoord), 0);
-            if (b.kind() != k || b.tier() != (k==SoloKind.SEISMIC ? 4 : PowerRules.isotope(k) ? IsotopeWork.tier(k) : 1) || b.parallel() != (k==SoloKind.SEISMIC || k==SoloKind.BIO_LAB ? 1 : 1 + b.tier()) || b.length != 1 || drops.size() != 1 || !TileMachine.same(drops.get(0), s) || s.getDisplayName()
+            if (b.kind() != k || b.tier() != (k==SoloKind.LIGHTNING ? 3 : k==SoloKind.SEISMIC ? 4 : PowerRules.isotope(k) ? IsotopeWork.tier(k) : 1) || b.parallel() != (k==SoloKind.SEISMIC || k==SoloKind.BIO_LAB ? 1 : 1 + b.tier()) || b.length != 1 || drops.size() != 1 || !TileMachine.same(drops.get(0), s) || s.getDisplayName()
                 .contains("tile.") || !s.getDisplayName()
                     .equals(k.title)) bad += k + " (" + s.getDisplayName() + "); ";
         }

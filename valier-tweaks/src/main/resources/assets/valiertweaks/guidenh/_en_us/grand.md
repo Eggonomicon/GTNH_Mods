@@ -34,6 +34,11 @@ For the fuel-fired pair see [Fire and first steel](kilns.md). The electric machi
 - **[Bloom Chamber](bio.md)** attaches beside the Runic PCB Factory.
 - **[Gale Mill](wind.md)** shows the manual rotor socket and wind limits.
 - **[Prismatic Assembler](precision.md)** sets out the three hardware grades and two assembly modes.
+- **[Earthfire Retort](charcoal.md)** turns inventory logs into brittle blocks.
+- **[Prism Inverter](transform.md)** covers the six glass strips and the first dust exchange.
+- **[Tideglass Fishery](fishing.md)** shows the forty source cells and selector settings.
+- **[Solstice Digester](digester.md)** shows the coil ring and first Monazite exchange.
+- **[Alembic Court](chemical.md)** shows each layer and the catalyst position.
 - **One controller for every tier.** It is LV as crafted. Put in a [Voltage Core](voltage_cores.md) for MV and up. Each core makes it do more at once.
 - **16 A**, and 16 more for each energy hatch. Without EU it runs on magical charge, 32 EU for each.
 - **No hatch is needed.** Any block takes and gives everything. A [hatch](grand_hatches.md) is for when you want only one thing to go through.

@@ -122,6 +122,10 @@ public class SoloMenu extends RecipeMenu {
 
     @Override
     boolean mayGo(int slot, ItemStack st) {
+        if (kind==GrandKind.CHEMICAL && slot>=0 && slot<TileRecipeMachine.IN) {
+            if (!MachineProfile.gregTech() || st==null) return false;
+            return m instanceof TileGrandMachine ? m.valid(slot,st) : ChemicalWork.slot(null,slot,st);
+        }
         if (kind == GrandKind.NAQUADAH_REFINERY && slot >= 0 && slot < TileRecipeMachine.IN) {
             if (!MachineProfile.gregTech() || st == null) return false;
             if (m instanceof TileGrandMachine) return m.valid(slot,st);
@@ -129,16 +133,22 @@ public class SoloMenu extends RecipeMenu {
         }
         if (PowerRules.engine(kind) && slot >= 0 && slot < TileRecipeMachine.IN) return EngineWork.slot((GrandKind) kind, slot, st);
         if (kind==GrandKind.BIO_CHAMBER) return false;
+        if (kind == GrandKind.FISHING && slot>=0 && slot<TileRecipeMachine.IN) return false;
+        if (kind == GrandKind.PILE && slot == TileSoloMachine.CORE) return false;
         if (kind == GrandKind.WINDMILL && (slot == TileSoloMachine.CORE || slot>0 && slot<TileRecipeMachine.IN)) return false;
         if (routing() && slot == TileSoloMachine.CORE) return false;
         if (routing() && slot < TileRecipeMachine.IN) return st != null; // the server knows its samples
         if (kind == GrandKind.ASSEMBLY && slot < 18) return slot != 9 && takes(0, st);
         if (kind == SoloKind.DRAWER_FRAMER && slot >= 0 && slot < TileRecipeMachine.IN) return MachineProfile.gregTech() && FinishWork.slot(slot, st);
-        return slot == TileSoloMachine.CORE ? !PowerRules.solar(kind) && !PowerRules.isotope(kind) && ItemVoltageCore.is(st) : super.mayGo(slot, st);
+        return slot == TileSoloMachine.CORE ? !PowerRules.solar(kind) && !PowerRules.storm(kind) && !PowerRules.isotope(kind) && ItemVoltageCore.is(st) : super.mayGo(slot, st);
     }
 
     @Override
     boolean fits(int slot, ItemStack st) {
+        if (kind==GrandKind.CHEMICAL && slot>=0 && slot<TileRecipeMachine.IN) {
+            if (!MachineProfile.gregTech() || st==null) return false;
+            return m instanceof TileGrandMachine ? m.valid(slot,st) : ChemicalWork.slot(null,slot,st);
+        }
         if (kind == GrandKind.NAQUADAH_REFINERY && slot >= 0 && slot < TileRecipeMachine.IN) {
             if (!MachineProfile.gregTech() || st == null) return false;
             if (m instanceof TileGrandMachine) return m.valid(slot,st);
@@ -146,10 +156,12 @@ public class SoloMenu extends RecipeMenu {
         }
         if (PowerRules.engine(kind) && slot >= 0 && slot < TileRecipeMachine.IN) return EngineWork.slot((GrandKind) kind, slot, st);
         if (kind==GrandKind.BIO_CHAMBER) return false;
+        if (kind == GrandKind.FISHING && slot>=0 && slot<TileRecipeMachine.IN) return false;
+        if (kind == GrandKind.PILE && slot == TileSoloMachine.CORE) return false;
         if (kind == GrandKind.WINDMILL && (slot == TileSoloMachine.CORE || slot>0 && slot<TileRecipeMachine.IN)) return false;
         if (routing() && slot == TileSoloMachine.CORE) return false;
         if (kind == SoloKind.DRAWER_FRAMER && slot >= 0 && slot < TileRecipeMachine.IN) return MachineProfile.gregTech() && FinishWork.slot(slot, st);
-        return slot == TileSoloMachine.CORE ? !PowerRules.solar(kind) && !PowerRules.isotope(kind) && ItemVoltageCore.is(st) : super.fits(slot, st);
+        return slot == TileSoloMachine.CORE ? !PowerRules.solar(kind) && !PowerRules.storm(kind) && !PowerRules.isotope(kind) && ItemVoltageCore.is(st) : super.fits(slot, st);
     }
 
     public static Object server(EntityPlayer p, World w, int x, int y, int z) {

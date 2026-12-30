@@ -75,7 +75,12 @@ public enum GrandKind implements MachineKind {
     NAQUADAH_REFINERY("astral_fractionator", "Astral Fractionator", 0xEFB563, 0, true, 2, .5, 1.0),
     BIO_CHAMBER("bloom_chamber", "Bloom Chamber", 0xE991C0, 0, false, 0, 1, 0),
     WINDMILL("gale_mill", "Gale Mill", 0x9BE7D0, 1, false, 0, 1, 0),
-    PRECISE("prismatic_assembler", "Prismatic Assembler", 0x94D5FD, 0, true, 1, .4, .8, "Precision", "Assembler");
+    PRECISE("prismatic_assembler", "Prismatic Assembler", 0x94D5FD, 0, true, 1, .4, .8, "Precision", "Assembler"),
+    PILE("earthfire_retort", "Earthfire Retort", 0xF5A343, 0, false, 0, 1, 0),
+    TRANSFORM("prism_inverter", "Prism Inverter", 0x88DBE1, 0, false, 1, .4, .8),
+    FISHING("tideglass_fishery", "Tideglass Fishery", 0x53DFBD, 0, false, 1, .4, .8),
+    DIGESTER("solstice_digester", "Solstice Digester", 0xFFBB6A, 0, true, 1, .4, .8),
+    CHEMICAL("alembic_court", "Alembic Court", 0x71E7B5, 0, true, 1, .4, .8);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -189,6 +194,16 @@ public enum GrandKind implements MachineKind {
                 return "Kinetic mill. Fit a wind rotor seven blocks up. Primary LV grinding result only.";
             case PRECISE:
                 return "IV or higher. Match floor casings, precision units and tiered glass. Keep the trench clear.";
+            case PILE:
+                return "Use plain logs with no circuit. Reserve output space for every brittle charcoal block.";
+            case TRANSFORM:
+                return "LuV or higher. Fit thirty glass panels by hand. Clear the rear muffler.";
+            case FISHING:
+                return "40 water sources. Set 14 for fish, 15 for junk or 16 for treasure.";
+            case DIGESTER:
+                return "IV or higher. Fit 16 matching coils. Keep the centre clear and drain both products.";
+            case CHEMICAL:
+                return "MV or higher. Feed eight slots and load the catalyst in slot nine. Set the circuit dial.";
             case HARMONY:
                 return "Face the idle Eye. Supply plain hydrogen and helium through separate tanks.";
             case STAR_FORGE:

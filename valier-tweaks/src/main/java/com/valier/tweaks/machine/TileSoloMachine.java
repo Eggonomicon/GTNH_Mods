@@ -135,6 +135,8 @@ public class TileSoloMachine extends TileRecipeMachine
     }
 
     public int tier() {
+        if (kind() == SoloKind.ABSORBER) return 1;
+        if (kind() == SoloKind.LIGHTNING) return 3;
         return PowerRules.isotope(kind) ? PowerRules.isotopeTier(kind) : ItemVoltageCore.tier(slots[CORE]);
     }
 
@@ -189,10 +191,13 @@ public class TileSoloMachine extends TileRecipeMachine
     /** An infusion may have more parts than it has slots: it takes those straight from the barrels. */
     @Override
     boolean pulls() {
+        if (kind()==GrandKind.FISHING) return false;
+        if (kind()==SoloKind.ABSORBER) return false;
+        if (kind()==GrandKind.CHEMICAL) return false;
         if (kind() == GrandKind.NAQUADAH_REFINERY) return false;
         if (kind() == GrandKind.LARGE_REACTOR) return false;
         if (kind() == GrandKind.BIO_CHAMBER) return false;
-        if (kind() == GrandKind.WINDMILL) return false;
+        if (kind() == GrandKind.PILE || kind() == GrandKind.WINDMILL) return false;
         if (PowerRules.engine(kind())) return false; // spare controllers go in by hand
         if (RoutingWork.handles(kind()) || kind() == SoloKind.DRAWER_FRAMER) return false; // each of its slots has its own part
         return !SoloKind.genetics(kind()) && !GridWork.managed(kind()) && !PowerRules.solar(kind()) && kind() != SoloKind.INFUSER && kind() != GrandKind.CIRCUIT_LINE
@@ -225,6 +230,8 @@ public class TileSoloMachine extends TileRecipeMachine
     }
 
     double euCap() {
+        if (kind()==SoloKind.ABSORBER) return StormWork.LV_CAP;
+        if (kind()==SoloKind.LIGHTNING) return StormWork.HV_CAP;
         if (RoutingWork.handles(kind())) return 0;
         if (PowerRules.solar(kind())) return kind() == SoloKind.SOLAR_PANEL ? 4096 : 0;
         if (kind() == SoloKind.ACCUMULATOR) return volts() * 2048.0;
@@ -433,6 +440,7 @@ public class TileSoloMachine extends TileRecipeMachine
     /** The two that work with essentia don't burn it as magical fuel. */
     @Override
     boolean burnsEssentia() {
+        if (PowerRules.storm(kind())) return false;
         return kind() != SoloKind.TRANSPOSER && kind() != SoloKind.INFUSER;
     }
 
@@ -600,6 +608,10 @@ public class TileSoloMachine extends TileRecipeMachine
             p.addChatMessage(new ChatComponentText("No core required. Magic pays for extra transfers."));
             return true;
         }
+        if (kind()==GrandKind.PILE && ItemVoltageCore.is(held)) {
+            p.addChatMessage(new ChatComponentText("The retort runs without a voltage core."));
+            return true;
+        }
         if (kind()==GrandKind.WINDMILL && ItemVoltageCore.is(held)) {
             p.addChatMessage(new ChatComponentText("This mill takes wind power. Fit a rotor above."));
             return true;
@@ -607,6 +619,10 @@ public class TileSoloMachine extends TileRecipeMachine
         if (ItemVoltageCore.is(held)) { // swaps it with the one in there
             if (kind()==GrandKind.BIO_CHAMBER) {
                 p.addChatMessage(new ChatComponentText("Install the voltage core on the PCB Factory."));
+                return true;
+            }
+            if (PowerRules.storm(kind())) {
+                p.addChatMessage(new ChatComponentText("This generator has fixed voltage."));
                 return true;
             }
             if (PowerRules.isotope(kind())) {

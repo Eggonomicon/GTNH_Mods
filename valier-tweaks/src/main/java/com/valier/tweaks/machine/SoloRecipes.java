@@ -167,7 +167,7 @@ final class SoloRecipes {
     /** Why GregTech's own machine wouldn't run it here (a status of {@link TileSoloMachine}), or 0. */
     static int refuses(TileSoloMachine m, GTRecipe r) {
         if (m.kind() == SoloKind.DEHYDRATOR && m.tier() < 2) return TileSoloMachine.BETTER_CORE;
-        if (r.getMetadataOrDefault(GTRecipeConstants.COMPRESSION_TIER, 0) > 0 && m.kind() != GrandKind.CONDENSER) return TileRecipeMachine.IDLE;
+        if (r.getMetadataOrDefault(GTRecipeConstants.COMPRESSION_TIER, 0) > 0) return TileRecipeMachine.IDLE;
         if (r.mFluidOutputs.length > m.fluidOut.length) return TileSoloMachine.TOO_MANY; // a few by pipe; in cells they fit
         int v = r.mSpecialValue;
         if (GTMod.proxy.mLowGravProcessing && (v == -100 || v == -300) && !MTEBasicMachine.isValidForLowGravity(r, m.getWorldObj().provider.dimensionId))

@@ -2025,6 +2025,78 @@
       "sizeY:3": 24,
       "x:3": 672,
       "y:3": 1392
+     },
+     "211:10": {
+      "questIDHigh:4": -6791107356692752359,
+      "questIDLow:4": -8916191952392463216,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 720,
+      "y:3": 1392
+     },
+     "212:10": {
+      "questIDHigh:4": -6855591851664584144,
+      "questIDLow:4": -6033458202217070844,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 776,
+      "y:3": 576
+     },
+     "213:10": {
+      "questIDHigh:4": 4236884278618447412,
+      "questIDLow:4": -5814978824240776822,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 816,
+      "y:3": 576
+     },
+     "214:10": {
+      "questIDHigh:4": -4805201416981751453,
+      "questIDLow:4": -8242839692623204822,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 768,
+      "y:3": 1392
+     },
+     "215:10": {
+      "questIDHigh:4": -603668477427818858,
+      "questIDLow:4": -8180858313005643764,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 816,
+      "y:3": 1392
+     },
+     "216:10": {
+      "questIDHigh:4": 654716244442766422,
+      "questIDLow:4": -8984886695423140036,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 616,
+      "y:3": 616
+     },
+     "217:10": {
+      "questIDHigh:4": -1128391282550941622,
+      "questIDLow:4": -4881353625724631792,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 656,
+      "y:3": 616
+     },
+     "218:10": {
+      "questIDHigh:4": -3538652174620142325,
+      "questIDLow:4": -5544433582053668686,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 576,
+      "y:3": 1440
+     },
+     "219:10": {
+      "questIDHigh:4": -2325415293462487398,
+      "questIDLow:4": -8469589653551695552,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 624,
+      "y:3": 1440
      }
     }
    }
@@ -19841,7 +19913,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Some things are crafted at a table, thousands of times: tubes, casings, cables, hulls. An ME network can do it, one molecular assembler at a time.\n\n§eHow to use it:§r\n1. Put up to six things to make in the §6Make§r row, by hand or dragged from NEI.\n2. Feed the parts, or name their barrels in §6Items from§r. It only takes what those recipes need.\n3. It makes the first thing it has the parts for. Put parts before what is made of them, and it does the whole chain by itself.\n4. At EV it crafts 160 at a time.\n\n§eIf it stops:§r\n- Tools such as hammers and files stay in it and wear down. Send a spare with them.\n- §6Lacks§r names the first part it is missing.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]\n\n§eTry it§r\nChoose one item in Make and give the assembler exactly the needed components before adding any other target.\n\n§eCheck the result§r\nThe chosen item appears. Add a second target and watch which available recipe receives parts.\n\n§eIf it stalls§r\nClear earlier targets if a competing recipe consumes the same ingredients.",
+     "desc:8": "§eBefore crafting§r\nSave an Arcane Worktable for the top centre. Fit two EV robot arms beside the EV hull. Build one more Worktable if you still use it for small orders.\n\nSome things are crafted at a table, thousands of times: tubes, casings, cables, hulls. An ME network can do it, one molecular assembler at a time.\n\n§eHow to use it:§r\n1. Put up to six things to make in the §6Make§r row, by hand or dragged from NEI.\n2. Feed the parts, or name their barrels in §6Items from§r. It only takes what those recipes need.\n3. It makes the first thing it has the parts for. Put parts before what is made of them, and it does the whole chain by itself.\n4. At EV it crafts 160 at a time.\n\n§eIf it stops:§r\n- Tools such as hammers and files stay in it and wear down. Send a spare with them.\n- §6Lacks§r names the first part it is missing.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]\n\n§eTry it§r\nChoose one item in Make and give the assembler exactly the needed components before adding any other target.\n\n§eCheck the result§r\nThe chosen item appears. Add a second target and watch which available recipe receives parts.\n\n§eIf it stalls§r\nClear earlier targets if a competing recipe consumes the same ingredients.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -20002,7 +20074,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "Replication wants elements on data orbs. Bees and crops want scanning. So do the ore samples of your drills. One scanner does them in stacks.\n\n§eHow to use it:§r\n1. An element in, with an empty §6data orb§r: out comes an orb that a §6Replicator§r can use.\n2. An assembly line item in, with an empty §6data stick§r: its research. Copies are made the same way.\n3. Bees, saplings and seeds need a little §6honey§r in the tank.\n4. Send copies to a §6Crystal Data Bank§r and every assembly line of yours can read them.\n\n§eIf it stops:§r\n- Assembly line research needs the voltage of the item. Give it a better §6Voltage Core§r.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]\n\n§eTry it§r\nScan one supported elemental sample onto a blank orb and compare it with an assembly-line research stick.\n\n§eCheck the result§r\nThe orb identifies an element for replication. The stick records a different class of data.\n\n§eIf it stalls§r\nIf research waits, check its required voltage and supply the right recording medium.",
+     "desc:8": "§eBefore crafting§r\nSave an Arcane Analyzer for the top centre of the recipe. Place two EV sensors beside the EV hull. Put a blank recording medium in the finished machine.\n\nReplication wants elements on data orbs. Bees and crops want scanning. So do the ore samples of your drills. One scanner does them in stacks.\n\n§eHow to use it:§r\n1. An element in, with an empty §6data orb§r: out comes an orb that a §6Replicator§r can use.\n2. An assembly line item in, with an empty §6data stick§r: its research. Copies are made the same way.\n3. Bees, saplings and seeds need a little §6honey§r in the tank.\n4. Send copies to a §6Crystal Data Bank§r and every assembly line of yours can read them.\n\n§eIf it stops:§r\n- Assembly line research needs the voltage of the item. Give it a better §6Voltage Core§r.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]\n\n§eTry it§r\nScan one supported elemental sample onto a blank orb and compare it with an assembly-line research stick.\n\n§eCheck the result§r\nThe orb identifies an element for replication. The stick records a different class of data.\n\n§eIf it stalls§r\nIf research waits, check its required voltage and supply the right recording medium.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -20807,7 +20879,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "An iron singularity is 7,296 blocks of iron. You will need dozens of kinds, and more than one of each.\n\n§eHow to use it:§r\n1. §6Condense§r runs neutronium compressor recipes: singularities, from iron to eternal.\n2. §6Compress§r runs plain compressor recipes, by the stack.\n3. Name the block barrel in §6Items from§r. A singularity needs far more than one slot holds, and the machine draws from the barrel until it has enough.\n\n§eIf it stops:§r\n- It keeps what it has so far and waits. Nothing is lost when the barrel runs dry.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]\n\n§eTry it§r\nTry a small Compress job first. Then select Condense and compare the required block count for a singularity.\n\n§eCheck the result§r\nThe ordinary job confirms power. The singularity waits for the full quantity of its material.\n\n§eIf it stalls§r\nCheck the mode and stored quantity before sending another type of block.",
+     "desc:8": "Start with the Compress setting. Supply an ordinary compressor recipe from NEI. Make room for its full result and check that power is available.\n\n§eTry it§r\nRun one batch. Compare the output with the recipe page. Then look at the item count for a singularity in Condense.\n\n§eKnow the limit§r\nThe nine input slots can hold at most 576 stackable blocks. A named barrel can refill slots but cannot hold a reservation for this controller. Use a native high-capacity compressor for larger recipes. Recipes requiring black-hole compression need the corresponding native machine.\n\n§eIf it stalls§r\nCheck the selected setting, voltage, item count and free output space. Disconnect a bulk feed before changing products.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -22473,7 +22545,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eTry it§r\nGive the Skywell LV power. Try Still with water first. Drain the distilled water and select W-O2 with two separate product tanks.\n\n§eCheck the result§r\nA bucket of water gives 1,000 mB oxygen and 2,000 mB hydrogen. At HV, W-LQ gives liquid oxygen and still keeps the hydrogen. A-O2 and A-LQ split air and keep nitrogen.\n\n§eIf it stalls§r\nClear both products before changing modes. A full gas receiver stops the next batch. The liquid routes require an HV core even on magic.",
+     "desc:8": "§eBefore crafting§r\nKeep one Arcane Distillery, two Arcane Compressors and an Arcane Electrolyzer for this upgrade. Put the Distillery above the Electrolyzer, with a Compressor on either side of the Electrolyzer.\n\n§eTry it§r\nGive the Skywell LV power. Try Still with water first. Drain the distilled water and select W-O2 with two separate product tanks.\n\n§eCheck the result§r\nA bucket of water gives 1,000 mB oxygen and 2,000 mB hydrogen. At HV, W-LQ gives liquid oxygen and still keeps the hydrogen. A-O2 and A-LQ split air and keep nitrogen.\n\n§eIf it stalls§r\nClear both products before changing modes. A full gas receiver stops the next batch. The liquid routes require an HV core even on magic.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -30119,7 +30191,761 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nA charcoal pile without the digging: one brittle charcoal per log, in two fifths of the time. No fuel, no fire, no EU and no voltage core.\n\n§eTry it§r\nCraft it from GregTech's Charcoal Pile Igniter, four blocks of bricks and four dirt. Build the solid cube of five blocks the projector shows. Leave the circuit at 0.\n\n§eCheck the result§r\nPut in one oak log and take out one Brittle Charcoal. Craft that into a piece of charcoal, or place it and break it for one or two. A stack of logs takes 79 seconds, or 20 on full magic.\n\n§eIf it stalls§r\nIt takes every plain log, nine stacks at once, and starts with all that is in it: fill it before you switch it on. It needs room for as much charcoal as there are logs. For creosote use the Ember Cokery.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 3,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_5"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lEarthfire Retort",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -6791107356692752359,
+   "questIDLow:4": -8916191952392463216,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_5"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nDungeon loot turns into power. It pulls the enchantments off books and plain gear, for a tenth more EU than GregTech's Magic Energy Absorber and at twice the amps.\n\n§eTry it§r\nCraft it with the LV Magic Energy Absorber. Put an LV battery buffer or cable at its front. It has no voltage core.\n\n§eCheck the result§r\nPut in an enchanted book you don't need. Take out the plain book, and see the EU flow into the buffer. A book of Sharpness V gives 110,000 EU.\n\n§eIf it stalls§r\nThe enchantments are gone for good. Never connect a chest with gear you want to keep. It sends 2 amps of LV, and up to 8 on magic: choose a cable for that. Gear of other mods, or with marks it doesn't know, it leaves alone.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 3,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_7"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lArcane Rune Siphon",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -6855591851664584144,
+   "questIDLow:4": -6033458202217070844,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_7"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    },
+    "1:10": {
+     "questIDHigh:4": 8890548198443143926,
+     "questIDLow:4": -5783336493201444722
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nIt catches lightning: 52.5 million EU a strike. It leaks only half as fast as GregTech's Lightning Rod, so more of every strike reaches you, and magic keeps in most of the rest.\n\n§eTry it§r\nCraft it with the HV Lightning Rod. Stack GregTech's iron fences straight up from its top, under open sky, and put a few spare fences in it. Put HV battery buffers at its front.\n\n§eCheck the result§r\nWait for a thunderstorm. A strike uses up one spare fence, and the mast stays whole. Watch the buffer fill.\n\n§eIf it stalls§r\nIt sends up to 512 amps of HV. A thinner cable burns. Use its own line. The higher the mast, the more strikes. Rain without thunder works too, seldom, when the top is at height 128 or more. EU that nobody takes leaks away.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 4,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_7"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lArcane Storm Spire",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 4236884278618447412,
+   "questIDLow:4": -5814978824240776822,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_7"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 8890548198443143926,
+     "questIDLow:4": -5783336493201444722
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nGregTech's Molecular Transformer, two and a half times as fast for a third of the EU. It turns one thing into another: nether quartz into certus quartz, for a start.\n\n§eTry it§r\nResearch and build the Molecular Transformer first, then make an Inversion Coil in the assembler and upgrade it. Build what the projector shows. Then put up six columns of glass by hand, each five blocks high: 30 blocks. Fit a LuV core.\n\n§eCheck the result§r\nPut in one Nether Quartz Dust and take out one Certus Quartz Dust. Then try a stack: it does them one after another. NEI shows what else it can turn.\n\n§eIf it stalls§r\nAny glass GregTech knows will do, mixed too. Hold G over it to see where the columns go. Keep the block above the rightmost hatch at the back free. Leave the circuit at 0.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 4,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_5"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lPrism Inverter",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -4805201416981751453,
+   "questIDLow:4": -8242839692623204822,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_5"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nFish, junk and treasure without a rod. It fishes two and a half times as fast as GregTech's Fishing Port for a third of the EU, from the same list.\n\n§eTry it§r\nMake a Tidal Weir in the assembler and upgrade the Fishing Port with it. Build what the projector shows. Pour 40 water sources into the ring in its second layer. Fit an LV core.\n\n§eCheck the result§r\nSet the circuit to 14 for fish. After four seconds the first four casts are in. Then try 15 for junk and 16 for treasure.\n\n§eIf it stalls§r\nEvery block of the ring must be still water. Put nothing in the input slots. A cast can come up empty. Treasure doesn't stack, so take it out by pipe or tag. Magic makes it faster, not luckier.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 5,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_5"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lTideglass Fishery",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -603668477427818858,
+   "questIDLow:4": -8180858313005643764,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 5,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_5"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nIt knows whether you are there. It gives a full redstone signal while you are in its dimension, or while you are on the server at all. While it is off it costs the server nothing.\n\n§eTry it§r\nCraft it with the Owner Detector and place it yourself. Click it with an empty hand: once for this dimension, again for all dimensions, once more for off.\n\n§eCheck the result§r\nPut a Signal Lantern beside it. Set the beacon to this dimension: the lantern lights within a second. Sneak and click with an empty hand: it is off.\n\n§eIf it stalls§r\nEveryone who sees the light knows you are there. That is why it starts off, and why only the player who placed it can switch it.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 5,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_7"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lArcane Oath Beacon",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 654716244442766422,
+   "questIDLow:4": -8984886695423140036,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 5,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_7"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nA lamp that shows how strong a signal is, from 0 to 15, and not just on or off. A dark one costs the server nothing.\n\n§eTry it§r\nCraft it with a Redstone Lamp and place it beside a lever.\n\n§eCheck the result§r\nPull the lever: full light. Now run redstone dust between them and move the lantern away. It dims by one step a block.\n\n§eIf it stalls§r\nIf it stays lit, something else beside it gives a signal.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 6,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_7"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lArcane Signal Lantern",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -1128391282550941622,
+   "questIDLow:4": -4881353625724631792,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_7"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 8890548198443143926,
+     "questIDLow:4": -5783336493201444722
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nThe first step to the rare earths. It dissolves Monazite, Bastnasite and the like two and a half times as fast as GregTech's Digester, for a third of the EU.\n\n§eTry it§r\nMake an Acid Basin in the assembler and upgrade the Digester with it. Build what the projector shows. Then place 16 heating coils of one kind in the gaps of the second layer. Fit an IV core.\n\n§eCheck the result§r\nPut in 2 Crushed Monazite Ore and pipe in 700 mB of Nitric Acid. Take out 1 Silicon Dioxide Dust and pipe away 400 mB of Muddy Rare Earth (Monazite) Solution.\n\n§eIf it stalls§r\nNEI shows the heat a recipe needs: cupronickel coils give 1801 K, and a better core gives none. Keep the middle empty and the block above the right hatch at the back free. Give both products a way out.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 6,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_5"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lSolstice Digester",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -3538652174620142325,
+   "questIDLow:4": -5544433582053668686,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_5"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": -6026066687932738805,
+     "questIDLow:4": -7106250899783070877
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nFermentation base, plastics, rare acids: the Chemical Plant makes what no reactor can. The Alembic Court does all of it more than twice as fast, for a third of the EU.\n\n§eTry it§r\nBuild GregTech's Chemical Plant and its Catalyst Housing. Make an Alembic Manifold in the assembler and upgrade them. Project the lowest layer, then place 71 bronze casings, 57 MV machine casings, 27 cupronickel coils and 18 pipe casings of tier 1 as its guide page draws them. Fit an MV core.\n\n§eCheck the result§r\nSet the circuit to 4. Put in 32 sugar cane and pipe in 1,000 mB of distilled water. Pipe away 1,000 mB of Fermentation Base.\n\n§eIf it stalls§r\nEach kind of casing must be all alike. When NEI shows a catalyst, put one in the ninth slot by hand. Better metal casings unlock recipes, better coils make it faster, better pipes do more at once and spare the catalyst.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 7,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_5"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lAlembic Court",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -2325415293462487398,
+   "questIDLow:4": -8469589653551695552,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_5"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
   }
  ],
- "version": "6e134b7894e665dd"
+ "version": "61466139e683e3be"
 }

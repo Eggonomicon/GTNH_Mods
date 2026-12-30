@@ -20,7 +20,12 @@ public final class GrandShape extends Shape {
     private final int width, depth, left;
 
     private final boolean tower, basin;
+    private final boolean pile;
     private final boolean precision;
+    private final boolean inverter;
+    private final boolean fishery;
+    private final boolean alembic;
+    private final boolean digester;
     private final boolean windmill;
     private final boolean bloom;
     private final boolean refinery;
@@ -33,7 +38,12 @@ public final class GrandShape extends Shape {
     }
 
     GrandShape(String layout, String id) {
+        pile = "earthfire_retort".equals(id);
         precision = "prismatic_assembler".equals(id);
+        inverter = "prism_inverter".equals(id);
+        fishery = "tideglass_fishery".equals(id);
+        alembic = "alembic_court".equals(id);
+        digester = "solstice_digester".equals(id);
         windmill = "gale_mill".equals(id);
         bloom = "bloom_chamber".equals(id);
         refinery = "astral_fractionator".equals(id);
@@ -176,7 +186,7 @@ public final class GrandShape extends Shape {
 
     @Override
     public boolean fits(IBlockAccess w, int x, int y, int z, int kind) {
-        if ((precision || windmill || bloom || refinery || crucible || engine || tower || basin || flue != 0) && w instanceof net.minecraft.world.World && !((net.minecraft.world.World) w).blockExists(x, y, z)) return false;
+        if ((alembic || digester || fishery || inverter || pile || precision || windmill || bloom || refinery || crucible || engine || tower || basin || flue != 0) && w instanceof net.minecraft.world.World && !((net.minecraft.world.World) w).blockExists(x, y, z)) return false;
         Block b = w.getBlock(x, y, z);
         return b == ModBlocks.grandPart ? (w.getBlockMetadata(x, y, z) & 7) == kind : port(kind) && b == ModBlocks.grandHatch;
     }

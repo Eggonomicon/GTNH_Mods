@@ -85,6 +85,17 @@ public class ItemBlockSoloMachine extends ItemBlock {
             tip.add(l + "Click with one blank data stick, with the TNT in the hotbar slot to its right. It needs no EU.");
             return;
         }
+        if (TileSignal.handles(k)) {
+            tip.add(g + k.tip());
+            tip.add(l + (k == SoloKind.OWNER_DETECTOR ? "Redstone 15 while its owner is there. Others can see it." : "Shines as strongly as the redstone beside it. No core."));
+            return;
+        }
+        if (PowerRules.storm(k)) {
+            tip.add(g + k.tip());
+            tip.add(l + (k==SoloKind.LIGHTNING ? "Front output up to 512 A HV. Never feed a weak circuit." :
+                "Front output 2 A LV, up to 8 A on boost. Removes all enchants."));
+            return;
+        }
         if (PowerRules.solar(k)) {
             tip.add(g + (k == SoloKind.SOLAR_PANEL ? "Daylight to EU. Front emits at 8V."
                 : k == SoloKind.SOLAR_ADVANCED ? "Daylight + water. Clean rate 396 mB/s steam." : "Daylight + water. Clean rate 132 mB/s steam."));

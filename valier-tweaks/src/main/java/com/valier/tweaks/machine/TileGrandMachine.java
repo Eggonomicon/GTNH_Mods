@@ -75,6 +75,7 @@ public class TileGrandMachine extends TileSoloMachine {
     int wants(net.minecraft.item.ItemStack s) {
         if (!MachineProfile.gregTech()) return 0;
         GrandKind k = kind();
+        if (k==GrandKind.CHEMICAL) return MachineProfile.gregTech() ? ChemicalWork.wants(this,s) : 0;
         if (k == GrandKind.NAQUADAH_REFINERY) return RefineryWork.wants(this,s);
         if (k==GrandKind.WINDMILL)
             return cpw.mods.fml.common.Loader.isModLoaded("IC2") ? WindWork.wants(this,s) : 0;
@@ -98,7 +99,10 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind()==GrandKind.WINDMILL && slot>=0 && slot<IN)
             return slot==0 && super.valid(slot,s) && MachineProfile.gregTech() && cpw.mods.fml.common.Loader.isModLoaded("IC2")
                 && WindWork.wants(this,s)!=0;
+        if (kind()==GrandKind.FISHING && slot>=0 && slot<IN) return false;
         if (!super.valid(slot, s)) return false;
+        if (kind()==GrandKind.CHEMICAL && slot>=0 && slot<IN)
+            return MachineProfile.gregTech() && ChemicalWork.slot(this,slot,s);
         if (kind() == GrandKind.NAQUADAH_REFINERY && slot >= 0 && slot < IN)
             return MachineProfile.gregTech() && RefineryWork.slot(this,slot,s);
         if (slot >= 0 && slot < IN && (kind() == GrandKind.MOLECULAR || kind() == GrandKind.ELEVATOR)) return false;
@@ -122,18 +126,24 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     public int tier() {
-        return kind()==GrandKind.WINDMILL ? 1 : super.tier();
+        return kind()==GrandKind.PILE || kind()==GrandKind.WINDMILL ? 1 : super.tier();
     }
 
     @Override
     boolean pay(int lvl, boolean magic) {
+        if (kind()==GrandKind.PILE) return MachineProfile.gregTech() && PileWork.pay(this,lvl,magic);
         if (kind()!=GrandKind.WINDMILL) return super.pay(lvl,magic);
         return MachineProfile.gregTech() && cpw.mods.fml.common.Loader.isModLoaded("IC2") && WindWork.pay(this,lvl,magic);
     }
 
     @Override
     public int parallel() {
+        if (kind()==GrandKind.CHEMICAL) return MachineProfile.gregTech() ? ChemicalWork.parallel(this) : 1;
+        if (kind()==GrandKind.DIGESTER) return 1;
+        if (kind()==GrandKind.FISHING) return MachineProfile.gregTech() ? FishingWork.parallel(this) : 1;
+        if (kind()==GrandKind.TRANSFORM) return 1;
         if (kind()==GrandKind.PRECISE) return MachineProfile.gregTech() ? PreciseWork.parallel(this) : 1;
+        if (kind()==GrandKind.PILE) return IN * 64;
         if (kind()==GrandKind.WINDMILL) return 16;
         GrandKind k = kind();
         if (k == GrandKind.NAQUADAH_REFINERY)
@@ -158,12 +168,12 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     public long injectEnergyUnits(net.minecraftforge.common.util.ForgeDirection side, long volts, long amps) {
-        return kind()==GrandKind.WINDMILL || kind().kiln() || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN ? 0 : super.injectEnergyUnits(side, volts, amps);
+        return kind()==GrandKind.PILE || kind()==GrandKind.WINDMILL || kind().kiln() || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN ? 0 : super.injectEnergyUnits(side, volts, amps);
     }
 
     @Override
     public boolean inputEnergyFrom(net.minecraftforge.common.util.ForgeDirection side) {
-        return kind()!=GrandKind.WINDMILL && !kind().kiln() && kind() != GrandKind.THERMAL_BOILER && kind() != GrandKind.BIO_CHAMBER && kind() != GrandKind.COOLING && kind() != GrandKind.EXTREME && kind() != GrandKind.RAIN && super.inputEnergyFrom(side);
+        return kind()!=GrandKind.PILE && kind()!=GrandKind.WINDMILL && !kind().kiln() && kind() != GrandKind.THERMAL_BOILER && kind() != GrandKind.BIO_CHAMBER && kind() != GrandKind.COOLING && kind() != GrandKind.EXTREME && kind() != GrandKind.RAIN && super.inputEnergyFrom(side);
     }
 
     @Override
@@ -185,7 +195,7 @@ public class TileGrandMachine extends TileSoloMachine {
     double euCap() {
         if (PowerRules.engine(kind())) return volts() * 130.0; // two ticks at x4
         if (PowerRules.source(kind())) return volts() * 256.0;
-        if (kind()==GrandKind.WINDMILL || kind().kiln() || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN) return 0;
+        if (kind()==GrandKind.PILE || kind()==GrandKind.WINDMILL || kind().kiln() || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN) return 0;
         return volts() * (double) STORE * AMPS / 2;
     }
 
@@ -271,6 +281,34 @@ public class TileGrandMachine extends TileSoloMachine {
             return;
         }
         if (job != null && kind()==GrandKind.PRECISE && (!MachineProfile.gregTech() || !PreciseWork.ready(this))) {
+            status = why==0 ? STOPPED : why;
+            used = level = 0;
+            onMagic = false;
+            updateAlarm();
+            return;
+        }
+        if (job != null && kind()==GrandKind.TRANSFORM && (!MachineProfile.gregTech() || !TransformWork.ready(this))) {
+            status = why==0 ? STOPPED : why;
+            used = level = 0;
+            onMagic = false;
+            updateAlarm();
+            return;
+        }
+        if (job != null && kind()==GrandKind.FISHING && (!MachineProfile.gregTech() || !FishingWork.ready(this))) {
+            status = why==0 ? STOPPED : why;
+            used = level = 0;
+            onMagic = false;
+            updateAlarm();
+            return;
+        }
+        if (job != null && kind()==GrandKind.DIGESTER && (!MachineProfile.gregTech() || !DigesterWork.ready(this))) {
+            status = why==0 ? STOPPED : why;
+            used = level = 0;
+            onMagic = false;
+            updateAlarm();
+            return;
+        }
+        if (job != null && kind()==GrandKind.CHEMICAL && (!MachineProfile.gregTech() || !ChemicalWork.ready(this))) {
             status = why==0 ? STOPPED : why;
             used = level = 0;
             onMagic = false;

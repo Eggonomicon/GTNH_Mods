@@ -104,9 +104,10 @@ final class SliceSelfTest {
             all++;
             for (int level = 0; level < 4; level += 3) {
                 TileSoloMachine b = solo(SoloKind.BIO_LAB, SoloSelfTest.tierFor(r));
+                int most = Math.min(8, 64 / r.mInputs[1].stackSize);
                 for (int i = 0; i < 2; i++) {
                     b.slots[i] = r.mInputs[i].copy();
-                    b.slots[i].stackSize = 8;
+                    b.slots[i].stackSize = most * r.mInputs[i].stackSize;
                 }
                 b.fluidIn[0] = r.mFluidInputs[0].copy();
                 b.fluidIn[0].amount = Math.min(b.fluidCap(), 8 * r.mFluidInputs[0].amount);

@@ -90,6 +90,31 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "Fit 42 roof units, 21 floor casings and 42 EV+ glass by hand.");
             return;
         }
+        if (k == GrandKind.PILE) {
+            tip.add(g + "Sealed charcoal kiln. Load up to nine stacks of plain logs.");
+            tip.add(l + "One brittle block per log. No core or fire. Magic speeds a paid job.");
+            return;
+        }
+        if (k == GrandKind.TRANSFORM) {
+            tip.add(g + "LuV molecular transformation. Four working amps, one lane.");
+            tip.add(l + "Fit all six glass columns. The rear vent must stay open.");
+            return;
+        }
+        if (k == GrandKind.FISHING) {
+            tip.add(g + "LV or higher. Use 40 still water blocks. No rod or bait required.");
+            tip.add(l + "Set circuit 14, 15 or 16. Keep space free for unstackable items.");
+            return;
+        }
+        if (k == GrandKind.DIGESTER) {
+            tip.add(g + "IV or higher. Check the Digester heat requirement in NEI.");
+            tip.add(l + "Fit 16 matching heating coils on layer two. Leave the circuit unset.");
+            return;
+        }
+        if (k == GrandKind.CHEMICAL) {
+            tip.add(g + "Use the guide for all seven layers. Four working amps maximum.");
+            tip.add(l + "Keep ingredients separate from the single catalyst in slot nine.");
+            return;
+        }
         if (PowerRules.managed(k)) {
             if (PowerRules.source(k)) tip.add(g + "EU leaves the front. Other sides accept fuel or equipment.");
             else if (PowerRules.link(k)) tip.add(g + "Front out. Other sides in. A core sets the rated voltage.");

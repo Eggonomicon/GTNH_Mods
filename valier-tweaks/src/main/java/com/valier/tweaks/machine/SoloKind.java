@@ -107,7 +107,11 @@ public enum SoloKind implements MachineKind {
     NAQUADAH_REACTOR_III("resonance_reactor_iii", "Resonance Reactor III", 0x70B6F2, 0, false),
     NAQUADAH_REACTOR_V("resonance_reactor_v", "Resonance Reactor V", 0xFE859E, 0, false),
     SEISMIC("echo_sounder", "Echo Sounder", 0x48DCD1, 0, false),
-    BIO_LAB("dewglass_lab", "Dewglass Lab", 0x89E8AC, 2, true);
+    BIO_LAB("dewglass_lab", "Dewglass Lab", 0x89E8AC, 2, true),
+    ABSORBER("rune_siphon", "Rune Siphon", 0xDBA4FC, 0, false),
+    LIGHTNING("storm_spire", "Storm Spire", 0xA4E7FF, 0, false),
+    OWNER_DETECTOR("oath_beacon", "Oath Beacon", 0x74E8CD, 0, false),
+    SIGNAL_LAMP("signal_lantern", "Signal Lantern", 0xFFE191, 0, false);
 
     /** One recipe at a time, whatever the core. */
     static boolean oneLane(MachineKind k) {
@@ -234,6 +238,14 @@ public enum SoloKind implements MachineKind {
                 return "Burns naquadria rods or long tiberium rods and gives UV. It needs no core.";
             case SEISMIC:
                 return "Finds the ores and oil around it and writes them on a data stick, for 16 TNT.";
+            case OWNER_DETECTOR:
+                return "Off by default. Empty hand cycles local, all worlds, off. Sneak-click to turn off.";
+            case SIGNAL_LAMP:
+                return "Redstone strength sets light from 0 to 15. No energy, fuel or inventory.";
+            case ABSORBER:
+                return "LV. Spend an enchantment for energy. Use expendable books or tools.";
+            case LIGHTNING:
+                return "HV. Fit a GT iron fence mast. Leave clear sky above. Load spare fences for thunder.";
             case BIO_LAB:
                 return "HV core or higher. Standard Bio Laboratory recipes only. No circuit or special module.";
             case RTG:
@@ -309,7 +321,7 @@ public enum SoloKind implements MachineKind {
 
     /** It does its work a few at a time, more with each core; the rest work in their own way. */
     public boolean batches() {
-        return this != BIO_LAB && this != SEISMIC && this != NAME_REMOVER && this != MODIFICATION_TABLE && this != AUTO_CHISEL && this != DRAWER_FRAMER && this != ITEM_ROUTER && this != RECIPE_FILTER && !genetics(this) && this != RAY_OVEN && this != FROST_PARLOUR && this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
+        return this != OWNER_DETECTOR && this != SIGNAL_LAMP && this != BIO_LAB && this != SEISMIC && this != NAME_REMOVER && this != MODIFICATION_TABLE && this != AUTO_CHISEL && this != DRAWER_FRAMER && this != ITEM_ROUTER && this != RECIPE_FILTER && !genetics(this) && this != RAY_OVEN && this != FROST_PARLOUR && this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
     }
 
     /** Null when there is none of that number. */

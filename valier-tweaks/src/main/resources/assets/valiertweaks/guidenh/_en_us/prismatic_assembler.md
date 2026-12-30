@@ -60,31 +60,31 @@ Everything else between the pillars stays empty.
 
 ## Layers
 
-Seen from above, bottom layer first, back row on top. **C** controller, **A** Arcane Machine Casing, **B** Reinforced Brass Frame, **S** Spindle Housing, **H** Service Casing.
+Seen from above, bottom layer first, back row on top. **C** controller, **A** Arcane Machine Casing, **B** Reinforced Brass Frame, **S** Spindle Housing, **H** Service Casing, **O** you place this by hand.
 
 | | Layer 1 | Layer 2 |
 | --- | --- | --- |
 | Back | A H H H H H H H A | B - - - - - - - B |
-|  | A - - - - - - - A | A - - - - - - - A |
-|  | A - - - - - - - A | A - - - - - - - A |
-|  | A - - - - - - - A | A - - - - - - - A |
+|  | A O O O O O O O A | A O O O O O O O A |
+|  | A O O O O O O O A | A - - - - - - - A |
+|  | A O O O O O O O A | A O O O O O O O A |
 | Front | A A A A C A A A A | B - - - - - - - B |
 
 | | Layer 3 | Layer 4 |
 | --- | --- | --- |
 | Back | B - - - - - - - B | B - - - - - - - B |
+|  | A O O O O O O O A | A O O O O O O O A |
 |  | A - - - - - - - A | A - - - - - - - A |
-|  | A - - - - - - - A | A - - - - - - - A |
-|  | A - - - - - - - A | A - - - - - - - A |
+|  | A O O O O O O O A | A O O O O O O O A |
 | Front | B - - - - - - - B | B - - - - - - - B |
 
 | | Layer 5 |
 | --- | --- |
-| Back | - - - - - - - - - |
-|  | - - - - - - - - - |
-|  | - - - S S S - - - |
-|  | - - - - - - - - - |
-| Front | - - - - - - - - - |
+| Back | O O O O O O O O O |
+|  | O O O O O O O O O |
+|  | O O O S S S O O O |
+|  | O O O O O O O O O |
+| Front | O O O O O O O O O |
 
 ## Building it
 

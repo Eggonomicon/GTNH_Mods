@@ -82,6 +82,11 @@ public class GrandSelfTest {
         step("bloom39", this::bloom39);
         step("wind40", this::wind40);
         step("precision41", this::precision41);
+        step("pile42", this::pile42);
+        step("transform44", this::transform44);
+        step("fishing45", this::fishing45);
+        step("digester47", this::digester47);
+        step("chemical48", this::chemical48);
         step("thermal24", this::thermal24);
         step("harmony18", this::harmony18);
         step("starforge17", this::starforge17);
@@ -383,6 +388,59 @@ public class GrandSelfTest {
         clear();
     }
 
+    private void pile42() {
+        GrandKind k=GrandKind.PILE;
+        TileGrandMachine m=machine(k,3);
+        check(m.length==5 && !m.pulls() && k.shape.top()==5, "sealed kiln");
+        check(PileWork.available() && GrandWork.of(k) instanceof PileWork, "retort donor");
+        check(m.tier()==1 && m.euCap()==0 && m.parallel()==576, "sealed kiln energy and capacity");
+        clear();
+    }
+
+    private void transform44() {
+        GrandKind k=GrandKind.TRANSFORM;
+        TileGrandMachine b=machine(k,3);
+        check(b.length==7 && k.shape.top()==9 && k.shape.width()==7,"transform frame");
+        check(TransformWork.available() && GrandWork.of(k) instanceof TransformWork, "transform donor");
+        check(k.shape.part(0,3,1,7)==-2 && k.shape.part(0,5,3,7)==GrandShape.SPINDLE,"transform sockets");
+        SoloSelfTest.tier(b,6);
+        check(b.volts()==32768 && b.parallel()==1,"transform single lane");
+        clear();
+    }
+
+    private void fishing45() {
+        GrandKind k=GrandKind.FISHING;
+        TileGrandMachine b=machine(k,3);
+        check(b.length==9 && k.shape.top()==4 && k.shape.width()==9,"fishery frame");
+        check(FishingWork.available() && GrandWork.of(k) instanceof FishingWork, "fishery donor");
+        check(k.shape.part(0,2,1,9)==-2 && k.shape.part(0,4,2,9)==GrandShape.SPINDLE,"fishery sockets");
+        SoloSelfTest.tier(b,1);
+        check(!b.pulls() && b.volts()==32 && b.parallel()==4,"fishery four casts");
+        clear();
+    }
+
+    private void digester47() {
+        GrandKind k=GrandKind.DIGESTER;
+        TileGrandMachine b=machine(k,3);
+        check(b.length==7 && k.shape.top()==4 && k.shape.width()==7,"digester frame");
+        check(DigesterWork.available() && GrandWork.of(k) instanceof DigesterWork, "digester donor");
+        check(k.shape.part(0,2,0,7)==-2 && k.shape.part(0,1,3,7)==GrandShape.SPINDLE,"digester sockets");
+        SoloSelfTest.tier(b,5);
+        check(b.volts()==8192 && b.parallel()==1,"digester single lane");
+        clear();
+    }
+
+    private void chemical48() {
+        GrandKind k=GrandKind.CHEMICAL;
+        TileGrandMachine b=machine(k,3);
+        check(b.length==7 && k.shape.top()==7 && k.shape.width()==7,"chemical frame");
+        check(ChemicalWork.available() && GrandWork.of(k) instanceof ChemicalWork, "chemical donor");
+        check(k.shape.part(0,2,3,7)==-2 && k.shape.part(0,1,3,7)==-2,"chemical sockets");
+        SoloSelfTest.tier(b,2);
+        check(!b.pulls() && b.volts()==128 && b.parallel()>=1,"chemical manual catalyst");
+        clear();
+    }
+
     private void thermal24() {
         for (GrandKind k : new GrandKind[]{GrandKind.COOLING, GrandKind.EXTREME}) {
             TileGrandMachine m = machine(k, 3);
@@ -662,7 +720,7 @@ public class GrandSelfTest {
             b.each((x, yy, z) -> {
                 if (GrandShape.port(world.getBlockMetadata(x, yy, z) & 7)) at.add(new int[] { x, yy, z });
             });
-            if (at.size() != (k == GrandKind.BIO_CHAMBER ? 0 : k == GrandKind.PRECISE ? 7 : k == GrandKind.FUSION ? 21 : k == GrandKind.EXTREME ? 5 : k == GrandKind.THERMAL_BOILER ? 7 : PowerRules.rotating(k) ? 6 : PowerRules.engine(k) ? 4 : k == GrandKind.LARGE_REACTOR ? 5 : k == GrandKind.NAQUADAH_REFINERY ? 6 : 2)) bad += k + " has " + at.size() + " places for hatches; ";
+            if (at.size() != (k == GrandKind.BIO_CHAMBER ? 0 : k == GrandKind.PRECISE ? 7 : k == GrandKind.TRANSFORM ? 6 : k == GrandKind.FISHING ? 5 : k == GrandKind.DIGESTER ? 8 : k == GrandKind.CHEMICAL ? 2 : k == GrandKind.FUSION ? 21 : k == GrandKind.EXTREME ? 5 : k == GrandKind.THERMAL_BOILER ? 7 : PowerRules.rotating(k) ? 6 : PowerRules.engine(k) ? 4 : k == GrandKind.LARGE_REACTOR ? 5 : k == GrandKind.NAQUADAH_REFINERY ? 6 : 2)) bad += k + " has " + at.size() + " places for hatches; ";
             for (int h = 0; h < BlockGrandPart.HATCHES.length; h++) for (int[] p : at) {
                 world.setBlock(p[0], p[1], p[2], ModBlocks.grandHatch, h, 3);
                 b.check();

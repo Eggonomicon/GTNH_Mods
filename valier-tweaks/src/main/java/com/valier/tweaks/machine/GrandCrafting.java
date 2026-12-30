@@ -269,6 +269,64 @@ final class GrandCrafting {
                     'B',ItemList.Hatch_Maintenance,'K',core,'A',"plateBrass");
                 continue;
             }
+            if (k == GrandKind.PILE) {
+                if (!MachineProfile.gregTech() || !PileWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k,1),"DBD","BXB","DBD",
+                    'D',Blocks.dirt,'B',Blocks.brick_block,'X',PileWork.donor());
+                continue;
+            }
+            if (k == GrandKind.TRANSFORM) {
+                if (!MachineProfile.gregTech() || !TransformWork.available()) continue;
+                gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList coil =
+                    gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Casing_Molecular_Transformer_1;
+                ValierRecipes.assembler(ItemContainment.pack(7,1),20,30720,
+                    coil.get(64),coil.get(39),ItemList.Casing_Advanced_Iridium.get(14),
+                    goodgenerator.util.ItemRefer.Speeding_Pipe.get(35), ItemList.Hatch_Energy_LuV.get(2));
+                SoloCrafting.craft(BlockGrandMachine.item(k,1),"CDC","XHY","BKA",
+                    'C',ValierRecipes.circuit(6),'D',TransformWork.donor(),'X',ItemList.Hatch_Input_Bus_LuV,
+                    'H',ItemContainment.pack(7,1),'Y',ItemList.Hatch_Output_Bus_LuV,
+                    'B',ItemList.Hatch_Maintenance,'K',core,'A',ItemList.Hatch_Muffler_LuV);
+                continue;
+            }
+            if (k == GrandKind.FISHING) {
+                if (!MachineProfile.gregTech() || !FishingWork.available()) continue;
+                gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList bin =
+                    gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Casing_FishPond;
+                ValierRecipes.assembler(ItemContainment.pack(8,1),20,480,
+                    bin.get(64),bin.get(64),bin.get(38),
+                    gregtech.api.util.GTOreDictUnificator.get(gregtech.api.enums.OrePrefixes.frameGt,
+                        gregtech.api.enums.Materials.StainlessSteel,12),
+                    gregtech.api.util.GTOreDictUnificator.get(gregtech.api.enums.OrePrefixes.sheetmetal,
+                        gregtech.api.enums.Materials.StainlessSteel,12),
+                    ItemList.Hatch_Energy_LV.get(2));
+                SoloCrafting.craft(BlockGrandMachine.item(k,1),"CDC","XHY","BKA",
+                    'C',ValierRecipes.circuit(1),'D',FishingWork.donor(),'X',ItemList.Hatch_Output_Bus_LV,
+                    'H',ItemContainment.pack(8,1),'Y',ItemList.Hatch_Muffler_LV,
+                    'B',ItemList.Hatch_Maintenance,'K',core,'A',"plateBrass");
+                continue;
+            }
+            if (k == GrandKind.DIGESTER) {
+                if (!MachineProfile.gregTech() || !DigesterWork.available()) continue;
+                ValierRecipes.assembler(ItemContainment.pack(9,1),20,7680,
+                    ItemList.Casing_RobustTungstenSteel.get(51), ItemList.Casing_HeatProof.get(16),
+                    ItemList.Casing_CleanStainlessSteel.get(9), ItemList.Hatch_Energy_IV.get(2),
+                    ItemList.Hatch_Input_IV.get(1), ItemList.Hatch_Output_IV.get(1));
+                SoloCrafting.craft(BlockGrandMachine.item(k,1),"CDC","XHY","BKA",
+                    'C',ValierRecipes.circuit(5),'D',DigesterWork.donor(),'X',ItemList.Hatch_Input_Bus_IV,
+                    'H',ItemContainment.pack(9,1),'Y',ItemList.Hatch_Output_Bus_IV,
+                    'B',ItemList.Hatch_Maintenance,'K',core,'A',ItemList.Hatch_Muffler_IV);
+                continue;
+            }
+            if (k == GrandKind.CHEMICAL) {
+                if (!MachineProfile.gregTech() || !ChemicalWork.available()) continue;
+                ValierRecipes.assembler(ItemContainment.pack(10,1),20,120,ItemList.Hatch_Energy_MV.get(2),
+                    ItemList.Hatch_Input_MV.get(1), ItemList.Hatch_Output_MV.get(1));
+                SoloCrafting.craft(BlockGrandMachine.item(k,1),"CDC","XHY","BKA",
+                    'C',ValierRecipes.circuit(2),'D',ChemicalWork.donor(),'X',ItemList.Hatch_Input_Bus_MV,
+                    'H',ChemicalWork.housing(),'Y',ItemList.Hatch_Output_Bus_MV,
+                    'B',ItemList.Hatch_Maintenance,'K',core,'A',ItemContainment.pack(10,1));
+                continue;
+            }
             if (k == GrandKind.ALLOY_CRUCIBLE) {
                 gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList machine =
                     gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Industrial_AlloyBlastSmelter;

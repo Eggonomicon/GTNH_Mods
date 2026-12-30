@@ -52,6 +52,7 @@ public class BlockSoloMachine extends BlockArcaneBoiler {
 
     @Override
     public TileEntity createNewTileEntity(World w, int meta) {
+        if (TileSignal.handles(SoloKind.at(page, meta))) return new TileSignal();
         if (TileEngraving.handles(SoloKind.at(page,meta))) return new TileEngraving();
         if (SoloKind.at(page,meta) == SoloKind.SEISMIC) return new TileSurvey();
         return new TileSoloMachine();
@@ -95,6 +96,10 @@ public class BlockSoloMachine extends BlockArcaneBoiler {
     /** Always the same, so starting and stopping lights nothing anew. */
     @Override
     public int getLightValue(IBlockAccess w, int x, int y, int z) {
+        if (TileSignal.matches(page, w, x, y, z)) {
+            TileSignal t = TileSignal.at(w, x, y, z);
+            return t == null ? 0 : t.light();
+        }
         return 8;
     }
 
@@ -124,5 +129,38 @@ public class BlockSoloMachine extends BlockArcaneBoiler {
     @Override
     public ForgeDirection[] getValidRotations(World w, int x, int y, int z) {
         return new ForgeDirection[] { ForgeDirection.NORTH, ForgeDirection.SOUTH, ForgeDirection.WEST, ForgeDirection.EAST };
+    }
+
+    @Override
+    public void onBlockPlacedBy(World w, int x, int y, int z, net.minecraft.entity.EntityLivingBase who, ItemStack stack) {
+        super.onBlockPlacedBy(w, x, y, z, who, stack);
+        if (!w.isRemote && TileSignal.matches(page, w, x, y, z)) {
+            TileSignal t = TileSignal.at(w, x, y, z);
+            if (t != null) t.placed(who);
+        }
+    }
+
+    @Override
+    public boolean canConnectRedstone(IBlockAccess w, int x, int y, int z, int side) {
+        return TileSignal.matches(page, w, x, y, z) || super.canConnectRedstone(w, x, y, z, side);
+    }
+
+    @Override
+    public boolean shouldCheckWeakPower(IBlockAccess w, int x, int y, int z, int side) {
+        return !TileSignal.matches(page, w, x, y, z) && super.shouldCheckWeakPower(w, x, y, z, side);
+    }
+
+    @Override
+    public int isProvidingWeakPower(IBlockAccess w, int x, int y, int z, int side) {
+        if (!TileSignal.matches(page, w, x, y, z)) return super.isProvidingWeakPower(w, x, y, z, side);
+        TileSignal t = TileSignal.at(w, x, y, z);
+        return t == null ? 0 : t.comparator();
+    }
+
+    @Override
+    public int isProvidingStrongPower(IBlockAccess w, int x, int y, int z, int side) {
+        if (!TileSignal.matches(page, w, x, y, z)) return super.isProvidingStrongPower(w, x, y, z, side);
+        TileSignal t = TileSignal.at(w, x, y, z);
+        return t == null ? 0 : t.comparator();
     }
 }

@@ -364,7 +364,8 @@ public abstract class TileRecipeMachine extends TileMachine {
         if (!magic) lvl = 0; // 2.24.0: an overclock is paid in magic, never in more EU or steam
         if (!pay(lvl, magic)) {
             status = this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.WINDMILL
-                ? TileSoloMachine.ROTOR : NO_POWER;
+                ? TileSoloMachine.ROTOR :
+                this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.PILE ? STOPPED : NO_POWER;
             return;
         }
         status = RUNNING;
@@ -373,6 +374,12 @@ public abstract class TileRecipeMachine extends TileMachine {
             BioChamberWork.paid((TileGrandMachine)this);
         if (this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.PRECISE && MachineProfile.gregTech())
             PreciseWork.paid((TileGrandMachine)this);
+        if (this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.TRANSFORM && MachineProfile.gregTech())
+            TransformWork.paid((TileGrandMachine)this);
+        if (this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.FISHING && MachineProfile.gregTech())
+            FishingWork.paid((TileGrandMachine)this);
+        if (this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.DIGESTER && MachineProfile.gregTech())
+            DigesterWork.paid((TileGrandMachine)this);
         double did = MULT[lvl] * (clock < helpUntil ? 1 + help : 1) + carry;
         if (this instanceof TileGrandMachine && ((TileGrandMachine) this).kind() == GrandKind.PCB) did = CoolingWork.cool((TileGrandMachine) this, did - carry, MULT[lvl]) + carry;
         carry = 0;

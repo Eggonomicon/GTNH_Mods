@@ -92,6 +92,9 @@ abstract class SoloWork {
             case AUTO_CHISEL:
             case DRAWER_FRAMER:
                 return FinishWork.available(k) ? new FinishWork(k) : null;
+            case ABSORBER:
+            case LIGHTNING:
+                return MachineProfile.gregTech() ? new StormWork((SoloKind) k) : null;
             case BIO_LAB:
                 return MachineProfile.gregTech() && BioLabWork.available() ? new BioLabWork() : null;
             case NAQUADAH_REACTOR_I:

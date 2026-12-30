@@ -113,6 +113,34 @@ public final class MachineShots {
         w.markBlockForUpdate(x, y, z);
     }
 
+    /** What GregTech's own blocks a player puts in its open places. */
+    public static void byHand(World w, int x, int y, int z, GrandKind k, int facing) {
+        if (!MachineProfile.gregTech()) return;
+        if (k == GrandKind.TRANSFORM) for (int d = 1; d < 6; d++) for (int a = -2; a <= 2; a++) {
+            if (d == 3 || Math.abs(a) + Math.abs(d - 3) != 2) continue;
+            for (int h = 3; h < 8; h++) hand(w, x, y, z, facing, a, h, d, gregtech.api.GregTechAPI.sBlockGlass1 == null ? net.minecraft.init.Blocks.glass : gregtech.api.GregTechAPI.sBlockGlass1, 0);
+        }
+        if (k == GrandKind.FISHING) for (int d = 1; d < 8; d++) for (int a = -3; a <= 3; a++) if (Math.abs(a) > 1 || Math.abs(d - 4) > 1) hand(w, x, y, z, facing, a, 2, d, net.minecraft.init.Blocks.water, 0);
+        if (k == GrandKind.DIGESTER) for (int d = 0; d < 7; d++) for (int a = -3; a <= 3; a++) {
+            int far = Math.max(Math.abs(a), Math.abs(d - 3)), near = Math.min(Math.abs(a), Math.abs(d - 3));
+            if (far == 3 && near <= 1 || far == 2 && near == 2) hand(w, x, y, z, facing, a, 2, d, gregtech.api.GregTechAPI.sBlockCasings5, 0);
+        }
+        if (k == GrandKind.CHEMICAL) for (int d = 0; d < 7; d++) for (int a = -3; a <= 3; a++) {
+            int far = Math.max(Math.abs(a), Math.abs(d - 3));
+            boolean corner = Math.abs(a) == 3 && Math.abs(d - 3) == 3;
+            for (int h = far == 3 && !(corner && d == 6) ? 2 : 1; h <= 7; h++) {
+                if (corner || h == 7) hand(w, x, y, z, facing, a, h, d, gtPlusPlus.core.block.ModBlocks.blockCustomMachineCasings, 0);
+                else if (h == 1 || far == 2 && (h == 2 || h == 6)) hand(w, x, y, z, facing, a, h, d, gregtech.api.GregTechAPI.sBlockCasings1, 2);
+                else if (far <= 1) hand(w, x, y, z, facing, a, h, d, h % 2 == 0 ? gregtech.api.GregTechAPI.sBlockCasings5 : gregtech.api.GregTechAPI.sBlockCasings2, h % 2 == 0 ? 0 : 12);
+            }
+        }
+    }
+
+    private static void hand(World w, int x, int y, int z, int facing, int a, int h, int d, net.minecraft.block.Block b, int meta) {
+        int[] o = Shape.offset(facing, a, h, d);
+        w.setBlock(x + o[0], y + o[1], z + o[2], b, meta, 2);
+    }
+
     /** Its width, depth and height. */
     public static int[] size(GrandKind k) {
         return new int[] { k.shape.width(), k.shape.min(), k.shape.baseHeight() };

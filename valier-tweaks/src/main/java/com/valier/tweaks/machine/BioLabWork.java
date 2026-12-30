@@ -70,7 +70,7 @@ final class BioLabWork extends SoloWork {
             || Boolean.TRUE.equals(r.getMetadata(GTRecipeConstants.CLEANROOM))) return false;
         for (int i = 0; i < r.mInputs.length; i++) {
             ItemStack s = r.mInputs[i];
-            if (s == null || s.getItem() == null || s.stackSize != 1 || r.getInputChance(i) != 10000
+            if (s == null || s.getItem() == null || s.stackSize < 1 || s.stackSize > 64 || r.getInputChance(i) != 10000
                 || GTUtility.isAnyIntegratedCircuit(s)) return false;
         }
         if (!ItemList.EmptyPetriDish.isStackEqual(r.mInputs[0], false, false)) return false;

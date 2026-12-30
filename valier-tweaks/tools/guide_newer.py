@@ -140,6 +140,21 @@ PAGES = {
     'prismatic_assembler': ('precision', None, 'Precise parts one by one, or ordinary assembler recipes by the hundred.',
         ['Fit the floor, the glass and the roof by hand: see **Inside** below.', CORE % 'IV', 'Choose Precision or Assembler on the menu.', 'Put the parts in the first nine slots and pipe in the fluids.', 'Take the finished parts out of any side.'],
         ['A block of the floor, glass or roof is missing or differs from the others.', 'The roof\'s mark is too low for this recipe.', 'Something stands between the glass.', 'The floor or the core is too weak.'], 'You place these yourself. Row 1 is the front row. Floor and glass fill the middle seven places of their rows, the roof all nine.\n\n| Where | What | How many |\n| --- | --- | --- |\n| Layer 1, rows 2 to 4 | GregTech machine casings of one tier, IV or better | 21 |\n| Layers 2 to 4, rows 2 and 4 | Glass of one kind, EV or better | 42 |\n| Layer 5, everything around the three spindles | Electronic Unit Casings of one kind | 42 |\n\nEverything else between the pillars stays empty.'),
+    'earthfire_retort': ('charcoal', None, 'One brittle charcoal per log, without fire, fuel or EU.',
+        ['It takes no voltage core and no power. Leave the circuit at 0.', 'Put in plain logs, up to nine stacks. It starts with all that is in it.', 'Take the brittle charcoal out of any side.'],
+        ['Something in it isn\'t a plain log.', 'There isn\'t room for one charcoal per log.', 'The circuit isn\'t 0, or redstone holds it.'], None),
+    'prism_inverter': ('transform', None, 'One thing into another, two and a half times as fast as GregTech\'s Molecular Transformer.',
+        ['Put up the six columns of glass by hand: see **Inside** below.', CORE % 'LuV', 'Leave the circuit at 0 and put in what you want turned.', 'Take the result out of any side.'],
+        ['A block of glass is missing.', 'Something stands above the right hatch at the back.', 'The core is too weak for this recipe.', 'The result has no room.'], 'Thirty blocks of glass, in six columns through layers 3 to 7. The layers show their places as **O**. Any glass GregTech knows will do, mixed too.'),
+    'tideglass_fishery': ('fishing', None, 'Fish, junk and treasure, without rod or bait.',
+        ['Pour the water by hand: see **Inside** below.', CORE % 'LV', 'Set the circuit: 14 for fish, 15 for junk, 16 for treasure.', 'Take the catch out of any side.'],
+        ['A block of the ring isn\'t still water.', 'Something stands above the middle hatch at the back.', 'Something lies in the input slots.', 'The catch has no room.'], 'Forty blocks of still water in layer 2. The layer shows their places as **O**.'),
+    'solstice_digester': ('digester', None, 'Ore and acid into the rare earths\' first solution.',
+        ['Place the coils by hand: see **Inside** below.', CORE % 'IV', 'Leave the circuit at 0. Put in the ore and pipe in the acid.', 'Take the dust and the solution out of any side.'],
+        ['A coil is missing or of another kind.', 'The coils aren\'t hot enough for this recipe.', 'Something stands inside, or above the right hatch at the back.', 'The dust or the solution has no room.'], 'Sixteen heating coils of one kind in layer 2. The layer shows their places as **O**. The rest of the middle stays empty.'),
+    'alembic_court': ('chemical', None, 'Chemical Plant recipes, more than twice as fast for a third of the EU.',
+        ['Place the upper layers by hand: the [Alembic Court](chemical.md) page draws them.', CORE % 'MV', 'Set the circuit the recipe asks for.', 'Put ingredients in the first eight slots, and a catalyst, if the recipe needs one, in the ninth.', 'Take the products out of any side.'],
+        ['The catalyst is missing or used up.', 'The circuit is another one.', 'The metal casings are of too low a grade for this recipe.', 'The machine casings are worse than the voltage core.', 'Something stands in one of the empty places.', 'A product has no room.'], 'The projector shows only the lowest layer\'s rim. All else you place by hand: 71 metal casings, 57 machine casings, 27 heating coils and 18 pipe casings, each kind all alike. The [Alembic Court](chemical.md) page draws every layer.'),
 }
 OC = '| x2, x3, x4 | Not possible | That many times the speed, for no more EU, steam or fuel |\n'
 MORE = {'astral_research_station': 'Each unit of computation counts that many times', 'aether_elevator_relay': 'Sends that many times as much. The extra EU is made of magic: one charge for every 32 EU',
@@ -153,6 +168,9 @@ MORE = {'astral_research_station': 'Each unit of computation counts that many ti
 
 def gid(n):
     return 'valiertweaks:grand_machine%s:%d' % ('' if n < 16 else '_%d' % (n // 16 + 1), n % 16)
+
+
+BY_HAND = {'prismatic_assembler', 'prism_inverter', 'tideglass_fishery', 'solstice_digester'}
 
 
 def page(n, i, lay, kind):
@@ -175,14 +193,15 @@ def page(n, i, lay, kind):
     s += '\nAnd one controller. It is %d wide, %d deep and %d high.\n\n' % (len(lay[0][0]), len(lay[0]), len(lay))
     if inside:
         s += '## Inside\n\n%s\n\n' % inside
-    s += '## Layers\n\nSeen from above, bottom layer first, back row on top. **C** controller, ' + ', '.join('**%s** %s' % (NAMES[k][0], NAMES[k][2]) for k in used) + '.\n\n'
+    s += '## Layers\n\nSeen from above, bottom layer first, back row on top. **C** controller, ' + ', '.join('**%s** %s' % (NAMES[k][0], NAMES[k][2]) for k in used) + (', **O** you place this by hand' if i in BY_HAND else '') + '.\n\n'
     step = 2 if len(lay[0][0]) > 7 else 3
-    for h in range(0, len(lay), step):
-        some = lay[h:h + step]
+    shown = max(h for h in range(len(lay)) if any(q not in '.-' for r in lay[h] for q in r)) + 1 if i == 'alembic_court' else len(lay)
+    for h in range(0, shown, step):
+        some = lay[h:min(h + step, shown)]
         s += '| |' + ''.join(' Layer %d |' % (h + a + 1) for a in range(len(some))) + '\n| --- |' + ' --- |' * len(some) + '\n'
         for d in range(len(lay[0]) - 1, -1, -1):
             s += '| %s |' % {len(lay[0]) - 1: 'Back', 0: 'Front'}.get(d, '')
-            s += ''.join(' %s |' % ' '.join({'C': 'C', '.': '-', '-': '-'}.get(q) or NAMES[q][0] for q in reversed(y[d])) for y in some) + '\n'
+            s += ''.join(' %s |' % ' '.join({'C': 'C', '.': '-', '-': 'O' if i in BY_HAND else '-'}.get(q) or NAMES[q][0] for q in reversed(y[d])) for y in some) + '\n'
         s += '\n'
     s += g.BUILD.replace(' One projector in the stack shows it 3 long, five show it 7 long.', '').replace('You can make it longer later. Add the blocks and it notices by itself.\n\n', '')
     s += g.OC % OC.replace('That many times the speed, for no more EU, steam or fuel', MORE.get(i, 'That many times the speed, for no more EU, steam or fuel')) + g.TAGS + '## Recipe\n\n<RecipesFor id="%s" />\n' % c
