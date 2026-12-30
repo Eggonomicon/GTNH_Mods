@@ -59,7 +59,9 @@ public class ItemBlockGrand extends ItemBlock {
             return;
         }
         tip.add(EnumChatFormatting.WHITE + k.tip());
-        tip.add(g + "Controller, " + k.shape.width() + " wide, " + k.shape.top() + " high, " + k.shape.min() + " deep.");
+        tip.add(g + "Controller, " + k.shape.width() + " wide, " + k.shape.baseHeight() + " high, " + k.shape.min() + " deep.");
+        if (k.shape.max() > k.shape.min()) tip.add(g + (k == GrandKind.BASIN ? "Rear banks" : "Crown trays")
+            + " (0-2): each adds 25% of base capacity. Hold 1-3 projectors.");
         if (k.batches()) tip.add(g + String.valueOf(2 * k.each) + " recipes at once at LV, " + k.each + " more each tier.");
         tip.add(g + "A Voltage Core raises it, up to UMV.");
         tip.add(g + "Takes EU, items and fluids through any block, or by tag.");

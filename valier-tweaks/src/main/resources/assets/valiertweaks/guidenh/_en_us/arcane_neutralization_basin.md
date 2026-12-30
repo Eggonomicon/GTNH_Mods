@@ -82,3 +82,17 @@ Seen from above, bottom layer first, back row on top. **C** controller, **A** Ar
 ## Recipe
 
 <RecipesFor id="valiertweaks:grand_machine:12" />
+
+## Optional rear bank
+
+Keep the original controller, both service positions and every base block. Use one projector for the base, two for one extra section and three for both. A partial section gives no bonus.
+
+~~~text
+BBBBB
+FGKGF
+FGKGF
+~~~
+
+B is casing, F frame, G sight glass and K spindle. Stand facing the controller. Each row above is one level, starting at the floor, across the back. Add one layer of depth per bank, behind the original service ports. Use side or bottom pipe access or tags if a port is covered. At HV the caps are 32, 40 and 48.
+
+Each section adds one quarter of base parallel capacity and one quarter to magical overclock charge drain. Supply enough amps, ingredients and output space. The voltage gate and product set stay the same. The new limit applies when the next job starts.

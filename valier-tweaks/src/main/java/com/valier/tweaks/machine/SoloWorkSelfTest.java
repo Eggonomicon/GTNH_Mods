@@ -103,6 +103,7 @@ public final class SoloWorkSelfTest extends SoloSelfTest {
         part("infuser", this::infuser);
         part("scanner", this::scanner);
         part("charger", this::charger);
+        part("skywell", this::skywell);
         part("station", this::station);
     }
 
@@ -442,6 +443,37 @@ public final class SoloWorkSelfTest extends SoloSelfTest {
         check(bad.isEmpty() && goes && o != null && vis == 6 * w.getMaxVis(o) && b.charge < 15_000, "Arcane Charger: batteries filled one by one with no loss (" + s + ") and a wand with " + vis + " vis for "
             + (int) (15_000 - b.charge) + " charge (" + bad + ")");
         check(!b.isItemValidForSlot(0, new ItemStack(Items.iron_ingot)), "Arcane Charger: takes only what holds power");
+    }
+
+    private void skywell() {
+        TileSoloMachine b = at(SoloKind.SKYWELL);
+        for (int i = 0; i < 5; i++) {
+            fresh(b);
+            boolean air = i == 2 || i == 4, cold = i >= 3;
+            b.mode = i;
+            FluidStack in = air ? Materials.Air.getGas(10000) : new FluidStack(FluidRegistry.WATER, i == 0 ? 100 : 1000);
+            boolean ok = b.pour(in, true) == in.amount;
+            if (cold) {
+                ok &= SteamRecipes.start(b) == null && b.why == TileSoloMachine.BETTER_CORE && b.fluidIn[0] != null;
+                tier(b, 3);
+            }
+            if (i > 0) {
+                b.fluidOut[0] = new FluidStack(FluidRegistry.LAVA, 1);
+                ok &= SteamRecipes.start(b) == null && b.why == TileRecipeMachine.FULL && b.fluidIn[0] != null;
+                b.fluidOut[0] = null;
+            }
+            until(b, 1, 4000);
+            FluidStack first = i == 0 ? gregtech.api.util.GTModHandler.getDistilledWater(100)
+                : cold ? Materials.LiquidOxygen.getFluid(1000) : Materials.Oxygen.getGas(1000);
+            FluidStack second = i == 0 ? null : air ? Materials.Nitrogen.getGas(3900) : Materials.Hydrogen.getGas(2000);
+            check(ok && b.finished == 1 && b.fluidIn[0] == null && contains(b, first) && (second == null || contains(b, second)),
+                "Skywell mode " + i + " pays for one batch and keeps every output");
+        }
+    }
+
+    private static boolean contains(TileSoloMachine b, FluidStack expected) {
+        for (FluidStack f : b.fluidOut) if (f != null && f.isFluidEqual(expected) && f.amount == expected.amount) return true;
+        return false;
     }
 
     private void station() {

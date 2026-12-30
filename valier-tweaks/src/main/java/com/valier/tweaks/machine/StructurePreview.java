@@ -84,7 +84,7 @@ public final class StructurePreview implements IMultiblockInfoContainer<TileMach
         }
     }
 
-    private static final String[] GRAND = { "One size. The two service casings at the back may be hatches.",
+    private static final String[] GRAND = { "The original pair of service casings can be hatches. See the controller for optional sections.",
         "Hatches are optional: pipes, hoppers, AE2 and cables can use any block of it.", "Hold G on its controller in your inventory for the guide." };
 
     /** How long it is built with that many projectors in the stack. */
@@ -125,6 +125,9 @@ public final class StructurePreview implements IMultiblockInfoContainer<TileMach
 
     @Override
     public String[] getDescription(ItemStack trigger) {
+        if (shape instanceof GrandShape && shape.max() > shape.min()) return new String[] {
+            "Hold 1 projector for the original structure or 2-3 for extensions.",
+            "Each complete section adds 25% of base parallel capacity. Keep both original services." };
         if (shape instanceof GrandShape) return GRAND;
         return new String[] { "3 wide and 3 to 7 long: hold 1 to 5 projectors for the length.",
             "No hatches or buses: pipes, hoppers and AE2 can use any block of it.", "Hold G on its controller in your inventory for the guide." };

@@ -818,6 +818,30 @@ final class SoloMesh {
                 box("gold", 9.9, 9.6, 4.9, 10.9, 10.6, 5.9);
                 bubbles(MOVER, 0xF0C0FF, 4.6, 6, 6.6, 3.4, 3.6);
                 break;
+            case SKYWELL:
+                frame(false);
+                // Twin glass columns, a high compression bridge, and a levitating drop.
+                for (int side = 0; side < 2; side++) {
+                    double x = side == 0 ? 5.05 : 10.95;
+                    tube("gold", Y, x, 0, 6.1, 5, 5.75, 1.8, 1.55, 8);
+                    tube("steel", Y, x, 0, 6.1, 5.75, 6.05, 1.55, 1.4, 8);
+                    lit(side == 0 ? 0x248FB0 : 0x7554C0);
+                    tube("glow", Y, x, 0, 6.1, 6.05, 10.65, 1.25, 1.25, 8);
+                    solid();
+                    tube("gold", Y, x, 0, 6.1, 10.65, 11.35, 1.65, 1.1, 8);
+                    tube("copper", Y, x, 0, 6.1, 11.35, 12.25, .65, .65, 8);
+                    for (int j = 0; j < 3; j++) {
+                        ring("steel", Y, x, 0, 6.1, 6.7 + 1.4 * j, 6.96 + 1.4 * j, 1.26, 1.26, 1.42, 1.42, 8);
+                    }
+                }
+                tube("copper", X, 0, 11.9, 6.1, 5.62, 10.38, .54, .54, 8);
+                box("gold", 7.25, 11.15, 5.3, 8.75, 12.55, 6.9);
+                bubbles(MOVER, 0xA0F1FF, 4.55, 7.1, 5.55, 4.05, 4.25);
+                bubbles(MOVER2, 0xD1A0FF, 10.45, 7.1, 11.45, 4.05, 4.25);
+                in(HOT);
+                lit(0x9DF6FF);
+                crystal(8, 6.65, 10.3, 3.65, .98);
+                break;
             case ELECTROLYZER:
                 frame(false);
                 lit(0x2C50A0);

@@ -25,6 +25,8 @@ Valier's own machines. They are faster than the ones they replace, they need no 
 
 ## Large machines
 
+[Arcane Skywell](arcane_skywell.md) · Distilled water, oxygen and cryogenic separation.
+
 For EU and magic. [How they all work](grand.md).
 
 - [Arcane Vacuum Sifter](arcane_vacuum_sifter.md)

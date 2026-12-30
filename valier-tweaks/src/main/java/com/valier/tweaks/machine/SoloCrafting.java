@@ -188,6 +188,12 @@ final class SoloCrafting {
     static void register() {
         ItemStack core = new ItemStack(ModBlocks.machinePart, 1, BlockMachinePart.CORE);
         for (SoloKind k : SoloKind.ALL) {
+            if (k == SoloKind.SKYWELL) {
+                craft(BlockSoloMachine.item(k, 1), "PDP", "CEC", "BKB", 'P', "plateCopper",
+                    'D', BlockSoloMachine.item(SoloKind.DISTILLERY, 1), 'C', BlockSoloMachine.item(SoloKind.COMPRESSOR, 1),
+                    'E', BlockSoloMachine.item(SoloKind.ELECTROLYZER, 1), 'B', "plateBrass", 'K', core);
+                continue;
+            }
             Object[] w = works(k);
             craft(BlockSoloMachine.item(k, 1), "XTX", "CHC", "BKB", 'X', w[0], 'T', w[1], 'C', ValierRecipes.circuit(1), 'H', ItemList.Hull_LV, 'B', "plateBrass", 'K',
                 core);

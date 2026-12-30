@@ -72,6 +72,7 @@ public class GrandSelfTest {
             .bus()
             .unregister(this);
         step("crafting", this::crafting);
+        step("expansion", this::expansion);
         step("shapes", this::shapes);
         step("hatches", this::hatches);
         step("recipes", this::recipes);
@@ -177,13 +178,45 @@ public class GrandSelfTest {
             "every controller, block and hatch can be crafted (" + machines + ", " + parts + ", " + hatches + "; missing " + SoloCrafting.MISSING + "; no name " + names + "; with a part nothing is " + none + ")");
     }
 
+    private void expansion() {
+        for (GrandKind k : new GrandKind[] { GrandKind.BASIN, GrandKind.FRACTIONATOR }) for (int f = 2; f <= 5; f++) {
+            TileGrandMachine b = machine(k, f);
+            SoloSelfTest.tier(b, 3);
+            GrandShape s = k.shape;
+            int base = k.each * 4;
+            boolean ok = b.length == s.min() && b.parallel() == base;
+            for (int l = s.min() + 1; l <= s.max(); l++) {
+                int[] last = null;
+                int kind = -1;
+                for (int h = s.bottom(); h <= s.top(); h++) for (int d = 0; d < l; d++) for (int a = s.low(); a <= s.high(); a++) {
+                    int p = s.part(a, h, d, l);
+                    if (p < 0 || s.part(a, h, d, l - 1) >= 0) continue;
+                    last = Shape.offset(f, a, h, d);
+                    kind = p;
+                    world.setBlock(x0 + last[0], y + last[1], z0 + last[2], ModBlocks.grandPart, p, 3);
+                }
+                b.check();
+                ok &= b.length == l && b.parallel() == base + (l - s.min()) * (base / 4);
+                if (last == null) { ok = false; break; }
+                world.setBlockToAir(x0 + last[0], y + last[1], z0 + last[2]);
+                b.check();
+                ok &= b.length == l - 1;
+                world.setBlock(x0 + last[0], y + last[1], z0 + last[2], ModBlocks.grandPart, kind, 3);
+                b.check();
+                ok &= b.length == l;
+            }
+            check(ok, k.title + " facing " + f + " keeps the old core and steps through both additions");
+            clear();
+        }
+    }
+
     private void shapes() {
         String bad = "";
         int blocks = 0;
         for (GrandKind k : GrandKind.ALL) {
             for (int f = 2; f < 6; f++) {
                 TileGrandMachine b = machine(k, f);
-                if (b.length != k.shape.max() || b.kind() != k) {
+                if (b.length != k.shape.min() || b.kind() != k) {
                     bad += k + " facing " + f + " doesn't form; ";
                     clear();
                     continue;

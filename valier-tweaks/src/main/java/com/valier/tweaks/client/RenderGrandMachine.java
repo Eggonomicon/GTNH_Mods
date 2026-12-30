@@ -34,6 +34,19 @@ public class RenderGrandMachine extends TileEntitySpecialRenderer implements ISi
         }
         ArtModel m = ArtModel.of(b.kind().id);
         if (m != null) m.live(b.getWorldObj(), b.xCoord, b.yCoord, b.zCoord, x, y, z, partial, ArtModel.facing(b.facing()), true, b.shownFire, b.shownFire ? b.shownLevel & 7 : 0);
+        GrandKind k = b.kind();
+        int sections = k.shape.sections(b.length());
+        if (sections == 0) return;
+        boolean tower = k == GrandKind.FRACTIONATOR;
+        ArtModel extra = ArtModel.of(tower ? "skywell_tray" : "skywell_bank");
+        if (extra == null) return;
+        net.minecraftforge.common.util.ForgeDirection f = net.minecraftforge.common.util.ForgeDirection.getOrientation(b.facing());
+        for (int i = 0; i < sections; i++) {
+            int d = tower ? 2 : k.shape.min() + i;
+            int dx = -d * f.offsetX, dz = -d * f.offsetZ, dy = tower ? k.shape.baseHeight() + i : 0;
+            extra.live(b.getWorldObj(), b.xCoord + dx, b.yCoord + dy, b.zCoord + dz, x + dx, y + dy - (tower ? 4.08 / 16 : 0), z + dz, partial,
+                ArtModel.facing(b.facing()), true, b.shownFire, b.shownFire ? b.shownLevel & 7 : 0);
+        }
     }
 
     @Override

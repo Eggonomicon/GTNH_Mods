@@ -64,7 +64,9 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     public int parallel() {
-        return Math.max(1, kind().each * (1 + tier()));
+        GrandKind k = kind();
+        int base = Math.max(1, k.each * (1 + tier()));
+        return base + base / 4 * k.shape.sections(length);
     }
 
     @Override
@@ -89,7 +91,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     double drain(int lvl) {
-        return DRAIN[lvl] * tier();
+        return DRAIN[lvl] * tier() * (1 + .25 * kind().shape.sections(length));
     }
 
     @Override

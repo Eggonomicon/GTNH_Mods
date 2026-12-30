@@ -14,7 +14,7 @@ navigation:
   <ImportStructureLib controller="valiertweaks:grand_machine:6" />
 </GameScene>
 
-Oil is no use raw. A distillation tower splits it into everything at once, and GregTech's needs an output hatch on the right floor for each. This one has no floors.
+Oil is no use raw. A distillation tower splits it into everything at once, and GregTech's needs an output hatch on the right floor for each. This one routes products through shared ports.
 
 Drag the picture to turn it. The **Layer** slider takes it apart layer by layer. Point at a block to see what goes there.
 
@@ -84,3 +84,17 @@ Seen from above, bottom layer first, back row on top. **C** controller, **A** Ar
 ## Recipe
 
 <RecipesFor id="valiertweaks:grand_machine:6" />
+
+## Optional crown tray
+
+Keep the original controller, both service positions and every base block. Use one projector for the base, two for one extra section and three for both. A partial section gives no bonus.
+
+~~~text
+FGF
+GKG
+FGF
+~~~
+
+B is casing, F frame, G sight glass and K spindle. Look down at the roof with the controller at the near edge. Centre each 3 by 3 tray on the column, one block back from the front. Stack a second tray directly on the first. At HV the caps are 80, 100 and 120.
+
+Each section adds one quarter of base parallel capacity and one quarter to magical overclock charge drain. Supply enough amps, ingredients and output space. The voltage gate and product set stay the same. The new limit applies when the next job starts.

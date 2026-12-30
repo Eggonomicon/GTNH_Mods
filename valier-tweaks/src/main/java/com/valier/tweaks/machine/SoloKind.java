@@ -58,7 +58,9 @@ public enum SoloKind implements MachineKind {
     ANALYZER("analyzer", "Analyzer", 0xF9A2E7, 4, true),
     REPLICATOR("replicator", "Replicator", 0xB070FF, 0, true),
     CHARGER("charger", "Charger", 0xD289FF, 0, false),
-    STATION("maintenance_station", "Maintenance Station", 0xF9A2E7, 0, false);
+    STATION("maintenance_station", "Maintenance Station", 0xF9A2E7, 0, false),
+    SKYWELL("skywell", "Skywell", 0x6FE8FA, 0, true, "Still - water to distilled", "W-O2 - water to O2 + H2",
+        "A-O2 - air to O2 + nitrogen", "W-LQ - water to liquid O2 + H2 (HV)", "A-LQ - air to liquid O2 + nitrogen (HV)");
 
     public static final SoloKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -147,6 +149,8 @@ public enum SoloKind implements MachineKind {
                 return "Copies the element on a data orb out of UU-Matter.";
             case CHARGER:
                 return "Charges batteries, tools and armour, and wands from magic.";
+            case SKYWELL:
+                return "Water or air in. Distil or separate. HV liquefies oxygen. Drain both outputs.";
             case STATION:
                 return "Repairs tools and armour: put in it, or on players near it.";
             default:

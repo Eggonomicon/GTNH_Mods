@@ -8,7 +8,7 @@ navigation:
 
 # Large Machines
 
-Multiblocks that run on EU, on magic, or on both. Each has one size, and they are all built of the same five blocks.
+Multiblocks that run on EU, on magic, or on both. All use the same five blocks. The Basin and Fractionator also accept two optional sections each.
 
 - **One controller for every tier.** It is LV as crafted. Put in a [Voltage Core](voltage_cores.md) for MV and up. Each core makes it do more at once.
 - **16 A**, and 16 more for each energy hatch. Without EU it runs on magical charge, 32 EU for each.

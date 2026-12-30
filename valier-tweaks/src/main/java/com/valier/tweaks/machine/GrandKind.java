@@ -56,7 +56,7 @@ public enum GrandKind implements MachineKind {
         this.time = time;
         this.power = power;
         this.modes = modes;
-        shape = new GrandShape(GrandLayouts.of(id));
+        shape = new GrandShape(GrandLayouts.of(id), id);
     }
 
     /** Null when there is none of that number. */

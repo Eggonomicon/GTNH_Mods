@@ -104,8 +104,8 @@ public final class MachineShots {
         w.setBlock(x, y, z, ModBlocks.grandMachines[kind.ordinal() / GrandKind.PAGE], kind.ordinal() % GrandKind.PAGE, 3);
         ((TileGrandMachine) w.getTileEntity(x, y, z)).facing = facing;
         GrandShape s = kind.shape;
-        for (int h = s.bottom(); h <= (whole ? s.top() : s.bottom()); h++) for (int d = 0; d < s.max(); d++) for (int a = s.low(); a <= s.high(); a++) {
-            int k = s.part(a, h, d, s.max());
+        for (int h = s.bottom(); h <= (whole ? s.top() : s.bottom()); h++) for (int d = 0; d < s.min(); d++) for (int a = s.low(); a <= s.high(); a++) {
+            int k = s.part(a, h, d, s.min());
             if (k < 0) continue;
             int[] o = Shape.offset(facing, a, h, d);
             w.setBlock(x + o[0], y + o[1], z + o[2], ModBlocks.grandPart, k, 3);

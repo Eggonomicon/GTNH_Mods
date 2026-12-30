@@ -191,7 +191,9 @@ public abstract class TileMachine extends TileMachineIO {
 
     /** Looks at its blocks. */
     final void find() {
-        int[] c = shape().corners(facing, shape().max());
+        Shape s = shape();
+        int inspect = s instanceof GrandShape ? Math.max(s.min(), Math.min(length, s.max())) : s.max();
+        int[] c = s.corners(facing, inspect);
         if (!worldObj.checkChunksExist(xCoord + c[0], yCoord, zCoord + c[2], xCoord + c[3], yCoord, zCoord + c[5])) {
             checkIn = 40;
             return;

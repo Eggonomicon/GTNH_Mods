@@ -64,6 +64,8 @@ abstract class SoloWork {
                 return new SoloAid.Regulator();
             case CHARGER:
                 return new SoloAid.Charger();
+            case SKYWELL:
+                return new SkywellWork();
             case STATION:
                 return new SoloAid.Station();
             default:

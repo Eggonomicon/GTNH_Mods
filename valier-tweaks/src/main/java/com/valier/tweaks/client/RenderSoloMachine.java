@@ -88,6 +88,10 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
         int s = p == SoloMesh.MOVER2 ? -1 : 1;
         double wave = Math.sin(t * .12);
         switch (k) {
+            case SKYWELL:
+                if (p == SoloMesh.HOT) spin(8, 0, 3.65, t * 4, 0, 1, 0);
+                else move(0, .25 + s * .95 * wave, 0);
+                break;
             case BENDER:
                 if (p == SoloMesh.MOVER) move(0, -1.9 * blow(t), 0);
                 break;
