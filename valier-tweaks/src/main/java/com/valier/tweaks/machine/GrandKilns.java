@@ -54,6 +54,7 @@ final class GrandKilns {
         if ("solstice_digester".equals(id)) return ".BBCBB./BFFFFFB/BFKKKFB/BFKKKFB/BFKKKFB/BFFFFFB/.HHBHH.|.H---H./B-...-B/-.....-/-.....-/-.....-/B-...-B/.H---H.|..BBB../.B...B./B.....B/B.....B/B.....B/.B...B./..BBB..|......./.BBBBB./.B...B./.B...B./.B...B./.BBBBB./.......";
         if ("alembic_court".equals(id)) return "BBBCBBB/B-----B/B-----B/B-----B/B-----B/B-----B/-HBBBH-|-------/-------/-------/-------/-------/-------/-------|-------/-------/-------/-------/-------/-------/-------|-------/-------/-------/-------/-------/-------/-------|-------/-------/-------/-------/-------/-------/-------|-------/-------/-------/-------/-------/-------/-------|-------/-------/-------/-------/-------/-------/-------";
         if ("grout_spire".equals(id)) return "BCB/BKB/BHH|FKF/.K./F.F|F.F/.K./F.F|F.F/.K./F.F|F.F/.K./F.F|.K./.K./.K.|.../.K./...";
+        if ("mantle_well".equals(id)) return "BCB/BKB/BHH|FGF/.K./F.F|F.F/.K./F.F|F.F/.K./F.F|F.F/.K./F.F|.K./.K./.K.|.../.K./...";
         return GrandLayouts.of(id);
     }
 

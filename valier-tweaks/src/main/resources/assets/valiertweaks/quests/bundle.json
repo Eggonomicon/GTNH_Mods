@@ -2145,6 +2145,14 @@
       "sizeY:3": 24,
       "x:3": 856,
       "y:3": 616
+     },
+     "226:10": {
+      "questIDHigh:4": 7165381309977875781,
+      "questIDLow:4": -6556325009823379480,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 720,
+      "y:3": 1440
      }
     }
    }
@@ -31501,7 +31509,93 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 8890548198443143926,
+     "questIDLow:4": -5783336493201444722
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nUnder the bedrock it is hot enough to boil water without any fuel. The Mantle Well brings that heat up: superheated steam for a turbine, twice what GregTech's pump makes, for a third of the EU.\n\n§eTry it§r\nBuild GregTech's Deep Earth Heating Pump and upgrade it. Project the well where there is bedrock below. Fit an HV core and put in one mining pipe for each block of its height: 64 at y 64.\n\n§eCheck the result§r\nPipe in distilled water on the Steam setting. 51,200 mB of superheated steam should come out each tick.\n\n§eIf it stalls§r\nIts screen counts the mining pipes. Plain water won't do, it has to be distilled. If it says full, the steam leaves too slowly: use wider pipes, or more of them. A turbine gives the distilled water back to use again.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 9,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_5"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lMantle Well",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 7165381309977875781,
+   "questIDLow:4": -6556325009823379480,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 9,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_5"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
   }
  ],
- "version": "d7b5cd05b491bb12"
+ "version": "d451613d0663c036"
 }

@@ -50,7 +50,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge }) {
+        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle }) {
             l.nanos = l.steps = 0;
             try {
                 q.go();
@@ -573,6 +573,61 @@ final class LateSelfTest {
         for (int i = 0; i < 4000; i++) tick(0);
     }
 
+    // ---- 55 ---------------------------------------------------------------------------------------------------------------------
+
+    private void mantle() {
+        stand(GrandKind.THERMAL_WELL);
+        int x = m.xCoord, z = m.zCoord - 1;
+        Block floor = t.world.getBlock(x, 0, z);
+        t.world.setBlock(x, 0, z, Blocks.bedrock, 0, 2);
+        ItemStack pipe = gregtech.api.util.GTModHandler.getIC2Item("miningPipe", 1);
+        net.minecraftforge.fluids.FluidStack water = gregtech.api.util.GTModHandler.getDistilledWater(1), cold = gregtech.api.util.GTModHandler.getIC2Coolant(1);
+        String s = "";
+        for (int mode = 0; mode < 2; mode++) for (int level : new int[] { 0, 3 }) {
+            fresh(3);
+            ((TileGrandMachine) m).setMode(mode);
+            for (int i = 0; i < 300; i++) {
+                m.fluidIn[0] = new net.minecraftforge.fluids.FluidStack(mode == 0 ? water : cold, 100_000);
+                step(level);
+                if (i == 40) for (int k = 0, left = m.yCoord; left > 0; k++, left -= 64) { // it waits until the pipes are in
+                    if (m.job != null) s += "ran without pipes; ";
+                    m.slots[k] = pipe.copy();
+                    m.slots[k].stackSize = Math.min(64, left);
+                }
+            }
+            eu = magic = ticks = 0;
+            nanos = steps = 0;
+            long made = 0, used = 0;
+            for (int i = 0; i < 4000; i++) {
+                m.fluidIn[0] = new net.minecraftforge.fluids.FluidStack(mode == 0 ? water : cold, 100_000);
+                step(level);
+                used += 100_000 - (m.fluidIn[0] == null ? 0 : m.fluidIn[0].amount);
+                for (int k = 0; k < m.fluidOut.length; k++) if (m.fluidOut[k] != null) {
+                    made += m.fluidOut[k].amount;
+                    m.fluidOut[k] = null;
+                }
+                if (i == 2000) reload();
+            }
+            double rate = made / 4000.0, theirs = mode == 0 ? 25600 : 192;
+            SelfTest.log(String.format("RIVAL Mantle Well, %s x%d: %.0f mB a tick from %.0f for %.0f EU (GregTech's %.0f for 480), %.2f magic a tick, %.2f us a tick", mode == 0 ? "steam" : "coolant", level + 1, rate, used / 4000.0, eu / 4000, theirs, magic / 4000, nanos / 1000.0 / steps));
+            if (rate < theirs * (level == 0 ? 1.85 : 7) || eu / Math.max(1, made) > 480 / theirs * .34 || level > 0 != magic > 0) s += mode + " x" + (level + 1) + ": " + rate + " a tick; ";
+        }
+        fresh(3);
+        t.world.setBlock(x, 0, z, Blocks.stone, 0, 2);
+        for (int y = 1; y < 6; y++) if (t.world.getBlock(x, y, z) == Blocks.bedrock) t.world.setBlock(x, y, z, Blocks.stone, 0, 2);
+        for (int k = 0; k < 4; k++) {
+            m.slots[k] = pipe.copy();
+            m.slots[k].stackSize = 64;
+        }
+        m.fluidIn[0] = new net.minecraftforge.fluids.FluidStack(water, 100_000);
+        for (int i = 0; i < 40; i++) step(0);
+        boolean dry = m.job == null && m.fluidIn[0].amount == 100_000;
+        t.world.setBlock(x, 0, z, floor, 0, 2);
+        nanos = steps = 0;
+        for (int i = 0; i < 4000; i++) step(0);
+        check(s.isEmpty() && dry, "Mantle Well: twice GregTech's steam and hot coolant for a third of the EU, four times that on magic, not without pipes or bedrock (" + s + dry + ")");
+    }
+
     // ---- 54 ---------------------------------------------------------------------------------------------------------------------
 
     private void bridge() {
@@ -631,6 +686,26 @@ final class LateSelfTest {
             bridge.updateEntity();
         }
         boolean mine = other.eu > 0 && other.eu <= other.euCap() + 32;
+        t.world.setBlock(x, y, z, Blocks.air);
+        other = t.machine(SoloKind.MASSFAB, x, z);
+        other.owner = SoloSelfTest.OWNER;
+        for (int level : new int[] { 0, 3 }) {
+            double most = 0;
+            magic = 0;
+            for (int i = 0; i < 60; i++) {
+                bridge.eu = bridge.euCap();
+                bridge.charge = 1000;
+                bridge.overclock = level;
+                other.eu = 0;
+                t.world.getWorldInfo().incrementTotalWorldTime(t.world.getTotalWorldTime() + 1);
+                bridge.updateEntity();
+                most = Math.max(most, other.eu);
+                magic += 1000 - bridge.charge;
+            }
+            SelfTest.log(String.format("Lumen Bridge x%d: %.0f EU a tick into a machine that takes 8 A of 32 V, %.1f magic a tick", level + 1, most, magic / 60));
+            if (most < (level == 0 ? 4 : 8) * 32 || level > 0 != magic > 0) s += "x" + (level + 1) + " gave " + most + " for " + magic + "; ";
+        }
+        bridge.overclock = 0;
         t.world.setBlock(x, y, z, Blocks.air);
         double was = 0;
         for (int i = 0; i < 40; i++) {

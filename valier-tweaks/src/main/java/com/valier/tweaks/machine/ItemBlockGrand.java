@@ -120,6 +120,11 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "The circuit sets a smaller reach. Needs 144 mB of molten concrete a block.");
             return;
         }
+        if (k == GrandKind.THERMAL_WELL) {
+            tip.add(g + "HV or higher. Put in a mining pipe for each block of its height. They stay.");
+            tip.add(l + "Pipe in distilled water for superheated steam, or coolant for hot coolant.");
+            return;
+        }
         if (PowerRules.managed(k)) {
             if (PowerRules.source(k)) tip.add(g + "EU leaves the front. Other sides accept fuel or equipment.");
             else if (PowerRules.link(k)) tip.add(g + "Front out. Other sides in. A core sets the rated voltage.");

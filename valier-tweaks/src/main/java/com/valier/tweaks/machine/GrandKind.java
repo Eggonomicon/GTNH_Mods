@@ -81,7 +81,8 @@ public enum GrandKind implements MachineKind {
     FISHING("tideglass_fishery", "Tideglass Fishery", 0x53DFBD, 0, false, 1, .4, .8),
     DIGESTER("solstice_digester", "Solstice Digester", 0xFFBB6A, 0, true, 1, .4, .8),
     CHEMICAL("alembic_court", "Alembic Court", 0x71E7B5, 0, true, 1, .4, .8),
-    BACKFILL("grout_spire", "Grout Spire", 0xFFC678, 0, true, 1, .4, .8, "Pit", "Dry pit", "Caves");
+    BACKFILL("grout_spire", "Grout Spire", 0xFFC678, 0, true, 1, .4, .8, "Pit", "Dry pit", "Caves"),
+    THERMAL_WELL("mantle_well", "Mantle Well", 0xE28751, 0, true, 1, .4, .8, "Steam", "Coolant");
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -207,6 +208,8 @@ public enum GrandKind implements MachineKind {
                 return "MV or higher. Feed eight slots and load the catalyst in slot nine. Set the circuit dial.";
             case BACKFILL:
                 return "MV or higher. Pipe in molten concrete: it fills what is open below, 16 blocks each way.";
+            case THERMAL_WELL:
+                return "Superheated steam from distilled water, with the heat of the bedrock. Needs mining pipes once.";
             case HARMONY:
                 return "Face the idle Eye. Supply plain hydrogen and helium through separate tanks.";
             case STAR_FORGE:

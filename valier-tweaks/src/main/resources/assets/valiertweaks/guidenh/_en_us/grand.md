@@ -40,6 +40,7 @@ For the fuel-fired pair see [Fire and first steel](kilns.md). The electric machi
 - **[Solstice Digester](digester.md)** shows the coil ring and first Monazite exchange.
 - **[Alembic Court](chemical.md)** shows each layer and the catalyst position.
 - **[Grout Spire](backfill.md)** fills old quarries and caves with concrete, from the bottom up.
+- **[Mantle Well](thermal_well.md)** makes superheated steam with the heat of the bedrock.
 - **One controller for every tier.** It is LV as crafted. Put in a [Voltage Core](voltage_cores.md) for MV and up. Each core makes it do more at once.
 - **16 A**, and 16 more for each energy hatch. Without EU it runs on magical charge, 32 EU for each.
 - **No hatch is needed.** Any block takes and gives everything. A [hatch](grand_hatches.md) is for when you want only one thing to go through.

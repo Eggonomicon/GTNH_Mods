@@ -135,6 +135,8 @@ final class GrandCrafting {
                 return new Object[] { 3, ItemList.Machine_Multi_Cleanroom, ItemList.Electric_Motor_HV };
             case ORE_RIG:
                 return new Object[] { 3, ItemList.Component_Grinder_Diamond, ItemList.Electric_Motor_HV };
+            case THERMAL_WELL:
+                return new Object[] { 5, ThermalWellWork.donor(), ItemList.Electric_Pump_IV };
             case FLUID_RIG:
                 return new Object[] { 2, ItemList.OilDrill1, ItemList.Electric_Pump_MV };
             case COLLECTOR:
@@ -371,6 +373,14 @@ final class GrandCrafting {
             if (k == GrandKind.HARMONY && !HarmonyWork.available()) continue;
             if (PowerRules.rotating(k) && TurbineWork.donor(k)==null) continue;
             if (PowerRules.engine(k) && (!MachineProfile.gregTech() || !EngineWork.available(k))) continue;
+            if (k==GrandKind.THERMAL_WELL) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!ThermalWellWork.available()) continue;
+            }
             Object[] o = of(k);
             int t = (Integer) o[0];
             SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THT", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'H', SoloCrafting.HULL[t], 'B',

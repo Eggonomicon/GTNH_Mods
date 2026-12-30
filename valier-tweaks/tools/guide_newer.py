@@ -158,6 +158,9 @@ PAGES = {
     'grout_spire': ('backfill', None, 'It fills the holes below it with concrete, 16 blocks each way at MV and 64 from EV on.',
         [CORE % 'MV', 'Set the circuit to the reach you want, before it gets concrete. 0 is as far as it can.', 'Pipe in molten concrete, 144 mB a block.', 'It fills from the floor up, and stops under its own foot.'],
         ['It has no molten concrete.', 'The core is below MV.', 'All in reach is filled. Turn the circuit to have it look again.', 'The land is not your team\'s, or not loaded.'], None),
+    'mantle_well': ('thermal_well', None, 'Superheated steam from distilled water, with the heat of the bedrock.',
+        [CORE % 'HV', 'Put in a mining pipe for each block of its height. They stay.', 'Pipe in distilled water, or IC2 coolant on the other setting.', 'Lead the steam away with wide pipes.'],
+        ['Too few mining pipes: its screen counts them.', 'There is no bedrock below it.', 'It has no distilled water.', 'The steam has nowhere to go.'], None),
 }
 OC = '| x2, x3, x4 | Not possible | That many times the speed, for no more EU, steam or fuel |\n'
 MORE = {'astral_research_station': 'Each unit of computation counts that many times', 'aether_elevator_relay': 'Sends that many times as much. The extra EU is made of magic: one charge for every 32 EU',

@@ -254,6 +254,7 @@ public class TileSoloMachine extends TileRecipeMachine
         if (kind()==SoloKind.ABSORBER) return false;
         if (kind()==GrandKind.CHEMICAL) return false;
         if (kind()==GrandKind.BACKFILL) return false;
+        if (kind()==GrandKind.THERMAL_WELL) return false;
         if (kind() == GrandKind.NAQUADAH_REFINERY) return false;
         if (kind() == GrandKind.LARGE_REACTOR) return false;
         if (kind() == GrandKind.BIO_CHAMBER) return false;

@@ -225,9 +225,10 @@ final class TransferWork extends SoloWork {
                 l.note = "The receiver takes nothing now";
                 return;
             }
-            m.used = got / v * each;
+            boolean magic = level > 0 && got > v * PACKETS / 2.0; // a trickle isn't worth magic: it goes at the plain price
+            m.used = got / v * (magic ? each : cost(v, m.volts(), l.pct, 0));
             m.eu = Math.max(0, m.eu - m.used);
-            if (level > 0 && got > v * PACKETS / 2.0) {
+            if (magic) {
                 m.charge -= m.drain(level);
                 m.onMagic = true;
             }

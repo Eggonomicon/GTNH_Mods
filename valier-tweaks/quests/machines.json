@@ -11138,6 +11138,34 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "key": "machines.grand_mantle_well",
+      "name": "§b§lMantle Well",
+      "desc": "§eWhy§r\nUnder the bedrock it is hot enough to boil water without any fuel. The Mantle Well brings that heat up: superheated steam for a turbine, twice what GregTech's pump makes, for a third of the EU.\n\n§eTry it§r\nBuild GregTech's Deep Earth Heating Pump and upgrade it. Project the well where there is bedrock below. Fit an HV core and put in one mining pipe for each block of its height: 64 at y 64.\n\n§eCheck the result§r\nPipe in distilled water on the Steam setting. 51,200 mB of superheated steam should come out each tick.\n\n§eIf it stalls§r\nIts screen counts the mining pipes. Plain water won't do, it has to be distilled. If it says full, the steam leaves too slowly: use wider pipes, or more of them. A turbine gives the distilled water back to use again.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_5",
+        "damage": 9
+      },
+      "x": 720,
+      "y": 1440,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_5",
+              "damage": 9
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
     }
   ]
 }

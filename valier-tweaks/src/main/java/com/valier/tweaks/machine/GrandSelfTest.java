@@ -88,6 +88,7 @@ public class GrandSelfTest {
         step("digester47", this::digester47);
         step("chemical48", this::chemical48);
         step("grout51", this::grout51);
+        step("mantle55", this::mantle55);
         step("thermal24", this::thermal24);
         step("harmony18", this::harmony18);
         step("starforge17", this::starforge17);
@@ -450,6 +451,17 @@ public class GrandSelfTest {
         check(k.shape.part(0,2,1,3)==3 && k.shape.part(0,7,1,3)==3,"grout spindle");
         SoloSelfTest.tier(b,2);
         check(!b.pulls() && b.volts()==128 && b.parallel()==1,"grout at MV");
+        clear();
+    }
+
+    private void mantle55() {
+        GrandKind k=GrandKind.THERMAL_WELL;
+        TileGrandMachine b=machine(k,3);
+        check(b.length==3 && k.shape.width()==3 && k.shape.top()==7,"mantle frame");
+        check(GrandWork.of(k) instanceof ThermalWellWork, "mantle dispatch");
+        check(k.shape.part(0,2,1,3)==3 && k.shape.part(0,7,1,3)==3,"mantle spindle");
+        SoloSelfTest.tier(b,3);
+        check(b.volts()==512 && b.parallel()==1,"mantle at HV");
         clear();
     }
 

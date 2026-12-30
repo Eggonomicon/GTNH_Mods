@@ -68,6 +68,7 @@ For EU and magic. [How they all work](grand.md).
 - [Vesper generators](conversion.md)
 - [Lumen Bridge](transfer.md)
 - [Aegis Locker](locker.md)
+- [Mantle Well](thermal_well.md)
 - [Grout Spire](backfill.md)
 - [Alembic Court](chemical.md)
 - [Solstice Digester](digester.md)

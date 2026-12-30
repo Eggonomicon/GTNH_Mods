@@ -138,6 +138,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     public int parallel() {
+        if (kind()==GrandKind.THERMAL_WELL) return 1;
         if (kind()==GrandKind.BACKFILL) return 1;
         if (kind()==GrandKind.CHEMICAL) return MachineProfile.gregTech() ? ChemicalWork.parallel(this) : 1;
         if (kind()==GrandKind.DIGESTER) return 1;
@@ -207,7 +208,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     int fluidCap() {
-        return kind() == GrandKind.EXTREME ? 256_000_000 : kind() == GrandKind.HARMONY || kind() == GrandKind.THERMAL_BOILER ? 32_768_000 : FLUID_CAP;
+        return kind() == GrandKind.EXTREME ? 256_000_000 : kind() == GrandKind.HARMONY || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.THERMAL_WELL ? 32_768_000 : FLUID_CAP;
     }
 
     @Override
