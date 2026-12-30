@@ -12483,6 +12483,93 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "key": "machines.grand_runic_metalworks",
+      "name": "§6§lRunic Metalworks",
+      "desc": "§eWhy§r\nPlates, rods, wires, bolts, dust: one motor needs them all, and one machine for each means seven queues. GregTech's answer is seven industrial machines with their own parts to upgrade. This hall does the work of all seven, more than twice as fast, and does up to 128 recipes at once on an HV core.\n\n§eTry it§r\nPut your Arcane Bending Machine, Lathe, Wiremill, Cutting Machine, Forming Press, Sledgehammer and Macerator into an HV assembler with an HV hull and a Runic Brass Core. Hold the projector to see the hall, seven wide, five deep and four high. Fit a core.\n\n§eUse it§r\n1. Choose the work in the menu: Bend, Lathe, Draw wire, Cut, Press, Hammer or Macerate.\n2. Set the circuit number NEI shows. 1 bends ingots into plates.\n3. Put four stacks of iron ingots in, or name an ingot barrel in Items from.\n\n§eCheck the result§r\n256 iron ingots are 256 plates within seconds. Name a barrel in Items to and they put themselves away.\n\n§eOverclock it§r\nOn magic it goes up to four times as fast for the same EU, and grinding ore gives more of the by-products.\n\n§eIf it stalls§r\nNothing to do means another circuit number, a missing mould in Press, or no water in Cut. Build a second hall when two jobs wait for each other.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_8",
+        "damage": 5
+      },
+      "x": 2448,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.solo_bender",
+        "machines.solo_press"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_8",
+              "damage": 5
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_astral_separatorium",
+      "name": "§b§lAstral Separatorium",
+      "desc": "§eWhy§r\nChemistry stops when one tank has nowhere to go. A single machine has two fluid outlets, and some recipes make three gases. This tower takes six fluids and gives twelve, and does the work of seven of GregTech's industrial machines, more than twice as fast.\n\n§eTry it§r\nPut your Arcane Centrifuge, Electrolyzer, Mixer, Chemical Bath, Ore Washer, Autoclave and Thermal Centrifuge into an HV assembler with an HV hull and a Runic Brass Core. The tower is five wide, five deep and six high. Fit a core.\n\n§eUse it§r\n1. Choose the work in the menu: Centrifuge, Electrolyze, Mix, Bathe, Wash, Simple wash, Autoclave or Thermal spin.\n2. Set the circuit number if NEI shows one.\n3. Name the barrels it drinks from in Fluid from, and those for the products in Fluid to. It takes several names.\n\n§eCheck the result§r\nElectrolyze salt water or trona and see each gas arrive in its own barrel.\n\n§eOverclock it§r\nOn magic it goes up to four times as fast for the same EU, and chance products come more often.\n\n§eIf it stalls§r\nFull means one product has no room, and all the others wait for it. Wash is for crushed ore, Simple wash for impure dust.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_8",
+        "damage": 6
+      },
+      "x": 2496,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.solo_centrifuge",
+        "machines.solo_electrolyzer"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_8",
+              "damage": 6
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_cinder_manufactory",
+      "name": "§c§lCinder Manufactory",
+      "desc": "§eWhy§r\nCasings, hatches, cables and hulls all come from an assembler, by the stack. This hall assembles 128 at once on an HV core. It also cans, smelts, alloys, insulates cable and runs as an arc furnace that needs no electrodes, in place of five of GregTech's large machines.\n\n§eTry it§r\nPut your Arcane Assembler, Canner, Arc Furnace, Furnace, Alloy Smelter and Plating Machine into an HV assembler with an HV hull and a Runic Brass Core. The hall is seven wide, five deep and four high. Fit a core.\n\n§eUse it§r\n1. Choose the work in the menu: Assemble, Can, Arc smelt, Smelt, Alloy or Insulate.\n2. Set the circuit number NEI shows.\n3. Smelt takes everything a furnace does, all kinds at once. Feed it straight from your ore barrels.\n\n§eCheck the result§r\nPut stacks of iron ore and sand in on Smelt: both come out, side by side.\n\n§eOverclock it§r\nOn magic it goes up to four times as fast for the same EU.\n\n§eIf it stalls§r\nArc smelt needs oxygen and Insulate needs molten rubber. When you assemble, keep one hall for one product: parts for two can fill every place.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_8",
+        "damage": 7
+      },
+      "x": 2544,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.solo_assembler",
+        "machines.solo_arc"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_8",
+              "damage": 7
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
     }
   ]
 }

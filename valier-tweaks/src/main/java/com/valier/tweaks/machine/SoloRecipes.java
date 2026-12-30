@@ -131,11 +131,12 @@ final class SoloRecipes {
         RecipeMap<?> m = map(k, mode);
         if (m == null) return false;
         if (k == SoloKind.BREWER) return m.containsInput(s) || BrewerWork.reagent(s);
+        if (k == SoloKind.PRINTER && SteamRecipes.stick(s)) return true; // what to print
         return alone(k, mode) ? SteamRecipes.known(m, mode, s) : m.containsInput(s);
     }
 
     static boolean alone(MachineKind k, int mode) {
-        return k == SoloKind.RECYCLER || k == SoloKind.FURNACE || crafts(k, mode);
+        return k == SoloKind.RECYCLER || k == SoloKind.FURNACE || k == GrandKind.MANUFACTORY && mode == GrandKind.SMELT || crafts(k, mode);
     }
 
     static boolean crafts(MachineKind k, int mode) {

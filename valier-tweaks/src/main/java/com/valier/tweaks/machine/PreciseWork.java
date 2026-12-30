@@ -257,7 +257,7 @@ final class PreciseWork extends GrandWork {
     private static int gates(TileGrandMachine m, GTRecipe r, Frame f, ItemStack selector) {
         if (r == null || !r.mEnabled || r.mFakeRecipe || r.mHidden || r.mEUt < 1 || r.mDuration < 1
             || r.mNeedsEmptyOutput || r.mSpecialItems != null || r.mOutputs.length != 1 || r.mOutputs[0] == null
-            || r.mOutputs[0].getItem() == null || r.mOutputs[0].stackSize < 1 || r.mOutputs[0].stackSize > 64
+            || r.mOutputs[0].getItem() == null || r.mOutputs[0].stackSize < 1 || r.mOutputs[0].stackSize > 576 // graphene comes by the 512
             || r.getOutputChance(0) < 1 || r.getOutputChance(0) > 10000
             || r.mInputs.length < 1 || r.mInputs.length > (m.mode == 0 ? 4 : 9)
             || r.mFluidInputs.length > (m.mode == 0 ? 4 : 1) || r.mFluidOutputs.length != 0)

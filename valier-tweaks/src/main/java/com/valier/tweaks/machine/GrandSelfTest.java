@@ -558,6 +558,15 @@ public class GrandSelfTest {
             if(matches==1 && made.add(built.getUnlocalizedName()))machines++;
             if(built.getDisplayName().contains("tile."))names+=built.getDisplayName()+"; ";
         }
+        for (GrandKind hall : new GrandKind[] { GrandKind.METALWORKS, GrandKind.SEPARATORIUM, GrandKind.MANUFACTORY }) {
+            ItemStack built = BlockGrandMachine.item(hall, 1);
+            int ways = 0;
+            for (GTRecipe r : RecipeMaps.assemblerRecipes.getAllRecipes()) if (r.mEnabled && !r.mFakeRecipe && r.mOutputs.length == 1 && built.isItemEqual(r.mOutputs[0])
+                && r == RecipeMaps.assemblerRecipes.findRecipeQuery().items(r.mInputs).fluids(r.mFluidInputs).voltage(512).find()) ways++;
+            check(ways == 1, hall.title() + ": one assembler recipe, and the assembler finds it (" + ways + ")");
+            if (ways > 0 && made.add(built.getUnlocalizedName())) machines++;
+            if (built.getDisplayName().contains("tile.")) names += built.getDisplayName() + "; ";
+        }
         ItemStack crucible = BlockGrandMachine.item(GrandKind.ALLOY_CRUCIBLE, 1);
         for (GTRecipe r : RecipeMaps.assemblerRecipes.getAllRecipes()) {
             if (!r.mEnabled || r.mFakeRecipe || r.mOutputs.length == 0 || !crucible.isItemEqual(r.mOutputs[0])) continue;
@@ -2124,7 +2133,8 @@ public class GrandSelfTest {
         String over = "";
         for (GTRecipe r : map.getAllRecipes()) if (r.mEnabled && !r.mFakeRecipe) {
             full++;
-            if (r.mInputs.length > 9 || r.mOutputs.length > 9 || r.mFluidInputs.length > TileGrandMachine.TANKS_IN || r.mFluidOutputs.length > TileGrandMachine.TANKS_OUT)
+            if (r.mInputs.length > 9 || r.mOutputs.length > 9 && b.kind() != GrandKind.SEPARATORIUM || // a comb of 49: it goes into empty places
+                 r.mFluidInputs.length > TileGrandMachine.TANKS_IN || r.mFluidOutputs.length > TileGrandMachine.TANKS_OUT)
                 over += (r.mOutputs.length > 0 && r.mOutputs[0] != null ? r.mOutputs[0].getDisplayName() : "?") + " (" + r.mInputs.length + "/" + r.mOutputs.length + "/" + r.mFluidInputs.length + "/"
                     + r.mFluidOutputs.length + "); ";
         }
@@ -2165,6 +2175,7 @@ public class GrandSelfTest {
             if (ok) right++;
             else bad += what + " (" + b.finished + " done, status " + b.status + "); ";
         }
+        if (full == 0 && b.kind() == GrandKind.MANUFACTORY) return; // a furnace makes its recipes when asked: see halls()
         check(right > 0 && bad.isEmpty() && right + other == l.size() && over.isEmpty(), name + ": " + right + " of GregTech's " + full + " recipes, 2 at once, use and give what they list (" + other
             + " share their inputs with another; no room for: " + over + ") (" + (bad.length() > 600 ? bad.substring(0, 600) : bad) + ")");
     }
@@ -2416,7 +2427,7 @@ public class GrandSelfTest {
         b.updateEntity();
         boolean mud = b.status == TileSoloMachine.NO_MUD || b.status == TileSoloMachine.SEEKING;
         fresh(b);
-        world.getChunkFromChunkCoords(cx, cz);
+        ((net.minecraft.world.gen.ChunkProviderServer) world.getChunkProvider()).loadChunk(cx, cz); // a server may only load on request
         for (int i = 0; i < 6; i++) world.setBlock((cx << 4) + 5, oy, (cz << 4) + 3 + i, Block.getBlockFromItem(kind.getItem()), kind.getItemDamage(), 2);
         pour(b, new FluidStack(GrandDrills.Ore.fluid(), 1), 400_000);
         int had = 400_000;
@@ -2438,7 +2449,7 @@ public class GrandSelfTest {
         int used = had - (b.fluidIn[0] == null ? 0 : b.fluidIn[0].amount);
         String note = GrandWork.of(GrandKind.ORE_RIG)
             .note(b);
-        check(mud && n > 0 && crushed > 0 && used >= n * 2000, "Ore Drilling Rig: finds ore under it, takes " + n + " of 6 so far, " + used + " L of fluid: " + what + "(" + note + ", status " + b.status + ")");
+        check(mud && n > 0 && crushed > 0 && used >= n * 2000, "Ore Drilling Rig: finds ore under it, takes " + n + " of 6 so far, " + used + " L of fluid: " + what + "(" + note + ", status " + b.status + ", chunk " + cx + " " + cz + " at " + oy + ", loaded " + world.getChunkProvider().chunkExists(cx, cz) + ")");
     }
 
     private void saving() {

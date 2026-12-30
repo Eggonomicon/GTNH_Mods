@@ -51,7 +51,7 @@ Most of them run GregTech's own recipes, and you find those in the same NEI page
 
 | Beside GregTech's machine of the same tier | |
 | --- | --- |
-| Recipes at once | 2 at LV, and one more each tier |
+| At once | 2 at LV, and one more each tier |
 | Time | 80% |
 | EU a tick | 80% |
 | Voltage too high | Refused. Nothing explodes |

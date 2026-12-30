@@ -961,6 +961,17 @@ final class GrandCrafting {
                 ValierRecipes.assembler(BlockGrandMachine.item(k, 1), 60, gregtech.api.enums.TierEU.RECIPE_MV, parts);
                 continue;
             }
+            if (k == GrandKind.METALWORKS || k == GrandKind.SEPARATORIUM || k == GrandKind.MANUFACTORY) { // from our own single blocks
+                SoloKind[] of = k == GrandKind.METALWORKS ? new SoloKind[] { SoloKind.BENDER, SoloKind.LATHE, SoloKind.WIREMILL, SoloKind.CUTTER, SoloKind.PRESS, SoloKind.HAMMER, SoloKind.MACERATOR }
+                    : k == GrandKind.SEPARATORIUM ? new SoloKind[] { SoloKind.CENTRIFUGE, SoloKind.ELECTROLYZER, SoloKind.MIXER, SoloKind.BATH, SoloKind.ORE_WASHER, SoloKind.AUTOCLAVE, SoloKind.THERMAL }
+                    : new SoloKind[] { SoloKind.ASSEMBLER, SoloKind.CANNER, SoloKind.ARC, SoloKind.FURNACE, SoloKind.ALLOY, SoloKind.PLATER };
+                Object[] parts = new Object[of.length + 2];
+                for (int i = 0; i < of.length; i++) parts[i] = BlockSoloMachine.item(of[i], 1);
+                parts[of.length] = ItemList.Hull_HV.get(1);
+                parts[of.length + 1] = core;
+                ValierRecipes.assembler(BlockGrandMachine.item(k, 1), 60, gregtech.api.enums.TierEU.RECIPE_HV, parts);
+                continue;
+            }
             if (k == GrandKind.QUANTUM && !QuantumWork.available()) continue;
             Object[] o = of(k);
             int t = (Integer) o[0];

@@ -1,0 +1,76 @@
+# What GTNH's machines still have that ours do not
+
+Sorted 30 Dec 2026 from Codex's `gap-status.csv` (53 open, 5 partial, 1 staged, 151 to recheck), for Valier Tweaks 2.25.0.
+"Made at" is from `valiertweaks selftest allrecipes`, which looks up how each open GregTech machine is made in this pack.
+
+## Closed
+
+| GregTech's | Ours | Shown by |
+|---|---|---|
+| Quantum Computer (15311) | Astral Mnemonic Engine | `soloworks`: twice the computation of GregTech's |
+| Research Completer (13001) | Sable Scriptorium | `grandmachines`, `soloworks` |
+| L.E.S.U. (12600), Entropic Processor (15750), Space Project Manager (14012), Space Research Module (14013) | none needed | GregTech's cannot be made in this pack |
+| Volcanus (963) | Infernal Furnace, Skyfire Foundry | same recipes (blast furnace) |
+| Hi-Amp Transformer (877), Naquadah Reactor (1188), Modification Table (12071), Name Remover (12070) | Transformer, Resonance Reactors I to V, Aegis Bench, Name Eraser | `soloworks` |
+
+## Recheck: every recipe compared (`allrecipes`)
+
+Each recipe is run in our machine and must give GregTech's goods and chances, in no more time and for no more EU.
+
+- **Single machines**: alloy smelter, arc furnace, assembler, autoclave, bender, canner, centrifuge, chemical bath, chemical reactor, circuit assembler, compressor, cutter, distillery, electrolyzer, electromagnetic separator, extractor, extruder, fermenter, fluid extractor, fluid heater, fluid solidifier, forge hammer, forming press, lathe, macerator, mixer, packager, polarizer, laser engraver, printer, sifter, thermal centrifuge, unpackager, wiremill. The electric furnace, recycler, replicator and scanner have no plain recipe list; their own suites cover them.
+- **Runic Metalworks**: Industrial Bending Machine, Precision Lathe, Wire Factory, Cutting Factory, Forming Press, Sledgehammer, Maceration Stack.
+- **Astral Separatorium**: Industrial Centrifuge, Electrolyzer, Mixing Machine, Chemical Bath, Ore Washing Plant, Autoclave, Large Thermal Refinery.
+- **Cinder Manufactory**: Large Scale Auto-Assembler, TurboCan Pro, Industrial Arc Furnace, Multi Smelter, L.A.T.E.X.
+- **Earlier large machines on the same recipe lists**: Fluid Shaper and Extrusion Machine, Large Fluid Extractor (Magical Fluid Shaper); Mass Solidifier, Exo-Foundry (Solidification Chamber); Distillation Tower, Mega Distillation Tower, Dangote Distillus (Prismatic Fractionator); Vacuum Freezer, Cryogenic Freezer, Endothermic Fridge (Cryogenic Condenser); Large Sifter (Vacuum Sifter); Large Electric Compressor, Hot Isostatic Unit, Neutronium Compressor, Black Hole Field (Void Matter Condenser); Big Barrel Brewery, Dissection Apparatus, Dissolution Tank (the machine of that work).
+
+## Recheck: covered by a machine with its own suite, not by a recipe list
+
+| GregTech's | Ours |
+|---|---|
+| Boilers: small, advanced, lava, large coal, bronze to tungstensteel | Arcane Boiler, Brimstone Boiler |
+| Steam singles and steam multiblocks | Arcane Furnace, Macerator, Mixer, Separator (steam) and the single machines |
+| Large and Mega Chemical Reactor | Alembic Court |
+| COMET Compact Cyclotron, Neutron Activator | Particle Cyclotron, Stellar Neutron Activator |
+| Water Purification Plant and its eight units | Magical Purification Array, grades 1 to 8 |
+| Linear Accelerator, Synchrotron, Source and Target Chamber | Celestial Beam Line |
+| Ore Drilling Plant, Fluid Drilling Rig | Ore Drilling Rig, Fluid Drilling Station |
+| Large Heat Exchanger, Cleanroom, Data Bank | Thaumic Heat Exchanger, Arcane Cleanroom, Crystal Data Bank |
+| Super and Quantum Chests and Tanks, Fluid Tank, YOTTank, TFFT | Valier barrels, fluid barrels and their controllers |
+| Buffers, filters, Item Distributor | conduits with filters, barrel tags, Stock Regulator, Recipe Sieve |
+| Battery and Energy Buffer, Power Station Control Node, Energy Distributor | Battery Buffer, Lapotronic Bank, grid |
+| Battery and Turbo Charger, Energy Infuser | Charger |
+| Industrial Apiary, Apicultural Acclimatiser | Apiary |
+| Electric Auto Workbench | Worktable |
+| Teleporter | Fold Anchor and Mirror move goods; nothing of ours moves people |
+
+## Recheck: nothing of ours
+
+Monster Repellator, Large Essentia Smeltery, Wireless Charger. The first two are small jobs; the third needs a look at how it finds players, for TPS.
+
+## Open: worth building next, in this order
+
+| GregTech's | Made at | Why |
+|---|---|---|
+| Extreme Entity Crusher (14201) | crafting | the first large machine players miss: mob drops; must keep its entities off the world, for TPS |
+| Decay Warehouse (15751) | EV | one recipe list, passive |
+| Spinmatron-2737 (1033) | ZPM | centrifuge at a scale the Separatorium does not reach |
+| Compact Fusion Computer (32019), FusionTech (965) | LuV, UHV | more tiers for the Aether Fusion Ring rather than a new machine |
+| Transcendent Plasma Mixer (1006), Plasma Forge (1004) | UIV | two recipe lists, gate the endgame |
+
+## Open: groups to plan as one project each
+
+- **Nanochip**: Assembly Complex and its ten modules (9500, 9504 to 9514), UHV to UIV.
+- **Bose-Einstein**: 15754 to 15757, 15760. **Godforge modules**: 15412 to 15415. **Antimatter**: 32027, 32028. All UMV.
+- **Space**: Assembler, Mining and Pumping modules, Dyson Swarm (14001, 14004, 14007, 14010).
+- **Large Hadron Collider** (3013) and **Beam Crafter** (3015): next steps of the Celestial Beam Line.
+
+## Open: proposed not to build (for the user to decide)
+
+| GregTech's | Reason |
+|---|---|
+| World Accelerator (11100) | its whole work is extra ticks, against the TPS rule; our magic overclock does its job |
+| Tesla Tower, Tesla Transceiver, Miniature Wormhole Generator | our wireless grid moves power |
+| Weighted and Static Network Switch | our data machines need no cable |
+| Beam Mirror, Splitter, Stabilizer | the Beam Line has no pipe to bend |
+| MagLev Pylon | Regalia flight |
+| Electric Jukebox, Matter Manipulator Uplink | no work a machine of ours would do better |

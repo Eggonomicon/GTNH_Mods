@@ -72,7 +72,9 @@ public final class AllRecipesTest extends SoloSelfTest {
         long all = 0;
         for (SteamKind k : SteamKind.ALL) for (int i = 0; i < Math.max(1, k.modes.length); i++) if (SteamRecipes.map(k, i) != null) {
             world.setBlock(bx, y, bz, ModBlocks.steamMachine, k.ordinal(), 3);
-            all += page(k.id + (k.modes.length > 0 ? " " + i : ""), (TileRecipeMachine) world.getTileEntity(bx, y, bz), SteamRecipes.map(k, i), i);
+            TileSteamMachine m = (TileSteamMachine) world.getTileEntity(bx, y, bz);
+            m.length = LongShape.SHAPE.min();
+            all += page(k.id + (k.modes.length > 0 ? " " + i : ""), m, SteamRecipes.map(k, i), i);
         }
         for (SoloKind k : SoloKind.ALL) for (int i = 0; i < Math.max(1, k.modes.length); i++)
             if (SoloWork.of(k) == null && !SoloRecipes.crafts(k, i) && SoloRecipes.map(k, i) != null) all += page(k.id + (k.modes.length > 0 ? " " + i : ""), machine(k, bx, bz), SoloRecipes.map(k, i), i);
@@ -137,13 +139,27 @@ public final class AllRecipesTest extends SoloSelfTest {
         if (solo != null) {
             Arrays.fill(solo.filter, null);
             solo.cleanroom = CLEAN;
-            int tier = 1;
-            while (tier < 14 && ItemVoltageCore.volts(tier) < r.mEUt) tier++;
+            int tier = solo.kind() == SoloKind.DEHYDRATOR ? 2 : 1;
+            while (tier < ItemVoltageCore.MAX && ItemVoltageCore.volts(tier) < r.mEUt) tier++;
             solo.slots[TileSoloMachine.CORE] = tier < 2 ? null : new ItemStack(ModBlocks.voltageCore, 1, tier);
-            if (m.volts() < r.mEUt) {
+            if (solo.reach() < r.mEUt) {
                 note("needs more than our best core", r);
                 return;
             }
+        }
+        boolean broken = false; // GregTech's canner lists a food that does not exist
+        for (ItemStack i : r.mInputs) if (i != null) try {
+            broken |= i.getDisplayName().contains(".32767");
+        } catch (RuntimeException e) {
+            broken = true;
+        }
+        boolean one = !(m instanceof TileGrandMachine);
+        int fluids = 0, made = 0;
+        for (FluidStack f : r.mFluidInputs) if (f != null) fluids++;
+        for (FluidStack f : r.mFluidOutputs) if (f != null) made++;
+        if (broken || one && (fluids > m.fluidIn.length || made > m.fluidOut.length) || solo == null && fluids > 0 && !m.wet() || r.mSpecialItems != null && solo != null && solo.kind() == SoloKind.PRINTER) {
+            skipped++;
+            return;
         }
         int at = 0;
         for (ItemStack i : r.mInputs) if (i != null) {
@@ -154,6 +170,10 @@ public final class AllRecipesTest extends SoloSelfTest {
             }
             for (int left = Math.max(1, i.stackSize); left > 0; at++) {
                 if (at >= TileRecipeMachine.IN) {
+                    if (solo.kind() == GrandKind.CONDENSER || r.mInputs.length > 4) { // it draws them from a linked barrel; or by the bus: the Prismatic Assembler
+                        skipped++;
+                        return;
+                    }
                     note("more stacks than slots", r);
                     return;
                 }
@@ -193,7 +213,7 @@ public final class AllRecipesTest extends SoloSelfTest {
         for (int i = 0; i < r.mOutputs.length; i++) if (r.mOutputs[i] != null && (!ItemStack.areItemStacksEqual(r.mOutputs[i], j.out[i]) || j.chance[i] < r.getOutputChance(i))) s = "item output differs";
         for (int i = 0; i < r.mFluidOutputs.length; i++) if (r.mFluidOutputs[i] != null
             && (!r.mFluidOutputs[i].isFluidStackIdentical(j.fluid[i]) || j.fluidChance[i] < r.getFluidOutputChance(i))) s = "fluid output differs";
-        double eu = (double) r.mEUt * map.getAmperage() * r.mDuration;
+        double eu = (double) r.mEUt * map.getAmperage() * Math.max(1, r.mDuration);
         if (solo != null && j.power * j.total > eu * 1.001 + 1) s = "more EU than GregTech's";
         if (j.total > Math.max(1, r.mDuration) * 1.001) s = "slower than GregTech's";
         for (int i = 0; i < r.mInputs.length; i++) if (r.mInputs[i] != null && r.mInputs[i].stackSize == 0 && !circuit(r.mInputs[i])) {

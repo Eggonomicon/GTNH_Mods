@@ -190,7 +190,7 @@ def page(n, i, lay, kind):
     s += '\nThe whole story, step by step: [%s](%s.md).\n\n' % (LESSON[lesson], lesson)
     if first:
         k = CORES.index(first)
-        s += '| Core | ' + ' | '.join(CORES[k:]) + ' |\n| --- |' + ' --- |' * (8 - k) + '\n| Recipes at once |' + ''.join(' %d |' % (each * (a + 2)) for a in range(k, 8))
+        s += '| Core | ' + ' | '.join(CORES[k:]) + ' |\n| --- |' + ' --- |' * (8 - k) + '\n| At once |' + ''.join(' %d |' % (each * (a + 2)) for a in range(k, 8))
         s += '\n\nOne recipe takes %d%% of the time and %d%% of the EU a tick that GregTech lists.\n\n' % (round(time * 100), round(power * 100))
     s += '## When it stops\n\n' + ''.join('- %s\n' % x for x in wrong) + '\n'
     used = [k for k in 'BFGKH' if any(k in r for h in lay for r in h)]
@@ -223,7 +223,7 @@ for i, l in re.findall(r'"([a-z_]+)"\.equals\(id\)\) return\s+"([^"]+)"', open(o
 LESSON = {l: re.search(r'title: "([^"]+)"', open(os.path.join(g.OUT, l + '.md'), encoding='utf-8').read()).group(1) for l in {p[0] for p in PAGES.values()}}
 late = [i for i, _ in kinds][[i for i, _ in kinds].index('tempest_steam_turbine'):]
 # These dedicated pages teach nonstandard energy and service ports.
-CURATED = ['runic_step_tower', 'aether_oxide_cell', 'heliostat_spire', 'aether_sparge_tower', 'prismatic_salt_works', 'aether_fuel_refinery', 'aether_salt_reactor', 'aether_thorium_reactor', 'aether_gas_reactor', 'aether_cascade', 'tempest_choir', 'gale_choir', 'sunspire_choir', 'starfire_choir', 'astral_choir', 'aether_lapotronic_bank', 'aether_switchyard', 'trifold_engine', 'comet_drive', 'aether_caustic_engine', 'aether_ember_hearth', 'aether_ray_vault', 'aether_implosion_press', 'aether_containment_press', 'bloom_basin', 'lumen_cistern', 'quench_foundry', 'parcel_loom', 'aether_alloy_spire', 'astral_vein_loom', 'aether_eternal_well', 'aether_retort', 'aether_matter_array', 'aether_orrery', 'astral_nanoforge', 'aether_cracking_cathedral', 'skyfire_foundry', 'astral_procession', 'astral_prism', 'aurora_atelier', 'aether_wyrm_spire', 'sable_scriptorium', 'astral_mnemonic_engine']
+CURATED = ['runic_step_tower', 'aether_oxide_cell', 'heliostat_spire', 'aether_sparge_tower', 'prismatic_salt_works', 'aether_fuel_refinery', 'aether_salt_reactor', 'aether_thorium_reactor', 'aether_gas_reactor', 'aether_cascade', 'tempest_choir', 'gale_choir', 'sunspire_choir', 'starfire_choir', 'astral_choir', 'aether_lapotronic_bank', 'aether_switchyard', 'trifold_engine', 'comet_drive', 'aether_caustic_engine', 'aether_ember_hearth', 'aether_ray_vault', 'aether_implosion_press', 'aether_containment_press', 'bloom_basin', 'lumen_cistern', 'quench_foundry', 'parcel_loom', 'aether_alloy_spire', 'astral_vein_loom', 'aether_eternal_well', 'aether_retort', 'aether_matter_array', 'aether_orrery', 'astral_nanoforge', 'aether_cracking_cathedral', 'skyfire_foundry', 'astral_procession', 'astral_prism', 'aurora_atelier', 'aether_wyrm_spire', 'sable_scriptorium', 'astral_mnemonic_engine', 'runic_metalworks', 'astral_separatorium', 'cinder_manufactory']
 assert late == list(PAGES) + CURATED, 'PAGES and GrandKind differ'
 for i in CURATED:
     path = os.path.join(g.OUT, i + '.md')

@@ -367,7 +367,7 @@ public final class SoloWorkSelfTest extends SoloSelfTest {
                 b.slots[n++] = s.copy();
             }
             FluidStack f = r.mFluidInputs[0].copy();
-            f.amount = Math.min(TileSoloMachine.FLUID_CAP, f.amount * SoloGreg.Vat.TIMES);
+            f.amount = Math.min(b.fluidCap(), f.amount * SoloGreg.Vat.TIMES);
             int times = f.amount / r.mFluidInputs[0].amount;
             goes &= b.pour(f, true) == f.amount;
             if (SoloGreg.Vat.sievert(r) > 0) {
@@ -571,7 +571,7 @@ public final class SoloWorkSelfTest extends SoloSelfTest {
         TileSoloMachine b = at(SoloKind.SIPHON);
         int x = b.xCoord, h = b.yCoord - 1, z = b.zCoord;
         world.setBlock(x, h, z, net.minecraft.init.Blocks.water, 0, 2);
-        b.fluidOut[0] = new FluidStack(FluidRegistry.WATER, 63999);
+        b.fluidOut[0] = new FluidStack(FluidRegistry.WATER, b.fluidCap() - 1);
         check(SteamRecipes.start(b) == null && b.why == TileRecipeMachine.FULL && world.getBlock(x, h, z) == net.minecraft.init.Blocks.water,
             "Siphon waits for a whole bucket");
         fresh(b);
@@ -639,7 +639,7 @@ public final class SoloWorkSelfTest extends SoloSelfTest {
         if (!ok) return;
         fresh(b);
         b.slots[0] = filled.copy();
-        b.fluidOut[0] = new FluidStack(FluidRegistry.WATER, 63999);
+        b.fluidOut[0] = new FluidStack(FluidRegistry.WATER, b.fluidCap() - 1);
         check(SteamRecipes.start(b) == null && b.why == TileRecipeMachine.FULL && b.slots[0] != null, "Canner cannot drain into a full outlet");
         b.fluidOut[0] = null;
         until(b, 1, 600);

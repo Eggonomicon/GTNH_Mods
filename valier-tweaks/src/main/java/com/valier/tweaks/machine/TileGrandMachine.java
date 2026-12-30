@@ -531,8 +531,18 @@ public class TileGrandMachine extends TileSoloMachine {
     }
 
     @Override
+    int pullCap() {
+        GrandKind k = kind();
+        return k == GrandKind.FRACTIONATOR || k == GrandKind.CONDENSER || k == GrandKind.SEPARATORIUM ? 4_096_000 : fluidCap();
+    }
+
+    @Override
     int fluidCap() {
         if (kind() == GrandKind.XL_EXCHANGER || kind() == GrandKind.DEEP_RIG) return 32_768_000;
+        if (kind() == GrandKind.FRACTIONATOR) return 128_000_000; // liquid air comes by the hundred million
+        if (kind() == GrandKind.CONDENSER) return Integer.MAX_VALUE; // and water for its singularity by two thousand
+        if (kind() == GrandKind.SEPARATORIUM && tier() >= 12) return 1_024_000_000;
+        if (kind() == GrandKind.METALWORKS || kind() == GrandKind.SEPARATORIUM || kind() == GrandKind.MANUFACTORY) return 4_096_000;
         return kind() == GrandKind.EXTREME ? 256_000_000 : kind() == GrandKind.HARMONY || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.THERMAL_WELL ? 32_768_000 : FLUID_CAP;
     }
 

@@ -139,6 +139,19 @@ final class SteamRecipes {
         return start(m, map, in, fl);
     }
 
+    /** Books, maps and punch cards: what to print is on a data stick, which stays. */
+    private static GTRecipe print(RecipeMap<?> map, ItemStack[] in, FluidStack[] fl, TileSoloMachine m) {
+        ItemStack stick = null;
+        List<ItemStack> l = new ArrayList<>();
+        for (ItemStack s : in) if (stick(s)) stick = stick == null ? s : stick;
+        else l.add(s);
+        return l.isEmpty() ? null : map.findRecipeQuery().items(l.toArray(new ItemStack[0])).fluids(fl).specialSlot(stick).voltage(m.reach()).find();
+    }
+
+    static boolean stick(ItemStack s) {
+        return s != null && gregtech.api.enums.ItemList.Tool_DataStick.isStackEqual(s, false, true);
+    }
+
     /** Its recipes are made from one item when asked for. */
     private static boolean alone(TileRecipeMachine m) {
         return m instanceof TileSoloMachine ? SoloRecipes.alone(((TileSoloMachine) m).kind(), m.mode) : ((TileSteamMachine) m).kind() == SteamKind.FURNACE;
@@ -146,7 +159,8 @@ final class SteamRecipes {
 
     private static TileRecipeMachine.Job start(TileRecipeMachine m, RecipeMap<?> map, ItemStack[] in, FluidStack[] fl) {
         TileSoloMachine solo = m instanceof TileSoloMachine ? (TileSoloMachine) m : null;
-        GTRecipe r = solo != null && SoloRecipes.crafts(solo.kind(), m.mode) ? SoloRecipes.craft(m.mode, in[0]) : find(map, in, fl, m.volts(), alone(m) ? null : m.last);
+        GTRecipe r = solo != null && SoloRecipes.crafts(solo.kind(), m.mode) ? SoloRecipes.craft(m.mode, in[0]) : solo != null && solo.kind() == SoloKind.PRINTER ? print(map, in, fl, solo)
+            : find(map, in, fl, solo != null ? solo.reach() : m.volts(), alone(m) ? null : m.last);
         if (r != null) return run(m, r, map.getAmperage(), in, fl);
         return solo != null && solo.kind() == SoloKind.BREWER ? BrewerWork.start(solo) : null;
     }

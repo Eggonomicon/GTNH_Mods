@@ -26,7 +26,7 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 
 | Core | None, LV | MV | HV | EV | IV | LuV | ZPM | UV |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Recipes at once | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 |
+| At once | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 |
 
 One recipe takes 50% of the time.
 

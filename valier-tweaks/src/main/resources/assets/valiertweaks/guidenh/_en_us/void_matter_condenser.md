@@ -35,7 +35,7 @@ It makes everything NEI lists for one kind of block or item. What needs a **blac
 
 | Core | None, LV | MV | HV | EV | IV | LuV | ZPM | UV |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Recipes at once | 16 | 24 | 32 | 40 | 48 | 56 | 64 | 72 |
+| At once | 16 | 24 | 32 | 40 | 48 | 56 | 64 | 72 |
 
 One recipe takes 18% of the time and 70% of the EU a tick that GregTech lists.
 

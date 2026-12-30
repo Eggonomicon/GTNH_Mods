@@ -27,7 +27,7 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 
 | Core | None, LV | MV | HV | EV | IV | LuV | ZPM | UV |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Recipes at once | 40 | 60 | 80 | 100 | 120 | 140 | 160 | 180 |
+| At once | 40 | 60 | 80 | 100 | 120 | 140 | 160 | 180 |
 
 One recipe takes 30% of the time and 75% of the EU a tick that GregTech lists.
 

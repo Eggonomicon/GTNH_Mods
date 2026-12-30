@@ -216,7 +216,7 @@ def grands(out):
         s += bold(w[2]) + '\n\nDrag the picture to turn it. The **Layer** slider takes it apart layer by layer. Point at a block to see what goes there.\n\n'
         s += '## Running it\n\n' + ''.join('%d. %s\n' % (a + 1, bold(x)) for a, x in enumerate(w[3])) + '\n'
         if each:
-            s += '| Core | ' + ' | '.join(['None, LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV']) + ' |\n| --- |' + ' --- |' * 8 + '\n| Recipes at once |' + ''.join(' %d |' % (each * (a + 2)) for a in range(8))
+            s += '| Core | ' + ' | '.join(['None, LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV']) + ' |\n| --- |' + ' --- |' * 8 + '\n| At once |' + ''.join(' %d |' % (each * (a + 2)) for a in range(8))
             s += '\n\nOne recipe takes %d%% of the time and %d%% of the EU a tick that GregTech lists.\n\n' % (round(float(time) * 100), round(float(power) * 100))
         s += '## When it stops\n\n' + ''.join('- %s\n' % bold(x) for x in w[4]) + '\n'
         letters, names = 'BFGKH', 'CFGSH'
@@ -287,7 +287,7 @@ def main():
           % tuple(part(k) for k in range(5)) + SWAP + '## Recipes\n\n' + ''.join('<RecipesFor id="valiertweaks:machine_part:%d" />\n\n' % k for k in range(5)))
     write('single_blocks.md', head('Arcane Single Block Machines', [sid(n) for n, (i, _) in enumerate(solo) if i not in SPECIAL], 'index.md', sid(12), 30)
           + 'Most of them run GregTech\'s own recipes, and you find those in the same NEI pages. [The rest](special_blocks.md) have work of their own.\n\n'
-          '| Beside GregTech\'s machine of the same tier | |\n| --- | --- |\n| Recipes at once | 2 at LV, and one more each tier |\n| Time | 80% |\n| EU a tick | 80% |\n| Voltage too high | Refused. Nothing explodes |\n\n'
+          '| Beside GregTech\'s machine of the same tier | |\n| --- | --- |\n| At once | 2 at LV, and one more each tier |\n| Time | 80% |\n| EU a tick | 80% |\n| Voltage too high | Refused. Nothing explodes |\n\n'
           '- **One block for every tier.** It is LV as crafted. Put in a [Voltage Core](voltage_cores.md) for MV and up.\n'
           '- **EU** comes by GregTech cable or the Valier Grid. Without EU it runs on magical charge, 32 EU for each.\n'
           '- **Any side** takes and gives items and fluids.\n- **Programmed circuit:** set the number in its menu, no item needed.\n'
@@ -299,7 +299,7 @@ def main():
     tiers = ['MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV', 'UHV', 'UEV', 'UIV', 'UMV', 'UXV']
     write('voltage_cores.md', head('Voltage Cores', ['valiertweaks:voltage_core:%d' % t for t in range(2, 14)], 'index.md', 'valiertweaks:voltage_core:2', 31)
           + 'Raises any Arcane single block machine to its tier. Right-click a machine with it, or put it in the menu\'s core place. The old core comes back to you.\n\n'
-          '| Core | Voltage | Recipes at once |\n| --- | --- | --- |\n' + ''.join('| %s | %s | %d |\n' % (item('valiertweaks:voltage_core:%d' % (n + 2)), t, n + 3) for n, t in enumerate(tiers))
+          '| Core | Voltage | At once |\n| --- | --- | --- |\n' + ''.join('| %s | %s | %d |\n' % (item('valiertweaks:voltage_core:%d' % (n + 2)), t, n + 3) for n, t in enumerate(tiers))
           + '\n## Recipes\n\n' + ''.join('<RecipesFor id="valiertweaks:voltage_core:%d" />\n\n' % t for t in range(2, 14)))
     write('magic.md', head('Magical Fuel', ['valiertweaks:magic_source:0', 'valiertweaks:magic_source:1'], 'index.md', 'valiertweaks:magic_source:0', 40)
           + 'Magic overclocks every Valier machine without costing any more fuel, steam or EU. The better the magic, the more ordinary fuel it saves too.\n\n'

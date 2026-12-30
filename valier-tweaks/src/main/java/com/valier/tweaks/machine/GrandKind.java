@@ -125,7 +125,15 @@ public enum GrandKind implements MachineKind {
     SOLAR_FACTORY("aurora_atelier", "Aurora Atelier", 0xFFC971, 0, true, 1, .4, .8, "Pooled", "Banks", "Batch", "Bank batch"),
     WYRM("aether_wyrm_spire", "Aether Wyrm Spire", 0xDA98FF, 0, true, 1, .5, .9),
     SCRIPTORIUM("sable_scriptorium", "Sable Scriptorium", 0x5EEAD1, 0, false, 1, .4, .8),
-    QUANTUM("astral_mnemonic_engine", "Astral Mnemonic Engine", 0x57EEE2, 0, false, 1, 1, .9);
+    QUANTUM("astral_mnemonic_engine", "Astral Mnemonic Engine", 0x57EEE2, 0, false, 1, 1, .9),
+    // 2.25.0: three halls, each in place of six or seven of GregTech's industrial machines
+    METALWORKS("runic_metalworks", "Runic Metalworks", 0xFF9A3C, 2, true, 32, .16, .8, "Bend", "Lathe", "Draw wire", "Cut", "Press", "Hammer", "Macerate"),
+    SEPARATORIUM("astral_separatorium", "Astral Separatorium", 0x5CE0FF, 2, true, 24, .12, .8, "Centrifuge", "Electrolyze", "Mix", "Bathe", "Wash", "Simple wash", "Autoclave",
+        "Thermal spin"),
+    MANUFACTORY("cinder_manufactory", "Cinder Manufactory", 0xFF7A3C, 2, true, 32, .16, .8, "Assemble", "Can", "Arc smelt", "Smelt", "Alloy", "Insulate");
+
+    /** The Cinder Manufactory's furnace. */
+    static final int SMELT = 3;
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -400,6 +408,12 @@ public enum GrandKind implements MachineKind {
                 return "Bakes coal and wood. Keep a creosote outlet free.";
             case BLOOM:
                 return "Makes steel with the bricked blast furnace recipes. Keep its centre shaft clear.";
+            case METALWORKS:
+                return "GregTech's bender, lathe, wiremill, cutter, forming press, hammer and macerator recipes.";
+            case SEPARATORIUM:
+                return "GregTech's centrifuge, electrolyzer, mixer, chemical bath, washer, autoclave and thermal centrifuge recipes.";
+            case MANUFACTORY:
+                return "GregTech's assembler, canner, arc furnace, furnace, alloy smelter and cable recipes.";
             case SIFTER:
                 return "GregTech's sifter recipes, by the stack.";
             case DISSECTOR:

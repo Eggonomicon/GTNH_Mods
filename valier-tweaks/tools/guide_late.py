@@ -61,7 +61,7 @@ def page(i, lay, kind):
     s += '\n\nDrag the picture to turn it. The **Layer** slider takes it apart layer by layer. Point at a block to see what goes there.\n\n## Running it\n\n'
     s += ''.join('%d. %s\n' % (a + 1, x) for a, x in enumerate(steps)) + '\n'
     cores = ['None, LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV'][first:]
-    s += '| Core | ' + ' | '.join(cores) + ' |\n| --- |' + ' --- |' * len(cores) + '\n| Recipes at once |' + ''.join(' %d |' % (each * (a + 2)) for a in range(first, 8))
+    s += '| Core | ' + ' | '.join(cores) + ' |\n| --- |' + ' --- |' * len(cores) + '\n| At once |' + ''.join(' %d |' % (each * (a + 2)) for a in range(first, 8))
     s += '\n\nOne recipe takes %d%% of the time' % round(time * 100) + ('.\n\n' if kiln else ' and %d%% of the EU a tick that GregTech lists.\n\n' % round(power * 100))
     if i == 'infernal_furnace':
         s += HOT

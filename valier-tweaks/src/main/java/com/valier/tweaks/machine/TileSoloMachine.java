@@ -339,6 +339,23 @@ public class TileSoloMachine extends TileRecipeMachine
         planAt(j, eut, amps, duration, volts(), power(), time());
     }
 
+    /** 2.25.0: room for the thirstiest recipe of each core's voltage. */
+    @Override
+    int fluidCap() {
+        int t = tier();
+        return t < 5 ? 128_000 : t < 8 ? 256_000 : t < 12 ? 4_096_000 : 1_024_000_000;
+    }
+
+    @Override
+    int pullCap() {
+        return Math.min(fluidCap(), 4_096_000);
+    }
+
+    /** What recipes it may start: the best core there is does those of the highest voltage too, on its four amps. */
+    long reach() {
+        return tier() >= ItemVoltageCore.MAX ? Integer.MAX_VALUE : volts();
+    }
+
     /** Limit process voltage independently of the electrical inlet. */
     final void planAt(Job j, int eut, int amps, int duration, long limit, double rate, double speed) {
         eut = Math.max(1, eut);

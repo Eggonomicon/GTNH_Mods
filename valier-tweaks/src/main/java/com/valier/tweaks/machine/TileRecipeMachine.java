@@ -235,8 +235,12 @@ public abstract class TileRecipeMachine extends TileMachine {
         }
         if (!tags[TAG_FLUID_IN].isEmpty() && wet()) {
             if (sc == null) sc = scope();
+            int cap = fluidCap(), soft = pullCap();
+            boolean plenty = false; // a full load and still nothing to do: a recipe for the whole tank, then
+            for (FluidStack f : fluidIn) plenty |= f != null && f.amount > soft / 4 * 3;
+            int upTo = soft < cap && (!plenty || job != null || status != IDLE) ? soft : cap, n4 = upTo / 4;
             for (String n : names(tags[TAG_FLUID_IN])) {
-                FluidStack f = ChannelAccess.takeFluid(sc, n, x -> (x.getFluid() != TileArcaneBoiler.steam() || drawsSteam()) && pour(full(x), false) >= fluidCap() / 4, fluidCap() / 4);
+                FluidStack f = ChannelAccess.takeFluid(sc, n, x -> (x.getFluid() != TileArcaneBoiler.steam() || drawsSteam()) && pour(full(x), false) >= cap - upTo + n4, n4);
                 if (f != null) pour(f, true);
             }
         }
@@ -245,6 +249,11 @@ public abstract class TileRecipeMachine extends TileMachine {
 
     boolean drawsSteam() {
         return false;
+    }
+
+    /** How much of a fluid its tags bring while that keeps it busy: a tank for a thousand million would empty your barrels. */
+    int pullCap() {
+        return fluidCap();
     }
 
     private FluidStack full(FluidStack f) {
@@ -681,12 +690,24 @@ public abstract class TileRecipeMachine extends TileMachine {
     }
 
     /** Whether all p recipes' outputs fit, even with every chance coming true: some of each into the slots, the rest into {@link #held}. */
+    private static int kinds(ItemStack[] out) {
+        int n = 0;
+        for (int i = 0; i < out.length; i++) {
+            boolean seen = out[i] == null || out[i].getItem() == null || out[i].stackSize <= 0;
+            for (int k = 0; k < i && !seen; k++) seen = out[k] != null && same(out[k], out[i]);
+            if (!seen) n++;
+        }
+        return n;
+    }
+
     boolean fits(ItemStack[] out, FluidStack[] fluid, int p) {
         if (holding) return false;
         ItemStack[] a = new ItemStack[IN + OUT + HOLD];
         for (int i = IN; i < IN + OUT; i++) a[i] = slots[i] == null ? null : slots[i].copy();
+        boolean crowd = out != null && out.length > OUT && kinds(out) > OUT; // more kinds than places: into empty ones, and the rest waits
+        for (int i = IN; crowd && i < IN + OUT; i++) if (slots[i] != null) return false;
         if (out != null) {
-            for (int i = 0; i < out.length; i++) { // one stack of each kind at least
+            for (int i = 0; i < out.length && !crowd; i++) { // one stack of each kind at least
                 ItemStack s = out[i];
                 boolean seen = s == null || s.getItem() == null || s.stackSize <= 0;
                 for (int k = 0; k < i && !seen; k++) seen = out[k] != null && same(out[k], s);

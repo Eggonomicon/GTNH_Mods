@@ -51,7 +51,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic }) {
+        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls }) {
             l.nanos = l.steps = 0;
             try {
                 q.go();
@@ -2554,6 +2554,103 @@ final class LateSelfTest {
             net.wirelessEnabled = was;
             ResearchWork.testClock = 0;
         }
+    }
+
+    /** {kind, mode, GregTech's recipes at once for each voltage tier, its speed, its EU a tick}: its machine with its best parts. */
+    private static final Object[][] HALLS = { { GrandKind.METALWORKS, 0, 6, 6.0, 1.0 }, { GrandKind.METALWORKS, 1, 8, 4.0, .8 }, { GrandKind.METALWORKS, 2, 4, 5.0, .75 },
+        { GrandKind.METALWORKS, 3, 6, 4.5, .6 }, { GrandKind.METALWORKS, 4, 6, 6.0, 1.0 }, { GrandKind.METALWORKS, 5, 24, 2.0, 1.0 }, { GrandKind.METALWORKS, 6, 8, 6.4, 1.0 },
+        { GrandKind.SEPARATORIUM, 0, 8, 3.0, .9 }, { GrandKind.SEPARATORIUM, 1, 4, 2.8, .9 }, { GrandKind.SEPARATORIUM, 2, 8, 9.0, 1.0 }, { GrandKind.SEPARATORIUM, 3, 4, 5.0, 1.0 },
+        { GrandKind.SEPARATORIUM, 4, 4, 5.0, 1.0 }, { GrandKind.SEPARATORIUM, 6, 12, 2.0, .8 }, { GrandKind.SEPARATORIUM, 7, 8, 3.0, 1.0 }, { GrandKind.MANUFACTORY, 1, 8, 2.0, 1.0 },
+        { GrandKind.MANUFACTORY, 2, 32, 1.0, .5 }, { GrandKind.MANUFACTORY, 4, 4, 2.0, 1.0 } };
+
+    /** 2.25.0: the three halls beside GregTech's industrial machines, run whole on real recipes. */
+    /** How often a hall can do r from eight full places: 0 if it takes anything out of the ordinary. */
+    private static int lot(gregtech.api.util.GTRecipe r) {
+        for (ItemStack i : r.mInputs) if (i == null || i.hasTagCompound() || i.getItemDamage() == 32767 || !SoloSelfTest.circuit(i) && i.stackSize > 0 && i.getMaxStackSize() < 64) return 0;
+        for (int n = 512; n >= 64; n /= 2) {
+            int places = 0, still = 0;
+            for (ItemStack i : r.mInputs) if (!SoloSelfTest.circuit(i)) {
+                places += (i.stackSize * n + 63) / 64;
+                if (i.stackSize == 0) still++;
+            }
+            if (places > 0 && places <= 8 && still < 2) return n;
+        }
+        return 0;
+    }
+
+    private void halls() {
+        String s = "";
+        int n = 0;
+        for (Object[] h : HALLS) {
+            GrandKind k = (GrandKind) h[0];
+            int mode = (Integer) h[1];
+            TileGrandMachine g = stand(k);
+            gregtech.api.util.GTRecipe best = null;
+            int lot = 0;
+            for (int pass = 0; pass < 2 && best == null; pass++) for (gregtech.api.util.GTRecipe r : GrandRecipes.map(k, mode).getAllRecipes()) { // a long one if there is one
+                if (!r.mEnabled || r.mFakeRecipe || r.mDuration < (pass == 0 ? 300 : 16) || r.mDuration > (pass == 0 ? 900 : 4000) || r.mEUt < (pass == 0 ? 16 : 2) || r.mEUt > 120 || r.mSpecialValue != 0
+                    || r.mFluidInputs.length > (pass == 0 ? 1 : 2) || r.mOutputs.length + r.mFluidOutputs.length == 0) continue;
+                int fits = lot(r);
+                if (fits < (pass == 0 ? 512 : 64)) continue;
+                best = r;
+                lot = fits;
+                break;
+            }
+            if (best == null) {
+                SelfTest.log("HALLS nothing plain to compare in " + k.title() + " " + k.modes()[mode]);
+                continue;
+            }
+            n++;
+            for (int tier = 3; tier <= 5; tier += 2) for (int level = 0; level < 4; level += 3) {
+                fresh(tier);
+                g.mode = mode;
+                int put = lot, slot = 0;
+                for (ItemStack i : best.mInputs) if (SoloSelfTest.circuit(i)) g.circuit = i.getItemDamage();
+                else if (i.stackSize == 0) g.slots[8] = many(i.copy(), 1);
+                else for (int left = put * i.stackSize; left > 0; left -= 64) g.slots[slot++] = many(i.copy(), Math.min(64, left));
+                for (int i = 0; i < best.mFluidInputs.length; i++) {
+                    g.fluidIn[i] = best.mFluidInputs[i].copy();
+                    g.fluidIn[i].amount *= put;
+                }
+                g.changed = true;
+                eu = magic = ticks = 0;
+                while (g.finished < put && ticks < 20_000) {
+                    step(level);
+                    java.util.Arrays.fill(g.slots, TileRecipeMachine.IN, TileRecipeMachine.IN + TileRecipeMachine.OUT, null);
+                    java.util.Arrays.fill(g.fluidOut, null);
+                    g.changed = true; // as a pipe or a tag leaves it
+                }
+                double speed = (Double) h[3], price = (Double) h[4], volts = ItemVoltageCore.volts(tier);
+                int at = (int) Math.max(1, Math.min((Integer) h[2] * tier, 4 * volts / (best.mEUt * price)));
+                gregtech.api.util.OverclockCalculator oc = new gregtech.api.util.OverclockCalculator().setRecipeEUt(best.mEUt).setDuration(best.mDuration).setDurationModifier(1 / speed).setEUtDiscount(price)
+                    .setEUt((long) volts).setAmperage(4).setParallel(at).calculate();
+                double theirs = Math.ceil((double) put / at) * oc.getDuration(), bill = (double) oc.getConsumption() * oc.getDuration() * put / at;
+                String line = String.format("%s %s, core %d x%d: %d in %d ticks for %.0f EU and %.0f magic; GregTech's %.0f ticks, %.0f EU", k.title(), k.modes()[mode], tier, level + 1, put, ticks, eu, magic, theirs, bill);
+                SelfTest.log("RIVAL " + line);
+                if (g.finished < put || ticks > theirs / (level == 0 ? 2 : 7) + 2 || eu > bill * (level == 0 ? .95 : .5)) s += line + " (" + g.finished + ", status " + g.status + "); ";
+            }
+        }
+        check(n == HALLS.length && s.isEmpty(), "the three halls: at least twice as fast as GregTech's industrial machines for less EU, more on magic (" + n + " kinds; " + s + ")");
+        TileGrandMachine g = stand(GrandKind.MANUFACTORY);
+        fresh(3);
+        g.mode = GrandKind.SMELT;
+        g.slots[0] = new ItemStack(net.minecraft.init.Blocks.iron_ore, 64);
+        g.slots[1] = new ItemStack(net.minecraft.init.Blocks.cobblestone, 64); // not sand: this pack's furnaces make no glass of it
+        ItemStack stone = net.minecraft.item.crafting.FurnaceRecipes.smelting().getSmeltingResult(g.slots[1]);
+        SelfTest.log("HALLS a furnace makes of sand: " + net.minecraft.item.crafting.FurnaceRecipes.smelting().getSmeltingResult(new ItemStack(net.minecraft.init.Blocks.sand)) + ", of cobblestone: " + stone);
+        int iron = run(new ItemStack(Items.iron_ingot), 0, 400);
+        int second = (int) items - iron; // they may follow each other within one run
+        for (int i = 0; i < 100 && stone != null && second < 64; i++) second += run(stone.copy(), 0, 400); // a batch of its own
+        check(iron == 64 && second == 64 && g.slots[0] == null && g.slots[1] == null, "the Cinder Manufactory smelts whatever lies in it (" + iron + " iron, " + second + " stone, left " + g.slots[0] + " and " + g.slots[1] + ", status " + g.status + ")");
+        fresh(3);
+        g.mode = 4;
+        g.tags[TileRecipeMachine.TAG_IN] = "";
+        ItemStack[] many = new ItemStack[12];
+        for (int i = 0; i < many.length; i++) many[i] = new ItemStack(Items.dye, 1, i);
+        g.slots[TileRecipeMachine.IN + 3] = new ItemStack(Items.apple);
+        boolean no = g.fits(many, null, 1);
+        g.slots[TileRecipeMachine.IN + 3] = null;
+        check(!no && g.fits(many, null, 1), "a recipe with more kinds of output than places starts once they are empty");
     }
 
     private void billing() {

@@ -2529,6 +2529,30 @@
       "sizeY:3": 24,
       "x:3": 2400,
       "y:3": 1488
+     },
+     "274:10": {
+      "questIDHigh:4": -6386732658417970597,
+      "questIDLow:4": -6696066809901230419,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 2448,
+      "y:3": 1488
+     },
+     "275:10": {
+      "questIDHigh:4": -5274379411352823947,
+      "questIDLow:4": -8523567075362406717,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 2496,
+      "y:3": 1488
+     },
+     "276:10": {
+      "questIDHigh:4": -1298563057167672178,
+      "questIDLow:4": -7378934054182930888,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 2544,
+      "y:3": 1488
      }
     }
    }
@@ -36017,7 +36041,277 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": -3508281453936029564,
+     "questIDLow:4": -6708419536361517030
+    },
+    "2:10": {
+     "questIDHigh:4": -7307069432630126807,
+     "questIDLow:4": -5937614059289043383
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nPlates, rods, wires, bolts, dust: one motor needs them all, and one machine for each means seven queues. GregTech's answer is seven industrial machines with their own parts to upgrade. This hall does the work of all seven, more than twice as fast, and does up to 128 recipes at once on an HV core.\n\n§eTry it§r\nPut your Arcane Bending Machine, Lathe, Wiremill, Cutting Machine, Forming Press, Sledgehammer and Macerator into an HV assembler with an HV hull and a Runic Brass Core. Hold the projector to see the hall, seven wide, five deep and four high. Fit a core.\n\n§eUse it§r\n1. Choose the work in the menu: Bend, Lathe, Draw wire, Cut, Press, Hammer or Macerate.\n2. Set the circuit number NEI shows. 1 bends ingots into plates.\n3. Put four stacks of iron ingots in, or name an ingot barrel in Items from.\n\n§eCheck the result§r\n256 iron ingots are 256 plates within seconds. Name a barrel in Items to and they put themselves away.\n\n§eOverclock it§r\nOn magic it goes up to four times as fast for the same EU, and grinding ore gives more of the by-products.\n\n§eIf it stalls§r\nNothing to do means another circuit number, a missing mould in Press, or no water in Cut. Build a second hall when two jobs wait for each other.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 5,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_8"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§6§lRunic Metalworks",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -6386732658417970597,
+   "questIDLow:4": -6696066809901230419,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 5,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_8"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 1857349543261461205,
+     "questIDLow:4": -8809461014332313429
+    },
+    "2:10": {
+     "questIDHigh:4": -5639111408217269732,
+     "questIDLow:4": -8135150430313685815
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nChemistry stops when one tank has nowhere to go. A single machine has two fluid outlets, and some recipes make three gases. This tower takes six fluids and gives twelve, and does the work of seven of GregTech's industrial machines, more than twice as fast.\n\n§eTry it§r\nPut your Arcane Centrifuge, Electrolyzer, Mixer, Chemical Bath, Ore Washer, Autoclave and Thermal Centrifuge into an HV assembler with an HV hull and a Runic Brass Core. The tower is five wide, five deep and six high. Fit a core.\n\n§eUse it§r\n1. Choose the work in the menu: Centrifuge, Electrolyze, Mix, Bathe, Wash, Simple wash, Autoclave or Thermal spin.\n2. Set the circuit number if NEI shows one.\n3. Name the barrels it drinks from in Fluid from, and those for the products in Fluid to. It takes several names.\n\n§eCheck the result§r\nElectrolyze salt water or trona and see each gas arrive in its own barrel.\n\n§eOverclock it§r\nOn magic it goes up to four times as fast for the same EU, and chance products come more often.\n\n§eIf it stalls§r\nFull means one product has no room, and all the others wait for it. Wash is for crushed ore, Simple wash for impure dust.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 6,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_8"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lAstral Separatorium",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -5274379411352823947,
+   "questIDLow:4": -8523567075362406717,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_8"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": -2655379103983706279,
+     "questIDLow:4": -6971806570740336358
+    },
+    "2:10": {
+     "questIDHigh:4": -5379928095745158260,
+     "questIDLow:4": -6453073605733231429
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nCasings, hatches, cables and hulls all come from an assembler, by the stack. This hall assembles 128 at once on an HV core. It also cans, smelts, alloys, insulates cable and runs as an arc furnace that needs no electrodes, in place of five of GregTech's large machines.\n\n§eTry it§r\nPut your Arcane Assembler, Canner, Arc Furnace, Furnace, Alloy Smelter and Plating Machine into an HV assembler with an HV hull and a Runic Brass Core. The hall is seven wide, five deep and four high. Fit a core.\n\n§eUse it§r\n1. Choose the work in the menu: Assemble, Can, Arc smelt, Smelt, Alloy or Insulate.\n2. Set the circuit number NEI shows.\n3. Smelt takes everything a furnace does, all kinds at once. Feed it straight from your ore barrels.\n\n§eCheck the result§r\nPut stacks of iron ore and sand in on Smelt: both come out, side by side.\n\n§eOverclock it§r\nOn magic it goes up to four times as fast for the same EU.\n\n§eIf it stalls§r\nArc smelt needs oxygen and Insulate needs molten rubber. When you assemble, keep one hall for one product: parts for two can fill every place.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 7,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_8"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§c§lCinder Manufactory",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -1298563057167672178,
+   "questIDLow:4": -7378934054182930888,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_8"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
   }
  ],
- "version": "6955a5a113efaa4c"
+ "version": "bf61c1a9e7c4d359"
 }
