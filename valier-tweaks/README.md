@@ -1231,6 +1231,12 @@ ever, and animals already there stay. Setting: `pdimNoAnimals` (default true).
 
 Personal Space is optional: without it, `/pdim peaceful` simply finds no personal dimensions.
 
+## Runelight Chipworks (2.25.0)
+
+- **Runelight Chipworks** (7 x 7 x 5): GregTech's Nanochip Assembly Complex and its ten modules in one. All 25 circuits straight from their real parts, with every step between added up from GregTech's own recipes. Half the EU GregTech's takes with every bonus at once, so at least twice as fast on the same power. Up to 64 at once in one job.
+- Put the circuit under Make. It lets in only that circuit's parts, up to 21 kinds, and keeps them in drawers inside. An empty Make row gives them back.
+- On magic up to x4 for no more EU, and one circuit in ten is made twice. It has its own NEI page.
+
 ## Celestial Collider (2.25.0)
 
 - **Celestial Collider** (7 x 7 x 5): GregTech's Beam Crafter and Large Hadron Collider in one. All 25 recipes for 40% of the EU, at least twice as fast on the same power, up to 1,024 at once in one job.

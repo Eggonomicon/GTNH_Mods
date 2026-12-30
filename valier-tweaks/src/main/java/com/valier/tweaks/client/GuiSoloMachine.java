@@ -97,7 +97,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
     public GuiSoloMachine(SoloMenu c) {
         super(c, c.kind.title(), tags(c.kind), tips(c.kind), c.kind instanceof GrandKind ? ((GrandKind) c.kind).shape : LongShape.SHAPE, SoloMenu.usesSecondTray(c.kind) ? TileGrandMachine.COMPONENT_SLOTS : c.kind == GrandKind.PROCESSION ? TileSoloMachine.SLOTS + 1 : TileSoloMachine.SLOTS,
             c.kind.modes(), c.kind.colour());
-        if (large()) tanks(c.kind == GrandKind.PLASMA ? TileGrandMachine.WIDE_TANKS : SoloMenu.usesSecondTray(c.kind) ? TileGrandMachine.COMPONENT_TANKS : TileGrandMachine.TANKS_IN, TileGrandMachine.TANKS_OUT);
+        if (large()) tanks(c.wideTanks() ? TileGrandMachine.WIDE_TANKS : SoloMenu.usesSecondTray(c.kind) ? TileGrandMachine.COMPONENT_TANKS : TileGrandMachine.TANKS_IN, TileGrandMachine.TANKS_OUT);
         if (routing() || targetAddress()) tanks(0, 0);
     }
 

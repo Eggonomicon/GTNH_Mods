@@ -63,6 +63,7 @@ public final class DevProgress {
                 double back = 1.6 + .66 * Math.max(Math.max(s[0], s[1]), s[2]);
                 view("page-" + MANY[k].id(), px(k) - back, back * 1.25 + .5, pz(k) - back, -42, 30, 5000, 0);
             }
+            for (int k = 0; k < Math.min(9, MANY.length); k++) view("menu-" + MANY[k].id(), px(k), 4, pz(k) - 6, 0, 10, 5000, 1 + k);
             return;
         }
         for (int k = 0; k < FEW.length; k++) for (int n = 0; n < 2; n++)
@@ -89,6 +90,9 @@ public final class DevProgress {
     private static void keepLate(WorldServer w, EntityPlayerMP p) {
         if (PICTURES) {
             for (int k = 0; k < MANY.length; k++) MachineShots.keepSolo(w, px(k), y0, pz(k), 8, 3);
+            int a = ask;
+            if (a != done && a >= 1 && a <= MANY.length) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, px(a - 1), y0, pz(a - 1));
+            done = a;
             return;
         }
         for (int k = 0; k < FEW.length; k++) for (int n = 1; n < 5; n++) MachineShots.keepSolo(w, fx(k) + n * 3, y0 + 1, fz(k), 4, n - 1);

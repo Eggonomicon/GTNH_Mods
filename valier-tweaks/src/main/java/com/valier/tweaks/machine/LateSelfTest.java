@@ -4,7 +4,9 @@ import java.lang.reflect.Proxy;
 import java.util.Arrays;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import net.minecraft.block.Block;
 import net.minecraft.enchantment.Enchantment;
@@ -59,7 +61,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide };
+        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips };
         for (Part q : LAST > 0 ? java.util.Arrays.copyOfRange(all, all.length - LAST, all.length) : all) {
             l.nanos = l.steps = 0;
             try {
@@ -3115,6 +3117,166 @@ final class LateSelfTest {
         eu = ticks = 0;
         while (g.finished < 2 && ticks < 40_000) step(0);
         check(take(g, r.mOutputs[0]) == 8 && CollideWork.detectors(g) == 15, "Celestial Collider: a reload in the middle loses nothing, and the detectors stay");
+    }
+
+    // ---- the Chipworks ------------------------------------------------------------------------------------------------------------
+
+    /** Its parts for n, put in by its slots. */
+    private void chips(TileGrandMachine g, ChipWork.Row r, int n) {
+        for (int i = 0; i < 4; i++) g.filter[i] = i == 0 ? r.out[0].copy() : null;
+        for (ItemStack i : r.in.values()) for (int left = i.stackSize * n; left > 0; left -= 64) {
+            ItemStack s = new ItemStack(i.getItem(), Math.min(64, left), i.getItemDamage());
+            if (g.valid(0, s)) g.slots[0] = s;
+            ChipWork.sweep(g);
+        }
+        for (int i = 0; i < r.fluid.size(); i++) g.fluidIn[i] = new FluidStack(r.fluid.get(i), r.fluid.get(i).amount * n);
+    }
+
+    /** GregTech's own steps with the same parts, one after the other: what is missing or left at the end. */
+    private static String byHand(ChipWork.Row r) {
+        Map<Integer, Long> pool = new HashMap<>();
+        Map<String, Integer> real = new HashMap<>();
+        for (gregtech.common.tileentities.machines.multi.nanochip.util.CircuitComponent c : gregtech.common.tileentities.machines.multi.nanochip.util.CircuitComponent.VALUES)
+            if (!c.isProcessed && c.realComponent != null && c.realComponent.get() != null) real.put(ChipWork.name((ItemStack) c.realComponent.get()), c.metaId);
+        for (Map.Entry<String, ItemStack> e : r.in.entrySet()) pool.merge(real.get(e.getKey()), (long) e.getValue().stackSize, Long::sum);
+        Map<Fluid, Long> wet = new HashMap<>();
+        for (FluidStack f : r.fluid) wet.put(f.getFluid(), (long) f.amount);
+        java.util.Set<Integer> goal = new java.util.HashSet<>();
+        for (ItemStack o : r.out) goal.add(real.get(ChipWork.name(o)));
+        int cosmic = gregtech.common.tileentities.machines.multi.nanochip.util.CircuitComponent.CosmologicalStrands.metaId;
+        if (goal.contains(gregtech.common.tileentities.machines.multi.nanochip.util.CircuitComponent.PlanckCircuit.metaId)) pool.put(cosmic, 4L); // spun with the other two kinds, for the rack
+        double eu = 0;
+        RecipeMap<?>[] maps = { RecipeMaps.nanochipPartProcessorRecipes, RecipeMaps.nanochipBoardProcessorRecipes, RecipeMaps.nanochipCuttingChamber, RecipeMaps.nanochipEncasementWrapper,
+            RecipeMaps.nanochipEtchingArray, RecipeMaps.nanochipSuperconductorSplitter, RecipeMaps.nanochipWireTracer, RecipeMaps.nanochipBiologicalCoordinator, RecipeMaps.nanochipOpticalOrganizer,
+            RecipeMaps.nanochipAssemblyMatrixRecipes };
+        for (boolean moved = true; moved;) {
+            moved = false;
+            for (RecipeMap<?> map : maps) for (GTRecipe q : map.getAllRecipes()) while (true) {
+                boolean has = true;
+                int first = q.mOutputs[0].getItemDamage();
+                if (map == RecipeMaps.nanochipAssemblyMatrixRecipes && !goal.contains(first) && first != gregtech.common.tileentities.machines.multi.nanochip.util.CircuitComponent.PrimedUnattunedCircuitry.metaId) break;
+                for (ItemStack i : q.mInputs) has &= pool.getOrDefault(i.getItemDamage(), 0L) >= i.stackSize && !goal.contains(i.getItemDamage()); // what is finished stays so
+                for (FluidStack f : q.mFluidInputs) has &= wet.getOrDefault(f.getFluid(), 0L) >= f.amount;
+                if (!has) break;
+                for (ItemStack i : q.mInputs) pool.merge(i.getItemDamage(), (long) -i.stackSize, Long::sum);
+                for (FluidStack f : q.mFluidInputs) wet.merge(f.getFluid(), (long) -f.amount, Long::sum);
+                for (ItemStack o : q.mOutputs) pool.merge(o.getItemDamage(), (long) o.stackSize, Long::sum);
+                eu += (double) q.mEUt * q.mDuration;
+                moved = true;
+            }
+        }
+        String odd = "";
+        for (ItemStack o : r.out) if (pool.getOrDefault(real.get(ChipWork.name(o)), 0L) != o.stackSize) odd += pool.getOrDefault(real.get(ChipWork.name(o)), 0L) + " of " + o.stackSize + " " + o.getDisplayName() + ", ";
+        for (Map.Entry<Integer, Long> e : pool.entrySet()) if (e.getValue() != 0 && !goal.contains(e.getKey()) && !(e.getKey() == cosmic && r.out.length == 3 && e.getValue() == 4))
+            odd += e.getValue() + " " + gregtech.common.tileentities.machines.multi.nanochip.util.CircuitComponent.tryGetFromMetaId(e.getKey()) + " left, ";
+        for (Map.Entry<Fluid, Long> e : wet.entrySet()) if (e.getValue() != 0) odd += e.getValue() + " mB " + e.getKey().getName() + " left, ";
+        if (Math.abs(eu - r.plain) > 1) odd += "EU " + eu + " and not " + r.plain;
+        return odd.isEmpty() ? "" : r.out[0].getDisplayName() + ": " + odd + "; ";
+    }
+
+    private void chips() {
+        TileGrandMachine g = stand(GrandKind.CHIPWORKS);
+        List<ChipWork.Row> rows = ChipWork.rows();
+        String s = "", hand = "";
+        java.util.Set<String> all = new java.util.HashSet<>(), kinds = new java.util.HashSet<>();
+        int most = 0, wet = 0;
+        for (ChipWork.Row r : rows) {
+            for (ItemStack o : r.out) kinds.add(ChipWork.name(o));
+            most = Math.max(most, r.in.size());
+            wet = Math.max(wet, r.fluid.size());
+            hand += byHand(r);
+        }
+        for (GTRecipe q : RecipeMaps.nanochipAssemblyMatrixRecipes.getAllRecipes()) {
+            ItemStack o = gregtech.common.tileentities.machines.multi.nanochip.util.CircuitComponent.tryGetRealStack(q.mOutputs[0]);
+            if (o != null) all.add(ChipWork.name(o));
+        }
+        check(rows.size() >= 39 && kinds.containsAll(all) && all.size() >= 20, "Runelight Chipworks: " + rows.size() + " ways to all " + all.size() + " circuits of the Nanochip Complex, up to " + most + " kinds of parts and " + wet + " fluids");
+        check(hand.isEmpty(), "Runelight Chipworks: GregTech's own steps make the same from the same parts, with nothing over (" + (hand.length() > 900 ? hand.substring(0, 900) : hand) + ")");
+        check(ChipWork.MAP.getAllRecipes().size() == rows.size(), "Runelight Chipworks: a page in NEI for each (" + ChipWork.MAP.getAllRecipes().size() + ")");
+
+        nanos = steps = 0;
+        for (ChipWork.Row r : rows) for (int level = 0; level < 4; level += 3) {
+            fresh(r.tier);
+            chips(g, r, 4);
+            eu = ticks = 0;
+            while (g.finished < 4 && ticks < 200_000 && (ticks < 60 || g.job != null)) step(level);
+            double power = g.amps() * (double) g.volts(), time = ticks / 4.0, theirs = r.best / power;
+            String line = String.format("%s: core %d x%d: %.1f ticks, %.4g EU; GregTech's with every bonus on the same power %.1f ticks, %.4g EU (plain %.4g)", r.out[0].getDisplayName(), r.tier, level + 1, time, eu / 4, theirs, r.best, r.plain);
+            SelfTest.log("RIVAL Runelight Chipworks " + line);
+            int got = 0, want = 4 * r.out[0].stackSize;
+            for (int i = 0; i < 40; i++) {
+                got += take(g, r.out[0]);
+                step(level);
+            }
+            String left = "";
+            for (FluidStack f : g.fluidIn) if (f != null) left += f.amount + " " + f.getLocalizedName();
+            if (!ChipWork.parts(g).hasNoTags()) left += ChipWork.parts(g);
+            if (g.finished != 4 || eu / 4 > r.best * .51 || time * 4 > Math.ceil(4 * theirs / (level == 0 ? 2 : 8)) + 1 || got < want || got > want * (level == 0 ? 1 : 2) || !left.isEmpty())
+                s += line + " " + got + " of " + want + " left " + left + " status " + g.status + "/" + g.why + "; ";
+        }
+        check(s.isEmpty(), "Runelight Chipworks: every circuit whole, for half the EU GregTech's takes at its best and twice as fast on the same power (" + (s.length() > 900 ? s.substring(0, 900) : s) + ")");
+        check(nanos / 1000.0 / steps < 50, String.format("Runelight Chipworks: %.2f us a tick", nanos / 1000.0 / steps));
+
+        // A big order, on magic: one in ten twice
+        ChipWork.Row small = null, big = null;
+        for (ChipWork.Row r : rows) {
+            if (small == null && r.out[0].stackSize == 1 && r.in.size() <= 9) small = r;
+            if (big == null || r.in.size() > big.in.size()) big = r;
+        }
+        double made = 0, runs = 0;
+        nanos = steps = 0;
+        for (int round = 0; round < 20; round++) {
+            fresh(13);
+            chips(g, small, 64);
+            for (int i = 0; i < 4000 && (i < 40 || g.job != null || g.holding); i++) {
+                step(3);
+                made += take(g, small.out[0]);
+            }
+            runs += g.finished;
+        }
+        check(runs == 1280 && made > 1280 * 1.08 && made < 1280 * 1.12, "Runelight Chipworks: on magic one circuit in ten is made twice (" + made + " from " + runs + ")");
+        check(nanos / 1000.0 / steps < 50, String.format("Runelight Chipworks: %.2f us a tick with 64 at once", nanos / 1000.0 / steps));
+
+        // What it lets in, and what it gives back
+        fresh(13);
+        for (int i = 0; i < 4; i++) g.filter[i] = null;
+        ItemStack part = big.in.values().iterator().next();
+        ItemStack one = new ItemStack(part.getItem(), 1, part.getItemDamage());
+        step(0);
+        boolean shut = !g.valid(0, one) && g.why == TileSoloMachine.PICK;
+        chips(g, big, 1);
+        boolean open = g.valid(0, one) && !g.valid(0, new ItemStack(Items.redstone)) && ChipWork.parts(g).func_150296_c().size() == big.in.size();
+        String full = ChipWork.name(one);
+        int keep = ChipWork.keeps(g.filter, full);
+        ChipWork.parts(g).setInteger(full, keep);
+        boolean stops = !g.valid(0, one);
+        check(shut && open && stops, "Runelight Chipworks: lets in the parts of what it was told to make and no others, up to its fill (" + shut + open + stops + ", " + big.in.size() + " kinds)");
+        ChipWork.parts(g).setInteger(full, part.stackSize);
+        g.fluidIn[0] = null;
+        step(0);
+        String says = GrandWork.of(GrandKind.CHIPWORKS).note(g);
+        check(g.job == null && says != null && says.startsWith("Lacks "), "Runelight Chipworks: says what is missing (" + says + ")");
+        reload();
+        g = (TileGrandMachine) m;
+        long before = 0, after = 0;
+        for (ItemStack i : big.in.values()) before += i.stackSize;
+        for (Object o : ChipWork.parts(g).func_150296_c()) after += ChipWork.parts(g).getInteger((String) o);
+        boolean kept = before == after;
+        g.filter[0] = null;
+        after = 0;
+        for (int i = 0; i < 2000 && !ChipWork.parts(g).hasNoTags(); i++) {
+            step(0);
+            for (int k = TileRecipeMachine.IN; k < TileRecipeMachine.IN + TileRecipeMachine.OUT; k++) if (g.slots[k] != null) {
+                after += g.slots[k].stackSize;
+                g.slots[k] = null;
+            }
+        }
+        check(kept && before == after, "Runelight Chipworks: the drawers outlast a reload, and an empty filter gives everything back (" + before + ", " + after + ")");
+        ChipWork.Row high = big;
+        fresh(high.tier - 1);
+        chips(g, high, 1);
+        step(0);
+        check(g.job == null && g.why == TileSoloMachine.BETTER_CORE, "Runelight Chipworks: too weak a core makes nothing");
     }
 
     // ---- the Nightward ------------------------------------------------------------------------------------------------------------

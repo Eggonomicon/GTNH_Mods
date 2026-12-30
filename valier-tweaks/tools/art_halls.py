@@ -787,6 +787,104 @@ def collider():
                    '#..#...##...#..#', '#....#....#....#', '.#..#......#..#.', '.#.....##.....#.', '..#....##....#..', '...#........#...', '....##....##....', '......####......'])
 
 
+def chipworks():
+    """A chip the size of a room on its bench, cut by light from a gantry; ten small works stand round it."""
+    m = Model('runelight_chipworks', 7, 5, 7, 0x8CFFC0)
+    c = 56
+    m.plate(112, 112)
+    m.panel(c)
+    # the bench, in steps
+    m.box('hull_dark', 24, 13, 24, 88, 18, 88)
+    m.box('gold', 23, 17.4, 23, 89, 19, 89)
+    m.box('hull', 28, 19, 28, 84, 27, 84)
+    m.box('gold', 27, 26.4, 27, 85, 28, 85)
+    for x in (28, 84):
+        for z in (28, 84):
+            m.tube('steel', Y, x, 0, z, 13, 29, 3.4, sides=8)
+            m.tube('gold', Y, x, 0, z, 28.4, 30, 3.8, sides=8)
+    # the chip: a dark die on a ceramic, legs on all four sides
+    m.box('hull_dark', 33, 28, 33, 79, 31, 79)
+    for k in range(9):
+        q = 36 + k * 5
+        for a, b in ((29.5, 33.5), (78.5, 82.5)):
+            m.box('gold', a, 28.4, q - 1, b, 29.8, q + 1)
+            m.box('gold', q - 1, 28.4, a, q + 1, 29.8, b)
+    m.box('chamber_ice', 43, 31, 43, 69, 33.4, 69)
+    m.box('gold', 42, 31, 42, 70, 32, 70)
+    # its lines, lit
+    m.part = 3
+    for k in range(4):
+        for d, l in ((-9, 9), (-3, 12), (3, 12), (9, 9)):
+            a, b = 70, 70 + l * .72
+            if k == 0:
+                m.box('glow', a, 31, c + d - .6, b, 31.7, c + d + .6, light=0x8CFFC0)
+            elif k == 1:
+                m.box('glow', c + d - .6, 31, a, c + d + .6, 31.7, b, light=0x7CD8FF)
+            elif k == 2:
+                m.box('glow', 112 - b, 31, c + d - .6, 112 - a, 31.7, c + d + .6, light=0x8CFFC0)
+            else:
+                m.box('glow', c + d - .6, 31, 112 - b, c + d + .6, 31.7, 112 - a, light=0x7CD8FF)
+    for x in (48, 56, 64):
+        for z in (48, 56, 64):
+            m.box('glow', x - 2.4, 33.2, z - 2.4, x + 2.4, 33.9, z + 2.4, light=0xC8FFE0 if (x + z) % 16 else 0x9CC8FF)
+    m.part = 0
+    # the gantry
+    for x in (9, 103):
+        for z in (9, 103):
+            m.tube('hull_dark', Y, x, 0, z, 12, 66, 5, 4, sides=8)
+            for y in (16, 40, 62):
+                m.tube('gold', Y, x, 0, z, y, y + 1.8, 5.8, sides=8)
+            m.tube('steel', Y, x, 0, z, 66, 74, 6.4, 5, sides=8)
+            m.tube('gold', Y, x, 0, z, 74, 75.4, 5.4, sides=8)
+            m.crystal('lens', x, 75, 80, z, 2.4)
+    for q in (9, 103):
+        m.box('hull', 9, 67, q - 3, 103, 72, q + 3)
+        m.box('gold', 9, 71.6, q - 3.5, 103, 72.8, q + 3.5)
+        m.box('hull', q - 3, 67, 9, q + 3, 72, 103)
+        m.box('gold', q - 3.5, 71.6, 9, q + 3.5, 72.8, 103)
+    m.box('hull_dark', 9, 67.4, c - 4, 103, 71.4, c + 4)
+    m.box('hull_dark', c - 4, 67.6, 9, c + 4, 71.2, 103)
+    # what cuts: a lens in a tapering head
+    m.tube('hull', Y, c, 0, c, 60, 76, 14, sides=16)
+    m.tube('gold', Y, c, 0, c, 75.4, 77, 14.6, sides=16)
+    m.tube('gold', Y, c, 0, c, 59.4, 61, 14.6, sides=16)
+    m.tube('hull_dark', Y, c, 0, c, 52, 60, 6, 13, sides=16)
+    m.tube('gold', Y, c, 0, c, 51, 52.4, 6.4, sides=16)
+    m.crystal('lens', c, 44, 52, c, 3.4)
+    # ten works round it, each with a light of its own
+    lights = (0x5CE0FF, 0x8CFFC0, 0xFFD070, 0xFF9C6C, 0xFF7CB0, 0xC48CFF, 0x7C9CFF, 0xB8FF7C, 0xFFF0A0, 0x9CFFF0)
+    spots = [(28, 101), (56, 101), (84, 101), (11, 40), (11, 72), (101, 40), (101, 72), (28, 11), (84, 11), (56, 15)]
+    for (x, z), light in zip(spots[:9], lights):
+        m.tube('hull_dark', Y, x, 0, z, 13, 17, 7, 6, sides=8)
+        m.tube('hull', Y, x, 0, z, 17, 31, 5.6, sides=8)
+        m.tube('gold', Y, x, 0, z, 20, 21.4, 6.2, sides=8)
+        m.tube('gold', Y, x, 0, z, 29, 30.4, 6.2, sides=8)
+        m.tube('steel', Y, x, 0, z, 31, 34, 5, 2.6, sides=8)
+        m.part = 3
+        m.tube('glow', Y, x, 0, z, 23.6, 26.6, 6, sides=8, light=light)
+        m.crystal('glow', x, 34, 41, z, 1.9, light)
+        m.part = 0
+        dx, dz = c - x, c - z
+        n = math.hypot(dx, dz)
+        for t in (8, 13):  # a pipe to the bench
+            m.tube('copper', Y, x + dx / n * t, 0, z + dz / n * t, 13, 16.6, 2.2, sides=8)
+    # runes round the light, one ring each way
+    for part, turn, r, y, light in ((1, 5, 21, 46, 0x8CFFC0), (2, -7, 27, 40, 0x9CC8FF)):
+        m.part = part
+        m.m[part] = [0, Y, c, 0, c, turn]
+        m.tube('glow', Y, c, 0, c, y - .5, y + .5, r + .5, inner=r - .5, sides=32, light=light)
+        for k in range(8):
+            a = k * math.pi / 4
+            m.crystal('glow', c + r * math.cos(a), y - 3.4, y + 3.4, c + r * math.sin(a), 1.5, light)
+    m.part = 3
+    m.tube('glow', Y, c, 0, c, 33, 45, .8, 1.5, sides=8, light=0xE4FFF2)
+    m.tube('glow', Y, c, 0, c, 66, 69, 14.4, sides=16, light=0x8CFFC0)
+    m.crown([(x, 77, z, 1.7) for x in (9, 103) for z in (9, 103)] + [(c - 10, 77, c, 1.6), (c + 10, 77, c, 1.6), (c, 77, c - 10, 1.6), (c, 77, c + 10, 1.6)])
+    m.save()
+    glyph(m.name, ['................', '...#.#.##.#.#...', '...#.#.##.#.#...', '.##############.', '...#........#...', '.###.######.###.', '...#.#....#.#...', '.###.#.##.#.###.',
+                   '.###.#.##.#.###.', '...#.#....#.#...', '.###.######.###.', '...#........#...', '.##############.', '...#.#.##.#.#...', '...#.#.##.#.#...', '................'])
+
+
 metalworks()
 separatorium()
 manufactory()
@@ -795,3 +893,4 @@ vault()
 worldheart()
 smeltery()
 collider()
+chipworks()

@@ -57,7 +57,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind == GrandKind.PROCESSION && slots.length == TileSoloMachine.SLOTS) ComponentSlots.procession(this);
         // Older tile data has no extension marker. Grow in place once its actual block is known.
         if ((kind == GrandKind.ORRERY || kind == GrandKind.COMPONENT || kind == GrandKind.EXOTHERMIC_HEARTH || kind == GrandKind.SOLAR_FACTORY || kind == GrandKind.MEGA_ALLOY || kind == GrandKind.NANO_FORGE || kind == GrandKind.MEGA_CRACKER || kind == GrandKind.PRISM || kind == GrandKind.WYRM || kind == GrandKind.VACUUM || kind == GrandKind.HTGR || kind == GrandKind.COLLIDER || PowerRules.xl(kind) > 0) && slots.length == ComponentSlots.FIRST) ComponentSlots.prepare(this);
-        if (kind == GrandKind.PLASMA && fluidIn.length < ComponentSlots.WIDE_TANKS) ComponentSlots.wide(this);
+        if (ComponentSlots.wide(kind) && fluidIn.length < ComponentSlots.WIDE_TANKS) ComponentSlots.wide(this);
         return kind == null ? GrandKind.SIFTER : kind;
     }
 
@@ -228,6 +228,8 @@ public class TileGrandMachine extends TileSoloMachine {
                 && s != null && (slot == TileSoloMachine.SLOTS || passes(s)) && ProcessionWork.slot(slot, s);
         if (kind() == GrandKind.SOLAR_FACTORY && (slot >= 0 && slot < IN || ComponentSlots.extra(slot)))
             return MachineProfile.gregTech() && MachineProfile.canRun(this) && slot < slots.length && s != null && (ComponentSlots.extra(slot) || passes(s)) && SolarFactoryWork.slot(slot, s);
+        if (kind() == GrandKind.CHIPWORKS && (slot >= 0 && slot < IN || ComponentSlots.extra(slot)))
+            return MachineProfile.gregTech() && MachineProfile.canRun(this) && slot < slots.length && ChipWork.slot(slot) && ChipWork.room(this, s) && (slots[slot] != null || slot >= IN || holds(s) < most(s));
         if (kind() == GrandKind.COLLIDER && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && MachineProfile.canRun(this) && CollideWork.slot(s);
         if (kind() == GrandKind.PLASMA && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && MachineProfile.canRun(this) && PlasmaWork.slot(slot, s);
         if (kind() == GrandKind.QUANTUM && slot >= 0 && slot < IN) return MachineProfile.canRun(this) && passes(s) && QuantumWork.slot(s);
@@ -362,6 +364,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind()==GrandKind.SCRIPTORIUM || kind()==GrandKind.QUANTUM) return 1;
         if (kind()==GrandKind.SMELTERY) return MachineProfile.gregTech() ? SmelteryWork.LOAD : 1;
         if (kind()==GrandKind.DECAY) return MachineProfile.gregTech() ? DecayWork.LANES : 1;
+        if (kind()==GrandKind.CHIPWORKS) return MachineProfile.gregTech() ? ChipWork.LANES : 1;
         if (kind()==GrandKind.COLLIDER) return MachineProfile.gregTech() ? CollideWork.LANES : 1;
         if (kind()==GrandKind.PLASMA) return MachineProfile.gregTech() ? PlasmaWork.lanes(mode) : 1;
         if (kind()==GrandKind.ARENA) return MachineProfile.gregTech() ? ArenaWork.kills(this) : 1;
@@ -666,6 +669,7 @@ public class TileGrandMachine extends TileSoloMachine {
             if (note != null) worldObj.spawnEntityInWorld(new net.minecraft.entity.item.EntityItem(worldObj, xCoord + .5, yCoord + .5, zCoord + .5, note));
             job = null;
         }
+        if (own.hasKey("Parts", 10) && kind() == GrandKind.CHIPWORKS && MachineProfile.gregTech()) ChipWork.broken(this);
         if (own.hasKey("Reserve49") && MachineProfile.gregTech()) CondenserWork.broken(this);
         super.dropAll();
     }
@@ -674,6 +678,7 @@ public class TileGrandMachine extends TileSoloMachine {
     void work() {
         if (posed()) return;
         spill();
+        if (kind() == GrandKind.CHIPWORKS && clock % 5 == 0 && MachineProfile.gregTech()) ChipWork.sweep(this);
         if (kind() == GrandKind.XL_EXCHANGER || kind() == GrandKind.DEEP_RIG) {
             SoloWork w = MachineProfile.gregTech() && MachineProfile.canRun(this) ? GrandWork.of(kind()) : null;
             if (w == null) {

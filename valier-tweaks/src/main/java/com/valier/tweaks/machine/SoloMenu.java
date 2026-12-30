@@ -78,13 +78,17 @@ public class SoloMenu extends RecipeMenu {
 
     /** Those with a second tray of fittings: the menu's slots and tank bars follow it on both sides. */
     public static boolean usesSecondTray(MachineKind k) {
-        return k == GrandKind.ORRERY || k == GrandKind.COMPONENT || k == GrandKind.EXOTHERMIC_HEARTH || k == GrandKind.SOLAR_FACTORY || k == GrandKind.MEGA_ALLOY || k == GrandKind.NANO_FORGE || k == GrandKind.MEGA_CRACKER || k == GrandKind.PRISM || k == GrandKind.WYRM || k == GrandKind.VACUUM || k == GrandKind.HTGR || k == GrandKind.COLLIDER || k == GrandKind.PLASMA || PowerRules.xl(k) > 0;
+        return k == GrandKind.ORRERY || k == GrandKind.COMPONENT || k == GrandKind.EXOTHERMIC_HEARTH || k == GrandKind.SOLAR_FACTORY || k == GrandKind.MEGA_ALLOY || k == GrandKind.NANO_FORGE || k == GrandKind.MEGA_CRACKER || k == GrandKind.PRISM || k == GrandKind.WYRM || k == GrandKind.VACUUM || k == GrandKind.HTGR || k == GrandKind.COLLIDER || ComponentSlots.wide(k) || PowerRules.xl(k) > 0;
+    }
+
+    public boolean wideTanks() {
+        return ComponentSlots.wide(kind);
     }
 
     private static int[][] layout(World w, int x, int y, int z) {
         if (!(w.getBlock(x, y, z) instanceof BlockGrandMachine)) return AT;
         GrandKind k = BlockGrandMachine.kind(w, x, y, z);
-        return k == GrandKind.PLASMA ? WIDE : usesSecondTray(k) ? COMPONENT : k == GrandKind.PROCESSION ? PROCESSION : k == GrandKind.ASSEMBLY ? LINE : AT;
+        return ComponentSlots.wide(k) ? WIDE : usesSecondTray(k) ? COMPONENT : k == GrandKind.PROCESSION ? PROCESSION : k == GrandKind.ASSEMBLY ? LINE : AT;
     }
 
     /** The assembly line: sixteen parts in rows of six, the data stick after them, and one place for what it makes. */
@@ -106,7 +110,7 @@ public class SoloMenu extends RecipeMenu {
     }
 
     public int at(int slot, int xy) {
-        return (kind == GrandKind.PLASMA ? WIDE : usesSecondTray(kind) ? COMPONENT : kind == GrandKind.PROCESSION ? PROCESSION : kind == GrandKind.ASSEMBLY ? LINE : AT)[slot][xy];
+        return (ComponentSlots.wide(kind) ? WIDE : usesSecondTray(kind) ? COMPONENT : kind == GrandKind.PROCESSION ? PROCESSION : kind == GrandKind.ASSEMBLY ? LINE : AT)[slot][xy];
     }
 
     @Override
@@ -244,6 +248,7 @@ public class SoloMenu extends RecipeMenu {
         if (kind == GrandKind.SOLAR_FACTORY && (slot >= 0 && slot < TileRecipeMachine.IN || ComponentSlots.extra(slot)))
             return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : SolarFactoryWork.slot(slot, st));
         if (kind == GrandKind.COLLIDER && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && CollideWork.slot(st);
+        if (kind == GrandKind.CHIPWORKS && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && ChipWork.slot(slot) && takes(0, st);
         if (kind == GrandKind.PLASMA && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && PlasmaWork.slot(slot, st);
         if (kind == GrandKind.QUANTUM && slot >= 0 && slot < TileRecipeMachine.IN) return QuantumWork.slot(st);
         if (kind == GrandKind.ARENA && slot >= 0 && slot < TileRecipeMachine.IN) return MachineProfile.gregTech() && ArenaWork.slot(slot, st);
@@ -358,6 +363,7 @@ public class SoloMenu extends RecipeMenu {
         if (kind == GrandKind.SOLAR_FACTORY && (slot >= 0 && slot < TileRecipeMachine.IN || ComponentSlots.extra(slot)))
             return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : SolarFactoryWork.slot(slot, st));
         if (kind == GrandKind.COLLIDER && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && CollideWork.slot(st);
+        if (kind == GrandKind.CHIPWORKS && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && ChipWork.slot(slot) && takes(0, st);
         if (kind == GrandKind.PLASMA && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && PlasmaWork.slot(slot, st);
         if (kind == GrandKind.QUANTUM && slot >= 0 && slot < TileRecipeMachine.IN) return QuantumWork.slot(st);
         if (kind == GrandKind.ARENA && slot >= 0 && slot < TileRecipeMachine.IN) return MachineProfile.gregTech() && ArenaWork.slot(slot, st);

@@ -41,6 +41,11 @@ final class ComponentSlots {
     static final String WIDE = "Tanks121";
     static final int WIDE_TANKS = 20;
 
+    /** Those with twenty tanks for what comes in, and two places in the middle. */
+    public static boolean wide(MachineKind k) {
+        return k == GrandKind.PLASMA || k == GrandKind.CHIPWORKS;
+    }
+
     /** The Worldheart: a second tray and twenty tanks for what comes in. */
     static void wide(TileGrandMachine m) {
         prepare(m);

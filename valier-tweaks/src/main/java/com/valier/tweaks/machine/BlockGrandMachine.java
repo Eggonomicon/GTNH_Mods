@@ -47,7 +47,7 @@ public class BlockGrandMachine extends BlockArcaneBoiler {
         if (GrandKind.at(page, meta) == GrandKind.MOLECULAR && MachineProfile.patterns()) return MolecularBridge.create();
         TileGrandMachine machine = new TileGrandMachine();
         if (GrandKind.at(page, meta) == GrandKind.ORRERY || GrandKind.at(page, meta) == GrandKind.COMPONENT || GrandKind.at(page, meta) == GrandKind.EXOTHERMIC_HEARTH || GrandKind.at(page, meta) == GrandKind.SOLAR_FACTORY || GrandKind.at(page, meta) == GrandKind.MEGA_ALLOY || GrandKind.at(page, meta) == GrandKind.NANO_FORGE || GrandKind.at(page, meta) == GrandKind.VACUUM || GrandKind.at(page, meta) == GrandKind.HTGR || PowerRules.xl(GrandKind.at(page, meta)) > 0) ComponentSlots.prepare(machine);
-        if (GrandKind.at(page, meta) == GrandKind.PLASMA) ComponentSlots.wide(machine);
+        if (ComponentSlots.wide(GrandKind.at(page, meta))) ComponentSlots.wide(machine);
         if (GrandKind.at(page, meta) == GrandKind.PROCESSION) ComponentSlots.procession(machine);
         return machine;
     }
@@ -142,6 +142,7 @@ public class BlockGrandMachine extends BlockArcaneBoiler {
             && (GrandKind.at(page, i) != GrandKind.DECAY || !MachineProfile.loaded() || DecayWork.available())
             && (GrandKind.at(page, i) != GrandKind.SMELTERY || !MachineProfile.loaded() || SmelteryWork.available())
             && (GrandKind.at(page, i) != GrandKind.PLASMA || !MachineProfile.loaded() || PlasmaWork.available())
+            && (GrandKind.at(page, i) != GrandKind.CHIPWORKS || !MachineProfile.loaded() || ChipWork.available())
             && (GrandKind.at(page, i) != GrandKind.COLLIDER || !MachineProfile.loaded() || CollideWork.available())
             && (GrandKind.at(page, i) != GrandKind.ARENA || !MachineProfile.loaded() || ArenaWork.available())
             && (GrandKind.at(page, i) != GrandKind.SCRIPTORIUM || !MachineProfile.loaded() || ScriptoriumWork.available())

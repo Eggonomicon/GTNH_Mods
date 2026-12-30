@@ -357,6 +357,12 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "To essentia barrels by the Essentia to tag, or by tube from a hatch. No aura node, no flux.");
             return;
         }
+        if (k == GrandKind.CHIPWORKS) {
+            tip.add(g + "UHV+ | Every circuit of the Nanochip Assembly Complex, straight from its real parts.");
+            tip.add(l + "Half the EU that one takes with all of its bonuses at once, and no modules, conveyors or colours.");
+            tip.add(l + "Put the circuit under Make. Its parts go to drawers inside, up to 21 kinds.");
+            return;
+        }
         if (k == GrandKind.COLLIDER) {
             tip.add(g + "UV+ | The recipes of the Beam Crafter, with the particles of the Large Hadron Collider made on the spot.");
             tip.add(l + "40% of the EU the particles take in GregTech's at its cheapest, and no beam to aim.");

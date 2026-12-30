@@ -143,7 +143,7 @@ public abstract class TileRecipeMachine extends TileMachine {
         return most();
     }
 
-    private int holds(ItemStack s) {
+    int holds(ItemStack s) {
         int n = 0;
         for (int i = 0; i < IN; i++) if (slots[i] != null && same(slots[i], s)) n++;
         return n;

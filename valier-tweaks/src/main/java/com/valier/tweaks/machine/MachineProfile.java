@@ -31,6 +31,11 @@ public final class MachineProfile {
         if (!GT) return;
         SoloCrafting.machines(true);
         GrandCrafting.machines(true);
+        try {
+            ChipWork.page();
+        } catch (Throwable e) {
+            com.valier.tweaks.ValierTweaks.LOG.error("The Chipworks' recipes can't be read", e);
+        }
     }
 
     public static boolean patterns() {
