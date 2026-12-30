@@ -69,7 +69,11 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     boolean valid(int slot, net.minecraft.item.ItemStack s) {
         if (!super.valid(slot, s)) return false;
-        if (slot >= 0 && slot < IN && kind() == GrandKind.MOLECULAR) return false;
+        if (slot >= 0 && slot < IN && (kind() == GrandKind.MOLECULAR || kind() == GrandKind.ELEVATOR)) return false;
+        if (slot >= 0 && slot < IN && kind() == GrandKind.FUSION)
+            return MachineProfile.gregTech() && FusionWork.slot(slot, s);
+        if (slot >= 0 && slot < IN && kind() == GrandKind.STAR_FORGE) return false;
+        if (slot >= 0 && slot < IN && kind() == GrandKind.HARMONY) return false;
         if (slot >= 0 && slot < IN && kind() == GrandKind.RESEARCH)
             return MachineProfile.gregTech() && ResearchWork.slot(this, slot, s);
         if (slot >= 0 && slot < IN && kind() == GrandKind.ASSEMBLY)
@@ -82,7 +86,7 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     public int parallel() {
         GrandKind k = kind();
-        if (k == GrandKind.RESEARCH || k == GrandKind.SIPHON) return 1;
+        if (k == GrandKind.RESEARCH || k == GrandKind.SIPHON || k == GrandKind.ELEVATOR || k == GrandKind.FUSION || k == GrandKind.STAR_FORGE || k == GrandKind.HARMONY) return 1;
         if (k == GrandKind.MOLECULAR) return MachineProfile.patterns() ? MolecularBridge.parallel(tier()) : 1;
         int base = Math.max(1, k.each * (1 + tier()));
         return base + base / 4 * k.shape.sections(length);
@@ -138,7 +142,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     int fluidCap() {
-        return FLUID_CAP;
+        return kind() == GrandKind.HARMONY ? 32_768_000 : FLUID_CAP;
     }
 
     @Override
@@ -164,6 +168,8 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     void unform() {
+        if (kind() == GrandKind.FUSION && MachineProfile.gregTech() && worldObj != null && !worldObj.isRemote)
+            FusionWork.quench(this);
         super.unform();
         SoloWork w = SoloWork.of(kind());
         if (w != null) w.stopped(this);
@@ -215,7 +221,7 @@ public class TileGrandMachine extends TileSoloMachine {
             updateAlarm();
             return;
         }
-        if (job != null && ArcaneDrive.minimum(kind()) > 0 && tier() < ArcaneDrive.required(kind(), job)) {
+        if (job != null && kind() != GrandKind.FUSION && ArcaneDrive.minimum(kind()) > 0 && tier() < ArcaneDrive.required(kind(), job)) {
             status = BETTER_CORE;
             used = level = 0;
             updateAlarm();

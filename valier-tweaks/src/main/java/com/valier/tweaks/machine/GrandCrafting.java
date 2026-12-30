@@ -31,6 +31,14 @@ final class GrandCrafting {
                 return new Object[] { 3, ItemList.SteamTurbine, ItemList.Electric_Motor_HV };
             case STARFIRE:
                 return new Object[] { 3, ItemList.GasTurbine, ItemList.Electric_Motor_HV };
+            case HARMONY:
+                return new Object[] { 8, tectech.thing.CustomItemList.TimeAccelerationFieldGeneratorTier0.get(1), ItemList.Electric_Pump_UV };
+            case STAR_FORGE:
+                return new Object[] { 12, tectech.thing.CustomItemList.Godforge_StellarEnergySiphonCasing.get(1), tectech.thing.CustomItemList.Godforge_GuidanceCasing.get(1) };
+            case FUSION:
+                return new Object[] { 6, ItemList.FusionComputer_LuV, ItemList.Electric_Pump_LuV };
+            case ELEVATOR:
+                return new Object[] { 5, ItemList.SpaceElevatorMotorT1, ItemList.Electric_Motor_IV };
             case SIPHON:
                 return new Object[] { 5, ItemList.PlanetarySiphon, ItemList.Electric_Pump_IV };
             case COMPONENT:
@@ -178,6 +186,10 @@ final class GrandCrafting {
             if (k == GrandKind.COMPONENT && goodgenerator.loader.Loaders.CompAssline == null) continue;
             if (k == GrandKind.MOLECULAR && (!MachineProfile.patterns() || !ItemList.LargeMolecularAssembler.hasBeenSet())) continue;
             if (k == GrandKind.SIPHON && !OrbitalWork.available()) continue;
+            if (k == GrandKind.ELEVATOR && !ElevatorWork.available()) continue;
+            if (k == GrandKind.FUSION && !ItemList.FusionComputer_LuV.hasBeenSet()) continue;
+            if (k == GrandKind.STAR_FORGE && !StarForgeWork.available()) continue;
+            if (k == GrandKind.HARMONY && !HarmonyWork.available()) continue;
             Object[] o = of(k);
             int t = (Integer) o[0];
             SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THT", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'H', SoloCrafting.HULL[t], 'B',

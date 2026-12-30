@@ -89,6 +89,26 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "Mining pipes and depth 1 to 4 pick the gas, better coils save time.");
             return;
         }
+        if (k == GrandKind.ELEVATOR) {
+            tip.add(g + "IV core. Charges the modules of your own space elevator.");
+            tip.add(l + "24 blocks from its controller, same height, face to face.");
+            return;
+        }
+        if (k == GrandKind.FUSION) {
+            tip.add(g + "LuV core or better, 1 to 16 energy hatches, matching coils.");
+            tip.add(l + "Fills its EU store before the first ignition.");
+            return;
+        }
+        if (k == GrandKind.STAR_FORGE) {
+            tip.add(g + "UMV core. Feeds your own Forge of the Gods its fuel.");
+            tip.add(l + "9 blocks from its controller, same height, facing the same way.");
+            return;
+        }
+        if (k == GrandKind.HARMONY) {
+            tip.add(g + "UV core. Feeds your own Eye of Harmony hydrogen and helium.");
+            tip.add(l + "7 blocks from its controller, same height, face to face.");
+            return;
+        }
         if (k == GrandKind.COPIER) {
             tip.add(g + "Needs an EV core. Copies the element on a data orb, or carves blocks.");
             tip.add(l + "The orb stays. To carve, set a target in the filter or a circuit number.");

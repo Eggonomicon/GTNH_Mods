@@ -48,6 +48,14 @@ abstract class GrandWork extends SoloWork {
                 return new PowerWork(k);
             case RAIN:
                 return new Rainspire();
+            case HARMONY:
+                return HarmonyWork.available() ? new HarmonyWork() : null;
+            case STAR_FORGE:
+                return StarForgeWork.available() ? new StarForgeWork() : null;
+            case FUSION:
+                return new FusionWork();
+            case ELEVATOR:
+                return ElevatorWork.available() ? new ElevatorWork() : null;
             case SIPHON:
                 return OrbitalWork.available() ? new OrbitalWork() : null;
             case COMPONENT:

@@ -73,6 +73,10 @@ public class GrandSelfTest {
             .unregister(this);
         step("crafting", this::crafting);
         step("expansion", this::expansion);
+        step("harmony18", this::harmony18);
+        step("starforge17", this::starforge17);
+        step("fusion16", this::fusion16);
+        step("elevator15", this::elevator15);
         step("orbit14", this::orbit14);
         step("components13", this::components13);
         step("research12", this::research12);
@@ -194,7 +198,7 @@ public class GrandSelfTest {
             if (bank && made.add(crucible.getUnlocalizedName())) machines++;
             if (crucible.getDisplayName().contains("tile.")) names += crucible.getDisplayName() + "; ";
         }
-        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length - (MachineProfile.patterns() ? 0 : 1) - (OrbitalWork.available() ? 0 : 1) && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
+        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length - (MachineProfile.patterns() ? 0 : 1) - (OrbitalWork.available() ? 0 : 1) - (ElevatorWork.available() ? 0 : 1) - (StarForgeWork.available() ? 0 : 1) - (HarmonyWork.available() ? 0 : 1) && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
             "every controller, block and hatch can be crafted (" + machines + ", " + parts + ", " + hatches + "; missing " + SoloCrafting.MISSING + "; no name " + names + "; with a part nothing is " + none + ")");
     }
 
@@ -228,6 +232,39 @@ public class GrandSelfTest {
             check(ok, k.title + " facing " + f + " keeps the old core and steps through both additions");
             clear();
         }
+    }
+
+    private void harmony18() {
+        if (!HarmonyWork.available()) return;
+        TileGrandMachine m = machine(GrandKind.HARMONY, 3);
+        SoloSelfTest.tier(m, 8);
+        check(GrandWork.of(m.kind()) instanceof HarmonyWork && GrandWork.of(m.kind()).ticks(), "native feed clock");
+        check(!m.pulls() && m.parallel() == 1, "no item pull or synthetic recipe");
+    }
+
+    private void starforge17() {
+        if (!StarForgeWork.available()) return;
+        TileGrandMachine m = machine(GrandKind.STAR_FORGE, 3);
+        SoloSelfTest.tier(m, 12);
+        check(GrandWork.of(m.kind()) instanceof StarForgeWork && GrandWork.of(m.kind()).ticks(), "native feed clock");
+        check(!m.pulls() && m.parallel() == 1, "no item pull or synthetic recipe");
+    }
+
+    private void fusion16() {
+        TileGrandMachine m = machine(GrandKind.FUSION, 4);
+        SoloSelfTest.tier(m, 6);
+        check(GrandWork.of(m.kind()) instanceof FusionWork && GrandWork.of(m.kind()).ticks(), "fusion clock");
+        check(!m.pulls() && m.parallel() == 1 && m.amps() == TileGrandMachine.AMPS, "no free hatch");
+        check(m.kind().shape.count(9)[GrandShape.SERVICE] == 21, "reactor service belt");
+    }
+
+    private void elevator15() {
+        if (!ElevatorWork.available()) return;
+        TileGrandMachine m = machine(GrandKind.ELEVATOR, 4);
+        SoloSelfTest.tier(m, 5);
+        check(GrandWork.of(m.kind()) instanceof ElevatorWork && GrandWork.of(m.kind()).ticks(), "module charging");
+        check(!m.pulls() && m.parallel() == 1, "relay has no ingredient lane");
+        check(GrandKind.at(3, 0) == m.kind() && GrandKind.at(2, 15) == GrandKind.SIPHON, "stable controller page boundary");
     }
 
     private void orbit14() {
@@ -466,7 +503,7 @@ public class GrandSelfTest {
             b.each((x, yy, z) -> {
                 if (GrandShape.port(world.getBlockMetadata(x, yy, z) & 7)) at.add(new int[] { x, yy, z });
             });
-            if (at.size() != 2) bad += k + " has " + at.size() + " places for hatches; ";
+            if (at.size() != (k == GrandKind.FUSION ? 21 : 2)) bad += k + " has " + at.size() + " places for hatches; ";
             for (int h = 0; h < BlockGrandPart.HATCHES.length; h++) for (int[] p : at) {
                 world.setBlock(p[0], p[1], p[2], ModBlocks.grandHatch, h, 3);
                 b.check();
@@ -475,7 +512,7 @@ public class GrandSelfTest {
             }
             clear();
         }
-        check(bad.isEmpty(), "each has two places a hatch may go, and any hatch does (" + bad + ")");
+        check(bad.isEmpty(), "each has its declared service positions, and any hatch fits (" + bad + ")");
         // One way only
         TileGrandMachine b = machine(GrandKind.CRYO, 2);
         List<int[]> at = new ArrayList<>();

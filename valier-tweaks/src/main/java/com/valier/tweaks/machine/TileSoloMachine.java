@@ -182,7 +182,7 @@ public class TileSoloMachine extends TileRecipeMachine
     @Override
     boolean pulls() {
         return kind() != SoloKind.INFUSER && kind() != GrandKind.CIRCUIT_LINE
-            && kind() != GrandKind.RESEARCH && kind() != GrandKind.ASSEMBLY && kind() != GrandKind.MOLECULAR;
+            && kind() != GrandKind.RESEARCH && kind() != GrandKind.ASSEMBLY && kind() != GrandKind.MOLECULAR && kind() != GrandKind.ELEVATOR && kind() != GrandKind.FUSION && kind() != GrandKind.STAR_FORGE && kind() != GrandKind.HARMONY;
     }
 
     @Override
@@ -310,11 +310,12 @@ public class TileSoloMachine extends TileRecipeMachine
             if (clock % 5 == 0) {
                 level = 0;
                 used = 0;
-                giveOut();
+                if (kind() != GrandKind.STAR_FORGE && kind() != GrandKind.HARMONY) giveOut();
             }
             if (!allowed()) {
                 status = STOPPED;
-                if (PowerRules.managed(kind()) || kind() == GrandKind.RESEARCH || kind() == GrandKind.MOLECULAR) {
+                if (kind() == GrandKind.FUSION && this instanceof TileGrandMachine) FusionWork.quench((TileGrandMachine) this);
+                if (PowerRules.managed(kind()) || kind() == GrandKind.RESEARCH || kind() == GrandKind.MOLECULAR || kind() == GrandKind.ELEVATOR || kind() == GrandKind.STAR_FORGE || kind() == GrandKind.HARMONY) {
                     level = 0;
                     used = 0;
                     if (ledger != null) {

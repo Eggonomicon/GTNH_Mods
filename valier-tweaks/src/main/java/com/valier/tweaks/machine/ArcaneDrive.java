@@ -11,6 +11,10 @@ final class ArcaneDrive {
         if (k == GrandKind.COMPONENT) return 1;
         if (k == GrandKind.MOLECULAR) return 2;
         if (k == GrandKind.SIPHON) return 4;
+        if (k == GrandKind.ELEVATOR) return 5;
+        if (k == GrandKind.FUSION) return 6;
+        if (k == GrandKind.STAR_FORGE) return 12;
+        if (k == GrandKind.HARMONY) return 8;
         if (k == GrandKind.COPIER) return 4;
         if (k == SoloKind.AMPLIFAB || k == SoloKind.MASSFAB) return 1;
         return FarmKinds.minimum(k);

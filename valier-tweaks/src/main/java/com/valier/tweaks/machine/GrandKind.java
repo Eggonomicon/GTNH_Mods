@@ -56,7 +56,11 @@ public enum GrandKind implements MachineKind {
     ASSEMBLY("arcane_assembly_line", "Arcane Assembly Line", 0x6CDFEB, 0, true, 4, .4, .8),
     COMPONENT("lumen_component_line", "Lumen Component Line", 0xFFB958, 0, true, 1, .4, .8),
     MOLECULAR("astral_pattern_loom", "Astral Pattern Loom", 0x74CFEF, 0, false, 1, .4, .8),
-    SIPHON("astral_gas_siphon", "Astral Gas Siphon", 0x67EEFA, 0, true, 1, 1, 1);
+    SIPHON("astral_gas_siphon", "Astral Gas Siphon", 0x67EEFA, 0, true, 1, 1, 1),
+    ELEVATOR("aether_elevator_relay", "Aether Elevator Relay", 0x84EFBF, 0, false, 1, 1, 1),
+    FUSION("aether_fusion_ring", "Aether Fusion Ring", 0x7EE6FC, 1, true, 1, 1, 1),
+    STAR_FORGE("stellar_fuel_chalice", "Stellar Fuel Chalice", 0xFF9642, 0, true, 1, 1, 1),
+    HARMONY("aether_harmony_feeder", "Aether Harmony Feeder", 0x829FFF, 0, true, 1, 1, 1);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -140,6 +144,14 @@ public enum GrandKind implements MachineKind {
                 return "Steam, one GT turbine rotor and an outlet for distilled water. HV core or better.";
             case STARFIRE:
                 return "Feed GT gas fuel and a turbine rotor. HV core or better.";
+            case HARMONY:
+                return "Face the idle Eye. Supply plain hydrogen and helium through separate tanks.";
+            case STAR_FORGE:
+                return "Align with your formed Forge. Feed its selected stellar fuel into the Chalice.";
+            case FUSION:
+                return "Match the rings, controller and core grade. Fit powered hatches and charge ignition first.";
+            case ELEVATOR:
+                return "Face your elevator controller 24 blocks away, level with the relay. Use an IV or better core.";
             case SIPHON:
                 return "Use in orbit around a gas giant. Set depth 1-4 and supply 64 mining pipes per level.";
             case COMPONENT:
