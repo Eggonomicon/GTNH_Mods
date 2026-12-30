@@ -20,6 +20,7 @@ public final class GrandShape extends Shape {
     private final int width, depth, left;
 
     private final boolean tower, basin;
+    private final boolean precision;
     private final boolean windmill;
     private final boolean bloom;
     private final boolean refinery;
@@ -32,6 +33,7 @@ public final class GrandShape extends Shape {
     }
 
     GrandShape(String layout, String id) {
+        precision = "prismatic_assembler".equals(id);
         windmill = "gale_mill".equals(id);
         bloom = "bloom_chamber".equals(id);
         refinery = "astral_fractionator".equals(id);
@@ -174,7 +176,7 @@ public final class GrandShape extends Shape {
 
     @Override
     public boolean fits(IBlockAccess w, int x, int y, int z, int kind) {
-        if ((windmill || bloom || refinery || crucible || engine || tower || basin || flue != 0) && w instanceof net.minecraft.world.World && !((net.minecraft.world.World) w).blockExists(x, y, z)) return false;
+        if ((precision || windmill || bloom || refinery || crucible || engine || tower || basin || flue != 0) && w instanceof net.minecraft.world.World && !((net.minecraft.world.World) w).blockExists(x, y, z)) return false;
         Block b = w.getBlock(x, y, z);
         return b == ModBlocks.grandPart ? (w.getBlockMetadata(x, y, z) & 7) == kind : port(kind) && b == ModBlocks.grandHatch;
     }

@@ -239,6 +239,7 @@ public class ValierTweaks {
     /** 2.8.0: every mod's aspects exist by now (the Aspect Prism holds 1 of each). */
     @Mod.EventHandler
     public void loadComplete(cpw.mods.fml.common.event.FMLLoadCompleteEvent event) {
+        com.valier.tweaks.machine.MachineProfile.loadComplete(); // 2.24.0: BartWorks' machines are made after init
         if (Loader.isModLoaded("Thaumcraft")) com.valier.tweaks.thaum.AspectPrism.registerTags();
         if (Loader.isModLoaded("enhancedlootbags")) LootBagRecipes.register(); // 2.13.0: bag + Fortune III only
     }

@@ -110,9 +110,9 @@ final class SliceSelfTest {
                 }
                 b.fluidIn[0] = r.mFluidInputs[0].copy();
                 b.fluidIn[0].amount = Math.min(b.fluidCap(), 8 * r.mFluidInputs[0].amount);
-                int from = b.slots[0].stackSize, ticks = finish(b, level, 40_000), made = from - (b.slots[0] == null ? 0 : b.slots[0].stackSize);
+                int from = b.slots[0].stackSize, ticks = finish(b, level, 40_000), made = from - (b.slots[0] == null ? 0 : b.slots[0].stackSize) - (b.job == null ? 0 : b.job.parallel);
                 if (ticks < 0 || made < 1 || b.fluidIn[0] != null && b.fluidIn[0].amount % r.mFluidInputs[0].amount != 0) {
-                    s += r.mOutputs[0].getDisplayName() + " x" + (level + 1) + " " + ticks + " ticks, status " + b.status + "; ";
+                    s += r.mOutputs[0].getDisplayName() + " x" + (level + 1) + " " + ticks + " ticks, status " + b.status + " value " + r.mSpecialValue + " EU " + r.mEUt + " of " + r.mInputs[0] + " " + r.mInputs[1] + " " + r.mFluidInputs[0].amount + r.mFluidInputs[0].getLocalizedName() + " to " + r.mOutputs.length + " " + r.mOutputs[0] + ", room " + r.getMetadata(gregtech.api.util.GTRecipeConstants.CLEANROOM) + "; ";
                     continue;
                 }
                 double fast = r.mDuration * (double) made / ticks, cost = eu / ((double) r.mEUt * r.mDuration * made);
@@ -172,7 +172,7 @@ final class SliceSelfTest {
                 ticks++;
             }
             bartworks.common.items.ItemStonageRotors kind = (bartworks.common.items.ItemStonageRotors) sail.getItem();
-            int worn = hub.rotorSlot.isEmpty() ? -1 : kind.getDamageOfStack(hub.rotorSlot.get()), used = 64 - (m.slots[0] == null ? 0 : m.slots[0].stackSize);
+            int worn = hub.rotorSlot.isEmpty() ? -1 : kind.getDamageOfStack(hub.rotorSlot.get()), used = 64 - (m.slots[0] == null ? 0 : m.slots[0].stackSize) - (m.job == null ? 0 : m.job.parallel);
             double theirs = 8.0 * r.mDuration * used / lanes[w];
             boolean strong = winds[w] > kind.getMaxWindStrength(sail);
             if (strong) {
@@ -211,7 +211,7 @@ final class SliceSelfTest {
         hub.rotorSlot.put(sail.copy());
         for (int i = 0; i < 20_000 && m.finished == 0; i++) m.updateEntity();
         int left = m.slots[0] == null ? 0 : m.slots[0].stackSize;
-        check(at > 0 && waits && m.finished == 1 && count(m, null) > 0, "Gale Mill: without its rotor it waits, over a restart too, and then makes the batch once (" + at + ", " + waits + ", " + left + " left, made " + count(m, null) + ")");
+        check(at > 0 && waits && m.finished > 0 && count(m, null) == 4, "Gale Mill: without its rotor it waits, over a restart too, and then makes the batch once (" + at + ", " + waits + ", " + left + " left, made " + count(m, null) + ")");
         long[] ns = new long[2];
         for (int k = 0; k < 2; k++) {
             SoloSelfTest.fresh(m);

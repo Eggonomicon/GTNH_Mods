@@ -18,6 +18,21 @@ public final class MachineProfile {
 
     private MachineProfile() {}
 
+    private static boolean loaded;
+
+    /** Every mod's machines are there: what was missing before may be asked for again. */
+    static boolean loaded() {
+        return loaded;
+    }
+
+    /** At load complete: BartWorks makes its machines after the recipes of ours were made. */
+    public static void loadComplete() {
+        loaded = true;
+        if (!GT) return;
+        SoloCrafting.machines(true);
+        GrandCrafting.machines(true);
+    }
+
     public static boolean patterns() {
         return GT && Loader.isModLoaded("appliedenergistics2");
     }

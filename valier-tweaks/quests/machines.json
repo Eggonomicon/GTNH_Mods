@@ -10697,6 +10697,34 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "key": "machines.grand_prismatic_assembler",
+      "name": "§b§lPrismatic Assembler",
+      "desc": "§eWhy§r\nOne machine for two jobs. Precision makes the parts only GregTech's Precise Auto-Assembler can make, two and a half times as fast for a third of the EU. Assembler does any ordinary assembler recipe, up to 256 at once.\n\n§eTry it§r\nMake a Prismatic Frame in the assembler and upgrade the Precise Auto-Assembler with it. Build what the projector shows, then fit GregTech's own blocks by hand: 21 IV machine casings as the floor, 42 blocks of glass of EV or better in two rows, and 42 Precise Electronic Unit Casings Mk-I as the roof. Fit an IV core.\n\n§eCheck the result§r\nChoose Precision and leave the circuit at 0. Put in 1 coated circuit board, 1 ULPIC chip, 2 ULV coils and 1 small tantalum battery, and pipe in 144 mB each of molten red alloy and molten aluminium. Take out one Micro Heater. Then choose Assembler and give it a big order.\n\n§eIf it stalls§r\nAll casings of one kind must be alike. The roof's mark decides what Precision can make, and how many recipes Assembler does at once: 16 with Imprecise casings, then 32, 64, 128 and 256. The weakest of floor and core sets the voltage. The space between the glass stays empty.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_5",
+        "damage": 2
+      },
+      "x": 672,
+      "y": 1392,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_5",
+              "damage": 2
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
     }
   ]
 }

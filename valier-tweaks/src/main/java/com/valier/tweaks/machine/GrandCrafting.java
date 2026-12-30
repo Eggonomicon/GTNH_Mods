@@ -182,7 +182,15 @@ final class GrandCrafting {
         SoloCrafting.craft(part(GrandShape.FIRE, 1), "CB", 'C', ItemList.Casing_Firebricks, 'B', "plateBronze");
         SoloCrafting.craft(part(GrandShape.TAP, 2), "BPB", "CBC", 'C', new ItemStack(Blocks.brick_block),
             'P', "pipeSmallBronze", 'B', "plateBronze");
+        machines(false);
+    }
+
+    /** @param late at load complete: only those that had to wait */
+    static void machines(boolean late) {
+        ItemStack core = new ItemStack(ModBlocks.machinePart, 1, BlockMachinePart.CORE);
+        String brass = "plateBrass";
         for (GrandKind k : GrandKind.ALL) {
+            if (late && !SoloCrafting.LATER.remove(k)) continue;
             if (k.kiln()) {
                 boolean coke = k == GrandKind.COKERY;
                 SoloCrafting.craft(BlockGrandMachine.item(k, 1), "BRB", "CXC", "BGB", 'B', "plateBronze",
@@ -223,7 +231,10 @@ final class GrandCrafting {
                 continue;
             }
             if (k == GrandKind.BIO_CHAMBER) {
-                if (!BioChamberWork.available()) continue;
+                if (!BioChamberWork.available()) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
                 ValierRecipes.assembler(ItemContainment.pack(5,1),20,491520,
                     containment(gregtech.api.casing.Casings.CleanStainlessSteelMachineCasing,33),
                     gregtech.api.util.GTOreDictUnificator.get(gregtech.api.enums.OrePrefixes.frameGt,
@@ -235,9 +246,27 @@ final class GrandCrafting {
                 continue;
             }
             if (k == GrandKind.WINDMILL) {
-                if (!MachineProfile.gregTech() || !cpw.mods.fml.common.Loader.isModLoaded("IC2") || !WindWork.available()) continue;
+                if (!MachineProfile.gregTech() || !cpw.mods.fml.common.Loader.isModLoaded("IC2") || !WindWork.available()) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
                 SoloCrafting.craft(BlockGrandMachine.item(k,1),"PDP","BXB","PDP",
                     'P',"plankWood",'D',Blocks.dispenser,'B',"plateBrass",'X',WindWork.donor());
+                continue;
+            }
+            if (k == GrandKind.PRECISE) {
+                if (!PreciseWork.available()) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                ValierRecipes.assembler(ItemContainment.pack(6,1),20,7680,
+                    gregtech.api.util.GTOreDictUnificator.get(gregtech.api.enums.OrePrefixes.frameGt,
+                        gregtech.api.enums.Materials.TungstenSteel,12),
+                    ItemList.Hatch_Energy_IV.get(2), ItemList.Hatch_Input_Bus_IV.get(1), ItemList.Hatch_Output_Bus_IV.get(1));
+                SoloCrafting.craft(BlockGrandMachine.item(k,1),"CDC","XHY","BKA",
+                    'C',ValierRecipes.circuit(5),'D',PreciseWork.donor(),'X',ItemList.Hatch_Input_IV,
+                    'H',ItemContainment.pack(6,1),'Y',ItemList.Hatch_Muffler_IV,
+                    'B',ItemList.Hatch_Maintenance,'K',core,'A',"plateBrass");
                 continue;
             }
             if (k == GrandKind.ALLOY_CRUCIBLE) {

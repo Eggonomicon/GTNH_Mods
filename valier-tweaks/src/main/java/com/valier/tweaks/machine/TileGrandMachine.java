@@ -133,6 +133,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     public int parallel() {
+        if (kind()==GrandKind.PRECISE) return MachineProfile.gregTech() ? PreciseWork.parallel(this) : 1;
         if (kind()==GrandKind.WINDMILL) return 16;
         GrandKind k = kind();
         if (k == GrandKind.NAQUADAH_REFINERY)
@@ -264,6 +265,13 @@ public class TileGrandMachine extends TileSoloMachine {
         }
         if (job != null && kind() == GrandKind.NAQUADAH_REFINERY && (!MachineProfile.gregTech() || !RefineryWork.ready(this))) {
             status = why == 0 ? STOPPED : why;
+            used = level = 0;
+            onMagic = false;
+            updateAlarm();
+            return;
+        }
+        if (job != null && kind()==GrandKind.PRECISE && (!MachineProfile.gregTech() || !PreciseWork.ready(this))) {
+            status = why==0 ? STOPPED : why;
             used = level = 0;
             onMagic = false;
             updateAlarm();

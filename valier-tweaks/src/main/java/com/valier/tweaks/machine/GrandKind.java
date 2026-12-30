@@ -74,7 +74,8 @@ public enum GrandKind implements MachineKind {
     LARGE_REACTOR("celestial_crucible", "Celestial Crucible", 0x67EAC8, 0, true, 0, 1, 0),
     NAQUADAH_REFINERY("astral_fractionator", "Astral Fractionator", 0xEFB563, 0, true, 2, .5, 1.0),
     BIO_CHAMBER("bloom_chamber", "Bloom Chamber", 0xE991C0, 0, false, 0, 1, 0),
-    WINDMILL("gale_mill", "Gale Mill", 0x9BE7D0, 1, false, 0, 1, 0);
+    WINDMILL("gale_mill", "Gale Mill", 0x9BE7D0, 1, false, 0, 1, 0),
+    PRECISE("prismatic_assembler", "Prismatic Assembler", 0x94D5FD, 0, true, 1, .4, .8, "Precision", "Assembler");
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -186,6 +187,8 @@ public enum GrandKind implements MachineKind {
                 return "Supports BIO recipes on a linked Runic PCB Factory. Same owner, height and facing.";
             case WINDMILL:
                 return "Kinetic mill. Fit a wind rotor seven blocks up. Primary LV grinding result only.";
+            case PRECISE:
+                return "IV or higher. Match floor casings, precision units and tiered glass. Keep the trench clear.";
             case HARMONY:
                 return "Face the idle Eye. Supply plain hydrogen and helium through separate tanks.";
             case STAR_FORGE:

@@ -21,6 +21,14 @@ abstract class SoloWork {
     private static final SoloWork[] OF = new SoloWork[SoloKind.ALL.length];
     private static final boolean[] ASKED = new boolean[OF.length];
 
+    /** The NEI pages of machines whose originals are made too late to ask them. */
+    static String[] latePages(MachineKind k) {
+        return k == SoloKind.BIO_LAB ? new String[] { bartworks.API.recipe.BartWorksRecipeMaps.bioLabRecipes.unlocalizedName }
+            : k == GrandKind.WINDMILL ? new String[] { gregtech.api.recipe.RecipeMaps.maceratorRecipes.unlocalizedName }
+            : k == GrandKind.PRECISE ? new String[] { goodgenerator.api.recipe.GoodGeneratorRecipeMaps.preciseAssemblerRecipes.unlocalizedName, gregtech.api.recipe.RecipeMaps.assemblerRecipes.unlocalizedName }
+            : null;
+    }
+
     /** Null: it runs a recipe map, or the mod it is for isn't there. */
     static SoloWork of(MachineKind any) {
         if (!MachineProfile.gregTech()) return null;
@@ -31,6 +39,7 @@ abstract class SoloWork {
             ASKED[i] = true;
             try {
                 OF[i] = make(k);
+                ASKED[i] = OF[i] != null || MachineProfile.loaded();
             } catch (Throwable e) {
                 ValierTweaks.LOG.error("The {} can't work", k.title, e);
             }
@@ -83,12 +92,12 @@ abstract class SoloWork {
             case AUTO_CHISEL:
             case DRAWER_FRAMER:
                 return FinishWork.available(k) ? new FinishWork(k) : null;
+            case BIO_LAB:
+                return MachineProfile.gregTech() && BioLabWork.available() ? new BioLabWork() : null;
             case NAQUADAH_REACTOR_I:
             case NAQUADAH_REACTOR_II:
             case NAQUADAH_REACTOR_III:
             case NAQUADAH_REACTOR_V:
-            case BIO_LAB:
-                return MachineProfile.gregTech() && BioLabWork.available() ? new BioLabWork() : null;
             case RTG:
             case NAQUADAH_REACTOR:
                 return new IsotopeWork((SoloKind) k);

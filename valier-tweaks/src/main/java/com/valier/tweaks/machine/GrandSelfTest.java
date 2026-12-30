@@ -81,6 +81,7 @@ public class GrandSelfTest {
         step("refinery37", this::refinery37);
         step("bloom39", this::bloom39);
         step("wind40", this::wind40);
+        step("precision41", this::precision41);
         step("thermal24", this::thermal24);
         step("harmony18", this::harmony18);
         step("starforge17", this::starforge17);
@@ -371,6 +372,17 @@ public class GrandSelfTest {
         clear();
     }
 
+    private void precision41() {
+        GrandKind k=GrandKind.PRECISE;
+        TileGrandMachine b=machine(k,3);
+        check(b.length==5 && k.shape.top()==5 && k.shape.width()==9,"precision frame");
+        check(PreciseWork.available() && GrandWork.of(k) instanceof PreciseWork, "precision donor");
+        check(k.shape.part(0,1,2,5)==-2 && k.shape.part(0,5,2,5)==GrandShape.SPINDLE,"precision sockets");
+        SoloSelfTest.tier(b,5);
+        check(b.volts()==8192 && b.parallel()==1,"precision single lane");
+        clear();
+    }
+
     private void thermal24() {
         for (GrandKind k : new GrandKind[]{GrandKind.COOLING, GrandKind.EXTREME}) {
             TileGrandMachine m = machine(k, 3);
@@ -650,7 +662,7 @@ public class GrandSelfTest {
             b.each((x, yy, z) -> {
                 if (GrandShape.port(world.getBlockMetadata(x, yy, z) & 7)) at.add(new int[] { x, yy, z });
             });
-            if (at.size() != (k == GrandKind.FUSION ? 21 : k == GrandKind.EXTREME ? 5 : k == GrandKind.THERMAL_BOILER ? 7 : PowerRules.rotating(k) ? 6 : PowerRules.engine(k) ? 4 : k == GrandKind.LARGE_REACTOR ? 5 : k == GrandKind.NAQUADAH_REFINERY ? 6 : 2)) bad += k + " has " + at.size() + " places for hatches; ";
+            if (at.size() != (k == GrandKind.BIO_CHAMBER ? 0 : k == GrandKind.PRECISE ? 7 : k == GrandKind.FUSION ? 21 : k == GrandKind.EXTREME ? 5 : k == GrandKind.THERMAL_BOILER ? 7 : PowerRules.rotating(k) ? 6 : PowerRules.engine(k) ? 4 : k == GrandKind.LARGE_REACTOR ? 5 : k == GrandKind.NAQUADAH_REFINERY ? 6 : 2)) bad += k + " has " + at.size() + " places for hatches; ";
             for (int h = 0; h < BlockGrandPart.HATCHES.length; h++) for (int[] p : at) {
                 world.setBlock(p[0], p[1], p[2], ModBlocks.grandHatch, h, 3);
                 b.check();

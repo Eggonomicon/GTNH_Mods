@@ -189,8 +189,9 @@ final class SoloRecipes {
         GrandRecipes.nei();
         for (SoloKind k : SoloKind.ALL) {
             String item = "valiertweaks:" + BlockSoloMachine.name(k.ordinal() / SoloKind.PAGE) + ":" + k.ordinal() % SoloKind.PAGE;
-            SoloWork w = SoloWork.of(k);
-            if (w != null) for (String p : w.pages()) SteamRecipes.nei(p, item);
+            SoloWork w = SoloWork.latePages(k) == null ? SoloWork.of(k) : null;
+            if (SoloWork.latePages(k) != null) for (String p : SoloWork.latePages(k)) SteamRecipes.nei(p, item);
+            else if (w != null) for (String p : w.pages()) SteamRecipes.nei(p, item);
             else for (int i = 0; i < Math.max(1, k.modes.length); i++) if ((i == 0 || !crafts(k, i)) && map(k, i) != null)
                 SteamRecipes.nei(k == SoloKind.FURNACE ? "smelting" : map(k, i).unlocalizedName, item);
         }

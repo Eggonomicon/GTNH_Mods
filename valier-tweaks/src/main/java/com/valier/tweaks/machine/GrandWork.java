@@ -34,6 +34,7 @@ abstract class GrandWork extends SoloWork {
             ASKED[i] = true;
             try {
                 OF[i] = make(k);
+                ASKED[i] = OF[i] != null || MachineProfile.loaded();
             } catch (Throwable e) {
                 ValierTweaks.LOG.error("The {} can't work", k.title, e);
             }
@@ -73,6 +74,8 @@ abstract class GrandWork extends SoloWork {
             case WINDMILL:
                 return MachineProfile.gregTech() && cpw.mods.fml.common.Loader.isModLoaded("IC2")
                     && WindWork.available() ? new WindWork() : null;
+            case PRECISE:
+                return MachineProfile.gregTech() && PreciseWork.available() ? new PreciseWork() : null;
             case HARMONY:
                 return HarmonyWork.available() ? new HarmonyWork() : null;
             case STAR_FORGE:

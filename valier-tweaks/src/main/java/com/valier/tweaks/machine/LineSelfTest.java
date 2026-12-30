@@ -65,6 +65,96 @@ final class LineSelfTest {
         t.clear();
         l.research();
         l.cost();
+        t.clear();
+        l.precise();
+        l.cost();
+    }
+
+    /** The sockets GregTech's own blocks go in: its floor, its glass and its units. */
+    private void sockets(int deck, int unit) {
+        Object[] g = glass(4);
+        for (int h = 0; h < 5; h++) for (int d = 0; d < 5; d++) for (int a = -4; a <= 4; a++) {
+            if (h == 0 ? d == 0 || d == 4 || Math.abs(a) > 3 : h < 4 ? d % 2 == 0 || Math.abs(a) > 3 : d == 2 && Math.abs(a) < 2) continue;
+            int[] o = Shape.offset(m.facing, a, h + 1, d);
+            Block b = h == 0 ? GregTechAPI.sBlockCasings1 : h < 4 ? (Block) g[0] : unit == 0 ? goodgenerator.loader.Loaders.impreciseUnitCasing : goodgenerator.loader.Loaders.preciseUnitCasing;
+            t.world.setBlock(m.xCoord + o[0], m.yCoord + o[1], m.zCoord + o[2], b, h == 0 ? deck : h < 4 ? (Integer) g[1] : Math.max(0, unit - 1), 2);
+        }
+        m.live = null;
+    }
+
+    private void precise() {
+        stand(GrandKind.PRECISE, 3);
+        sockets(9, 4);
+        for (int mode = 0; mode < 2; mode++) {
+            int all = 0, seen = 0, above = 0, wide = 0;
+            double faster = 1e9, use = 0;
+            String s = "";
+            for (GTRecipe r : (mode == 0 ? goodgenerator.api.recipe.GoodGeneratorRecipeMaps.preciseAssemblerRecipes : RecipeMaps.assemblerRecipes).getAllRecipes()) {
+                if (!r.mEnabled || r.mFakeRecipe || r.mHidden || r.mOutputs.length != 1 || r.mOutputs[0] == null || mode == 1 && (r.mInputs.length > 9 || r.mFluidInputs.length > 1 || seen++ % 25 != 0)) continue;
+                if (r.mEUt > ItemVoltageCore.volts(9)) { // a UHV floor lets a better core use its own voltage
+                    above++;
+                    if (r.mEUt > ItemVoltageCore.volts(11)) continue;
+                }
+                int tier = Math.max(5, SoloSelfTest.tierFor(r)), n = 0;
+                boolean room = true;
+                for (ItemStack q : r.mInputs) room &= q != null && q.stackSize <= q.getMaxStackSize();
+                if (!room) {
+                    wide++;
+                    continue;
+                }
+                fresh(tier);
+                m.mode = mode;
+                SoloSelfTest.load(m, r, 1);
+                all++;
+                int got = run(r.mOutputs[0], 200_000);
+                double theirs = r.mDuration * (mode == 0 ? 1 : .5), raw = (double) r.mEUt * theirs;
+                for (long v = Math.max(32, r.mEUt) * 4L; v <= ItemVoltageCore.volts(tier) && theirs > 1; v *= 4) theirs = Math.max(1, theirs / 2);
+                boolean empty = true;
+                for (int i = 0; i < TileRecipeMachine.IN; i++) empty &= m.slots[i] == null || mode == 1;
+                if (theirs > 8) faster = Math.min(faster, theirs / ticks);
+                use = Math.max(use, eu / raw);
+                if (got != r.mOutputs[0].stackSize && r.getOutputChance(0) == 10000 || !empty || ticks > Math.max(2, theirs / 2) || eu > raw * .5) s += r.mOutputs[0].getDisplayName() + " " + got + "/" + r.mOutputs[0].stackSize + " in " + ticks + " of " + (int) theirs + String.format(", %.0f%% EU, status %d, long %d; ", eu / raw * 100, m.status, m.length);
+            }
+            SelfTest.log(String.format("RIVAL Prismatic Assembler, mode %d: %d recipes, at least %.1f times as fast as the Precise Auto-Assembler, at most %.0f%% of its EU; %d above UHV, %d with more than a stack", mode, all, faster, use * 100, above, wide));
+            SelfTest.check(all > 5 && s.isEmpty(), "Prismatic Assembler: " + (mode == 0 ? "every precise recipe" : "a share of the assembler's recipes") + ", at least twice as fast for half the EU (" + all + "; " + (s.length() > 700 ? s.substring(0, 700) : s) + ")");
+        }
+        // the lesson's micro heater, a unit too many taken out, and a restart
+        GTRecipe heater = null;
+        for (GTRecipe r : goodgenerator.api.recipe.GoodGeneratorRecipeMaps.preciseAssemblerRecipes.getAllRecipes()) if (heater == null && r.mSpecialValue <= 1 && r.mEUt <= 120) heater = r;
+        String parts = "";
+        if (heater != null) for (ItemStack q : heater.mInputs) parts += q.stackSize + " " + q.getDisplayName() + ", ";
+        if (heater != null) for (FluidStack q : heater.mFluidInputs) parts += q.amount + " " + q.getLocalizedName() + ", ";
+        SelfTest.log("Prismatic Assembler's first: " + parts + (heater == null ? "none" : "to " + heater.mOutputs[0].stackSize + " " + heater.mOutputs[0].getDisplayName() + ", " + heater.mEUt + " EU/t " + heater.mDuration + " ticks, units " + heater.mSpecialValue));
+        GTRecipe r = null;
+        for (GTRecipe q : goodgenerator.api.recipe.GoodGeneratorRecipeMaps.preciseAssemblerRecipes.getAllRecipes()) if (r == null && q.mSpecialValue == 3 && q.mDuration > 400) r = q;
+        if (r == null) {
+            SelfTest.check(false, "a precise recipe of the third grade");
+            return;
+        }
+        int tier = Math.max(5, SoloSelfTest.tierFor(r));
+        fresh(tier);
+        sockets(Math.min(9, tier), 2);
+        SoloSelfTest.load(m, r, 1);
+        for (int i = 0; i < 120; i++) step();
+        boolean refuses = m.job == null;
+        sockets(Math.min(9, tier), 3);
+        for (int i = 0; i < 120 && m.job == null; i++) step();
+        boolean starts = m.job != null;
+        int[] o = Shape.offset(m.facing, 2, 5, 1);
+        Block was = t.world.getBlock(m.xCoord + o[0], m.yCoord + o[1], m.zCoord + o[2]);
+        int meta = t.world.getBlockMetadata(m.xCoord + o[0], m.yCoord + o[1], m.zCoord + o[2]);
+        t.world.setBlockToAir(m.xCoord + o[0], m.yCoord + o[1], m.zCoord + o[2]);
+        for (int i = 0; i < 21; i++) step();
+        double at = m.job == null ? -1 : m.job.done;
+        for (int i = 0; i < 60; i++) step();
+        boolean waits = m.job != null && m.job.done == at;
+        NBTTagCompound tag = new NBTTagCompound();
+        m.writeToNBT(tag);
+        m.readFromNBT(tag);
+        m.live = null;
+        t.world.setBlock(m.xCoord + o[0], m.yCoord + o[1], m.zCoord + o[2], was, meta, 2);
+        int got = run(r.mOutputs[0], 200_000);
+        SelfTest.check(refuses && starts && waits && got == r.mOutputs[0].stackSize, "Prismatic Assembler: units of too low a grade do nothing; with one unit gone it waits, over a restart too, and then makes the thing once (" + refuses + starts + waits + " " + got + ")");
     }
 
     /** The two firsts the tutorials walk through, with just the parts they name. */
@@ -451,6 +541,7 @@ final class LineSelfTest {
                 for (ItemStack q : r.mInputs) if (q != null && q.stackSize > 0) m.slots[k++] = q.copy();
                 fluids(r, 1);
                 if (bio) { // not without its chamber, and not with a stranger's
+                    t.world.setBlockToAir(m.xCoord - 8, t.y, m.zCoord);
                     for (int i = 0; i < 120; i++) step();
                     if (m.job != null) alone += "starts alone; ";
                     MachineShots.grand(t.world, m.xCoord - 8, t.y, m.zCoord, GrandKind.BIO_CHAMBER, 3, true);

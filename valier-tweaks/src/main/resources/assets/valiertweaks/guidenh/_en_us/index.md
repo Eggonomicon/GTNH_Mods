@@ -65,6 +65,7 @@ For EU and magic. [How they all work](grand.md).
 - [Solid generators](isotopes.md)
 - [Liquid generators](fuels.md)
 - [Cleaning the air](air.md)
+- [Prismatic Assembler](precision.md)
 - [Gale Mill](wind.md)
 - [Dewglass Lab and Bloom Chamber](bio.md)
 - [Astral Fractionator](refinery.md)

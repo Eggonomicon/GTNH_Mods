@@ -204,6 +204,10 @@ public class SoloSelfTest {
                 check(b instanceof TileSurvey && TileSurvey.available() && !b.pulls() && b.machine()==null && b.room()==0 && b.getSizeInventory()==0, "owner survey");
             if (TileEngraving.handles(k)) check(b instanceof TileEngraving && TileEngraving.available(k) && !b.pulls() && b.getSizeInventory() == 0 && b.room() == 0, k.title + " is a bench without slots");
             if (PowerRules.isotope(k)) check(IsotopeWork.donor(k) != null && SoloWork.of(k) instanceof IsotopeWork && b.pulls() && b.volts() == ItemVoltageCore.volts(IsotopeWork.tier(k)), k.title + " has its own voltage");
+            if (k == SoloKind.BIO_LAB && !BioLabWork.available()) for (int id : new int[] { 730, 12698, 12699, 32018 }) {
+                gregtech.api.interfaces.metatileentity.IMetaTileEntity g = gregtech.api.GregTechAPI.METATILEENTITIES[id];
+                SelfTest.log("machine " + id + " is " + (g == null ? null : g.getClass() + " " + g.getStackForm(1) + (g instanceof gregtech.api.metatileentity.implementations.MTEBasicMachine ? " " + ((gregtech.api.metatileentity.implementations.MTEBasicMachine) g).getRecipeMap() + " " + bartworks.API.recipe.BartWorksRecipeMaps.bioLabRecipes : "")));
+            }
             if (k == SoloKind.BIO_LAB)
                 check(BioLabWork.available() && SoloWork.of(k) instanceof BioLabWork && b.parallel()==1,"one lab lane");
             if (GridWork.managed(k)) {

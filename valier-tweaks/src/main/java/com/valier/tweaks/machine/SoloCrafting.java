@@ -245,9 +245,21 @@ final class SoloCrafting {
         GameRegistry.addRecipe(new ShapedOreRecipe(out, r));
     }
 
+    /** Machines whose original isn't there yet. */
+    static final java.util.Set<MachineKind> LATER = new java.util.HashSet<>();
+
     static void register() {
+        machines(false);
+        ItemStack core = new ItemStack(ModBlocks.machinePart, 1, BlockMachinePart.CORE);
+        for (int t = ItemVoltageCore.MIN; t <= ItemVoltageCore.MAX; t++) craft(new ItemStack(ModBlocks.voltageCore, 1, t), "CMC", "PHP", "MKM", 'C',
+            ValierRecipes.circuit(t), 'M', MOTOR[t], 'P', PISTON[t], 'H', HULL[t], 'K', core);
+    }
+
+    /** @param late at load complete: only those that had to wait */
+    static void machines(boolean late) {
         ItemStack core = new ItemStack(ModBlocks.machinePart, 1, BlockMachinePart.CORE);
         for (SoloKind k : SoloKind.ALL) {
+            if (late && !LATER.remove(k)) continue;
             if (k == SoloKind.SEED_GENERATOR || k == SoloKind.CROP_BREEDER
                 || k == SoloKind.GENE_EXTRACTOR || k == SoloKind.CROP_SYNTH) {
                 if (!FarmWork.available()) continue;
@@ -285,7 +297,10 @@ final class SoloCrafting {
                 continue;
             }
             if (k == SoloKind.BIO_LAB) {
-                if (!BioLabWork.available()) continue;
+                if (!BioLabWork.available()) {
+                    LATER.add(k);
+                    continue;
+                }
                 craft(BlockSoloMachine.item(k,1),"XTX","CHC","BKB",
                     'X',ItemList.Electric_Pump_HV,'T',BioLabWork.donor(),'C',ValierRecipes.circuit(3),
                     'H',HULL[3],'B',"plateBrass",'K',core);
@@ -319,7 +334,5 @@ final class SoloCrafting {
             craft(BlockSoloMachine.item(k, 1), "XTX", "CHC", "BKB", 'X', w[0], 'T', w[1], 'C', ValierRecipes.circuit(1), 'H', ItemList.Hull_LV, 'B', "plateBrass", 'K',
                 core);
         }
-        for (int t = ItemVoltageCore.MIN; t <= ItemVoltageCore.MAX; t++) craft(new ItemStack(ModBlocks.voltageCore, 1, t), "CMC", "PHP", "MKM", 'C',
-            ValierRecipes.circuit(t), 'M', MOTOR[t], 'P', PISTON[t], 'H', HULL[t], 'K', core);
     }
 }

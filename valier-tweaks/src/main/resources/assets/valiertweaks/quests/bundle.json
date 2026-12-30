@@ -2017,6 +2017,14 @@
       "sizeY:3": 24,
       "x:3": 624,
       "y:3": 1392
+     },
+     "210:10": {
+      "questIDHigh:4": 3257213360536443821,
+      "questIDLow:4": -7817771983854492531,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 672,
+      "y:3": 1392
      }
     }
    }
@@ -30025,7 +30033,93 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 8890548198443143926,
+     "questIDLow:4": -5783336493201444722
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nOne machine for two jobs. Precision makes the parts only GregTech's Precise Auto-Assembler can make, two and a half times as fast for a third of the EU. Assembler does any ordinary assembler recipe, up to 256 at once.\n\n§eTry it§r\nMake a Prismatic Frame in the assembler and upgrade the Precise Auto-Assembler with it. Build what the projector shows, then fit GregTech's own blocks by hand: 21 IV machine casings as the floor, 42 blocks of glass of EV or better in two rows, and 42 Precise Electronic Unit Casings Mk-I as the roof. Fit an IV core.\n\n§eCheck the result§r\nChoose Precision and leave the circuit at 0. Put in 1 coated circuit board, 1 ULPIC chip, 2 ULV coils and 1 small tantalum battery, and pipe in 144 mB each of molten red alloy and molten aluminium. Take out one Micro Heater. Then choose Assembler and give it a big order.\n\n§eIf it stalls§r\nAll casings of one kind must be alike. The roof's mark decides what Precision can make, and how many recipes Assembler does at once: 16 with Imprecise casings, then 32, 64, 128 and 256. The weakest of floor and core sets the voltage. The space between the glass stays empty.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 2,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_5"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lPrismatic Assembler",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 3257213360536443821,
+   "questIDLow:4": -7817771983854492531,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_5"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
   }
  ],
- "version": "b05ce5bbac1ff4a1"
+ "version": "6e134b7894e665dd"
 }

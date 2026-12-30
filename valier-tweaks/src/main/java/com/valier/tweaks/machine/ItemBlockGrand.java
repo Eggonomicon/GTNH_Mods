@@ -85,6 +85,11 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "Wind grinds one dry input. Magic speeds the mill. No voltage core.");
             return;
         }
+        if (k == GrandKind.PRECISE) {
+            tip.add(g + "Precision or ordinary assembly. IV core, four working amps maximum.");
+            tip.add(l + "Fit 42 roof units, 21 floor casings and 42 EV+ glass by hand.");
+            return;
+        }
         if (PowerRules.managed(k)) {
             if (PowerRules.source(k)) tip.add(g + "EU leaves the front. Other sides accept fuel or equipment.");
             else if (PowerRules.link(k)) tip.add(g + "Front out. Other sides in. A core sets the rated voltage.");

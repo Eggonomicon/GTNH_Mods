@@ -55,8 +55,9 @@ final class GrandRecipes {
     static void nei() {
         for (GrandKind k : GrandKind.ALL) {
             String item = "valiertweaks:" + BlockGrandMachine.name(k.ordinal() / GrandKind.PAGE) + ":" + k.ordinal() % GrandKind.PAGE;
-            SoloWork w = GrandWork.of(k);
-            if (w != null) for (String p : w.pages()) SteamRecipes.nei(p, item);
+            SoloWork w = SoloWork.latePages(k) == null ? GrandWork.of(k) : null;
+            if (SoloWork.latePages(k) != null) for (String p : SoloWork.latePages(k)) SteamRecipes.nei(p, item);
+            else if (w != null) for (String p : w.pages()) SteamRecipes.nei(p, item);
             else for (int i = 0; i < Math.max(1, k.modes().length); i++) if (map(k, i) != null) SteamRecipes.nei(map(k, i).unlocalizedName, item);
         }
     }
