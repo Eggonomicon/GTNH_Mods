@@ -1,6 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:grand_machine_4:3
 navigation:
   title: "Aether Harmony Feeder"
   parent: index.md
@@ -8,7 +6,7 @@ navigation:
   position: 37
 ---
 
-# Aether Harmony Feeder
+# [Aether Harmony Feeder](aether_harmony_feeder.md)
 
 Use the Feeder with an existing formed Eye of Harmony that you own. Keep it enabled but idle. Install one valid planet in the native Eye controller slot and matching field hardware. Leave its dedicated input bus empty or with an ordinary circuit. Start with two separate ordinary fluid input hatches. Keep their intake faces clear.
 

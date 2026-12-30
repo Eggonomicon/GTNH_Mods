@@ -1,7 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:grand_machine_3:11
-  - valiertweaks:grand_machine_3:12
 navigation:
   title: "Research and assembly"
   parent: index.md
@@ -11,7 +8,7 @@ navigation:
 
 # Research and assembly
 
-Start at the item you want to make. In NEI, find its assembly line entry and identify the research method. A Scanner recipe stays in the Scanner. For a Research Station recipe use the station below. Both routes need a recorded recipe for the line. Keep a copy of your working data stick safe.
+Start at the item you want to make. In NEI, find its assembly line entry and identify the research method. A Scanner recipe stays in the Scanner. For a [Astral Research Station](astral_research_station.md) recipe use the station below. Both routes need a recorded recipe for the line. Keep a copy of your working data stick safe.
 
 ## Astral Research Station
 
@@ -19,10 +16,10 @@ Use a UV or better core, enough voltage and amperage for the entry, and a workin
 
 A jam or a lack of power pauses work. Restore computation promptly if the counter stalls. After a brief grace period work decays. It uses all the computation your team has to spare. On magic each unit counts 2, 3 or 4 times, so the same computers finish sooner.
 
-## Arcane Assembly Line
+## [Arcane Assembly Line](arcane_assembly_line.md)
 
-Use an IV or better core. Choose a registered assembly recipe. Insert its recorded stick in input nine and load up to eight parts in NEI order starting in input one. For a ninth ingredient use your team's wireless data bank instead. The team must keep that recipe available. Supply exactly the listed fluid types and amounts. A recipe beyond nine item inputs or six fluids needs a larger line.
+Use an IV or better core. Choose a registered assembly recipe. Put its recorded stick in its own place after the parts, and up to sixteen parts in NEI's order from the top left. Without a stick it uses your team's wireless data bank, for as long as that holds the recipe. Supply the listed fluids, up to six. Recipes above UMV are out of its reach.
 
-Start with one batch and a clear output. The physical stick is reusable. Display-only sticks cannot authorize a job. Re-record old data that has no timestamp. Keep the parts, access and data in place until the product arrives. The line checks the order and payment again before collecting anything. Unused slots and tanks should be empty. Automatic item tag pulls are disabled on these ordered machines.
+Start with one batch and a clear output. The physical stick is reusable. Display-only sticks cannot authorize a job. Re-record old data that has no timestamp. Keep the parts, access and data in place until the product arrives. The line checks the order and payment again before collecting anything. Unused slots and tanks should be empty. With a stick and the barrels of the parts named in **Items from**, it fills itself in the right order.
 
 Both machines use the projected 7 by 5 by 7 shell. Amber vents and a moving focus indicate work. A violet orbit indicates paid magical overclock.

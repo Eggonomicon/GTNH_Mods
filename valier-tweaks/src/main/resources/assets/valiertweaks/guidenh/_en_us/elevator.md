@@ -1,6 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:grand_machine_4:0
 navigation:
   title: "Supplying the space elevator"
   parent: index.md
@@ -10,7 +8,7 @@ navigation:
 
 # Supplying the space elevator
 
-The Aether Elevator Relay supplies extra energy to the modules on your existing Space Elevator. First form the actual elevator, fit the right motor tier and start a module through its own controls. Keep all its project, power, computation and resource requirements in place.
+The [Aether Elevator Relay](aether_elevator_relay.md) supplies extra energy to the modules on your existing Space Elevator. First form the actual elevator, fit the right motor tier and start a module through its own controls. Keep all its project, power, computation and resource requirements in place.
 
 From the elevator controller, walk straight out of its front for exactly 24 blocks. Place the relay controller at that coordinate at the same height, facing back toward the elevator. The two controller faces look at each other. Build the 5 by 7 by 5 projected shell behind the relay. The same player should own the relay, elevator and modules.
 

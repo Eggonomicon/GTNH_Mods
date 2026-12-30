@@ -2,7 +2,6 @@
 item_ids:
   - valiertweaks:arcane_machine_5:3
   - valiertweaks:arcane_machine_5:4
-  - valiertweaks:grand_machine_3:8
 navigation:
   title: "Making your first copy"
   parent: index.md
@@ -22,7 +21,7 @@ Power the Mass Fabricator. Circuit 1 makes it wait for a full amplifier dose. Cl
 
 ## Prepare an elemental scan
 
-Find a supported elemental dust such as iron on the Analyzer pages. Insert the sample and a blank data orb. Wait for an Elemental-Scan orb, then put the actual recorded orb in the **Arcane Copier** input. A blank orb or research stick will not work.
+Find a supported elemental dust such as iron on the Analyzer pages. Insert the sample and a blank data orb. Wait for an Elemental-Scan orb, then put the actual recorded orb in the [Arcane Copier](arcane_copier.md) input. A blank orb or research stick will not work.
 
 ## Replicate or carve
 

@@ -1,6 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:grand_machine_4:2
 navigation:
   title: "Stellar Fuel Chalice"
   parent: index.md
@@ -8,7 +6,7 @@ navigation:
   position: 36
 ---
 
-# Stellar Fuel Chalice
+# [Stellar Fuel Chalice](stellar_fuel_chalice.md)
 
 Run your own Forge of the Gods first. It needs its normal ignition, a working unlocked module, full power and a standard input hatch. Verify the fuel setting on the Forge before filling the Chalice.
 

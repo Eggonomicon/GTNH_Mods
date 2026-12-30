@@ -1,9 +1,6 @@
 ---
 item_ids:
   - valiertweaks:arcane_machine_5:1
-  - valiertweaks:grand_machine_3:2
-  - valiertweaks:grand_machine_3:3
-  - valiertweaks:grand_machine_3:4
 navigation:
   title: "Ore and byproducts"
   parent: index.md
@@ -21,7 +18,7 @@ It loads no chunks, so what isn't loaded is passed over. It works on free land a
 
 ## EV and up. Choose a processing path
 
-Form the **Lapidary Works** using the projector. Use an EV or better core and insert one kind of ore. Choose the route before loading reagents. Check the installed NEI pages for every step, including circuits, wash liquids and voltage.
+Form the [Lapidary Works](lapidary_works.md) using the projector. Use an EV or better core and insert one kind of ore. Choose the route before loading reagents. Check the installed NEI pages for every step, including circuits, wash liquids and voltage.
 
 - **Wash + heat** crushes, washes, thermally centrifuges and grinds.
 - **Wash + spin** crushes, washes, grinds and centrifuges.
@@ -35,8 +32,8 @@ Only the guaranteed first item advances to the next step. It does up to 320 ores
 
 ## A separate route for milled products
 
-1. Check the milling page for an eligible material. The **Moonfall Mill** needs exactly one matching grinding ball and the right circuit. Each batch uses one point of ball life, however many recipes it does at once: 5 at EV, one more a tier.
-2. Check the flotation page. Feed the **Foamglass Cell** the milled material, reagent and fluid its recipe requests. The first accepted recipe binds that controller to one milled material. Give each material its own cell.
+1. Check the milling page for an eligible material. The [Moonfall Mill](moonfall_mill.md) needs exactly one matching grinding ball and the right circuit. Each batch uses one point of ball life, however many recipes it does at once: 5 at EV, one more a tier.
+2. Check the flotation page. Feed the [Foamglass Cell](foamglass_cell.md) the milled material, reagent and fluid its recipe requests. The first accepted recipe binds that controller to one milled material. Give each material its own cell.
 3. Keep the froth outlet clear. Follow its NEI uses for recovery.
 
 ## Speed

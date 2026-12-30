@@ -8,8 +8,6 @@ item_ids:
   - valiertweaks:arcane_machine_4:13
   - valiertweaks:arcane_machine_4:14
   - valiertweaks:arcane_machine_4:15
-  - valiertweaks:grand_machine_2:13
-  - valiertweaks:grand_machine_2:14
 navigation:
   title: "Power and clean air"
   parent: index.md
@@ -48,7 +46,7 @@ An **Arcane Pollution Scrubber** needs one serviceable air filter in an input sl
 
 ## Large turbines
 
-Use the projector and put the controller at the bottom centre of the front. The **Tempest Steam Turbine** is 5 wide, 4 high and 5 deep. The **Starfire Gas Turbine** is 5 wide, 4 high and 7 deep. Each has two rear hatch positions and needs an HV or better core and a turbine rotor. Spare rotors wait in the other slots and take over when one breaks. Use ordinary steam and a distilled water outlet for Tempest. Use gas turbine fuel for Starfire. Take EU from the controller front. Each delivers up to 16 amps before boosts. A rotor gives twice the power it would in GregTech's large turbine at its best flow, and 10% more from every mB. A better rotor means more of both. It wears one point a second at work, more when boosted.
+Use the projector and put the controller at the bottom centre of the front. The [Tempest Steam Turbine](tempest_steam_turbine.md) is 5 wide, 4 high and 5 deep. The [Starfire Gas Turbine](starfire_gas_turbine.md) is 5 wide, 4 high and 7 deep. Each has two rear hatch positions and needs an HV or better core and a turbine rotor. Spare rotors wait in the other slots and take over when one breaks. Use ordinary steam and a distilled water outlet for Tempest. Use gas turbine fuel for Starfire. Take EU from the controller front. Each delivers up to 16 amps before boosts. A rotor gives twice the power it would in GregTech's large turbine at its best flow, and 10% more from every mB. A better rotor means more of both. It wears one point a second at work, more when boosted.
 
 ## Read the machine
 

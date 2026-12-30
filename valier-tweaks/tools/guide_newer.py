@@ -1,0 +1,163 @@
+"""2.24.0: one hold-G page for each of the 23 multiblocks from the Tempest turbine on, built from their own layouts.
+
+    python tools/guide_newer.py
+
+The themed pages (power.md, ore.md, farms.md and so on) stay as lessons; their controllers open these pages instead.
+"""
+import os
+import re
+
+import guide_pages as g
+
+NAMES = {'B': ('A', 0, 'Arcane Machine Casing'), 'F': ('B', 1, 'Reinforced Brass Frame'), 'G': ('G', 2, 'Arcane Sight Frame'), 'K': ('S', 3, 'Spindle Housing'), 'H': ('H', 4, 'Service Casing')}
+CORES = ['LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV']
+CORE = 'Fit an **%s** [Voltage Core](voltage_cores.md) or better.'
+COIL = 'Put one stack of **%d** heating coils of one kind in an input slot. They stay there and are never used up.'
+EMPTY = 'The **-** places inside stay **empty**.'
+GLASS = 'any tiered glass block, all of one kind'
+# id: (lesson page, lowest core for the table or None, what for, steps, what goes wrong, what goes inside)
+PAGES = {
+    'tempest_steam_turbine': ('power', None, 'EU for a whole row of boilers, from one turbine.',
+        [CORE % 'HV', 'Put a turbine rotor in. Spare ones wait in the other slots and take over when it breaks.', 'Pipe in ordinary steam. Pipe distilled water out: 1 mB for every 160 mB of steam.', 'Take the EU from the **front** of the controller.'],
+        ['**Full**: the distilled water has nowhere to go, or nothing takes the EU.', 'No rotor, no power. It wears one point a second at work.'], None),
+    'starfire_gas_turbine': ('power', None, 'The gas turbine\'s fuels, with twice the power for the same rotor.',
+        [CORE % 'HV', 'Put a turbine rotor in, and spare ones beside it.', 'Pipe in any fuel on the gas turbine\'s list in NEI.', 'Take the EU from the **front** of the controller.'],
+        ['**Full**: nothing takes the EU.', 'Liquid fuels for the diesel generator don\'t burn here.'], None),
+    'duskwood_pyrolyser': ('oil', 'MV', 'Charcoal, wood tar and wood gas from logs.',
+        [CORE % 'MV', COIL % 12 + ' Hotter ones are faster.', 'Set a circuit in the menu. Circuit 5 turns 16 logs into 20 charcoal and 1,500 mB of wood gas.', 'Pipe the liquids away, or name fluid barrels in **Fluid to**.'],
+        ['**Full** is most often a tank.', 'Half stacks and mixed kinds of coil don\'t count.'], None),
+    'aether_oil_cracker': ('oil', 'HV', 'Cracks fuels with steam or hydrogen, for far more ethylene from the same oil.',
+        [CORE % 'HV', COIL % 16 + ' Each better kind saves 10% EU, up to 50%.', 'Pipe in the fuel, and steam or hydrogen. Set the circuit NEI shows.', 'Send the cracked fuel to a [Prismatic Fractionator](prismatic_fractionator.md).'],
+        ['Fuel and steam each need a tank of their own.', '**Full**: the fractionator behind it can\'t keep up.'], None),
+    'rainspire_coolant_tower': ('oil', None, 'Turns steam back into distilled water, with no power at all.',
+        [CORE % 'HV', 'Pipe in steam: up to 8,000 mB a tick for each tier of the core.', 'Pipe the distilled water out: 1 mB for every 160 mB of steam.'],
+        ['**Full**: the water has nowhere to go.', 'It takes the steam that turbines could use. Give it only what is left over.'], None),
+    'lapidary_works': ('ore', 'EV', 'A whole ore line in one machine: crushed, washed, heated, spun and sifted.',
+        [CORE % 'EV', 'Choose the route on the menu. [Ore and byproducts](ore.md) says what each one does.', 'Give it ore, and the wash fluid if the route has one.', 'Leave room for the byproducts.'],
+        ['What does not fit outside is held back, and it waits. Nothing is lost.', 'A route with a step that ore has no recipe for does not start.'], None),
+    'moonfall_mill': ('ore', None, 'Milled ore for flotation, many batches for one use of the ball.',
+        [CORE % 'EV', 'Put in the grinding ball NEI shows. A batch uses one point of it, however many recipes it does.', 'Set the circuit and give it crushed ore.', 'Send the milled ore to a [Foamglass Cell](foamglass_cell.md).'],
+        ['It wants exactly one ball, of the right kind.'], None),
+    'foamglass_cell': ('ore', None, 'Flotation: froth from milled ore, and rare metals from the froth.',
+        [CORE % 'EV', 'Give it milled ore, the reagent and the fluid NEI lists.', 'Pipe the froth out.'],
+        ['It keeps to the **first** milled ore it is given. Use one Cell for each ore.', '**Full**: the froth has nowhere to go.'], None),
+    'arcane_farm': ('farms', None, 'Crops in two ways: on sticks inside it, or straight from seeds.',
+        [CORE % 'MV', '**Crop sticks**: plant the 5x5 inside, one block above the floor under it. It waters and harvests them.',
+         '**Seed bed**: put in a CropsNH seed bed, analyzed seeds of one kind and water. Each seed plants four places.', 'A crop that needs a block under it wants one of that block for every four plants.'],
+        ['**Lacks**: seeds of two kinds, a bed of too low a tier, or no block for a crop that needs one.', 'Parts of an item are kept for the next round, so a rare crop gives nothing at first.'],
+        'The **-** places are the field. In Seed bed mode they can stay empty.'),
+    'arcane_greenhouse': ('farms', None, 'For crops that ask for a special block, tier or climate, and for plain flowers and vegetables.',
+        [CORE % 'EV', '**Crop sticks**: plant the 3x3 inside. It also helps them grow.', '**Seed bed**: as in the [Farm](arcane_farm.md).',
+         '**Garden**: plain seeds, carrots, potatoes, nether wart, cactus, sugar cane or flowers of one kind, and a bucket of water for each. The plants stay.'],
+        ['**Lacks** in Garden: two kinds at once, or renamed items.', 'No start in Seed bed: the bed or the core is below what the seed asks for.'],
+        'The **-** places are the field. In Seed bed and Garden they can stay empty.'),
+    'verdant_arboretum': ('farms', None, 'Logs, leaves and fruit without end from one sapling.',
+        [CORE % 'EV', 'Put in one plain sapling, bone meal and water. The sapling stays.', 'It needs no saw or axe.', '**With saplings** gives saplings too.'],
+        ['A tree bred in Forestry does not count as a plain sapling.', '**Full**: leaves and fruit want slots of their own.'], EMPTY),
+    'arcane_copier': ('mass', 'EV', 'Copies elements out of UU-Matter, and carves blocks.',
+        [CORE % 'EV', '**Element replication**: put in a data orb with an elemental scan and pipe in UU-Matter. The orb stays.', '**Carving**: give it blocks and put the wanted variant in the first filter place, or set a circuit from 1 to 24.'],
+        ['A blank orb does nothing. Scan the element first.', 'Take the orb out before you carve.'], None),
+    'runic_pcb_factory': ('circuits', None, 'Circuit boards, at least two and a half times as fast as GregTech\'s factory for a third of the EU.',
+        ['Fill the tray inside before you close the shell. See below.', 'Fit the [Voltage Core](voltage_cores.md) the recipe asks for, and set circuit 1.', 'Give it plastic, foils and both fluids from NEI.', '**Fine traces** makes twice the boards from the same parts, in four times the time.'],
+        ['The shell is whole but it doesn\'t run: look at the tray.', 'It makes the boards of the first framework tier. Boards that need nanites are not made here.', 'Some boards need a cleanroom.'],
+        'The **-** places are the tray: three equal rows, side to side. Each row is glass, three **Basic Photolithographic Frameworks**, glass. The glass is ' + GLASS + '.'),
+    'arcane_circuit_line': ('circuits', None, 'One kind of circuit, by the dozen, from the parts of a few.',
+        ['Fill the tray inside before you close the shell. See below.', 'Put the parts in NEI\'s order in places one to six, and the circuit\'s imprint in place nine.', 'Pipe in the solder.', 'Name the barrels of its parts in **Items from**, and each part finds its own place.'],
+        ['The first imprint sets this line for good. Build another line for another circuit.', 'The programmed circuit in the menu must be cleared.', 'It needs a cleanroom where the recipe does.'],
+        'The **-** places are the tray: three equal rows, side to side. Each row is glass, Assembly Line Casing, Grate Machine Casing, Assembly Line Casing, glass. The glass is EV or better.'),
+    'astral_research_station': ('research', None, 'Writes assembly line recipes to data sticks.',
+        [CORE % 'UV', 'Put the item to research in place one and a blank data stick in place two.', 'Your team\'s wireless computation does the work. It uses all there is.'],
+        ['Work fades when the computation stops for long.', 'Recipes a Scanner writes are not done here.'], None),
+    'arcane_assembly_line': ('research', None, 'The assembly line\'s recipes, up to sixteen parts, in one block of space.',
+        [CORE % 'IV', 'Put the written data stick in its own place, after the parts. It stays.', 'Put the parts in NEI\'s order, from the top left.', 'With a stick and the barrels of the parts named in **Items from**, it fills itself.', 'Without a stick it uses your team\'s wireless data bank.'],
+        ['**Lacks**: a part in the wrong place, or too few of it.', 'A stick from an old version must be written again.', 'Recipes above UMV are out of its reach.'], None),
+    'lumen_component_line': ('components', None, 'Motors, pumps, robot arms and the rest, 64 in one go.',
+        ['Fill the inside before you close the roof. See below.', 'Fit the [Voltage Core](voltage_cores.md) the recipe asks for.', 'Give it the parts NEI lists. From IV on a circuit picks the kind: 1 motor, 2 piston, 3 pump, 4 robot arm, 5 conveyor, 6 emitter, 7 sensor, 8 field generator.', 'With more parts it makes several batches at once.'],
+        ['**Better casings** are needed for a higher tier. Each tier above the recipe\'s halves the time.', 'It checks the inside every two seconds.'],
+        'The **-** places are three layers of 5x5. Left and right column: UV or better glass, 30 in all, one kind. The rest: **component assembly line casings** of one tier, 43 in all. On the top one of the three, the two beside the middle of the back row are **iridium casings**.'),
+    'astral_pattern_loom': ('components', None, 'Does your AE2 network\'s crafting patterns, up to 64 at a time.',
+        [CORE % 'MV', 'Put a full-block **ME Interface** against the controller, facing it. It must be yours, as the Loom is.', 'Put crafting patterns in the interface. Processing patterns are not for it.', 'Order from a terminal as always.'],
+        ['The network needs room for what comes out.', 'Finished items wait in the Loom until the network takes them.'], None),
+    'astral_gas_siphon': ('orbit', None, 'Gas from Jupiter, Saturn, Uranus and Neptune.',
+        ['Build it on a **space station** over the planet.', 'Fill the inside before you close the roof. See below.', CORE % 'EV', 'Put in 64 mining pipes for depth 1, 128 for 2, 192 for 3 and 256 for 4. They stay.', 'Set the circuit to the depth. NEI lists which gas is where.'],
+        ['**Full**: the tank has no room for a whole stroke.', 'Stopped halfway: set the depth and the core back to what they were.'],
+        'The **-** places are a core of 3x3. In the two lowest layers each row is **heating coil, rhodium-plated palladium anchor, heating coil**, with twelve equal coils in all. The three layers above are 27 **gas siphon casings**.'),
+    'aether_elevator_relay': ('elevator', None, 'Fills the modules of your space elevator with EU.',
+        [CORE % 'IV', 'Place its controller **24 blocks** straight out of the front of the elevator\'s controller, at the same height, facing it.', 'Elevator, modules and Relay must belong to the same player.', 'Bring EU to it.'],
+        ['Nothing moves: count the 24 blocks again, and see that the elevator is switched on.', 'A module that is full needs nothing.'], None),
+    'aether_fusion_ring': ('fusion', None, 'Fusion, from Mark I to Mark V, in one shell.',
+        ['Fill the inside before you close the roof. See below.', CORE % 'LuV' + ' Mark II needs ZPM, III UV, IV UHV and V UEV.', 'Put 1 to 16 **energy** [hatches](grand_hatches.md) in the floor.', 'Mark II and up want their fusion computer in place one. It stays.', 'Pipe in both fuels and pipe the plasma out.', 'It fills its EU store first, then lights.'],
+        ['The store stops short: more energy hatches, or a better core.', 'If power or fuel runs out it goes cold, and must store the EU again.'],
+        'The **-** places take **fusion casings** and **fusion coils** of the mark: a full 7x7 of casings, then a layer with one square ring of coils along the outside and one round the middle, then another 7x7 of casings. That is 98 casings and 32 coils. The rest of the coil layer stays empty.'),
+    'stellar_fuel_chalice': ('starforge', None, 'Keeps the Forge of the Gods in fuel.',
+        [CORE % 'UMV', 'Place its controller **9 blocks** in front of the Forge\'s, at the same height, facing the same way.', 'Pipe in the fuel chosen on the Forge.', 'It fills the Forge\'s input hatch, a whole burn at a time.'],
+        ['It cannot light a cold Forge.', 'The wrong fuel, or a hatch with something else in it.'], None),
+    'aether_harmony_feeder': ('harmony', None, 'Brings the Eye of Harmony its hydrogen and helium.',
+        [CORE % 'UV', 'Place its controller **7 blocks** in front of the Eye\'s, at the same height, facing it.', 'Give the Eye two plain input hatches, one for each gas.', 'Pipe hydrogen and helium into the Feeder.'],
+        ['It waits while the Eye runs, and stops when the Eye has enough.', 'ME hatches and hatches for several fluids don\'t work with it.'], None),
+}
+OC = '| x2, x3, x4 | Not possible | That many times the speed, for no more EU, steam or fuel |\n'
+MORE = {'astral_research_station': 'Each unit of computation counts that many times', 'aether_elevator_relay': 'Sends that many times as much',
+        'stellar_fuel_chalice': 'Brings that many burns at a time', 'aether_harmony_feeder': 'Sends that many times as much'}
+
+
+def gid(n):
+    return 'valiertweaks:grand_machine%s:%d' % ('' if n < 16 else '_%d' % (n // 16 + 1), n % 16)
+
+
+def page(n, i, lay, kind):
+    lesson, first, why, steps, wrong, inside = PAGES[i]
+    title, each, time, power = kind
+    c = gid(n)
+    s = g.head(title, [c], 'grand.md', c, 42 + n) + g.scene(c).replace(' tier="3"', '') + why
+    s += '\n\nDrag the picture to turn it. The **Layer** slider takes it apart layer by layer. Point at a block to see what goes there.\n\n## Running it\n\n'
+    s += ''.join('%d. %s\n' % (a + 1, x) for a, x in enumerate(steps))
+    s += '\nThe whole story, step by step: [%s](%s.md).\n\n' % (LESSON[lesson], lesson)
+    if first:
+        k = CORES.index(first)
+        s += '| Core | ' + ' | '.join(CORES[k:]) + ' |\n| --- |' + ' --- |' * (8 - k) + '\n| Recipes at once |' + ''.join(' %d |' % (each * (a + 2)) for a in range(k, 8))
+        s += '\n\nOne recipe takes %d%% of the time and %d%% of the EU a tick that GregTech lists.\n\n' % (round(time * 100), round(power * 100))
+    s += '## When it stops\n\n' + ''.join('- %s\n' % x for x in wrong) + '\n'
+    used = [k for k in 'BFGKH' if any(k in r for h in lay for r in h)]
+    s += '## Blocks\n\n| Block | How many | What may replace it |\n| --- | --- | --- |\n'
+    for k in used:
+        s += '| %s | %d | %s |\n' % (g.gpart(NAMES[k][1]), sum(r.count(k) for h in lay for r in h), 'Any [hatch](grand_hatches.md)' if k == 'H' else 'Nothing')
+    s += '\nAnd one controller. It is %d wide, %d deep and %d high.\n\n' % (len(lay[0][0]), len(lay[0]), len(lay))
+    if inside:
+        s += '## Inside\n\n%s\n\n' % inside
+    s += '## Layers\n\nSeen from above, bottom layer first, back row on top. **C** controller, ' + ', '.join('**%s** %s' % (NAMES[k][0], NAMES[k][2]) for k in used) + '.\n\n'
+    step = 2 if len(lay[0][0]) > 7 else 3
+    for h in range(0, len(lay), step):
+        some = lay[h:h + step]
+        s += '| |' + ''.join(' Layer %d |' % (h + a + 1) for a in range(len(some))) + '\n| --- |' + ' --- |' * len(some) + '\n'
+        for d in range(len(lay[0]) - 1, -1, -1):
+            s += '| %s |' % {len(lay[0]) - 1: 'Back', 0: 'Front'}.get(d, '')
+            s += ''.join(' %s |' % ' '.join({'C': 'C', '.': '-', '-': '-'}.get(q) or NAMES[q][0] for q in reversed(y[d])) for y in some) + '\n'
+        s += '\n'
+    s += g.BUILD.replace(' One projector in the stack shows it 3 long, five show it 7 long.', '').replace('You can make it longer later. Add the blocks and it notices by itself.\n\n', '')
+    s += g.OC % OC.replace('That many times the speed, for no more EU, steam or fuel', MORE.get(i, 'That many times the speed, for no more EU, steam or fuel')) + g.TAGS + '## Recipe\n\n<RecipesFor id="%s" />\n' % c
+    g.write(i + '.md', s)
+
+
+src = open(os.path.join(g.JAVA, 'GrandKind.java'), encoding='utf-8').read()
+kinds = [(i, (t, int(e), float(m), float(p))) for i, t, e, m, p in re.findall(r'^    [A-Z_]+\("([a-z_]+)", "([^"]+)", 0x[0-9A-F]+, \d+, \w+, (\d+), ([\d.]+), ([\d.]+)', src, re.M)]
+lay = {}
+for i, l in re.findall(r'"([a-z_]+)"\.equals\(id\)\) return\s+"([^"]+)"', open(os.path.join(g.JAVA, 'GrandKilns.java'), encoding='utf-8').read()):
+    lay[i] = [r.split('/') for r in l.split('|')]
+LESSON = {l: re.search(r'title: "([^"]+)"', open(os.path.join(g.OUT, l + '.md'), encoding='utf-8').read()).group(1) for l in {p[0] for p in PAGES.values()}}
+late = [i for i, _ in kinds][[i for i, _ in kinds].index('tempest_steam_turbine'):]
+assert late == list(PAGES), 'PAGES and GrandKind differ'
+for n, (i, k) in enumerate(kinds):
+    if i in PAGES:
+        page(n, i, lay[i], k)
+        p = os.path.join(g.OUT, PAGES[i][0] + '.md')
+        s = open(p, encoding='utf-8').read()
+        top, body = s[:s.index('navigation:')], s[s.index('navigation:'):]
+        top = top.replace('  - %s\n' % gid(n), '')
+        if top.strip() == '---\nitem_ids:':
+            top = '---\n'
+        nav, text = body.split('\n---\n', 1)
+        if '](%s.md)' % i not in text:  # the first time the lesson names it, it links to the page
+            text = re.sub(r'(?<!\[)(\*\*)?(?:(?:Arcane|Aether|Astral) )?%s(\*\*)?' % re.escape(re.sub(r'^(Arcane|Aether|Astral) ', '', k[0])), lambda m: '[%s](%s.md)' % (k[0], i), text, count=1)
+        open(p, 'w', encoding='utf-8', newline='\n').write(top + nav + '\n---\n' + text)
+print(len(PAGES), 'pages')
