@@ -72,7 +72,8 @@ public enum SoloKind implements MachineKind {
     TRANSFORMER("transformer", "Transformer", 0xD094FF, 1, false, "Step down", "Step up"),
     ACCUMULATOR("battery_buffer", "Battery Buffer", 0x69CAFF, 0, false, "Auto", "Store", "Supply"),
     POLLUTION_DETECTOR("pollution_detector", "Pollution Detector", 0x92E397, 1, false, "15k", "150k", "1.5M", "15M"),
-    SCRUBBER("pollution_scrubber", "Pollution Scrubber", 0xB9F985, 1, false);
+    SCRUBBER("pollution_scrubber", "Pollution Scrubber", 0xB9F985, 1, false),
+    DEHYDRATOR("dehydrator", "Dehydrator", 0xFFA866, 0, true);
 
     public static final SoloKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -161,6 +162,8 @@ public enum SoloKind implements MachineKind {
                 return "Copies the element on a data orb out of UU-Matter.";
             case CHARGER:
                 return "Charges batteries, tools and armour, and wands from magic.";
+            case DEHYDRATOR:
+                return "Needs an MV core. Keep its nine output slots free.";
             case STEAM_TURBINE:
                 return "Steam to EU. Needs a way out for its water.";
             case COMBUSTION:

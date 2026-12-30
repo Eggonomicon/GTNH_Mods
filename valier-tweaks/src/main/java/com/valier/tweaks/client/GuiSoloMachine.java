@@ -33,6 +33,10 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         if (large()) tanks(TileGrandMachine.TANKS_IN, TileGrandMachine.TANKS_OUT);
     }
 
+    private boolean rain() {
+        return ((SoloMenu) c).kind == GrandKind.RAIN;
+    }
+
     private boolean energyWork() {
         return com.valier.tweaks.machine.PowerRules.managed(((SoloMenu) c).kind);
     }
@@ -116,6 +120,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     double power() {
+        if (rain()) return i("Status") == TileSoloMachine.RUNNING ? 1 : 0;
         if (kiln()) return i("Status") == TileSoloMachine.RUNNING ? 1 : 0;
         double cap = c.s.getDouble("Cap");
         return cap <= 0 ? 0 : c.s.getDouble("EU") / cap;
@@ -142,6 +147,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
             return lines("Front: " + c.s.getLong("OutV") + " V out.", input,
                 String.format("%,.0f of %,.0f EU", c.s.getDouble("EU"), c.s.getDouble("Cap")));
         }
+        if (rain()) return lines("Passive cooling, HV or higher.", "160 steam returns 1 distilled water.");
         if (kiln()) return lines(EnumChatFormatting.WHITE + "Firing", "Lit during a recipe. No EU required.",
             g + "The shaft must be empty. Hatches can replace either tap.");
         return lines(EnumChatFormatting.WHITE + "Power", String.format("%,.0f of %,.0f EU", c.s.getDouble("EU"), c.s.getDouble("Cap")),
@@ -167,6 +173,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
             if (k == SoloKind.SCRUBBER) return c.s.getString("Note");
             return String.format("%,d EU sent", c.s.getLong("SentEU"));
         }
+        if (rain()) return "Passive condensation";
         if (kiln()) return String.format("Firing, %.1f s", i("Ticks") / 20.0);
         if (c.s.getBoolean("OnMagic")) return String.format("On magic alone, %.1f s", i("Ticks") / 20.0);
         return String.format("%,d EU/t, %.1f A, %.1f s", i("Used"), i("Used") / (double) ItemVoltageCore.volts(tier()), i("Ticks") / 20.0);
@@ -174,6 +181,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     String magicBenefit() {
+        if (c.s.getBoolean("ArcaneProcess")) return "Magic boosts work up to x4. Empty returns to x1.";
         if (energyWork()) return "Charge raises the work rate. Empty returns to x1.";
         return kiln() ? "Boosts firing speed. Recipe fuel is still required." : super.magicBenefit();
     }
@@ -197,6 +205,11 @@ public class GuiSoloMachine extends GuiRecipeMachine {
             if (k == 0) return lines(head, "Recipe ingredients supply the heat. No EU.");
             return lines(head, "On magic: " + times(TileGrandMachine.DRAIN[k] * tier()) + " charge per tick.",
                 "Without enough charge, it runs at base speed.");
+        }
+        if (c.s.getBoolean("ArcaneProcess")) {
+            if (k == 0) return lines(head, "Passive cooling. No EU.");
+            double rate = (large() ? TileGrandMachine.DRAIN : TileSoloMachine.DRAIN)[k] * tier();
+            return lines(head, times(rate) + " charge per boosted tick.", "Without enough charge, returns to x1.");
         }
         if (k == 0) return lines(head, "On EU, or on magic without any.");
         String magic = p + "On magic: " + times((large() ? TileGrandMachine.DRAIN : TileSoloMachine.DRAIN)[k] * tier()) + " charge a tick,", saves = p + "no more EU a tick (up to 40% less), and",

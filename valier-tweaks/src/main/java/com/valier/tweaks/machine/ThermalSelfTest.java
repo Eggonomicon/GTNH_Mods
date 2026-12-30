@@ -46,7 +46,7 @@ final class ThermalSelfTest {
 
     static void run(WorldServer w, int x, int y, int z) {
         ThermalSelfTest t = new ThermalSelfTest(w, x + 20, y, z + 20);
-        for (Part p : new Part[] { t::gates, t::bank, t::gone, t::magic, t::cooling, t::retort, t::crucible, t::full, t::boosts, t::edges, t::rivals, t::cost }) {
+        for (Part p : new Part[] { t::gates, t::bank, t::gone, t::magic, t::cooling, t::retort, t::crucible, t::full, t::boosts, t::edges, t::oil, t::rivals, t::cost }) {
             t.clear();
             try {
                 p.go();
@@ -81,7 +81,7 @@ final class ThermalSelfTest {
     }
 
     private static int need(GrandKind k) {
-        return k == GrandKind.INFERNAL ? 16 : k == GrandKind.RETORT ? 8 : 0;
+        return k == GrandKind.INFERNAL || k == GrandKind.OIL ? 16 : k == GrandKind.PYRO ? 12 : k == GrandKind.RETORT ? 8 : 0;
     }
 
     /** Empty but for a coil bank (-1: none) and n of a recipe. */
@@ -626,6 +626,70 @@ final class ThermalSelfTest {
         b.changed = true;
     }
 
+    /** One step of a route: what a machine makes of what it is given, until it stops. */
+    private String step(GrandKind k, int tier, int coil, int circuit, ItemStack in, FluidStack[] fluids, ItemStack out, FluidStack[] want) {
+        TileGrandMachine b = build(k, tier);
+        load(b, tier, coil, null, 0);
+        b.circuit = circuit;
+        b.slots[0] = in;
+        for (int i = 0; i < fluids.length; i++) b.fluidIn[i] = fluids[i];
+        b.changed = true;
+        for (int i = 0; i < 40_000 && (i < 40 || b.job != null || b.status == TileRecipeMachine.RUNNING); i++) tick(b, 1);
+        String s = "";
+        if (out != null && items(b, out) != out.stackSize) s += items(b, out) + " of " + out.stackSize + " " + out.getDisplayName() + "; ";
+        for (FluidStack f : want) {
+            int n = 0;
+            for (FluidStack g : b.fluidOut) if (g != null && g.isFluidEqual(f)) n += g.amount;
+            if (n != f.amount) s += n + " of " + f.amount + " mB " + f.getFluid().getName() + "; ";
+        }
+        for (FluidStack f : b.fluidIn) if (f != null) s += f.amount + " mB " + f.getFluid().getName() + " left; ";
+        clear();
+        return s.isEmpty() ? "" : k.title + ": " + s;
+    }
+
+    /** Codex's two routes to plastic (07-oil/README.md), on the pack's own recipes. */
+    private void oil() {
+        FluidStack[] none = {};
+        String s = step(GrandKind.PYRO, 2, 0, 5, new ItemStack(Blocks.log, 32), none, new ItemStack(Items.coal, 40, 1), new FluidStack[] { gregtech.api.enums.Materials.WoodGas.getGas(3000) });
+        s += step(GrandKind.FRACTIONATOR, 3, -1, 0, null, new FluidStack[] { gregtech.api.enums.Materials.WoodGas.getGas(3000) }, null, new FluidStack[] { gregtech.api.enums.Materials.Ethylene.getGas(360) });
+        check(s.isEmpty(), "wood: 32 logs make 40 charcoal and 3,000 mB of wood gas, and that 360 mB of ethylene (" + s + ")");
+        s = step(GrandKind.FRACTIONATOR, 3, -1, 9, null, new FluidStack[] { gregtech.api.enums.Materials.Oil.getFluid(30_000) }, null, new FluidStack[] { gregtech.api.enums.Materials.SulfuricNaphtha.getFluid(12_000) });
+        s += step(GrandKind.OIL, 3, 1, 1, null, new FluidStack[] { gregtech.api.enums.Materials.Naphtha.getFluid(12_000), new FluidStack(TileArcaneBoiler.steam(), 12_000) }, null, new FluidStack[] { gregtech.api.enums.Materials.Naphtha.getLightlySteamCracked(14_400) });
+        s += step(GrandKind.FRACTIONATOR, 3, -1, 0, null, new FluidStack[] { gregtech.api.enums.Materials.Naphtha.getLightlySteamCracked(14_000) }, null, new FluidStack[] { gregtech.api.enums.Materials.Ethylene.getGas(2800) });
+        check(s.isEmpty(), "crude: 30,000 oil gives 12,000 sulfuric naphtha; 12,000 naphtha and as much steam 14,400 cracked, and 14,000 of that 2,800 ethylene (" + s + ")");
+        // wrong or missing: nothing is used up
+        String w1 = "";
+        for (GrandKind k : new GrandKind[] { GrandKind.PYRO, GrandKind.OIL }) for (int bad = 0; bad < 4; bad++) {
+            TileGrandMachine b = build(k, 3);
+            GTRecipe r = busy(GrandRecipes.map(k, 0), 3, 0);
+            load(b, bad == 0 ? k == GrandKind.PYRO ? 1 : 2 : 3, bad == 1 ? -1 : 1, null, 0);
+            stock(b, r);
+            if (bad == 2) b.slots[BANK].stackSize--;
+            if (bad == 3) for (int i = 0; i < b.fluidOut.length; i++) b.fluidOut[i] = new FluidStack(net.minecraftforge.fluids.FluidRegistry.LAVA, b.fluidCap());
+            int items = left(b), wet = 0, wet2 = 0;
+            for (FluidStack f : b.fluidIn) wet += f == null ? 0 : f.amount;
+            tick(b, 60);
+            for (FluidStack f : b.fluidIn) wet2 += f == null ? 0 : f.amount;
+            if (left(b) != items || wet != wet2 || b.job != null) w1 += k.title + " " + bad + " (status " + b.status + "); ";
+            // coils out in the middle: it waits, and ends whole once they are back
+            if (bad == 0) {
+                load(b, 3, 1, null, 0);
+                stock(b, r);
+                tick(b, 2);
+                ItemStack coils = b.slots[BANK];
+                b.slots[BANK] = null;
+                double at = b.job == null ? -1 : b.job.done;
+                tick(b, 50);
+                boolean held = b.job != null && b.job.done == at;
+                b.slots[BANK] = coils;
+                finish(b, 1);
+                if (!held || b.finished < 1) w1 += k.title + " without coils in the middle; ";
+            }
+            clear();
+        }
+        check(w1.isEmpty(), "a low core, no coils, one coil short or full tanks start nothing and use nothing up; coils taken out in the middle pause it (" + w1 + ")");
+    }
+
     private void rivals() {
         String s = "";
         for (GrandKind k : new GrandKind[] { GrandKind.COKERY, GrandKind.BLOOM }) {
@@ -644,7 +708,12 @@ final class ThermalSelfTest {
             double[] a = measured(GrandKind.INFERNAL, t, t - 2, r, amps);
             s += beside(GrandKind.INFERNAL, "the Electric Blast Furnace", t, amps, r, a, theirs(r, t, amps, 1, 1, 1, spare - r.mSpecialValue), 4);
             s += beside(GrandKind.INFERNAL, "the Volcanus", t, amps, r, a, theirs(r, t, amps, 8, 2.2, .9, spare - r.mSpecialValue), 1.2);
+            // both do one recipe at a time: the oven (1 + coil) / 2 times as fast, the cracker for 10% less EU a coil
+            r = busy(RecipeMaps.pyrolyseRecipes, t, 0);
+            s += beside(GrandKind.PYRO, "the Pyrolyse Oven", t, amps, r, measured(GrandKind.PYRO, t, t - 2, r, amps), theirs(r, t, amps, 1, (t - 1) / 2.0, 1, 0), 4);
             if (t >= 3) {
+                r = busy(RecipeMaps.crackingRecipes, t, 0);
+                s += beside(GrandKind.OIL, "the Oil Cracker", t, amps, r, measured(GrandKind.OIL, t, t - 2, r, amps), theirs(r, t, amps, 1, 1, 1 - .1 * (t - 1), 0), 4);
                 r = busy(RecipeMaps.industrialCokeOvenRecipes, t, 0);
                 a = measured(GrandKind.RETORT, t, t - 2, r, amps);
                 s += beside(GrandKind.RETORT, "the Industrial Coke Oven, " + (t < 5 ? 56 : 112) + " at once", t, amps, r, a, theirs(r, t, amps, t < 5 ? 56 : 112, 1, Math.pow(.98, t - 1), 0), 1.2);
@@ -678,7 +747,7 @@ final class ThermalSelfTest {
     }
 
     private void cost() {
-        for (GrandKind k : ALL) {
+        for (GrandKind k : new GrandKind[] { GrandKind.INFERNAL, GrandKind.RETORT, GrandKind.ALLOY_CRUCIBLE, GrandKind.PYRO, GrandKind.OIL }) {
             TileGrandMachine b = build(k, 5);
             GTRecipe r = sample(k, 5);
             double[] us = new double[2];

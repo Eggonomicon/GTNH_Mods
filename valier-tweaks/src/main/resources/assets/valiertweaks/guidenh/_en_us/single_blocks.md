@@ -65,6 +65,8 @@ Most of them run GregTech's own recipes, and you find those in the same NEI page
 
 See [Power and clean air](power.md) for the generators, storage, transformer and pollution machines. They have separate rates and charge costs.
 
+See [Oil and wood gas](oil.md) for the MV Dehydrator. Its boost needs magical charge.
+
 ## Overclocking with magic
 
 | Level | Without magic | With magical charge |

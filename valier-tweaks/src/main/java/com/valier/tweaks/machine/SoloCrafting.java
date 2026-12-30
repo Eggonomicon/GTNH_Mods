@@ -216,6 +216,12 @@ final class SoloCrafting {
     static void register() {
         ItemStack core = new ItemStack(ModBlocks.machinePart, 1, BlockMachinePart.CORE);
         for (SoloKind k : SoloKind.ALL) {
+            if (k == SoloKind.DEHYDRATOR) {
+                craft(BlockSoloMachine.item(k, 1), "XTX", "CHC", "BKB", 'X', ItemList.Electric_Pump_MV,
+                    'T', gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.GT_Dehydrator_MV,
+                    'C', ValierRecipes.circuit(2), 'H', ItemList.Hull_MV, 'B', "plateBrass", 'K', core);
+                continue;
+            }
             if (k == SoloKind.SKYWELL) {
                 craft(BlockSoloMachine.item(k, 1), "PDP", "CEC", "BKB", 'P', "plateCopper",
                     'D', BlockSoloMachine.item(SoloKind.DISTILLERY, 1), 'C', BlockSoloMachine.item(SoloKind.COMPRESSOR, 1),

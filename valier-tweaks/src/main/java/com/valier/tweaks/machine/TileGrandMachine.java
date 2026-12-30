@@ -86,12 +86,12 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     public long injectEnergyUnits(net.minecraftforge.common.util.ForgeDirection side, long volts, long amps) {
-        return kind().kiln() ? 0 : super.injectEnergyUnits(side, volts, amps);
+        return kind().kiln() || kind() == GrandKind.RAIN ? 0 : super.injectEnergyUnits(side, volts, amps);
     }
 
     @Override
     public boolean inputEnergyFrom(net.minecraftforge.common.util.ForgeDirection side) {
-        return !kind().kiln() && super.inputEnergyFrom(side);
+        return !kind().kiln() && kind() != GrandKind.RAIN && super.inputEnergyFrom(side);
     }
 
     @Override
@@ -117,7 +117,7 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     double euCap() {
         if (PowerRules.source(kind())) return volts() * 256.0;
-        if (kind().kiln()) return 0;
+        if (kind().kiln() || kind() == GrandKind.RAIN) return 0;
         return volts() * (double) STORE * AMPS / 2;
     }
 

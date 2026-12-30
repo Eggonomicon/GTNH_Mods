@@ -47,6 +47,11 @@ public class ItemBlockSoloMachine extends ItemBlock {
             tip.add(l + "2x / 3x / 4x on magical charge. Empty charge returns to 1x.");
             return;
         }
+        if (k == SoloKind.DEHYDRATOR) {
+            tip.add(g + "MV or better. Select the circuit in the menu.");
+            tip.add(l + "Use magical fuel for 2x to 4x. Empty returns to 1x.");
+            return;
+        }
         if (k.batches()) tip.add(g + "LV: 2 recipes at once, each faster and on less EU.");
         tip.add(g + "A Voltage Core raises it, up to UMV.");
         tip.add(g + "Takes EU, items and fluids through any side, or by tag.");

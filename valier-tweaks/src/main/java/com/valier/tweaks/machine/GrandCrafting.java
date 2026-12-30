@@ -31,6 +31,12 @@ final class GrandCrafting {
                 return new Object[] { 3, ItemList.SteamTurbine, ItemList.Electric_Motor_HV };
             case STARFIRE:
                 return new Object[] { 3, ItemList.GasTurbine, ItemList.Electric_Motor_HV };
+            case PYRO:
+                return new Object[] { 2, ItemList.PyrolyzeOven, ItemList.Electric_Piston_MV };
+            case OIL:
+                return new Object[] { 3, ItemList.OilCracker, ItemList.Electric_Pump_HV };
+            case RAIN:
+                return new Object[] { 3, goodgenerator.loader.Loaders.CT, ItemList.Electric_Pump_HV };
             case INFERNAL:
                 return new Object[] { 2, ItemList.Machine_Multi_BlastFurnace, ItemList.Electric_Pump_MV };
             case RETORT:

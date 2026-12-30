@@ -73,6 +73,7 @@ public class GrandSelfTest {
             .unregister(this);
         step("crafting", this::crafting);
         step("expansion", this::expansion);
+        step("rainspire", this::rainspire);
         step("power turbines", this::powerTurbines);
         step("thermal gates", this::thermalGates);
         step("kilns", this::kilns);
@@ -220,6 +221,29 @@ public class GrandSelfTest {
             check(ok, k.title + " facing " + f + " keeps the old core and steps through both additions");
             clear();
         }
+    }
+
+    private void rainspire() {
+        TileGrandMachine m = machine(GrandKind.RAIN, 2);
+        m.overclock = 3;
+        m.charge = 24;
+        boolean ok = m.pour(new FluidStack(TileArcaneBoiler.steam(), 32001), true) == 32001;
+        m.work();
+        ok &= m.status == TileSoloMachine.BETTER_CORE && m.charge == 24;
+        SoloSelfTest.tier(m, 3);
+        m.work();
+        ok &= m.level == 3 && m.charge == 0 && m.fluidOut[0] != null && m.fluidOut[0].amount == 200 && m.fluidIn[0].amount == 1;
+        m.pour(new FluidStack(TileArcaneBoiler.steam(), 32000), true);
+        m.work();
+        ok &= m.level == 0 && m.fluidOut[0].amount == 350 && m.fluidIn[0].amount == 8001;
+        m.work();
+        ok &= m.fluidOut[0].amount == 400 && m.fluidIn[0].amount == 1;
+        m.fluidOut[0].amount = m.fluidCap();
+        m.pour(new FluidStack(TileArcaneBoiler.steam(), 32000), true);
+        m.work();
+        ok &= m.status == TileRecipeMachine.FULL && m.fluidIn[0].amount == 32001 && !m.inputEnergyFrom(net.minecraftforge.common.util.ForgeDirection.UP) && m.injectEnergyUnits(net.minecraftforge.common.util.ForgeDirection.UP, 32, 1) == 0;
+        check(ok, "Rainspire holds below HV, pays for a boosted tick, keeps the odd steam, goes on at 150 lots a tick, stops for a full tank and takes no EU");
+        clear();
     }
 
     private void powerTurbines() {
@@ -467,8 +491,8 @@ public class GrandSelfTest {
             if (b.kind().thermal()) t = Math.max(4, t);
             SoloSelfTest.tier(b, t);
             SoloSelfTest.load(b, r, 2);
-            if (b.kind() == GrandKind.INFERNAL || b.kind() == GrandKind.RETORT) {
-                b.slots[TileRecipeMachine.IN - 1] = ItemList.Casing_Coil_Eternal.get(b.kind() == GrandKind.INFERNAL ? 16 : 8);
+            if (b.kind().thermal() && b.kind() != GrandKind.ALLOY_CRUCIBLE) {
+                b.slots[TileRecipeMachine.IN - 1] = ItemList.Casing_Coil_Eternal.get(b.kind() == GrandKind.RETORT ? 8 : b.kind() == GrandKind.PYRO ? 12 : 16);
             }
             String what = (r.mOutputs.length > 0 ? r.mOutputs[0].getDisplayName() : r.mFluidOutputs[0].getLocalizedName()) + " at " + r.mEUt + " EU/t";
             b.updateEntity();

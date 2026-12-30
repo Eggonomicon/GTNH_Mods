@@ -38,7 +38,10 @@ public enum GrandKind implements MachineKind {
     RETORT("arcane_coke_retort", "Arcane Coke Retort", 0xE39A49, 0, true, 16, .4, .75),
     ALLOY_CRUCIBLE("crucible_of_alloys", "Crucible of Alloys", 0xA683FF, 0, true, 4, .4, .8),
     TEMPEST("tempest_steam_turbine", "Tempest Steam Turbine", 0x65DEFF, 1, true, 0, 1, 0),
-    STARFIRE("starfire_gas_turbine", "Starfire Gas Turbine", 0xCC84FF, 1, true, 0, 1, 0);
+    STARFIRE("starfire_gas_turbine", "Starfire Gas Turbine", 0xCC84FF, 1, true, 0, 1, 0),
+    PYRO("duskwood_pyrolyser", "Duskwood Pyrolyser", 0xFFAB58, 0, true, 4, .4, .8),
+    OIL("aether_oil_cracker", "Aether Oil Cracker", 0xA788FF, 0, true, 4, .4, .8),
+    RAIN("rainspire_coolant_tower", "Rainspire Coolant Tower", 0x75CEFF, 1, true, 0, 1, 0);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -108,7 +111,7 @@ public enum GrandKind implements MachineKind {
     }
 
     public boolean thermal() {
-        return this == INFERNAL || this == RETORT || this == ALLOY_CRUCIBLE;
+        return this == PYRO || this == OIL || this == INFERNAL || this == RETORT || this == ALLOY_CRUCIBLE;
     }
 
     public boolean kiln() {
@@ -122,6 +125,12 @@ public enum GrandKind implements MachineKind {
                 return "Steam, one GT turbine rotor and an outlet for distilled water. HV core or better.";
             case STARFIRE:
                 return "Feed GT gas fuel and a turbine rotor. HV core or better.";
+            case PYRO:
+                return "MV+. 12 heating coils. Set the circuit and collect charcoal and wood gases.";
+            case OIL:
+                return "HV+. 16 coils. Feed oil fractions and the gas required by the cracking recipe.";
+            case RAIN:
+                return "Condense 160 ordinary steam to one distilled water. No EU. HV+.";
             case INFERNAL:
                 return "Electric blast recipes. Keep 16 identical heating coils in one input slot.";
             case RETORT:

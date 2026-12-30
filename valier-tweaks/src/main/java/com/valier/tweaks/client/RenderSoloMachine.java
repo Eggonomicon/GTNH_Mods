@@ -118,6 +118,9 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
                 if (p == SoloMesh.MOVER) move(0, 2.76 * wave, 0);
                 if (p == SoloMesh.MOVER2) spin(8, 8.8, 0, 5 * t, 0, 0, 1);
                 break;
+            case DEHYDRATOR:
+                if (p != SoloMesh.HOT) spin(8, 0, 7, s * t * 3.5, 0, 1, 0);
+                break;
             case SIPHON:
                 if (p == SoloMesh.MOVER) move(0, wave * 1.45, 0);
                 if (p == SoloMesh.MOVER2) move(0, wave * .94, 0);
@@ -363,6 +366,7 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
         if ((b.shownLevel & 8) != 0) what = "witchMagic";
         else if (!(b.kind() instanceof SoloKind)) return; // the large ones' models move by themselves
         else switch ((SoloKind) b.kind()) {
+            case DEHYDRATOR:
             case STEAM_TURBINE:
                 what = "cloud";
                 break;
@@ -425,7 +429,7 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
                 items[n] = GLAllocation.generateDisplayLists(1);
                 GL11.glNewList(items[n], GL11.GL_COMPILE);
                 Tessellator.instance.startDrawingQuads();
-                for (int p = 0; p < (com.valier.tweaks.machine.PowerRules.managed(k) ? SoloMesh.HOT : SoloMesh.BOOST); p++) for (int g = 0; g < 2; g++) SoloMesh.of(k)
+                for (int p = 0; p < (com.valier.tweaks.machine.PowerRules.managed(k) || k == SoloKind.DEHYDRATOR ? SoloMesh.HOT : SoloMesh.BOOST); p++) for (int g = 0; g < 2; g++) SoloMesh.of(k)
                     .draw(p, 3, -.5, -.5, -.5, g, 0);
                 Tessellator.instance.draw();
                 GL11.glEndList();

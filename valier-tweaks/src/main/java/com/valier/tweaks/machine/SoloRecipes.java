@@ -93,6 +93,8 @@ final class SoloRecipes {
                 return mode == 1 ? RecipeMaps.centrifugeRecipes : RecipeMaps.centrifugeNonCellRecipes;
             case HEATER:
                 return RecipeMaps.fluidHeaterRecipes;
+            case DEHYDRATOR:
+                return RecipeMaps.chemicalDehydratorRecipes;
             case COOLER:
                 return RecipeMaps.fluidSolidifierRecipes;
             case HAMMER:
@@ -164,6 +166,7 @@ final class SoloRecipes {
 
     /** Why GregTech's own machine wouldn't run it here (a status of {@link TileSoloMachine}), or 0. */
     static int refuses(TileSoloMachine m, GTRecipe r) {
+        if (m.kind() == SoloKind.DEHYDRATOR && m.tier() < 2) return TileSoloMachine.BETTER_CORE;
         if (r.getMetadataOrDefault(GTRecipeConstants.COMPRESSION_TIER, 0) > 0 && m.kind() != GrandKind.CONDENSER) return TileRecipeMachine.IDLE;
         if (r.mFluidOutputs.length > m.fluidOut.length) return TileSoloMachine.TOO_MANY; // a few by pipe; in cells they fit
         int v = r.mSpecialValue;

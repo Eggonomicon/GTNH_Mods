@@ -69,13 +69,18 @@ public class ItemBlockGrand extends ItemBlock {
         tip.add(g + "Controller, " + k.shape.width() + " wide, " + k.shape.baseHeight() + " high, " + k.shape.min() + " deep.");
         if (k.shape.max() > k.shape.min()) tip.add(g + (k == GrandKind.BASIN ? "Rear banks" : "Crown trays")
             + " (0-2): each adds 25% of base capacity. Hold 1-3 projectors.");
+        if (k == GrandKind.RAIN) {
+            tip.add(g + "Needs an HV core or higher, and no EU. Up to 8 buckets of steam a tick for each tier.");
+            tip.add(l + "Magic makes that x2, x3 or x4.");
+            return;
+        }
         if (k.kiln()) {
             tip.add(g + "No EU. " + 2 * k.each + " batches at once at LV, " + k.each + " more each tier.");
             tip.add(l + "Magic boosts speed to x2, x3 or x4. Keep the centre clear.");
             return;
         }
         if (k.thermal()) {
-            int t = k == GrandKind.INFERNAL ? 2 : k == GrandKind.RETORT ? 3 : 4;
+            int t = k == GrandKind.INFERNAL || k == GrandKind.PYRO ? 2 : k == GrandKind.ALLOY_CRUCIBLE ? 4 : 3;
             tip.add(g + "Requires " + ItemVoltageCore.NAME[t] + " core or higher.");
             tip.add(l + "Up to " + ((t + 1) * k.each) + " at that tier, " + k.each + " more per tier.");
         } else if (k.batches()) tip.add(g + String.valueOf(2 * k.each) + " recipes at once at LV, " + k.each + " more each tier.");

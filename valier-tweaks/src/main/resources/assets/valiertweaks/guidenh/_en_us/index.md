@@ -56,6 +56,7 @@ For EU and magic. [How they all work](grand.md).
 
 ## One block
 
+- [Oil, wood gas and plastics](oil.md)
 - [Power and clean air](power.md)
 - [Heat, coke and liquid alloys](high_heat.md)
 - [Fire and first steel](kilns.md)

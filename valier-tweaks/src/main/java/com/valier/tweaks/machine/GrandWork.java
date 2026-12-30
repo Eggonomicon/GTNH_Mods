@@ -46,6 +46,10 @@ abstract class GrandWork extends SoloWork {
             case TEMPEST:
             case STARFIRE:
                 return new PowerWork(k);
+            case RAIN:
+                return new Rainspire();
+            case OIL:
+            case PYRO:
             case INFERNAL:
             case RETORT:
             case ALLOY_CRUCIBLE:

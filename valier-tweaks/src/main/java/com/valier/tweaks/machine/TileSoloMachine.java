@@ -79,7 +79,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     boolean drawsSteam() {
-        return kind() == SoloKind.STEAM_TURBINE || kind() == GrandKind.TEMPEST;
+        return kind() == SoloKind.STEAM_TURBINE || kind() == GrandKind.TEMPEST || kind() == GrandKind.OIL || kind() == GrandKind.RAIN;
     }
 
     @Override
@@ -285,8 +285,9 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     void work() {
+        MachineKind type = kind();
         tickWork();
-        if ((clock & 3) == 0 && worldObj != null && PowerRules.managed(kind())) {
+        if ((clock & 3) == 0 && worldObj != null && (type == GrandKind.RAIN || PowerRules.managed(type))) {
             int display = status == RUNNING ? level + 1 + (kind() == SoloKind.POLLUTION_DETECTOR ? 4 * comparator() : 0) : 0;
             if (display != lastDisplay) {
                 lastDisplay = display;
@@ -530,7 +531,7 @@ public class TileSoloMachine extends TileRecipeMachine
     @Override
     void show(NBTTagCompound t) {
         t.removeTag("C"); // drawn nowhere
-        t.setByte("O", PowerRules.managed(kind()) ? PowerRules.shown(status == RUNNING, level)
+        t.setByte("O", PowerRules.managed(kind()) || kind() == GrandKind.RAIN ? PowerRules.shown(status == RUNNING, level)
             : (byte) (level | (level > 0 && charge >= 1 || onMagic && status == RUNNING ? 8 : 0)));
         if (kind() == SoloKind.POLLUTION_DETECTOR) t.setByte("Dial", (byte) comparator());
         t.setBoolean("B", status == RUNNING);

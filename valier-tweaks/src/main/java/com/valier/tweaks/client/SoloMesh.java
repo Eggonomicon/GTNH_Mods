@@ -989,6 +989,31 @@ final class SoloMesh {
                 crystal(8, 7.73, 9.87, 1.05, .68);
                 break;
             }
+            case DEHYDRATOR: {
+                powerFrame(0xFFAC64);
+                tube("copper", Y, 8, 0, 7, 5, 6.1, 3.92, 3.47, 12);
+                tube("steel", Y, 8, 0, 7, 6.1, 12.6, .67, .67, 8);
+                for (int i = 0; i < 3; i++) {
+                    double y = 6.5 + i * 1.82;
+                    in(i == 1 ? MOVER2 : MOVER);
+                    tube("gold", Y, 8, 0, 7, y, y + .49, 3.36, 3.84, 8);
+                    for (int j = 0; j < 4; j++) {
+                        double a = j * Math.PI * .5;
+                        tube("copper", Y, 8 + Math.cos(a) * 2.31, 0, 7 + Math.sin(a) * 2.31, y + .49, y + 1.22, .7, .41, 6);
+                    }
+                    in(HOT);
+                    lit(0xFF9D35);
+                    ring("glow", Y, 8, 0, 7, y - .32, y - .05, 1.82, 1.82, 3.17, 3.17, 12);
+                    solid();
+                }
+                in(BODY);
+                tube("hull_dark", Y, 8, 0, 7, 11.5, 12.59, 2.11, 3.4, 12);
+                both("copper", 3.46, 5.1, 5.33, 4.03, 12.58, 6.18);
+                in(HOT);
+                lit(0x8FEFFF);
+                both("glow", 3.57, 6.32, 5.03, 3.98, 11.38, 5.32);
+                break;
+            }
             case SIPHON:
                 frame(true);
                 tube("gold", Y, 8, 0, 6.5, 5, 5.9, 3.1, 2.7, 10);

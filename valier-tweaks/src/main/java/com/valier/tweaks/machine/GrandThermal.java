@@ -21,8 +21,8 @@ final class GrandThermal extends SoloWork {
     GrandThermal(GrandKind kind) {
         this.kind = kind;
         map = GrandRecipes.map(kind, 0);
-        need = kind == GrandKind.INFERNAL ? 16 : kind == GrandKind.RETORT ? 8 : 0;
-        floor = need == 16 ? 2 : need == 8 ? 3 : 4;
+        need = kind == GrandKind.PYRO ? 12 : kind == GrandKind.OIL || kind == GrandKind.INFERNAL ? 16 : kind == GrandKind.RETORT ? 8 : 0;
+        floor = kind == GrandKind.PYRO || kind == GrandKind.INFERNAL ? 2 : need > 0 ? 3 : 4;
     }
 
     private static int heat(ItemStack stack) {
@@ -71,6 +71,8 @@ final class GrandThermal extends SoloWork {
         if (need == 0) return "16 containment coils built in";
         int slot = bank(m);
         if (slot < 0 || m.slots[slot].stackSize < need) return "One stack of " + need + " coils needed";
+        if (kind == GrandKind.PYRO) return "12 coils / select a circuit";
+        if (kind == GrandKind.OIL) return "16 coils / two feeds + circuit";
         if (kind == GrandKind.RETORT) return "8 coils fitted";
         int kelvin = m.job != null && m.job.extra != null ? m.job.extra.getInteger("Kelvin") : 0;
         int max = ThermalLimit.capacity(heat(m.slots[slot]), m.tier());
@@ -97,7 +99,7 @@ final class GrandThermal extends SoloWork {
             return null;
         }
         int kelvin = kind == GrandKind.INFERNAL ? Math.max(0, r.mSpecialValue) : 0;
-        int retortHeat = kind == GrandKind.RETORT ? heat(m.slots[slot]) : 0;
+        int retortHeat = kind == GrandKind.RETORT || kind == GrandKind.PYRO || kind == GrandKind.OIL ? heat(m.slots[slot]) : 0;
         m.why = gate(m, slot, floor, r.mEUt, kelvin);
         if (m.why != 0) return null;
         TileGrandMachine g = (TileGrandMachine) m;
@@ -116,7 +118,9 @@ final class GrandThermal extends SoloWork {
             if (retortHeat > 0) {
                 // Apply the industrial retort's coil discount once. Replacing the bank must not buy it twice.
                 int grade = Math.min(14, Math.max(1, (retortHeat - 901) / 900));
-                job.power *= Math.pow(.98, grade);
+                if (kind == GrandKind.PYRO) job.total = Math.max(1, job.total * 2.0 / grade);
+                else if (kind == GrandKind.OIL) job.power *= 1 - .10 * Math.min(5, grade);
+                else job.power *= Math.pow(.98, grade);
                 job.extra.setInteger("RetortHeat", retortHeat);
             }
         }

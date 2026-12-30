@@ -46,6 +46,8 @@ public class SoloMenu extends RecipeMenu {
     void power(NBTTagCompound t) {
         t.setLong("Volts", m.volts());
         t.setInteger("Amps", m.amps());
+        t.setBoolean("ArcaneProcess", kind == GrandKind.RAIN);
+        if (kind == GrandKind.RAIN) t.setBoolean("PowerFlow", true);
         if (PowerRules.managed(kind)) {
             t.setBoolean("PowerFlow", true);
             t.setLong("SentEU", m.ledger == null ? 0 : m.ledger.sent);

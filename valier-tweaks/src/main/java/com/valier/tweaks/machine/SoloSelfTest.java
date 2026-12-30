@@ -284,7 +284,7 @@ public class SoloSelfTest {
             for (GTRecipe r : l) {
                 fresh(b);
                 b.mode = mode;
-                tier(b, tierFor(r));
+                tier(b, Math.max(k == SoloKind.DEHYDRATOR ? 2 : 1, tierFor(r)));
                 load(b, r, 2);
                 String what = (r.mOutputs.length > 0 ? r.mOutputs[0].getDisplayName() : r.mFluidOutputs[0].getLocalizedName()) + " at " + r.mEUt + " EU/t";
                 for (ItemStack s : r.mInputs) if (!circuit(s) && !b.valid(0, s) && k.most == 0) bad += "no pipe may bring " + s.getDisplayName() + "; ";
