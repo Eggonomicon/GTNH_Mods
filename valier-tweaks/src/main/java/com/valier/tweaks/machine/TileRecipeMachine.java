@@ -376,9 +376,49 @@ public abstract class TileRecipeMachine extends TileMachine {
             status = FULL;
             return;
         }
+        if (this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.PROCESSION) {
+            if (!MachineProfile.gregTech()) { status=STOPPED; return; }
+            if (ProcessionWork.step((TileGrandMachine)this)) {
+                finish();
+                next();
+            }
+            return;
+        }
         if (this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.EXOTHERMIC_HEARTH) {
             if (!MachineProfile.gregTech()) { status=STOPPED; return; }
             if (EmberWork.step((TileGrandMachine)this)) {
+                finish();
+                next();
+            }
+            return;
+        }
+        if (this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.MEGA_CRACKER) {
+            if (!MachineProfile.gregTech()) { status=STOPPED; return; }
+            if (MegaCrackerWork.step((TileGrandMachine)this)) {
+                finish();
+                next();
+            }
+            return;
+        }
+        if (this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.PRISM) {
+            if (!MachineProfile.gregTech()) { status=STOPPED; return; }
+            if (PrismWork.step((TileGrandMachine)this)) {
+                finish();
+                next();
+            }
+            return;
+        }
+        if (this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.WYRM) {
+            if (!MachineProfile.gregTech()) { status=STOPPED; return; }
+            if (WyrmWork.step((TileGrandMachine)this)) {
+                finish();
+                next();
+            }
+            return;
+        }
+        if (this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.MASS_ARRAY) {
+            if (!MachineProfile.gregTech()) { status=STOPPED; return; }
+            if (MatterArrayWork.step((TileGrandMachine)this)) {
                 finish();
                 next();
             }
@@ -439,6 +479,33 @@ public abstract class TileRecipeMachine extends TileMachine {
             }
             lvl=VacuumWork.boost(rack);
         }
+        boolean nano101 = this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.NANO_FORGE;
+        if (nano101) {
+            TileGrandMachine rack=(TileGrandMachine)this;
+            if (!MachineProfile.gregTech() || !NanoWork.ready(rack,clock < helpUntil ? 1 + help : 1)) {
+                status = why == 0 ? STOPPED : why;
+                return;
+            }
+            lvl=NanoWork.boost(rack);
+        }
+        boolean skyfire103 = this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.MEGA_ALLOY;
+        if (skyfire103) {
+            TileGrandMachine rack=(TileGrandMachine)this;
+            if (!MachineProfile.gregTech() || !MegaAlloyWork.ready(rack,clock < helpUntil ? 1 + help : 1)) {
+                status = why == 0 ? STOPPED : why;
+                return;
+            }
+            lvl=MegaAlloyWork.boost(rack);
+        }
+        boolean aurora106 = this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.SOLAR_FACTORY;
+        if (aurora106) {
+            TileGrandMachine rack=(TileGrandMachine)this;
+            if (!MachineProfile.gregTech() || !SolarFactoryWork.ready(rack,clock < helpUntil ? 1 + help : 1)) {
+                status = why == 0 ? STOPPED : why;
+                return;
+            }
+            lvl=SolarFactoryWork.boost(rack);
+        }
         boolean magic = lvl > 0 && charge >= Math.max(1, drain(lvl));
         if (!magic) lvl = 0; // 2.24.0: an overclock is paid in magic, never in more EU or steam
         if (!pay(lvl, magic)) {
@@ -477,6 +544,18 @@ public abstract class TileRecipeMachine extends TileMachine {
         }
         if (retort98) {
             VacuumWork.paid((TileGrandMachine)this);
+            if (magic) ((TileGrandMachine)this).onMagic = true;
+        }
+        if (nano101) {
+            NanoWork.paid((TileGrandMachine)this);
+            if (magic) ((TileGrandMachine)this).onMagic = true;
+        }
+        if (skyfire103) {
+            MegaAlloyWork.paid((TileGrandMachine)this);
+            if (magic) ((TileGrandMachine)this).onMagic = true;
+        }
+        if (aurora106) {
+            SolarFactoryWork.paid((TileGrandMachine)this);
             if (magic) ((TileGrandMachine)this).onMagic = true;
         }
         if (this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.NUCLEAR_SALT && MachineProfile.gregTech())

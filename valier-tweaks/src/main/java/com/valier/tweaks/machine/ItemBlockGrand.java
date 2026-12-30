@@ -260,6 +260,12 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "5: 9 PBI pipes. Start at 1x1 with room for a full pulse.");
             return;
         }
+        if (k == GrandKind.MASS_ARRAY) {
+            tip.add(g + "IV+. Slots 7-9: 41 matter casings, 24 containment, 9 generation coils.");
+            tip.add(l + "UU circuits 1-4. Amplifier 9/10 or 19/20. Recycle only plain items.");
+            tip.add(l + "Two hollow floors and a clear vent above the centre.");
+            return;
+        }
         if (k == GrandKind.ZYNGEN) {
             tip.add(g + "EV+. 16 matching heating coils in slot 9.");
             tip.add(l + "Two isolated feeds. Tags go to 1-4. Load 5-8 by slot.");
@@ -284,10 +290,52 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "One or 16 draws. Gas raises yield at 1 mB per draw. Filters discard rolls.");
             return;
         }
+        if (k == GrandKind.MEGA_CRACKER) {
+            tip.add(g + "LuV+. 151 reinforced, 84 stainless, 162 matching glass.");
+            tip.add(l + "Tray 2: 80 equal coils, 14 Naquadah sheets, 9 steel pipe casings.");
+            tip.add(l + "For a higher core add three matched energy hatches on tray 2.");
+            return;
+        }
+        if (k == GrandKind.PRISM) {
+            tip.add(g + "UV+. Real Quantum Force Transformer recipes.");
+            tip.add(l + "Tray 2 local barrels 236 pulse, 142 shield, 177 coils, 224 glass, 147 frames.");
+            tip.add(l + "Slot 6 catalyst, 7 matching power hatch above UV. Plasma uses tanks 7 and 8.");
+            return;
+        }
+        if (k == GrandKind.WYRM) {
+            tip.add(g + "UV+. Native fusion crafting. Use real schematics.");
+            tip.add(l + "Tray 2: 32 DEFC tier casings, 32 fusion casings, 8 fusion coil blocks.");
+            tip.add(l + "Tier 4+ needs fusion II. Above UV add a matching energy hatch.");
+            return;
+        }
         if (k == GrandKind.VACUUM) {
             tip.add(g + "Vacuum or non-cell dehydrator. LuV or higher. 4 lanes.");
             tip.add(l + "Right tray 1-3: 10 Vacuum Casings, 24 matching coils, ordinary energy hatch matching the core.");
             tip.add(l + "Leave the top exhaust and centre air shaft clear. More heat can reduce cost.");
+            return;
+        }
+        if (k == GrandKind.NANO_FORGE) {
+            tip.add(g + "UEV+ pair of energy hatches. One job. Fit both sealed barrels on the right.");
+            tip.add(l + "T1/2/3: 521/669/897 radiant casings, 170/170/254 stellar frames.");
+            tip.add(l + "0/16/32 gearboxes then Carbon, Neutronium or Transcendent Metal nanite.");
+            return;
+        }
+        if (k == GrandKind.MEGA_ALLOY) {
+            tip.add(g + "UV+ pair of matching energy hatches. Up to 256 simultaneous melts.");
+            tip.add(l + "Tray 2: barrel 218 blast casings, loose 56 containment coils, barrel 339 glass, barrel 360 coils.");
+            tip.add(l + "Glass gates raw tier. Rows keep ingredient sets separate. Leave the top vent clear.");
+            return;
+        }
+        if (k == GrandKind.PROCESSION) {
+            tip.add(g + "LuV+ | 8 matching energy hatches left of a real written stick or wireless receiver.");
+            tip.add(l + "Feed 16 ordered parts and up to 4 fluids. Keep the same grant through the last order.");
+            tip.add(l + "One output stack per run. Overlapping stations draw power as they fill and drain.");
+            return;
+        }
+        if (k == GrandKind.SOLAR_FACTORY) {
+            tip.add(g + "HV+ matched hatches. Retain the three barrels and upgrade parts.");
+            tip.add(l + "Tray 2: casing, frame, glass barrels. Precision stack, pipe stack, two energy hatches.");
+            tip.add(l + "One wafer grade per bank. First five / last four, or pool all nine.");
             return;
         }
         if (k == GrandKind.XL_PLASMA) {

@@ -22,6 +22,13 @@ final class ComponentSlots {
     }
 
     /** Called only by a known component block, or before reading its previously marked NBT. */
+    static void procession(TileGrandMachine m) {
+        if (m.slots.length == FIRST) {
+            m.slots = Arrays.copyOf(m.slots, FIRST + 1);
+            m.all = null;
+        }
+    }
+
     static void prepare(TileGrandMachine m) {
         if (m.slots.length == FIRST) {
             m.slots = Arrays.copyOf(m.slots, SIZE);

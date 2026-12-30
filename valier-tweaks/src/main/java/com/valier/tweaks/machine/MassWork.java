@@ -28,7 +28,7 @@ final class MassWork extends SoloWork {
         this.kind = kind;
     }
 
-    private static boolean orb(ItemStack s) {
+    static boolean orb(ItemStack s) {
         if (s == null || s.getItem() == null || !ItemList.Tool_DataOrb.isStackEqual(s, false, true)
             || !"Elemental-Scan".equals(BehaviourDataOrb.getDataTitle(s))) return false;
         String name = BehaviourDataOrb.getDataName(s);
@@ -38,7 +38,7 @@ final class MassWork extends SoloWork {
             && e.mLinkedMaterials != null && !e.mLinkedMaterials.isEmpty();
     }
 
-    private static boolean cell(ItemStack s) {
+    static boolean cell(ItemStack s) {
         return s != null && s.getItem() != null && !s.hasTagCompound() && s.isItemEqual(Materials.Empty.getCells(1));
     }
 
@@ -164,10 +164,15 @@ final class MassWork extends SoloWork {
     }
 
     private static TileRecipeMachine.Job replicate(TileSoloMachine m) {
-        ItemStack key = null;
+        return replicate(m, null, null);
+    }
+
+    static TileRecipeMachine.Job replicate(TileSoloMachine m, ItemStack key, int[] bank) {
+        int slots = bank==null ? TileRecipeMachine.IN : bank.length;
         List<ItemStack> cells = new ArrayList<>();
         long cellCount = 0;
-        for (int i = 0; i < TileRecipeMachine.IN; i++) {
+        for (int n = 0; n < slots; n++) {
+            int i = bank==null ? n : bank[n];
             ItemStack s = m.slots[i];
             if (s == null) continue;
             if (s.stackSize <= 0) return null;
@@ -176,6 +181,7 @@ final class MassWork extends SoloWork {
                 cellCount += s.stackSize;
                 continue;
             }
+            if (bank!=null) continue; // All sixteen physical slots already validated by OrreryWork.
             if (key != null || s.stackSize != 1 || !orb(s)) return null;
             key = s;
         }
@@ -214,7 +220,8 @@ final class MassWork extends SoloWork {
         long due = (long) cost * j.parallel;
         long cellDue = (long) containers * j.parallel;
         if (due > available || cellDue > cellCount) return null;
-        for (int i = 0; i < TileRecipeMachine.IN && cellDue > 0; i++) {
+        for (int n = 0; n < slots && cellDue > 0; n++) {
+            int i = bank==null ? n : bank[n];
             ItemStack s = m.slots[i];
             if (!cell(s)) continue;
             int used = (int) Math.min(cellDue, s.stackSize);

@@ -165,14 +165,14 @@ final class AssemblyWork extends SoloWork {
         return copy.writeToNBT(new NBTTagCompound());
     }
 
-    private static final class Plan {
+    static final class Plan {
         final int[] take = new int[PARTS];
         final int[] drain = new int[TileGrandMachine.TANKS_IN];
         final NBTTagCompound key = new NBTTagCompound();
         int batch;
         RecipeAssemblyLine recipe;
 
-        boolean match(TileGrandMachine m, RecipeAssemblyLine r, int fixed, ItemStack stick) {
+        boolean match(TileGrandMachine m, RecipeAssemblyLine r, int fixed, ItemStack stick, boolean procession) {
             if (r.mInputs.length > PARTS) return false;
             int once = m.atOnce(r.mEUt, 1, m.parallel()), n = Integer.MAX_VALUE;
             for (int i = 0; i < PARTS; i++) {
@@ -204,10 +204,17 @@ final class AssemblyWork extends SoloWork {
                 m.why = TileSoloMachine.BETTER_CORE;
                 return false;
             }
+            if (procession) {
+                ItemStack out = m.slots[LAST + 1];
+                int room = Math.min(64, r.mOutput.getMaxStackSize());
+                if (out != null) room = TileMachine.same(out, r.mOutput) ? room - out.stackSize : 0;
+                n = Math.min(n, room / r.mOutput.stackSize);
+                if (n <= 0 || fixed > n) { m.why = TileRecipeMachine.FULL; return false; }
+            }
             if (fixed > 0) {
                 if (n < fixed) return false;
                 n = fixed;
-            } else if (n > once) { // a short job takes more parts instead
+            } else if (!procession && n > once) { // a short job takes more parts instead
                 double time = job(m, Collections.<ItemStack>emptyList(), once, r.mEUt, r.mDuration).total;
                 n = Math.min(n, time < TileSoloMachine.BATCH ? (int) Math.ceil(TileSoloMachine.BATCH / time) * once : once);
             }
@@ -246,6 +253,10 @@ final class AssemblyWork extends SoloWork {
     }
 
     private static Plan plan(TileGrandMachine m, int fixed, int sequence) {
+        return plan(m, fixed, sequence, false);
+    }
+
+    static Plan plan(TileGrandMachine m, int fixed, int sequence, boolean procession) {
         if (m.tier() < MIN_TIER) {
             m.why = TileSoloMachine.BETTER_CORE;
             return null;
@@ -260,7 +271,7 @@ final class AssemblyWork extends SoloWork {
         if (stick != null && AssemblyLineUtils.isItemDataStick(stick)) {
             if (!slot(m, LAST, stick)) return null;
             granted = AssemblyLineUtils.findALRecipeFromDataStick(stick);
-        } else if (stick != null) return null;
+        } else if (procession ? !ProcessionWork.wireless(stick) : stick != null) return null;
         else {
             MinecraftServer server = MinecraftServer.getServer();
             if (server == null) return null;
@@ -276,7 +287,7 @@ final class AssemblyWork extends SoloWork {
             if (chosen != null && chosen.recipe == r) continue;
             if (m.slots[0].getItem() == null || amount(m.slots[0], r.mInputs[0], r.mOreDictAlt[0]) <= 0) continue;
             Plan p = new Plan();
-            if (!p.match(m, r, fixed, stick)) continue;
+            if (!p.match(m, r, fixed, stick, procession)) continue;
             if (chosen != null) {
                 m.why = TileSoloMachine.PICK;
                 return null;

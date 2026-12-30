@@ -42,6 +42,15 @@ For the fuel-fired pair see [Fire and first steel](kilns.md). The electric machi
 - **[Astral Vein Loom](astral_vein_loom.md)** draws from the current dimension with optional gas and four filters.
 - **[Aether Eternal Well](aether_eternal_well.md)** draws matching underground fluid without draining the shared deposit.
 - **[Aether Retort](aether_retort.md)** runs hot vacuum reactions and non-cell dehydration.
+- **[Aether Matter Array](aether_matter_array.md)** fabricates UU-Matter, boosts it with amplifier and recycles scrap.
+- **[Aether Orrery](aether_orrery.md)** selects a physical scan from sixteen addresses to replicate elements.
+- **[Astral Nanoforge](astral_nanoforge.md)** forms nanites with a physical tier socket, installed stock and a lens.
+- **[Aether Cracking Cathedral](aether_cracking_cathedral.md)** cracks bulk feed with separated steam or hydrogen catalyst.
+- **[Skyfire Foundry](skyfire_foundry.md)** casts molten alloys in pooled, row-separated and batch modes.
+- **[Astral Procession](astral_procession.md)** overlaps consecutive orders on a researched assembly line.
+- **[Astral Prism](astral_prism.md)** focuses quantum reactions on selected products.
+- **[Aurora Atelier](aurora_atelier.md)** makes solar components in pooled, split and batch runs.
+- **[Aether Wyrm Spire](aether_wyrm_spire.md)** binds draconic components around a retained schematic.
 - **[High heat machines](high_heat.md)** need an MV, HV or EV core before work can start.
 - **[Tempest and Starfire](power.md)** need a turbine rotor and at least an HV core. EU leaves the controller front.
 - **[Oil and wood gas](oil.md)** uses the pyrolyser and cracker. Rainspire returns distilled water.

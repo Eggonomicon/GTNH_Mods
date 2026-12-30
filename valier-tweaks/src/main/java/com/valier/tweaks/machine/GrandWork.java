@@ -98,6 +98,8 @@ abstract class GrandWork extends SoloWork {
                 return MachineProfile.gregTech() && VatWork.available() ? new VatWork() : null;
             case DEEP_RIG:
                 return MachineProfile.gregTech() && DeepRigWork.available() ? new DeepRigWork() : null;
+            case MASS_ARRAY:
+                return MachineProfile.gregTech() && MatterArrayWork.available() ? new MatterArrayWork() : null;
             case ZYNGEN:
                 return MachineProfile.gregTech() && ZyngenWork.available() ? new ZyngenWork() : null;
             case QUENCH:
@@ -106,8 +108,22 @@ abstract class GrandWork extends SoloWork {
                 return MachineProfile.gregTech() && PackWork.available() ? new PackWork() : null;
             case VOID_MINER:
                 return MachineProfile.gregTech() && VoidWork.available() ? new VoidWork() : null;
+            case MEGA_CRACKER:
+                return MachineProfile.gregTech() && MegaCrackerWork.available() ? new MegaCrackerWork() : null;
+            case PRISM:
+                return MachineProfile.gregTech() && PrismWork.available() ? new PrismWork() : null;
+            case WYRM:
+                return MachineProfile.gregTech() && WyrmWork.available() ? new WyrmWork() : null;
             case VACUUM:
                 return MachineProfile.gregTech() && VacuumWork.available() ? new VacuumWork() : null;
+            case NANO_FORGE:
+                return MachineProfile.gregTech() && NanoWork.available() ? new NanoWork() : null;
+            case MEGA_ALLOY:
+                return MachineProfile.gregTech() && MegaAlloyWork.available() ? new MegaAlloyWork() : null;
+            case PROCESSION:
+                return MachineProfile.gregTech() && ProcessionWork.available() ? new ProcessionWork() : null;
+            case SOLAR_FACTORY:
+                return MachineProfile.gregTech() && SolarFactoryWork.available() ? new SolarFactoryWork() : null;
             case NUCLEAR_SALT:
                 return MachineProfile.gregTech() && NuclearSaltWork.available() ? new NuclearSaltWork() : null;
             case LFTR:
@@ -171,6 +187,8 @@ abstract class GrandWork extends SoloWork {
             case PCB:
             case CIRCUIT_LINE:
                 return new CircuitWork(k);
+            case ORRERY:
+                return MachineProfile.gregTech() && OrreryWork.available() ? new OrreryWork() : null;
             case COPIER:
                 return new MassWork(k);
             case FARM:

@@ -12173,6 +12173,259 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "key": "machines.grand_aether_matter_array",
+      "name": "§b§lAether Matter Array",
+      "desc": "§eWhy§r\nTurn spare items into scrap, then use UU-Amplifier to accelerate UU-Matter production. Save the matter for the Arcane Copier.\n\n§eTry it§r\nUpgrade the Matter Fabrication CPU in a UV assembler. Project five wide and deep, four high. Leave both middle cavities and the top vent clear. In slots 7 to 9 keep 41 Matter Fabricator Casings, 24 Containment Casings and nine Matter Generation Coils.\n\n§eCheck the result§r\nFit an IV core. In Fabricate choose circuit 1, empty the tanks and power two IV amps. Collect 80 mB of UU-Matter from five lanes. Try circuit 2 with 80 mB of UU-Amplifier to make the same amount four times faster.\n\n§eIf it stalls§r\nDrain output and check the program. Recycle consumes its inputs even on a miss. Feed only disposables. The central pearl shows work. Violet arcs show paid speed. Hold G for the circuit list.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_7",
+        "damage": 10
+      },
+      "x": 1920,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_luv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_7",
+              "damage": 10
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_aether_orrery",
+      "name": "§b§lAether Orrery",
+      "desc": "§eWhy§r\nKeep a library of scanned elements. The Aether Orrery makes one selected element at a time from UU-Matter without consuming the scan.\n\n§eTry it§r\nCombine an Elemental Duplicator and a Data Orb Repository in a UV assembler. Project nine wide, nine high and six deep. Install a UV or better core. Put exactly 60 Elemental Confinement Shells in the ninth square of each tray.\n\n§eCheck the result§r\nInsert an iron Elemental Scan orb in the first square of the right tray. Set circuit 9 and check the iron cost in NEI. Add one recipe of UU-Matter. Verify the iron output and that the orb stays in place.\n\n§eIf it stalls§r\nCircuits 1 to 8 select the left tray and 9 to 16 select the right. A blank address never borrows a scan. Use spare squares for empty cells if required. Restore the original orb and circuit after a pause. Cyan means work, violet means paid speed.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_7",
+        "damage": 11
+      },
+      "x": 1968,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_luv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_7",
+              "damage": 11
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_astral_nanoforge",
+      "name": "§b§lAstral Nanoforge",
+      "desc": "§eWhy§r\nUse a retained nanite to set the working tier. Begin with the assembly-line Carbon recipe, then make bulk nanites in the Astral Nanoforge.\n\n§eTry it§r\nScan a Crystal Mainframe. Use the UV assembly-line Carbon Nanite recipe before building the Nano Forge. Reserve one Carbon Nanite for the upgrade. Project a nine-block cube. Leave the seven-block centre shaft clear.\n\n§eCheck the result§r\nFit a UEV core and two matching energy hatches. In tray two load packed barrels of 521 Radiant Naquadah Alloy Casings and 170 Stellar Alloy frames, skip slot 3 and set Carbon in 4. Fit the hatches in 5 and 6.\n\n§eIf it stalls§r\nHold G for the Carbon run. Supply the physical lens, eight matching advanced casings, 64 SoC chips and 200,000 mB of UU-Matter. Check for 64 Carbon Nanites and for the lens and socket to remain. Clear the output before restarting. Violet marks paid work.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_7",
+        "damage": 12
+      },
+      "x": 2016,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_luv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_7",
+              "damage": 12
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_aether_cracking_cathedral",
+      "name": "§b§lAether Cracking Cathedral",
+      "desc": "§eWhy§r\nRun the cracker at plant scale. The two tall columns keep feed and catalyst separate. Use the compact Cracker for smaller orders.\n\n§eTry it§r\nUpgrade the Mega Oil Cracker in a LuV assembler. Project thirteen wide, eight high and nine deep. Fit a LuV core and all eight service positions. Hold G to load both stock trays before connecting the feed.\n\n§eCheck the result§r\nUse Cupronickel coils and glass rated for LuV. Set circuit 1. With the default 256 lanes and six amps, feed 256,000 mB Naphtha and 256,000 mB Steam. Check for 307,200 mB of lightly steam-cracked naphtha.\n\n§eIf it stalls§r\nCheck catalyst, glass, coil grade and free output space separately. Drain the catalyst before switching to hydrogen. Amber chambers and cyan columns show work. Violet crowns show paid speed.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_7",
+        "damage": 13
+      },
+      "x": 2064,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_luv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_7",
+              "damage": 13
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_skyfire_foundry",
+      "name": "§b§lSkyfire Foundry",
+      "desc": "§eWhy§r\nUse the Skyfire Foundry to scale molten alloys while isolating different feed rows. The Aether Alloy Spire handles solid alloys on a different recipe list.\n\n§eTry it§r\nUpgrade the Mega Alloy Blast Smelter. Build nine wide, ten high and nine deep. Leave the central shaft and roof vent clear. Fit a UV core and two matching ordinary energy hatches. Hold G for the three packed barrels and loose containment coils.\n\n§eCheck the result§r\nStart in Pooled with circuit 3. Supply 30 Annealed Copper Dust, ten Ardite Dust and 50 Redstone Dust. Check for 720 mB molten Signalium. Drain the metal before changing feeds.\n\n§eIf it stalls§r\nKeep the glass at LuV or higher for the UV trial. Check every barrel count and keep one whole recipe together in Rows. Amber means smelting. Violet seals light with paid acceleration.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_7",
+        "damage": 14
+      },
+      "x": 2112,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_luv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_7",
+              "damage": 14
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_astral_procession",
+      "name": "§b§lAstral Procession",
+      "desc": "§eWhy§r\nThe Astral Procession overlaps repeated orders. Every stage needs its parts and the full line needs power. Learn the recipe on the ordinary Assembly Line first.\n\n§eTry it§r\nMake a Procession Frame, then upgrade an Advanced Assembly Line in a LuV assembler. Project five wide, four high and nine deep. Insert a LuV core, eight matching hatches and a written research stick.\n\n§eCheck the result§r\nMake another Advanced Assembly Line. Load one regular Assembly Line, two LuV circuits, four IV circuits, eight EV circuits and one LuV Chest Buffer in order. Add 1,296 mB Indalloy 140 and 2,000 mB lubricant. Check one output before feeding four orders.\n\n§eIf it stalls§r\nCheck the research, slot order, hatch grade, power and empty output. Cyan rails show work. Violet crystals show paid speed.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_7",
+        "damage": 15
+      },
+      "x": 2160,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_luv",
+        "machines.grand_arcane_assembly_line"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_7",
+              "damage": 15
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_astral_prism",
+      "name": "§b§lAstral Prism",
+      "desc": "§eWhy§r\nChoose an output to favour in a Quantum Force Transformer reaction. Focus plasma changes the odds. More speed uses magic.\n\n§eTry it§r\nUpgrade a Quantum Force Transformer in a UIV assembler. Project seven wide, ten high and seven deep. Fit a UV core. Hold G for five hardware barrels. Put one Platinum Group Catalyst in slot six of the second tray.\n\n§eCheck the result§r\nUse Matter, tier one pulses and shields. Add 32 PD Metallic Powder without plasma. Each of three dusts rolls separately and a batch can yield nothing. For the next single lane set circuit 2 and supply 40 mB Neptunium plasma in tank seven to favour platinum.\n\n§eIf it stalls§r\nCheck catalyst, barrel counts, plasma and room for every result. The cyan core shows work. Violet crowns show paid speed.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_8",
+        "damage": 0
+      },
+      "x": 2208,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_luv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_8",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_aurora_atelier",
+      "name": "§b§lAurora Atelier",
+      "desc": "§eWhy§r\nUse the Aurora Atelier to make solar components inside a workshop. It consumes EU even at noon. Higher marks add precision and production capacity.\n\n§eTry it§r\nUpgrade a Solar Factory at HV. Project nine wide, ten high and seven deep. Use Hold G to fit three Mark I barrels, an HV core and two HV energy hatches. Start in Pooled.\n\n§eCheck the result§r\nLoad a Reinforced Aluminium Iron Plate, one Vibrant Crystal, an Industrial Diamond, two Red Alloy Plates and four Red Alloy Screws. Supply 144 mB molten soldering alloy. Check for one Irradiant Reinforced Aluminium Plate.\n\n§eIf it stalls§r\nCheck the mark and barrel counts. Banks needs a whole recipe in one bank. The golden lens shows work and violet tips show paid speed.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_8",
+        "damage": 1
+      },
+      "x": 2256,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_hv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_8",
+              "damage": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_aether_wyrm_spire",
+      "name": "§b§lAether Wyrm Spire",
+      "desc": "§eWhy§r\nUse the Spire to make draconic components and Dragonblood after researching the Fusion Crafter. Keep a schematic for repeat jobs.\n\n§eTry it§r\nUpgrade a Draconic Evolution Fusion Crafter in a UEV assembler. Project five wide, ten high and five deep. At UV fit 32 DEFC Casings, 32 Fusion Casings and eight Fusion Coil blocks in the second tray.\n\n§eCheck the result§r\nAdd four Osmiridium Plates, one Ichorium Plate, one Quantum Eye and the Draconic schematic to the first tray. Supply 1,440 mB molten Sunnarium. Check for one Draconic Core and the retained schematic.\n\n§eIf it stalls§r\nCheck both casing grades. Above UV add a matching energy hatch. The orange egg shows work. Violet horns show paid speed. Hold G for the Dragonblood route.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_8",
+        "damage": 2
+      },
+      "x": 2304,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_luv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_8",
+              "damage": 2
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
     }
   ]
 }

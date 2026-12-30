@@ -353,7 +353,7 @@ public abstract class TileMachine extends TileMachineIO {
     }
 
     void eatMagicNow() {
-        int end = this instanceof TileGrandMachine && slots.length == ComponentSlots.SIZE ? TileSoloMachine.CORE : slots.length;
+        int end = this instanceof TileGrandMachine && (slots.length == ComponentSlots.SIZE || slots.length == ComponentSlots.FIRST + 1) ? TileSoloMachine.CORE : slots.length;
         for (int i = magicSlot(); i < end; i++) {
             MagicFuels.Fuel f = MagicFuels.of(slots[i]);
             while (f != null && slots[i] != null && wantsCharge(f.charge)) {

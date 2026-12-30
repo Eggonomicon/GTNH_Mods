@@ -810,6 +810,142 @@ final class GrandCrafting {
                     'M', VacuumWork.muffler(), 'K', core, 'B', brass);
                 continue;
             }
+            if (k == GrandKind.MASS_ARRAY) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!MatterArrayWork.available()) continue;
+                ValierRecipes.assembler(BlockGrandMachine.item(k,1),60,491520,
+                    MatterArrayWork.donor(), MatterArrayWork.energy(), MatterArrayWork.maintenance(), MatterArrayWork.muffler(),
+                    MatterArrayWork.input(), MatterArrayWork.output(), MatterArrayWork.inlet(), MatterArrayWork.outlet(), core.copy());
+                continue;
+            }
+            if (k == GrandKind.ORRERY) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!OrreryWork.available()) continue;
+                ValierRecipes.assembler(BlockGrandMachine.item(k,1),60,491520,
+                    OrreryWork.input(0), OrreryWork.input(1), OrreryWork.input(2), OrreryWork.input(3),
+                    OrreryWork.input(4), OrreryWork.input(5), OrreryWork.input(6), OrreryWork.input(7), core.copy());
+                continue;
+            }
+            if (k == GrandKind.NANO_FORGE) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!NanoWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "IXO", "MCF", "BKB",
+                    'I', NanoWork.inputBus(), 'X', NanoWork.donor(), 'O', NanoWork.outputBus(),
+                    'M', NanoWork.maintenance(), 'C', ValierRecipes.circuit(8), 'F', NanoWork.input(),
+                    'B', brass, 'K', core);
+                continue;
+            }
+            if (k == GrandKind.MEGA_CRACKER) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!MegaCrackerWork.available()) continue;
+                ItemStack power = MegaCrackerWork.energy().copy(), feed = MegaCrackerWork.inlet().copy();
+                if(power.getMaxStackSize()<3 || feed.getMaxStackSize()<2) continue;
+                power.stackSize=3;
+                feed.stackSize=2;
+                ValierRecipes.assembler(BlockGrandMachine.item(k,1),60,30720,
+                    MegaCrackerWork.donor(), power, MegaCrackerWork.maintenance(), MegaCrackerWork.bus(),
+                    feed, MegaCrackerWork.outlet(), core.copy());
+                continue;
+            }
+            if (k == GrandKind.MEGA_ALLOY) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!MegaAlloyWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "IXO", "LDR", "MKB",
+                    'I', MegaAlloyWork.inputBus(), 'X', MegaAlloyWork.donor(), 'O', MegaAlloyWork.outputBus(),
+                    'L', MegaAlloyWork.input(), 'D', MegaAlloyWork.maintenance(), 'R', MegaAlloyWork.output(),
+                    'M', MegaAlloyWork.muffler(), 'K', core, 'B', brass);
+                continue;
+            }
+            if (k == GrandKind.PROCESSION) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!ProcessionWork.available()) continue;
+                ItemStack[] packs = new ItemStack[9];
+                int[] sizes = { 16,16,32,30,34,16,4,1,1 };
+                boolean ok = true;
+                for (int i=0;i<sizes.length;i++) {
+                    packs[i]=ProcessionWork.stock(i).copy();
+                    if (packs[i].getMaxStackSize()<sizes[i]) ok=false;
+                    packs[i].stackSize=sizes[i];
+                }
+                if (!ok) continue;
+                ValierRecipes.assembler(ItemContainment.pack(11,1),30,30720,
+                    packs[0], packs[1], packs[2], packs[3], packs[4]);
+                ValierRecipes.assembler(BlockGrandMachine.item(k,1),60,30720,
+                    ProcessionWork.donor(), ItemContainment.pack(11,1), packs[5], packs[6], packs[7], packs[8], core.copy());
+                continue;
+            }
+            if (k == GrandKind.PRISM) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!PrismWork.available()) continue;
+                ValierRecipes.assembler(BlockGrandMachine.item(k,1),60,gregtech.api.enums.TierEU.RECIPE_UIV,
+                    PrismWork.donor(),PrismWork.housing(),PrismWork.energy(),PrismWork.inlet(),
+                    PrismWork.outlet(),PrismWork.input(),PrismWork.output(),PrismWork.maintenance(),core.copy());
+                continue;
+            }
+            if (k == GrandKind.SOLAR_FACTORY) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!SolarFactoryWork.available()) continue;
+                ItemStack[] stock106={ SolarFactoryWork.donor().copy(), SolarFactoryWork.stock(0).copy(), SolarFactoryWork.stock(1).copy(), SolarFactoryWork.stock(2).copy(), SolarFactoryWork.stock(3).copy(), SolarFactoryWork.stock(4).copy(), core.copy() };
+                int[] counts106={ 1,1,1,3,1,1,1 };
+                boolean valid106=true;
+                for(int i=0;i<stock106.length;i++){
+                    if(stock106[i].getMaxStackSize()<counts106[i])valid106=false;
+                    stock106[i].stackSize=counts106[i];
+                }
+                if (!valid106) continue;
+                ValierRecipes.assembler(BlockGrandMachine.item(k,1),60,gregtech.api.enums.TierEU.RECIPE_HV,(Object[])stock106);
+                continue;
+            }
+            if (k == GrandKind.WYRM) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!WyrmWork.available()) continue;
+                ItemStack[] stock107={ WyrmWork.donor().copy(), WyrmWork.housing().copy(), WyrmWork.energy().copy(), WyrmWork.input().copy(), WyrmWork.output().copy(), WyrmWork.inlet().copy(), WyrmWork.outlet().copy(), WyrmWork.maintenance().copy(), core.copy() };
+                int[] counts107={ 1,43,1,1,1,1,1,1,1 };
+                boolean valid107=true;
+                for(int i=0;i<stock107.length;i++){
+                    if(stock107[i].getMaxStackSize()<counts107[i])valid107=false;
+                    stock107[i].stackSize=counts107[i];
+                }
+                if (!valid107) continue;
+                ValierRecipes.assembler(BlockGrandMachine.item(k,1),60,gregtech.api.enums.TierEU.RECIPE_UEV,(Object[])stock107);
+                continue;
+            }
             Object[] o = of(k);
             int t = (Integer) o[0];
             SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THT", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'H', SoloCrafting.HULL[t], 'B',

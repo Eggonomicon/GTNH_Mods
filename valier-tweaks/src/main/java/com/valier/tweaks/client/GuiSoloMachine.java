@@ -95,15 +95,15 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         { "Fluid barrels, and Wireless fluid pipe", "faces on Push with this tag." }, { "Item barrels with ember, shards or wisp", "essence, or essentia barrels." } };
 
     public GuiSoloMachine(SoloMenu c) {
-        super(c, c.kind.title(), tags(c.kind), tips(c.kind), c.kind instanceof GrandKind ? ((GrandKind) c.kind).shape : LongShape.SHAPE, (c.kind == GrandKind.COMPONENT || c.kind == GrandKind.EXOTHERMIC_HEARTH || c.kind == GrandKind.HTGR || com.valier.tweaks.machine.PowerRules.xl(c.kind) > 0) ? TileGrandMachine.COMPONENT_SLOTS : TileSoloMachine.SLOTS,
+        super(c, c.kind.title(), tags(c.kind), tips(c.kind), c.kind instanceof GrandKind ? ((GrandKind) c.kind).shape : LongShape.SHAPE, SoloMenu.usesSecondTray(c.kind) ? TileGrandMachine.COMPONENT_SLOTS : c.kind == GrandKind.PROCESSION ? TileSoloMachine.SLOTS + 1 : TileSoloMachine.SLOTS,
             c.kind.modes(), c.kind.colour());
-        if (large()) tanks((c.kind == GrandKind.COMPONENT || c.kind == GrandKind.EXOTHERMIC_HEARTH || c.kind == GrandKind.HTGR || com.valier.tweaks.machine.PowerRules.xl(c.kind) > 0) ? TileGrandMachine.COMPONENT_TANKS : TileGrandMachine.TANKS_IN, TileGrandMachine.TANKS_OUT);
+        if (large()) tanks(SoloMenu.usesSecondTray(c.kind) ? TileGrandMachine.COMPONENT_TANKS : TileGrandMachine.TANKS_IN, TileGrandMachine.TANKS_OUT);
         if (routing() || targetAddress()) tanks(0, 0);
     }
 
     @Override
     boolean arrow() {
-        return ((SoloMenu) c).kind != GrandKind.ASSEMBLY;
+        return ((SoloMenu) c).kind != GrandKind.ASSEMBLY && ((SoloMenu) c).kind != GrandKind.PROCESSION;
     }
 
     private boolean rain() {

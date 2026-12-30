@@ -114,7 +114,16 @@ public enum GrandKind implements MachineKind {
     ZYNGEN("aether_alloy_spire", "Aether Alloy Spire", 0xF58C38, 2, false, 1, .5, .9),
     VOID_MINER("astral_vein_loom", "Astral Vein Loom", 0x8BEAFF, 0, true, 1, .4, .8, "Allow", "Block", "Batch allow", "Batch block"),
     DEEP_RIG("aether_eternal_well", "Aether Eternal Well", 0x3ADFE7, 0, false, 1, .5, .9, "8x8", "4x4", "2x2", "1x1"),
-    VACUUM("aether_retort", "Aether Retort", 0xFF8A39, 0, true, 1, .4, .45, "Vacuum furnace", "Dehydrate");
+    VACUUM("aether_retort", "Aether Retort", 0xFF8A39, 0, true, 1, .4, .45, "Vacuum furnace", "Dehydrate"),
+    MASS_ARRAY("aether_matter_array", "Aether Matter Array", 0xDF76DE, 0, true, 1, .5, .72, "Fabricate", "Recycle"),
+    ORRERY("aether_orrery", "Aether Orrery", 0x60EADB, 0, true, 8, .3, .85),
+    NANO_FORGE("astral_nanoforge", "Astral Nanoforge", 0x68BBFF, 0, true, 1, .4, .8),
+    MEGA_CRACKER("aether_cracking_cathedral", "Aether Cracking Cathedral", 0xFFB235, 0, true, 1, .5, .9),
+    MEGA_ALLOY("skyfire_foundry", "Skyfire Foundry", 0xFFB649, 0, true, 1, .4, .8, "Pooled", "Rows", "Batch", "Row batch"),
+    PROCESSION("astral_procession", "Astral Procession", 0x4CEDD6, 0, true, 16, .4, .8),
+    PRISM("astral_prism", "Astral Prism", 0xAA8DFF, 0, true, 1, .5, .9, "Matter", "Liquefy"),
+    SOLAR_FACTORY("aurora_atelier", "Aurora Atelier", 0xFFC971, 0, true, 1, .4, .8, "Pooled", "Banks", "Batch", "Bank batch"),
+    WYRM("aether_wyrm_spire", "Aether Wyrm Spire", 0xDA98FF, 0, true, 1, .5, .9);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -311,6 +320,24 @@ public enum GrandKind implements MachineKind {
                 return "Survey beneath the controller. Keep the drilling stock in slots 1 to 5.";
             case VACUUM:
                 return "Clear the flue. Fit ten Vacuum Casings, 24 coils and a matching energy hatch in tray 2.";
+            case MASS_ARRAY:
+                return "Fit 41 casings, 24 containment and nine generation coils in 7-9. Recycle consumes items.";
+            case ORRERY:
+                return "UV+. Circuit 1-8 left, 9-16 right. Keep 60 confinement shells in each last square.";
+            case NANO_FORGE:
+                return "UEV+. Keep seven shaft cells clear. Tray 2 takes two barrels, gearboxes, socket and two matched energy hatches.";
+            case MEGA_CRACKER:
+                return "LuV+. Keep the catalyst apart from the feed. Use matching glass and all 80 coils.";
+            case MEGA_ALLOY:
+                return "UV+. Two matched hatches, three packed barrels and 56 loose coils in tray 2. Clear vent.";
+            case PROCESSION:
+                return "LuV+. Load the research socket, eight matched hatches and sixteen ordered inputs.";
+            case PRISM:
+                return "UV+. Five hardware barrels, a retained catalyst and optional focus plasma. Allow room for every result.";
+            case SOLAR_FACTORY:
+                return "HV+. Match three stock barrels to the factory mark. Fit two energy hatches. No daylight required.";
+            case WYRM:
+                return "UV+. Retain the recipe schematic and the two tiers of fusion hardware. Keep liquids separate.";
             case OXIDE:
                 return "Fit an electrolyte and maintenance hatch. Feed oxygen and fuel gas for EU, then steam.";
             case THERMAL_WELL:

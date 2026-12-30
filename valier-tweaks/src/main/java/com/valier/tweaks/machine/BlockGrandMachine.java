@@ -46,7 +46,8 @@ public class BlockGrandMachine extends BlockArcaneBoiler {
     public TileEntity createNewTileEntity(World w, int meta) {
         if (GrandKind.at(page, meta) == GrandKind.MOLECULAR && MachineProfile.patterns()) return MolecularBridge.create();
         TileGrandMachine machine = new TileGrandMachine();
-        if (GrandKind.at(page, meta) == GrandKind.COMPONENT || GrandKind.at(page, meta) == GrandKind.EXOTHERMIC_HEARTH || GrandKind.at(page, meta) == GrandKind.VACUUM || GrandKind.at(page, meta) == GrandKind.HTGR || PowerRules.xl(GrandKind.at(page, meta)) > 0) ComponentSlots.prepare(machine);
+        if (GrandKind.at(page, meta) == GrandKind.ORRERY || GrandKind.at(page, meta) == GrandKind.COMPONENT || GrandKind.at(page, meta) == GrandKind.EXOTHERMIC_HEARTH || GrandKind.at(page, meta) == GrandKind.SOLAR_FACTORY || GrandKind.at(page, meta) == GrandKind.MEGA_ALLOY || GrandKind.at(page, meta) == GrandKind.NANO_FORGE || GrandKind.at(page, meta) == GrandKind.VACUUM || GrandKind.at(page, meta) == GrandKind.HTGR || PowerRules.xl(GrandKind.at(page, meta)) > 0) ComponentSlots.prepare(machine);
+        if (GrandKind.at(page, meta) == GrandKind.PROCESSION) ComponentSlots.procession(machine);
         return machine;
     }
 
@@ -128,6 +129,15 @@ public class BlockGrandMachine extends BlockArcaneBoiler {
             && (GrandKind.at(page, i) != GrandKind.VOID_MINER || !MachineProfile.loaded() || VoidWork.available())
             && (GrandKind.at(page, i) != GrandKind.DEEP_RIG || !MachineProfile.loaded() || DeepRigWork.available())
             && (GrandKind.at(page, i) != GrandKind.VACUUM || !MachineProfile.loaded() || VacuumWork.available())
+            && (GrandKind.at(page, i) != GrandKind.MASS_ARRAY || !MachineProfile.loaded() || MatterArrayWork.available())
+            && (GrandKind.at(page, i) != GrandKind.ORRERY || !MachineProfile.loaded() || OrreryWork.available())
+            && (GrandKind.at(page, i) != GrandKind.NANO_FORGE || !MachineProfile.loaded() || NanoWork.available())
+            && (GrandKind.at(page, i) != GrandKind.MEGA_CRACKER || !MachineProfile.loaded() || MegaCrackerWork.available())
+            && (GrandKind.at(page, i) != GrandKind.MEGA_ALLOY || !MachineProfile.loaded() || MegaAlloyWork.available())
+            && (GrandKind.at(page, i) != GrandKind.PROCESSION || !MachineProfile.loaded() || ProcessionWork.available())
+            && (GrandKind.at(page, i) != GrandKind.PRISM || !MachineProfile.loaded() || PrismWork.available())
+            && (GrandKind.at(page, i) != GrandKind.SOLAR_FACTORY || !MachineProfile.loaded() || SolarFactoryWork.available())
+            && (GrandKind.at(page, i) != GrandKind.WYRM || !MachineProfile.loaded() || WyrmWork.available())
             && (GrandKind.at(page, i) != GrandKind.MOLECULAR || MachineProfile.patterns())) list.add(new ItemStack(item, 1, i));
     }
 }
