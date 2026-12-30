@@ -50,6 +50,12 @@ final class SoloCrafting {
         Object motor = ItemList.Electric_Motor_LV, piston = ItemList.Electric_Piston_LV, pump = ItemList.Electric_Pump_LV, conveyor = ItemList.Conveyor_Module_LV,
             arm = ItemList.Robot_Arm_LV, emitter = ItemList.Emitter_LV, glass = "blockGlass", coil = "wireGt04Copper";
         switch (k) {
+            case SOLAR_BOILER:
+                return new Object[] { ItemList.Electric_Pump_LV, ItemList.Machine_Bronze_Boiler_Solar };
+            case SOLAR_ADVANCED:
+                return new Object[] { ItemList.Electric_Pump_LV, ItemList.Machine_HP_Solar };
+            case SOLAR_PANEL:
+                return new Object[] { ItemList.Electric_Motor_LV, ItemList.Machine_ULV_SolarPanel };
             case AMPLIFAB:
                 return new Object[] { ItemList.Electric_Pump_LV, ItemList.Machine_LV_Amplifab };
             case MASSFAB:

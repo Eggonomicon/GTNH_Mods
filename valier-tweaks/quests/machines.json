@@ -9043,7 +9043,7 @@
     {
       "key": "machines.grand_arcane_greenhouse",
       "name": "§b§lArcane Greenhouse",
-      "desc": "§eWhy§r\nIt grows the crops that ask for a special block, tier or climate, among them Emberina, which feeds your magical fuel.\n\n§eTry it§r\nForm the Greenhouse with an EV or better core. Use its 3 by 3 interior in Crop sticks mode. Place eligible sticks at controller height and supply water. The controller also advances hydrated plants.\n\n§eCheck the result§r\nFor a special crop, switch to Seed bed. Try an analyzed Emberina seed with an Ember Crystal block, a good enough bed and water. Parts of an item add up over several rounds.\n\n§eIf it stalls§r\nOn sticks, check soil, light and sky. A machine-only crop belongs in the bed. Match its tier and support count, then keep the outlets clear.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "desc": "§eWhy§r\nIt grows the crops that ask for a special block, tier or climate, among them Emberina, which feeds your magical fuel.\n\n§eTry it§r\nForm the Greenhouse with an EV or better core. Use its 3 by 3 interior in Crop sticks mode. Place eligible sticks at controller height and supply water. The controller also advances hydrated plants.\n\n§eCheck the result§r\nFor a special crop, switch to Seed bed. Try an analyzed Emberina seed with an Ember Crystal block, a good enough bed and water. Parts of an item add up over several rounds.\n\n§eIf it stalls§r\nOn sticks, check soil, light and sky. A machine-only crop belongs in the bed. Match its tier and support count, then keep the outlets clear.\n\n§eGarden trial§r\nSwitch the empty Greenhouse to Garden. Supply four plain wheat seeds and 4,000 mB of water. Collect the wheat: the planted seeds stay. Try pumpkin seeds for pumpkins, or a plain flower for more flowers. One kind at a time.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine_3",
         "damage": 6
@@ -9479,6 +9479,87 @@
             {
               "id": "valiertweaks:grand_machine_4",
               "damage": 3
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_sun_boiler",
+      "name": "§b§lArcane Sun Boiler",
+      "desc": "§eWhy§r\nSteam for nothing but water and daylight. It never needs fuel and pays for itself on the first sunny day.\n\n§eTry it§r\nUpgrade a bronze solar boiler. Place the Sun Boiler under open sky in daylight. Pipe water in from a side and connect an empty steam tank. Leave voltage cores out.\n\n§eCheck the result§r\nCollect 1,200 mB of steam every four seconds. Supply magic for a second trial. At 2x a pulse uses 40 charge and gives 2,400 mB.\n\n§eIf it stalls§r\nCheck the roof, weather and steam outlet. Ordinary water forms scale over time. Switch to distilled water to prevent more buildup.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_5",
+        "damage": 5
+      },
+      "x": 456,
+      "y": 576,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_5",
+              "damage": 5
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_high_sun_boiler",
+      "name": "§b§lArcane High Sun Boiler",
+      "desc": "§eWhy§r\nThree times the steam of the Sun Boiler on the same one block of roof. A row of them runs a workshop.\n\n§eTry it§r\nUpgrade a high-pressure solar boiler. Give it clear sky, a distilled water supply and a separate steam tank. Start with charge empty.\n\n§eCheck the result§r\nCollect 3,600 mB of steam every four seconds. Select 4x and supply 160 charge and room for 14,400 mB. Compare both readings.\n\n§eIf it stalls§r\nCheck daylight and leave room for a full pulse. The twin collars move during work. A violet crown marks a paid boost.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_5",
+        "damage": 6
+      },
+      "x": 496,
+      "y": 576,
+      "requires": [
+        "machines.solo_sun_boiler"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_5",
+              "damage": 6
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_dawn_panel",
+      "name": "§b§lArcane Dawn Panel",
+      "desc": "§eWhy§r\nA trickle of EU that never stops being free. Enough for a detector, a charger or the first LV buffer.\n\n§eTry it§r\nUpgrade a ULV solar panel. Face the outlet toward a compatible ULV battery. Keep the roof clear and wait in daytime with no charge.\n\n§eCheck the result§r\nCount 200 EU every four seconds, with what is still inside. Magic collects more. The front sends at most two 8 V packets a tick.\n\n§eIf it stalls§r\nCheck the receiving side and its store of 4,096 EU. A full buffer pauses collection. Stored EU can leave after sunset.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_5",
+        "damage": 7
+      },
+      "x": 536,
+      "y": 576,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_5",
+              "damage": 7
             }
           ],
           "consume": false

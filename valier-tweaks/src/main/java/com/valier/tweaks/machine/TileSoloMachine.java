@@ -181,7 +181,7 @@ public class TileSoloMachine extends TileRecipeMachine
     /** An infusion may have more parts than it has slots: it takes those straight from the barrels. */
     @Override
     boolean pulls() {
-        return kind() != SoloKind.INFUSER && kind() != GrandKind.CIRCUIT_LINE
+        return !PowerRules.solar(kind()) && kind() != SoloKind.INFUSER && kind() != GrandKind.CIRCUIT_LINE
             && kind() != GrandKind.RESEARCH && kind() != GrandKind.ASSEMBLY && kind() != GrandKind.MOLECULAR && kind() != GrandKind.ELEVATOR && kind() != GrandKind.FUSION && kind() != GrandKind.STAR_FORGE && kind() != GrandKind.HARMONY;
     }
 
@@ -199,6 +199,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     public long volts() {
+        if (kind() == SoloKind.SOLAR_PANEL) return 8;
         return ItemVoltageCore.volts(tier());
     }
 
@@ -208,6 +209,7 @@ public class TileSoloMachine extends TileRecipeMachine
     }
 
     double euCap() {
+        if (PowerRules.solar(kind())) return kind() == SoloKind.SOLAR_PANEL ? 4096 : 0;
         if (kind() == SoloKind.ACCUMULATOR) return volts() * 2048.0;
         if (kind() == SoloKind.TRANSFORMER) return volts() * 256.0;
         if (kind() == SoloKind.POLLUTION_DETECTOR) return 0;
@@ -506,6 +508,10 @@ public class TileSoloMachine extends TileRecipeMachine
         }
         ItemStack held = p.getHeldItem();
         if (ItemVoltageCore.is(held)) { // swaps it with the one in there
+            if (PowerRules.solar(kind())) {
+                p.addChatMessage(new ChatComponentText("Fixed solar rating. Supply magic to boost collection."));
+                return true;
+            }
             ItemStack old = slots[CORE], one = held.splitStack(1);
             if (held.stackSize <= 0) p.inventory.setInventorySlotContents(p.inventory.currentItem, null);
             put(CORE, one);

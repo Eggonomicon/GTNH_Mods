@@ -68,6 +68,7 @@ For EU and magic. [How they all work](grand.md).
 - [Components and patterns](components.md)
 - [Research and assembly](research.md)
 - [Boards and imprints](circuits.md)
+- [Harnessing daylight](solar.md)
 - [Power and clean air](power.md)
 - [Heat, coke and liquid alloys](high_heat.md)
 - [Fire and first steel](kilns.md)

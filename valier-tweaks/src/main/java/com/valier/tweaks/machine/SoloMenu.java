@@ -79,12 +79,12 @@ public class SoloMenu extends RecipeMenu {
     @Override
     boolean mayGo(int slot, ItemStack st) {
         if (kind == GrandKind.ASSEMBLY && slot < 18) return slot != 9 && takes(0, st);
-        return slot == TileSoloMachine.CORE ? ItemVoltageCore.is(st) : super.mayGo(slot, st);
+        return slot == TileSoloMachine.CORE ? !PowerRules.solar(kind) && ItemVoltageCore.is(st) : super.mayGo(slot, st);
     }
 
     @Override
     boolean fits(int slot, ItemStack st) {
-        return slot == TileSoloMachine.CORE ? ItemVoltageCore.is(st) : super.fits(slot, st);
+        return slot == TileSoloMachine.CORE ? !PowerRules.solar(kind) && ItemVoltageCore.is(st) : super.fits(slot, st);
     }
 
     public static Object server(EntityPlayer p, World w, int x, int y, int z) {

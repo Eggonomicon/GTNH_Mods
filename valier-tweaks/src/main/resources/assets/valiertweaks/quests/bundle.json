@@ -1665,6 +1665,30 @@
       "sizeY:3": 24,
       "x:3": 576,
       "y:3": 1200
+     },
+     "166:10": {
+      "questIDHigh:4": -2471295812218431892,
+      "questIDLow:4": -7896392429727449896,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 456,
+      "y:3": 576
+     },
+     "167:10": {
+      "questIDHigh:4": -1542906323497624280,
+      "questIDLow:4": -4981375751712681812,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 496,
+      "y:3": 576
+     },
+     "168:10": {
+      "questIDHigh:4": -8050679433329156183,
+      "questIDLow:4": -4705720119258663414,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 536,
+      "y:3": 576
      }
     }
    }
@@ -24625,7 +24649,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eWhy§r\nIt grows the crops that ask for a special block, tier or climate, among them Emberina, which feeds your magical fuel.\n\n§eTry it§r\nForm the Greenhouse with an EV or better core. Use its 3 by 3 interior in Crop sticks mode. Place eligible sticks at controller height and supply water. The controller also advances hydrated plants.\n\n§eCheck the result§r\nFor a special crop, switch to Seed bed. Try an analyzed Emberina seed with an Ember Crystal block, a good enough bed and water. Parts of an item add up over several rounds.\n\n§eIf it stalls§r\nOn sticks, check soil, light and sky. A machine-only crop belongs in the bed. Match its tier and support count, then keep the outlets clear.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "desc:8": "§eWhy§r\nIt grows the crops that ask for a special block, tier or climate, among them Emberina, which feeds your magical fuel.\n\n§eTry it§r\nForm the Greenhouse with an EV or better core. Use its 3 by 3 interior in Crop sticks mode. Place eligible sticks at controller height and supply water. The controller also advances hydrated plants.\n\n§eCheck the result§r\nFor a special crop, switch to Seed bed. Try an analyzed Emberina seed with an Ember Crystal block, a good enough bed and water. Parts of an item add up over several rounds.\n\n§eIf it stalls§r\nOn sticks, check soil, light and sky. A machine-only crop belongs in the bed. Match its tier and support count, then keep the outlets clear.\n\n§eGarden trial§r\nSwitch the empty Greenhouse to Garden. Supply four plain wheat seeds and 4,000 mB of water. Collect the wheat: the planted seeds stay. Try pumpkin seeds for pumpkins, or a plain flower for more flowers. One kind at a time.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -25969,7 +25993,253 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nSteam for nothing but water and daylight. It never needs fuel and pays for itself on the first sunny day.\n\n§eTry it§r\nUpgrade a bronze solar boiler. Place the Sun Boiler under open sky in daylight. Pipe water in from a side and connect an empty steam tank. Leave voltage cores out.\n\n§eCheck the result§r\nCollect 1,200 mB of steam every four seconds. Supply magic for a second trial. At 2x a pulse uses 40 charge and gives 2,400 mB.\n\n§eIf it stalls§r\nCheck the roof, weather and steam outlet. Ordinary water forms scale over time. Switch to distilled water to prevent more buildup.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 5,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_5"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lArcane Sun Boiler",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -2471295812218431892,
+   "questIDLow:4": -7896392429727449896,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 5,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_5"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2471295812218431892,
+     "questIDLow:4": -7896392429727449896
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nThree times the steam of the Sun Boiler on the same one block of roof. A row of them runs a workshop.\n\n§eTry it§r\nUpgrade a high-pressure solar boiler. Give it clear sky, a distilled water supply and a separate steam tank. Start with charge empty.\n\n§eCheck the result§r\nCollect 3,600 mB of steam every four seconds. Select 4x and supply 160 charge and room for 14,400 mB. Compare both readings.\n\n§eIf it stalls§r\nCheck daylight and leave room for a full pulse. The twin collars move during work. A violet crown marks a paid boost.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 6,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_5"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lArcane High Sun Boiler",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -1542906323497624280,
+   "questIDLow:4": -4981375751712681812,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_5"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nA trickle of EU that never stops being free. Enough for a detector, a charger or the first LV buffer.\n\n§eTry it§r\nUpgrade a ULV solar panel. Face the outlet toward a compatible ULV battery. Keep the roof clear and wait in daytime with no charge.\n\n§eCheck the result§r\nCount 200 EU every four seconds, with what is still inside. Magic collects more. The front sends at most two 8 V packets a tick.\n\n§eIf it stalls§r\nCheck the receiving side and its store of 4,096 EU. A full buffer pauses collection. Stored EU can leave after sunset.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 7,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_5"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lArcane Dawn Panel",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -8050679433329156183,
+   "questIDLow:4": -4705720119258663414,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 7,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_5"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
   }
  ],
- "version": "5b08756ea4ed9060"
+ "version": "f8b5daa4e2ebb985"
 }

@@ -77,7 +77,10 @@ public enum SoloKind implements MachineKind {
     PROSPECTOR("prospector", "Prospector", 0x79DDFF, 1, false),
     CROP_MANAGER("crop_manager", "Crop Manager", 0x7EEFA7, 1, true),
     AMPLIFAB("amplifabricator", "Amplifabricator", 0xFBA954, 0, true),
-    MASSFAB("mass_fabricator", "Mass Fabricator", 0xD58DFF, 0, true);
+    MASSFAB("mass_fabricator", "Mass Fabricator", 0xD58DFF, 0, true),
+    SOLAR_BOILER("sun_boiler", "Sun Boiler", 0xFFD56B, 0, true),
+    SOLAR_ADVANCED("high_sun_boiler", "High Sun Boiler", 0x8DE5F8, 0, true),
+    SOLAR_PANEL("dawn_panel", "Dawn Panel", 0xCEBCFF, 0, false);
 
     public static final SoloKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -166,6 +169,11 @@ public enum SoloKind implements MachineKind {
                 return "Copies the element on a data orb out of UU-Matter.";
             case CHARGER:
                 return "Charges batteries, tools and armour, and wands from magic.";
+            case SOLAR_BOILER:
+            case SOLAR_ADVANCED:
+                return "Steam from water and sunlight. Distilled water keeps it clean.";
+            case SOLAR_PANEL:
+                return "EU from sunlight, 8 V out of its front.";
             case AMPLIFAB:
                 return "Turns scrap into UU-Amplifier for the Mass Fabricator.";
             case MASSFAB:

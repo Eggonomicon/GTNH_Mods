@@ -4,12 +4,16 @@ package com.valier.tweaks.machine;
 public final class PowerRules {
     private PowerRules() {}
 
+    public static boolean solar(MachineKind k) {
+        return k == SoloKind.SOLAR_BOILER || k == SoloKind.SOLAR_ADVANCED || k == SoloKind.SOLAR_PANEL;
+    }
+
     public static boolean managed(MachineKind k) {
-        return source(k) || link(k) || k == SoloKind.POLLUTION_DETECTOR || k == SoloKind.SCRUBBER;
+        return solar(k) || source(k) || link(k) || k == SoloKind.POLLUTION_DETECTOR || k == SoloKind.SCRUBBER;
     }
 
     public static boolean source(MachineKind k) {
-        return k == SoloKind.STEAM_TURBINE || k == SoloKind.COMBUSTION || k == SoloKind.GAS_TURBINE
+        return k == SoloKind.SOLAR_PANEL || k == SoloKind.STEAM_TURBINE || k == SoloKind.COMBUSTION || k == SoloKind.GAS_TURBINE
             || k == SoloKind.SEMIFLUID || k == GrandKind.TEMPEST || k == GrandKind.STARFIRE;
     }
 
@@ -18,7 +22,7 @@ public final class PowerRules {
     }
 
     static boolean input(MachineKind k, int mode, int face, int side) {
-        if (side < 0 || side >= 6 || source(k) || k == SoloKind.POLLUTION_DETECTOR) return false;
+        if (side < 0 || side >= 6 || solar(k) || source(k) || k == SoloKind.POLLUTION_DETECTOR) return false;
         if (link(k) && side == face) return false;
         return k != SoloKind.ACCUMULATOR || mode != 2;
     }
@@ -29,11 +33,13 @@ public final class PowerRules {
 
     /** Amps a tick. GregTech's: 1 for a generator, 1 to 4 for a transformer, 1 a battery for a buffer. */
     static int packets(MachineKind k, int mode, boolean input) {
+        if (solar(k)) return !input && k == SoloKind.SOLAR_PANEL ? 2 : 0;
         if (k == SoloKind.TRANSFORMER) return (mode == 0) == input ? 4 : 16;
         return k == SoloKind.ACCUMULATOR || k instanceof GrandKind ? 16 : 4;
     }
 
     static long voltage(MachineKind k, int mode, long rated, boolean input) {
+        if (solar(k)) return !input && k == SoloKind.SOLAR_PANEL ? 8 : 0;
         return k == SoloKind.TRANSFORMER && (mode == 0) != input ? rated / 4 : rated;
     }
 

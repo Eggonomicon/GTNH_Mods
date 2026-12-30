@@ -60,7 +60,7 @@ final class FarmSelfTest {
     static void run(SoloWorkSelfTest t) {
         FarmSelfTest p = new FarmSelfTest(t);
         SelfTest.log("the plain crop: " + (Loader.isModLoaded("cropsnh") && plain() != null ? plain().getId() + ", tier " + plain().getTier() + ", needs " + plain().getGrowthRequirements() : "none of " + (Loader.isModLoaded("cropsnh") ? CropRegistry.instance.getAllInRegistrationOrder().size() : 0)));
-        for (Part q : new Part[] { p::trees, p::round, p::guarded, p::seasons, p::inside, p::beds, p::cards }) {
+        for (Part q : new Part[] { p::trees, p::round, p::guarded, p::seasons, p::inside, p::beds, p::cards, p::garden }) {
             if (!Loader.isModLoaded("cropsnh")) return;
             try {
                 q.go();
@@ -347,6 +347,29 @@ final class FarmSelfTest {
         b.eu = b.euCap();
         b.fluidIn[0] = new FluidStack(FluidRegistry.WATER, b.fluidCap());
         return b;
+    }
+
+    private void garden() {
+        TileGrandMachine b = large(GrandKind.GREENHOUSE, 2, 4);
+        b.mode = 2;
+        b.slots[0] = new ItemStack(Items.wheat_seeds, 4);
+        b.fluidIn[0] = new FluidStack(FluidRegistry.WATER, 4000);
+        b.changed = true;
+        step(b, 1);
+        check(b.job != null && b.slots[0] != null && b.slots[0].stackSize == 4, "garden has reserved four plants");
+        if (b.job == null) return;
+        double work = b.job.done;
+        b.slots[0] = null;
+        step(b, 4);
+        check(b.job != null && b.job.done == work, "missing stock pauses the garden");
+        b.slots[0] = new ItemStack(Items.wheat_seeds, 4);
+        step(b, 105);
+        int wheat = 0;
+        for (int i = 0; i < TileRecipeMachine.OUT; i++) {
+            ItemStack v = b.slots[TileRecipeMachine.IN + i];
+            if (v != null && v.getItem() == Items.wheat) wheat += v.stackSize;
+        }
+        check(wheat == 4 && b.slots[0] != null && b.slots[0].stackSize == 4 && b.fluidIn[0] == null, "one watered wheat round");
     }
 
     private void inside() {

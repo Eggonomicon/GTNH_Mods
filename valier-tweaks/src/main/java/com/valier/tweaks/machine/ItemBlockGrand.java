@@ -115,7 +115,10 @@ public class ItemBlockGrand extends ItemBlock {
             return;
         }
         if (k == GrandKind.FARM || k == GrandKind.GREENHOUSE || k == GrandKind.ARBOR) {
-            tip.add(g + (k == GrandKind.ARBOR ? "The sapling stays. It wears out no tools." : "Tends CropsNH sticks inside, or grows in a seed bed."));
+            if (k == GrandKind.GREENHOUSE) {
+                tip.add(g + "EV+. Sticks, Seed bed or Garden for plain crops.");
+                tip.add(l + "Garden keeps one seed type. Supply 1 bucket per plant.");
+            } else tip.add(g + (k == GrandKind.ARBOR ? "The sapling stays. It wears out no tools." : "Tends CropsNH sticks inside, or grows in a seed bed."));
             tip.add(l + "Magic makes it 2x, 3x or 4x as fast for no more EU.");
             return;
         }

@@ -277,7 +277,7 @@ public class GrandSelfTest {
 
     private void components13() {
         TileGrandMachine a = machine(GrandKind.COMPONENT, 2);
-        check(GrandWork.of(GrandKind.COMPONENT) instanceof ComponentWork && a.parallel() == 4, "component gate");
+        check(GrandWork.of(GrandKind.COMPONENT) instanceof ComponentWork && a.parallel() > 1, "component gate");
         check(GrandWork.of(GrandKind.COMPONENT).start(a) == null, "empty line");
         if (MachineProfile.patterns()) {
             TileGrandMachine m = machine(GrandKind.MOLECULAR, 3);

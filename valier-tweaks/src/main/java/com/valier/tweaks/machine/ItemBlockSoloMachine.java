@@ -41,6 +41,12 @@ public class ItemBlockSoloMachine extends ItemBlock {
         String g = EnumChatFormatting.GRAY.toString(), l = EnumChatFormatting.LIGHT_PURPLE.toString();
         SoloKind k = kind(s.getItemDamage());
         tip.add(EnumChatFormatting.WHITE + k.tip());
+        if (PowerRules.solar(k)) {
+            tip.add(g + (k == SoloKind.SOLAR_PANEL ? "Daylight to EU. Front emits at 8V."
+                : k == SoloKind.SOLAR_ADVANCED ? "Daylight + water. Clean rate 396 mB/s steam." : "Daylight + water. Clean rate 132 mB/s steam."));
+            tip.add(l + "Keep the sky clear. Fixed rating. Magic pays for 2x to 4x.");
+            return;
+        }
         if (PowerRules.managed(k)) {
             if (PowerRules.source(k)) tip.add(g + "EU leaves the front. Other sides accept fuel or equipment.");
             else if (PowerRules.link(k)) tip.add(g + "Front out. Other sides in. A core sets the rated voltage.");

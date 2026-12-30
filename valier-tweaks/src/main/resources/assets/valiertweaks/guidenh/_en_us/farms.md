@@ -29,6 +29,14 @@ Use the projector. Fit an MV or higher core to the **Arcane Farm** for a 5x5 int
 4. Leave seed, bed and supports installed. Clear all outputs. Partial yields add up across paid cycles. Rare crops may take many cycles to yield one item. The machine checks industrial growth conditions separately from the field. A sky requirement can differ between modes.
 5. No activity? Check seed analysis, support quantity, seed-bed tier, available water, fertilizer, voltage and output space. Unrecognized machine-specific requirements stop the job.
 
+## Garden mode in the Greenhouse
+
+Empty the EV Greenhouse and select Garden. Put four plain wheat seeds in the item inputs and add 4,000 mB ordinary water. Leave the outlets clear. Collect four wheat after one round. The original four seeds stay in place. Surplus seeds accumulate over repeated rounds.
+
+Try plain carrots, potatoes, nether wart, cactus, sugar cane or flowers in separate runs. For fruit load melon or pumpkin seeds. Keep one species per job. Named or modified items are refused. Missing stock pauses work. Restore the seed type and amount to resume. Use Seed bed for analyzed crops.
+
+Allow one bucket per plant per round. Higher tiers may group several rounds. Check water, room and power before enabling a magical boost.
+
 ## Trees
 
 Place the **Verdant Arboretum** with an EV core. Use one ordinary registered sapling type, one bone meal and 1,000 mB of water. The sapling remains. Look up the tree species in the simulator list. The Arboretum produces logs and, where available, leaves and fruit. Tagged genetic saplings require their own breeding machinery.

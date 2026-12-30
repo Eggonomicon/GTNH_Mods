@@ -73,6 +73,8 @@ See [Growing crops and trees](farms.md) for the LV Crop Manager.
 
 [Making your first copy](mass.md) starts with scrap, amplifier and power.
 
+[Harnessing daylight](solar.md) covers both solar boilers and the Dawn Panel.
+
 ## Overclocking with magic
 
 | Level | Without magic | With magical charge |

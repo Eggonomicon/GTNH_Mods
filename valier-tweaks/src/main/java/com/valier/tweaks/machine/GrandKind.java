@@ -47,7 +47,7 @@ public enum GrandKind implements MachineKind {
     MILL("moonfall_mill", "Moonfall Mill", 0xA28BFF, 0, false, 1, .4, .8),
     FROTH("foamglass_cell", "Foamglass Cell", 0x67EBCD, 0, true, 1, .4, .8),
     FARM("arcane_farm", "Arcane Farm", 0x80D773, 0, true, 1, .4, .8, "Crop sticks", "Seed bed"),
-    GREENHOUSE("arcane_greenhouse", "Arcane Greenhouse", 0x66FFDD, 0, true, 1, .3, .8, "Crop sticks", "Seed bed"),
+    GREENHOUSE("arcane_greenhouse", "Arcane Greenhouse", 0x66FFDD, 0, true, 1, .3, .8, "Crop sticks", "Seed bed", "Garden"),
     ARBOR("verdant_arboretum", "Verdant Arboretum", 0xF9C460, 0, true, 1, .4, .8, "Timber", "With saplings"),
     COPIER("arcane_copier", "Arcane Copier", 0x81F2EF, 0, true, 4, .4, .7, "Element replication", "Carving"),
     PCB("runic_pcb_factory", "Runic PCB Factory", 0x86DFBA, 0, true, 1, .4, .8, "Normal traces", "Fine traces"),
@@ -171,7 +171,7 @@ public enum GrandKind implements MachineKind {
             case FARM:
                 return "MV+. Plant the 5x5 court or select Seed bed with an analyzed CropsNH seed and its support.";
             case GREENHOUSE:
-                return "EV+. Tend a 3x3 court or choose Seed bed. Keep the bed, seed and matching catalyst installed.";
+                return "EV+. Use the court for sticks, Seed bed for analyzed crops or Garden for plain crops.";
             case ARBOR:
                 return "EV+. Keep one registered sapling. Supply bone meal and 1000 mB water per cycle.";
             case LAPIDARY:

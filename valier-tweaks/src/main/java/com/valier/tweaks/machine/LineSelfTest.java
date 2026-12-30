@@ -263,7 +263,7 @@ final class LineSelfTest {
                 if (m.fluidIn[at] == null) m.fluidIn[at] = r.mFluidInputs[i].copy();
                 else m.fluidIn[at].amount += r.mFluidInputs[i].amount;
             }
-            int got = run(r.mOutput, 200_000);
+            int got = run(r.mOutput, r.mDuration + 100);
             double each = (double) r.mEUt * r.mDuration;
             boolean empty = m.slots[8] != null;
             for (int i = 0; i < AssemblyWork.PARTS; i++) empty &= m.slots[AssemblyWork.slotOf(i)] == null;
@@ -276,7 +276,7 @@ final class LineSelfTest {
                     if (n != 1) m.slots[8] = stick(r);
                     for (int i = 0; i < r.mInputs.length; i++) m.slots[AssemblyWork.slotOf(i)] = r.mInputs[n == 0 && i < 2 ? 1 - i : i].copy();
                     for (int i = 0; i < r.mFluidInputs.length; i++) m.fluidIn[i] = r.mFluidInputs[i].copy();
-                    for (int i = 0; i < 25; i++) step();
+                    for (int i = 0; i < 25 && m.job == null; i++) step();
                     if (n < 2) {
                         if (m.job != null) odd += "started at " + n + "; ";
                         continue;

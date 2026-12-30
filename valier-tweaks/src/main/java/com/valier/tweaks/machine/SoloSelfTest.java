@@ -165,6 +165,14 @@ public class SoloSelfTest {
     void blocks() {
         String bad = "";
         for (SoloKind k : SoloKind.ALL) {
+            if (PowerRules.solar(k)) {
+                check(SoloWork.of(k) instanceof SolarWork && SoloWork.of(k).ticks(), k + " solar tick route");
+                for (int face=0; face<6; face++) {
+                    check(!PowerRules.input(k,0,2,face), "solar rejects EU");
+                    check(PowerRules.output(k,0,2,face) == (k == SoloKind.SOLAR_PANEL && face == 2), "panel front");
+                }
+                check(PowerRules.voltage(k,0,8192,false) == (k == SoloKind.SOLAR_PANEL ? 8 : 0), "fixed output");
+            }
             int n = k.ordinal();
             TileSoloMachine b = machine(k, bx + n % 8 * 2, bz + n / 8 * 2);
             ItemStack s = BlockSoloMachine.item(k, 1);

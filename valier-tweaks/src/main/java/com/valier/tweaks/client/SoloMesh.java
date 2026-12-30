@@ -1076,6 +1076,84 @@ final class SoloMesh {
                 ring("glow", Y, 8, 0, 7, 5.99, 6.32, 3.08, 3.19, 3.19, 3.33, 10);
                 break;
             }
+            case SOLAR_BOILER: {
+                powerFrame(0xFFC15C);
+                tube("copper", Y, 8,0,7, 5,5.71, 3.38,2.6,12);
+                tube("gold", Y, 8,0,7, 5.71,6.1, 2.73,2.73,12);
+                tube("lens", Y, 8,0,7, 6.1,10.13, 1.87,1.87,12);
+                tube("gold", Y, 8,0,7, 10.13,10.6, 2.7,2.7,12);
+                tube("copper", Y, 8,0,7, 10.6,12.6, 2.6,1.23,12);
+                in(MOVER);
+                for (int i=0; i<6; i++) {
+                    double a=i*Math.PI/3, x=8+3.19*Math.cos(a), z=7+3.19*Math.sin(a);
+                    tube("gold",Y,x,0,z,6.37,9.87,.22,.22,6);
+                    tube("copper",Y,x,0,z,7.4,8.85,.52,.52,8);
+                }
+                in(HOT);
+                lit(0xFFB333);
+                ring("glow", Y, 8,0,7, 6.23,6.56, 1.89,1.89,2.11,2.11,12);
+                ring("glow", Y, 8,0,7, 9.65,10, 1.89,1.89,2.11,2.11,12);
+                in(BOOST);
+                lit(0xD988FF);
+                ring("glow", Y, 8,0,7, 7.95,8.25, 2.14,2.14,2.47,2.47,12);
+                solid();
+                break;
+            }
+            case SOLAR_ADVANCED: {
+                powerFrame(0x76E6FF);
+                for(int i=0;i<2;i++) {
+                    double x=i==0?5.65:10.35;
+                    tube("steel",Y,x,0,7.35,5,6.4,2.15,1.45,10);
+                    tube("copper",Y,x,0,7.35,6.4,10.9,1.45,1.45,10);
+                    tube("gold",Y,x,0,7.35,10.9,11.33,1.74,1.74,10);
+                    tube("steel",Y,x,0,7.35,11.33,12.6,1.6,1.1,10);
+                    in(i==0?MOVER:MOVER2);
+                    ring("gold",Y,x,0,7.35,8.01,8.7,1.51,1.51,1.97,1.97,10);
+                    in(HOT);
+                    lit(0x69DEFF);
+                    for (int j=0;j<2;j++) {
+                        double y=6.65+j*3.61;
+                        ring("glow",Y,x,0,7.35,y,y+.31,1.48,1.48,1.73,1.73,10);
+                    }
+                    in(BOOST);
+                    lit(0xE288FF);
+                    crystal(x,7.76,10.04,3.52,.74);
+                    solid();
+                    in(BODY);
+                }
+                box("gold",3.45,11.61,3.38,12.55,12.13,4.06);
+                break;
+            }
+            case SOLAR_PANEL: {
+                powerFrame(0xCCAAFF);
+                for (int side=0; side<2; side++) {
+                    double x=side==0?1.9:11.42;
+                    box("gold",x,14.7,3.8,x+2.68,15.05,12.2);
+                    for (int c=0;c<4;c++) {
+                        double z=4.02+2*c;
+                        box("lens",x+.16,15.05,z,x+2.51,15.34,z+1.8);
+                    }
+                }
+                tube("gold", Z, 8,8.8,0, 8.45,11.8,1.1,2.84,10);
+                tube("copper", Z, 8,8.8,0, 6.96,8.45,1.57,1.1,10);
+                tube("lens", Z, 8,8.8,0, 4.12,6.96,.42,1.7,8);
+                ring("gold", Z, 8,8.8,0, 5.05,5.53,1.9,1.9,2.28,2.28,12);
+                in(MOVER);
+                for(int i=0;i<8;i++) {
+                    double a=i*Math.PI/4, x=8+2.92*Math.cos(a), y=8.8+2.92*Math.sin(a);
+                    tube("gold",Z,x,y,0,4.3,6.4,.65,.47,6);
+                    tube("lens",Z,x,y,0,3.98,4.3,.28,.5,6);
+                }
+                in(HOT);
+                lit(0xFFD573);
+                ring("glow",Z,8,8.8,0,4.11,4.54,1.11,1.11,1.51,1.51,12);
+                crystal(8,7.96,9.64,3.19,.54);
+                in(BOOST);
+                lit(0xDF96FF);
+                ring("glow",Z,8,8.8,0,3.41,3.82,2.91,2.91,3.17,3.17,16);
+                solid();
+                break;
+            }
             case AMPLIFAB: {
                 powerFrame(0xFFAA41);
                 tube("copper", Y, 8, 0, 7, 5, 6.6, 3.6, 3.83, 10);

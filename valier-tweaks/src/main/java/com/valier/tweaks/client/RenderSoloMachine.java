@@ -127,6 +127,15 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
             case CROP_MANAGER:
                 if (p == SoloMesh.MOVER) spin(8, 0, 7, t * 3.25, 0, 1, 0);
                 break;
+            case SOLAR_BOILER:
+                if (p == SoloMesh.MOVER) spin(8, 0, 7, t*3.25, 0,1,0);
+                break;
+            case SOLAR_ADVANCED:
+                if (p == SoloMesh.MOVER || p == SoloMesh.MOVER2) move(0, s*wave*1.01, 0);
+                break;
+            case SOLAR_PANEL:
+                if (p == SoloMesh.MOVER) spin(8,8.8,0,t*3.66,0,0,1);
+                break;
             case AMPLIFAB:
                 if (p == SoloMesh.MOVER) move(0, .55 * wave, 0);
                 break;

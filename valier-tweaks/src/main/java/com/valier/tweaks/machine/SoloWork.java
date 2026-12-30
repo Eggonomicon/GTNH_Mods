@@ -64,6 +64,10 @@ abstract class SoloWork {
                 return new SoloAid.Regulator();
             case CHARGER:
                 return new SoloAid.Charger();
+            case SOLAR_BOILER:
+            case SOLAR_ADVANCED:
+            case SOLAR_PANEL:
+                return new SolarWork(k);
             case AMPLIFAB:
             case MASSFAB:
                 return new MassWork(k);
