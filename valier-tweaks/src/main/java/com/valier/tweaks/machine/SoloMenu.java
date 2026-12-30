@@ -100,7 +100,7 @@ public class SoloMenu extends RecipeMenu {
         t.setLong("Volts", m.volts());
         t.setInteger("Amps", GridWork.managed(kind) ? GridWork.packets(m, false) : m.amps());
         t.setBoolean("ArcaneProcess", kind == GrandKind.RAIN || routing());
-        if (kind == GrandKind.RAIN || routing() || kind == GrandKind.COOLING || kind == GrandKind.EXTREME) t.setBoolean("PowerFlow", true);
+        if (kind == GrandKind.RAIN || routing() || kind == GrandKind.THERMAL_BOILER || kind == GrandKind.COOLING || kind == GrandKind.EXTREME) t.setBoolean("PowerFlow", true);
         if (PowerRules.managed(kind)) {
             t.setBoolean("PowerFlow", true);
             t.setLong("SentEU", m.ledger == null ? 0 : m.ledger.sent);

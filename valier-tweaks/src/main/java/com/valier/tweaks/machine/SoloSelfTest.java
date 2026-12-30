@@ -192,6 +192,10 @@ public class SoloSelfTest {
                 check(b.wants(new ItemStack(net.minecraft.init.Items.stick)) == 0, "unset ghost is closed");
                 check(RoutingWork.donor(k) != null, "real routing donor");
             }
+            if (k == SoloKind.GEOTHERMAL) {
+                check(SoloWork.of(k) instanceof PowerWork && b.pulls(), "caldera accepts hot dust");
+                check(PowerRules.source(k) && PowerRules.packets(k,0,false)==4, "caldera output");
+            }
             if (GridWork.managed(k)) {
                 check(SoloWork.of(k) instanceof GridWork && !b.pulls(), "grid dispatch");
                 if (k == SoloKind.DIODE) {

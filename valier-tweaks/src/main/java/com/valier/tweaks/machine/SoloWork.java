@@ -80,6 +80,11 @@ abstract class SoloWork {
             case ITEM_ROUTER:
             case RECIPE_FILTER:
                 return new RoutingWork(k);
+            case GEOTHERMAL:
+            case ACID_GENERATOR:
+            case ROCKET_ENGINE:
+            case PLASMA_GENERATOR:
+                return new PowerWork(k);
             case AMPLIFAB:
             case MASSFAB:
                 return new MassWork(k);

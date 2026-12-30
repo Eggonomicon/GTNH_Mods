@@ -73,6 +73,7 @@ public class GrandSelfTest {
             .unregister(this);
         step("crafting", this::crafting);
         step("expansion", this::expansion);
+        step("geothermal25", this::geothermal25);
         step("thermal24", this::thermal24);
         step("harmony18", this::harmony18);
         step("starforge17", this::starforge17);
@@ -233,6 +234,13 @@ public class GrandSelfTest {
             check(ok, k.title + " facing " + f + " keeps the old core and steps through both additions");
             clear();
         }
+    }
+
+    private void geothermal25() {
+        TileGrandMachine m = machine(GrandKind.THERMAL_BOILER,3);
+        SoloSelfTest.tier(m,4);
+        check(GrandWork.of(m.kind()) instanceof ThermalBoilerWork && m.parallel()==1, "brimstone worker");
+        check(m.pulls() && m.room()==0 && m.fluidCap()>=400000, "brimstone filter and fluid service");
     }
 
     private void thermal24() {
@@ -514,7 +522,7 @@ public class GrandSelfTest {
             b.each((x, yy, z) -> {
                 if (GrandShape.port(world.getBlockMetadata(x, yy, z) & 7)) at.add(new int[] { x, yy, z });
             });
-            if (at.size() != (k == GrandKind.FUSION ? 21 : 2)) bad += k + " has " + at.size() + " places for hatches; ";
+            if (at.size() != (k == GrandKind.FUSION ? 21 : k == GrandKind.EXTREME ? 5 : k == GrandKind.THERMAL_BOILER ? 7 : 2)) bad += k + " has " + at.size() + " places for hatches; ";
             for (int h = 0; h < BlockGrandPart.HATCHES.length; h++) for (int[] p : at) {
                 world.setBlock(p[0], p[1], p[2], ModBlocks.grandHatch, h, 3);
                 b.check();

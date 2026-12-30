@@ -60,6 +60,8 @@ For EU and magic. [How they all work](grand.md).
 - [Ore and byproducts](ore.md)
 - [Growing crops and trees](farms.md)
 - [Making your first copy](mass.md)
+- [Liquid generators](fuels.md)
+- [Geothermal power](geothermal.md)
 - [Cooling and heat recovery](thermal.md)
 - [Aether Harmony Feeder](harmony.md)
 - [Stellar Fuel Chalice](starforge.md)

@@ -47,7 +47,7 @@ final class PowerSelfTest {
 
     static void run(SoloWorkSelfTest t) {
         PowerSelfTest p = new PowerSelfTest(t);
-        for (Part q : new Part[] { p::generators, p::turbines, p::rotors, p::kept, p::water, p::cables, p::transformer, p::cells, p::air, p::cost }) {
+        for (Part q : new Part[] { p::generators, p::fuelled, p::turbines, p::rotors, p::kept, p::water, p::cables, p::transformer, p::cells, p::air, p::cost }) {
             try {
                 q.go();
             } catch (Throwable e) {
@@ -126,6 +126,51 @@ final class PowerSelfTest {
             if (!ok) s += kinds[k].title + " at " + ItemVoltageCore.NAME[tier] + "; ";
         }
         check(s.isEmpty(), "each generator makes at least 2.5 times what GregTech's makes and gets more from its fuel; x4 is four times the power from the same fuel (" + s + ")");
+    }
+
+    /** The four that begin at MV or EV, beside GregTech's of the same voltage. */
+    private void fuelled() {
+        gregtech.api.enums.MetaTileEntityIDs[][] theirs = { { gregtech.api.enums.MetaTileEntityIDs.AcidGeneratorMV, gregtech.api.enums.MetaTileEntityIDs.AcidGeneratorHV, gregtech.api.enums.MetaTileEntityIDs.AcidGeneratorEV },
+            { gregtech.api.enums.MetaTileEntityIDs.Rocket_Engine_EV, gregtech.api.enums.MetaTileEntityIDs.Rocket_Engine_IV, gregtech.api.enums.MetaTileEntityIDs.Rocket_Engine_LuV },
+            { gregtech.api.enums.MetaTileEntityIDs.PLASMA_GENERATOR_EV, gregtech.api.enums.MetaTileEntityIDs.PLASMA_GENERATOR_IV, gregtech.api.enums.MetaTileEntityIDs.PLASMA_GENERATOR_LuV },
+            { gregtech.api.enums.MetaTileEntityIDs.Geothermal_Engine_EV, gregtech.api.enums.MetaTileEntityIDs.Geothermal_Engine_IV, gregtech.api.enums.MetaTileEntityIDs.Geothermal_Engine_LuV } };
+        SoloKind[] kinds = { SoloKind.ACID_GENERATOR, SoloKind.ROCKET_ENGINE, SoloKind.PLASMA_GENERATOR, SoloKind.GEOTHERMAL };
+        String s = "";
+        for (int k = 0; k < kinds.length; k++) {
+            int floor = PowerRules.floor(kinds[k]);
+            PowerWork w = (PowerWork) SoloWork.of(kinds[k]);
+            Fluid f = w.sample();
+            TileSoloMachine low = solo(kinds[k], floor - 1);
+            double[] none = f == null ? null : run(low, f, 40, 0);
+            if (f == null || none[0] != 0 || low.status != TileSoloMachine.BETTER_CORE) s += kinds[k].title + " below its core: " + (none == null ? "no fuel" : none[0] + " EU") + "; ";
+            if (f == null) continue;
+            for (int tier = floor; tier < floor + 3; tier++) {
+                TileSoloMachine b = solo(kinds[k], tier);
+                double[] a = run(b, f, 1000, 0);
+                b.ledger = null;
+                double[] four = run(b, f, 1000, 3);
+                MTEBasicGenerator m = (MTEBasicGenerator) gregtech.api.GregTechAPI.METATILEENTITIES[theirs[k][tier - floor].ID];
+                double out = m.maxEUOutput() * (double) m.maxAmperesOut(), each = w.value(f) * m.getEfficiency() / 100.0;
+                boolean ok = a[0] >= out * 2.5 && a[0] >= b.volts() * 3.9 && a[1] >= each * .98 && Math.abs(four[0] / a[0] - 4) < .1 && four[1] >= a[1] * 3.7;
+                SelfTest.log(String.format("RIVAL %s at %s on %s (%d fuels): %.0f EU a tick at %.1f EU a mB, %.0f at %.1f at x4; GregTech's %.0f at %.1f: %.1f times the power, %.0f%% more of each mB", kinds[k].title, ItemVoltageCore.NAME[tier], f.getName(), w.fuelCount(), a[0], a[1], four[0], four[1], out, each, a[0] / out, 100 * (a[1] / each - 1)));
+                if (!ok) s += kinds[k].title + " at " + ItemVoltageCore.NAME[tier] + "; ";
+            }
+        }
+        check(s.isEmpty(), "acid, rocket fuel, plasma and lava: each at least 2.5 times GregTech's power and more from its fuel, four times both at x4, nothing below its core (" + s + ")");
+        PowerWork w = (PowerWork) SoloWork.of(SoloKind.GEOTHERMAL);
+        TileSoloMachine b = solo(SoloKind.GEOTHERMAL, 4);
+        ItemStack d = w.dustSample();
+        double eu = 0;
+        if (d != null) {
+            b.slots[0] = d.copy();
+            b.slots[0].stackSize = 2;
+            for (int i = 0; i < 4000; i++) {
+                b.eu = 0;
+                b.work();
+                eu += b.eu;
+            }
+        }
+        check(d != null && b.slots[0] == null && Math.abs(eu - 2 * w.dust(d)) < b.volts() * 4, "Caldera: two " + (d == null ? "?" : d.getDisplayName()) + " give all their EU and no more (" + eu + " of " + 2 * w.dust(d) + ")");
     }
 
     private void turbines() {
@@ -361,7 +406,7 @@ final class PowerSelfTest {
     }
 
     private void cost() {
-        MachineKind[] kinds = { SoloKind.STEAM_TURBINE, SoloKind.COMBUSTION, SoloKind.GAS_TURBINE, SoloKind.SEMIFLUID, SoloKind.TRANSFORMER, SoloKind.ACCUMULATOR, SoloKind.POLLUTION_DETECTOR, SoloKind.SCRUBBER, GrandKind.TEMPEST, GrandKind.STARFIRE };
+        MachineKind[] kinds = { SoloKind.STEAM_TURBINE, SoloKind.COMBUSTION, SoloKind.GAS_TURBINE, SoloKind.SEMIFLUID, SoloKind.PLASMA_GENERATOR, SoloKind.TRANSFORMER, SoloKind.ACCUMULATOR, SoloKind.POLLUTION_DETECTOR, SoloKind.SCRUBBER, GrandKind.TEMPEST, GrandKind.STARFIRE };
         for (MachineKind k : kinds) {
             boolean big = k instanceof GrandKind;
             TileSoloMachine b = big ? large((GrandKind) k, 3) : solo((SoloKind) k, 3);

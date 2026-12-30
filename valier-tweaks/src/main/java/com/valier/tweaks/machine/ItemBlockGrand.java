@@ -114,6 +114,11 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "Fixed 5 x 7 x 5. It needs no EU: only its magic overclock costs charge.");
             return;
         }
+        if (k == GrandKind.THERMAL_BOILER) {
+            tip.add(g + k.tip());
+            tip.add(l + "Four loads a second with an EV core, four more with each better one. It needs no EU.");
+            return;
+        }
         if (k == GrandKind.COPIER) {
             tip.add(g + "Needs an EV core. Copies the element on a data orb, or carves blocks.");
             tip.add(l + "The orb stays. To carve, set a target in the filter or a circuit number.");

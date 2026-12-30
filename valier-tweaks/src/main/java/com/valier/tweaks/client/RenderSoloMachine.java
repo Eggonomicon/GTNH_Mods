@@ -173,6 +173,19 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
                 if (p == SoloMesh.MOVER) move(.55*wave,0,0);
                 if (p == SoloMesh.MOVER2) spin(8,0,7,t*2.94,0,1,0);
                 break;
+            case GEOTHERMAL:
+                if (p == SoloMesh.MOVER) spin(8,0,7,t*4.15,0,1,0);
+                break;
+            case ACID_GENERATOR:
+                if (p == SoloMesh.MOVER) move(0,wave*.73,0);
+                break;
+            case ROCKET_ENGINE:
+                if (p == SoloMesh.MOVER) spin(8,0,7,t*5.13,0,1,0);
+                break;
+            case PLASMA_GENERATOR:
+                if (p == SoloMesh.MOVER) spin(8,0,7,t*2.68,0,1,0);
+                if (p == SoloMesh.MOVER2) spin(8,0,7,-t*3.71,0,1,0);
+                break;
             case AMPLIFAB:
                 if (p == SoloMesh.MOVER) move(0, .55 * wave, 0);
                 break;

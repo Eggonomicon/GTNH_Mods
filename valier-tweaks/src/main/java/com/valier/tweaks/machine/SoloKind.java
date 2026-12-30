@@ -91,7 +91,11 @@ public enum SoloKind implements MachineKind {
     DIODE("current_seal", "Current Seal", 0x78EADB, 0, false, "ULV","Core"),
     WET_TRANSFORMER("tide_transformer", "Tide Transformer", 0x65C8FF, 0, false, "Step down","Step up","Half down","Half up"),
     ITEM_ROUTER("stock_regulator", "Stock Regulator", 0x96EF9E, 0, false),
-    RECIPE_FILTER("recipe_sieve", "Recipe Sieve", 0xC490FA, 0, false, "Allow","Deny","Allow+ NBT","Deny+ NBT");
+    RECIPE_FILTER("recipe_sieve", "Recipe Sieve", 0xC490FA, 0, false, "Allow","Deny","Allow+ NBT","Deny+ NBT"),
+    GEOTHERMAL("caldera", "Caldera", 0xFF873C, 0, true),
+    ACID_GENERATOR("vitriol_cell", "Vitriol Cell", 0xB5D95F, 0, true),
+    ROCKET_ENGINE("comet_engine", "Comet Engine", 0xFF9356, 0, true),
+    PLASMA_GENERATOR("plasma_orb", "Plasma Orb", 0xBA99FF, 0, true);
 
     public static boolean genetics(MachineKind k) {
         return k == SEED_GENERATOR || k == CROP_BREEDER || k == GENE_EXTRACTOR || k == CROP_SYNTH;
@@ -195,6 +199,14 @@ public enum SoloKind implements MachineKind {
                 return "Lets power through one way, out of its front. The circuit sets the amps, 1 to 16.";
             case WET_TRANSFORMER:
                 return "The higher voltage is at its front, a quarter of it on the other sides: 16 amps to 64, or back.";
+            case GEOTHERMAL:
+                return "EU from lava and other hot fluids, and from pyrotheum or cryotheum dust. EV core or better.";
+            case ACID_GENERATOR:
+                return "EU from sulfuric and other acids. MV core or better.";
+            case ROCKET_ENGINE:
+                return "EU from liquid rocket fuels. EV core or better.";
+            case PLASMA_GENERATOR:
+                return "EU from plasmas, all of it. EV core or better.";
             case ITEM_ROUTER:
                 return "Keeps up to nine kinds of items in stock in the Valier machine right behind it.";
             case RECIPE_FILTER:

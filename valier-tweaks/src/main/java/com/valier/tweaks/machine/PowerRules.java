@@ -12,8 +12,18 @@ public final class PowerRules {
         return GridWork.managed(k) || solar(k) || source(k) || link(k) || k == SoloKind.POLLUTION_DETECTOR || k == SoloKind.SCRUBBER;
     }
 
+    /** 2.24.0: the four generators GregTech begins at MV or EV. */
+    public static boolean fuelled(MachineKind k) {
+        return k == SoloKind.GEOTHERMAL || k == SoloKind.ACID_GENERATOR || k == SoloKind.ROCKET_ENGINE || k == SoloKind.PLASMA_GENERATOR;
+    }
+
+    /** The lowest core a generator works with. */
+    static int floor(MachineKind k) {
+        return k == SoloKind.ACID_GENERATOR ? 2 : fuelled(k) ? 4 : k instanceof GrandKind ? 3 : 1;
+    }
+
     public static boolean source(MachineKind k) {
-        return k == SoloKind.SOLAR_PANEL || k == SoloKind.STEAM_TURBINE || k == SoloKind.COMBUSTION || k == SoloKind.GAS_TURBINE
+        return fuelled(k) || k == SoloKind.SOLAR_PANEL || k == SoloKind.STEAM_TURBINE || k == SoloKind.COMBUSTION || k == SoloKind.GAS_TURBINE
             || k == SoloKind.SEMIFLUID || k == GrandKind.TEMPEST || k == GrandKind.STARFIRE;
     }
 

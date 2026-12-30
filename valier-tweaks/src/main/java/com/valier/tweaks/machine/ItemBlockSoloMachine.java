@@ -60,6 +60,11 @@ public class ItemBlockSoloMachine extends ItemBlock {
             tip.add(l + "Drain before changing voltage. Paid magic fills a shortfall within capacity.");
             return;
         }
+        if (k == SoloKind.GEOTHERMAL) {
+            tip.add(g + k.tip());
+            tip.add(l + "Insert hot dust or pipe lava. Match the front load to the voltage core.");
+            return;
+        }
         if (PowerRules.solar(k)) {
             tip.add(g + (k == SoloKind.SOLAR_PANEL ? "Daylight to EU. Front emits at 8V."
                 : k == SoloKind.SOLAR_ADVANCED ? "Daylight + water. Clean rate 396 mB/s steam." : "Daylight + water. Clean rate 132 mB/s steam."));

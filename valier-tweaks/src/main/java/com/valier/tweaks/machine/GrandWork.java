@@ -52,6 +52,8 @@ abstract class GrandWork extends SoloWork {
                 return new CoolingWork();
             case EXTREME:
                 return new ExtremeWork();
+            case THERMAL_BOILER:
+                return new ThermalBoilerWork();
             case HARMONY:
                 return HarmonyWork.available() ? new HarmonyWork() : null;
             case STAR_FORGE:

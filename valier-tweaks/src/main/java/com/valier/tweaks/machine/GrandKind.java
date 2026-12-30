@@ -62,7 +62,8 @@ public enum GrandKind implements MachineKind {
     STAR_FORGE("stellar_fuel_chalice", "Stellar Fuel Chalice", 0xFF9642, 0, true, 1, 1, 1),
     HARMONY("aether_harmony_feeder", "Aether Harmony Feeder", 0x829FFF, 0, true, 1, 1, 1),
     COOLING("rime_condenser", "Rime Condenser", 0x86EDFF, 0, true, 1, 1, 1),
-    EXTREME("emberfall_exchanger", "Emberfall Exchanger", 0xFF8345, 0, true, 1, 1, 1);
+    EXTREME("emberfall_exchanger", "Emberfall Exchanger", 0xFF8345, 0, true, 1, 1, 1),
+    THERMAL_BOILER("brimstone_boiler", "Brimstone Boiler", 0xFFC156, 1, true, 1, 1, 1);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -150,6 +151,8 @@ public enum GrandKind implements MachineKind {
                 return "UV. Face a same-owner PCB controller eight blocks ahead. Cool with distilled water or Super Coolant.";
             case EXTREME:
                 return "UV. Pipe in a supported hot fluid and distilled water. Separate the products and leave steam space.";
+            case THERMAL_BOILER:
+                return "EV+. Hot fluid and water to steam. A lava filter can recover metals. Keep all products clear.";
             case HARMONY:
                 return "Face the idle Eye. Supply plain hydrogen and helium through separate tanks.";
             case STAR_FORGE:

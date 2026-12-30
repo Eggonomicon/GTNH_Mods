@@ -16,6 +16,7 @@ final class ArcaneDrive {
         if (k == GrandKind.STAR_FORGE) return 12;
         if (k == GrandKind.HARMONY) return 8;
         if (k == GrandKind.COOLING || k == GrandKind.EXTREME) return 8;
+        if (k == GrandKind.THERMAL_BOILER || k == SoloKind.GEOTHERMAL) return 4;
         if (k == GrandKind.COPIER) return 4;
         if (SoloKind.genetics(k)) return k == SoloKind.CROP_SYNTH || k == SoloKind.GENE_EXTRACTOR ? 4 : 1;
         if (k == SoloKind.ITEM_ROUTER || k == SoloKind.RECIPE_FILTER) return 1;

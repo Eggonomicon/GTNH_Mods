@@ -83,6 +83,10 @@ See [Growing crops and trees](farms.md) for the LV Crop Manager.
 
 [Item routing](routing.md) explains sample controls, target counts and recipes.
 
+[Caldera](geothermal.md) sends electricity through the front.
+
+[Liquid generators](fuels.md) burn acid, rocket fuel or plasma.
+
 ## Overclocking with magic
 
 | Level | Without magic | With magical charge |

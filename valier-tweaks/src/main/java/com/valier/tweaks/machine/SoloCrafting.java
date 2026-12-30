@@ -250,6 +250,15 @@ final class SoloCrafting {
                     'T', donor, 'C', ValierRecipes.circuit(v), 'H', HULL[v], 'B', "plateBrass", 'K', core);
                 continue;
             }
+            if (PowerRules.fuelled(k)) {
+                int v = PowerRules.floor(k);
+                Object donor = k == SoloKind.GEOTHERMAL ? gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Geothermal_Engine_EV.get(1L)
+                    : k == SoloKind.ROCKET_ENGINE ? gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Rocket_Engine_EV.get(1L)
+                    : k == SoloKind.PLASMA_GENERATOR ? ItemList.Generator_Plasma_EV : bartworks.common.loaders.ItemRegistry.acidGens[0];
+                craft(BlockSoloMachine.item(k, 1), "XTX", "CHC", "BKB", 'X', MOTOR[v],
+                    'T', donor, 'C', ValierRecipes.circuit(v), 'H', HULL[v], 'B', "plateBrass", 'K', core);
+                continue;
+            }
             if (k == SoloKind.BUCK) {
                 craft(BlockSoloMachine.item(k, 1), "XTX", "CHC", "BKB", 'X', MOTOR[5],
                     'T', tectech.thing.CustomItemList.Machine_BuckConverter_IV.get(1L),

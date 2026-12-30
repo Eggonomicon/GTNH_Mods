@@ -39,7 +39,7 @@ final class SliceSelfTest {
 
     static void run(SoloWorkSelfTest t) {
         SliceSelfTest p = new SliceSelfTest(t);
-        List<Part> all = new ArrayList<>(java.util.Arrays.asList(p::rays, p::parlour, p::buck, p::seal, p::tide, p::stock, p::sieve, p::rime, p::ember));
+        List<Part> all = new ArrayList<>(java.util.Arrays.asList(p::rays, p::parlour, p::buck, p::seal, p::tide, p::stock, p::sieve, p::rime, p::ember, p::brimstone));
         if (FarmWork.available()) all.addAll(java.util.Arrays.asList(p::press, p::basin, p::stylusAndLoom));
         for (Part q : all) {
             try {
@@ -423,7 +423,7 @@ final class SliceSelfTest {
 
     private void ember() {
         TileGrandMachine m = grand(GrandKind.EXTREME, t.bx + 16, t.bz + 16, 3, 8);
-        int ran = 0;
+        int ran = 0, left = 0;
         String s = "";
         net.minecraftforge.fluids.FluidStack water = gregtech.api.util.GTModHandler.getDistilledWater(1);
         long nanos = 0;
@@ -434,6 +434,10 @@ final class SliceSelfTest {
             m.own = new NBTTagCompound();
             SoloSelfTest.tier(m, 8);
             if (hot > m.fluidCap()) continue;
+            if (r.mFluidInputs[1].amount * 800L > Integer.MAX_VALUE) { // too much for GregTech's own numbers, and it stops there too
+                left++;
+                continue;
+            }
             m.fluidIn[0] = r.mFluidInputs[0].copy();
             m.fluidIn[0].amount = hot;
             m.fluidIn[1] = water.copy();
@@ -455,7 +459,7 @@ final class SliceSelfTest {
             ran++;
             if (ran <= 5) SelfTest.log("RIVAL Emberfall Exchanger, " + r.mFluidInputs[0].getLocalizedName() + ": " + fed + " mB and " + wet + " water give " + steam + " " + (m.fluidOut[1] == null ? "" : m.fluidOut[1].getLocalizedName()) + " every 10 ticks; GregTech's gives 10/11 of it in 20");
         }
-        check(ran > 2 && s.isEmpty(), "Emberfall Exchanger: all " + ran + " hot fluids give back as much cold and their steam in half GregTech's time (" + cut(s) + ")");
+        check(ran > 100 && left < 5 && s.isEmpty(), "Emberfall Exchanger: all " + ran + " hot fluids give back as much cold and their steam in half GregTech's time; " + left + " left out (" + cut(s) + ")");
         SelfTest.log(String.format("TPS Emberfall Exchanger: %.2f us a conversion", nanos / 1000.0 / Math.max(1, ran)));
         // hot coolant, the quest's own numbers; then x4, a full outlet, no water
         long[] made = new long[2];
@@ -497,6 +501,46 @@ final class SliceSelfTest {
         m.changed = true;
         GrandWork.of(m.kind()).tick(m);
         check(dry && m.fluidIn[0].amount == 128_000 && m.fluidIn[1].amount == 160_000 && m.status == TileRecipeMachine.FULL, "Emberfall Exchanger: without water or room it takes nothing (" + dry + ", status " + m.status + ")");
+    }
+
+    private void brimstone() {
+        TileGrandMachine m = grand(GrandKind.THERMAL_BOILER, t.bx + 16, t.bz + 16, 3, 4);
+        net.minecraftforge.fluids.FluidStack lava = new net.minecraftforge.fluids.FluidStack(net.minecraftforge.fluids.FluidRegistry.LAVA, 10_000), water = new net.minecraftforge.fluids.FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER, 100_000);
+        String s = "";
+        long nanos = 0;
+        int[] made = new int[4], fed = new int[4], wet = new int[4], metal = new int[4], worn = new int[4];
+        // plain; with a filter; at x4; full
+        for (int i = 0; i < 4; i++) {
+            SoloSelfTest.fresh(m);
+            m.own = new NBTTagCompound();
+            SoloSelfTest.tier(m, 4);
+            m.overclock = i == 2 ? 3 : 0;
+            m.charge = i == 2 ? 10_000 : 0;
+            if (i > 0) m.slots[0] = ItemList.Component_LavaFilter.get(1);
+            if (i == 3) for (int k = 0; k < m.fluidOut.length; k++) m.fluidOut[k] = new net.minecraftforge.fluids.FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER, m.fluidCap());
+            for (int n = 0; n < 200; n++) {
+                m.fluidIn[0] = lava.copy();
+                m.fluidIn[1] = water.copy();
+                if (i < 3) java.util.Arrays.fill(m.fluidOut, null);
+                m.own.removeTag("BoilerDue");
+                m.changed = true;
+                long from = System.nanoTime();
+                GrandWork.of(m.kind()).tick(m);
+                nanos += System.nanoTime() - from;
+                fed[i] += 10_000 - m.fluidIn[0].amount;
+                wet[i] += 100_000 - m.fluidIn[1].amount;
+                if (i < 3) for (net.minecraftforge.fluids.FluidStack f : m.fluidOut) if (f != null && "steam".equals(f.getFluid().getName())) made[i] += f.amount;
+                for (int k = TileRecipeMachine.IN; k < TileRecipeMachine.IN + TileRecipeMachine.OUT; k++) if (m.slots[k] != null) {
+                    if (m.slots[k].getItem() != net.minecraft.item.Item.getItemFromBlock(net.minecraft.init.Blocks.obsidian)) metal[i] += m.slots[k].stackSize;
+                    m.slots[k] = null;
+                }
+            }
+            worn[i] = i == 0 || m.slots[0] == null ? 0 : m.slots[0].getItemDamage();
+        }
+        String all = java.util.Arrays.toString(fed) + " lava, " + java.util.Arrays.toString(wet) + " water, " + java.util.Arrays.toString(made) + " steam, " + java.util.Arrays.toString(metal) + " metals, " + java.util.Arrays.toString(worn) + " worn";
+        SelfTest.log("Brimstone Boiler, 200 loads at EV: " + all + String.format("; %.2f us a load", nanos / 8e5));
+        check(fed[0] == 800_000 && made[0] == 14_080_000 && wet[0] == 80_000 && made[2] == 4 * made[0] && wet[2] == 4 * wet[0] && fed[2] == fed[0], "Brimstone Boiler: 4 loads a second at EV, 17,600 steam from each 1,000 lava, four times that at x4 from the same lava (" + all + ")");
+        check(metal[0] == 0 && metal[1] > 0 && worn[1] > 0 && worn[1] < 20 && fed[3] == 0, "Brimstone Boiler: metals only with a lava filter, which wears slowly; with full tanks it takes nothing");
     }
 
     // ---- seeds ---------------------------------------------------------------------------------------------------------------

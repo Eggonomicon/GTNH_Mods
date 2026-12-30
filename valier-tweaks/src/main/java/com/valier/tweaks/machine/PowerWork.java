@@ -35,6 +35,8 @@ final class PowerWork extends SoloWork {
     private final boolean steam, large;
     private final RecipeMap<?> map;
     private final Map<Fluid, Integer> fuels = new HashMap<>();
+    /** Hot dusts, and the EU in one. */
+    private final Map<ItemStack, Long> dusts = new java.util.LinkedHashMap<>();
     private boolean known;
 
     PowerWork(MachineKind k) {
@@ -42,7 +44,9 @@ final class PowerWork extends SoloWork {
         steam = k == SoloKind.STEAM_TURBINE || k == GrandKind.TEMPEST;
         large = k instanceof GrandKind;
         map = k == SoloKind.COMBUSTION ? RecipeMaps.dieselFuels : k == SoloKind.SEMIFLUID ? RecipeMaps.semiFluidFuels
-            : k == SoloKind.GAS_TURBINE || k == GrandKind.STARFIRE ? RecipeMaps.gasTurbineFuels : null;
+            : k == SoloKind.GAS_TURBINE || k == GrandKind.STARFIRE ? RecipeMaps.gasTurbineFuels
+            : k == SoloKind.GEOTHERMAL ? RecipeMaps.hotFuels : k == SoloKind.ACID_GENERATOR ? bartworks.API.recipe.BartWorksRecipeMaps.acidGenFuels
+            : k == SoloKind.ROCKET_ENGINE ? RecipeMaps.rocketFuels : k == SoloKind.PLASMA_GENERATOR ? RecipeMaps.plasmaFuels : null;
     }
 
     /** GregTech's list, read when it is first asked for with the game loaded: NEI asks for this machine long before the fuels are there. */
@@ -51,11 +55,13 @@ final class PowerWork extends SoloWork {
         known = Loader.instance()
             .hasReachedState(LoaderState.AVAILABLE);
         fuels.clear();
+        dusts.clear();
         for (GTRecipe r : map.getAllRecipes()) {
             if (!r.mEnabled || r.mFakeRecipe || r.mSpecialValue <= 0) continue;
             FluidStack f = LiquidFuels.FuelCell.fluid(r);
             if (f != null && f.getFluid() != null && f.getFluid() != net.minecraftforge.fluids.FluidRegistry.WATER
                 && f.getFluid() != TileArcaneBoiler.steam()) fuels.merge(f.getFluid(), r.mSpecialValue, Math::min);
+            else if (f == null && k == SoloKind.GEOTHERMAL && r.mInputs.length == 1 && r.mInputs[0] != null && r.mOutputs.length == 0 && r.mInputs[0].stackSize == 1) dusts.put(r.mInputs[0], r.mSpecialValue * 1000L);
         }
         return fuels;
     }
@@ -67,6 +73,18 @@ final class PowerWork extends SoloWork {
     /** EU in a mB by GregTech's list, 0: not a fuel here. */
     int value(Fluid f) {
         return fuels().getOrDefault(f, 0);
+    }
+
+    /** EU in one hot dust, 0: not a fuel here. */
+    long dust(ItemStack s) {
+        fuels();
+        for (Map.Entry<ItemStack, Long> e : dusts.entrySet()) if (s != null && s.stackSize > 0 && !s.hasTagCompound() && s.isItemEqual(e.getKey())) return e.getValue();
+        return 0;
+    }
+
+    ItemStack dustSample() {
+        fuels();
+        return dusts.isEmpty() ? null : dusts.keySet().iterator().next();
     }
 
     Fluid sample() {
@@ -104,6 +122,7 @@ final class PowerWork extends SoloWork {
     boolean takes(ItemStack[] make, int mode, ItemStack s) {
         if (large) return rotor(s);
         if (k == SoloKind.ACCUMULATOR) return cell(s);
+        if (k == SoloKind.GEOTHERMAL) return dust(s) > 0;
         return k == SoloKind.SCRUBBER && s != null && s.getItem() instanceof ItemAirFilter
             && ItemAirFilter.getFilterMaxDamage(s) > 0;
     }
@@ -116,7 +135,7 @@ final class PowerWork extends SoloWork {
         if (k == SoloKind.TRANSFORMER) return PowerRules.voltage(k, m.mode, m.volts(), true) + " V to "
             + PowerRules.voltage(k, m.mode, m.volts(), false) + " V";
         if (k == SoloKind.ACCUMULATOR) return "Cell bank / front EU output";
-        if (large && m.tier() < 3) return "HV core or higher";
+        if (m.tier() < PowerRules.floor(k)) return ItemVoltageCore.NAME[PowerRules.floor(k)] + " core or higher";
         if (large && rotorSlot(m) < 0) return "Needs a GT turbine rotor";
         return steam ? "Steam in, distilled water out" : "Fuel in, EU out the front";
     }
@@ -165,7 +184,7 @@ final class PowerWork extends SoloWork {
     }
 
     private void generate(TileSoloMachine m, PowerLedger l, int level) {
-        if (large && m.tier() < 3) {
+        if (m.tier() < PowerRules.floor(k)) {
             m.status = TileSoloMachine.BETTER_CORE;
             return;
         }
@@ -182,6 +201,14 @@ final class PowerWork extends SoloWork {
                     tank = i;
                     break;
                 }
+            }
+            if (tank < 0 && k == SoloKind.GEOTHERMAL && l.milli < base * 1000) for (int i = 0; i < TileRecipeMachine.IN; i++) {
+                long in = dust(m.slots[i]);
+                if (in <= 0) continue;
+                if (--m.slots[i].stackSize <= 0) m.slots[i] = null;
+                l.milli += in * 1000;
+                m.saveSoon();
+                break;
             }
             if (tank >= 0 || l.milli >= 1000) {
                 int slot = large ? rotorSlot(m) : -1;
@@ -216,7 +243,6 @@ final class PowerWork extends SoloWork {
             goal = Math.min(goal, l.rotorLimit * (1L + level));
             yieldMilli = (long) ((steam ? 500L : raw * 1000L) * eff * GAIN);
         }
-        yieldMilli *= 1 + level; // the magic pays for the rest: no more fuel
         FluidStack water = steam ? GTModHandler.getDistilledWater(1) : null;
         int room = 0;
         if (steam) {
@@ -224,7 +250,8 @@ final class PowerWork extends SoloWork {
             room = m.add(m.fluidOut, water, m.fluidCap(), false);
             if (room == 0 && l.milli < 1000) return -TileRecipeMachine.FULL;
         }
-        long made = l.reserve(goal, f == null || steam && room == 0 ? 0 : f.amount, yieldMilli, steam, room);
+        // the fuel gives what it gives and the magic pays for the rest, so no boosted EU is ever stored
+        long made = (1 + level) * l.reserve(goal / (1 + level), f == null || steam && room == 0 ? 0 : f.amount, yieldMilli, steam, room);
         if (l.take > 0) {
             if (large && l.wear + 1 >= 20) {
                 // Wear a copy first. A rejected damage operation cannot spend fuel or alter the installed rotor.
@@ -236,7 +263,7 @@ final class PowerWork extends SoloWork {
             f.amount -= l.take;
             if (f.amount == 0) m.fluidIn[tank] = null;
             if (l.water > 0) m.add(m.fluidOut, water, l.water, true);
-            if (!steam && GTMod.proxy.mPollution) {
+            if (!steam && k != SoloKind.PLASMA_GENERATOR && k != SoloKind.ACID_GENERATOR && GTMod.proxy.mPollution) {
                 l.exhaust += large ? 4 : 1;
                 if (l.exhaust >= 20) {
                     Pollution.addPollution(m.getWorldObj(), m.xCoord >> 4, m.zCoord >> 4, l.exhaust / 20 * 10);
