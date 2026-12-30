@@ -98,6 +98,11 @@ abstract class GrandWork extends SoloWork {
                 return MachineProfile.gregTech() && LFTRWork.available() ? new LFTRWork() : null;
             case SPARGE:
                 return MachineProfile.gregTech() && SpargeWork.available() ? new SpargeWork() : null;
+            case ROCKETDYNE:
+                return MachineProfile.gregTech() && RocketWork.available() ? new RocketWork() : null;
+            case UNIVERSAL_ENGINE:
+                return MachineProfile.gregTech() && UniversalWork.available() ? new UniversalWork() : null;
+            case XL_PLASMA:
             case XL_GAS:
             case XL_SC:
             case XL_HP:
@@ -111,6 +116,12 @@ abstract class GrandWork extends SoloWork {
                 return MachineProfile.gregTech() && FuelProcessingWork.available() ? new FuelProcessingWork() : null;
             case XL_EXCHANGER:
                 return MachineProfile.gregTech() && CascadeWork.available() ? new CascadeWork() : null;
+            case LAPOTRONIC:
+                return MachineProfile.gregTech() && LapotronicWork.available() ? new LapotronicWork() : null;
+            case ACTIVE_TRANSFORMER:
+                return MachineProfile.gregTech() && ActiveWork.available() ? new ActiveWork() : null;
+            case NEUTRAL_ENGINE:
+                return MachineProfile.gregTech() && NeutralWork.available() ? new NeutralWork() : null;
             case OXIDE:
                 return MachineProfile.gregTech() && MachineProfile.loaded() && OxideWork.available() ? new OxideWork() : null;
             case THERMAL_WELL:

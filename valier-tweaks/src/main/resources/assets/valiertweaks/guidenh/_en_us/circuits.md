@@ -48,7 +48,7 @@ Its nanites are never used up, and they add to what the factory does at once: 1 
 
 Use circuit 2 with a Silver Nanite in II or III. In normal mode at x1, use an MV core and supply one polyethylene plate, 16 annealed copper foils, 16 copper foils, 500 mB sulfuric acid and 250 mB iron III chloride. Expect ten advanced plastic boards. Try circuit 3 in III with one Gold Nanite and a fresh batch for twelve. The nanite stays in its bus. Compare the recipe in NEI before trying other materials.
 
-Keep the entire footprint loaded and accessible to the same owner. If a job pauses, restore the original selector, mode, nanites and power. Do not feed it a second set of parts. BIO boards also need the [Bloom Chamber](bio.md). Standing outside and looking into the front, place that chamber eight blocks to your left at the same height, facing the same way.
+Keep the entire footprint loaded and accessible to the same owner. If a job pauses, give it back its nanites and power. What it holds is finished whatever you select next, so do not feed it a second set of parts. BIO boards also need the [Bloom Chamber](bio.md). Standing outside and looking into the front, place that chamber eight blocks to your left at the same height, facing the same way.
 
 Magic makes it 2x, 3x or 4x as fast for no more EU. It needs no cooling tower. **Fine traces** makes twice as many boards from the same parts, in four times the time.
 

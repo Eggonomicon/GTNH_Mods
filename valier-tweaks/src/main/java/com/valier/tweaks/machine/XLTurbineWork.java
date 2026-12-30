@@ -23,6 +23,7 @@ import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.util.GTRecipe;
 import gregtech.common.pollution.Pollution;
 import gregtech.common.tileentities.machines.multi.xlturbines.MTEXLTurbineGas;
+import gregtech.common.tileentities.machines.multi.xlturbines.MTEXLTurbinePlasma;
 import gregtech.api.casing.Casings;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
@@ -46,14 +47,18 @@ final class XLTurbineWork extends GrandWork {
     private static final int ROTORS=12, WEAR=8*1002;
     private static final int[] COUNT={440,100,36,34,20,16};
     private static final int[] GAS={346,76,104,80,20,16};
-    private static int[] counts(GrandKind k) { return k==GrandKind.XL_GAS ? GAS:COUNT; }
+    private static final int[] PLASMA={352,72,100,36,32,16};
+    private static final long MAX_PLASMA=10000000000000000L;
+    private static int[] counts(GrandKind k) {
+        return k==GrandKind.XL_PLASMA ? PLASMA:k==GrandKind.XL_GAS ? GAS:COUNT;
+    }
     private static final String KEY="XL76";
     // Ordinary returns 1/160, dense returns 10000/1601 per real mB.
     private static final int UNIT=160*1601;
     private static final int MAX_YIELD=100000000;
     private final GrandKind kind;
     private final ItemStack[] parts=new ItemStack[COUNT.length];
-    /** How many of its parts come in barrels. Their tags are written when compared: item numbers change with the world. */
+    // Numeric item IDs can change between worlds. Compare the barrel to the active registry.
     private final int packed;
     private final int[] amounts;
     private final MTEHatchMuffler filter;
@@ -79,18 +84,18 @@ final class XLTurbineWork extends GrandWork {
     static ItemStack dynamo() { return dynamo(GrandKind.XL_STEAM); }
     static ItemStack input(GrandKind k) {
         if (k==GrandKind.XL_GAS) return pick(ItemList.Hatch_Input_LuV);
-        if (k==GrandKind.XL_SC) return pick(ItemList.Hatch_Input_ZPM);
+        if (k==GrandKind.XL_PLASMA || k==GrandKind.XL_SC) return pick(ItemList.Hatch_Input_ZPM);
         if (k==GrandKind.XL_HP) return pick(ItemList.Hatch_Input_IV);
         return k==GrandKind.XL_STEAM?pick(ItemList.Hatch_Input_EV):null;
     }
     static ItemStack output(GrandKind k) {
-        if (k==GrandKind.XL_SC) return pick(ItemList.Hatch_Output_ZPM);
+        if (k==GrandKind.XL_PLASMA || k==GrandKind.XL_SC) return pick(ItemList.Hatch_Output_ZPM);
         if (k==GrandKind.XL_HP) return pick(ItemList.Hatch_Output_IV);
         return k==GrandKind.XL_STEAM?pick(ItemList.Hatch_Output_EV):null;
     }
     static ItemStack dynamo(GrandKind k) {
         if (k==GrandKind.XL_GAS) return pick(ItemList.Hatch_Dynamo_LuV);
-        if (k==GrandKind.XL_SC) return pick(ItemList.Hatch_Dynamo_ZPM);
+        if (k==GrandKind.XL_PLASMA || k==GrandKind.XL_SC) return pick(ItemList.Hatch_Dynamo_ZPM);
         if (k==GrandKind.XL_HP) return pick(ItemList.Hatch_Dynamo_IV);
         return k==GrandKind.XL_STEAM?pick(ItemList.Hatch_Dynamo_EV):null;
     }
@@ -107,7 +112,12 @@ final class XLTurbineWork extends GrandWork {
             ItemStack s;
             Class<?> expected;
             int id;
-            if (k==GrandKind.XL_GAS) {
+            if (k==GrandKind.XL_PLASMA) {
+                s=pick(ItemList.PlasmaTurbineXL);
+                expected=MTEXLTurbinePlasma.class;
+                id=MetaTileEntityIDs.PlasmaTurbineXL.ID;
+                if (id!=15523) return null;
+            } else if (k==GrandKind.XL_GAS) {
                 s=pick(ItemList.GasTurbineXL);
                 expected=MTEXLTurbineGas.class;
                 id=MetaTileEntityIDs.GasTurbineXL.ID;
@@ -133,7 +143,7 @@ final class XLTurbineWork extends GrandWork {
             if (a==null || a.getClass()!=expected) return null;
             MTEXLTurbineBase g=(MTEXLTurbineBase)a;
             return g.getSpeedMultiplier()==16 && g.getTurbineDamageMultiplier()==1
-                && g.maxAmperesOut()==16 && g.minCasingAmount()==(k==GrandKind.XL_GAS?340:372) ? s:null;
+                && g.maxAmperesOut()==16 && g.minCasingAmount()==(k==GrandKind.XL_PLASMA?330:k==GrandKind.XL_GAS?340:372) ? s:null;
         } catch (RuntimeException | LinkageError missing) { return null; }
     }
 
@@ -144,6 +154,13 @@ final class XLTurbineWork extends GrandWork {
     static ItemStack stock(int i) {return stock(GrandKind.XL_STEAM,i);}
     static ItemStack stock(GrandKind k,int i) {
         if (!MachineProfile.gregTech() || tier(k)==0) return null;
+        if (k==GrandKind.XL_PLASMA) {
+            if (i==0) return casing(Casings.ReinforcedPlasmaTurbineCasing);
+            if (i==1) return casing(Casings.TungstensteelPipeCasing);
+            if (i==2) return casing(Casings.NaquadahCoilBlock);
+            if (i==3) return new ItemStack(GregTechAPI.sBlockGlass1,1,0);
+            if (i==4) return new ItemStack(GregTechAPI.sBlockFrames,1,Materials.TungstenSteel.mMetaItemSubID);
+        }
         if (k==GrandKind.XL_GAS) {
             if (i==0) return casing(Casings.ReinforcedGasTurbineCasing);
             if (i==3) return new ItemStack(GregTechAPI.sBlockFrames,1,Materials.StainlessSteel.mMetaItemSubID);
@@ -176,6 +193,7 @@ final class XLTurbineWork extends GrandWork {
             if (donor(k)==null || input(k)==null || k!=GrandKind.XL_GAS && output(k)==null || maintenance()==null || dynamo(k)==null
                 || ModBlocks.barrel==null || Item.getItemFromBlock(ModBlocks.barrel)==null) return false;
             for (int i=0;i<COUNT.length;i++) if (!plain(stock(k,i))) return false;
+            if (k==GrandKind.XL_PLASMA && (!plain(gearbox()) || RecipeMaps.plasmaFuels==null)) return false;
             if (k==GrandKind.XL_GAS && (muffler()==null || !plain(gearbox()) || RecipeMaps.gasTurbineFuels==null)) return false;
             if (k==GrandKind.XL_SC && FluidRegistry.getFluid("supercriticalsteam")==null) return false;
             if ((k==GrandKind.XL_HP || k==GrandKind.XL_SC) && FluidRegistry.getFluid("ic2superheatedsteam")==null) return false;
@@ -188,7 +206,7 @@ final class XLTurbineWork extends GrandWork {
     XLTurbineWork(GrandKind k) {
         kind=k;
         amounts=counts(k);
-        packed=k==GrandKind.XL_GAS?4:2;
+        packed=k==GrandKind.XL_PLASMA?3:k==GrandKind.XL_GAS?4:2;
         filter=k==GrandKind.XL_GAS?(MTEHatchMuffler)ItemMachines.getMetaTileEntity(muffler()):null;
         model=(MTEXLTurbineBase)ItemMachines.getMetaTileEntity(donor(k));
         water=GTModHandler.getDistilledWater(1);
@@ -242,7 +260,7 @@ final class XLTurbineWork extends GrandWork {
                 return size(s)>0;
             if (!ComponentSlots.extra(id)) return false;
             int i=id-ComponentSlots.FIRST-3;
-            if (i==2) return which==GrandKind.XL_GAS ? packedGlass(s,GAS[i]):glass(s);
+            if (i==(which==GrandKind.XL_PLASMA?3:2)) return which==GrandKind.XL_GAS ? packedGlass(s,GAS[i]):glass(s);
             ItemStack a=stock((GrandKind)which,i);
             int n=counts((GrandKind)which)[i];
             return plain(a) && (n>64 ? barrel(s,n,a.getMaxStackSize(),a.writeToNBT(new NBTTagCompound()))
@@ -257,7 +275,7 @@ final class XLTurbineWork extends GrandWork {
                 if (!packedGlass(s,amounts[i])) return false;
             } else if (i<packed) {
                 if (!barrel(s,amounts[i],parts[i].getMaxStackSize(),parts[i].writeToNBT(new NBTTagCompound()))) return false;
-            } else if (s==null || s.stackSize!=amounts[i] || !(i==2?glass(s):plain(s) && s.isItemEqual(parts[i]))) return false;
+            } else if (s==null || s.stackSize!=amounts[i] || !(i==(kind==GrandKind.XL_PLASMA?3:2)?glass(s):plain(s) && s.isItemEqual(parts[i]))) return false;
         }
         return true;
     }
@@ -305,12 +323,37 @@ final class XLTurbineWork extends GrandWork {
         if (kind==GrandKind.XL_HP) return (factor==1000?Materials.DenseSteam:Materials.Steam).getGas(1);
         return water;
     }
+    // Native plasma names use the suffix after "plasma.". Refuse unknown or
+    // non-cooled outputs rather than burning a fluid and voiding its return.
+    private static Fluid cooled(Fluid f) {
+        if (f==null) return null;
+        String name=f.getName();
+        if (!name.startsWith("plasma.") || name.length()<=7) return null;
+        String base=name.substring(7);
+        Fluid result=FluidRegistry.getFluid(base);
+        if (result==null) result=FluidRegistry.getFluid("molten."+base);
+        return result==null || result==f || result.getName().startsWith("plasma.") ? null:result;
+    }
+
     // Consult the registered backend on each quote. Do not execute a fuel display recipe.
     private int value(Fluid f) {
-        if (kind!=GrandKind.XL_GAS) return steam(f);
-        if (f==null || f==FluidRegistry.WATER || FluidRegistry.getFluid(f.getName())!=f
-            || f==Materials.Benzene.getFluid(1).getFluid() || steam(f)>0) return 0;
-        GTRecipe row=RecipeMaps.gasTurbineFuels.getBackend().findFuel(new FluidStack(f,1));
+        if (f==null) return 0;
+        Integer known=values.get(f);
+        if (known!=null) return known;
+        int v=look(f);
+        if (v>0) values.put(f,v);
+        return v;
+    }
+    /** What a unit of each fuel is worth, once found: asked every tick. */
+    private final java.util.Map<Fluid,Integer> values=new java.util.concurrent.ConcurrentHashMap<>();
+    private int look(Fluid f) {
+        boolean plasma=kind==GrandKind.XL_PLASMA;
+        if (!plasma && kind!=GrandKind.XL_GAS) return steam(f);
+        if (f==null || f==FluidRegistry.WATER || FluidRegistry.getFluid(f.getName())!=f) return 0;
+        if (plasma ? cooled(f)==null : f==Materials.Benzene.getFluid(1).getFluid() || steam(f)>0) return 0;
+        FluidStack query=new FluidStack(f,1);
+        GTRecipe row=plasma?RecipeMaps.plasmaFuels.getBackend().findFuel(query)
+            :RecipeMaps.gasTurbineFuels.getBackend().findFuel(query);
         if (row==null || !row.mEnabled || row.mHidden || row.mFakeRecipe || row.mSpecialValue<=0
             || row.mSpecialItems!=null || row.mFluidOutputs.length!=0 || row.mOutputs.length>1
             || row.mInputs.length+row.mFluidInputs.length!=1) return 0;
@@ -322,6 +365,7 @@ final class XLTurbineWork extends GrandWork {
     }
 
     @Override String[] pages() {
+        if (kind==GrandKind.XL_PLASMA) return new String[]{RecipeMaps.plasmaFuels.unlocalizedName};
         return kind==GrandKind.XL_GAS ? new String[]{RecipeMaps.gasTurbineFuels.unlocalizedName}:new String[0];
     }
     @Override boolean takes(Fluid f) { return value(f)>0; }
@@ -333,6 +377,7 @@ final class XLTurbineWork extends GrandWork {
         if (m.status==TileRecipeMachine.UNFINISHED) return "Check all six service stacks";
         if (kind==GrandKind.XL_GAS) return "GT gas except benzene. Leave all four vents open";
         if (m.status==TileRecipeMachine.FULL) return "Check front output and return tank";
+        if (kind==GrandKind.XL_PLASMA) return "GT plasma in, cooled fluid out";
         if (kind==GrandKind.XL_SC) return "Supercritical in, superheated out";
         if (kind==GrandKind.XL_HP) return "Superheated in, steam out";
         return "Steam in, distilled water out";
@@ -460,10 +505,11 @@ final class XLTurbineWork extends GrandWork {
         NBTTagCompound own=m.own;
         long balance=own.getLong("XLFuel76"), rem=own.getInteger("XLWater76");
         int priorWear=own.getInteger("XLWear76");
-        if (balance<0 || balance>=MAX_YIELD*1000L || rem<0 || rem>=UNIT || priorWear<0 || priorWear>=WEAR) return;
+        boolean plasma=kind==GrandKind.XL_PLASMA;
+        if (balance<0 || balance>=(plasma?MAX_PLASMA:MAX_YIELD*1000L) || rem<0 || rem>=UNIT || priorWear<0 || priorWear>=WEAR) return;
         Fluid type=null;
         boolean gas=kind==GrandKind.XL_GAS;
-        int factor=gas?own.getInteger("XLValue79"):1;
+        int factor=gas || plasma?own.getInteger("XLValue79"):1;
         for (int i=0;i<m.fluidIn.length;i++) {
             FluidStack f=m.fluidIn[i];
             if (f==null) continue;
@@ -507,17 +553,48 @@ final class XLTurbineWork extends GrandWork {
                 per=(long)(1000000.0*efficiency*PowerWork.GAIN*factor);
             }
         }
-        if (!(flow>=1) || !Double.isFinite(flow) || !Float.isFinite(efficiency) || per<=0 || per>(gas?MAX_YIELD*1000L:MAX_YIELD)
+        if (plasma) {
+            if (factor<1) return;
+            TurbineStatCalculator stat=r.stats;
+            efficiency=loose?stat.getLoosePlasmaEfficiency():stat.getPlasmaEfficiency();
+            float optimum=loose?stat.getOptimalLoosePlasmaFlow():stat.getOptimalPlasmaFlow();
+            // GT uses a whole number of millibuckets over *twenty* ticks. It
+            // scales power down on weak plasma and rounds before boosting.
+            int euPerTurbine=Math.round(stat.getOptimalPlasmaEUt());
+            long units=(long)(model.getSpeedMultiplier()*optimum*20/(double)factor);
+            if (euPerTurbine<=0 || units<=0 || units>Integer.MAX_VALUE) return;
+            float heat=factor*.005f, loss=Math.min(1.0F,heat*heat/euPerTurbine);
+            long rated=(long)(factor/20D*units);
+            if (rated<=0 || rated>Integer.MAX_VALUE) return;
+            long gross=(long)(efficiency*rated);
+            if (gross<=0 || gross>Integer.MAX_VALUE) return;
+            long net=(long)(loss*gross);
+            flow=units/20.0;
+            per=(long)(net*PowerWork.GAIN*20000000.0/units);
+        }
+        if (!(flow>0) || !Double.isFinite(flow) || !Float.isFinite(efficiency) || per<=0
+            || per>(plasma?MAX_PLASMA:gas?MAX_YIELD*1000L:MAX_YIELD)
             || model.damageFactorLow<=0 || !Float.isFinite(model.damageFactorHigh)) return;
         long rate=Math.min(m.volts()*16,(long)(flow*PowerWork.RUSH*per/1000000.0));
         if (rate<=0 || rate>Integer.MAX_VALUE) return;
         l.rotorLimit=rate;
-        long target=surge(rate,own.hasKey(KEY,4) && own.getLong(KEY)==now-1?own.getLong("XLRun76"):0);
-        long unit=gas?per:per*factor;
+        boolean continuing=own.hasKey(KEY,4) && own.getLong(KEY)==now-1;
+        long prior=continuing?own.getLong("XLRun76"):0;
+        long target=surge(rate,prior);
+        int phase=0;
+        if (plasma) {
+            phase=continuing?own.getInteger("XLPhase80"):0;
+            if (phase<0 || phase>=20 || prior<0 || prior>Integer.MAX_VALUE) return;
+            // Immediate downward clamp. No unpaid generation on coast-down.
+            long speed=Math.min(rate,prior);
+            target=phase==0?Math.min(rate,speed+Math.max(200L,(rate-speed)/5)):speed;
+            if (target<=0) return;
+        }
+        long unit=gas || plasma?per:per*factor;
         long condensate=gas ? 0 : kind==GrandKind.XL_STEAM ? (factor==1000?1600000L:1601L):UNIT;
         if (kind!=GrandKind.XL_STEAM && rem!=0) return;
-        FluidStack out=gas?null:exhaust(factor);
-        if (!gas && (out==null || out.getFluid()==null || out.tag!=null || out.getFluid()==type)) return;
+        FluidStack out=gas?null:plasma?(type==null?null:new FluidStack(cooled(type),1)):exhaust(factor);
+        if (!gas && type!=null && (out==null || out.getFluid()==null || out.tag!=null || out.getFluid()==type)) return;
         int stock=0;
         if (gas && type!=null) stock=available(m,type);
         else if (type!=null && balance<target*1000000L) {
@@ -527,7 +604,9 @@ final class XLTurbineWork extends GrandWork {
             if (room>0) stock=(int)Math.min(available(m,type),((room+1L)*UNIT-1-rem)/condensate);
             if (stock<=0 && balance<1000000L) return;
         }
-        long ordinary=Math.min(target,(balance+stock*unit)/1000000L);
+        // Limit the offer before multiplication, even on an extreme plasma.
+        long unitsToQuote=Math.min((long)stock,1+target*1000000L/unit);
+        long ordinary=Math.min(target,(balance+unitsToQuote*unit)/1000000L);
         m.status=TileRecipeMachine.IDLE;
         if (ordinary<=0) return;
         long amps=1+(ordinary-1)/m.volts(), v=ordinary/amps;
@@ -544,7 +623,7 @@ final class XLTurbineWork extends GrandWork {
         // Keep the expected load as eighths on the shaft. Replacing rotors cannot clear it.
         long load=(long)(Math.min(base,packets*v)/(PowerWork.GAIN*PowerWork.RUSH))/5;
         long damage=(long)Math.min((float)load/model.damageFactorLow,Math.pow(load,model.damageFactorHigh));
-        long wear=priorWear+damage*(gas || loose?3:4);
+        long wear=priorWear+damage*(gas || !plasma && loose?3:4);
         ItemStack[] copies=null;
         if (wear>=WEAR && (copies=worn(m,wear/WEAR))==null) {
             m.status=TileSoloMachine.ROTOR;
@@ -565,8 +644,9 @@ final class XLTurbineWork extends GrandWork {
             ItemStack s=copies[i].stackSize==0?null:copies[i];
             m.slots[ComponentSlots.index(i)]=s;
         }
+        if (plasma) own.setInteger("XLPhase80",(phase+1)%20);
+        if (gas || plasma) own.setInteger("XLValue79",factor);
         if (gas) {
-            own.setInteger("XLValue79",factor);
             if (++l.exhaust>=20) {
                 l.exhaust=0;
                 if (GTMod.proxy.mPollution) {

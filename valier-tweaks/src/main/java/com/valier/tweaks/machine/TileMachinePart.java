@@ -17,6 +17,8 @@ public class TileMachinePart extends TileMachineIO implements gregtech.api.inter
     @Override
     public long injectEnergyUnits(ForgeDirection side, long volts, long amps) {
         TileSoloMachine m = powered();
+        if (m instanceof TileGrandMachine && m.kind() == GrandKind.ACTIVE_TRANSFORMER)
+            return MachineProfile.gregTech() ? ActiveWork.accept((TileGrandMachine)m, this, side, volts, amps) : 0;
         if (m instanceof TileGrandMachine && m.kind() == GrandKind.MANUAL)
             return MachineProfile.gregTech() ? ManualWork.accept((TileGrandMachine) m, this, side, volts, amps) : 0;
         return m == null ? 0 : m.injectEnergyUnits(side, volts, amps);
@@ -25,6 +27,8 @@ public class TileMachinePart extends TileMachineIO implements gregtech.api.inter
     @Override
     public boolean inputEnergyFrom(ForgeDirection side) {
         TileSoloMachine source = powered();
+        if (source instanceof TileGrandMachine && source.kind() == GrandKind.ACTIVE_TRANSFORMER)
+            return MachineProfile.gregTech() && ActiveWork.port((TileGrandMachine)source, this, side, true);
         if (source instanceof TileGrandMachine && source.kind() == GrandKind.MANUAL)
             return MachineProfile.gregTech() && ManualWork.port((TileGrandMachine) source, this, side, true);
         return source != null && source.inputEnergyFrom(side);
@@ -32,6 +36,9 @@ public class TileMachinePart extends TileMachineIO implements gregtech.api.inter
 
     @Override
     public boolean outputsEnergyTo(ForgeDirection side) {
+        if (owner instanceof TileGrandMachine && !owner.isInvalid() && !owner.unloaded && owner.length > 0
+            && ((TileGrandMachine)owner).kind() == GrandKind.ACTIVE_TRANSFORMER)
+            return MachineProfile.gregTech() && ActiveWork.port((TileGrandMachine)owner, this, side, false);
         return owner instanceof TileGrandMachine && !owner.isInvalid() && !owner.unloaded && owner.length > 0
             && ((TileGrandMachine) owner).kind() == GrandKind.MANUAL && MachineProfile.gregTech()
             && ManualWork.port((TileGrandMachine) owner, this, side, false);

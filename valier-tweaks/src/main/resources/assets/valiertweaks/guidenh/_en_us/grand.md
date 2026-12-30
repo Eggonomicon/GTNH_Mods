@@ -24,6 +24,12 @@ For the fuel-fired pair see [Fire and first steel](kilns.md). The electric machi
 - **[Gale Choir](gale_choir.md)** drives twelve matched rotors.
 - **[Sunspire Choir](sunspire_choir.md)** drives twelve matched rotors.
 - **[Starfire Choir](starfire_choir.md)** drives twelve matched rotors.
+- **[Astral Choir](astral_choir.md)** drives twelve matched rotors.
+- **[Aether Lapotronic Bank](aether_lapotronic_bank.md)** buffers power in expandable capacitor layers.
+- **[Aether Switchyard](aether_switchyard.md)** feeds two independently rated lines.
+- **[Trifold Engine](trifold_engine.md)** burns fuel with a measured dose of promoter.
+- **[Comet Drive](comet_drive.md)** converts rocket fuel into electric power.
+- **[Aether Caustic Engine](aether_caustic_engine.md)** uses metered acid to power a line.
 - **[High heat machines](high_heat.md)** need an MV, HV or EV core before work can start.
 - **[Tempest and Starfire](power.md)** need a turbine rotor and at least an HV core. EU leaves the controller front.
 - **[Oil and wood gas](oil.md)** uses the pyrolyser and cracker. Rainspire returns distilled water.

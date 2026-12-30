@@ -141,6 +141,18 @@ public class SoloMenu extends RecipeMenu {
                 t.setLong("OutV", LFTRWork.outputVolts((TileGrandMachine)m));
             t.setLong("InV", GridWork.managed(kind) ? GridWork.voltage(m, true) : PowerRules.voltage(kind, m.mode, m.volts(), true));
         }
+        if (kind == GrandKind.LAPOTRONIC) {
+            t.setBoolean("PowerFlow", true);
+            t.setDouble("BankRate82", m.drain(1));
+        }
+        if (kind == GrandKind.ACTIVE_TRANSFORMER) {
+            t.setBoolean("PowerFlow", true);
+            t.setDouble("PassRate83", m.drain(1));
+        }
+        if (kind == GrandKind.NEUTRAL_ENGINE) {
+            t.setBoolean("PowerFlow", true);
+            t.setDouble("AcidRate86", m.drain(1));
+        }
         t.setDouble("EU", m.eu);
         t.setDouble("Cap", m.euCap());
         t.setInteger("Tier", m.tier());
@@ -188,6 +200,10 @@ public class SoloMenu extends RecipeMenu {
             if (!MachineProfile.gregTech() || st == null) return false;
             return m instanceof TileGrandMachine ? m.valid(slot, st) : NuclearSaltWork.slot(slot, st);
         }
+        if (kind == GrandKind.UNIVERSAL_ENGINE && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : UniversalWork.slot(slot, st));
+        if (kind == GrandKind.ROCKETDYNE && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : RocketWork.slot(slot, st));
         if (kind == GrandKind.LFTR && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : LFTRWork.slot(slot, st));
         if (kind == GrandKind.SPARGE && slot >= 0 && slot < TileRecipeMachine.IN)
@@ -208,6 +224,12 @@ public class SoloMenu extends RecipeMenu {
             return MachineProfile.gregTech() && FuelProcessingWork.slot(slot, st);
         if (kind == GrandKind.XL_EXCHANGER && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && CascadeWork.slot(slot, st);
+        if (kind == GrandKind.LAPOTRONIC && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && LapotronicWork.slot(slot, st);
+        if (kind == GrandKind.ACTIVE_TRANSFORMER && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && ActiveWork.slot(slot, st);
+        if (kind == GrandKind.NEUTRAL_ENGINE && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && NeutralWork.slot(slot, st);
         if (kind == GrandKind.OXIDE && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && OxideWork.slot(slot, st);
         if (PowerRules.engine(kind) && slot >= 0 && slot < TileRecipeMachine.IN) return EngineWork.slot((GrandKind) kind, slot, st);
@@ -246,6 +268,10 @@ public class SoloMenu extends RecipeMenu {
             if (!MachineProfile.gregTech() || st == null) return false;
             return m instanceof TileGrandMachine ? m.valid(slot, st) : NuclearSaltWork.slot(slot, st);
         }
+        if (kind == GrandKind.UNIVERSAL_ENGINE && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : UniversalWork.slot(slot, st));
+        if (kind == GrandKind.ROCKETDYNE && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : RocketWork.slot(slot, st));
         if (kind == GrandKind.LFTR && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : LFTRWork.slot(slot, st));
         if (kind == GrandKind.SPARGE && slot >= 0 && slot < TileRecipeMachine.IN)
@@ -266,6 +292,12 @@ public class SoloMenu extends RecipeMenu {
             return MachineProfile.gregTech() && FuelProcessingWork.slot(slot, st);
         if (kind == GrandKind.XL_EXCHANGER && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && CascadeWork.slot(slot, st);
+        if (kind == GrandKind.LAPOTRONIC && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && LapotronicWork.slot(slot, st);
+        if (kind == GrandKind.ACTIVE_TRANSFORMER && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && ActiveWork.slot(slot, st);
+        if (kind == GrandKind.NEUTRAL_ENGINE && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && NeutralWork.slot(slot, st);
         if (kind == GrandKind.OXIDE && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && OxideWork.slot(slot, st);
         if (PowerRules.engine(kind) && slot >= 0 && slot < TileRecipeMachine.IN) return EngineWork.slot((GrandKind) kind, slot, st);

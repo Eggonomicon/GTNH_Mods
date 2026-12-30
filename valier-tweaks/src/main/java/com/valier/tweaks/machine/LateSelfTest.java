@@ -50,7 +50,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs }) {
+        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic }) {
             l.nanos = l.steps = 0;
             try {
                 q.go();
@@ -1288,13 +1288,13 @@ final class LateSelfTest {
 
     /** The four large turbines, twelve small steel rotors each, tight. */
     private void choirs() {
-        GrandKind[] kinds = { GrandKind.XL_STEAM, GrandKind.XL_HP, GrandKind.XL_SC, GrandKind.XL_GAS };
+        GrandKind[] kinds = { GrandKind.XL_STEAM, GrandKind.XL_HP, GrandKind.XL_SC, GrandKind.XL_GAS, GrandKind.XL_PLASMA };
         net.minecraftforge.fluids.FluidStack[] fuel = { gregtech.api.enums.Materials.Steam.getGas(1), net.minecraftforge.fluids.FluidRegistry.getFluidStack("ic2superheatedsteam", 1),
-            net.minecraftforge.fluids.FluidRegistry.getFluidStack("supercriticalsteam", 1), gregtech.api.enums.Materials.Hydrogen.getGas(1) };
-        double[] each = { .5, 1, 1, 20 };
-        int[][] stock = { { 440, 100, 36, 34, 20, 16 }, { 440, 100, 36, 34, 20, 16 }, { 440, 100, 36, 34, 20, 16 }, { 346, 76, 104, 80, 20, 16 } };
+            net.minecraftforge.fluids.FluidRegistry.getFluidStack("supercriticalsteam", 1), gregtech.api.enums.Materials.Hydrogen.getGas(1), gregtech.api.enums.Materials.Helium.getPlasma(1) };
+        double[] each = { .5, 1, 1, 20, gregtech.api.recipe.RecipeMaps.plasmaFuels.getBackend().findFuel(fuel[4]).mSpecialValue };
+        int[][] stock = { { 440, 100, 36, 34, 20, 16 }, { 440, 100, 36, 34, 20, 16 }, { 440, 100, 36, 34, 20, 16 }, { 346, 76, 104, 80, 20, 16 }, { 352, 72, 100, 36, 32, 16 } };
         String s = "";
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < 5; k++) {
             t.clear();
             TileGrandMachine g = stand(kinds[k]);
             ForgeDirection f = ForgeDirection.getOrientation(g.facing);
@@ -1347,9 +1347,15 @@ final class LateSelfTest {
                     if (out.got > got) warm++;
                 }
                 double eff = k == 3 ? stat.getGasEfficiency() : stat.getSteamEfficiency(), flow = 16 * (k == 3 ? stat.getOptimalGasFlow() : stat.getOptimalSteamFlow() * each[k]);
-                double theirs = Math.floor(flow * eff), ours = out.got / 400.0, gain = out.got / (in * each[k] * eff);
+                double theirs = Math.floor(flow * eff);
+                if (k == 4) { // GregTech's counts it in twenty ticks, and weak plasma loses some
+                    long units = (long) (16 * stat.getOptimalPlasmaFlow() * 20 / each[4]);
+                    eff = stat.getPlasmaEfficiency() * Math.min(1, Math.pow(each[4] * .005, 2) / Math.round(stat.getOptimalPlasmaEUt()));
+                    theirs = Math.floor(units * each[4] / 20 * eff);
+                }
+                double ours = out.got / 400.0, gain = out.got / (in * each[k] * eff);
                 SelfTest.log(String.format("RIVAL %s x%d: %.0f EU a tick (GregTech's %.0f), %.1f mB a tick in, %.1f back, %.0f%% of GregTech's EU a mB, %.1f magic a tick, at most %d A of %d V, %.2f us a tick", kinds[k].title, level + 1, ours, theirs, in / 400.0, back / 400.0, 100 * gain, magic / 400, out.most, out.volts, nanos / 1000.0 / steps));
-                double want = level == 0 ? 1.1 : 4.4, cooled = k == 0 ? in / 160.0 : k == 3 ? 0 : in;
+                double want = level == 0 ? 1.1 : 4.4, cooled = k == 0 ? in / 160.0 : k == 3 ? 0 : in; // plasma comes back cooled
                 if (Math.abs(ours / theirs - 2 * want) > .03 * want || Math.abs(gain / want - 1) > .01 || Math.abs(back - cooled) > 2 || warm < 2300) s += kinds[k] + " x" + (level + 1) + ": " + ours + "/" + theirs + " EU, gain " + gain + ", back " + back + " for " + in + ", on for " + warm + ", length " + g.length + ", check in " + g.checkIn + ", slots " + g.slots.length + ", rack " + (g.live != null) + ", tier " + g.tier() + ", status " + g.status + " " + GrandWork.of(kinds[k]).note(g) + "; ";
             }
             out.amps = 0;
@@ -1361,7 +1367,222 @@ final class LateSelfTest {
             t.world.removeTileEntity(x, y, z);
             t.world.setBlockToAir(x, y, z);
         }
-        check(s.isEmpty(), "The four large turbines: twice GregTech's power with a tenth more EU from the same steam or gas, four times that on magic, all the steam back, nothing spent on a full receiver, through a reload (" + s + ")");
+        check(s.isEmpty(), "The five large turbines: twice GregTech's power with a tenth more EU from the same steam or gas, four times that on magic, all the steam and the cooled plasma back, nothing spent on a full receiver, through a reload (" + s + ")");
+    }
+
+    /** A receiver in front of it, or beside it. */
+    private Sink sink(int x, int y, int z) {
+        Sink out = new Sink();
+        t.world.setBlock(x, y, z, Blocks.chest, 2, 2);
+        t.world.setTileEntity(x, y, z, out);
+        out.amps = 1000;
+        return out;
+    }
+
+    private Sink front(TileGrandMachine g) {
+        ForgeDirection f = ForgeDirection.getOrientation(g.facing);
+        return sink(g.xCoord + f.offsetX, g.yCoord, g.zCoord + f.offsetZ);
+    }
+
+    private void bank() {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.LAPOTRONIC);
+        Sink out = front(g);
+        fresh(4);
+        g.slots[0] = new ItemStack(kekztech.common.Blocks.lscLapotronicEnergyUnit, 46, 0);
+        g.slots[1] = new ItemStack(bartworks.API.BorosilicateGlass.getGlassBlock(), 41, 0);
+        g.slots[3] = new ItemStack(kekztech.common.Blocks.lscLapotronicEnergyUnit, 9, 7);
+        g.slots[4] = gregtech.api.enums.ItemList.Hatch_Energy_EV.get(1L);
+        g.slots[5] = gregtech.api.enums.ItemList.Hatch_Dynamo_EV.get(1L);
+        g.check();
+        g.checkIn = 0;
+        String s = "";
+        ForgeDirection back = ForgeDirection.getOrientation(g.facing).getOpposite();
+        for (int level = 0; level < 4; level += 3) {
+            g.eu = 400_000_000;
+            g.overclock = level;
+            out.got = 0;
+            nanos = steps = 0;
+            double magic = 0;
+            long in = 0;
+            for (int i = 0; i < 400; i++) {
+                double had = g.charge = level > 0 ? Math.min(1000, g.chargeCap()) : 0;
+                time();
+                if (i >= 200) in += 2048 * g.injectEnergyUnits(back, 2048, 1000);
+                magic += had - g.charge;
+            }
+            double lost = 400_000_000 + in - out.got - g.eu;
+            SelfTest.log(String.format("RIVAL Aether Lapotronic Bank x%d: %d EU out a tick, %d in, %.2f EU a tick lost (GregTech's 3), %.1f magic a tick, %.2f us a tick", level + 1, out.got / 400, in / 200, lost / 400, magic / 400, nanos / 1000.0 / steps));
+            int a = level == 0 ? 16 : 64;
+            if (out.got != 400L * 2048 * a || in != 200L * 2048 * a || lost < 400 || lost > 800 || (magic > 0) != (level > 0)) s += "x" + (level + 1) + " " + out.got + " out, " + in + " in, " + lost + " lost, " + magic + " magic, status " + g.status + " " + GrandWork.of(GrandKind.LAPOTRONIC).note(g) + "; ";
+        }
+        double had = g.eu;
+        out.amps = 0;
+        reload();
+        g.live = null;
+        g.check();
+        for (int i = 0; i < 10; i++) time();
+        if (had - g.eu > 20 || g.euCap() != 540_000_000L) s += had + " EU before a reload, " + g.eu + " after, holds " + g.euCap() + "; ";
+        check(s.isEmpty(), "Aether Lapotronic Bank: 16 A in and out, 64 on magic, loses half as much as GregTech's, keeps its EU through a reload (" + s + ")");
+    }
+
+    private void switchyard() {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.ACTIVE_TRANSFORMER);
+        ForgeDirection f = ForgeDirection.getOrientation(g.facing);
+        // Facing south: the left output is to the west, one block behind the front.
+        int side = f.offsetZ != 0 ? -f.offsetZ : 0, along = f.offsetX;
+        Sink left = sink(g.xCoord - f.offsetX + 2 * side, g.yCoord, g.zCoord - f.offsetZ + 2 * along), right = sink(g.xCoord - f.offsetX - 2 * side, g.yCoord, g.zCoord - f.offsetZ - 2 * along);
+        fresh(6);
+        g.slots[0] = tectech.thing.CustomItemList.eM_Power.get(22L);
+        g.slots[1] = gregtech.api.enums.ItemList.Hatch_Energy_LuV.get(4L);
+        g.slots[2] = gregtech.api.enums.ItemList.Hatch_Dynamo_EV.get(4L);
+        g.slots[3] = gregtech.api.enums.ItemList.Hatch_Dynamo_IV.get(4L);
+        g.check();
+        g.checkIn = 0;
+        String s = "";
+        for (int level = 0; level < 4; level += 3) {
+            g.overclock = level;
+            left.got = right.got = 0;
+            nanos = steps = 0;
+            double magic = 0, spent = 0;
+            for (int i = 0; i < 200; i++) {
+                double had = g.charge = level > 0 ? Math.min(1000, g.chargeCap()) : 0;
+                g.eu = g.euCap();
+                time();
+                spent += g.euCap() - g.eu;
+                magic += had - g.charge;
+            }
+            int n = level == 0 ? 4 : 16;
+            SelfTest.log(String.format("RIVAL Aether Switchyard x%d: left %d EU a tick, right %d, %.3f%% lost (GregTech's %.3f%%), %.1f magic a tick, %.2f us a tick", level + 1, left.got / 200, right.got / 200, 100 * (spent / (left.got + right.got) - 1), 100.0 * 2 * n / (n * 10240), magic / 200, nanos / 1000.0 / steps));
+            if (left.got != 200L * 2048 * n || right.got != 200L * 8192 * n || spent != 200.0 * (n * 10240 + n) || (magic > 0) != (level > 0)) s += "x" + (level + 1) + " " + left.got + " and " + right.got + " for " + spent + ", " + magic + " magic, holds " + g.euCap() + ", status " + g.status + " " + GrandWork.of(GrandKind.ACTIVE_TRANSFORMER).note(g) + "; ";
+        }
+        check(s.isEmpty(), "Aether Switchyard: four hatches a side carry four packets, sixteen on magic, for half of GregTech's loss (" + s + ")");
+    }
+
+    private void trifold() {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.UNIVERSAL_ENGINE);
+        air(g, 7, 0, 7);
+        Sink out = front(g);
+        int[] stock = { 114, 72, 39, 20, 12, 10 };
+        String s = "";
+        for (int level = 0; level < 4; level += 3) {
+            fresh(6);
+            for (int i = 0; i < 7; i++) {
+                ItemStack p = UniversalWork.stock(i);
+                if (i < 2) p = packed(p, stock[i], com.valier.tweaks.storage.BarrelTier.HV);
+                else if (i < 6) p.stackSize = stock[i];
+                if (!g.valid(i, p)) s += "refuses part " + i + "; ";
+                g.slots[i] = p;
+            }
+            nanos = steps = 0;
+            out.got = 0;
+            int on = 0;
+            double magic = 0;
+            for (int run = 0; run < 20; run++) {
+                g.fluidIn[0] = gregtech.api.enums.Materials.Hydrogen.getGas(10_000);
+                g.fluidIn[1] = net.minecraftforge.fluids.FluidRegistry.getFluidStack("combustionpromotor", 1000);
+                g.changed = true;
+                for (int i = 0; i < 40; i++) {
+                    if (i > 12 && g.status != TileRecipeMachine.RUNNING) break;
+                    double had = g.charge = level > 0 ? Math.min(1000, g.chargeCap()) : 0;
+                    g.overclock = level;
+                    long was = out.got;
+                    if (run == 3 && i == 4) reload();
+                    time();
+                    if (out.got > was) on++;
+                    magic += had - g.charge;
+                }
+                if (g.fluidIn[0] != null || g.fluidIn[1] != null) s += "leaves fuel in run " + run + "; ";
+            }
+            double theirs = 200_000 * Math.exp(-.4) * 1.5, ours = out.got / 20.0;
+            SelfTest.log(String.format("RIVAL Trifold Engine x%d: %.0f EU from 10000 mB of hydrogen and 1000 of promoter (GregTech's %.0f), in %.1f ticks (20), %.1f magic a tick, %.2f us a tick", level + 1, ours, theirs, on / 20.0, magic / on, nanos / 1000.0 / steps));
+            if (Math.abs(ours / theirs / (level == 0 ? 1.1 : 4.4) - 1) > .005 || on != 200 || (magic > 0) != (level > 0)) s += "x" + (level + 1) + " " + ours + " EU in " + on + ", " + magic + " magic, status " + g.status + " " + GrandWork.of(GrandKind.UNIVERSAL_ENGINE).note(g) + "; ";
+        }
+        check(s.isEmpty(), "Trifold Engine: a tenth more EU than GregTech's from the same fuel in half the time, four times that on magic, through a reload (" + s + ")");
+    }
+
+    private void comet() {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.ROCKETDYNE);
+        for (int h = 2; h < 8; h++) for (int a = -2; a < 3; a += 4) air(g, h, a, 1);
+        air(g, 9, 0, 1);
+        Sink out = front(g);
+        int[] stock = { 62, 8, 12, 4 };
+        String s = "";
+        for (int level = 0; level < 4; level += 3) {
+            fresh(5);
+            for (int i = 0; i < 4; i++) {
+                g.slots[i] = RocketWork.stock(i);
+                g.slots[i].stackSize = stock[i];
+            }
+            g.slots[4] = tectech.thing.CustomItemList.eM_dynamoMulti4_IV.get(1L);
+            if (!g.valid(4, g.slots[4])) s += "refuses a 4 A dynamo; ";
+            int cv = 0, n = 0;
+            double magic = 0;
+            nanos = steps = 0;
+            for (int i = 0; i < 2400; i++) {
+                if (i == 2000) {
+                    out.got = n = 0;
+                    magic = 0;
+                    nanos = steps = 0;
+                }
+                if (g.fluidIn[0] == null || g.fluidIn[0].amount < 100) {
+                    n += 100 - (g.fluidIn[0] == null ? 0 : g.fluidIn[0].amount);
+                    g.fluidIn[0] = new net.minecraftforge.fluids.FluidStack(gtPlusPlus.core.fluids.GTPPFluids.RP1RocketFuel, 100);
+                }
+                g.fluidIn[1] = gregtech.api.enums.Materials.CarbonDioxide.getGas(1000);
+                double had = g.charge = level > 0 ? Math.min(1000, g.chargeCap()) : 0;
+                g.overclock = level;
+                time();
+                magic += had - g.charge;
+            }
+            cv = gregtech.api.recipe.RecipeMaps.rocketFuels.getBackend().findFuel(g.fluidIn[0]).mSpecialValue;
+            // GregTech's burns 90 of the 100 mB in 20 ticks
+            double theirs = Math.floor(16384.0 * RocketWork.rating(cv, 90, false) / 10000), ours = out.got / 400.0;
+            SelfTest.log(String.format("RIVAL Comet Drive x%d, RP-1: %.0f EU a tick (GregTech's %.0f), %.2f mB a tick (4.5), %.1f magic a tick, %.2f us a tick", level + 1, ours, theirs, n / 400.0, magic / 400, nanos / 1000.0 / steps));
+            if (Math.abs(ours / theirs / (level == 0 ? 2.2 : 8.8) - 1) > .01 || n < 3500 || n > 3700 || (magic > 0) != (level > 0)) s += "x" + (level + 1) + " " + ours + "/" + theirs + " EU, " + n + " mB, status " + g.status + " " + GrandWork.of(GrandKind.ROCKETDYNE).note(g) + "; ";
+        }
+        check(s.isEmpty(), "Comet Drive: twice GregTech's power with a tenth more EU from the same rocket fuel, four times that on magic (" + s + ")");
+    }
+
+    private void caustic() {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.NEUTRAL_ENGINE);
+        Sink out = front(g);
+        String s = "";
+        for (int level = 0; level < 4; level += 3) {
+            fresh(5);
+            g.slots[0] = gregtech.api.enums.ItemList.Casing_Strengthened_Inanimate.get(43L);
+            g.slots[1] = gregtech.api.util.GTOreDictUnificator.get(gregtech.api.enums.OrePrefixes.frameGt, gregtech.api.enums.Materials.Polytetrafluoroethylene, 34L);
+            g.slots[2] = gregtech.api.enums.ItemList.Casing_Pipe_Polytetrafluoroethylene.get(15L);
+            g.slots[3] = gregtech.api.enums.ItemList.Hatch_Dynamo_IV.get(8L);
+            g.mode = 1;
+            g.check();
+            g.checkIn = 0;
+            nanos = steps = 0;
+            long acid = 0;
+            double magic = 0, held = 0;
+            for (int i = 0; i < 1200; i++) {
+                if (i == 200) {
+                    acid = out.got = 0;
+                    magic = 0;
+                    held = g.eu;
+                    nanos = steps = 0;
+                }
+                g.fluidIn[0] = gregtech.api.enums.Materials.SulfuricAcid.getFluid(1000);
+                double had = g.charge = level > 0 ? Math.min(1000, g.chargeCap()) : 0;
+                g.overclock = level;
+                time();
+                magic += had - g.charge;
+                acid += 1000 - g.fluidIn[0].amount;
+            }
+            double per = (out.got + g.eu - held) / acid;
+            SelfTest.log(String.format("RIVAL Aether Caustic Engine x%d, sulfuric acid at 200 mB: %.0f EU a tick (GregTech's 5600), %.2f EU a mB (28), %.1f mB a tick, %.1f magic a tick, %s, %.2f us a tick", level + 1, out.got / 1000.0, per, acid / 1000.0, magic / 1000, GrandWork.of(GrandKind.NEUTRAL_ENGINE).note(g), nanos / 1000.0 / steps));
+            if (Math.abs(per / (level == 0 ? 30.8 : 123.2) - 1) > .001 || acid < 380_000 || acid > 400_000 || (magic > 0) != (level > 0)) s += "x" + (level + 1) + " " + per + " EU a mB, " + acid + " mB, status " + g.status + " " + GrandWork.of(GrandKind.NEUTRAL_ENGINE).note(g) + "; ";
+        }
+        check(s.isEmpty(), "Aether Caustic Engine: twice GregTech's rate with a tenth more EU from the same acid, four times the EU on magic for no more acid (" + s + ")");
     }
 
     /** What works in pulses pays for a whole pulse of magic or for none. */

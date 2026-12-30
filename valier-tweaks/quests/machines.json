@@ -11670,6 +11670,174 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "key": "machines.grand_astral_choir",
+      "name": "§b§lAstral Choir",
+      "desc": "§eWhy§r\nRecover EU and cooled material from plasma. Each mB of helium plasma used gives one mB of helium back. Keep a return line open before feeding the next batch.\n\n§eTry it§r\nUpgrade the XL Plasma Turbine in a ZPM assembler. Project nine blocks on each axis. Fit a ZPM core and twelve matching rotors. Hold G for the three packed barrels and remaining hardware.\n\n§eCheck the result§r\nTry helium plasma and Small Steel rotors on Tight. Attach a ZPM receiver at the front. Let the shaft gather speed. Measure the plasma consumed and collect the same amount of helium on the return.\n\n§eIf it stalls§r\nCheck the receiver voltage, the return tank and the coil barrel. An ordinary gas cannot replace plasma. The violet halo shows a paid increase in accepted output. Start with the boost off until both lines run steadily.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_6",
+        "damage": 8
+      },
+      "x": 1056,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_luv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_6",
+              "damage": 8
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_aether_lapotronic_bank",
+      "name": "§b§lAether Lapotronic Bank",
+      "desc": "§eWhy§r\nStore an uneven generator supply and release it at a controlled rate. More cell layers buy capacity. The core and hatches set the voltage. The bank loses a little energy while enabled, half as much as the capacitor it replaces.\n\n§eTry it§r\nUpgrade a Lapotronic Supercapacitor. Build the smallest projection. Fit an EV core, 46 Lapotronic casings, 41 HV borosilicate glass, nine EV cells and the EV energy and dynamo pair. Hold G for slots.\n\n§eCheck the result§r\nIn Store, send EV packets from a non-front side. Switch to Supply with a rated receiver at the front. A single EV layer holds 540,000,000 EU, takes and gives 16 A, and loses 1 EU per active tick. Auto permits both directions.\n\n§eIf it stalls§r\nCheck the two hatch grades and glass. Extra projectors add cell layers under the roof. Violet means extra current was paid for. Draw off excess after a downgrade. Discharge before breaking the controller.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_6",
+        "damage": 9
+      },
+      "x": 1104,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_luv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_6",
+              "damage": 9
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_aether_switchyard",
+      "name": "§b§lAether Switchyard",
+      "desc": "§eWhy§r\nRun two voltage grades from one inlet. A separate dynamo sets each output, so you can feed a lower-tier line without changing the other. The switchyard loses half as much in conversion as the transformer it replaces.\n\n§eTry it§r\nUpgrade an Active Transformer. Build the 3 by 3 by 3 projection. Fit a LuV core, 22 Power Casings and three hatches. Face the controller. Put the LuV energy hatch in slot 2, the left EV dynamo in 3 and the right IV dynamo in 4.\n\n§eCheck the result§r\nAttach the source behind the controller and a matching receiver on each side. Choose Both. Charge past half before expecting output. One accepted EV and IV pair delivers 10,240 EU and costs two extra EU in conversion.\n\n§eIf it stalls§r\nCheck socket faces, hatch grades and cable ratings. Both dynamos must stay fitted even in Left or Right mode. Violet shows paid extra packets. Up to four matching hatches in a slot all carry current, and magic multiplies them.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_6",
+        "damage": 10
+      },
+      "x": 1152,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_luv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_6",
+              "damage": 10
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_trifold_engine",
+      "name": "§b§lTrifold Engine",
+      "desc": "§eWhy§r\nThe Trifold Engine runs on a choice of diesel, gas or rocket fuel. Combustion promoter raises the energy recovered from a measured fuel batch. Start with two small tanks so you can see what it spent.\n\n§eTry it§r\nUpgrade the Universal Chemical Fuel Engine. Project seven wide, seven high and nine deep. Keep the rear flue clear. Match a LuV core to the dynamo in slot 7. Hold G for two barrels and four service stacks.\n\n§eCheck the result§r\nConnect a rated receiver to the front. Meter 10,000 mB hydrogen and 1,000 mB combustion promoter separately. Stop refills. With the trial values expect 22,118 EU per tick for ten ticks before boosting.\n\n§eIf it stalls§r\nUse one fuel at a time. Empty other fuel lines and check the promoter. A blocked receiver keeps the remaining energy. Orange retorts mean work. Violet seals mean paid extra output. Test cable ratings before raising the current.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_6",
+        "damage": 11
+      },
+      "x": 1200,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_luv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_6",
+              "damage": 11
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_comet_drive",
+      "name": "§b§lComet Drive",
+      "desc": "§eWhy§r\nConvert rocket propellant into grid power without consuming combustion promoter. This is a steady generator for a hungry line. Leave room for the intake banks and a clear exhaust before committing to the build.\n\n§eTry it§r\nUpgrade a Rocketdyne F-1A. Project three wide, three high and nine deep. Keep all twelve side intakes and the rear exhaust open to air. Hold G for the fittings. Match an IV or better core to the dynamo.\n\n§eCheck the result§r\nUse a 4 A IV dynamo, carbon dioxide and a rated front receiver. Keep 100 mB RP-1 Rocket Fuel available per ignition. Leave liquid hydrogen out. Let the engine warm up. Look for 24,912 EU per tick at speed.\n\n§eIf it stalls§r\nStart where the intakes can breathe. Check fuel, carbon dioxide and receiver space if the wheel stops. The amber exhaust and blue intake lights show work. Only paid extra power lights the violet rings.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_6",
+        "damage": 12
+      },
+      "x": 1248,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_6",
+              "damage": 12
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_aether_caustic_engine",
+      "name": "§b§lAether Caustic Engine",
+      "desc": "§eWhy§r\nUse excess acid as a fuel when your plant makes more than your chemical line needs. Larger batches release more EU, but residue and the dynamo limit how much the engine can handle.\n\n§eTry it§r\nUpgrade the Large Neutralization Engine. Project seven wide, five high and three deep. Leave both hollow columns empty. Slots 1 to 4 take 43 identical casings, 34 PTFE frames, 15 PTFE pipe casings and matching dynamos. Hold G for grades.\n\n§eCheck the result§r\nFit an IV core and two ordinary IV dynamos. Connect a rated receiver at the front, select 200 mB and meter 400 mB sulfuric acid. Leave slots 5 to 9 empty. Expect 12,320 EU generated. A partial voltage packet waits inside.\n\n§eIf it stalls§r\nRead the residue and dose counters. Slow down or add robot arms in slot 5 if residue rises. Let the buffer drain before switching loads. Green and amber show conversion. Violet means magic draws more EU from the same acid.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_6",
+        "damage": 13
+      },
+      "x": 1296,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_6",
+              "damage": 13
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
     }
   ]
 }

@@ -96,7 +96,13 @@ public enum GrandKind implements MachineKind {
     XL_STEAM("tempest_choir", "Tempest Choir", 0x66D9FF, 1, true, 0, 1, 0, "Tight", "Loose"),
     XL_HP("gale_choir", "Gale Choir", 0x84E7E2, 1, true, 0, 1, 0, "Tight", "Loose"),
     XL_SC("sunspire_choir", "Sunspire Choir", 0xFFB44B, 1, true, 0, 1, 0, "Tight", "Loose"),
-    XL_GAS("starfire_choir", "Starfire Choir", 0xCA92F4, 1, true, 0, 1, 0, "Tight", "Loose");
+    XL_GAS("starfire_choir", "Starfire Choir", 0xCA92F4, 1, true, 0, 1, 0, "Tight", "Loose"),
+    XL_PLASMA("astral_choir", "Astral Choir", 0xACAAFF, 1, true, 0, 1, 0, "Tight", "Loose"),
+    LAPOTRONIC("aether_lapotronic_bank", "Aether Lapotronic Bank", 0x67C9F0, 0, false, 1, 1, 0, "Auto", "Store", "Supply"),
+    ACTIVE_TRANSFORMER("aether_switchyard", "Aether Switchyard", 0xA6E2FF, 0, false, 1, 1, 0, "Both", "Left", "Right"),
+    UNIVERSAL_ENGINE("trifold_engine", "Trifold Engine", 0xFFB653, 1, true, 0, 1, 0),
+    ROCKETDYNE("comet_drive", "Comet Drive", 0x76E2F7, 1, true, 0, 1, 0),
+    NEUTRAL_ENGINE("aether_caustic_engine", "Aether Caustic Engine", 0x8BE588, 1, true, 0, 1, 0, "50 mB", "200 mB", "800 mB", "3200 mB");
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -257,6 +263,18 @@ public enum GrandKind implements MachineKind {
                 return "Match twelve genuine rotors. Keep the return path and rated output clear.";
             case XL_GAS:
                 return "Match twelve genuine rotors. Leave air above the four roof outlets.";
+            case XL_PLASMA:
+                return "Match twelve genuine rotors. Keep the return path and rated output clear.";
+            case LAPOTRONIC:
+                return "Stores EU on one to five cell layers. Output is at the front.";
+            case ACTIVE_TRANSFORMER:
+                return "One rear feed, two independent voltages. Fill above half first.";
+            case UNIVERSAL_ENGINE:
+                return "Feed fuel and combustion promoter separately. Clear the rear flue.";
+            case ROCKETDYNE:
+                return "Clear all twelve side intakes and the rear exhaust before ignition.";
+            case NEUTRAL_ENGINE:
+                return "Feed acid, clear residue and match the dynamo grade. Watch the dose.";
             case OXIDE:
                 return "Fit an electrolyte and maintenance hatch. Feed oxygen and fuel gas for EU, then steam.";
             case THERMAL_WELL:

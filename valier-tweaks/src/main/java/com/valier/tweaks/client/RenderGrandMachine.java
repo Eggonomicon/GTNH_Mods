@@ -47,6 +47,17 @@ public class RenderGrandMachine extends TileEntitySpecialRenderer implements ISi
         GrandKind k = b.kind();
         int sections = k.shape.sections(b.length());
         if (sections == 0) return;
+        if (k == GrandKind.LAPOTRONIC) {
+            ArtModel tray = ArtModel.of("aether_cell_crown");
+            if (tray == null) return;
+            for (int i = 0; i < sections; i++) {
+                int dy = 4 + i;
+                tray.live(b.getWorldObj(), b.xCoord, b.yCoord + dy, b.zCoord, x, y + dy, z, partial,
+                    ArtModel.facing(b.facing()), true, b.shownFire, b.shownFire ? b.shownLevel & 7 : 0,
+                    b.xCoord, b.yCoord, b.zCoord);
+            }
+            return;
+        }
         boolean tower = k == GrandKind.FRACTIONATOR;
         ArtModel extra = ArtModel.of(tower ? "skywell_tray" : "skywell_bank");
         if (extra == null) return;

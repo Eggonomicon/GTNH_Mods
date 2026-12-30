@@ -110,6 +110,12 @@ public class BlockGrandMachine extends BlockArcaneBoiler {
             && (GrandKind.at(page, i) != GrandKind.XL_HP || !MachineProfile.loaded() || XLTurbineWork.available(GrandKind.XL_HP))
             && (GrandKind.at(page, i) != GrandKind.XL_SC || !MachineProfile.loaded() || XLTurbineWork.available(GrandKind.XL_SC))
             && (GrandKind.at(page, i) != GrandKind.XL_GAS || !MachineProfile.loaded() || XLTurbineWork.available(GrandKind.XL_GAS))
+            && (GrandKind.at(page, i) != GrandKind.XL_PLASMA || !MachineProfile.loaded() || XLTurbineWork.available(GrandKind.XL_PLASMA))
+            && (GrandKind.at(page, i) != GrandKind.LAPOTRONIC || !MachineProfile.loaded() || LapotronicWork.available())
+            && (GrandKind.at(page, i) != GrandKind.ACTIVE_TRANSFORMER || !MachineProfile.loaded() || ActiveWork.available())
+            && (GrandKind.at(page, i) != GrandKind.UNIVERSAL_ENGINE || !MachineProfile.loaded() || UniversalWork.available())
+            && (GrandKind.at(page, i) != GrandKind.ROCKETDYNE || !MachineProfile.loaded() || RocketWork.available())
+            && (GrandKind.at(page, i) != GrandKind.NEUTRAL_ENGINE || !MachineProfile.loaded() || NeutralWork.available())
             && (GrandKind.at(page, i) != GrandKind.MOLECULAR || MachineProfile.patterns())) list.add(new ItemStack(item, 1, i));
     }
 }

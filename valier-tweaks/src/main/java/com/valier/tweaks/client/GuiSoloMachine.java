@@ -202,6 +202,18 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     double power() {
+        if (((SoloMenu)c).kind == GrandKind.NEUTRAL_ENGINE) {
+            double cap = c.s.getDouble("Cap");
+            return cap <= 0 ? 0 : Math.min(1, c.s.getDouble("EU") / cap);
+        }
+        if (((SoloMenu)c).kind == GrandKind.ACTIVE_TRANSFORMER) {
+            double cap = c.s.getDouble("Cap");
+            return cap <= 0 ? 0 : Math.min(1, c.s.getDouble("EU") / cap);
+        }
+        if (((SoloMenu)c).kind == GrandKind.LAPOTRONIC) {
+            double cap = c.s.getDouble("Cap");
+            return cap <= 0 ? 0 : Math.min(1, c.s.getDouble("EU") / cap);
+        }
         if (routing()) return i("Status") == TileSoloMachine.RUNNING ? 1 : 0;
         if (rain()) return i("Status") == TileSoloMachine.RUNNING ? 1 : 0;
         if (kiln()) return i("Status") == TileSoloMachine.RUNNING ? 1 : 0;
@@ -221,6 +233,15 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     List<String> powerTip() {
+        if (((SoloMenu)c).kind == GrandKind.NEUTRAL_ENGINE)
+            return lines(String.format("%,.0f of %,.0f EU", c.s.getDouble("EU"), c.s.getDouble("Cap")),
+                "EU out at the front.", "Fitted dynamos cap output.", c.s.getString("Note"));
+        if (((SoloMenu)c).kind == GrandKind.ACTIVE_TRANSFORMER)
+            return lines(String.format("%,.0f of %,.0f EU", c.s.getDouble("EU"), c.s.getDouble("Cap")),
+                "Rear in. Left and right out.", "Charge above half to transmit.", c.s.getString("Note"));
+        if (((SoloMenu)c).kind == GrandKind.LAPOTRONIC)
+            return lines(String.format("%,.0f of %,.0f EU", c.s.getDouble("EU"), c.s.getDouble("Cap")),
+                "Front out. Other faces in.", "Base 4 A in, 2 A out.", c.s.getString("Note"));
         if (targetAddress()) return lines("HV input, up to 512 V and 3 A.",
             String.format("%,.0f of 131,072 EU", c.s.getDouble("EU")),
             "Needs over 8,192 EU and redstone.", "Distance loss and standby apply.",
@@ -269,6 +290,9 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     String using() {
+        if (((SoloMenu)c).kind == GrandKind.LAPOTRONIC) return c.s.getString("Note");
+        if (((SoloMenu)c).kind == GrandKind.ACTIVE_TRANSFORMER) return c.s.getString("Note");
+        if (((SoloMenu)c).kind == GrandKind.NEUTRAL_ENGINE) return c.s.getString("Note");
         if (targetAddress()) return c.s.getString("Note");
         if (routing()) return c.s.getString("Note");
         if (energyWork()) {
@@ -286,6 +310,9 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     String magicBenefit() {
+        if (((SoloMenu)c).kind == GrandKind.NEUTRAL_ENGINE) return "Boost consumes acid faster.";
+        if (((SoloMenu)c).kind == GrandKind.ACTIVE_TRANSFORMER) return "Extra hatches raise the amp limit.";
+        if (((SoloMenu)c).kind == GrandKind.LAPOTRONIC) return "Charge raises accepted amps only.";
         if (c.s.getBoolean("ArcaneProcess")) return "Magic boosts work up to x4. Empty returns to x1.";
         if (energyWork()) return "Charge raises the work rate. Empty returns to x1.";
         return kiln() ? "Boosts firing speed. Recipe fuel is still required." : super.magicBenefit();
@@ -298,6 +325,18 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     List<String> levelTip(int k) {
+        if (((SoloMenu)c).kind == GrandKind.NEUTRAL_ENGINE)
+            return lines((2 + 2*k) + " acid passes per tick.",
+                k == 0 ? "No charge required." : "Up to " + times(c.s.getDouble("AcidRate86") * (1 << (k - 1))) + " charge per tick.",
+                "Charge applies only to extra passes.");
+        if (((SoloMenu)c).kind == GrandKind.ACTIVE_TRANSFORMER)
+            return lines((1 + k) + " matched hatch(es) per socket.",
+                k == 0 ? "No charge required." : "Up to " + times(c.s.getDouble("PassRate83") * (1 << (k - 1))) + " charge per tick.",
+                "Only additional transferred amps cost charge.");
+        if (((SoloMenu)c).kind == GrandKind.LAPOTRONIC)
+            return lines((4 * (1 + k)) + " A in, " + (2 * (1 + k)) + " A out.",
+                k == 0 ? "No charge required." : "Up to " + times(c.s.getDouble("BankRate82") * (1 << (k - 1))) + " charge per tick.",
+                "Only additional transferred amps cost charge.");
         if (targetAddress()) return lines("Up to " + (k + 1) + " packets per tick.",
             k == 0 ? "No magic required." : "Up to " + times(TileSoloMachine.DRAIN[k] * 3) + " charge per tick.",
             "Only extra accepted packets cost magic.", "Each packet also costs EU and distance loss.");

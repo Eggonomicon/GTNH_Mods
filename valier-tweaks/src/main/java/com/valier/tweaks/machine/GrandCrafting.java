@@ -556,6 +556,82 @@ final class GrandCrafting {
                     ValierRecipes.ore(ValierRecipes.circuit(6), 1), ValierRecipes.ore(brass, 2), core);
                 continue;
             }
+            if (k == GrandKind.XL_PLASMA) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!XLTurbineWork.available(GrandKind.XL_PLASMA)) continue;
+                ItemStack gears = XLTurbineWork.gearbox().copy();
+                if (gears.getMaxStackSize() < 7) continue;
+                gears.stackSize = 7;
+                ValierRecipes.assembler(BlockGrandMachine.item(k, 1), 60, 122880,
+                    XLTurbineWork.donor(k), XLTurbineWork.input(k), XLTurbineWork.output(k),
+                    XLTurbineWork.dynamo(k), XLTurbineWork.maintenance(), gears,
+                    ValierRecipes.ore(ValierRecipes.circuit(7), 1), ValierRecipes.ore(brass, 2), core);
+                continue;
+            }
+            if (k == GrandKind.LAPOTRONIC) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!LapotronicWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "BHB", "MKB",
+                    'C', ValierRecipes.circuit(6), 'X', LapotronicWork.donor(), 'B', brass,
+                    'H', ItemList.Hull_LuV, 'M', ItemList.Hatch_Maintenance, 'K', core);
+                continue;
+            }
+            if (k == GrandKind.ACTIVE_TRANSFORMER) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!ActiveWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "AHB", "BKB",
+                    'C', ValierRecipes.circuit(6), 'X', ActiveWork.donor(), 'A', ActiveWork.coil(),
+                    'H', ItemList.Hull_LuV, 'B', brass, 'K', core);
+                continue;
+            }
+            if (k == GrandKind.UNIVERSAL_ENGINE) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!UniversalWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "IXI", "MCA", "BKB",
+                    'I', UniversalWork.input(), 'X', UniversalWork.donor(), 'M', UniversalWork.maintenance(),
+                    'C', ValierRecipes.circuit(6), 'A', UniversalWork.muffler(), 'B', brass, 'K', core);
+                continue;
+            }
+            if (k == GrandKind.ROCKETDYNE) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!RocketWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "MHA", "BKB",
+                    'C', ValierRecipes.circuit(6), 'X', RocketWork.donor(), 'M', RocketWork.maintenance(),
+                    'H', ItemList.Hull_IV, 'A', RocketWork.muffler(), 'B', brass, 'K', core);
+                continue;
+            }
+            if (k == GrandKind.NEUTRAL_ENGINE) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!NeutralWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "IXM", "CHC", "BKB",
+                    'I', NeutralWork.intake(), 'X', NeutralWork.donor(), 'M', NeutralWork.upkeep(),
+                    'C', ValierRecipes.circuit(4), 'H', ItemList.Hull_EV, 'B', brass, 'K', core);
+                continue;
+            }
             Object[] o = of(k);
             int t = (Integer) o[0];
             SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THT", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'H', SoloCrafting.HULL[t], 'B',

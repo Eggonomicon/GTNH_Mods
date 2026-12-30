@@ -35,6 +35,7 @@ public final class PowerRules {
 
     /** The lowest core a generator works with. */
     public static int xl(MachineKind k) {
+        if (k == GrandKind.XL_PLASMA) return 7;
         if (k == GrandKind.XL_GAS) return 6;
         if (k == GrandKind.XL_SC) return 7;
         if (k == GrandKind.XL_HP) return 5;
@@ -43,6 +44,9 @@ public final class PowerRules {
 
     static int floor(MachineKind k) {
         if (xl(k) > 0) return xl(k);
+        if (k == GrandKind.UNIVERSAL_ENGINE) return 6;
+        if (k == GrandKind.ROCKETDYNE) return 5;
+        if (k == GrandKind.NEUTRAL_ENGINE) return 4;
         if (k == GrandKind.LFTR) return 4;
         return k == SoloKind.ACID_GENERATOR ? 2 : fuelled(k) ? 4 : k instanceof GrandKind ? 3 : 1;
     }
@@ -70,7 +74,10 @@ public final class PowerRules {
 
     public static boolean source(MachineKind k) {
         if (xl(k) > 0) return true;
+        if (k == GrandKind.UNIVERSAL_ENGINE) return true;
+        if (k == GrandKind.ROCKETDYNE) return true;
         if (k == GrandKind.LFTR) return true;
+        if (k == GrandKind.NEUTRAL_ENGINE) return true;
         if (k == GrandKind.OXIDE) return true;
         if (vesper(k) != 0) return true;
         if (storm(k)) return true;
@@ -99,6 +106,9 @@ public final class PowerRules {
     /** Amps a tick. GregTech's: 1 for a generator, 1 to 4 for a transformer, 1 a battery for a buffer. */
     static int packets(MachineKind k, int mode, boolean input) {
         if (xl(k) > 0) return input ? 0 : 16;
+        if (k == GrandKind.UNIVERSAL_ENGINE) return input ? 0 : 16;
+        if (k == GrandKind.ROCKETDYNE) return input ? 0 : 16;
+        if (k == GrandKind.NEUTRAL_ENGINE) return input ? 0 : 1; // nameplate alone. Actual fitted amps govern send.
         if (k == GrandKind.LFTR) return input ? 0 : 32;
         if (vesper(k) != 0) return input ? 0 : 4;
         if (storm(k)) return input ? 0 : (k == SoloKind.LIGHTNING ? 512 : 8);
@@ -109,6 +119,8 @@ public final class PowerRules {
 
     static long voltage(MachineKind k, int mode, long rated, boolean input) {
         if (xl(k) > 0) return input ? 0 : rated;
+        if (k == GrandKind.UNIVERSAL_ENGINE) return input ? 0 : rated;
+        if (k == GrandKind.ROCKETDYNE) return input ? 0 : rated;
         if (k == GrandKind.LFTR) return 0; // Only an active fuel ticket supplies voltage.
         if (solar(k)) return !input && k == SoloKind.SOLAR_PANEL ? 8 : 0;
         return k == SoloKind.TRANSFORMER ? TransformerFlow.voltage(mode, rated, input) : rated;

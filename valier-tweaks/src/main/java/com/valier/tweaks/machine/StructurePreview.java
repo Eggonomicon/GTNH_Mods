@@ -125,6 +125,12 @@ public final class StructurePreview implements IMultiblockInfoContainer<TileMach
 
     @Override
     public String[] getDescription(ItemStack trigger) {
+        if (shape == GrandKind.LAPOTRONIC.shape) return new String[] {
+            "Hold 1 to 5 projectors for 1 to 5 cell layers. Lift the glass cap to extend.",
+            "Add 16 sights and 9 spindles below it. Match the two service hatches to the core." };
+        if (shape == GrandKind.ACTIVE_TRANSFORMER.shape) return new String[] {
+            "Rear input. Left and right outputs as you face the controller.",
+            "Use service casings or energy hatches only. Charge past half to supply power." };
         if (shape == GrandKind.MANUAL.shape) return new String[] {
             "Hold 1 to 7 projectors for 2 to 8 winding floors. Lift the cap before extending.",
             "Rear services take EU. Draw from above the middle row of the cap." };

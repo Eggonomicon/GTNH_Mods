@@ -125,6 +125,19 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "Keep a full ring under open sky. Feed magic for faster heating after warm-up.");
             return;
         }
+        if (k == GrandKind.LAPOTRONIC) {
+            tip.add(g + "EV to UV. One to five cell layers under a glass cap.");
+            tip.add(l + "46 casings. 25 matching borosilicate glass plus 16 per layer.");
+            tip.add(l + "9 matching cells per layer. Install energy and dynamo hatches at core tier.");
+            tip.add(l + "Supply through the front. Supply drains excess after a downgrade. Discharge before breaking.");
+            return;
+        }
+        if (k == GrandKind.ACTIVE_TRANSFORMER) {
+            tip.add(g + "LuV to UV. One rear input and two outputs. Charge past half.");
+            tip.add(l + "22 Power Casings, rear energy hatch, left dynamo and right dynamo.");
+            tip.add(l + "Match cable ratings. Stack identical hatches to support paid current.");
+            return;
+        }
         if (k == GrandKind.MANUAL) {
             tip.add(g + "HV core minimum. Select Direct up or Direct down with the buffer empty.");
             tip.add(g + "One winding floor per tier. Feed the rear inlet and draw from the roof.");
@@ -205,6 +218,26 @@ public class ItemBlockGrand extends ItemBlock {
         if (k == GrandKind.SPARGE) {
             tip.add(g + "IV. 45 sparge tower exteriors in slot 1, maintenance hatch in slot 2.");
             tip.add(l + "Clear the central column. Feed gas and salt, drain all seven fluids.");
+            return;
+        }
+        if (k == GrandKind.UNIVERSAL_ENGINE) {
+            tip.add(g + "LuV+. Match the dynamo to the core. Leave the roof vent clear.");
+            tip.add(l + "Barrels with 114 stable titanium casings and 72 PTFE frames.");
+            tip.add(l + "39 inert, 20 intakes, 12 titanium pipe, 10 titanium firebox, then one dynamo.");
+            tip.add(l + "Combustion promoter plus a GT diesel, gas or rocket fuel.");
+            return;
+        }
+        if (k == GrandKind.ROCKETDYNE) {
+            tip.add(g + "IV+. Match the dynamo to the core. Leave both sides and rear vent clear.");
+            tip.add(l + "62 Turbodyne, 8 reinforced Inconel, 12 air intakes, 4 IV fluid inputs, a dynamo.");
+            tip.add(l + "Use one GT rocket fuel and carbon dioxide. Allow time for ignition.");
+            tip.add(l + "Liquid hydrogen improves rich feeds. Magic pays for the extra packets.");
+            return;
+        }
+        if (k == GrandKind.XL_PLASMA) {
+            tip.add(g + "ZPM+. Fit twelve matched GT rotors. Leave room for cooled fluid.");
+            tip.add(l + "Three barrels. 352 reinforced plasma turbine casings, 72 tungstensteel pipe casings and 100 Naquadah coils.");
+            tip.add(l + "36 tiered glass, 32 tungstensteel frames and 16 turbine shafts. Accepts registered plasma with a cooled return.");
             return;
         }
         if (k == GrandKind.XL_GAS) {

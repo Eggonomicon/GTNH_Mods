@@ -21,12 +21,17 @@ final class ArcaneDrive {
         if (PowerRules.rotating(k)) return k == GrandKind.PLASMA_TURBINE ? 8 : 5;
         if (k == GrandKind.NUCLEAR_SALT) return 5;
         if (PowerRules.xl(k) > 0) return PowerRules.xl(k);
+        if (k == GrandKind.UNIVERSAL_ENGINE) return 6;
+        if (k == GrandKind.ROCKETDYNE) return 5;
         if (k == GrandKind.LFTR) return 4;
         if (k == GrandKind.SPARGE) return 5;
         if (k == GrandKind.HTGR) return 5;
         if (k == GrandKind.THORIUM) return 5;
         if (k == GrandKind.FUEL_PROCESSING) return 4;
         if (k == GrandKind.XL_EXCHANGER) return 6;
+        if (k == GrandKind.LAPOTRONIC) return 4;
+        if (k == GrandKind.ACTIVE_TRANSFORMER) return 6;
+        if (k == GrandKind.NEUTRAL_ENGINE) return 4;
         if (k == GrandKind.OXIDE) return 4;
         if (PowerRules.engine(k)) return k == GrandKind.EXTREME_ENGINE ? 5 : 4;
         if (k == GrandKind.LARGE_REACTOR) return 8;
