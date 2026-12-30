@@ -172,7 +172,7 @@ final class WyrmWork extends GrandWork {
     }
     private static boolean legalRow(TileGrandMachine m,GTRecipe r,int grade,int selector) {
         if (r==null || !r.mEnabled || r.mHidden || r.mFakeRecipe || r.mNeedsEmptyOutput || r.mSpecialItems!=null
-             || r.mEUt<=0 || r.mEUt>m.volts() || r.mDuration<1 || r.mDuration>1000000
+             || r.mEUt<=0 || r.mEUt>m.volts() || r.mDuration<1 || r.mDuration>GrandWork.LONGEST
              || required(r)<1 || required(r)>grade || required(r)!=r.mSpecialValue
              || r.mInputs==null || r.mInputs.length<1 || r.mInputs.length>9 || r.mFluidInputs==null || r.mFluidInputs.length>1
              || r.mOutputs==null || r.mOutputs.length>1 || r.mFluidOutputs==null || r.mFluidOutputs.length>1
@@ -362,7 +362,7 @@ final class WyrmWork extends GrandWork {
             if (m.own.hasKey(LAST) && (!m.own.hasKey(LAST,4) || m.own.getLong(LAST)>=now)) return false;
             m.used=m.level=0; m.onMagic=false; m.carry=0;
             TileRecipeMachine.Job j=m.job;
-            if (j==null || j.extra==null || !(j.done>=0 && j.done<j.total && j.total<=500000 && j.power>0 && j.power<=2L*m.volts())
+            if (j==null || j.extra==null || !(j.done>=0 && j.done<j.total && j.total<=GrandWork.LONGEST && j.power>0 && j.power<=2L*m.volts())
                 || m.tier()!=j.extra.getInteger("Tier107") || !m.owner.toString().equals(j.extra.getString("Owner107"))) return stopped(m);
             double left=j.total-j.done;
             double due=j.power*Math.min(1,left);

@@ -287,7 +287,8 @@ final class MatterArrayWork extends ImplosionWork {
     @Override long rate(TileGrandMachine m,int g,int duration,int eut,int parallel) {
         long budget=m.volts()*(long)m.amps();
         int lanes=Math.min(parallel,powerWidth(m,m.job.extra.getInteger(PROGRAM)));
-        long speed=2;
+        int program=m.job.extra.getInteger(PROGRAM);
+        long speed=program>4 && program<RECYCLE ? 3 : 2; // amplifier: a whole batch in one tick at the top
         for(long v=Math.max(32,eut)*4L; v<=m.volts() && speed<duration && v*lanes*4<=budget*5; v*=4)
             speed=Math.min(duration,4*speed);
         return lanes*speed;

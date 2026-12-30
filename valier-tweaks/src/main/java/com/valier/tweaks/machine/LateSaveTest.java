@@ -26,6 +26,8 @@ import com.valier.tweaks.SelfTest;
 final class LateSaveTest {
 
     private static final UUID OWNER = UUID.nameUUIDFromBytes("vtweaks-late".getBytes());
+    /** The large ones stand in rows of seven, the small ones behind them. */
+    private static final int SMALL = ((GrandKind.values().length - GrandKind.TEMPEST.ordinal() - 1) / 7 + 1) * 24, WIDE = 168, DEEP = SMALL + 24;
     private final WorldServer w;
     private final int x0, y0, z0;
 
@@ -47,20 +49,25 @@ final class LateSaveTest {
         return new File("logs/progressionlate.txt");
     }
 
+    /** A machine is whole only when all its chunks are there. */
+    private void loaded() {
+        for (int cx = x0 - 8 >> 4; cx <= x0 + WIDE >> 4; cx++) for (int cz = z0 - 8 >> 4; cz <= z0 + DEEP >> 4; cz++) w.theChunkProviderServer.loadChunk(cx, cz);
+    }
+
     private List<TileSoloMachine> build() {
         List<TileSoloMachine> all = new ArrayList<>();
         int n = 0;
-        for (int cx = x0 - 8 >> 4; cx <= x0 + 144 >> 4; cx++) for (int cz = z0 - 8 >> 4; cz <= z0 + 184 >> 4; cz++) w.theChunkProviderServer.loadChunk(cx, cz);
+        loaded();
         clear();
         for (GrandKind k : GrandKind.values()) if (k.ordinal() >= GrandKind.TEMPEST.ordinal()) {
-            int x = x0 + n % 7 * 20, z = z0 + n / 7 * 20; // back to back they need 17
+            int x = x0 + n % 7 * 24, z = z0 + n / 7 * 24;
             MachineShots.grand(w, x, y0, z, k, 2 + n % 4, true);
             all.add((TileSoloMachine) w.getTileEntity(x, y0, z));
             n++;
         }
         n = 0;
         for (SoloKind k : SoloKind.values()) if (k.ordinal() >= SoloKind.STEAM_TURBINE.ordinal() && !TileEngraving.handles(k) && k != SoloKind.SEISMIC) { // the benches hold nothing
-            int x = x0 + n % 28 * 4, z = z0 + 160 + n / 28 * 4;
+            int x = x0 + n % 28 * 4, z = z0 + SMALL + n / 28 * 4;
             MachineShots.solo(w, x, y0, z, k, 2 + n % 4);
             all.add((TileSoloMachine) w.getTileEntity(x, y0, z));
             n++;
@@ -73,7 +80,7 @@ final class LateSaveTest {
     }
 
     private void clear() {
-        for (int x = x0 - 8; x < x0 + 144; x++) for (int z = z0 - 8; z < z0 + 184; z++) for (int h = y0 - 1; h < y0 + 10; h++) if (!w.isAirBlock(x, h, z)) w.setBlock(x, h, z, Blocks.air, 0, 2);
+        for (int x = x0 - 8; x < x0 + WIDE; x++) for (int z = z0 - 8; z < z0 + DEEP; z++) for (int h = y0 - 1; h < y0 + 14; h++) if (!w.isAirBlock(x, h, z)) w.setBlock(x, h, z, Blocks.air, 0, 2);
     }
 
     /** Those that work tick by tick in their own way never hold a job's outputs back. */
@@ -102,10 +109,10 @@ final class LateSaveTest {
             b.overclock = n % 4;
             b.circuit = n % 25;
             b.setMode(1);
-            b.slots[0] = new ItemStack(Items.iron_ingot, 1 + n);
+            b.slots[0] = new ItemStack(Items.iron_ingot, 1 + n % 64);
             b.slots[TileRecipeMachine.IN + 8] = new ItemStack(Items.gold_ingot, 64);
             if (holds(b)) {
-                b.held[n % TileRecipeMachine.HOLD] = new ItemStack(Items.diamond, n);
+                b.held[n % TileRecipeMachine.HOLD] = new ItemStack(Items.diamond, 1 + n % 64);
                 b.holding = true;
             }
             if (b.fluidIn.length > 0) b.fluidIn[0] = new FluidStack(FluidRegistry.WATER, 100 + n);
@@ -132,6 +139,7 @@ final class LateSaveTest {
     private void load() throws Exception {
         int n = 0, same = 0, whole = 0;
         String s = "";
+        loaded();
         for (String l : Files.readAllLines(file().toPath(), StandardCharsets.UTF_8)) {
             String[] p = l.split(" ", 3);
             n++;
@@ -162,8 +170,8 @@ final class LateSaveTest {
             }
             int got = 0;
             for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + TileRecipeMachine.OUT; i++) if (b.slots[i] != null && b.slots[i].getItem() == Items.diamond) got += b.slots[i].stackSize;
-            if (got == (holds(b) ? n : 0) && !b.holding && (!(b instanceof TileGrandMachine) || ((TileGrandMachine) b).length > 0)) whole++;
-            else s += b.kind().id() + " gave back " + got + " of " + n + "; ";
+            if (got == (holds(b) ? 1 + n % 64 : 0) && !b.holding && (!(b instanceof TileGrandMachine) || ((TileGrandMachine) b).length > 0)) whole++;
+            else s += b.kind().id() + " gave back " + got + " of " + (1 + n % 64) + ", length " + b.length + ", holding " + b.holding + ", status " + b.status + "/" + b.why + ", clock " + b.clock + ", in the world " + (w.getTileEntity(b.xCoord, b.yCoord, b.zCoord) == b) + ", slots " + java.util.Arrays.toString(java.util.Arrays.copyOfRange(b.slots, 9, 18)) + "; ";
         }
         if (s.length() > 1500) s = s.substring(0, 1500);
         SelfTest.check(n > 35 && same == n, "all " + n + " hold just what they held before the restart (" + same + ") (" + s + ")");
@@ -175,7 +183,9 @@ final class LateSaveTest {
         StringBuilder s = new StringBuilder();
         double most = 0, sum = 0;
         int n = 0;
-        for (TileSoloMachine b : build()) {
+        List<TileSoloMachine> built = build();
+        for (TileSoloMachine b : built.subList(0, 12)) for (int i = 0; i < 20_000; i++) b.updateEntity(); // Java warms up
+        for (TileSoloMachine b : built) {
             SoloSelfTest.fresh(b);
             b.owner = OWNER;
             if (!PowerRules.solar(b.kind())) SoloSelfTest.tier(b, 8);

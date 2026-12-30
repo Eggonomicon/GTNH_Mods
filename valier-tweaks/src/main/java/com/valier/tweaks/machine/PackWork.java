@@ -183,7 +183,7 @@ final class PackWork extends GrandWork {
     }
     private static boolean valid(GTRecipe r) {
         if(r==null || !r.mEnabled || r.mFakeRecipe || r.mHidden || r.mSpecialItems!=null || r.mEUt<=0
-            || r.mDuration<1 || r.mDuration>1000000 || r.mFluidInputs==null || r.mFluidInputs.length!=0
+            || r.mDuration<1 || r.mDuration>GrandWork.LONGEST || r.mFluidInputs==null || r.mFluidInputs.length!=0
             || r.mFluidOutputs==null || r.mFluidOutputs.length!=0 || r.mInputs==null || r.mInputs.length<1
             || r.mInputs.length>FEED+1 || r.mOutputs==null || r.mOutputs.length<1 || r.mOutputs.length>9)return false;
         boolean uses=false;
@@ -251,7 +251,7 @@ final class PackWork extends GrandWork {
                 || !(m.carry>=0 && m.carry<=4) || !ItemVoltageCore.is(m.slots[TileSoloMachine.CORE])
                 || m.slots[TileSoloMachine.CORE].stackSize!=1 || m.slots[TileSoloMachine.CORE].hasTagCompound()
                 || j==null || j.extra==null || j.made!=0 || j.parallel<1 || j.parallel>parallel(m)
-                || !(j.done>=0 && j.done<j.total && j.total<=1000000 && j.bonus>=0 && j.bonus<=TileRecipeMachine.BONUS[3]*j.done+1e-6)
+                || !(j.done>=0 && j.done<j.total && j.total<=GrandWork.LONGEST && j.bonus>=0 && j.bonus<=TileRecipeMachine.BONUS[3]*j.done+1e-6)
                 || !(j.power>0 && j.power<=m.volts()) || j.eut<1 || j.eut>m.volts()
                 || j.fluid==null || j.fluid.length>0 || j.fluidChance==null || j.fluidChance.length>0
                 || j.out==null || j.out.length==0 || j.out.length>9 || j.chance==null || j.chance.length!=j.out.length

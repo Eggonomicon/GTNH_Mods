@@ -24,6 +24,9 @@ import gtPlusPlus.core.item.chemistry.IonParticles;
  */
 abstract class GrandWork extends SoloWork {
 
+    /** The longest recipe any of them takes, in ticks: GregTech has some of 13 million. */
+    static final int LONGEST = 100_000_000;
+
     /** 2.24.0: whether this tick can finish the batch: the time to look at everything once more. */
     static boolean last(TileGrandMachine m, TileRecipeMachine.Job j) {
         return j.total - j.done <= TileRecipeMachine.MULT[m.overclock] + m.carry;

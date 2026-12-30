@@ -249,7 +249,7 @@ final class PrismWork extends GrandWork {
     private static GTRecipe lookup(TileGrandMachine m,ItemStack[] in,FluidStack[] fl,Stock h) {
         GTRecipe r=SteamRecipes.find(RecipeMaps.quantumForceTransformerRecipes,in,fl,2L*m.volts(),null);
         if (r==null || !r.mEnabled || r.mFakeRecipe || r.mHidden || r.mNeedsEmptyOutput || r.mSpecialItems!=null
-            || r.mEUt<1 || r.mEUt>2L*m.volts() || r.mDuration<=0 || r.mDuration>1000000
+            || r.mEUt<1 || r.mEUt>2L*m.volts() || r.mDuration<=0 || r.mDuration>GrandWork.LONGEST
             || r.mInputs==null || r.mInputs.length>6 || r.mOutputs==null || r.mOutputs.length>6
             || r.mFluidInputs==null || r.mFluidInputs.length>6 || r.mFluidOutputs==null || r.mFluidOutputs.length>6
             || r.mInputs.length+r.mFluidInputs.length<1 || r.mOutputs.length+r.mFluidOutputs.length<1
@@ -548,7 +548,7 @@ final class PrismWork extends GrandWork {
             if (m.own.hasKey(LAST) && (!m.own.hasKey(LAST,4) || m.own.getLong(LAST)>=now)) return false;
             m.used=m.level=0; m.onMagic=false; m.carry=0;
             TileRecipeMachine.Job j=m.job;
-            if (j==null || j.extra==null || !(j.done>=0 && j.done<j.total && j.total<=500000 && j.power>0 && j.power<=2L*m.volts())
+            if (j==null || j.extra==null || !(j.done>=0 && j.done<j.total && j.total<=GrandWork.LONGEST && j.power>0 && j.power<=2L*m.volts())
                 || m.tier()!=j.extra.getInteger("Tier105") || !m.owner.toString().equals(j.extra.getString("Owner105"))) return stopped(m);
             double left=j.total-j.done;
             double due=j.power*Math.min(1,left);

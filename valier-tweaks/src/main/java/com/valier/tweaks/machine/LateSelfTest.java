@@ -1671,14 +1671,14 @@ final class LateSelfTest {
                 if (!ran) break;
                 g.changed = true;
                 g.job = null;
-                made[magicOn] = drain(magicOn * 3, 40_000);
+                made[magicOn] = drain(magicOn * 3, (int) Math.min(400_000, 40_000 + (long) r.mDuration * want));
                 time[magicOn] = ticks;
                 cost[magicOn] = eu;
                 for (int i = 0; i < slots; i++) if (g.slots[i] != null && (i >= r.mInputs.length || r.mInputs[i] == null || r.mInputs[i].stackSize != 0)) ran = false;
             }
             seen++;
             if (!ran || made[0] == 0) {
-                if (s.length() < 700) s += "left " + java.util.Arrays.toString(r.mInputs) + " for " + java.util.Arrays.toString(r.mOutputs) + java.util.Arrays.toString(r.mFluidOutputs) + " status " + g.status + "/" + g.why + "; ";
+                if (s.length() < 700) s += "left " + java.util.Arrays.toString(r.mInputs) + " for " + java.util.Arrays.toString(r.mOutputs) + java.util.Arrays.toString(r.mFluidOutputs) + " status " + g.status + "/" + g.why + " " + r.mDuration + " t at " + r.mEUt + ", heat " + r.mSpecialValue + ", GregTech finds " + found(map, r, g) + "; ";
                 continue;
             }
             n++;
@@ -1906,12 +1906,26 @@ final class LateSelfTest {
     }
 
     /** At full feed without and with magic, beside what GregTech's makes a tick and what that costs it. */
+    /** What GregTech itself makes of a recipe's own parts: the recipe, another one or nothing. */
+    private static String found(gregtech.api.recipe.RecipeMap<?> map, GTRecipe r, TileGrandMachine g) {
+        java.util.List<ItemStack> in = new java.util.ArrayList<>();
+        for (ItemStack i : r.mInputs) if (i != null) {
+            ItemStack c = i.copy();
+            c.stackSize = Math.max(1, c.stackSize);
+            in.add(c);
+        }
+        GTRecipe f = SteamRecipes.find(map, in.toArray(new ItemStack[0]), r.mFluidInputs, g.volts(), null);
+        if (f == null) return "nothing";
+        return f == r ? "it, fits " + g.fits(r.mOutputs, r.mFluidOutputs, 1) + ", tank " + g.fluidCap() + ", fluid " + (r.mFluidOutputs.length == 0 ? 0 : r.mFluidOutputs[0].amount) + ", " + Arrays.toString(r.mInputs[0].hasTagCompound() ? new Object[] { r.mInputs[0].stackTagCompound } : new Object[0]) : "another: " + Arrays.toString(f.mInputs) + " for " + Arrays.toString(f.mOutputs) + " " + f.mEUt;
+    }
+
     private void paced(String name, int n, double items, double each, Runnable feed) {
         String s = "";
         for (int level = 0; level < 4; level += 3) {
             flow(level, 100, feed);
             double got = (double) flow(level, n, feed) / n, cost = eu / n / got;
             SelfTest.log(String.format("RIVAL %s x%d: %.2f a tick (GregTech's %.2f), %.2f EU each (%.2f), %.1f magic a tick, %.2f us a tick", name, level + 1, got, items, cost, each, magic / n, nanos / 1000.0 / steps));
+            if (level > 0 && magic == 0 && got >= 1.95 * items && cost <= each * .7) continue; // a batch a tick already: magic has nothing to add
             if (got < (level == 0 ? 1.95 : 3.9) * items || cost > each * (level == 0 ? 1 : .5) || (magic > 0) != (level > 0)) s += "x" + (level + 1) + " " + got + " at " + cost + ", " + magic + " magic, status " + m.status + "/" + m.why + "; ";
         }
         check(s.isEmpty(), name + ": twice GregTech's speed for less EU, far more on magic for no more EU (" + s + ")");

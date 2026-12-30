@@ -243,7 +243,7 @@ final class EmberWork extends SoloWork {
         for (FluidStack f:fl) if (f.tag!=null) return null;
         GTRecipe r=SteamRecipes.find(RecipeMaps.blastFurnaceRecipes,in,fl,m.volts(),m.last);
         if (r==null || r.mFakeRecipe || !r.mEnabled || r.mSpecialItems!=null || r.mNeedsEmptyOutput
-            || r.mEUt<=0 || r.mEUt>m.volts() || r.mDuration<1 || r.mDuration>200000
+            || r.mEUt<=0 || r.mEUt>m.volts() || r.mDuration<1 || r.mDuration>GrandWork.LONGEST
             || r.mInputs.length>9 || r.mOutputs.length>9 || r.mFluidOutputs.length>m.fluidOut.length
             || r.mSpecialValue<0 || r.mOutputs.length+r.mFluidOutputs.length==0) return null;
         boolean real=false;
@@ -288,7 +288,7 @@ final class EmberWork extends SoloWork {
         if (j.eut>m.volts()) {m.status=TileSoloMachine.BETTER_CORE;return false;}
         int duration=j.extra.getInteger(DURATION),kelvin=j.extra.getInteger(K);
         long progress=j.extra.getLong(PAID),total=(long)duration*j.parallel;
-        if (duration<1 || duration>200000 || progress<0 || progress>=total || kelvin<0) return false;
+        if (duration<1 || duration>GrandWork.LONGEST || progress<0 || progress>=total || kelvin<0) return false;
         int surplus=capacity(m)-kelvin;
         if (surplus<0) {m.status=TileSoloMachine.COLD;return false;}
         // VT224 perfect clock steps. Reserve actual combined watts and apply the native 5% heat discounts.

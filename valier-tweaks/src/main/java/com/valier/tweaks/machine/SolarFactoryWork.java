@@ -206,7 +206,7 @@ final class SolarFactoryWork extends GrandWork {
      * A positive wafer count is appended by the machine, not by the recipe map. */
     private static boolean supported(GTRecipe r,int mark,int w) {
         if(r==null || !r.mEnabled || r.mFakeRecipe || !r.mHidden || r.mNeedsEmptyOutput || r.mSpecialItems!=null
-            || r.mEUt<=0 || r.mDuration<=0 || r.mDuration>1000000 || r.mInputs==null || r.mInputs.length<1 || r.mInputs.length>9
+            || r.mEUt<=0 || r.mDuration<=0 || r.mDuration>GrandWork.LONGEST || r.mInputs==null || r.mInputs.length<1 || r.mInputs.length>9
             || r.mOutputs==null || r.mOutputs.length!=1 || r.mFluidInputs==null || r.mFluidInputs.length>3
             || r.mFluidOutputs==null || r.mFluidOutputs.length!=0 || mark<1 || mark>3 || w<0 || w>7)return false;
         boolean used=false;

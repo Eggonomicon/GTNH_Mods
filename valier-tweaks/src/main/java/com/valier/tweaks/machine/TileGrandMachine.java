@@ -623,6 +623,7 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     void work() {
         if (posed()) return;
+        spill();
         if (kind() == GrandKind.XL_EXCHANGER || kind() == GrandKind.DEEP_RIG) {
             SoloWork w = MachineProfile.gregTech() && MachineProfile.canRun(this) ? GrandWork.of(kind()) : null;
             if (w == null) {

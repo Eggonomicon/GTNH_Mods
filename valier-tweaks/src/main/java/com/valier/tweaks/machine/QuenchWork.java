@@ -102,7 +102,7 @@ final class QuenchWork extends ImplosionWork {
     }
     static boolean supported(GTRecipe r,ItemStack selector) {
         if (r==null || !r.mEnabled || r.mFakeRecipe || r.mSpecialItems!=null || r.mNeedsEmptyOutput
-            || r.mDuration<1 || r.mDuration>200000 || r.mEUt<1 || r.mInputs.length>3 || r.mOutputs.length<1
+            || r.mDuration<1 || r.mDuration>GrandWork.LONGEST || r.mEUt<1 || r.mInputs.length>3 || r.mOutputs.length<1
             || r.mOutputs.length>3 || r.mFluidInputs.length!=0 || r.mFluidOutputs.length!=0) return false;
         boolean program=false;
         for (ItemStack s:r.mInputs) {

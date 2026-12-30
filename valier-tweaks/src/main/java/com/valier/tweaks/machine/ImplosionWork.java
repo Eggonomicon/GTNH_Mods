@@ -134,7 +134,7 @@ class ImplosionWork extends SoloWork {
 
     boolean validRecipe(GTRecipe r) {
         if (r==null || !r.mEnabled || r.mFakeRecipe || r.mNeedsEmptyOutput || r.mSpecialItems!=null
-            || r.mEUt<1 || r.mDuration<1 || r.mDuration>200000 || r.mInputs.length>inputs
+            || r.mEUt<1 || r.mDuration<1 || r.mDuration>GrandWork.LONGEST || r.mInputs.length>inputs
             || r.mOutputs.length>2 || r.mFluidInputs.length>1 || r.mFluidOutputs.length>1) return false;
         boolean item=false, output=false;
         for (ItemStack a:r.mInputs) if (a!=null && a.stackSize>0) item=true;
@@ -225,7 +225,7 @@ class ImplosionWork extends SoloWork {
             || j.eut<=0 || j.parallel<1 || j.parallel>100000 || j.made!=0) return false;
         int duration=j.extra.getInteger(DURATION);
         long progress=j.extra.getLong(PROGRESS), total=(long)duration*j.parallel;
-        if (duration<1 || duration>200000 || progress<0 || progress>=total) return false;
+        if (duration<1 || duration>GrandWork.LONGEST || progress<0 || progress>=total) return false;
         int grade=stroke.grade;
         long remaining=total-progress;
         long ceiling=(long)(m.amps()*m.volts()*(long)divisor(duration)/(9.0*j.eut));

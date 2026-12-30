@@ -205,7 +205,7 @@ final class MegaCrackerWork extends GrandWork {
         GTRecipe r=SteamRecipes.find(RecipeMaps.crackingRecipes,new ItemStack[]{selector},
             new FluidStack[]{feed.copy(),gas.copy()},6L*m.volts(),null);
         if (r==null || !r.mEnabled || r.mFakeRecipe || r.mHidden || r.mNeedsEmptyOutput || r.mSpecialItems!=null
-            || r.mSpecialValue!=0 || r.mEUt<1 || r.mEUt>6L*m.volts() || r.mDuration<=0 || r.mDuration>1000000
+            || r.mSpecialValue!=0 || r.mEUt<1 || r.mEUt>6L*m.volts() || r.mDuration<=0 || r.mDuration>GrandWork.LONGEST
             || r.mInputs==null || r.mInputs.length!=1 || r.mInputs[0]==null || r.mInputs[0].hasTagCompound()
             || !selector.isItemEqual(r.mInputs[0]) || r.mInputs[0].stackSize!=0 || r.mOutputs==null || r.mOutputs.length!=0
             || r.mFluidInputs==null || r.mFluidInputs.length!=2 || r.mFluidOutputs==null || r.mFluidOutputs.length!=1

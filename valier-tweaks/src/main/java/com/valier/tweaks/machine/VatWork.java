@@ -196,7 +196,7 @@ final class VatWork extends GrandWork {
     }
 
     private static boolean valid(GTRecipe r) {
-        if (r==null || !r.mEnabled || r.mFakeRecipe || r.mHidden || r.mEUt<=0 || r.mDuration<1 || r.mDuration>1000000
+        if (r==null || !r.mEnabled || r.mFakeRecipe || r.mHidden || r.mEUt<=0 || r.mDuration<1 || r.mDuration>GrandWork.LONGEST
             || r.mNeedsEmptyOutput || r.mSpecialItems!=null && !(r.mSpecialItems instanceof ItemStack)
             || r.mInputs==null || r.mInputs.length>6 || r.mOutputs==null || r.mOutputs.length>2
             || r.mFluidInputs==null || r.mFluidInputs.length!=1 || !fluid(r.mFluidInputs[0]) || r.getFluidInputChance(0)!=10000
