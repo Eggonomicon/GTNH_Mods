@@ -25,6 +25,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.valier.tweaks.TweaksConfig;
 import com.valier.tweaks.ValierTweaks;
 
 import betterquesting.api.properties.NativeProps;
@@ -45,8 +46,8 @@ import betterquesting.questing.QuestLineDatabase;
  * default). The line and its quests come from {@code assets/valiertweaks/quests/bundle.json} in the jar, written by
  * {@code tools/build_quests.py}.
  * <ul>
- * <li>Two quests of the pack, on the Vending Machine and its uplink, get our steps under their own text
- * ({@link #lessons}). Nothing else of the pack is changed.</li>
+ * <li>Two quests of the pack, on the Vending Machine and its uplink, can get our steps under their own text
+ * ({@link #lessons}; {@code questsPackLessons}, off by default). Nothing else of the pack is changed.</li>
  * <li>Apart from that it only ever adds or updates the bundle's own quests and line (fixed ids: uuid5 of
  * {@code valiertweaks:quest:<key>} and {@code valiertweaks:questline:<key>}). It never removes or changes anyone
  * else's quests or lines, and never touches progress: a quest it updates keeps every player's progress.</li>
@@ -291,7 +292,7 @@ public final class QuestInstaller {
                 if (now.hasNoTags() || now.equals(emptyProgress(e.tag))) restore.add(e.id);
             }
             r.restorable = restore.size();
-            r.lessons = lessons(true);
+            r.lessons = TweaksConfig.questsPackLessons ? lessons(true) : 0;
             if (dryRun) return finish(r);
             if (!r.changed()) {
                 STASH.clear(); // nothing was taken out: the kept progress isn't needed
@@ -329,7 +330,7 @@ public final class QuestInstaller {
                     .readProgressFromNBT(STASH.get(id), false);
                 r.progressRestored++;
             }
-            lessons(false);
+            if (TweaksConfig.questsPackLessons) lessons(false);
             STASH.clear(); // what wasn't given back stays where it is: nothing to bring back later
             SaveLoadHandler.INSTANCE.markDirty();
             MinecraftServer server = MinecraftServer.getServer();

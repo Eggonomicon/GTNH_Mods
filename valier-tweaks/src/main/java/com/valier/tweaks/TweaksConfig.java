@@ -54,6 +54,7 @@ public final class TweaksConfig {
     public static int barrelControllerMax = 2048;
     public static int barrelControllerRange = 64;
     public static boolean questsAutoInstall = true;
+    public static boolean questsPackLessons = false;
     public static int[] satchelSlots = com.valier.tweaks.storage.SatchelTier.SLOTS.clone();
     public static int[] satchelPerSlot = com.valier.tweaks.storage.SatchelTier.PER_SLOT.clone();
     public static int[] flaskTanks = com.valier.tweaks.storage.SatchelTier.TANKS.clone();
@@ -413,6 +414,9 @@ public final class TweaksConfig {
             + "BetterQuesting's quest database by itself at server start and after /bq_admin default load (a pack update), "
             + "when it is missing or out of date. It only adds or updates its own quests, keeps everyone's progress, and "
             + "backs up the quest database first (world/betterquesting/backup/valiertweaks-*).");
+        questsPackLessons = c.getBoolean("questsPackLessons", cat, false, "Also put a few steps of ours under the text of two "
+            + "of GTNH's own quests, on the Vending Machine and its uplink. Their own text and everyone's progress stay. "
+            + "Switched off again, the steps already there stay until the pack's quests are loaded afresh.");
         cat = "satchels";
         c.setCategoryComment(cat, "Valier Satchels (items) and Flasks (fluids). Seven tiers each: LV, MV, HV, EV, IV, LuV, "
             + "Creative (Creative is endless whatever these say). Slots and tanks: 1 to 54.");

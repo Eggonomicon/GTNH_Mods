@@ -24,6 +24,8 @@ public final class ValierRecipes {
 
     /** What the assembler recipes made so far make. */
     public static final List<ItemStack> made = new ArrayList<>();
+    /** What could not be made, for want of an input; the self-test wants none. */
+    public static final List<String> failed = new ArrayList<>();
 
     private ValierRecipes() {}
 
@@ -44,6 +46,7 @@ public final class ValierRecipes {
             Gt.assembler(out, seconds, eut, inputs);
             made.add(out.copy());
         } catch (Throwable e) {
+            failed.add(out.getDisplayName());
             ValierTweaks.LOG.warn("Couldn't add the assembler recipe for " + out.getDisplayName(), e);
         }
     }

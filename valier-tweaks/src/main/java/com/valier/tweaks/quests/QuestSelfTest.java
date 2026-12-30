@@ -149,15 +149,25 @@ public final class QuestSelfTest {
             QuestInstaller.Result dry = QuestInstaller.install("self-test: dry run", true);
             IQuest coins = qdb.get(java.util.UUID.fromString("31c9a88c-6249-4b79-bc7d-2e9ce2894999"));
             if (coins != null) {
-                String full = coins.getProperty(NativeProps.DESC), mark = "\n\n§eBuild your first counter§r";
-                boolean there = full.contains(mark) && full.indexOf(mark) == full.lastIndexOf(mark) && full.startsWith("Finally, a use for all of these coins!");
+                String mark = "\n\n§eBuild your first counter§r", own = coins.getProperty(NativeProps.DESC);
+                if (own.contains(mark)) own = own.substring(0, own.indexOf(mark));
+                coins.setProperty(NativeProps.DESC, own);
                 NBTTagCompound done = coins.writeProgressToNBT(new NBTTagCompound(), null);
-                coins.setProperty(NativeProps.DESC, full.substring(0, Math.max(0, full.indexOf(mark))));
+                boolean wanted = TweaksConfig.questsPackLessons;
+                TweaksConfig.questsPackLessons = false;
+                QuestInstaller.install("self-test: the pack's quests left alone", false);
+                boolean alone = own.equals(coins.getProperty(NativeProps.DESC));
+                TweaksConfig.questsPackLessons = true;
                 int left = QuestInstaller.lessons(true);
-                QuestInstaller.lessons(false);
-                SelfTest.check(there && left == 1 && full.equals(coins.getProperty(NativeProps.DESC)) && QuestInstaller.lessons(true) == 0
+                QuestInstaller.install("self-test: steps under the pack's quests", false);
+                TweaksConfig.questsPackLessons = wanted;
+                String full = coins.getProperty(NativeProps.DESC);
+                SelfTest.check(alone && left > 0 && own.startsWith("Finally, a use for all of these coins!") && full.startsWith(own + mark)
+                    && full.indexOf(mark) == full.lastIndexOf(mark) && QuestInstaller.lessons(true) == 0
                     && done.equals(coins.writeProgressToNBT(new NBTTagCompound(), null)),
-                    "quests: the pack's Vending Machine quest keeps its text and progress, with our steps under it once (" + there + ", " + left + ")");
+                    "quests: the pack's Vending Machine quest is left alone unless switched on; then it keeps its text and progress, with our steps under it once (" + alone + ", " + left + ")");
+                coins.setProperty(NativeProps.DESC, own);
+                qdb.remove(first);
             }
             SelfTest.check(dry.added == 1 && qdb.get(first) == null, "quests: a dry run counts 1 to add and adds nothing");
             TweaksConfig.questsAutoInstall = false;

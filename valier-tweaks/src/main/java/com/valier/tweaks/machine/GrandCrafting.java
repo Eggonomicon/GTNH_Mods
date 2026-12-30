@@ -297,7 +297,12 @@ final class GrandCrafting {
                 continue;
             }
             if (k == GrandKind.FISHING) {
-                if (!MachineProfile.gregTech() || !FishingWork.available()) continue;
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) { // GregTech names its sheet metal only after our recipes
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!FishingWork.available()) continue;
                 gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList bin =
                     gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Casing_FishPond;
                 ValierRecipes.assembler(ItemContainment.pack(8,1),20,480,
