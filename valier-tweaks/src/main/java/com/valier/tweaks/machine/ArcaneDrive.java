@@ -44,6 +44,7 @@ final class ArcaneDrive {
         if (k == GrandKind.SMELTERY) return SmelteryWork.MIN_TIER;
         if (k == GrandKind.DECAY) return DecayWork.MIN_TIER;
         if (k == GrandKind.PLASMA) return PlasmaWork.MIN_TIER;
+        if (k == GrandKind.COLLIDER) return CollideWork.MIN_TIER;
         if (k == GrandKind.ARENA) return ArenaWork.MIN_TIER;
         if (k == GrandKind.QUANTUM) return QuantumWork.MIN_TIER;
         if (k == GrandKind.LFTR) return 4;

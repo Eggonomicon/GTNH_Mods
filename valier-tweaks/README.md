@@ -1231,6 +1231,11 @@ ever, and animals already there stay. Setting: `pdimNoAnimals` (default true).
 
 Personal Space is optional: without it, `/pdim peaceful` simply finds no personal dimensions.
 
+## Celestial Collider (2.25.0)
+
+- **Celestial Collider** (7 x 7 x 5): GregTech's Beam Crafter and Large Hadron Collider in one. All 25 recipes for 40% of the EU, at least twice as fast on the same power, up to 1,024 at once in one job.
+- 64 CMS, ATLAS, ALICE or LHCb casings in the middle tray open the particles of that detector. Electrons, protons, neutrons, alpha particles and omega baryons need none.
+
 ## Nightward, Essentia Smeltery and a faster Grid Controller (2.25.0)
 
 - **Arcane Nightward**: no monsters or bats spawn around it. 1.3 to 1.5 times the reach of GregTech's Monster Repellator for a quarter of its EU, and it can be told to reach less. It costs 0.3 us a tick.

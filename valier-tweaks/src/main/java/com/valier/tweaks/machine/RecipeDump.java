@@ -22,6 +22,8 @@ public final class RecipeDump {
         int n = 0;
         for (SoloKind k : SoloKind.ALL) for (int i = 0; i < Math.max(1, k.modes.length); i++) if (!SoloRecipes.crafts(k, i)) n += dump(dir, k.id + (i > 0 ? "_" + i : ""), SoloRecipes.map(k, i));
         for (GrandKind k : GrandKind.ALL) for (int i = 0; i < Math.max(1, k.modes().length); i++) n += dump(dir, k.id + (i > 0 ? "_" + i : ""), GrandRecipes.map(k, i));
+        String more = System.getenv("VALIER_DUMP"); // any of GregTech's own pages by name, too
+        if (more != null) for (java.util.Map.Entry<String, RecipeMap<?>> e : RecipeMap.ALL_RECIPE_MAPS.entrySet()) if (e.getKey().matches(more)) n += dump(dir, "gt_" + e.getKey().replaceAll("[^A-Za-z0-9.]", "_"), e.getValue());
         SelfTest.check(n > 1000, n + " recipes written to " + dir.getAbsolutePath());
         SelfTest.summary();
     }

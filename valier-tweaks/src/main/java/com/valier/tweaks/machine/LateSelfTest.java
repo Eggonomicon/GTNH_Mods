@@ -55,9 +55,12 @@ final class LateSelfTest {
         this.t = t;
     }
 
+    static final int LAST = System.getenv("VALIER_LATE") == null ? 0 : Integer.parseInt(System.getenv("VALIER_LATE"));
+
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward }) {
+        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide };
+        for (Part q : LAST > 0 ? java.util.Arrays.copyOfRange(all, all.length - LAST, all.length) : all) {
             l.nanos = l.steps = 0;
             try {
                 q.go();
@@ -2979,6 +2982,139 @@ final class LateSelfTest {
         check(g.slots[0].stackSize == 64 && g.job == null && g.why == TileRecipeMachine.FULL, "Essentia Smeltery: full, it takes nothing in");
         check(!g.burnsEssentia() && g.takeEssentia("terra", 64) == 64, "Essentia Smeltery: tubes take essentia out, and it burns none of it");
         g.essentia.clear();
+    }
+
+    // ---- the Celestial Collider -----------------------------------------------------------------------------------------------
+
+    private void detectors(TileGrandMachine g, int on) {
+        for (int f = 0; f < 4; f++) g.slots[ComponentSlots.FIRST + f] = (on & 1 << f) != 0 ? many(CollideWork.casing(f), CollideWork.STACK) : null;
+    }
+
+    /** What came out of one product: taken away, so that there is always room. */
+    private int take(TileGrandMachine g, ItemStack what) {
+        int n = 0;
+        for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + TileRecipeMachine.OUT; i++) if (g.slots[i] != null && TileMachine.same(g.slots[i], what)) {
+            n += g.slots[i].stackSize;
+            g.slots[i] = null;
+        }
+        return n;
+    }
+
+    /** Every recipe of the Beam Crafter against GregTech's collider at its cheapest: one turn round, 60 particles a second, nothing lost. */
+    private void collide() {
+        TileGrandMachine g = stand(GrandKind.COLLIDER);
+        String s = "", odd = "";
+        int n = 0;
+        nanos = steps = 0;
+        for (gregtech.api.util.GTRecipe r : CollideWork.all()) {
+            n++;
+            gregtech.loaders.postload.recipes.beamcrafter.BeamCrafterMetadata d = CollideWork.of(r);
+            String name = r.mOutputs.length > 0 ? r.mOutputs[0].getDisplayName() : r.mFluidOutputs[0].getLocalizedName();
+            int core = Math.max(CollideWork.MIN_TIER, ItemVoltageCore.requiredTier(r.mEUt)), chance = r.mOutputs.length > 0 ? r.getOutputChance(0) : 10_000;
+            double[] rate = new double[2];
+            for (int k = 0; k < 2; k++) { // GregTech's: two sources, or one source of 60 a second into the collider
+                int id = k == 0 ? d.particleID_A : d.particleID_B;
+                if (CollideWork.source(id) == 0) rate[k] = 60 * CollideWork.perTurn(id) / 20;
+                else for (gregtech.api.util.GTRecipe q : gtnhlanth.api.recipe.LanthanidesRecipeMaps.sourceChamberRecipes.getAllRecipes()) {
+                    gtnhlanth.common.tileentity.recipe.beamline.SourceChamberMetadata b = q.getMetadata(gtnhlanth.api.recipe.LanthanidesRecipeMaps.SOURCE_CHAMBER_METADATA);
+                    if (b != null && b.particleID == id) rate[k] = Math.max(rate[k], (double) b.rate / q.mDuration * (d.particleID_A == d.particleID_B ? 2 : 1));
+                }
+            }
+            double theirs = d.particleID_A == d.particleID_B ? (d.amount_A + d.amount_B) / rate[0] : Math.max(d.amount_A / rate[0], d.amount_B / rate[1]), bill = CollideWork.donorEu(d);
+            boolean hit = CollideWork.source(d.particleID_A) == 0 || CollideWork.source(d.particleID_B) == 0;
+            for (int level = 0; level < 4; level += 3) {
+                fresh(core);
+                detectors(g, 15);
+                int p = Math.max(1, Math.min(8, 512 / Math.max(1, r.mInputs.length > 0 && r.mInputs[0] != null ? r.mInputs[0].stackSize : 1)));
+                lay(g, r, p);
+                eu = ticks = 0;
+                double got = 0, want = 0;
+                while (g.finished < p && ticks < 400_000 && (ticks < 40 || g.job != null)) step(level);
+                if (r.mOutputs.length > 0) {
+                    got = take(g, r.mOutputs[0]);
+                    want = p * r.mOutputs[0].stackSize;
+                } else for (int i = 0; i < g.fluidOut.length; i++) if (g.fluidOut[i] != null) {
+                    got += g.fluidOut[i].amount;
+                    want = p * r.mFluidOutputs[0].amount;
+                }
+                // GregTech's collider on the power this one has here
+                double power = g.amps() * (double) g.volts(), same = hit ? theirs * Math.max(1, 60 * gregtech.api.enums.GTValues.V[8] / power) : theirs, each = eu / p, time = ticks / (double) p;
+                String line = String.format("core %d x%d: %s in %.1f ticks for %.4g EU; GregTech's %.1f ticks on the same power for %.4g EU", core, level + 1, name, time, each, same, bill);
+                SelfTest.log("RIVAL Celestial Collider " + line);
+                if (g.finished < p || each > bill * .41 + 2 || ticks > 4 && time > same / (level == 0 ? 1.95 : 7) || chance == 10_000 && got != want || got > want) s += line + ", " + got + " of " + want + ", status " + g.status + "/" + g.why + "; ";
+            }
+            // By chance: a thousand and more at once, on magic more often
+            if (chance < 10_000 && r.mFluidInputs.length > 0) {
+                double[] share = new double[2];
+                for (int level = 0; level < 4; level += 3) {
+                    double got = 0, tried = 0;
+                    fresh(13);
+                    detectors(g, 15);
+                    for (int round = 0; round < 12; round++) {
+                        if (r.mInputs.length > 0 && r.mInputs[0].stackSize > 8) break;
+                        long was = g.finished;
+                        for (int i = 0; i < 9; i++) g.slots[i] = null;
+                        lay(g, r, 64);
+                        for (int i = 0; i < 4000 && (i < 40 || g.job != null || g.holding); i++) {
+                            step(level);
+                            got += take(g, r.mOutputs[0]);
+                        }
+                        tried += (g.finished - was) * r.mOutputs[0].stackSize;
+                    }
+                    share[level / 3] = tried == 0 ? -1 : got / tried;
+                }
+                SelfTest.log(String.format("Celestial Collider: %s comes %.3f of the time, %.3f on magic; GregTech's %.4f", name, share[0], share[1], chance / 10_000.0));
+                double off = 3.5 * Math.sqrt(chance / 1e4 * (1 - chance / 1e4) / 768) + .002;
+                if (share[0] >= 0 && (Math.abs(share[0] - chance / 1e4) > off || share[1] < Math.min(.98, chance / 1e4 * 1.4) - 2 * off)) odd += name + " " + share[0] + " and " + share[1] + " for " + chance + "; ";
+            }
+        }
+        check(n >= 20 && s.isEmpty(), "Celestial Collider: all " + n + " recipes whole, at least twice as fast on the same power, for 40% of the EU at the most (" + s + ")");
+        check(odd.isEmpty(), "Celestial Collider: chances are GregTech's, and better on magic (" + odd + ")");
+        check(nanos / 1000.0 / steps < 50, String.format("Celestial Collider: %.2f us a tick", nanos / 1000.0 / steps));
+
+        // Each detector opens its own particles and no others
+        String wrong = "";
+        for (gregtech.api.util.GTRecipe r : CollideWork.all()) for (int on = 0; on < 16; on++) {
+            fresh(13);
+            detectors(g, on);
+            lay(g, r, 1);
+            step(0);
+            gregtech.loaders.postload.recipes.beamcrafter.BeamCrafterMetadata d = CollideWork.of(r);
+            boolean may = true;
+            for (int id : new int[] { d.particleID_A, d.particleID_B }) {
+                boolean made = false;
+                for (gregtech.api.util.GTRecipe q : gtnhlanth.api.recipe.LanthanidesRecipeMaps.sourceChamberRecipes.getAllRecipes()) {
+                    gtnhlanth.common.tileentity.recipe.beamline.SourceChamberMetadata b = q.getMetadata(gtnhlanth.api.recipe.LanthanidesRecipeMaps.SOURCE_CHAMBER_METADATA);
+                    made |= b != null && b.particleID == id;
+                }
+                gtnhlanth.common.beamline.Particle p = gtnhlanth.common.beamline.Particle.getParticleFromId(id);
+                gregtech.common.tileentities.machines.multi.beamcrafting.LHCModule[] f = gregtech.common.tileentities.machines.multi.beamcrafting.LHCModule.values();
+                for (int i = 0; i < 4; i++) made |= (on & 1 << i) != 0 && f[i].acceptedParticles.contains(p);
+                may &= made;
+            }
+            boolean does = g.job != null || g.finished > 0;
+            if (does != may || !may && g.why != TileSoloMachine.LACKS) wrong += d + " with " + on + ": " + does + "/" + g.why + "; ";
+        }
+        check(wrong.isEmpty(), "Celestial Collider: each detector opens the particles GregTech's sees, no more and no less (" + (wrong.length() > 600 ? wrong.substring(0, 600) : wrong) + ")");
+        fresh(13);
+        detectors(g, 15);
+        g.slots[ComponentSlots.FIRST + 1].stackSize = 63;
+        check(CollideWork.detectors(g) == 13 && g.valid(ComponentSlots.FIRST + 7, CollideWork.casing(3)) && !g.valid(ComponentSlots.FIRST, new ItemStack(Items.redstone)), "Celestial Collider: 63 casings are no detector; only detector casings go in the middle tray");
+        gregtech.api.util.GTRecipe r = null;
+        for (gregtech.api.util.GTRecipe q : CollideWork.all()) if (q.mOutputs.length > 0 && TileMachine.same(q.mOutputs[0], CollideWork.casing(0))) r = q;
+        fresh(7);
+        lay(g, r, 1);
+        step(0);
+        check(g.job == null && g.why == TileSoloMachine.BETTER_CORE, "Celestial Collider: a ZPM core is too weak");
+        fresh(8);
+        detectors(g, 15);
+        lay(g, r, 2);
+        for (int i = 0; i < 20; i++) step(0);
+        reload();
+        g = (TileGrandMachine) m;
+        eu = ticks = 0;
+        while (g.finished < 2 && ticks < 40_000) step(0);
+        check(take(g, r.mOutputs[0]) == 8 && CollideWork.detectors(g) == 15, "Celestial Collider: a reload in the middle loses nothing, and the detectors stay");
     }
 
     // ---- the Nightward ------------------------------------------------------------------------------------------------------------

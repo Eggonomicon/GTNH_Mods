@@ -78,7 +78,7 @@ public class SoloMenu extends RecipeMenu {
 
     /** Those with a second tray of fittings: the menu's slots and tank bars follow it on both sides. */
     public static boolean usesSecondTray(MachineKind k) {
-        return k == GrandKind.ORRERY || k == GrandKind.COMPONENT || k == GrandKind.EXOTHERMIC_HEARTH || k == GrandKind.SOLAR_FACTORY || k == GrandKind.MEGA_ALLOY || k == GrandKind.NANO_FORGE || k == GrandKind.MEGA_CRACKER || k == GrandKind.PRISM || k == GrandKind.WYRM || k == GrandKind.VACUUM || k == GrandKind.HTGR || k == GrandKind.PLASMA || PowerRules.xl(k) > 0;
+        return k == GrandKind.ORRERY || k == GrandKind.COMPONENT || k == GrandKind.EXOTHERMIC_HEARTH || k == GrandKind.SOLAR_FACTORY || k == GrandKind.MEGA_ALLOY || k == GrandKind.NANO_FORGE || k == GrandKind.MEGA_CRACKER || k == GrandKind.PRISM || k == GrandKind.WYRM || k == GrandKind.VACUUM || k == GrandKind.HTGR || k == GrandKind.COLLIDER || k == GrandKind.PLASMA || PowerRules.xl(k) > 0;
     }
 
     private static int[][] layout(World w, int x, int y, int z) {
@@ -243,6 +243,7 @@ public class SoloMenu extends RecipeMenu {
             return MachineProfile.gregTech() && (m instanceof TileGrandMachine ? m.valid(slot, st) : ProcessionWork.slot(slot, st));
         if (kind == GrandKind.SOLAR_FACTORY && (slot >= 0 && slot < TileRecipeMachine.IN || ComponentSlots.extra(slot)))
             return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : SolarFactoryWork.slot(slot, st));
+        if (kind == GrandKind.COLLIDER && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && CollideWork.slot(st);
         if (kind == GrandKind.PLASMA && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && PlasmaWork.slot(slot, st);
         if (kind == GrandKind.QUANTUM && slot >= 0 && slot < TileRecipeMachine.IN) return QuantumWork.slot(st);
         if (kind == GrandKind.ARENA && slot >= 0 && slot < TileRecipeMachine.IN) return MachineProfile.gregTech() && ArenaWork.slot(slot, st);
@@ -356,6 +357,7 @@ public class SoloMenu extends RecipeMenu {
             return MachineProfile.gregTech() && (m instanceof TileGrandMachine ? m.valid(slot, st) : ProcessionWork.slot(slot, st));
         if (kind == GrandKind.SOLAR_FACTORY && (slot >= 0 && slot < TileRecipeMachine.IN || ComponentSlots.extra(slot)))
             return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : SolarFactoryWork.slot(slot, st));
+        if (kind == GrandKind.COLLIDER && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && CollideWork.slot(st);
         if (kind == GrandKind.PLASMA && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && PlasmaWork.slot(slot, st);
         if (kind == GrandKind.QUANTUM && slot >= 0 && slot < TileRecipeMachine.IN) return QuantumWork.slot(st);
         if (kind == GrandKind.ARENA && slot >= 0 && slot < TileRecipeMachine.IN) return MachineProfile.gregTech() && ArenaWork.slot(slot, st);

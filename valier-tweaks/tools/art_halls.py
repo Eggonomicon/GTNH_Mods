@@ -1,4 +1,4 @@
-"""2.25.0: the three halls' own models (Runic Metalworks, Astral Separatorium, Cinder Manufactory) the Duskbell Arena's, the Waning Vault's and the Astral Worldheart's, written straight in the form that
+"""2.25.0: the three halls' own models (Runic Metalworks, Astral Separatorium, Cinder Manufactory) the Duskbell Arena's, the Waning Vault's, the Astral Worldheart's and the Celestial Collider's, written straight in the form that
 client.art.ArtModel reads; see tools/pack_art.py for the form. Run from the repository's folder: python -I tools/art_halls.py
 """
 import json
@@ -692,6 +692,101 @@ def smeltery():
                    '.##..........##.', '.##############.', '.##############.', '..############..', '...##########...', '....#......#....', '...#........#...', '................'])
 
 
+def collider():
+    """A ring that two lights run round against each other, through a barrel of coils for each of the four forces."""
+    m = Model('celestial_collider', 7, 5, 7, 0x7CB8FF)
+    c, h, R = 56, 41, 43
+    m.plate(112, 112)
+    m.panel(c)
+    # what it stands on
+    m.tube('hull_dark', Y, c, 0, c, 9, 13, 53, 51, sides=32)
+    m.tube('gold', Y, c, 0, c, 12.6, 14, 51.6, inner=49, sides=32)
+    # the ring: a pipe of glass between two hoops
+    m.tube('hull_dark', Y, c, 0, c, h - 11, h - 6, R + 7, inner=R - 7, sides=32)
+    m.tube('gold', Y, c, 0, c, h - 6.4, h - 5, R + 7.6, inner=R - 7.6, sides=32)
+    m.tube('chamber_ice', Y, c, 0, c, h - 5, h + 5, R + 3.6, inner=R - 3.6, sides=32)
+    m.tube('gold', Y, c, 0, c, h + 5, h + 6.4, R + 7.6, inner=R - 7.6, sides=32)
+    m.tube('hull_dark', Y, c, 0, c, h + 6, h + 10, R + 7, inner=R - 7, sides=32)
+    m.tube('steel', Y, c, 0, c, h + 9.6, h + 11, R + 4, inner=R - 4, sides=32)
+    # magnets round it, and a leg under each second one
+    for k in range(16):
+        if k % 4 == 0:
+            continue
+        a = k * math.pi / 8
+        x, z = c + R * math.cos(a), c + R * math.sin(a)
+        m.tube('steel', Y, x, 0, z, h - 13, h - 5.4, 7.4, sides=8)
+        m.tube('steel', Y, x, 0, z, h + 5.4, h + 13, 7.4, sides=8)
+        m.tube('copper', Y, x, 0, z, h - 5.4, h - 3.6, 8.2, inner=5, sides=8)
+        m.tube('copper', Y, x, 0, z, h + 3.6, h + 5.4, 8.2, inner=5, sides=8)
+        m.tube('gold', Y, x, 0, z, h + 13, h + 14.4, 5.4, 3.6, sides=8)
+        for s in (-1, 1):
+            ex, ez = x + s * 7.6 * math.cos(a), z + s * 7.6 * math.sin(a)
+            m.tube('hull_dark', Y, ex, 0, ez, h - 6, h + 6, 1.7, sides=6)
+        if k % 2 == 0:
+            m.tube('hull_dark', Y, x, 0, z, 12, 28, 6, 4, sides=8)
+            m.tube('gold', Y, x, 0, z, 19, 20.6, 5.8, sides=8)
+            for s in (-1, 1):
+                m.crystal('lens', x + s * 7 * math.sin(a), 14, 23, z - s * 7 * math.cos(a), 1.8)
+    # the four detectors
+    for k, light in enumerate((0x5CE0FF, 0xFFB040, 0xFF6C9C, 0xB46CFF)):
+        ax = Z if k % 2 == 0 else X
+        x, z = ((c + R, c), (c, c + R), (c - R, c), (c, c - R))[k]
+        at = z if ax == Z else x
+        def coil(skin, a, b, r, inner=0, light=None):
+            m.tube(skin, ax, x, h, z, at + a, at + b, r, inner=inner, sides=16, light=light)
+        for s in (-1, 1):
+            coil('hull', min(s * 9, s * 14), max(s * 9, s * 14), 12.4, 6)
+            coil('gold', min(s * 13.6, s * 15), max(s * 13.6, s * 15), 11, 6)
+            coil('gold', min(s * 8, s * 9.6), max(s * 8, s * 9.6), 12.9, 6)
+        coil('hull_dark', -9, 9, 11, 8)
+        for s in (-5, 0, 5):
+            coil('copper', s - 1.4, s + 1.4, 11.9, 9)
+        m.box('hull_dark', x - (11 if ax == X else 7), 12, z - (7 if ax == X else 11), x + (11 if ax == X else 7), 31, z + (7 if ax == X else 11))
+        m.box('gold', x - (11.4 if ax == X else 7.4), 26, z - (7.4 if ax == X else 11.4), x + (11.4 if ax == X else 7.4), 27.4, z + (7.4 if ax == X else 11.4))
+        m.part = 3
+        for s in (-2.5, 2.5):
+            coil('glow', s - .7, s + .7, 11.7, 10, light)
+        m.part = 0
+        m.tube('steel', Y, x, 0, z, h + 11, h + 15, 3.4, 2.2, sides=8)
+        m.crystal('glow', x, h + 15, h + 24, z, 2.4, light)
+    # the heart: where what is hit is caught
+    m.tube('hull', Y, c, 0, c, 9, 15, 20, 17, sides=20)
+    m.tube('gold', Y, c, 0, c, 14.6, 16, 17.6, sides=20)
+    m.tube('steel', Y, c, 0, c, 16, 28, 8, 6, sides=12)
+    m.tube('gold', Y, c, 0, c, 27.6, 29, 8, sides=12)
+    m.tube('hull_dark', Y, c, 0, c, 29, 32, 10, 12, sides=16)
+    m.tube('hull_dark', Y, c, 0, c, 50, 54, 12, 9, sides=16)
+    m.tube('gold', Y, c, 0, c, 31.4, 32.8, 12.6, sides=16)
+    m.tube('gold', Y, c, 0, c, 49.4, 50.8, 12.6, sides=16)
+    ball(m, 'chamber_ice', c, h, c, 9)
+    m.tube('steel', Y, c, 0, c, 54, 66, 5, 3, sides=10)
+    m.tube('gold', Y, c, 0, c, 59, 60.4, 5.4, sides=10)
+    m.tube('gold', Y, c, 0, c, 65.4, 67, 4, sides=10)
+    m.crystal('lens', c, 67, 79, c, 3.4)
+    for k in range(4):
+        a = k * math.pi / 2 + math.pi / 4
+        x, z = c + 11 * math.cos(a), c + 11 * math.sin(a)
+        m.tube('steel', Y, x, 0, z, 32, 50, 1.6, sides=8)
+        for r in (16, 21, 26, 31):
+            m.tube('copper', Y, c + r * math.cos(a), 0, c + r * math.sin(a), h - 2.2, h + 2.2, 3.4, sides=8)
+    # the lights, one lot each way
+    for part, turn, off, light in ((1, 9, 0, 0x9CE8FF), (2, -9, math.pi / 8, 0xFFC860)):
+        m.part = part
+        m.m[part] = [0, Y, c, 0, c, turn]
+        for k in range(4):
+            for t in range(5):
+                a = off + k * math.pi / 2 - t * .07 * (1 if turn > 0 else -1)
+                m.tube('glow', Y, c + R * math.cos(a), 0, c + R * math.sin(a), h - 2.6 + t * .4, h + 2.6 - t * .4, 2.8 - t * .45, sides=8, light=light)
+    m.part = 3
+    m.tube('glow', Y, c, 0, c, h - 1, h + 1, 9.6, inner=8, sides=20)
+    m.tube('glow', Y, c, 0, c, 15.4, 16.4, 13, inner=11.4, sides=20)
+    m.crystal('glow', c, 32.6, 49.6, c, 2.2, 0xDFF4FF)
+    m.crown([(c + R * math.cos(k * math.pi / 8), h + 14, c + R * math.sin(k * math.pi / 8), 1.5) for k in range(16) if k % 4 != 0 and k % 2 == 0] + [(c - 9, 54, c, 1.6), (c + 9, 54, c, 1.6), (c, 54, c - 9, 1.6), (c, 54, c + 9, 1.6)])
+    m.save()
+    glyph(m.name, ['......####......', '....##....##....', '...#........#...', '..#....##....#..', '.#.....##.....#.', '.#..#......#..#.', '#....#....#....#', '#..#...##...#..#',
+                   '#..#...##...#..#', '#....#....#....#', '.#..#......#..#.', '.#.....##.....#.', '..#....##....#..', '...#........#...', '....##....##....', '......####......'])
+
+
 metalworks()
 separatorium()
 manufactory()
@@ -699,3 +794,4 @@ arena()
 vault()
 worldheart()
 smeltery()
+collider()

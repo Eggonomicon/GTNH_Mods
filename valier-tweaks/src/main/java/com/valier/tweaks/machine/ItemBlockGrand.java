@@ -357,6 +357,12 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "To essentia barrels by the Essentia to tag, or by tube from a hatch. No aura node, no flux.");
             return;
         }
+        if (k == GrandKind.COLLIDER) {
+            tip.add(g + "UV+ | The recipes of the Beam Crafter, with the particles of the Large Hadron Collider made on the spot.");
+            tip.add(l + "40% of the EU the particles take in GregTech's at its cheapest, and no beam to aim.");
+            tip.add(l + "64 CMS, ATLAS, ALICE and LHCb casings in the middle tray open the kinds of their detectors. They stay.");
+            return;
+        }
         if (k == GrandKind.PLASMA) {
             tip.add(g + "UIV+ | The recipes of the Transcendent Plasma Mixer and the Plasma Forge, for 80% of the EU in 40% of the time.");
             tip.add(l + "Catalyst at half price from the first recipe on. 16 heating coils go in the middle tray to forge.");

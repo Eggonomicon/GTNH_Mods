@@ -71,6 +71,8 @@ final class GrandCrafting {
                 return new Object[] { 3, SmelteryWork.donor(), ItemList.Electric_Pump_HV };
             case DECAY:
                 return new Object[] { 4, DecayWork.donor(), ItemList.Conveyor_Module_EV };
+            case COLLIDER:
+                return new Object[] { 8, CollideWork.donor(), ItemList.Field_Generator_UV };
             case PLASMA:
                 return new Object[] { 11, PlasmaWork.donor(), ItemList.Electric_Pump_UIV };
             case ARENA:
@@ -981,7 +983,7 @@ final class GrandCrafting {
                 continue;
             }
             if (k == GrandKind.QUANTUM && !QuantumWork.available() || k == GrandKind.ARENA && !ArenaWork.available() || k == GrandKind.DECAY && !DecayWork.available() || k == GrandKind.SMELTERY && !SmelteryWork.available()
-                || k == GrandKind.PLASMA && !PlasmaWork.available()) continue;
+                || k == GrandKind.PLASMA && !PlasmaWork.available() || k == GrandKind.COLLIDER && !CollideWork.available()) continue;
             Object[] o = of(k);
             int t = (Integer) o[0];
             if (k == GrandKind.PLASMA) { // from both of GregTech's

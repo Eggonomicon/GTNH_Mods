@@ -91,6 +91,10 @@ public final class SoloWorkSelfTest extends SoloSelfTest {
 
     @Override
     void tests() {
+        if (LateSelfTest.LAST > 0) { // VALIER_LATE=n: the newest n machines alone
+            part("late", () -> LateSelfTest.go(this));
+            return;
+        }
         part("rolling", () -> crafts(SoloKind.ROLLER, 60));
         part("worktable", () -> crafts(SoloKind.WORKTABLE, 300));
         part("tools", this::tools);

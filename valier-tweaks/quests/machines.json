@@ -8528,8 +8528,8 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 5
       },
-      "x": 912,
-      "y": 114,
+      "x": 870,
+      "y": 198,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -8703,8 +8703,8 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 7
       },
-      "x": 870,
-      "y": 198,
+      "x": 912,
+      "y": 114,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -12910,8 +12910,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 6
       },
-      "x": 870,
-      "y": 282,
+      "x": 954,
+      "y": 240,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -12946,8 +12946,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 7
       },
-      "x": 828,
-      "y": 240,
+      "x": 996,
+      "y": 198,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -12982,8 +12982,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 8
       },
-      "x": 828,
-      "y": 282,
+      "x": 996,
+      "y": 240,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -13018,8 +13018,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 9
       },
-      "x": 870,
-      "y": 240,
+      "x": 954,
+      "y": 198,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -13050,10 +13050,13 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 10
       },
-      "x": 828,
-      "y": 198,
+      "x": 996,
+      "y": 156,
       "requires": [
-        "machines.core_luv",
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
         {
           "key": "machines.grand_aether_lapotronic_bank",
           "type": "beside"
@@ -13084,12 +13087,9 @@
         "damage": 11
       },
       "x": 912,
-      "y": 240,
+      "y": 198,
       "requires": [
-        {
-          "key": "machines.core_luv",
-          "type": "implicit"
-        },
+        "machines.core_luv",
         {
           "key": "machines.grand_aether_lapotronic_bank",
           "type": "beside"
@@ -13191,8 +13191,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 14
       },
-      "x": 954,
-      "y": 240,
+      "x": 870,
+      "y": 282,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -13287,8 +13287,8 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 1
       },
-      "x": 996,
-      "y": 198,
+      "x": 828,
+      "y": 240,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -13737,8 +13737,8 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 14
       },
-      "x": 954,
-      "y": 198,
+      "x": 870,
+      "y": 240,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -13805,8 +13805,8 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 0
       },
-      "x": 996,
-      "y": 240,
+      "x": 828,
+      "y": 282,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -13873,13 +13873,10 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 2
       },
-      "x": 996,
-      "y": 156,
+      "x": 828,
+      "y": 198,
       "requires": [
-        {
-          "key": "machines.core_luv",
-          "type": "implicit"
-        },
+        "machines.core_luv",
         {
           "key": "machines.grand_skyfire_foundry",
           "type": "beside"
@@ -14132,9 +14129,12 @@
         "damage": 10
       },
       "x": 912,
-      "y": 198,
+      "y": 240,
       "requires": [
-        "machines.core_luv",
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
         {
           "key": "machines.grand_skyfire_foundry",
           "type": "beside"
@@ -14147,6 +14147,42 @@
             {
               "id": "valiertweaks:grand_machine_8",
               "damage": 10
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
+    },
+    {
+      "key": "machines.grand_celestial_collider",
+      "name": "§d§lCelestial Collider",
+      "desc": "§eWhy§r\nThe last quarks, tesseracts and containment units are hit with particles. GregTech wants a collider as wide as a stadium, four detectors on it, beam pipes to a second machine, and then it gives you the particles by chance. This one makes exactly the ones a recipe names, for 40% of the EU.\n\n§eTry it§r\nPut a Beam Crafter with two UV Field Generators, a UV hull, UV circuits, Runic Brass and a Runic Brass Core on a crafting table. It is seven wide, seven deep and five high. Hold G on it for the floors. Fit a UV core.\n\n§eUse it§r\n1. Look the product up in NEI on the Beam Crafter page. Put the items and fluids in.\n2. Electrons, protons, neutrons, alpha particles and omega baryons need nothing more.\n3. For any other particle put 64 CMS, ATLAS, ALICE or LHCb casings in the middle tray. The menu says which one it lacks. They are never used up, and all four fit at once.\n4. Name a barrel for the product under Items to.\n\n§eCheck the result§r\nThe menu lists the detectors it sees. Start with a cheap recipe: a Stable Lepton Containment Unit takes under four ticks at UV.\n\n§eOverclock it§r\nOn magic it goes up to four times as fast for the same EU, and a product that comes by chance comes up to three times as often.\n\n§eIf it stalls§r\nNeeds 64 casings means a detector is missing. Better core means the recipe wants more than UV. If it only seems slow, add energy hatches: heavy particles take a lot of power.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_8",
+        "damage": 12
+      },
+      "x": 912,
+      "y": 282,
+      "requires": [
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_skyfire_foundry",
+          "type": "beside"
+        }
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_8",
+              "damage": 12
             }
           ],
           "consume": false

@@ -12,6 +12,7 @@ Sorted 30 Dec 2026 from Codex's `gap-status.csv` (53 open, 5 partial, 1 staged, 
 | L.E.S.U. (12600), Entropic Processor (15750), Space Project Manager (14012), Space Research Module (14013) | none needed | GregTech's cannot be made in this pack |
 | Decay Warehouse (15751) | Waning Vault | `soloworks`: a full load in 40 ticks or less, half the EU |
 | Transcendent Plasma Mixer (1006), Plasma Forge (1004) | Astral Worldheart | `soloworks`: 9 mixes, 81 forgings; at least 4.9 times the forge's speed |
+| Large Hadron Collider (3013), Beam Crafter (3015) | Celestial Collider | `soloworks`: 25 recipes, 40% of the EU, at least twice the speed on the same power |
 | Spinmatron-2737 (1033) | Astral Separatorium, **Centrifuge** | `soloworks`: its heavy recipes too |
 | Compact Fusion Computers (32019 and up), FusionTech (965) | Aether Fusion Ring with compact computers in it | `soloworks`: twice the speed, 75% of the EU |
 | Monster Repellator (1135 to 1137, 1146 to 1150) | Nightward | `soloworks`: 1.3 to 1.5 times the reach for a quarter of the EU |
@@ -56,7 +57,6 @@ Each recipe is run in our machine and must give GregTech's goods and chances, in
 - **Nanochip**: Assembly Complex and its ten modules (9500, 9504 to 9514), UHV to UIV.
 - **Bose-Einstein**: 15754 to 15757, 15760. **Godforge modules**: 15412 to 15415. **Antimatter**: 32027, 32028. All UMV.
 - **Space**: Assembler, Mining and Pumping modules, Dyson Swarm (14001, 14004, 14007, 14010).
-- **Large Hadron Collider** (3013) and **Beam Crafter** (3015): next steps of the Celestial Beam Line.
 
 ## Open: proposed not to build (for the user to decide)
 

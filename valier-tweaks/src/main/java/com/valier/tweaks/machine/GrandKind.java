@@ -134,7 +134,8 @@ public enum GrandKind implements MachineKind {
     ARENA("duskbell_arena", "Duskbell Arena", 0xC79BFF, 0, true, 1, .4, .8, "All drops", "No gear", "Infernal", "Altar"),
     DECAY("waning_vault", "Waning Vault", 0x9CF05A, 0, true, 1, 1, 1),
     PLASMA("astral_worldheart", "Astral Worldheart", 0xFF6AD5, 2, true, 1, .4, .8, "Mix plasma", "Forge", "Converge"),
-    SMELTERY("thaumic_essentia_smeltery", "Thaumic Essentia Smeltery", 0xC58CFF, 0, true, 1, 1, 1);
+    SMELTERY("thaumic_essentia_smeltery", "Thaumic Essentia Smeltery", 0xC58CFF, 0, true, 1, 1, 1),
+    COLLIDER("celestial_collider", "Celestial Collider", 0x7CB8FF, 0, true, 1, 1, 1);
 
     /** The Cinder Manufactory's furnace. */
     static final int SMELT = 3;
@@ -358,6 +359,8 @@ public enum GrandKind implements MachineKind {
                 return "EV+. Dusts that decay, whole loads in seconds. Alpha decay leaves helium.";
             case SMELTERY:
                 return "HV+. Whole loads of items and fluids into essentia, whatever they are. No aura node.";
+            case COLLIDER:
+                return "UV+. Crafts with particles it makes itself. A stack of each detector casing opens more kinds.";
             case PLASMA:
                 return "UIV+. Mixes plasma and forges with it. 16 heating coils in the middle tray to forge.";
             case ARENA:
