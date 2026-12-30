@@ -40,7 +40,7 @@ final class PowerLedger {
     }
 
     void read(NBTTagCompound t) {
-        milli = Math.max(0L, Math.min(2147483647000L, t.getLong("FuelMilli")));
+        milli = Math.max(0L, Math.min(4L * 2147483647000L, t.getLong("FuelMilli")));
         steam = Math.floorMod(t.getInteger("Condensing"), TileArcaneBoiler.STEAM_PER_WATER);
         wear = Math.floorMod(t.getInteger("RotorWork"), 20);
         exhaust = Math.floorMod(t.getInteger("Exhaust"), 20);

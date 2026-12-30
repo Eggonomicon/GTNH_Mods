@@ -66,6 +66,10 @@ final class SoloCrafting {
                 return new Object[] { ItemList.Electric_Motor_LV, ItemList.Automation_Regulator_ULV };
             case RECIPE_FILTER:
                 return new Object[] { ItemList.Electric_Motor_LV, ItemList.Automation_RecipeFilter_ULV };
+            case AUTO_CHISEL:
+                return new Object[] { ItemList.Electric_Piston_LV, gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.GT_Chisel_LV };
+            case DRAWER_FRAMER:
+                return new Object[] { ItemList.Electric_Motor_LV, ItemList.Machine_LV_DrawerFramer };
             case AMPLIFAB:
                 return new Object[] { ItemList.Electric_Pump_LV, ItemList.Machine_LV_Amplifab };
             case MASSFAB:
@@ -255,6 +259,15 @@ final class SoloCrafting {
                 Object donor = k == SoloKind.GEOTHERMAL ? gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Geothermal_Engine_EV.get(1L)
                     : k == SoloKind.ROCKET_ENGINE ? gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Rocket_Engine_EV.get(1L)
                     : k == SoloKind.PLASMA_GENERATOR ? ItemList.Generator_Plasma_EV : bartworks.common.loaders.ItemRegistry.acidGens[0];
+                craft(BlockSoloMachine.item(k, 1), "XTX", "CHC", "BKB", 'X', MOTOR[v],
+                    'T', donor, 'C', ValierRecipes.circuit(v), 'H', HULL[v], 'B', "plateBrass", 'K', core);
+                continue;
+            }
+            if ((k == SoloKind.AUTO_CHISEL || k == SoloKind.DRAWER_FRAMER) && !FinishWork.available(k)) continue;
+            if (k == SoloKind.RTG || k == SoloKind.NAQUADAH_REACTOR) {
+                ItemStack donor = IsotopeWork.donor(k);
+                if (donor == null) continue;
+                int v = IsotopeWork.tier(k);
                 craft(BlockSoloMachine.item(k, 1), "XTX", "CHC", "BKB", 'X', MOTOR[v],
                     'T', donor, 'C', ValierRecipes.circuit(v), 'H', HULL[v], 'B', "plateBrass", 'K', core);
                 continue;

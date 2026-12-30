@@ -65,6 +65,16 @@ public class ItemBlockSoloMachine extends ItemBlock {
             tip.add(l + "Insert hot dust or pipe lava. Match the front load to the voltage core.");
             return;
         }
+        if (k == SoloKind.AUTO_CHISEL || k == SoloKind.DRAWER_FRAMER) {
+            tip.add(g + k.tip());
+            tip.add(l + "Two at once at LV, one more with each better core. 20% less EU than GregTech's.");
+            return;
+        }
+        if (PowerRules.isotope(k)) {
+            tip.add(g + k.tip());
+            tip.add(l + "4 A out of the front, up to 16 A on magic. Use wire that carries it.");
+            return;
+        }
         if (PowerRules.solar(k)) {
             tip.add(g + (k == SoloKind.SOLAR_PANEL ? "Daylight to EU. Front emits at 8V."
                 : k == SoloKind.SOLAR_ADVANCED ? "Daylight + water. Clean rate 396 mB/s steam." : "Daylight + water. Clean rate 132 mB/s steam."));

@@ -25,7 +25,8 @@ public final class DevGuide {
         "blocks#120", "single_blocks#160", "single_blocks#420", "voltage_cores", "voltage_cores#250", "index", "grand", "grand#400", "grand_blocks", "grand_hatches",
         "runic_cryogenic_condenser", "runic_cryogenic_condenser#300", "runic_cryogenic_condenser#700", "celestial_beam_line", "thaumic_ore_drilling_rig", "arcane_cleanroom", "early_processing", "early_processing#300", "kilns", "kilns#300", "high_heat", "high_heat#300", "ember_cokery",
         "firebrick_bloomery", "infernal_furnace", "infernal_furnace#300", "arcane_coke_retort", "crucible_of_alloys", "arcane_water_pump", "arcane_skywell",
-        "tempest_steam_turbine", "arcane_farm", "arcane_farm#500", "runic_pcb_factory#300", "arcane_assembly_line", "arcane_assembly_line#500", "lumen_component_line#350", "astral_gas_siphon", "aether_fusion_ring", "aether_fusion_ring#300", "aether_fusion_ring#750", "aether_harmony_feeder", "farms", "circuits", "research", "solar" };
+        "tempest_steam_turbine", "arcane_farm", "arcane_farm#500", "runic_pcb_factory#300", "arcane_assembly_line", "arcane_assembly_line#500", "lumen_component_line#350", "astral_gas_siphon", "aether_fusion_ring", "aether_fusion_ring#300", "aether_fusion_ring#750", "aether_harmony_feeder", "farms", "circuits", "research", "solar",
+        "thermal", "routing", "emberfall_exchanger", "geothermal", "fuels", "finishing", "isotopes", "brimstone_boiler", "brimstone_boiler#300" };
     /** VALIER_GUIDE_FROM: a page to begin with, to look at the newest ones only. */
     private static final int FROM = Math.max(0, java.util.Arrays.asList(PAGE)
         .indexOf(System.getenv("VALIER_GUIDE_FROM")));

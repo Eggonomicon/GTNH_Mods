@@ -135,7 +135,7 @@ public class TileSoloMachine extends TileRecipeMachine
     }
 
     public int tier() {
-        return ItemVoltageCore.tier(slots[CORE]);
+        return kind == SoloKind.RTG ? 3 : kind == SoloKind.NAQUADAH_REACTOR ? 7 : ItemVoltageCore.tier(slots[CORE]);
     }
 
     @Override
@@ -177,6 +177,7 @@ public class TileSoloMachine extends TileRecipeMachine
     boolean valid(int slot, ItemStack s) {
         if (slot < IN && RoutingWork.handles(kind())) return RoutingWork.slot(this, slot, s);
         if (slot == CORE || !super.valid(slot, s)) return false; // pipes leave its core alone
+        if (slot < IN && kind() == SoloKind.DRAWER_FRAMER) return MachineProfile.gregTech() && FinishWork.slot(slot, s);
         if (slot < IN && SoloKind.genetics(kind()))
             return MachineProfile.gregTech() && FarmWork.available() && GeneticsWork.slot(this, slot, s);
         if (kind() != SoloKind.APIARY || slot >= IN || slots[slot] != null || s.getMaxStackSize() == 1) return true;
@@ -188,7 +189,7 @@ public class TileSoloMachine extends TileRecipeMachine
     /** An infusion may have more parts than it has slots: it takes those straight from the barrels. */
     @Override
     boolean pulls() {
-        if (RoutingWork.handles(kind())) return false;
+        if (RoutingWork.handles(kind()) || kind() == SoloKind.DRAWER_FRAMER) return false; // each of its slots has its own part
         return !SoloKind.genetics(kind()) && !GridWork.managed(kind()) && !PowerRules.solar(kind()) && kind() != SoloKind.INFUSER && kind() != GrandKind.CIRCUIT_LINE
             && kind() != GrandKind.RESEARCH && kind() != GrandKind.ASSEMBLY && kind() != GrandKind.MOLECULAR && kind() != GrandKind.ELEVATOR && kind() != GrandKind.FUSION && kind() != GrandKind.STAR_FORGE && kind() != GrandKind.HARMONY && kind() != GrandKind.COOLING && kind() != GrandKind.EXTREME;
     }
@@ -582,6 +583,10 @@ public class TileSoloMachine extends TileRecipeMachine
             return true;
         }
         if (ItemVoltageCore.is(held)) { // swaps it with the one in there
+            if (PowerRules.isotope(kind())) {
+                p.addChatMessage(new ChatComponentText("Its fuel sets the voltage: it needs no core."));
+                return true;
+            }
             if (PowerRules.solar(kind())) {
                 p.addChatMessage(new ChatComponentText("Fixed solar rating. Supply magic to boost collection."));
                 return true;

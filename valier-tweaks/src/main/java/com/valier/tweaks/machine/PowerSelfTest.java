@@ -47,7 +47,7 @@ final class PowerSelfTest {
 
     static void run(SoloWorkSelfTest t) {
         PowerSelfTest p = new PowerSelfTest(t);
-        for (Part q : new Part[] { p::generators, p::fuelled, p::turbines, p::rotors, p::kept, p::water, p::cables, p::transformer, p::cells, p::air, p::cost }) {
+        for (Part q : new Part[] { p::generators, p::fuelled, p::isotopes, p::turbines, p::rotors, p::kept, p::water, p::cables, p::transformer, p::cells, p::air, p::cost }) {
             try {
                 q.go();
             } catch (Throwable e) {
@@ -126,6 +126,64 @@ final class PowerSelfTest {
             if (!ok) s += kinds[k].title + " at " + ItemVoltageCore.NAME[tier] + "; ";
         }
         check(s.isEmpty(), "each generator makes at least 2.5 times what GregTech's makes and gets more from its fuel; x4 is four times the power from the same fuel (" + s + ")");
+    }
+
+    /** Every pellet and reactor fuel into a buffer in front. */
+    private void isotopes() {
+        String s = "";
+        for (SoloKind k : new SoloKind[] { SoloKind.RTG, SoloKind.NAQUADAH_REACTOR }) {
+            int fuels = 0;
+            gregtech.api.recipe.RecipeMap<?> map = k == SoloKind.RTG ? gregtech.api.recipe.RecipeMaps.rtgFuels : gregtech.api.recipe.RecipeMaps.extremeNaquadahReactorFuels;
+            for (gregtech.api.util.GTRecipe r : map.getAllRecipes()) {
+                if (r.mInputs == null || r.mInputs.length == 0 || r.mInputs[0] == null) continue;
+                ItemStack fuel = r.mInputs[0].copy();
+                String name = k.title + " on " + fuel.getDisplayName();
+                double volts = k == SoloKind.RTG ? r.mEUt : 131072;
+                double theirs = k == SoloKind.RTG ? Math.min(Integer.MAX_VALUE, r.mSpecialValue * 1728000.0 * r.mEUt) : r.mSpecialValue * 2000.0;
+                double[] rate = new double[2], used = new double[2];
+                long nanos = 0;
+                boolean kept = true, back = true;
+                for (int i = 0; i < 2; i++) {
+                    TileSoloMachine b = solo(k, 0), sink = ready(t.machine(SoloKind.ACCUMULATOR, x, z - 1), k == SoloKind.RTG ? 3 : 7);
+                    sink.mode = 1;
+                    b.slots[0] = fuel.copy();
+                    int had = b.slots[0].stackSize = Math.min(2, fuel.getMaxStackSize());
+                    b.overclock = i * 3;
+                    sink.eu = sink.euCap();
+                    b.updateEntity();
+                    kept &= b.slots[0] != null && b.slots[0].stackSize == had && b.ledger().milli == 0; // nobody takes it: nothing burnt
+                    for (int n = 0; n < 40; n++) b.updateEntity();
+                    long sent = 0;
+                    b.changed = true;
+                    for (int n = 0; n < 200; n++) {
+                        sink.eu = 0;
+                        sink.ampTick = -1;
+                        b.charge = i > 0 ? 10_000 : 0;
+                        long from = System.nanoTime();
+                        b.work();
+                        nanos += System.nanoTime() - from;
+                        sent += b.ledger().sent;
+                    }
+                    rate[i] = sent / 200.0;
+                    used[i] = (had - (b.slots[0] == null ? 0 : b.slots[0].stackSize)) * theirs * 1.1 - b.ledger().milli / 1000.0;
+                    if (r.mOutputs.length > 0 && r.mOutputs[0] != null) back &= b.slots[TileRecipeMachine.IN] != null && b.slots[TileRecipeMachine.IN].isItemEqual(r.mOutputs[0]);
+                }
+                fuels++;
+                SelfTest.log(String.format("RIVAL %s: %.0f EU a tick at %.0f V, %.0f at x4; GregTech's %.0f; %.0f EU an item, theirs %.0f; %.2f us a tick", name, rate[0], volts, rate[1], volts, theirs * 1.1, theirs, nanos / 4e5));
+                if (Math.abs(rate[0] - 4 * volts) > volts * .1 || Math.abs(rate[1] - 16 * volts) > volts * .4 || Math.abs(used[0] - rate[0] * 200) > volts * 2 || Math.abs(used[1] - rate[0] * 200) > volts * 6 || !kept || !back)
+                    s += name + " " + rate[0] + " " + rate[1] + " used " + used[0] + " " + used[1] + " " + kept + back + "; ";
+            }
+            if (fuels < 2) s += k.title + " has " + fuels + " fuels; ";
+        }
+        check(s.isEmpty(), "Afterglow Cell and Resonance Reactor: every fuel at its own voltage, four times GregTech's power and 10% more from each item, four times that again on magic from the same fuel; nothing burns with no taker, and what a fuel leaves comes out (" + s + ")");
+        TileSoloMachine b = solo(SoloKind.NAQUADAH_REACTOR, 0), sink = ready(t.machine(SoloKind.ACCUMULATOR, x, z - 1), 7);
+        for (gregtech.api.util.GTRecipe r : gregtech.api.recipe.RecipeMaps.extremeNaquadahReactorFuels.getAllRecipes()) if (r.mOutputs.length > 0 && r.mOutputs[0] != null) b.slots[0] = r.mInputs[0].copy();
+        for (int i = 0; i < TileRecipeMachine.OUT; i++) b.slots[TileRecipeMachine.IN + i] = new ItemStack(net.minecraft.init.Items.stick, 64);
+        for (int i = 0; i < 60; i++) {
+            sink.eu = 0;
+            b.updateEntity();
+        }
+        check(b.slots[0] != null && b.ledger().milli == 0 && b.status == TileRecipeMachine.FULL, "Resonance Reactor: with no room for the spent bolt it burns none");
     }
 
     /** The four that begin at MV or EV, beside GregTech's of the same voltage. */

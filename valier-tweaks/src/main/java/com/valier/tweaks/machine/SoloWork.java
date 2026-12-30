@@ -80,6 +80,12 @@ abstract class SoloWork {
             case ITEM_ROUTER:
             case RECIPE_FILTER:
                 return new RoutingWork(k);
+            case AUTO_CHISEL:
+            case DRAWER_FRAMER:
+                return FinishWork.available(k) ? new FinishWork(k) : null;
+            case RTG:
+            case NAQUADAH_REACTOR:
+                return new IsotopeWork((SoloKind) k);
             case GEOTHERMAL:
             case ACID_GENERATOR:
             case ROCKET_ENGINE:

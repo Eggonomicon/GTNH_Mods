@@ -9922,6 +9922,256 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "key": "machines.solo_caldera",
+      "name": "§b§lArcane Caldera",
+      "desc": "§eWhy§r\nLava is everywhere, and this turns it into EU: four times the power of a Geothermal Engine from the same block, and more from every bucket.\n\n§eTry it§r\nFit an EV core. Put a battery buffer or EV wire at the front and pipe lava into any other side.\n\n§eCheck the result§r\nThe crucible turns and 8,192 EU a tick leave the front, as 4 A of 2,048 V. Fill the buffer: it stops and burns nothing. Pyrotheum and cryotheum dust work as well, in the input slots.\n\n§eIf it stalls§r\nNothing happens below an EV core. A better core gives four times as much at a higher voltage: check your wires first. On magic it sends up to 16 A, from the same lava.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_6",
+        "damage": 3
+      },
+      "x": 696,
+      "y": 456,
+      "requires": [
+        "machines.solo",
+        "machines.core_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_6",
+              "damage": 3
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_vitriol_cell",
+      "name": "§b§lArcane Vitriol Cell",
+      "desc": "§eWhy§r\nSulfuric acid is a by-product you often have too much of. This makes power out of it, with nothing lost and no pollution.\n\n§eTry it§r\nFit an MV core. Put a battery buffer or MV wire at the front and pipe in sulfuric acid.\n\n§eCheck the result§r\n512 EU a tick leave the front, as 4 A of 128 V, and the twin drops climb. NEI lists every acid it takes, and the EU in each.\n\n§eIf it stalls§r\nOne kind of acid at a time: let the tank run empty before you change it. When nothing takes the EU, it waits. On magic it sends up to 16 A, from the same acid.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_6",
+        "damage": 4
+      },
+      "x": 736,
+      "y": 456,
+      "requires": [
+        "machines.solo",
+        "machines.core_mv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_6",
+              "damage": 4
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_comet_engine",
+      "name": "§b§lArcane Comet Engine",
+      "desc": "§eWhy§r\nRocket fuel holds a lot of power for its size. This engine gets all of it, where a Rocket Engine loses a fifth or more.\n\n§eTry it§r\nFit an EV core. Put a battery buffer or EV wire at the front and pipe in one of the rocket fuels NEI lists.\n\n§eCheck the result§r\nThe plume lights and 8,192 EU a tick leave the front, as 4 A of 2,048 V. A bucket lasts for minutes.\n\n§eIf it stalls§r\nIt pollutes while it runs; a Scrubber nearby takes care of that. When nothing takes the EU it stops, and so does the smoke. On magic it sends up to 16 A, from the same fuel.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_6",
+        "damage": 5
+      },
+      "x": 776,
+      "y": 456,
+      "requires": [
+        "machines.solo",
+        "machines.core_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_6",
+              "damage": 5
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_plasma_orb",
+      "name": "§b§lArcane Plasma Orb",
+      "desc": "§eWhy§r\nA fusion reactor's plasma is the richest fuel there is. The Orb gets every EU of it; a Plasma Generator at EV loses half.\n\n§eTry it§r\nFit the best core you have, EV or better. Put a battery buffer at the front and pipe in helium plasma, or any other that NEI lists.\n\n§eCheck the result§r\nBoth rings turn. With an EV core 8,192 EU a tick leave the front, and four times as much with each better core.\n\n§eIf it stalls§r\nOne kind of plasma at a time. A single mB lasts a while, so the tank hardly moves: watch the buffer instead. On magic it sends up to 16 A, from the same plasma.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_6",
+        "damage": 6
+      },
+      "x": 816,
+      "y": 456,
+      "requires": [
+        "machines.solo",
+        "machines.core_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_6",
+              "damage": 6
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_glyph_carver",
+      "name": "§b§lArcane Glyph Carver",
+      "desc": "§eWhy§r\nWhole walls in the look you picked, without a click per block. It is over twice as fast as the Auto-Chisel and uses a fifth less EU.\n\n§eTry it§r\nFit an LV core and give it power. Put one block of the look you want in a ghost slot, and a stack of plain stone bricks in the input.\n\n§eCheck the result§r\nThe stamp comes down and carves eight at a time. The ghost is only a picture: nothing of it is used up.\n\n§eIf it stalls§r\nThe ghost has to be another look of the very same block, and there can be only one. With none, it makes the first look there is. Leave the circuit at 0 and the output clear.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_6",
+        "damage": 7
+      },
+      "x": 536,
+      "y": 616,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_6",
+              "damage": 7
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_inlay_bench",
+      "name": "§b§lArcane Inlay Bench",
+      "desc": "§eWhy§r\nDrawers that match your room: any solid block for the sides, the trim and the front. It frames them eight at a time.\n\n§eTry it§r\nFit an LV core and give it power. Put an empty custom drawer in the first slot and a block for its sides in the second.\n\n§eCheck the result§r\nOut comes a framed drawer. Now add a block for the trim in the third slot and one for the front in the fourth, and compare the two.\n\n§eIf it stalls§r\nEvery slot takes only its own part, so aim a pipe or a Stock Regulator at it. It never helps itself from a tag. Framed or named drawers, glass and blocks that hold something don't go in.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_6",
+        "damage": 8
+      },
+      "x": 576,
+      "y": 616,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_6",
+              "damage": 8
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_afterglow_cell",
+      "name": "§b§lArcane Afterglow Cell",
+      "desc": "§eWhy§r\nOne pellet, power for days. It needs no pipes and no care: good for a far outpost. It gives four times the power of a Radioisotope Generator and a tenth more from each pellet.\n\n§eTry it§r\nPut a battery buffer at the front and one strontium-90 pellet in the input. It needs no core.\n\n§eCheck the result§r\n120 EU a tick leave the front, as 4 A of 30 V, and the golden fins turn. Take the buffer away: it stops, and later goes on with the same pellet.\n\n§eIf it stalls§r\nEach pellet has its own voltage, from 7 to 480 V, so use wire that is safe for the strongest you own. Another kind waits until the last is used up. On magic it sends up to 16 A and the pellet lasts just as long.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_6",
+        "damage": 9
+      },
+      "x": 616,
+      "y": 536,
+      "requires": [
+        "machines.solo",
+        "machines.core_hv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_6",
+              "damage": 9
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_resonance_reactor",
+      "name": "§b§lArcane Resonance Reactor",
+      "desc": "§eWhy§r\nThe top of the small generators: half a million EU a tick out of one block, from a handful of naquadria.\n\n§eTry it§r\nPut a ZPM battery buffer at the front, with ZPM wire that carries 4 A, and one naquadria bolt in the input. It needs no core.\n\n§eCheck the result§r\nA naquadah bolt comes out at once, and the reactor turns for a long time on what it took. Tiberium sticks work too and leave nothing.\n\n§eIf it stalls§r\nIt starts no bolt without room for the spent one, or when nothing takes the EU. On magic it sends up to 16 A, 2 million EU a tick, from the same bolt: be sure that the wire can carry that.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_6",
+        "damage": 10
+      },
+      "x": 656,
+      "y": 536,
+      "requires": [
+        "machines.solo",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_6",
+              "damage": 10
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_brimstone_boiler",
+      "name": "§b§lBrimstone Boiler",
+      "desc": "§eWhy§r\nLava in, a flood of steam out, and with a filter some metals on top. It does four times as much as a Thermal Boiler and needs no EU at all.\n\n§eTry it§r\nUpgrade a Thermal Boiler and fit an EV core. Give the lava, the water, the steam and the cooled lava a hatch each. For 1,000 mB of lava it wants 100 mB of water.\n\n§eCheck the result§r\nEach 1,000 mB of lava gives 17,600 mB of steam and 1,000 mB of pahoehoe lava, four times a second. Send the pahoehoe lava to a Caldera: there is still power in it. Then put in a Lava Filter and see what the lava held.\n\n§eIf it stalls§r\nIt stops before it takes anything when the steam, the cooled lava or the stones have nowhere to go. The filter wears slowly. On magic it makes up to four times the steam, with more water, from the same lava.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_4",
+        "damage": 6
+      },
+      "x": 576,
+      "y": 1248,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_4",
+              "damage": 6
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
     }
   ]
 }

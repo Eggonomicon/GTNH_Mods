@@ -39,7 +39,7 @@ final class SliceSelfTest {
 
     static void run(SoloWorkSelfTest t) {
         SliceSelfTest p = new SliceSelfTest(t);
-        List<Part> all = new ArrayList<>(java.util.Arrays.asList(p::rays, p::parlour, p::buck, p::seal, p::tide, p::stock, p::sieve, p::rime, p::ember, p::brimstone));
+        List<Part> all = new ArrayList<>(java.util.Arrays.asList(p::rays, p::parlour, p::buck, p::seal, p::tide, p::stock, p::sieve, p::rime, p::ember, p::brimstone, p::carver, p::inlay));
         if (FarmWork.available()) all.addAll(java.util.Arrays.asList(p::press, p::basin, p::stylusAndLoom));
         for (Part q : all) {
             try {
@@ -423,7 +423,8 @@ final class SliceSelfTest {
 
     private void ember() {
         TileGrandMachine m = grand(GrandKind.EXTREME, t.bx + 16, t.bz + 16, 3, 8);
-        int ran = 0, left = 0;
+        int ran = 0;
+        List<String> left = new ArrayList<>();
         String s = "";
         net.minecraftforge.fluids.FluidStack water = gregtech.api.util.GTModHandler.getDistilledWater(1);
         long nanos = 0;
@@ -434,8 +435,8 @@ final class SliceSelfTest {
             m.own = new NBTTagCompound();
             SoloSelfTest.tier(m, 8);
             if (hot > m.fluidCap()) continue;
-            if (r.mFluidInputs[1].amount * 800L > Integer.MAX_VALUE) { // too much for GregTech's own numbers, and it stops there too
-                left++;
+            if ((long) ExtremeWork.unit(r.getNormalSteam().getName()) * r.mFluidInputs[1].amount > Integer.MAX_VALUE) { // more than GregTech's can count: it runs in neither
+                left.add(r.mFluidInputs[0].getLocalizedName());
                 continue;
             }
             m.fluidIn[0] = r.mFluidInputs[0].copy();
@@ -459,7 +460,7 @@ final class SliceSelfTest {
             ran++;
             if (ran <= 5) SelfTest.log("RIVAL Emberfall Exchanger, " + r.mFluidInputs[0].getLocalizedName() + ": " + fed + " mB and " + wet + " water give " + steam + " " + (m.fluidOut[1] == null ? "" : m.fluidOut[1].getLocalizedName()) + " every 10 ticks; GregTech's gives 10/11 of it in 20");
         }
-        check(ran > 100 && left < 5 && s.isEmpty(), "Emberfall Exchanger: all " + ran + " hot fluids give back as much cold and their steam in half GregTech's time; " + left + " left out (" + cut(s) + ")");
+        check(ran > 100 && left.size() < 3 && s.isEmpty(), "Emberfall Exchanger: all " + ran + " hot fluids give back as much cold and their steam in half GregTech's time; too much for either machine: " + left + " (" + cut(s) + ")");
         SelfTest.log(String.format("TPS Emberfall Exchanger: %.2f us a conversion", nanos / 1000.0 / Math.max(1, ran)));
         // hot coolant, the quest's own numbers; then x4, a full outlet, no water
         long[] made = new long[2];
@@ -503,6 +504,87 @@ final class SliceSelfTest {
         check(dry && m.fluidIn[0].amount == 128_000 && m.fluidIn[1].amount == 160_000 && m.status == TileRecipeMachine.FULL, "Emberfall Exchanger: without water or room it takes nothing (" + dry + ", status " + m.status + ")");
     }
 
+    private void carver() throws Exception {
+        ItemStack stone = new ItemStack(net.minecraft.init.Blocks.stonebrick, 8);
+        List<ItemStack> looks = new ArrayList<>();
+        for (Object o : FinishWork.group(stone)) if (o instanceof ItemStack && !((ItemStack) o).isItemEqual(stone)) looks.add((ItemStack) o);
+        TileSoloMachine b = solo(SoloKind.AUTO_CHISEL, 1);
+        ItemStack want = looks.isEmpty() ? null : looks.get(looks.size() - 1).copy();
+        if (want != null) want.stackSize = 1;
+        b.filter[0] = want;
+        b.slots[0] = stone.copy();
+        int n = finish(b, 0, 2000), made = want == null ? 0 : count(b, want);
+        double paid = eu;
+        boolean one = n > 0 && n <= 66 && made == 8 && at(b, 0) == 0 && Math.abs(paid - 2048) < 40 && b.filter[0] != null && b.filter[0].stackSize == 1;
+        b = solo(SoloKind.AUTO_CHISEL, 1);
+        b.filter[0] = want;
+        b.slots[0] = stone.copy();
+        int four = finish(b, 3, 2000), again = want == null ? 0 : count(b, want);
+        double cheap = eu;
+        // a look from another group, two samples, no sample
+        b = solo(SoloKind.AUTO_CHISEL, 1);
+        b.slots[0] = stone.copy();
+        b.filter[0] = new ItemStack(net.minecraft.init.Blocks.planks);
+        boolean foreign = finish(b, 0, 300) < 0 && at(b, 0) == 8;
+        b.filter[0] = want;
+        b.filter[1] = looks.isEmpty() ? null : looks.get(0).copy();
+        b.changed = true;
+        boolean two = finish(b, 0, 300) < 0 && at(b, 0) == 8;
+        b.filter[0] = b.filter[1] = null;
+        b.changed = true;
+        boolean any = finish(b, 0, 300) > 0 && count(b, null) == 8;
+        SelfTest.log(String.format("RIVAL Glyph Carver at LV: 8 blocks in %d ticks for %.0f EU, %d for %.0f at x4; GregTech's in 160 for 2560 (%d looks)", n, paid, four, cheap, looks.size()));
+        check(one && again == 8 && four > 0 && four <= n / 3 && cheap <= paid * 1.01 && foreign && two && any, "Glyph Carver: 8 stone bricks into the look in its ghost slot, over twice GregTech's speed for 20% less EU, faster still on magic for no more; a look from another block or two of them: nothing used; none: the first there is ("
+            + one + again + four + foreign + two + any + ")");
+    }
+
+    private void inlay() {
+        ItemStack drawer = null;
+        for (Object o : net.minecraft.item.Item.itemRegistry) {
+            ItemStack s = new ItemStack((net.minecraft.item.Item) o);
+            if (drawer == null && FinishWork.slot(0, s)) drawer = s;
+        }
+        if (drawer == null) {
+            check(false, "Inlay Bench: there is a custom drawer");
+            return;
+        }
+        ItemStack side = new ItemStack(net.minecraft.init.Blocks.stone, 8), trim = new ItemStack(net.minecraft.init.Blocks.planks, 8), front = new ItemStack(net.minecraft.init.Blocks.stonebrick, 8);
+        drawer.stackSize = 8;
+        String s = "";
+        double[] paid = new double[2];
+        int[] n = new int[2];
+        for (int i = 0; i < 2; i++) {
+            TileSoloMachine b = solo(SoloKind.DRAWER_FRAMER, 1);
+            b.slots[0] = drawer.copy();
+            b.slots[1] = side.copy();
+            b.slots[2] = trim.copy();
+            b.slots[3] = front.copy();
+            n[i] = finish(b, i * 3, 2000);
+            paid[i] = eu;
+            int made = 0;
+            for (int k = TileRecipeMachine.IN; k < TileRecipeMachine.IN + TileRecipeMachine.OUT; k++) {
+                ItemStack o = b.slots[k];
+                if (o == null || o.getItem() != drawer.getItem() || !o.hasTagCompound()) continue;
+                ItemStack a = ItemStack.loadItemStackFromNBT(o.getTagCompound().getCompoundTag("MatS")), c = ItemStack.loadItemStackFromNBT(o.getTagCompound().getCompoundTag("MatT")), d = ItemStack.loadItemStackFromNBT(o.getTagCompound().getCompoundTag("MatF"));
+                if (a != null && c != null && d != null && a.isItemEqual(side) && c.isItemEqual(trim) && d.isItemEqual(front)) made += o.stackSize;
+            }
+            if (made != 8 || at(b, 0) + at(b, 1) + at(b, 2) + at(b, 3) != 0) s += made + " made at x" + (1 + i * 3) + "; ";
+        }
+        TileSoloMachine b = solo(SoloKind.DRAWER_FRAMER, 1);
+        boolean slots = b.valid(0, drawer) && !b.valid(0, side) && b.valid(1, side) && !b.valid(1, drawer) && !b.valid(4, side) && !b.valid(2, new ItemStack(net.minecraft.init.Blocks.glass));
+        b.slots[0] = drawer.copy();
+        b.slots[0].stackSize = 1;
+        boolean waits = finish(b, 0, 300) < 0 && at(b, 0) == 1;
+        b.slots[1] = new ItemStack(net.minecraft.init.Blocks.stone);
+        b.changed = true;
+        boolean plain = finish(b, 0, 300) > 0 && count(b, null) == 1;
+        ItemStack framed = b.slots[TileRecipeMachine.IN];
+        boolean refused = framed != null && !b.valid(0, framed);
+        SelfTest.log(String.format("RIVAL Inlay Bench at LV: 8 drawers in %d ticks for %.0f EU, %d for %.0f at x4; GregTech's in 160 for 4800", n[0], paid[0], n[1], paid[1]));
+        check(s.isEmpty() && n[0] > 0 && n[0] <= 66 && Math.abs(paid[0] - 3840) < 70 && n[1] > 0 && n[1] <= n[0] / 3 && paid[1] <= paid[0] * 1.01 && slots && waits && plain && refused,
+            "Inlay Bench: 8 drawers with side, trim and front, over twice GregTech's speed for 20% less EU, faster still on magic for no more; a side alone is enough, each slot takes only its own part, framed ones stay out (" + s + slots + waits + plain + refused + ")");
+    }
+
     private void brimstone() {
         TileGrandMachine m = grand(GrandKind.THERMAL_BOILER, t.bx + 16, t.bz + 16, 3, 4);
         net.minecraftforge.fluids.FluidStack lava = new net.minecraftforge.fluids.FluidStack(net.minecraftforge.fluids.FluidRegistry.LAVA, 10_000), water = new net.minecraftforge.fluids.FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER, 100_000);
@@ -521,6 +603,7 @@ final class SliceSelfTest {
             for (int n = 0; n < 200; n++) {
                 m.fluidIn[0] = lava.copy();
                 m.fluidIn[1] = water.copy();
+                if (i == 2) m.charge = 10_000;
                 if (i < 3) java.util.Arrays.fill(m.fluidOut, null);
                 m.own.removeTag("BoilerDue");
                 m.changed = true;

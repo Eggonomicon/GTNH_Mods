@@ -125,13 +125,15 @@ public class SoloMenu extends RecipeMenu {
         if (routing() && slot == TileSoloMachine.CORE) return false;
         if (routing() && slot < TileRecipeMachine.IN) return st != null; // the server knows its samples
         if (kind == GrandKind.ASSEMBLY && slot < 18) return slot != 9 && takes(0, st);
-        return slot == TileSoloMachine.CORE ? !PowerRules.solar(kind) && ItemVoltageCore.is(st) : super.mayGo(slot, st);
+        if (kind == SoloKind.DRAWER_FRAMER && slot >= 0 && slot < TileRecipeMachine.IN) return MachineProfile.gregTech() && FinishWork.slot(slot, st);
+        return slot == TileSoloMachine.CORE ? !PowerRules.solar(kind) && !PowerRules.isotope(kind) && ItemVoltageCore.is(st) : super.mayGo(slot, st);
     }
 
     @Override
     boolean fits(int slot, ItemStack st) {
         if (routing() && slot == TileSoloMachine.CORE) return false;
-        return slot == TileSoloMachine.CORE ? !PowerRules.solar(kind) && ItemVoltageCore.is(st) : super.fits(slot, st);
+        if (kind == SoloKind.DRAWER_FRAMER && slot >= 0 && slot < TileRecipeMachine.IN) return MachineProfile.gregTech() && FinishWork.slot(slot, st);
+        return slot == TileSoloMachine.CORE ? !PowerRules.solar(kind) && !PowerRules.isotope(kind) && ItemVoltageCore.is(st) : super.fits(slot, st);
     }
 
     public static Object server(EntityPlayer p, World w, int x, int y, int z) {

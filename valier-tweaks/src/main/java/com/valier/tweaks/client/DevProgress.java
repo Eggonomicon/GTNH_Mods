@@ -43,6 +43,8 @@ public final class DevProgress {
     private static final GrandKind[] MANY = java.util.Arrays.copyOfRange(GrandKind.values(), GrandKind.TEMPEST.ordinal(), GrandKind.values().length);
     private static final int WIDE = 20, BACK = 24;
 
+    private static final SoloKind[] SMALL_MENU = { SoloKind.GEOTHERMAL, SoloKind.AUTO_CHISEL, SoloKind.DRAWER_FRAMER, SoloKind.NAQUADAH_REACTOR };
+
     private static void late() {
         for (int k = 0; k < FEW.length; k++) for (int n = 0; n < 2; n++)
             view(FEW[k].name().toLowerCase() + (n == 0 ? "-day" : "-night"), fx(k) + 6, 3.4, fz(k) - 5.4, 0, 14, n == 0 ? 5000 : 13400, 0);
@@ -59,6 +61,10 @@ public final class DevProgress {
         int[] menu = { GrandKind.ASSEMBLY.ordinal(), GrandKind.GREENHOUSE.ordinal(), GrandKind.FUSION.ordinal(), GrandKind.LAPIDARY.ordinal() };
         for (int i = 0; i < menu.length; i++) view("menu-" + GrandKind.values()[menu[i]].id(), ox(menu[i] - MANY[0].ordinal()) + WIDE, 4, oz(menu[i] - MANY[0].ordinal()) - 6, 0, 10, 5000, 1 + i);
         view("menu-crop", (SoloKind.CROP_MANAGER.ordinal() - FEW[0].ordinal()) * 14 + 6, 3, -5, 0, 10, 5000, 5);
+        for (int i = 0; i < SMALL_MENU.length; i++) {
+            int k = SMALL_MENU[i].ordinal() - FEW[0].ordinal();
+            view("menu-" + SMALL_MENU[i].name().toLowerCase(), fx(k) + 6, 3, fz(k) - 5, 0, 10, 5000, 6 + i);
+        }
     }
 
     private static void keepLate(WorldServer w, EntityPlayerMP p) {
@@ -71,6 +77,10 @@ public final class DevProgress {
         if (a == done) return;
         GrandKind[] menu = { GrandKind.ASSEMBLY, GrandKind.GREENHOUSE, GrandKind.FUSION, GrandKind.LAPIDARY };
         if (a >= 1 && a <= 4) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, ox(menu[a - 1].ordinal() - MANY[0].ordinal()) + WIDE, y0, oz(menu[a - 1].ordinal() - MANY[0].ordinal()));
+        if (a >= 6 && a < 6 + SMALL_MENU.length) {
+            int k = SMALL_MENU[a - 6].ordinal() - FEW[0].ordinal();
+            p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, fx(k) + 6, y0 + 1, fz(k));
+        }
         if (a == 5) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, (SoloKind.CROP_MANAGER.ordinal() - FEW[0].ordinal()) * 14 + 6, y0 + 1, 0);
         done = a;
     }
@@ -157,7 +167,10 @@ public final class DevProgress {
         if (LATE) {
             late();
             String from = System.getenv("VALIER_PROGRESS_FROM"); // only the pictures from this one on
-            while (from != null && !from.isEmpty() && VIEWS.size() > 1 && !((String) VIEWS.get(0)[0]).startsWith(from)) VIEWS.remove(0);
+            if (from != null && from.indexOf(',') > 0) { // just these
+                String[] only = from.split(",");
+                VIEWS.removeIf(v -> java.util.Arrays.stream(only).noneMatch(((String) v[0])::startsWith));
+            } else while (from != null && !from.isEmpty() && VIEWS.size() > 1 && !((String) VIEWS.get(0)[0]).startsWith(from)) VIEWS.remove(0);
         }
         else if (HEAT) heat();
         else water();

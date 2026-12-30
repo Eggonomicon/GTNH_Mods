@@ -59,8 +59,9 @@ final class LateSaveTest {
         }
         n = 0;
         for (SoloKind k : SoloKind.values()) if (k.ordinal() >= SoloKind.STEAM_TURBINE.ordinal()) {
-            MachineShots.solo(w, x0 + n * 4, y0, z0 + 64, k, 2 + n % 4);
-            all.add((TileSoloMachine) w.getTileEntity(x0 + n * 4, y0, z0 + 64));
+            int x = x0 + n % 28 * 4, z = z0 + 64 + n / 28 * 4;
+            MachineShots.solo(w, x, y0, z, k, 2 + n % 4);
+            all.add((TileSoloMachine) w.getTileEntity(x, y0, z));
             n++;
         }
         for (TileSoloMachine b : all) {

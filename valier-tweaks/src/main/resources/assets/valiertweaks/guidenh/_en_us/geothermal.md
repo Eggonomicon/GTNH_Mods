@@ -1,7 +1,6 @@
 ---
 item_ids:
   - valiertweaks:arcane_machine_6:3
-  - valiertweaks:grand_machine_4:6
 navigation:
   title: "Geothermal power"
   parent: index.md
@@ -9,18 +8,41 @@ navigation:
   position: 48
 ---
 
-# Geothermal power
+# Lava and other heat
 
-## Arcane Caldera
+Lava is a fuel twice over: the Brimstone Boiler makes steam from it, and the Caldera makes EU from what is left.
 
-Fit an EV core. Put a compatible battery buffer at the front. Size the line for the core voltage and at least 2 A. Pipe in lava and record the battery reading. The turning crucible shows delivery. A full battery stops consumption. Try pahoehoe lava or a recognised Pyrotheum or Cryotheum dust as a separate test.
+## Caldera
 
-The generator uses 80 percent of the hot fuel value. Each paid boost level allows another 2 A at the same voltage. Before selecting maximum boost, use a line suitable for 8 A. Boost needs magic and demand. If the throat stays dark, check the front load, core and fuel. Clear any stored energy before changing voltage.
+EU from hot fluids and from pyrotheum or cryotheum dust. It needs an **EV** [Voltage Core](voltage_cores.md) or better.
 
-## Brimstone Boiler
+1. Put a battery buffer or wire of its core's voltage at the **front**.
+2. Pipe lava into any other side, or put the dust in an input slot.
+3. 4 A leave the front: 8,192 EU a tick with an EV core.
 
-Fit an EV core. Project a five-block cube behind the controller. The seven service positions take two fluid inlets, two fluid outlets, an item inlet and outlet and a magic connection. Use separate tanks for water, fuel, steam and returned fluid. Collect solids before the next batch. The boiler requires no process EU.
+A Geothermal Engine gives 1 A and loses more of the fuel at each better voltage. The Caldera's part stays the same. When nothing takes the EU it burns nothing.
 
-Test with 1000 mB of lava and 100 mB of ordinary or distilled water. Look for 16000 mB of steam and 1000 mB of pahoehoe lava. Feed that liquid into the Caldera or run a second steam batch. Install a lava filter to enable possible metal recovery. Filter wear and metals are not guaranteed per batch.
+## [Brimstone Boiler](brimstone_boiler.md)
 
-Try the hot coolant or hot solar salt recipe with a superheated steam outlet. Budget storage before enabling magic. A paid level multiplies steam and water by two, three or four at the same heat input every 18 ticks. It never multiplies returned coolant, spent lava or solids. If production stops, check the water supply, product tanks and every solids slot. Switch the boost off for the first test.
+Steam from lava, hot coolant and hot solar salt. It needs an EV core and no EU at all.
+
+| Core | Loads a second |
+| --- | --- |
+| EV | 4 |
+| IV | 8 |
+| LuV | 12 |
+| each better one | 4 more |
+
+A load of lava is 1,000 mB of it and 100 mB of water. It gives 17,600 mB of steam and 1,000 mB of pahoehoe lava, which the Caldera burns.
+
+- **Give each fluid a hatch of its own**, and room for all that comes out. Without room it takes nothing.
+- **A Lava Filter** in an input slot sorts metals out of the lava. It wears slowly. Without one only obsidian is left over.
+- **x2, x3, x4**: that many times the steam, with as much more water, from the same lava.
+
+## Magic
+
+| | x1 | x2 | x3 | x4 |
+| --- | --- | --- | --- | --- |
+| Amps out of the front | 4 | 8 | 12 | 16 |
+
+The fuel lasts just as long at x4: the magic pays for the rest. Use wire that carries the amps.

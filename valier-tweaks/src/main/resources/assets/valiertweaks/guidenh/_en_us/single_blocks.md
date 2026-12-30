@@ -87,6 +87,10 @@ See [Growing crops and trees](farms.md) for the LV Crop Manager.
 
 [Liquid generators](fuels.md) burn acid, rocket fuel or plasma.
 
+[Finishing blocks](finishing.md) covers carvings and drawer inlays.
+
+[Solid generators](isotopes.md) explains pellet voltage, bolt recovery and load tests.
+
 ## Overclocking with magic
 
 | Level | Without magic | With magical charge |

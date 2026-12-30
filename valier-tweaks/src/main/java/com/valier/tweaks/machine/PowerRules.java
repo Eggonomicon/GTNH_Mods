@@ -17,13 +17,18 @@ public final class PowerRules {
         return k == SoloKind.GEOTHERMAL || k == SoloKind.ACID_GENERATOR || k == SoloKind.ROCKET_ENGINE || k == SoloKind.PLASMA_GENERATOR;
     }
 
+    /** Item fuel; the voltage is the fuel's. */
+    public static boolean isotope(MachineKind k) {
+        return k == SoloKind.RTG || k == SoloKind.NAQUADAH_REACTOR;
+    }
+
     /** The lowest core a generator works with. */
     static int floor(MachineKind k) {
         return k == SoloKind.ACID_GENERATOR ? 2 : fuelled(k) ? 4 : k instanceof GrandKind ? 3 : 1;
     }
 
     public static boolean source(MachineKind k) {
-        return fuelled(k) || k == SoloKind.SOLAR_PANEL || k == SoloKind.STEAM_TURBINE || k == SoloKind.COMBUSTION || k == SoloKind.GAS_TURBINE
+        return fuelled(k) || isotope(k) || k == SoloKind.SOLAR_PANEL || k == SoloKind.STEAM_TURBINE || k == SoloKind.COMBUSTION || k == SoloKind.GAS_TURBINE
             || k == SoloKind.SEMIFLUID || k == GrandKind.TEMPEST || k == GrandKind.STARFIRE;
     }
 

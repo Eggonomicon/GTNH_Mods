@@ -53,7 +53,7 @@ final class ExtremeWork extends SoloWork {
         return (ExtremeHeatExchangerRecipe) r;
     }
 
-    private static int unit(String steam) {
+    static int unit(String steam) {
         if ("steam".equals(steam)) return 4;
         if ("ic2superheatedsteam".equals(steam)) return 8;
         return "supercriticalsteam".equals(steam) ? 800 : 0;

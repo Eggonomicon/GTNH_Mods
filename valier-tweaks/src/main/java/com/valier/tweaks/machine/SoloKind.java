@@ -95,7 +95,11 @@ public enum SoloKind implements MachineKind {
     GEOTHERMAL("caldera", "Caldera", 0xFF873C, 0, true),
     ACID_GENERATOR("vitriol_cell", "Vitriol Cell", 0xB5D95F, 0, true),
     ROCKET_ENGINE("comet_engine", "Comet Engine", 0xFF9356, 0, true),
-    PLASMA_GENERATOR("plasma_orb", "Plasma Orb", 0xBA99FF, 0, true);
+    PLASMA_GENERATOR("plasma_orb", "Plasma Orb", 0xBA99FF, 0, true),
+    AUTO_CHISEL("glyph_carver", "Glyph Carver", 0xDDB06B, 0, false),
+    DRAWER_FRAMER("inlay_bench", "Inlay Bench", 0x88DEBD, 0, false),
+    RTG("afterglow_cell", "Afterglow Cell", 0x84EECC, 0, false),
+    NAQUADAH_REACTOR("resonance_reactor", "Resonance Reactor", 0xBC86FF, 0, false);
 
     public static boolean genetics(MachineKind k) {
         return k == SEED_GENERATOR || k == CROP_BREEDER || k == GENE_EXTRACTOR || k == CROP_SYNTH;
@@ -156,7 +160,7 @@ public enum SoloKind implements MachineKind {
     /** It is told what to make: its filter holds that instead. */
     @Override
     public boolean makes() {
-        return this == WORKTABLE || this == ROLLER || this == MOLDER || this == INFUSER;
+        return this == AUTO_CHISEL || this == WORKTABLE || this == ROLLER || this == MOLDER || this == INFUSER;
     }
 
     /** What it does, for its tooltip and the guide. */
@@ -199,6 +203,14 @@ public enum SoloKind implements MachineKind {
                 return "Lets power through one way, out of its front. The circuit sets the amps, 1 to 16.";
             case WET_TRANSFORMER:
                 return "The higher voltage is at its front, a quarter of it on the other sides: 16 amps to 64, or back.";
+            case AUTO_CHISEL:
+                return "Carves blocks into another look: show it the one you want in a ghost slot.";
+            case DRAWER_FRAMER:
+                return "Frames custom drawers: drawer, sides, trim and front in slots 1 to 4.";
+            case RTG:
+                return "EU from radioactive pellets. The pellet sets the voltage; no core needed.";
+            case NAQUADAH_REACTOR:
+                return "EU from naquadria bolts and tiberium sticks, always at ZPM. No core needed.";
             case GEOTHERMAL:
                 return "EU from lava and other hot fluids, and from pyrotheum or cryotheum dust. EV core or better.";
             case ACID_GENERATOR:
@@ -268,7 +280,7 @@ public enum SoloKind implements MachineKind {
 
     /** It does its work a few at a time, more with each core; the rest work in their own way. */
     public boolean batches() {
-        return this != ITEM_ROUTER && this != RECIPE_FILTER && !genetics(this) && this != RAY_OVEN && this != FROST_PARLOUR && this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
+        return this != AUTO_CHISEL && this != DRAWER_FRAMER && this != ITEM_ROUTER && this != RECIPE_FILTER && !genetics(this) && this != RAY_OVEN && this != FROST_PARLOUR && this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
     }
 
     /** Null when there is none of that number. */

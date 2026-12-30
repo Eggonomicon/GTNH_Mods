@@ -20,6 +20,7 @@ final class ArcaneDrive {
         if (k == GrandKind.COPIER) return 4;
         if (SoloKind.genetics(k)) return k == SoloKind.CROP_SYNTH || k == SoloKind.GENE_EXTRACTOR ? 4 : 1;
         if (k == SoloKind.ITEM_ROUTER || k == SoloKind.RECIPE_FILTER) return 1;
+        if (k == SoloKind.AUTO_CHISEL || k == SoloKind.DRAWER_FRAMER) return 1;
         if (k == SoloKind.RAY_OVEN) return 1;
         if (k == SoloKind.FROST_PARLOUR) return 2;
         if (k == SoloKind.AMPLIFAB || k == SoloKind.MASSFAB) return 1;

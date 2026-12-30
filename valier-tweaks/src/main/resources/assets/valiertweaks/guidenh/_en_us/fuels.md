@@ -10,24 +10,36 @@ navigation:
   position: 49
 ---
 
-# Liquid generators
+# Acid, rocket fuel and plasma
 
-Upgrade the matching generator. Its voltage is fixed. No voltage core fits. Connect an empty, voltage-matched receiver to the front. Start with a 2 A line and automatic boost disabled. Insert a single plain liquid with a pipe. Keep filled cells out of the item slots. Finish one fuel before starting another.
+Three generators, each for its own fuels. They need a [Voltage Core](voltage_cores.md) and give 4 A at its voltage, where GregTech's give 1 A.
 
-## Arcane Vitriol Cell
+| | Burns | Lowest core | GregTech's loses |
+| --- | --- | --- | --- |
+| **Vitriol Cell** | Sulfuric and other acids | MV | 6% or more |
+| **Comet Engine** | Rocket fuels | EV | 20% or more |
+| **Plasma Orb** | Plasmas | EV | 50% at EV |
 
-Use an MV receiver for 128 V. The cell holds 16000 mB. Test sulfuric acid at 26 EU per mB in the reference fuel map. Watch the twin drops climb between the electrodes. Test a full battery and record the tank before and after.
+Ours lose nothing. NEI lists every fuel, and the EU in it.
 
-## Arcane Comet Engine
+## Running one
 
-Use EV at 2048 V. It holds 32000 mB. Test RP-1 rocket fuel at 409 EU per mB. The amber plume marks output. Plan pollution collection for the exhaust. A stopped engine should produce no further exhaust.
+1. Fit the core.
+2. Put a battery buffer or wire of that voltage at the **front**.
+3. Pipe the fuel into any other side, one kind at a time.
 
-## Arcane Plasma Orb
+## When it stops
 
-Use EV at 2048 V. This generator takes up to 16000 mB. Begin with helium plasma at 40960 EU per mB. One mB should cover twenty normal packets. Check the current NEI fuel map. Any fuel too dense for a single dose in the energy store is refused.
+- Nothing takes the EU: it burns nothing.
+- The core is too low for it.
+- The tank holds another fuel: let it run empty first.
 
-## Power and boost
+The Comet Engine pollutes while it runs. The other two don't.
 
-Expect one packet per working tick. Every tenth successful delivery can offer a second. A 1 A receiver limits the gain. For paid boost levels I, II and III allow peak loads of 4, 6 and 8 A. The violet ring marks extra work paid for by charge. Ordinary fuel is priced at the donor rate. Magic funds the extra EU.
+## Magic
 
-If the machine stays dark, check voltage, cable capacity, redstone, the face, receiver space and enough fuel for a packet. Confirm the fluid is unmodified and listed for the correct engine. Avoid mixing fuel types. A small paid remainder can power later ticks.
+| | x1 | x2 | x3 | x4 |
+| --- | --- | --- | --- | --- |
+| Amps out of the front | 4 | 8 | 12 | 16 |
+
+The fuel lasts just as long at x4: the magic pays for the rest. Use wire that carries the amps.

@@ -101,11 +101,15 @@ PAGES = {
     'emberfall_exchanger': ('thermal', None, 'Turns the heat of coolant, lava or plasma into steam for the big turbines.',
         [CORE % 'UV', 'Pipe in the hot fluid and distilled water. NEI shows both under the extreme heat exchanger.', 'Give the steam and the cold fluid a hatch each.', 'Leave the circuit at 0 for the most steam.'],
         ['**Full**: the steam or the cold fluid has nowhere to go. It takes nothing until both fit.', 'Too little distilled water: it waits for a whole load.'], None),
+    'brimstone_boiler': ('geothermal', None, 'Turns lava, hot coolant or hot solar salt into steam. It needs no EU.',
+        [CORE % 'EV', 'Pipe in the hot fluid, and water or distilled water.', 'Give the steam and the cooled fluid a hatch each.', 'Put a Lava Filter in if you want the metals in the lava.'],
+        ['**Full**: the steam, the cooled fluid or the stones have nowhere to go. It takes nothing until all fit.', 'Too little water: a load of lava needs 100 mB.'], None),
 }
 OC = '| x2, x3, x4 | Not possible | That many times the speed, for no more EU, steam or fuel |\n'
 MORE = {'astral_research_station': 'Each unit of computation counts that many times', 'aether_elevator_relay': 'Sends that many times as much. The extra EU is made of magic: one charge for every 32 EU',
         'stellar_fuel_chalice': 'Brings that many burns at a time', 'aether_harmony_feeder': 'Sends that many times as much',
-        'rime_condenser': 'That many times the help', 'emberfall_exchanger': 'That many times the speed, and 10% more steam for each level'}
+        'rime_condenser': 'That many times the help', 'emberfall_exchanger': 'That many times the speed, and 10% more steam for each level',
+        'brimstone_boiler': 'That many times the steam, with as much more water, from the same hot fluid'}
 
 
 def gid(n):
