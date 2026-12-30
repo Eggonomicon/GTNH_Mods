@@ -33,6 +33,11 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         if (large()) tanks(TileGrandMachine.TANKS_IN, TileGrandMachine.TANKS_OUT);
     }
 
+    @Override
+    boolean arrow() {
+        return ((SoloMenu) c).kind != GrandKind.ASSEMBLY;
+    }
+
     private boolean rain() {
         return ((SoloMenu) c).kind == GrandKind.RAIN;
     }
@@ -107,7 +112,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     int slotAt(int slot, int xy) {
-        return SoloMenu.at(slot, xy);
+        return ((SoloMenu) c).at(slot, xy);
     }
 
     private int tier() {

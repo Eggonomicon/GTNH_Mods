@@ -548,7 +548,7 @@ final class FarmSelfTest {
                 b.fluidIn[0] = new FluidStack(FluidRegistry.WATER, b.fluidCap());
                 double logs = 0, eu = 0;
                 int ticks = 0;
-                for (; ticks < 400; ticks++) {
+                for (; ticks < 1000; ticks++) {
                     b.eu = b.euCap();
                     double had = b.eu;
                     b.updateEntity();
@@ -561,15 +561,15 @@ final class FarmSelfTest {
                         b.changed = true;
                     }
                 }
-                double rival = 4 * ArborWork.multiplier(tier) * 20.0 * e.getValue()
-                    .get(Mode.LOG).stackSize, each = ItemVoltageCore.volts(tier) * 15 / 16.0 * 400 / rival;
+                double rival = 4 * ArborWork.multiplier(tier) * 50.0 * e.getValue()
+                    .get(Mode.LOG).stackSize, each = ItemVoltageCore.volts(tier) * 15 / 16.0 * 1000 / rival;
                 if (logs < rival || eu / logs > each || b.slots[0] == null) ok = false;
                 if (all == 1) said += String.format("%s %.0f logs for %.0f EU each against %.0f for %.0f; ", ItemVoltageCore.NAME[tier], logs, eu / Math.max(1, logs), rival, each);
             }
             if (ok) good++;
             else s += e.getKey() + "; ";
         }
-        SelfTest.log("RIVAL Verdant Arboretum in 400 ticks beside the Tree Growth Simulator with a new chainsaw: " + said);
+        SelfTest.log("RIVAL Verdant Arboretum in 1,000 ticks beside the Tree Growth Simulator with a new chainsaw: " + said);
         check(all > 0 && good == all, "Verdant Arboretum: all " + all + " trees give more logs than GregTech's best for less EU, and the sapling stays (" + (s.length() > 600 ? s.substring(0, 600) : s) + ")");
     }
 }

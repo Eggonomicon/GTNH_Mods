@@ -150,7 +150,7 @@ public abstract class TileRecipeMachine extends TileMachine {
 
     @Override
     boolean gives(int slot, ItemStack s) {
-        return slot >= IN && slot < IN + OUT;
+        return slot >= IN && slot < IN + outs();
     }
 
     @Override
@@ -258,8 +258,15 @@ public abstract class TileRecipeMachine extends TileMachine {
     }
 
     private void pullItem(String sc, String name) {
-        if (!pulls()) return;
         ItemStack p = ChannelAccess.peekItem(sc, name);
+        if (!pulls()) {
+            int to = p == null || !passes(p) ? 0 : wants(p);
+            for (int k = 0; to != 0; k++, to >>= 1) if ((to & 1) != 0) {
+                int i = partSlot(k), max = p.getMaxStackSize();
+                if (slots[i] == null || same(slots[i], p)) pullTo(i, sc, name, max - (slots[i] == null ? 0 : slots[i].stackSize));
+            }
+            return;
+        }
         if (p == null || !passes(p) || !MachineProfile.accepts(this, p)) return;
         int max = Math.min(64, p.getMaxStackSize()), may = Math.min(4, most(p)), seen = 0;
         for (int i = 0; i < IN && seen < may; i++) if (slots[i] != null && same(slots[i], p)) {
@@ -270,6 +277,20 @@ public abstract class TileRecipeMachine extends TileMachine {
             if (!pullTo(i, sc, name, max)) return;
             seen++;
         }
+    }
+
+    /** For a machine whose parts have their own places: a bit for each place an item belongs in now. */
+    int wants(ItemStack s) {
+        return 0;
+    }
+
+    int partSlot(int part) {
+        return part;
+    }
+
+    /** How many of the output slots take what it makes. */
+    int outs() {
+        return OUT;
     }
 
     private boolean pullTo(int i, String sc, String name, int n) {
@@ -284,7 +305,7 @@ public abstract class TileRecipeMachine extends TileMachine {
     /** What it made, to its tags. */
     void giveOut() {
         String sc = null;
-        if (!tags[TAG_OUT].isEmpty()) for (int i = IN; i < IN + OUT; i++) {
+        if (!tags[TAG_OUT].isEmpty()) for (int i = IN; i < IN + outs(); i++) {
             if (slots[i] == null) continue;
             if (sc == null) sc = scope();
             for (String n : names(tags[TAG_OUT])) {
@@ -438,8 +459,8 @@ public abstract class TileRecipeMachine extends TileMachine {
     }
 
     /** Puts n of an item into the output slots of a; returns what didn't fit. */
-    private static int stow(ItemStack[] a, ItemStack s, int n) {
-        return stow(a, s, n, IN, IN + OUT);
+    private int stow(ItemStack[] a, ItemStack s, int n) {
+        return stow(a, s, n, IN, IN + outs());
     }
 
     private static int stow(ItemStack[] a, ItemStack s, int n, int from, int to) {

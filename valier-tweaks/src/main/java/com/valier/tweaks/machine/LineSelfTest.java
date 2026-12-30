@@ -9,6 +9,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.fluids.FluidStack;
 
 import com.valier.tweaks.SelfTest;
+import com.valier.tweaks.storage.ChannelRig;
 
 import bartworks.API.recipe.BartWorksRecipeMaps;
 import bartworks.API.enums.CircuitImprint;
@@ -92,7 +93,7 @@ final class LineSelfTest {
         int got = 0;
         do {
             step();
-            for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + TileRecipeMachine.OUT; i++) if (m.slots[i] != null) {
+            for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + m.outs(); i++) if (m.slots[i] != null) {
                 if (TileMachine.same(want, m.slots[i])) got += m.slots[i].stackSize;
                 m.slots[i] = null;
                 m.changed = true;
@@ -231,18 +232,21 @@ final class LineSelfTest {
 
     private void assembly() {
         stand(GrandKind.ASSEMBLY, 5);
-        int all = 0, big = 0, tried = 0;
+        int all = 0, big = 0, high = 0, tried = 0;
         double faster = 1e9, use = 0;
         String s = "", odd = "";
         for (RecipeAssemblyLine r : RecipeAssemblyLine.sAssemblylineRecipes) {
             all++;
-            if (r.mInputs.length > 8 || r.mFluidInputs.length > m.fluidIn.length) {
+            if (r.mInputs.length > AssemblyWork.PARTS || r.mFluidInputs.length > m.fluidIn.length) {
                 big++;
                 continue;
             }
             int tier = 5;
             while (tier < 14 && ItemVoltageCore.volts(tier) < r.mEUt) tier++;
-            if (ItemVoltageCore.volts(tier) < r.mEUt) continue;
+            if (tier > ItemVoltageCore.MAX) {
+                high++;
+                continue;
+            }
             boolean fits = true;
             for (ItemStack q : r.mInputs) fits &= q != null && q.stackSize <= q.getMaxStackSize();
             if (!fits) {
@@ -252,7 +256,7 @@ final class LineSelfTest {
             tried++;
             fresh(tier);
             m.slots[8] = stick(r);
-            for (int i = 0; i < r.mInputs.length; i++) m.slots[i] = r.mInputs[i].copy();
+            for (int i = 0; i < r.mInputs.length; i++) m.slots[AssemblyWork.slotOf(i)] = r.mInputs[i].copy();
             for (int i = 0; i < r.mFluidInputs.length; i++) {
                 int at = 0;
                 while (m.fluidIn[at] != null && !m.fluidIn[at].isFluidEqual(r.mFluidInputs[i])) at++;
@@ -262,17 +266,17 @@ final class LineSelfTest {
             int got = run(r.mOutput, 200_000);
             double each = (double) r.mEUt * r.mDuration;
             boolean empty = m.slots[8] != null;
-            for (int i = 0; i < 8; i++) empty &= m.slots[i] == null;
+            for (int i = 0; i < AssemblyWork.PARTS; i++) empty &= m.slots[AssemblyWork.slotOf(i)] == null;
             faster = Math.min(faster, (double) r.mDuration / ticks);
             use = Math.max(use, eu / each);
-            if (got != r.mOutput.stackSize || !empty || ticks > r.mDuration || eu > each) s += r.mOutput.getDisplayName() + " " + got + " status " + m.status + "; ";
+            if (got != r.mOutput.stackSize || !empty || ticks > r.mDuration || eu > each) s += r.mOutput.getDisplayName() + " " + got + " status " + m.status + " " + java.util.Arrays.toString(r.mInputs) + "; ";
             if (odd.isEmpty() && r.mInputs.length > 2 && !r.mInputs[0].isItemEqual(r.mInputs[1])) {
                 for (int n = 0; n < 3; n++) { // out of order; no stick; parts swapped before the end
                     fresh(tier);
                     if (n != 1) m.slots[8] = stick(r);
-                    for (int i = 0; i < r.mInputs.length; i++) m.slots[i] = r.mInputs[n == 0 && i < 2 ? 1 - i : i].copy();
+                    for (int i = 0; i < r.mInputs.length; i++) m.slots[AssemblyWork.slotOf(i)] = r.mInputs[n == 0 && i < 2 ? 1 - i : i].copy();
                     for (int i = 0; i < r.mFluidInputs.length; i++) m.fluidIn[i] = r.mFluidInputs[i].copy();
-                    step();
+                    for (int i = 0; i < 25; i++) step();
                     if (n < 2) {
                         if (m.job != null) odd += "started at " + n + "; ";
                         continue;
@@ -283,9 +287,48 @@ final class LineSelfTest {
                 }
             }
         }
-        SelfTest.log(String.format("RIVAL Arcane Assembly Line: %d recipes, %d of them too large for it, %d run, at least %.1f times as fast as GregTech's, at most %.0f%% of its EU", all, big, tried, faster, use * 100));
+        SelfTest.log(String.format("RIVAL Arcane Assembly Line: %d recipes, %d of them too large for it and %d above a UMV core, %d run, at least %.1f times as fast as GregTech's, at most %.0f%% of its EU", all, big, high, tried, faster, use * 100));
         SelfTest.check(tried > 0 && s.isEmpty(), "all " + tried + " assembly line recipes that fit are made whole, faster and for less EU, and the stick stays (" + (s.length() > 600 ? s.substring(0, 600) : s) + ")");
+        tagged();
         SelfTest.check(odd.isEmpty(), "out of order or without its stick it doesn't start, and with a part taken away it gives nothing (" + odd + ")");
+    }
+
+    /** Its stick in, its parts in barrels of one tag: they come to their own places, and it goes on by itself. */
+    private void tagged() {
+        String ch = "vt224-line-", err = "", names = "";
+        RecipeAssemblyLine r = null;
+        for (RecipeAssemblyLine q : RecipeAssemblyLine.sAssemblylineRecipes) {
+            if (r != null || q.mInputs.length < 9 || q.mInputs.length > AssemblyWork.PARTS || q.mEUt > ItemVoltageCore.volts(9) || q.mFluidInputs.length > m.fluidIn.length) continue;
+            boolean plain = true;
+            for (int i = 0; i < q.mInputs.length; i++) plain &= q.mInputs[i] != null && q.mInputs[i].stackSize * 2 <= q.mInputs[i].getMaxStackSize() && !q.mInputs[i].hasTagCompound();
+            if (plain) r = q;
+        }
+        if (r == null) {
+            SelfTest.check(false, "an assembly line recipe of nine parts or more to feed by tags");
+            return;
+        }
+        fresh(9);
+        m.slots[8] = stick(r);
+        int x = t.bx + 1;
+        for (int i = 0; i < r.mInputs.length; i++) {
+            err += ChannelRig.items(t.world, x + i, t.y, t.bz + 2, SoloSelfTest.OWNER, ch + i, r.mInputs[i].copy(), 2 * r.mInputs[i].stackSize);
+            names += (i == 0 ? "" : ", ") + ch + i;
+        }
+        m.setTag(TileRecipeMachine.TAG_IN, names);
+        for (int i = 0; i < r.mFluidInputs.length; i++) m.fluidIn[i] = new FluidStack(r.mFluidInputs[i], r.mFluidInputs[i].amount * 2);
+        int got = 0;
+        for (int i = 0; i < 60_000 && got < 2 * r.mOutput.stackSize; i++) {
+            step();
+            if (m.slots[9] != null && TileMachine.same(m.slots[9], r.mOutput)) {
+                got += m.slots[9].stackSize;
+                m.slots[9] = null;
+                m.changed = true;
+            }
+        }
+        m.setTag(TileRecipeMachine.TAG_IN, "");
+        for (int i = 0; i < r.mInputs.length; i++) t.world.setBlockToAir(x + i, t.y, t.bz + 2);
+        ChannelRig.clear(ch);
+        SelfTest.check(got == 2 * r.mOutput.stackSize, "its " + r.mInputs.length + " parts come from tagged barrels to their own places, twice (" + got + " " + r.mOutput.getDisplayName() + ", status " + m.status + " " + err + ")");
     }
 
     private void research() {

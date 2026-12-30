@@ -59,6 +59,24 @@ public class TileGrandMachine extends TileSoloMachine {
         return kind().shape;
     }
 
+    /** The assembly line has one output slot; its others hold parts. */
+    @Override
+    int outs() {
+        return kind() == GrandKind.ASSEMBLY ? 1 : OUT;
+    }
+
+    @Override
+    int partSlot(int part) {
+        return kind() == GrandKind.ASSEMBLY ? AssemblyWork.slotOf(part) : part;
+    }
+
+    @Override
+    int wants(net.minecraft.item.ItemStack s) {
+        if (!MachineProfile.gregTech()) return 0;
+        GrandKind k = kind();
+        return k == GrandKind.ASSEMBLY ? AssemblyWork.wants(this, s) : k == GrandKind.CIRCUIT_LINE ? CircuitWork.wants(this, s) : k == GrandKind.RESEARCH ? ResearchWork.wants(this, s) : 0;
+    }
+
     @Override
     void check() {
         find();
@@ -68,6 +86,8 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     boolean valid(int slot, net.minecraft.item.ItemStack s) {
+        if (kind() == GrandKind.ASSEMBLY && slot >= 0 && slot < IN + OUT)
+            return s != null && MachineProfile.canRun(this) && passes(s) && AssemblyWork.slot(this, slot, s);
         if (!super.valid(slot, s)) return false;
         if (slot >= 0 && slot < IN && (kind() == GrandKind.MOLECULAR || kind() == GrandKind.ELEVATOR)) return false;
         if (slot >= 0 && slot < IN && kind() == GrandKind.FUSION)
@@ -76,8 +96,6 @@ public class TileGrandMachine extends TileSoloMachine {
         if (slot >= 0 && slot < IN && kind() == GrandKind.HARMONY) return false;
         if (slot >= 0 && slot < IN && kind() == GrandKind.RESEARCH)
             return MachineProfile.gregTech() && ResearchWork.slot(this, slot, s);
-        if (slot >= 0 && slot < IN && kind() == GrandKind.ASSEMBLY)
-            return MachineProfile.gregTech() && AssemblyWork.slot(this, slot, s);
         if (slot >= 0 && slot < IN && kind() == GrandKind.CIRCUIT_LINE)
             return MachineProfile.gregTech() && CircuitWork.slot(this, slot, s);
         return true;

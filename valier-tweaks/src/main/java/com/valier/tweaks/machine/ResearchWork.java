@@ -50,6 +50,10 @@ final class ResearchWork extends SoloWork {
         return i == 0 ? lookup(s) >= 0 : i == 1 && blank(s);
     }
 
+    static int wants(TileGrandMachine m, ItemStack s) {
+        return lookup(s) >= 0 ? 1 : m.slots[1] == null && AssemblyLineUtils.isItemDataStick(s) && !s.hasTagCompound() ? 2 : 0;
+    }
+
     @Override
     boolean takes(ItemStack[] make, int mode, ItemStack s) {
         return blank(s) || lookup(s) >= 0;

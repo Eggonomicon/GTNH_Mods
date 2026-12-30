@@ -9,19 +9,28 @@ import net.minecraft.world.World;
 /** 2.20.0: the single block machines' menu. */
 public class SoloMenu extends RecipeMenu {
 
-    private static final int[][] AT = places(237, 128);
+    private static final int[][] AT = places(237, 128), LINE = line();
+
+    /** The assembly line: sixteen parts in rows of six, the data stick after them, and one place for what it makes. */
+    private static int[][] line() {
+        int[][] at = places(237, 128);
+        for (int i = 0; i < AssemblyWork.PARTS; i++) at[AssemblyWork.slotOf(i)] = new int[] { 80 + i % 6 * 18, 22 + i / 6 * 18 };
+        at[8] = new int[] { 170, 58 };
+        at[9] = new int[] { 198, 40 };
+        return at;
+    }
 
     private final TileSoloMachine m;
     public final MachineKind kind;
 
     SoloMenu(EntityPlayer p, TileSoloMachine b, World w, int x, int y, int z) {
-        super(p, b, w, x, y, z, AT);
+        super(p, b, w, x, y, z, w.getBlock(x, y, z) instanceof BlockGrandMachine && BlockGrandMachine.kind(w, x, y, z) == GrandKind.ASSEMBLY ? LINE : AT);
         m = b;
         kind = w.getBlock(x, y, z) instanceof BlockGrandMachine ? BlockGrandMachine.kind(w, x, y, z) : BlockSoloMachine.kind(w, x, y, z);
     }
 
-    public static int at(int slot, int xy) {
-        return AT[slot][xy];
+    public int at(int slot, int xy) {
+        return (kind == GrandKind.ASSEMBLY ? LINE : AT)[slot][xy];
     }
 
     @Override
@@ -69,6 +78,7 @@ public class SoloMenu extends RecipeMenu {
 
     @Override
     boolean mayGo(int slot, ItemStack st) {
+        if (kind == GrandKind.ASSEMBLY && slot < 18) return slot != 9 && takes(0, st);
         return slot == TileSoloMachine.CORE ? ItemVoltageCore.is(st) : super.mayGo(slot, st);
     }
 

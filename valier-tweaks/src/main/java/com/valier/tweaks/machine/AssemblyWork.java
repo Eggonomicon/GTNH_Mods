@@ -28,7 +28,37 @@ import gregtech.common.misc.spaceprojects.SpaceProjectManager;
 final class AssemblyWork extends SoloWork {
 
     static final int MIN_TIER = 5;
+    /** Where the data stick goes, and how many parts it takes: eight before the stick, eight in what are output slots elsewhere. */
     private static final int LAST = TileRecipeMachine.IN - 1;
+    static final int PARTS = 16;
+
+    static int slotOf(int part) {
+        return part < LAST ? part : part + 2;
+    }
+
+    /** The part a slot holds, or -1. */
+    static int partIn(int slot) {
+        return slot < 0 || slot >= PARTS + 2 || slot == LAST || slot == LAST + 1 ? -1 : slot < LAST ? slot : slot - 2;
+    }
+
+    /** The parts of the stick's recipes that an item is, among those that go with what is in it already. */
+    static int wants(TileGrandMachine m, ItemStack s) {
+        ItemStack stick = m.slots[LAST];
+        if (stick == null || !slot(m, LAST, stick)) return 0;
+        int all = 0;
+        for (RecipeAssemblyLine r : AssemblyLineUtils.findALRecipeFromDataStick(stick)) {
+            if (!supported(r)) continue;
+            int bits = 0;
+            boolean goes = true;
+            for (int i = 0; i < PARTS && goes; i++) {
+                ItemStack has = m.slots[slotOf(i)];
+                if (has != null) goes = i < r.mInputs.length && RecipeAssemblyLine.getMatchedIngredientAmount(has, r.mInputs[i], r.mOreDictAlt[i]) > 0;
+                if (i < r.mInputs.length && RecipeAssemblyLine.getMatchedIngredientAmount(s, r.mInputs[i], r.mOreDictAlt[i]) > 0) bits |= 1 << i;
+            }
+            if (goes) all |= bits;
+        }
+        return all;
+    }
     private static final String PASS = "AssemblyPass";
 
     /** Snapshots the registration list after loading. The slot index is a routing hint only. */
@@ -69,7 +99,7 @@ final class AssemblyWork extends SoloWork {
         // No cleanroom or scanner-special flag exists in this 1.7.10 native line type.
         // Refuse subclasses that may carry extra requirements.
         return r != null && r.getClass() == RecipeAssemblyLine.class
-            && r.mInputs != null && r.mInputs.length > 0 && r.mInputs.length <= TileRecipeMachine.IN
+            && r.mInputs != null && r.mInputs.length > 0 && r.mInputs.length <= PARTS
             && r.mOreDictAlt != null && r.mOreDictAlt.length == r.mInputs.length
             && r.mFluidInputs != null && r.mFluidInputs.length <= TileGrandMachine.TANKS_IN
             && r.mEUt > 0 && r.mDuration > 0 && valid(r.mOutput);
@@ -80,14 +110,16 @@ final class AssemblyWork extends SoloWork {
     }
 
     static boolean slot(TileGrandMachine m, int i, ItemStack s) {
-        if (s == null || i < 0 || i > LAST) return false;
-        if (i == LAST && AssemblyLineUtils.isItemDataStick(s)) {
+        if (s == null) return false;
+        if (i == LAST) {
+            if (!AssemblyLineUtils.isItemDataStick(s)) return false;
             // Scanner and research station write a timestamp. NEI display
             // sticks carry an output but are deliberately created without it.
             return s.stackSize == 1 && AssemblyLineUtils.doesDataStickHaveOutput(s)
                 && s.getTagCompound().getLong("lastUpdate") > 0;
         }
-        return (index().masks.getOrDefault(s.getItem(), 0) & 1 << i) != 0;
+        int part = partIn(i);
+        return part >= 0 && (index().masks.getOrDefault(s.getItem(), 0) & 1 << part) != 0;
     }
 
     @Override
@@ -107,7 +139,7 @@ final class AssemblyWork extends SoloWork {
 
     @Override
     String note(TileSoloMachine m) {
-        return "Parts in NEI's order, data stick in 9";
+        return "Parts in NEI's order, data stick last";
     }
 
     private static int amount(ItemStack in, ItemStack primary, ItemStack[] alternatives) {
@@ -134,24 +166,23 @@ final class AssemblyWork extends SoloWork {
     }
 
     private static final class Plan {
-        final int[] take = new int[TileRecipeMachine.IN];
+        final int[] take = new int[PARTS];
         final int[] drain = new int[TileGrandMachine.TANKS_IN];
         final NBTTagCompound key = new NBTTagCompound();
         int batch;
         RecipeAssemblyLine recipe;
 
         boolean match(TileGrandMachine m, RecipeAssemblyLine r, int fixed, ItemStack stick) {
-            int buses = stick == null ? LAST + 1 : LAST;
-            if (r.mInputs.length > buses) return false;
+            if (r.mInputs.length > PARTS) return false;
             int once = m.atOnce(r.mEUt, 1, m.parallel()), n = Integer.MAX_VALUE;
-            for (int i = 0; i < buses; i++) {
-                ItemStack s = m.slots[i];
+            for (int i = 0; i < PARTS; i++) {
+                ItemStack s = m.slots[slotOf(i)];
                 if (i >= r.mInputs.length) {
                     if (s != null) return false;
                     continue;
                 }
                 if (s == null || s == stick) return false;
-                for (int j = 0; j < i; j++) if (m.slots[j] == s) return false;
+                for (int j = 0; j < i; j++) if (m.slots[slotOf(j)] == s) return false;
                 int need = amount(s, r.mInputs[i], r.mOreDictAlt[i]);
                 if (need <= 0) return false;
                 take[i] = need;
@@ -205,7 +236,7 @@ final class AssemblyWork extends SoloWork {
             key.setInteger("Time", recipe.mDuration);
             key.setTag("Result", item(recipe.mOutput, recipe.mOutput.stackSize));
             if (stick != null) key.setTag("Stick", item(stick, 1));
-            for (int i = 0; i < take.length; i++) if (take[i] != 0) key.setTag("Bus" + i, item(m.slots[i], take[i]));
+            for (int i = 0; i < take.length; i++) if (take[i] != 0) key.setTag("Bus" + i, item(m.slots[slotOf(i)], take[i]));
             for (int i = 0; i < drain.length; i++) if (drain[i] != 0) {
                 FluidStack f = m.fluidIn[i].copy();
                 f.amount = drain[i];
@@ -229,8 +260,8 @@ final class AssemblyWork extends SoloWork {
         if (stick != null && AssemblyLineUtils.isItemDataStick(stick)) {
             if (!slot(m, LAST, stick)) return null;
             granted = AssemblyLineUtils.findALRecipeFromDataStick(stick);
-        } else {
-            stick = null;
+        } else if (stick != null) return null;
+        else {
             MinecraftServer server = MinecraftServer.getServer();
             if (server == null) return null;
             granted = WirelessDataStore.getWirelessDataSticks(m.owner).downloadData(server.getTickCounter());
@@ -312,9 +343,10 @@ final class AssemblyWork extends SoloWork {
         }
         ItemStack output = p.recipe.mOutput.copy();
         output.stackSize *= p.batch;
-        for (int i = 0; i < p.take.length; i++) if (p.take[i] > 0) m.slots[i].stackSize -= p.take[i] * p.batch;
+        for (int i = 0; i < p.take.length; i++) if (p.take[i] > 0) m.slots[slotOf(i)].stackSize -= p.take[i] * p.batch;
         for (int i = 0; i < p.drain.length; i++) if (p.drain[i] > 0) m.fluidIn[i].amount -= p.drain[i] * p.batch;
         tidy(m);
+        for (int i = 0; i < p.take.length; i++) if (m.slots[slotOf(i)] != null && m.slots[slotOf(i)].stackSize <= 0) m.slots[slotOf(i)] = null;
         j.extra = null;
         j.out = new ItemStack[] { output };
         j.chance = new int[] { 10_000 };

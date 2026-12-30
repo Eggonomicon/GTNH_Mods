@@ -136,6 +136,11 @@ abstract class GuiRecipeMachine extends GuiMachine {
         return c.s.hasKey(key) ? FluidStack.loadFluidStackFromNBT(c.s.getCompoundTag(key)) : null;
     }
 
+    /** Whether its way from in to out is an arrow. */
+    boolean arrow() {
+        return true;
+    }
+
     @Override
     void drawMain(int mx, int my) {
         gauge(8, power(), powerFluid(), powerColour());
@@ -143,6 +148,11 @@ abstract class GuiRecipeMachine extends GuiMachine {
         for (Gauge g : tanks) {
             FluidStack f = fluid(g.key);
             gauge(g.x, g.y, g.w, g.h, f == null ? 0 : f.amount / (double) Math.max(1, i("FluidCap")), f == null ? null : f.getFluid(), 0xFF3A6AE0);
+        }
+        if (!arrow()) { // a bar under what comes out
+            drawRect(guiLeft + 198, guiTop + 59, guiLeft + 214, guiTop + 62, 0xFF8B8B8B);
+            drawRect(guiLeft + 198, guiTop + 59, guiLeft + 198 + i("Done") * 16 / 1000, guiTop + 62, 0xFF000000 | colour);
+            return;
         }
         // How far it is: an arrow from what goes in to what comes out
         int x = guiLeft + 137, y = guiTop + 44, done = i("Done") * 21 / 1000;
@@ -179,7 +189,7 @@ abstract class GuiRecipeMachine extends GuiMachine {
     @Override
     List<String> mainTip(int gx, int gy) {
         String w = EnumChatFormatting.WHITE.toString(), g = EnumChatFormatting.GRAY.toString(), p = EnumChatFormatting.LIGHT_PURPLE.toString();
-        if (gx >= 136 && gx < 160 && gy >= 36 && gy < 58 && c.s.hasKey("Making")) {
+        if ((arrow() ? gx >= 136 && gx < 160 && gy >= 36 && gy < 58 : gx >= 197 && gx < 215 && gy >= 57 && gy < 64) && c.s.hasKey("Making")) {
             List<String> l = new ArrayList<>();
             l.add(w + "Making, " + i("At") + " at once:");
             NBTTagList t = c.s.getTagList("Making", 10);

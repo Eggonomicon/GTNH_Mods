@@ -277,7 +277,7 @@ public class GrandSelfTest {
 
     private void components13() {
         TileGrandMachine a = machine(GrandKind.COMPONENT, 2);
-        check(GrandWork.of(GrandKind.COMPONENT) instanceof ComponentWork && a.parallel() == 1, "component gate");
+        check(GrandWork.of(GrandKind.COMPONENT) instanceof ComponentWork && a.parallel() == 4, "component gate");
         check(GrandWork.of(GrandKind.COMPONENT).start(a) == null, "empty line");
         if (MachineProfile.patterns()) {
             TileGrandMachine m = machine(GrandKind.MOLECULAR, 3);
@@ -929,7 +929,7 @@ public class GrandSelfTest {
             b.setTag(TileSoloMachine.TAG_FLUID_OUT, "somewhere");
             NBTTagCompound t = new NBTTagCompound(), u = new NBTTagCompound();
             b.writeToNBT(t);
-            TileGrandMachine c = new TileGrandMachine();
+            TileGrandMachine c = k == GrandKind.MOLECULAR && MachineProfile.patterns() ? MolecularBridge.create() : new TileGrandMachine();
             c.readFromNBT(t);
             c.writeToNBT(u);
             if (!t.equals(u) || c.tier() != 5 || c.fluidOut[11] == null || c.fluidOut[11].amount != 3_000_011) bad += k + "; ";

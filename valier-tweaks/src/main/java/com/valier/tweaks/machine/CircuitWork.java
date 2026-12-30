@@ -59,6 +59,26 @@ final class CircuitWork extends SoloWork {
             && BartWorksRecipeMaps.circuitAssemblyLineRecipes.containsInput(s);
     }
 
+    /** The parts of its circuit's recipes that an item is, among those that go with what is in it already. */
+    static int wants(TileGrandMachine m, ItemStack s) {
+        CircuitImprint id = bound(m);
+        if (id == null) id = die(m.slots[DIE]);
+        if (id == null) return !m.own.hasKey(IMPRINT) && m.slots[DIE] == null && die(s) != null ? 1 << DIE : 0;
+        int all = 0;
+        for (GTRecipe r : BartWorksRecipeMaps.circuitAssemblyLineRecipes.getAllRecipes()) {
+            if (r.mInputs.length > 6 || !(r.mSpecialItems instanceof ItemStack) || !TileMachine.same(id.imprint.get(1), (ItemStack) r.mSpecialItems)) continue;
+            int bits = 0;
+            boolean goes = true;
+            for (int i = 0; i < 6 && goes; i++) {
+                ItemStack has = m.slots[i], need = i < r.mInputs.length ? r.mInputs[i] : null;
+                if (has != null) goes = need != null && GTUtility.areStacksEqual(need, has, true);
+                if (need != null && GTUtility.areStacksEqual(need, s, true)) bits |= 1 << i;
+            }
+            if (goes) all |= bits;
+        }
+        return all;
+    }
+
     @Override String note(TileSoloMachine base) {
         TileGrandMachine m = (TileGrandMachine) base;
         if (pcb) return "Circuit 1. Tier 1 boards";

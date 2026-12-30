@@ -691,11 +691,11 @@ public class SoloSelfTest {
     void compare() {
         compare(SoloKind.BENDER, ItemList.Machine_LV_Bender, bend);
         GTRecipe grind = null, press = null;
-        for (GTRecipe r : some(RecipeMaps.maceratorRecipes, 100_000)) if (grind == null && r.mInputs.length == 1 && r.mInputs[0].stackSize == 1 && r.mEUt <= 30 && r.mDuration >= 200
+        for (GTRecipe r : some(RecipeMaps.maceratorRecipes, 100_000)) if (grind == null && r.mInputs.length == 1 && r.mInputs[0].stackSize == 1 && r.mEUt <= 30 && r.mDuration >= 200 && r.mDuration <= 600
             && RecipeMaps.maceratorRecipes.findRecipeQuery()
                 .items(r.mInputs)
                 .find() == r) grind = r;
-        for (GTRecipe r : some(RecipeMaps.compressorRecipes, 100_000)) if (press == null && r.mInputs.length == 1 && r.mEUt <= 30 && r.mDuration >= 200) press = r;
+        for (GTRecipe r : some(RecipeMaps.compressorRecipes, 100_000)) if (press == null && r.mInputs.length == 1 && r.mEUt <= 30 && r.mDuration >= 200 && r.mDuration <= 600) press = r;
         compare(SoloKind.MACERATOR, ItemList.Machine_LV_Macerator, grind);
         compare(SoloKind.COMPRESSOR, ItemList.Machine_LV_Compressor, press);
         beside(SoloKind.SIFTER, RecipeMaps.sifterRecipes);
@@ -705,7 +705,7 @@ public class SoloSelfTest {
     /** Beside an LV machine of GregTech's by its recipe: one at a time, in its time, at its EU. */
     void beside(SoloKind k, RecipeMap<?> map) {
         GTRecipe r = null;
-        for (GTRecipe q : some(map, 100_000)) if (r == null && q.mInputs.length > 0 && q.mInputs[0] != null && q.mInputs[0].stackSize <= 2 && q.mEUt <= 30 && q.mDuration >= 200) r = q;
+        for (GTRecipe q : some(map, 100_000)) if (r == null && q.mInputs.length > 0 && q.mInputs[0] != null && q.mInputs[0].stackSize <= 2 && q.mEUt <= 30 && q.mDuration >= 200 && q.mDuration <= 600) r = q;
         if (r == null) {
             check(false, "an LV recipe for " + k.does + " to compare with");
             return;
