@@ -50,7 +50,7 @@ public final class MachineWaila implements IWailaDataProvider {
                 t.setInteger("Level", s.level);
                 if (s.job != null) {
                     t.setInteger("Percent", (int) Math.min(100, 100 * s.job.done / s.job.total));
-                    t.setInteger("At", s.job.parallel);
+                    t.setInteger("At", Math.min(s.job.parallel, s.parallel()));
                 }
                 tag.setTag(KEY, t);
                 return tag;
@@ -66,7 +66,7 @@ public final class MachineWaila implements IWailaDataProvider {
                 t.setInteger("Level", s.level);
                 if (s.job != null) {
                     t.setInteger("Percent", (int) Math.min(100, 100 * s.job.done / s.job.total));
-                    t.setInteger("At", s.job.count());
+                    t.setInteger("At", s.job.shown(s.parallel()));
                 }
                 tag.setTag(KEY, t);
                 return tag;

@@ -45,7 +45,10 @@ public enum GrandKind implements MachineKind {
     LAPIDARY("lapidary_works", "Lapidary Works", 0xFFBD55, 0, true, 64, .2, .8,
         "Wash + heat", "Wash + spin", "Dry spin", "Wash + sift", "Bath + spin", "Bath + heat", "Hammer wash"),
     MILL("moonfall_mill", "Moonfall Mill", 0xA28BFF, 0, false, 1, .4, .8),
-    FROTH("foamglass_cell", "Foamglass Cell", 0x67EBCD, 0, true, 1, .4, .8);
+    FROTH("foamglass_cell", "Foamglass Cell", 0x67EBCD, 0, true, 1, .4, .8),
+    FARM("arcane_farm", "Arcane Farm", 0x80D773, 0, true, 1, .4, .8, "Crop sticks", "Seed bed"),
+    GREENHOUSE("arcane_greenhouse", "Arcane Greenhouse", 0x66FFDD, 0, true, 1, .3, .8, "Crop sticks", "Seed bed"),
+    ARBOR("verdant_arboretum", "Verdant Arboretum", 0xF9C460, 0, true, 1, .4, .8, "Timber", "With saplings");
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -129,6 +132,12 @@ public enum GrandKind implements MachineKind {
                 return "Steam, one GT turbine rotor and an outlet for distilled water. HV core or better.";
             case STARFIRE:
                 return "Feed GT gas fuel and a turbine rotor. HV core or better.";
+            case FARM:
+                return "MV+. Plant the 5x5 court or select Seed bed with an analyzed CropsNH seed and its support.";
+            case GREENHOUSE:
+                return "EV+. Tend a 3x3 court or choose Seed bed. Keep the bed, seed and matching catalyst installed.";
+            case ARBOR:
+                return "EV+. Keep one registered sapling. Supply bone meal and 1000 mB water per cycle.";
             case LAPIDARY:
                 return "EV+. One ore stack and process fluids. Select a route. Keep the byproduct slots clear.";
             case MILL:

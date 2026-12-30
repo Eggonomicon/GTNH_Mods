@@ -18,6 +18,9 @@ final class GrandKilns {
         if ("lapidary_works".equals(id)) return "BBCBB/BBBBB/BBBBB/BBBBB/BBBBB/BBBBB/BHHBB|FGBGF/GKKKG/BKKKB/GKKKG/BKKKB/GKKKG/FGBGF|FGBGF/GFKFG/BKKKB/GFKFG/BKKKB/GFKFG/FGBGF|BBFBB/BFGFB/FGKGF/BFGFB/FGKGF/BFGFB/BBFBB";
         if ("moonfall_mill".equals(id)) return "BBCBB/BBBBB/BBBBB/BBBBB/BHHBB|FGBGF/GKKKG/BKKKB/GKKKG/FGBGF|FGBGF/GFKFG/BKKKB/GFKFG/FGBGF|BBFBB/BFGFB/FGKGF/BFGFB/BBFBB";
         if ("foamglass_cell".equals(id)) return "BBCBB/BBBBB/BBBBB/BBBBB/BBBBB/BHHBB|FBGBF/GKKKG/GKKKG/GKKKG/GKKKG/FBGBF|FGGGF/GBKBG/GBKBG/GBKBG/GBKBG/FGGGF|BBFBB/BFKFB/BBFBB/BBFBB/BFKFB/BBFBB";
+        if ("arcane_farm".equals(id)) return "BBBCBBB/B-----B/B-----B/B-----B/B-----B/B-----B/BBHHBBB|FGK-KGF/G-----G/K-----K/G-----G/K-----K/G-----G/FGKGKGF|F-----F/-------/-------/K-----K/-------/-------/F-----F";
+        if ("arcane_greenhouse".equals(id)) return "BBCBB/B---B/B---B/B---B/BHHBB|FG-GF/G---G/G---G/G---G/FGKGF|FK-KF/G---G/G---G/G---G/FGGGF|FGGGF/G---G/G---G/G---G/FGGGF|-FFF-/FGGGF/FGKGF/FGGGF/-FFF-";
+        if ("verdant_arboretum".equals(id)) return "BBCBB/BBBBB/BBBBB/BBBBB/BHHBB|FGBGF/GKKKG/BKKKB/GKKKG/FGBGF|FGGGF/G-K-G/GKKKG/G-K-G/FGGGF|FGGGF/G-K-G/GKKKG/G-K-G/FGGGF|BBFBB/BFGFB/FGKGF/BFGFB/BBFBB";
         return GrandLayouts.of(id);
     }
 

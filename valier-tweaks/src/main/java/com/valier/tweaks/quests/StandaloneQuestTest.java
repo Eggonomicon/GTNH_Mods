@@ -23,7 +23,7 @@ public final class StandaloneQuestTest {
         List<UUID> ours = QuestInstaller.ownQuestIds(), lines = QuestInstaller.ownLineIds();
         if (QuestInstaller.last == null && QuestAutoInstall.INSTANCE.pending() != null) QuestAutoInstall.INSTANCE.runPending();
         QuestInstaller.Result r = QuestInstaller.last;
-        SelfTest.check(r != null && r.error == null && (after ? !r.changed() && r.unchanged == 6 : true),
+        SelfTest.check(r != null && r.error == null && (after ? !r.changed() && r.unchanged == 7 : true),
             "quests: " + (after ? "nothing is installed a second time" : "they installed by themselves") + " (" + (r == null ? "no run" : r.summary()) + ")");
         int named = 0, inLines = 0;
         for (UUID id : QuestLineDatabase.INSTANCE.keySet()) if ("Valier Steamworks".equals(QuestLineDatabase.INSTANCE.get(id)
@@ -34,8 +34,8 @@ public final class StandaloneQuestTest {
             }
         int valier = 0;
         for (UUID id : QuestDatabase.INSTANCE.keySet()) if (ours.contains(id)) valier++;
-        SelfTest.check(ours.size() == 6 && lines.size() == 1 && valier == 6 && named == 1 && inLines == 6,
-            "quests: 6 quests in one line, once (" + valier + " quests, " + named + " lines with " + inLines + "; " + QuestDatabase.INSTANCE.size() + " quests in all)");
+        SelfTest.check(ours.size() == 7 && lines.size() == 1 && valier == 7 && named == 1 && inLines == 7,
+            "quests: 7 quests in one line, once (" + valier + " quests, " + named + " lines with " + inLines + "; " + QuestDatabase.INSTANCE.size() + " quests in all)");
         List<String> gt = new ArrayList<>();
         try (java.io.InputStream in = QuestInstaller.class.getResourceAsStream(QuestInstaller.BUNDLE)) {
             com.google.gson.JsonObject root = new com.google.gson.JsonParser().parse(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8))

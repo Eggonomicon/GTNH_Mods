@@ -61,7 +61,7 @@ public abstract class RecipeMenu extends MachineMenu {
         for (int i = 0; i < b.fluidOut.length; i++) fluid(t, "Out" + i, b.fluidOut[i]);
         TileRecipeMachine.Job j = b.job;
         if (j == null) return t;
-        t.setInteger("At", j.count());
+        t.setInteger("At", j.shown(b.parallel()));
         t.setInteger("Done", (int) Math.min(1000, 1000 * j.done / j.total));
         t.setInteger("Ticks", (int) Math.ceil(j.total / TileRecipeMachine.MULT[b.level]));
         // The first output, then the rest with how likely each is now

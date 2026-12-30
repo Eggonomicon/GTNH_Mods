@@ -47,6 +47,11 @@ public class ItemBlockSoloMachine extends ItemBlock {
             tip.add(l + "2x / 3x / 4x on magical charge. Empty charge returns to 1x.");
             return;
         }
+        if (k == SoloKind.CROP_MANAGER) {
+            tip.add(g + "Harvests, waters, feeds and weeds CropsNH sticks all round it.");
+            tip.add(l + "Magic makes the crops grow faster and give more.");
+            return;
+        }
         if (k == SoloKind.PROSPECTOR) {
             tip.add(g + "12 blocks each way at LV, 8 more a tier, up to 40. Leaves other teams' land alone.");
             tip.add(l + "2x / 3x / 4x on magical charge.");

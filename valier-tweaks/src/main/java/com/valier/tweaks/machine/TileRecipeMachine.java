@@ -46,6 +46,11 @@ public abstract class TileRecipeMachine extends TileMachine {
         int count() {
             return made > 0 ? made : parallel;
         }
+
+        /** For a screen: short jobs go together, but it still does no more than this many at a time. */
+        int shown(int most) {
+            return made > 0 ? made : Math.min(parallel, most);
+        }
     }
 
     int circuit, mode;

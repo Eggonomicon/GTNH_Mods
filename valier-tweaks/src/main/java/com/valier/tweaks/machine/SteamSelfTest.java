@@ -243,10 +243,10 @@ public final class SteamSelfTest {
             b.charge = 40;
             b.saving = 0;
             run(b, 10);
-            check(b.charge == 0 && b.steam == 9600 && b.fluidOut[0].amount == 2500 && b.pumpMagic, "paid x4 pumping");
+            check(b.charge == 0 && b.steam == 9840 && b.fluidOut[0].amount == 2500 && b.pumpMagic, "paid x4 pumping: four times the water for the same steam");
             b.fluidOut[0].amount = b.fluidCap() - 1;
             run(b, 10);
-            check(b.steam == 9600 && b.status == TileRecipeMachine.FULL, "no partial sale into a blocked tank");
+            check(b.steam == 9840 && b.status == TileRecipeMachine.FULL, "no partial sale into a blocked tank");
             clear();
         }
     }

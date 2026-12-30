@@ -50,6 +50,8 @@ final class SoloCrafting {
         Object motor = ItemList.Electric_Motor_LV, piston = ItemList.Electric_Piston_LV, pump = ItemList.Electric_Pump_LV, conveyor = ItemList.Conveyor_Module_LV,
             arm = ItemList.Robot_Arm_LV, emitter = ItemList.Emitter_LV, glass = "blockGlass", coil = "wireGt04Copper";
         switch (k) {
+            case CROP_MANAGER:
+                return new Object[] { ItemList.Electric_Pump_LV, FarmWork.donor(0) };
             case PROSPECTOR:
                 return new Object[] { ItemList.Electric_Piston_LV, ItemList.Machine_LV_Miner };
             case STEAM_TURBINE:
@@ -230,6 +232,7 @@ final class SoloCrafting {
                     'E', BlockSoloMachine.item(SoloKind.ELECTROLYZER, 1), 'B', "plateBrass", 'K', core);
                 continue;
             }
+            if (k == SoloKind.CROP_MANAGER && FarmWork.donor(0) == null) continue;
             Object[] w = works(k);
             craft(BlockSoloMachine.item(k, 1), "XTX", "CHC", "BKB", 'X', w[0], 'T', w[1], 'C', ValierRecipes.circuit(1), 'H', ItemList.Hull_LV, 'B', "plateBrass", 'K',
                 core);

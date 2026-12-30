@@ -273,7 +273,9 @@ final class ThermalSelfTest {
             load(b, 5, coil, r, 2);
             b.charge = 10_000;
             b.overclock = 1;
-            tick(b, 5);
+            tick(b, 1);
+            if (b.job != null) b.job.total = Math.max(b.job.total, 500); // long enough to interrupt
+            tick(b, 4);
             boolean ran = b.job != null;
             for (int i = need(k) == 0 ? 3 : 0; i < 4; i++) {
                 ItemStack core = b.slots[TileSoloMachine.CORE], bank = b.slots[BANK];
@@ -644,14 +646,14 @@ final class ThermalSelfTest {
         }
         for (FluidStack f : b.fluidIn) if (f != null) s += f.amount + " mB " + f.getFluid().getName() + " left; ";
         clear();
-        return s.isEmpty() ? "" : k.title + ": " + s;
+        return s.isEmpty() ? "" : k.title + " (status " + b.status + "): " + s;
     }
 
     /** Codex's two routes to plastic (07-oil/README.md), on the pack's own recipes. */
     private void oil() {
         FluidStack[] none = {};
         String s = step(GrandKind.PYRO, 2, 0, 5, new ItemStack(Blocks.log, 32), none, new ItemStack(Items.coal, 40, 1), new FluidStack[] { gregtech.api.enums.Materials.WoodGas.getGas(3000) });
-        s += step(GrandKind.FRACTIONATOR, 3, -1, 0, null, new FluidStack[] { gregtech.api.enums.Materials.WoodGas.getGas(3000) }, null, new FluidStack[] { gregtech.api.enums.Materials.Ethylene.getGas(360) });
+        s += step(GrandKind.FRACTIONATOR, 3, -1, 1, null, new FluidStack[] { gregtech.api.enums.Materials.WoodGas.getGas(3000) }, null, new FluidStack[] { gregtech.api.enums.Materials.Ethylene.getGas(360) });
         check(s.isEmpty(), "wood: 32 logs make 40 charcoal and 3,000 mB of wood gas, and that 360 mB of ethylene (" + s + ")");
         s = step(GrandKind.FRACTIONATOR, 3, -1, 9, null, new FluidStack[] { gregtech.api.enums.Materials.Oil.getFluid(30_000) }, null, new FluidStack[] { gregtech.api.enums.Materials.SulfuricNaphtha.getFluid(12_000) });
         s += step(GrandKind.OIL, 3, 1, 1, null, new FluidStack[] { gregtech.api.enums.Materials.Naphtha.getFluid(12_000), new FluidStack(TileArcaneBoiler.steam(), 12_000) }, null, new FluidStack[] { gregtech.api.enums.Materials.Naphtha.getLightlySteamCracked(14_400) });

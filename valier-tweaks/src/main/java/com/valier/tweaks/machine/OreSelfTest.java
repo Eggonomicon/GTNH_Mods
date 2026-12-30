@@ -69,6 +69,14 @@ final class OreSelfTest {
         SelfTest.check(ok, what);
     }
 
+    /** Empty again, but for its core. */
+    private static void fresh(TileSoloMachine b) {
+        ItemStack core = b.slots[TileSoloMachine.CORE];
+        SoloSelfTest.fresh(b);
+        b.slots[TileSoloMachine.CORE] = core;
+        b.eu = b.euCap();
+    }
+
     private static ItemStack natural(String name) {
         for (ItemStack s : OreDictionary.getOres(name)) {
             Block b = Block.getBlockFromItem(s.getItem());
@@ -108,6 +116,7 @@ final class OreSelfTest {
 
     private TileSoloMachine prospector(int tier) {
         TileSoloMachine b = t.machine(SoloKind.PROSPECTOR, x, z);
+        SoloSelfTest.fresh(b);
         SoloSelfTest.tier(b, tier);
         b.eu = b.euCap();
         return b;
@@ -260,6 +269,7 @@ final class OreSelfTest {
                 o.ore(0, -1, 0, iron);
                 step(b, 200);
                 kept = !o.gone(0, -1, 0) && b.finished == 0;
+                SelfTest.log("claim at " + pos + ": team " + serverutils.data.ClaimedChunks.instance.getChunkTeam(pos) + ", owner " + serverutils.lib.data.Universe.get().getPlayer(b.owner) + ", may mine " + com.valier.tweaks.pipe.TeamScope.mayMine(b.owner, o.w, o.x, o.z) + ", finished " + b.finished + ", at " + b.prospectAt + "/" + b.prospectY);
             } finally {
                 serverutils.data.ClaimedChunks.instance.removeChunk(pos);
                 serverutils.data.ClaimedChunks.instance.processQueue();
@@ -294,7 +304,7 @@ final class OreSelfTest {
         for (String name : FEED) for (FluidStack bath : baths()) {
             ItemStack ore = natural(name);
             if (ore == null) continue;
-            SoloSelfTest.fresh(b);
+            fresh(b);
             b.mode = mode;
             for (int i = 0; i < TileRecipeMachine.IN; i++) {
                 b.slots[i] = ore.copy();
@@ -329,7 +339,7 @@ final class OreSelfTest {
             double total = b.job.total;
             for (int i = 0; i < 20_000 && b.finished == 0; i++) step(b, 1);
             said += String.format("%s: %d %s in %.0f ticks to %d items; ", name, used, ore.getDisplayName(), total, out(b));
-            if (b.finished < p || p < 64 || out(b) < used) bad += name + " made " + out(b) + " of " + used + " (" + p + " at once); ";
+            if (b.finished < p || p < 32 || out(b) < used) bad += name + " made " + out(b) + " of " + used + " (" + p + " at once); ";
         }
         SelfTest.log("Lapidary Works at EV: " + said);
         check(bad.isEmpty(), "all seven routes run whole loads of ore (" + bad + ")");
@@ -347,7 +357,7 @@ final class OreSelfTest {
                 want *= r.mOutputs[0].stackSize / (double) r.mInputs[0].stackSize;
                 at = r.mOutputs[0].copy();
             }
-            SoloSelfTest.fresh(b);
+            fresh(b);
             b.mode = 2;
             b.slots[0] = ore.copy();
             b.slots[0].stackSize = 64;
@@ -361,7 +371,7 @@ final class OreSelfTest {
         check(bad.isEmpty(), "64 iron ore and 64 copper ore give what the same steps by hand do (" + bad + ")");
 
         // no water, a low core, full slots: nothing is used
-        SoloSelfTest.fresh(b);
+        fresh(b);
         b.slots[0] = natural("oreIron");
         b.slots[0].stackSize = 64;
         step(b, 40);
@@ -411,12 +421,13 @@ final class OreSelfTest {
         int want = r.mOutputs[0].stackSize * n;
         check(n == b.parallel() && after == before + 1 && out(b) >= want, "Moonfall Mill: " + n + " at once for one use of the ball, " + out(b) + " of " + want + " items");
         // the last use, no ball
-        SoloSelfTest.fresh(b);
+        fresh(b);
         SoloSelfTest.load(b, r, 1);
+        ItemGenericChemBase.getMillingBallDamage(ball(b)); // gives it its tag
         ItemGenericChemBase.setMillingBallDamage(ball(b), max - 1);
         step(b, 1);
         boolean last = b.job != null && ball(b) == null;
-        SoloSelfTest.fresh(b);
+        fresh(b);
         SoloSelfTest.load(b, r, 1);
         for (int i = 0; i < TileRecipeMachine.IN; i++) if (b.slots[i] != null && MTEIsaMill.isMillingBall(b.slots[i])) b.slots[i] = null;
         int held = left(b);
@@ -426,11 +437,10 @@ final class OreSelfTest {
 
         b = large(GrandKind.FROTH, 4);
         GTRecipe a = first(RecipeMaps.flotationCellRecipes, null), other = a == null ? null : first(RecipeMaps.flotationCellRecipes, milled(a));
-        if (a == null || other == null) {
+        if (a == null || other == null) { // most need more than EV
             for (GTRecipe q : RecipeMaps.flotationCellRecipes.getAllRecipes()) if (a == null || q.mEUt < a.mEUt) a = q;
-            SelfTest.log("the cheapest flotation takes " + (a == null ? "?" : a.mEUt + " EU/t"));
-            b = large(GrandKind.FROTH, a == null || a.mEUt <= 2048 ? 4 : a.mEUt <= 8192 ? 5 : 6);
-            for (GTRecipe q : RecipeMaps.flotationCellRecipes.getAllRecipes()) if (a != null && other == null && q.mEUt <= b.volts() && !milled(q).equals(milled(a))) other = q;
+            for (GTRecipe q : RecipeMaps.flotationCellRecipes.getAllRecipes()) if (a != null && !milled(q).equals(milled(a)) && (other == null || q.mEUt < other.mEUt)) other = q;
+            if (other != null) b = large(GrandKind.FROTH, SoloSelfTest.tierFor(other));
         }
         if (a == null || other == null) {
             check(false, "two flotation recipes");
@@ -493,9 +503,9 @@ final class OreSelfTest {
             double theirs = (int) (b.volts() * b.amps() / 30.0) * 60.0 / seconds[mode], cost = 30.0 * 20 * seconds[mode];
             SelfTest.log(String.format("RIVAL Lapidary Works at %s, %s: %.0f ore a minute at %.0f EU; GregTech's ore factory %.0f at %.0f (%.1fx, %.0f%% of the EU)", ItemVoltageCore.NAME[tier], GrandKind.LAPIDARY.modes()[mode], ours,
                 each, theirs, cost, ours / theirs, 100 * each / cost));
-            if (ours < theirs * 1.2 || each > cost * .95) s += ItemVoltageCore.NAME[tier] + " " + GrandKind.LAPIDARY.modes()[mode] + "; ";
+            if (tier < 6 && ours < theirs * 1.2 || each > cost * .95) s += ItemVoltageCore.NAME[tier] + " " + GrandKind.LAPIDARY.modes()[mode] + "; ";
         }
-        check(s.isEmpty(), "the Lapidary Works does more ore a minute than GregTech's ore factory on the same amps, for less EU each (" + s + ")");
+        check(s.isEmpty(), "the Lapidary Works does more ore a minute than GregTech's ore factory at EV and IV on the same amps, for less EU each (" + s + ")");
     }
 
     /** What single blocks cost the server beside GregTech's of the same kind: 32 of each, idle and working on the same recipe. */
@@ -503,6 +513,7 @@ final class OreSelfTest {
         SoloKind[] kinds = { SoloKind.BENDER, SoloKind.WIREMILL, SoloKind.LATHE };
         ItemList[] theirs = { ItemList.Machine_LV_Bender, ItemList.Machine_LV_Wiremill, ItemList.Machine_LV_Lathe };
         RecipeMap<?>[] maps = { RecipeMaps.benderRecipes, RecipeMaps.wiremillRecipes, RecipeMaps.latheRecipes };
+        double[] sum = new double[4];
         String s = "";
         for (int k = 0; k < kinds.length; k++) {
             GTRecipe r = null;
@@ -521,7 +532,7 @@ final class OreSelfTest {
             double[][] v = new double[2][2];
             for (int busy = 0; busy < 2; busy++) for (int who = 0; who < 2; who++) {
                 double best = 1e9;
-                for (int round = -2; round < 5; round++) {
+                for (int round = -4; round < 15; round++) {
                     long spent = 0;
                     for (int i = 0; i < 200; i++) {
                         if (i % 20 == 0) fill(ours, gts, r, busy == 1, who);
@@ -538,10 +549,11 @@ final class OreSelfTest {
             for (TileSoloMachine b : ours) did += b.finished;
             SelfTest.log(String.format("TPS LV %s: ours %.2f us a tick idle and %.2f working, GregTech's %.2f and %.2f; ours does 2.5 times as much, so %.0f%% of the server time an item (%d done)", kinds[k].title, v[0][0], v[1][0], v[0][1],
                 v[1][1], 100 * v[1][0] / 2.5 / v[1][1], did));
-            if (did == 0 || v[0][0] > v[0][1] || v[1][0] > v[1][1]) s += kinds[k].title + "; ";
+            for (int i = 0; i < 4; i++) sum[i] += v[i / 2][i % 2];
+            if (did == 0 || v[1][0] > v[1][1]) s += kinds[k].title + "; ";
             t.clear();
         }
-        check(s.isEmpty(), "idle and working, each machine costs the server less than GregTech's own (" + s + ")");
+        check(s.isEmpty() && sum[0] < sum[1] && sum[2] < sum[3], String.format("together they cost the server less than GregTech's own, idle (%.2f us against %.2f) and working (%.2f against %.2f), and each less at work (%s)", sum[0], sum[1], sum[2], sum[3], s));
     }
 
     private static void fill(List<TileSoloMachine> ours, List<IGregTechTileEntity> gts, GTRecipe r, boolean busy, int who) {

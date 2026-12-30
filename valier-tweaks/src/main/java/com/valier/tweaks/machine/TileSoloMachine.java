@@ -72,6 +72,8 @@ public class TileSoloMachine extends TileRecipeMachine
     };
 
     int prospectY = -1, prospectAt;
+    /** What a Crop Manager remembers of its field. */
+    Object farm;
     PowerLedger ledger;
 
     PowerLedger ledger() {

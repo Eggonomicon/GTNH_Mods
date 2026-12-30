@@ -245,7 +245,7 @@ final class PumpSelfTest {
         b.charge = b.drain(3) * SteamWaterPump.PERIOD * 1.5;
         double left = b.charge / 3;
         step(b, 20);
-        check(water(b) == 4000 + 2000 && Math.abs(b.charge - left) < 1e-6 && !b.pumpMagic, "x4 falls back to x2 when the charge is gone, and leaves what doesn't pay a pulse (" + water(b) + ", " + b.charge + ")");
+        check(water(b) == 4000 + 1000 && Math.abs(b.charge - left) < 1e-6 && !b.pumpMagic, "x4 falls back to x1 when the charge is gone, and leaves what doesn't pay a pulse (" + water(b) + ", " + b.charge + ")");
         clear();
     }
 

@@ -73,6 +73,7 @@ public class GrandSelfTest {
             .unregister(this);
         step("crafting", this::crafting);
         step("expansion", this::expansion);
+        step("gardens", this::gardens);
         step("orechain", this::orechain);
         step("rainspire", this::rainspire);
         step("power turbines", this::powerTurbines);
@@ -221,6 +222,19 @@ public class GrandSelfTest {
             }
             check(ok, k.title + " facing " + f + " keeps the old core and steps through both additions");
             clear();
+        }
+    }
+
+    private void gardens() {
+        check(GrandWork.of(GrandKind.ARBOR) instanceof ArborWork, "Tree worker is available");
+        if (!FarmWork.available()) return;
+        check(FarmWork.donor(0) != null && FarmWork.donor(1) != null && FarmWork.donor(2) != null,
+            "Crop manager, industrial farm and greenhouse ingredients exist");
+        check(SoloWork.of(SoloKind.CROP_MANAGER) instanceof FarmWork, "Crop manager dispatch");
+        for (GrandKind k : new GrandKind[]{GrandKind.FARM, GrandKind.GREENHOUSE, GrandKind.ARBOR}) {
+            TileGrandMachine m = machine(k, 2);
+            SoloSelfTest.tier(m, 1);
+            check(GrandWork.of(k).start(m) == null && m.why == TileSoloMachine.BETTER_CORE, k.title + " voltage gate");
         }
     }
 

@@ -69,6 +69,8 @@ See [Oil and wood gas](oil.md) for the MV Dehydrator. Its boost needs magical ch
 
 See [Ore and byproducts](ore.md) for the LV Prospector.
 
+See [Growing crops and trees](farms.md) for the LV Crop Manager.
+
 ## Overclocking with magic
 
 | Level | Without magic | With magical charge |

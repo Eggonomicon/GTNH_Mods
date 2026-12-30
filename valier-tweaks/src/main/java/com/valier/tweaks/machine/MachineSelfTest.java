@@ -334,7 +334,7 @@ public final class MachineSelfTest {
                 made += b.steam;
             }
             double burnt = (used - b.liquid) * LiquidFuels.value(f) / 1000 - b.burn, per = made / burnt * TileArcaneBoiler.FUEL_PER_MB;
-            check(Math.abs(made / 400 - 8640) < 20 && Math.abs(per - 1) < .01, String.format("%s runs it at x4: %.0f mB of steam a tick for %.1f mB of it, %.2f EU of steam from each mB",
+            check(Math.abs(made / 400 - 8640) < 20 && Math.abs(per / 4 - 1) < .01, String.format("%s runs it at x4: %.0f mB of steam a tick for %.1f mB of it, no more than at x1, %.2f EU of steam from each mB",
                 n, made / 400, (used - b.liquid) / 400, LiquidFuels.value(f) / LiquidFuels.PER_EU));
         }
         hot(b);

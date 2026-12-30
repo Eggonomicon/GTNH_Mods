@@ -48,6 +48,12 @@ abstract class GrandWork extends SoloWork {
                 return new PowerWork(k);
             case RAIN:
                 return new Rainspire();
+            case FARM:
+                return new FarmWork(5, false);
+            case GREENHOUSE:
+                return new FarmWork(3, true);
+            case ARBOR:
+                return new ArborWork();
             case LAPIDARY:
                 return new OreLine();
             case MILL:

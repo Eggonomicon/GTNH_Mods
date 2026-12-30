@@ -140,6 +140,9 @@ public class SoloSelfTest {
         b.eu = b.euCap();
         b.cleanroom = null;
         b.ledger = null;
+        b.prospectAt = 0;
+        b.prospectY = -1;
+        b.farm = null;
     }
 
     static void tier(TileSoloMachine b, int t) {

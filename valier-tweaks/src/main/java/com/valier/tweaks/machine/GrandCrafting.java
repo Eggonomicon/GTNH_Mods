@@ -31,6 +31,12 @@ final class GrandCrafting {
                 return new Object[] { 3, ItemList.SteamTurbine, ItemList.Electric_Motor_HV };
             case STARFIRE:
                 return new Object[] { 3, ItemList.GasTurbine, ItemList.Electric_Motor_HV };
+            case FARM:
+                return new Object[] { 2, FarmWork.donor(1), ItemList.Electric_Pump_MV };
+            case GREENHOUSE:
+                return new Object[] { 4, FarmWork.donor(2), ItemList.Electric_Pump_EV };
+            case ARBOR:
+                return new Object[] { 4, ItemList.TreeGrowSimulator, ItemList.Electric_Motor_EV };
             case LAPIDARY:
                 return new Object[] { 4, ItemList.IntegratedOreFactory, ItemList.Electric_Piston_EV };
             case MILL:
@@ -149,6 +155,8 @@ final class GrandCrafting {
                 }
                 continue;
             }
+            if ((k == GrandKind.FARM || k == GrandKind.GREENHOUSE)
+                && FarmWork.donor(k == GrandKind.FARM ? 1 : 2) == null) continue;
             Object[] o = of(k);
             int t = (Integer) o[0];
             SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THT", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'H', SoloCrafting.HULL[t], 'B',

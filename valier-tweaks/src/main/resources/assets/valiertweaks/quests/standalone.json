@@ -70,6 +70,14 @@
             "y:3": 0,
             "sizeX:3": 24,
             "sizeY:3": 24
+          },
+          "6:10": {
+            "questIDHigh:4": -8615540473486812387,
+            "questIDLow:4": -8398847978510046346,
+            "x:3": 144,
+            "y:3": 48,
+            "sizeX:3": 24,
+            "sizeY:3": 24
           }
         }
       }
@@ -172,7 +180,7 @@
             "id:8": "minecraft:stick"
           },
           "countAsQuest:1": 1,
-          "desc:8": "Craft the Arcane Boiler controller. For a three-block-long boiler, face a 3 by 3 wall of casings with the controller in the centre. Behind that wall add two slices, each with casings across the floor and two rows of shells. Add two chimney blocks above the controller column and three tanks across the rear roof.",
+          "desc:8": "Craft the Arcane Boiler controller. For a three-block-long boiler, face a 3 by 3 wall of casings with the controller in the centre. Behind that wall add two slices, each with casings across the floor and two rows of shells. Add two chimney blocks above the controller column and three tanks across the rear roof.\n\nAfter forming it, check the chimney and tanks in the outline. Supply water before fuel. Look for steam in the upper outlet.",
           "globalShare:1": 1,
           "icon:10": {
             "id:8": "valiertweaks:arcane_boiler",
@@ -418,7 +426,7 @@
             "id:8": "minecraft:stick"
           },
           "countAsQuest:1": 1,
-          "desc:8": "Make the Arcane Furnace controller. Build a 3 by 3 front of casings around it. In the middle slice put a core between two shells, with casings above and below and one tank on top in the centre. Use a casing wall with one shell in the centre at the back. Only ordinary furnace smelting is available here.",
+          "desc:8": "Make the Arcane Furnace controller. Build a 3 by 3 front of casings around it. In the middle slice put a core between two shells, with casings above and below and one tank on top in the centre. Use a casing wall with one shell in the centre at the back. Only ordinary furnace smelting is available here.\n\nFor your first load, give it one ordinary sand and steam. Collect the glass, then connect a continuous sand supply.",
           "globalShare:1": 1,
           "icon:10": {
             "id:8": "valiertweaks:steam_machine",
@@ -562,7 +570,89 @@
           "taskID:8": "bq_standard:retrieval"
         }
       }
+    },
+    {
+      "preRequisites:9": {
+        "0:10": {
+          "questIDHigh:4": -8928654732451294087,
+          "questIDLow:4": -6921290884884037457
+        }
+      },
+      "properties:10": {
+        "betterquesting:10": {
+          "autoClaim:1": 0,
+          "completion_animation:8": "default",
+          "completion_particle:8": "default",
+          "confetti_icon:10": {
+            "Count:3": 0,
+            "Damage:2": 0,
+            "OreDict:8": "",
+            "id:8": "minecraft:stick"
+          },
+          "countAsQuest:1": 1,
+          "desc:8": "Build the short steam frame over four still water sources arranged in a square beneath the rear floor. Use the centre column and either side. Prime the boiler by hand, then pipe its steam to the pump.\n\nSend ordinary water back to the boiler. Close the outlet until the water tank fills and verify the next stroke waits. If it does not start, check the spring, the steam line and free tank space.",
+          "globalShare:1": 1,
+          "icon:10": {
+            "id:8": "valiertweaks:steam_machine",
+            "Count:3": 1,
+            "Damage:2": 8,
+            "OreDict:8": ""
+          },
+          "isGlobal:1": 0,
+          "isMain:1": 1,
+          "isSilent:1": 0,
+          "lockedProgress:1": 0,
+          "name:8": "A Spring Under Brass",
+          "notification_duration:5": -1.0,
+          "notification_effect:3": -1,
+          "notification_fade_in:5": -1.0,
+          "notification_fade_out:5": -1.0,
+          "notification_icon_offset_y:3": -2147483648,
+          "notification_icon_scale:5": -1.0,
+          "notification_pos_x:3": -2147483648,
+          "notification_pos_y:3": -2147483648,
+          "notification_show_icon:8": "default",
+          "notification_style:8": "default",
+          "notification_subtitle:8": "",
+          "notification_subtitle_scale:5": -1.0,
+          "notification_title:8": "",
+          "notification_title_scale:5": -1.0,
+          "particle_count:3": -1,
+          "partySingleReward:1": 0,
+          "questLogic:8": "AND",
+          "repeatTime:3": -1,
+          "repeat_relative:1": 1,
+          "simultaneous:1": 0,
+          "snd_complete:8": "random.levelup",
+          "snd_update:8": "random.levelup",
+          "taskLogic:8": "AND",
+          "visibility:8": "NORMAL"
+        }
+      },
+      "questIDHigh:4": -8615540473486812387,
+      "questIDLow:4": -8398847978510046346,
+      "rewards:9": {},
+      "tasks:9": {
+        "0:10": {
+          "autoConsume:1": 0,
+          "consume:1": 0,
+          "groupDetect:1": 0,
+          "ignoreNBT:1": 1,
+          "index:3": 0,
+          "partialMatch:1": 1,
+          "requireOnlyOneItem:1": 0,
+          "requiredItems:9": {
+            "0:10": {
+              "id:8": "valiertweaks:steam_machine",
+              "Count:3": 1,
+              "Damage:2": 8,
+              "OreDict:8": ""
+            }
+          },
+          "taskID:8": "bq_standard:retrieval"
+        }
+      }
     }
   ],
-  "version": "52b7e417c98e50cb"
+  "version": "dc9c66b442bbff03"
 }
