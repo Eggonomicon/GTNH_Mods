@@ -95,3 +95,16 @@ if (project.findProperty("valierDevClient") == "bosses") {
         runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/BaublesExpanded-2.2.29-GTNH.jar")))
     }
 }
+
+// -PvalierDevClient=alone (2.22.0): no GregTech; -PvalierWith adds NEI, BetterQuesting or Railcraft (with the CoFH Core it needs).
+if (project.findProperty("valierDevClient") == "alone") {
+    def with = (project.findProperty("valierWith") ?: "").toString().split(",")
+    dependencies {
+        runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/gtnhlib-0.11.58.jar")))
+        if (with.contains("nei")) for (j in ["CodeChickenCore-1.4.24", "NotEnoughItems-2.8.176-GTNH"])
+            runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/${j}.jar")))
+        if (with.contains("quests")) runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/BetterQuesting-3.8.94-GTNH.jar")))
+        if (with.contains("railcraft")) for (j in ["CoFHCore-[1.7.10]3.1.4-329", "Railcraft-9.17.37"])
+            runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/${j}.jar")))
+    }
+}

@@ -75,6 +75,7 @@ public class ClientProxy extends CommonProxy {
         else if (DevControllers.ENABLED) DevControllers.register(); // 2.15.0: -PvalierDevClient=tankcontroller
         else if (DevConduits.ENABLED) DevConduits.register(); // 2.16.0: -PvalierDevClient=conduits
         else if (DevGuide.ENABLED) DevGuide.register(); // 2.20.0: -PvalierDevClient=guide
+        else if (DevAlone.ENABLED) DevAlone.register(); // 2.22.0: -PvalierDevClient=alone (no GregTech, on a server)
         else if (DevBoiler.ENABLED) DevBoiler.register(); // 2.18.0: -PvalierDevClient=boiler
         GuideLengths.register(); // 2.20.0: the length slider in the guide (hold G)
         if (cpw.mods.fml.common.Loader.isModLoaded("NotEnoughItems")) NeiPipes.register(); // drag items into pipe filters

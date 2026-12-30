@@ -10,10 +10,13 @@ if (project.hasProperty("valierDevClient")) {
         // -PvalierDevClient=boiler (2.18.0): the Arcane Boiler, its blocks, the fuel makers and their menus; steam (2.19.0): the steam machines; solo (2.20.0): the single block machines; grand (2.22.0): the large machines (DevBoiler); guide (2.20.0): the guide's pages (DevGuide)
         // -PvalierDevClient=essence (2.5.1): essence barrels' labels (DevEssence; dependencies.gradle adds Thaumcraft and Baubles)
         def dc = project.property("valierDevClient")
-        systemProperty("valiertweaks.devclient", dc == "skins" || dc == "essence" || dc == "biomes" || dc == "bosses" || dc == "tanks" || dc == "tankcontroller" || dc == "conduits" || dc == "boiler" || dc == "steam" || dc == "solo" || dc == "grand" || dc == "guide" ? dc : "true")
+        systemProperty("valiertweaks.devclient", dc == "skins" || dc == "essence" || dc == "biomes" || dc == "bosses" || dc == "tanks" || dc == "tankcontroller" || dc == "conduits" || dc == "boiler" || dc == "steam" || dc == "solo" || dc == "grand" || dc == "guide" || dc == "alone" ? dc : "true")
         // -PvalierBossBand=2 (2.11.0): DevBosses shoots only that band's bosses
         if (project.hasProperty("valierBossBand")) systemProperty("valiertweaks.devbosses.band", project.property("valierBossBand"))
         if (project.hasProperty("valierBossGap")) systemProperty("valiertweaks.devbosses.gap", project.property("valierBossGap"))
+        // -PvalierDevClient=alone (2.22.0): joins the server without GregTech (selftest standalonerig) as a survival player (DevAlone);
+        // -PvalierWith=nei,quests,railcraft adds those mods
+        if (dc == "alone") args("--server", "127.0.0.1", "--port", "25590")
         args("--width", "1280", "--height", "720")
     }
 }

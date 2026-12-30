@@ -42,13 +42,21 @@ public final class ChannelRig {
     }
 
     public static String essentia(World w, int x, int y, int z, java.util.UUID owner, String name, String aspect, int n) {
-        w.setBlock(x, y, z, ModBlocks.essentiaBarrel, 3, 3);
-        TileEssentiaBarrel t = (TileEssentiaBarrel) w.getTileEntity(x, y, z);
-        t.owner = owner;
-        String err = TankChannels.get()
-            .join(t, t.scopeOf(owner), name);
-        if (err == null) t.addToContainer(thaumcraft.api.aspects.Aspect.getAspect(aspect), n);
-        return err;
+        return Essentia.put(w, x, y, z, owner, name, aspect, n);
+    }
+
+    /** By itself, so the rest works without Thaumcraft too (2.22.0). */
+    private static final class Essentia {
+
+        static String put(World w, int x, int y, int z, java.util.UUID owner, String name, String aspect, int n) {
+            w.setBlock(x, y, z, ModBlocks.essentiaBarrel, 3, 3);
+            TileEssentiaBarrel t = (TileEssentiaBarrel) w.getTileEntity(x, y, z);
+            t.owner = owner;
+            String err = TankChannels.get()
+                .join(t, t.scopeOf(owner), name);
+            if (err == null) t.addToContainer(thaumcraft.api.aspects.Aspect.getAspect(aspect), n);
+            return err;
+        }
     }
 
     public static long items(String scope, String name) {

@@ -316,7 +316,7 @@ public final class QuestInstaller {
                 l.readFromNBT(e.tag, false);
                 int after = e.after == null ? -1 : orderOf(e.after);
                 if (after >= 0) ldb.setOrderIndex(e.id, after + 1);
-                else r.notes.add("line \"" + e.after + "\" not found: ours goes last");
+                else if (e.after != null) r.notes.add("line \"" + e.after + "\" not found: ours goes last");
             }
             for (UUID id : restore) {
                 qdb.get(id)

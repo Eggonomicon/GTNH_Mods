@@ -95,6 +95,7 @@ public class TweaksCommand extends CommandBase {
             return;
         }
         if (!SelfTest.ENABLED || args.length < 2 || !"selftest".equals(args[0])) throw new WrongUsageException(USAGE);
-        SelfTest.run(sender, args[1]);
+        if (args[1].startsWith("standalone")) SelfTest.standalone(args[1]); // 2.22.0, a server without GregTech
+        else SelfTest.run(sender, args[1]);
     }
 }

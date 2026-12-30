@@ -152,6 +152,14 @@ public final class SelfTest {
         run(queueSender, step);
     }
 
+    /** 2.22.0: standalone, standaloneload, standalonerig (not in "all": only without GregTech). */
+    static void standalone(String step) {
+        passed = failed = 0;
+        failures.clear();
+        stepName = step;
+        com.valier.tweaks.machine.StandaloneSelfTest.start(step);
+    }
+
     static void run(ICommandSender sender, String step) {
         if ("all".equals(step) || step.startsWith("all:")) { // all:a,b,c runs just those, the same way
             runAll(sender, "all".equals(step) ? ALL : step.substring(4).split(","));
