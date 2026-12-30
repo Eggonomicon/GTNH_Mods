@@ -90,6 +90,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (slot >= 0 && slot < IN && PowerRules.engine(kind())) return EngineWork.slot(kind(), slot, s);
         if (kind() == GrandKind.ASSEMBLY && slot >= 0 && slot < IN + OUT)
             return s != null && MachineProfile.canRun(this) && passes(s) && AssemblyWork.slot(this, slot, s);
+        if (kind() == GrandKind.LARGE_REACTOR && slot >= 0 && slot < IN) return false;
         if (!super.valid(slot, s)) return false;
         if (slot >= 0 && slot < IN && (kind() == GrandKind.MOLECULAR || kind() == GrandKind.ELEVATOR)) return false;
         if (slot >= 0 && slot < IN && kind() == GrandKind.FUSION)
@@ -108,6 +109,7 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     public int parallel() {
         GrandKind k = kind();
+        if (k == GrandKind.LARGE_REACTOR) return 1;
         if (k == GrandKind.RESEARCH || k == GrandKind.SIPHON || k == GrandKind.ELEVATOR || k == GrandKind.FUSION || k == GrandKind.STAR_FORGE || k == GrandKind.HARMONY || PowerRules.rotating(k) || PowerRules.engine(k) || k == GrandKind.AIR_FILTER || k == GrandKind.THERMAL_BOILER || k == GrandKind.COOLING || k == GrandKind.EXTREME) return 1;
         if (k == GrandKind.MOLECULAR) return MachineProfile.patterns() ? MolecularBridge.parallel(tier()) : 1;
         int base = Math.max(1, k.each * (1 + tier()));

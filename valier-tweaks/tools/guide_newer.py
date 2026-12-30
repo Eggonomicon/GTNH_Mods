@@ -125,12 +125,15 @@ PAGES = {
     'pitchfire_burner': ('engines', None, 'EU from creosote, biomass and other thick fuels.',
         [CORE % 'EV', 'Pipe in a fuel of the semifluid generator, and lubricant.', 'If you like, pipe in oxygen gas: three times the EU for twice the fuel.', 'Take the EU from the **front** of the controller.', 'Leave the block over its chimney empty. That is in the middle, in the second row from the back.'],
         ['No lubricant, or something on the chimney.', 'Nothing takes the EU.', 'It warms up for half a minute before it gives full power.'], None),
+    'celestial_crucible': ('large_reactor', None, 'EU by the million from liquid naquadah fuels, twice as fast as GregTech\'s large reactor.',
+        [CORE % 'UV', 'Pipe in a liquid naquadah fuel, and liquid air.', 'If you like, pipe in a coolant for more EU, and an exciter to burn more at once.', 'Take the EU from the **front** of the controller.', 'Take the spent fuel out of any side.'],
+        ['Nothing takes the EU, or the cable is too thin.', 'The spent fuel has no room.', 'Liquid air or the exciter ran out.'], None),
 }
 OC = '| x2, x3, x4 | Not possible | That many times the speed, for no more EU, steam or fuel |\n'
 MORE = {'astral_research_station': 'Each unit of computation counts that many times', 'aether_elevator_relay': 'Sends that many times as much. The extra EU is made of magic: one charge for every 32 EU',
         'stellar_fuel_chalice': 'Brings that many burns at a time', 'aether_harmony_feeder': 'Sends that many times as much',
         'rime_condenser': 'That many times the help', 'emberfall_exchanger': 'That many times the speed, and 10% more steam for each level',
-        **{i: 'That many times the EU, from the same fuel' for i in ('gale_turbine', 'sunspire_turbine', 'astral_turbine', 'cinderheart_engine', 'wyrmheart_engine', 'pitchfire_burner')},
+        **{i: 'That many times the EU, from the same fuel' for i in ('gale_turbine', 'sunspire_turbine', 'astral_turbine', 'cinderheart_engine', 'wyrmheart_engine', 'pitchfire_burner', 'celestial_crucible')},
         'zephyr_sanctum': 'Cleans that many times as much, for no more EU',
         'brimstone_boiler': 'That many times the steam, with as much more water, from the same hot fluid'}
 

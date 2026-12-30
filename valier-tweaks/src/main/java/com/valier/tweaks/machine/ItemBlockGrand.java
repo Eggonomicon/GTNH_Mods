@@ -65,6 +65,11 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "Put a turbine rotor in. Only the cable may stand before its front.");
             return;
         }
+        if (k == GrandKind.LARGE_REACTOR) {
+            tip.add(g + "Needs a UV core. Pipe in fuel and liquid air; coolant and an exciter give more.");
+            tip.add(l + "Take the EU from the front (16 A, 64 A at x4) and the spent fuel out of any side.");
+            return;
+        }
         if (PowerRules.managed(k)) {
             if (PowerRules.source(k)) tip.add(g + "EU leaves the front. Other sides accept fuel or equipment.");
             else if (PowerRules.link(k)) tip.add(g + "Front out. Other sides in. A core sets the rated voltage.");

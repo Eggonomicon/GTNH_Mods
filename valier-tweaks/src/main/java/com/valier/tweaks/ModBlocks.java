@@ -149,6 +149,8 @@ public final class ModBlocks {
         grandHatch.setCreativeTab(tab);
         GameRegistry.registerBlock(grandHatch, com.valier.tweaks.machine.ItemBlockGrand.class, "grand_hatch");
         GameRegistry.registerTileEntity(com.valier.tweaks.machine.TileMachineHatch.class, ValierTweaks.MODID + ".MachineHatch");
+        if (com.valier.tweaks.machine.MachineProfile.gregTech())
+            com.valier.tweaks.machine.ItemContainment.register(tab);
         voltageCore = new com.valier.tweaks.machine.ItemVoltageCore();
         voltageCore.setCreativeTab(tab);
         GameRegistry.registerItem(voltageCore, "voltage_core");

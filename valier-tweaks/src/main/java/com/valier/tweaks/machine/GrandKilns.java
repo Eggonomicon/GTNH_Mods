@@ -43,6 +43,7 @@ final class GrandKilns {
         if ("cinderheart_engine".equals(id)) return "BCB/HBH/BBB/BBB/BBB/BBB/BBB/HBH|FKF/GKG/FKF/GKG/FKF/GKG/FKF/FKF|BBB/FBF/BBB/FBF/BBB/FBF/BKB/FBF";
         if ("wyrmheart_engine".equals(id)) return "BBCBB/HBBBH/BBBBB/BBBBB/BBBBB/BBBBB/BBBBB/BBBBB/BBBBB/HBBBH|FBKBF/GBKBG/FBKBF/GBKBG/FBKBF/GBKBG/FBKBF/GBKBG/FBKBF/FBKBF|FBKBF/GBKBG/FBKBF/GBKBG/FBKBF/GBKBG/FBKBF/GBKBG/FBKBF/FBKBF|FBKBF/GBKBG/FBKBF/GBKBG/FBKBF/GBKBG/FBKBF/GBKBG/FBKBF/FBKBF|BBBBB/FBBBF/BBBBB/FBBBF/BBBBB/FBBBF/BBBBB/FBBBF/BBKBB/FBBBF";
         if ("pitchfire_burner".equals(id)) return "BCB/HBH/BBB/HBH|FKF/GKG/FKF/FKF|BBB/FBF/BKB/FBF";
+        if ("celestial_crucible".equals(id)) return "..BCB../.BBBBB./BBBBBBB/BBBBBBB/BBBBBBB/.HHHHH./..BBB..|...B.../..BFB../.BFBFB./BFB.BFB/.BFBFB./..BFB../...B...|...F.../......./...B.../F.B.B.F/...B.../......./...F...|...F.../...B.../..KKK../FBKKKBF/..KKK../...B.../...F...|...B.../..KKK../.KKKKK./BKKKKKB/.KKKKK./..KKK../...B...|..BBB../.BKKKB./BKKKKKB/BKKKKKB/BKKKKKB/.BKKKB./..BBB..|...B.../..KKK../.KKKKK./BKKKKKB/.KKKKK./..KKK../...B...|...F.../...B.../..KKK../FBKKKBF/..KKK../...B.../...F...|...F.../......./...B.../F.B.B.F/...B.../......./...F...|...B.../..BFB../.BFBFB./BFBBBFB/.BFBFB./..BFB../...B...|..BBB../.BBBBB./BBBBBBB/BBBBBBB/BBBBBBB/.BBBBB./..BBB..";
         return GrandLayouts.of(id);
     }
 

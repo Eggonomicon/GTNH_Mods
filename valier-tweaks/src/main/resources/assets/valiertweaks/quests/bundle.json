@@ -1977,6 +1977,14 @@
       "sizeY:3": 24,
       "x:3": 696,
       "y:3": 576
+     },
+     "205:10": {
+      "questIDHigh:4": -1404281593000405419,
+      "questIDLow:4": -4665646769080147443,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 672,
+      "y:3": 1344
      }
     }
    }
@@ -29563,7 +29571,93 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": -7652581897456558451,
+     "questIDLow:4": -5432392074814344615
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nOne mB of liquid naquadah fuel holds more EU than a chest of rods. The Celestial Crucible gets it out twice as fast as GregTech's Large Naquadah Reactor, and a tenth more of it.\n\n§eTry it§r\nIn a UV assembler make three Reactor Field Segments, then the Sealed Containment Vessel. Craft it with GregTech's Large Naquadah Reactor. Build what the projector shows and fit a UV core.\n\n§eCheck the result§r\nPipe in 1 mB of Naquadah Based Liquid Fuel Mk I and 7,200 mB of liquid air, with at least 5 A of UV taken at the front. After a second and a half it has given 64 million EU and 1 mB of depleted fuel.\n\n§eIf it stalls§r\nLet the spent fuel out, or it stops. It sends 16 A at most, 64 A at x4. If you use an exciter, keep it coming: a burn goes on only with the one it began with.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 14,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_4"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lCelestial Crucible",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -1404281593000405419,
+   "questIDLow:4": -4665646769080147443,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 14,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_4"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
   }
  ],
- "version": "4e2afba91e0383c2"
+ "version": "d52eba40765c0832"
 }

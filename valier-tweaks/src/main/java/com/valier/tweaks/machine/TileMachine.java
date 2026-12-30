@@ -169,7 +169,9 @@ public abstract class TileMachine extends TileMachineIO {
             for (Object o : w.getChunkFromChunkCoords(cx, cz).chunkTileEntityMap.values()) {
                 if (!(o instanceof TileMachine)) continue;
                 TileMachine b = (TileMachine) o;
-                if (Math.abs(b.xCoord - x) <= r && Math.abs(b.zCoord - z) <= r && Math.abs(b.yCoord - y) <= r) b.checkIn = 2;
+                if (Math.abs(b.xCoord - x) <= r && Math.abs(b.zCoord - z) <= r && (Math.abs(b.yCoord - y) <= r
+                    || y - b.yCoord == 10 && b instanceof TileGrandMachine
+                        && ((TileGrandMachine)b).kind() == GrandKind.LARGE_REACTOR)) b.checkIn = 2;
             }
         }
     }

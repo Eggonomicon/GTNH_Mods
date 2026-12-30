@@ -10559,6 +10559,34 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "key": "machines.grand_celestial_crucible",
+      "name": "§b§lCelestial Crucible",
+      "desc": "§eWhy§r\nOne mB of liquid naquadah fuel holds more EU than a chest of rods. The Celestial Crucible gets it out twice as fast as GregTech's Large Naquadah Reactor, and a tenth more of it.\n\n§eTry it§r\nIn a UV assembler make three Reactor Field Segments, then the Sealed Containment Vessel. Craft it with GregTech's Large Naquadah Reactor. Build what the projector shows and fit a UV core.\n\n§eCheck the result§r\nPipe in 1 mB of Naquadah Based Liquid Fuel Mk I and 7,200 mB of liquid air, with at least 5 A of UV taken at the front. After a second and a half it has given 64 million EU and 1 mB of depleted fuel.\n\n§eIf it stalls§r\nLet the spent fuel out, or it stops. It sends 16 A at most, 64 A at x4. If you use an exciter, keep it coming: a burn goes on only with the one it began with.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_4",
+        "damage": 14
+      },
+      "x": 672,
+      "y": 1344,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.solo_resonance_reactor_iii"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_4",
+              "damage": 14
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
     }
   ]
 }

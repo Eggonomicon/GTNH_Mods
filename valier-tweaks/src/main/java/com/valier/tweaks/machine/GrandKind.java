@@ -70,7 +70,8 @@ public enum GrandKind implements MachineKind {
     PLASMA_TURBINE("astral_turbine", "Astral Turbine", 0xC5ABFF, 1, true, 0, 1, 0, "Tight", "Loose"),
     LARGE_ENGINE("cinderheart_engine", "Cinderheart Engine", 0xFFA75B, 0, true, 0, 1, 0),
     EXTREME_ENGINE("wyrmheart_engine", "Wyrmheart Engine", 0xFF6D48, 0, true, 0, 1, 0),
-    SEMI_BURNER("pitchfire_burner", "Pitchfire Burner", 0x83D8BB, 0, true, 0, 1, 0);
+    SEMI_BURNER("pitchfire_burner", "Pitchfire Burner", 0x83D8BB, 0, true, 0, 1, 0),
+    LARGE_REACTOR("celestial_crucible", "Celestial Crucible", 0x67EAC8, 0, true, 0, 1, 0);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -174,6 +175,8 @@ public enum GrandKind implements MachineKind {
                 return "EV+. Hot fluid and water to steam. A lava filter can recover metals. Keep all products clear.";
             case AIR_FILTER:
                 return "Cleans the pollution out of 3 x 3 chunks and more. It needs a turbine rotor and muffler hatches in its slots.";
+            case LARGE_REACTOR:
+                return "EU from liquid naquadah fuels and liquid air, twice as fast as GregTech's reactor.";
             case HARMONY:
                 return "Face the idle Eye. Supply plain hydrogen and helium through separate tanks.";
             case STAR_FORGE:

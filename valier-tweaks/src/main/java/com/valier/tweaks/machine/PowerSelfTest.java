@@ -47,7 +47,7 @@ final class PowerSelfTest {
 
     static void run(SoloWorkSelfTest t) {
         PowerSelfTest p = new PowerSelfTest(t);
-        for (Part q : new Part[] { p::generators, p::fuelled, p::isotopes, p::turbines, p::trains, p::engines, p::rotors, p::kept, p::water, p::cables, p::transformer, p::cells, p::air, p::cost }) {
+        for (Part q : new Part[] { p::generators, p::fuelled, p::isotopes, p::turbines, p::trains, p::engines, p::crucible, p::rotors, p::kept, p::water, p::cables, p::transformer, p::cells, p::air, p::cost }) {
             try {
                 q.go();
             } catch (Throwable e) {
@@ -341,6 +341,60 @@ final class PowerSelfTest {
     }
 
     /** The three engine halls beside GregTech's: EU, fuel, oxygen and lubricant, hot. */
+    private void crucible() {
+        String s = "";
+        GrandKind k = GrandKind.LARGE_REACTOR;
+        for (int run = 0; run < 4; run++) {
+            // Mk I plain, Mk I at x4, Mk II with cryotheum, Mk I with naquadah as its exciter
+            TileSoloMachine b = large(k, 8), sink = ready(t.machine(SoloKind.ACCUMULATOR, x, z - 1), 10);
+            sink.mode = 1;
+            int load = run == 3 ? 4 : 1, level = run == 1 ? 3 : 0;
+            FluidStack fuel = (run == 2 ? goodgenerator.items.GGMaterial.naquadahBasedFuelMkII : goodgenerator.items.GGMaterial.naquadahBasedFuelMkI).getFluidOrGas(load);
+            FluidStack spent = (run == 2 ? goodgenerator.items.GGMaterial.naquadahBasedFuelMkIIDepleted : goodgenerator.items.GGMaterial.naquadahBasedFuelMkIDepleted).getFluidOrGas(load);
+            b.fluidIn[0] = fuel;
+            b.fluidIn[1] = gregtech.api.enums.Materials.LiquidAir.getFluid(100_000);
+            if (run == 2) b.fluidIn[2] = new FluidStack(gtPlusPlus.xmod.thermalfoundation.fluid.TFFluids.fluidCryotheum, 10_000);
+            if (run == 3) b.fluidIn[2] = gregtech.api.enums.Materials.Naquadah.getMolten(1000);
+            b.overclock = level;
+            b.charge = 100_000;
+            long sent = 0, nanos = 0;
+            int ticks = 0;
+            while (b.fluidOut[0] == null && ticks < 600) {
+                sink.eu = 0;
+                sink.ampTick = -1;
+                b.ampTick = -1;
+                b.changed = true;
+                long from = System.nanoTime();
+                GrandWork.of(k).tick(b);
+                nanos += System.nanoTime() - from;
+                sent += b.ledger().sent;
+                ticks++;
+                if (ticks == 10) { // a restart on the way
+                    net.minecraft.nbt.NBTTagCompound n = new net.minecraft.nbt.NBTTagCompound();
+                    b.writeToNBT(n);
+                    b.readFromNBT(n);
+                }
+            }
+            long theirs = run == 2 ? 2_300_000L * 70 * 275 / 100 : 975_000L * 60 * load, due = theirs / 10 * 11 * (level + 1);
+            int air = 100_000 - b.fluidIn[1].amount, extra = run < 2 ? 0 : (run == 2 ? 10_000 : 1000) - b.fluidIn[2].amount;
+            boolean ok = Math.abs(sent - due) <= 60 && b.fluidIn[0] == null && b.fluidOut[0] != null && b.fluidOut[0].isFluidStackIdentical(spent) && air == (run == 2 ? 9600 : 7200) && extra == (run == 2 ? 4000 : run == 3 ? 60 : 0);
+            SelfTest.log(String.format("RIVAL Celestial Crucible on %d mB %s at x%d: %,d EU in %d ticks, GregTech's %,d in %d; %d mB air, %d mB more; %,.0f magic; %.2f us a tick", load, fuel.getFluid().getName(), level + 1, sent, ticks, theirs, run == 2 ? 70 : 60, air, extra, 100_000 - b.charge, nanos / 1000.0 / ticks));
+            if (!ok) s += "run " + run + ": " + sent + " of " + due + ", " + air + " air, " + extra + " more, " + b.fluidOut[0] + ", stands at " + b.status + "; ";
+            hall();
+        }
+        check(s.isEmpty(), "Celestial Crucible: a tenth more EU than GregTech's from each mB, four times that at x4, coolant and exciter as in GregTech's, over a restart (" + s + ")");
+        TileSoloMachine b = large(k, 8);
+        b.fluidIn[0] = goodgenerator.items.GGMaterial.naquadahBasedFuelMkI.getFluidOrGas(1);
+        b.fluidIn[1] = gregtech.api.enums.Materials.LiquidAir.getFluid(100_000);
+        for (int i = 0; i < 100; i++) {
+            b.ampTick = -1;
+            b.changed = true;
+            GrandWork.of(k).tick(b);
+        }
+        check(b.fluidIn[0] != null && b.fluidIn[1].amount == 100_000 && b.fluidOut[0] == null, "Celestial Crucible: burns nothing while nobody takes the EU");
+        hall();
+    }
+
     private void engines() {
         String s = "";
         for (GrandKind k : new GrandKind[] { GrandKind.LARGE_ENGINE, GrandKind.EXTREME_ENGINE, GrandKind.SEMI_BURNER }) for (int oxy = 0; oxy < 2; oxy++) for (int more = 0; more < 2; more++) {
@@ -428,7 +482,7 @@ final class PowerSelfTest {
 
     /** They are larger than the tests' own ground. */
     private void hall() {
-        for (int a = -3; a <= 3; a++) for (int h = 0; h < 7; h++) for (int c = -1; c < 11; c++) w.setBlockToAir(x + a, y + h, z + c);
+        for (int a = -3; a <= 3; a++) for (int h = 0; h < 12; h++) for (int c = -1; c < 11; c++) w.setBlockToAir(x + a, y + h, z + c);
         t.clear();
     }
 

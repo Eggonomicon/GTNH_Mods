@@ -25,6 +25,10 @@ final class GrandCrafting {
     private GrandCrafting() {}
 
     /** {age, X, T} of a controller. */
+    private static ItemStack containment(gregtech.api.casing.Casings c, int count) {
+        return new ItemStack(c.getBlock(),count,c.getBlockMeta());
+    }
+
     private static Object[] of(GrandKind k) {
         switch (k) {
             case TEMPEST:
@@ -184,6 +188,20 @@ final class GrandCrafting {
                 SoloCrafting.craft(BlockGrandMachine.item(k, 1), "BRB", "CXC", "BGB", 'B', "plateBronze",
                     'R', "dustRedstone", 'G', "dustGlowstone", 'C', coke ? ItemList.CokeOvenCasing : ItemList.Casing_Firebricks,
                     'X', coke ? ItemList.CokeOvenController : ItemList.Machine_Bricked_BlastFurnace);
+                continue;
+            }
+            if (k == GrandKind.LARGE_REACTOR) {
+                if (!LargeReactorWork.available()) continue;
+                ValierRecipes.assembler(ItemContainment.pack(0,1), 20, 491520,
+                    containment(gregtech.api.casing.Casings.NaquadahReactorCasing,47),
+                    containment(gregtech.api.casing.Casings.FieldRestrictionCasing,27));
+                ValierRecipes.assembler(ItemContainment.pack(1,1), 40, 491520,
+                    ItemContainment.pack(0,3), containment(gregtech.api.casing.Casings.RadiantProofSteelFrameBox,32),
+                    ItemList.Hatch_Input_UV.get(1), ItemList.Hatch_Output_UV.get(1), ItemList.Hatch_Maintenance.get(1));
+                SoloCrafting.craft(BlockGrandMachine.item(k,1),"ADA","XHY","BKB",
+                    'A', ValierRecipes.circuit(8), 'D', LargeReactorWork.donor(),
+                    'X', ItemList.Hatch_Dynamo_UV, 'H', ItemContainment.pack(1,1), 'Y', ItemList.Hatch_Energy_UV,
+                    'B', "plateBrass", 'K', core);
                 continue;
             }
             if (k == GrandKind.ALLOY_CRUCIBLE) {

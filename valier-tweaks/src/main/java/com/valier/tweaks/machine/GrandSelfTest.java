@@ -77,6 +77,7 @@ public class GrandSelfTest {
         step("air30", this::air30);
         step("turbines32", this::turbines32);
         step("engines33", this::engines33);
+        step("liquid36", this::liquid36);
         step("thermal24", this::thermal24);
         step("harmony18", this::harmony18);
         step("starforge17", this::starforge17);
@@ -283,6 +284,18 @@ public class GrandSelfTest {
             }
             clear();
         }
+    }
+
+    private void liquid36() {
+        GrandKind k=GrandKind.LARGE_REACTOR;
+        TileGrandMachine m=machine(k,3);
+        check(m.length==7 && !m.pulls() && m.parallel()==1 && k.shape.top()==11, "liquid reactor shell");
+        check(LargeReactorWork.available() && GrandWork.of(k) instanceof LargeReactorWork, "liquid reactor donor");
+        SoloSelfTest.tier(m,8);
+        check(m.volts()==524288L && PowerRules.packets(k,0,false)==16
+            && PowerRules.packets(k,0,true)==0 && !m.valid(0,LargeReactorWork.donor()),"UV front power only");
+        check(ItemContainment.pack(0,3).getMaxStackSize()>=3 && !ItemContainment.pack(0,1).isItemEqual(ItemContainment.pack(1,1)),"reactor hardware");
+        clear();
     }
 
     private void thermal24() {
