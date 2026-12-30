@@ -24,6 +24,8 @@ import tectech.recipe.TecTechRecipeMaps.TTResearchStationALRecipe;
 final class ResearchWork extends SoloWork {
 
     static final int MIN_TIER = 8;
+    /** For the self-test, which runs many ticks in one. */
+    static long testClock;
     private static final String STATE = "LineResearch";
     private static final int GRACE = 20, DECAY = 80;
 
@@ -242,7 +244,7 @@ final class ResearchWork extends SoloWork {
             m.status = TileRecipeMachine.FULL;
             return;
         }
-        long now = server.getTickCounter();
+        long now = testClock != 0 ? testClock : server.getTickCounter();
         if (s.last == now) return;
         s.last = now;
         double power = s.voltage * (double) s.amps * m.power();

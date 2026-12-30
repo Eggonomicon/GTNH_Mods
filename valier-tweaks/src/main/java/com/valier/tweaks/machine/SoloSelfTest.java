@@ -143,6 +143,8 @@ public class SoloSelfTest {
         b.prospectAt = 0;
         b.prospectY = -1;
         b.farm = null;
+        Arrays.fill(b.held, null);
+        b.holding = false;
     }
 
     static void tier(TileSoloMachine b, int t) {

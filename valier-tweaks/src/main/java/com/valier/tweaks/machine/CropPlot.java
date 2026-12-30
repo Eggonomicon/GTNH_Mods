@@ -135,7 +135,7 @@ final class CropPlot {
             .size() + 1;
         for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + TileRecipeMachine.OUT; i++) if (m.slots[i] == null) free++;
         for (ItemStack s : out) need += (s.stackSize + s.getMaxStackSize() - 1) / s.getMaxStackSize();
-        if (need <= free) return true;
+        if (need <= free || free > 0 && !m.holding && need <= free + TileRecipeMachine.HOLD) return true;
         List<ItemStack> all = new ArrayList<>(out);
         for (ItemStack s : crop.getSeed()
             .getCrop()
@@ -191,7 +191,7 @@ final class CropPlot {
                     .getGrowthDuration(), more = (int) (crop.calcGrowthRate() * ConfigurationHandler.growthMultiplier) * steps;
                 if (more > 0) {
                     crop.setGrowthProgress(Math.min(all, crop.getGrowthProgress() + more));
-                    cares++;
+                    if (growth) cares++; // on magic alone it costs no EU
                     did = true;
                 }
             }

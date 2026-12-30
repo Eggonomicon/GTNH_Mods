@@ -324,7 +324,8 @@ public abstract class TileRecipeMachine extends TileMachine {
     void work() {
         used = 0;
         level = 0;
-        if (clock % 5 == 0) giveOut();
+        if (clock % 5 == 0 || holding) giveOut();
+        if (holding) unload();
         boolean on = MachineProfile.canRun(this) && allowed();
         if (job == null && on) next();
         if (job == null || !on) {
@@ -365,9 +366,44 @@ public abstract class TileRecipeMachine extends TileMachine {
     void done(Job j) {}
 
     private void next() {
+        if (holding) {
+            why = FULL;
+            return;
+        }
         if (!changed && clock % 100 != 0) return;
         changed = false;
         job = MachineProfile.gregTech() ? SteamRecipes.start(this) : MachineProfile.smelt(this);
+    }
+
+    /** 2.24.0: what a large job made beyond its nine slots. It follows as they empty, and the next job waits for that. */
+    static final int HOLD = 64;
+    final ItemStack[] held = new ItemStack[HOLD];
+    boolean holding;
+
+    private void unload() {
+        boolean left = false;
+        for (int i = 0; i < HOLD; i++) {
+            if (held[i] == null) continue;
+            int n = stow(slots, held[i], held[i].stackSize);
+            if (n != held[i].stackSize) saveSoon();
+            if (n <= 0) held[i] = null;
+            else {
+                held[i].stackSize = n;
+                left = true;
+            }
+        }
+        holding = left;
+        if (!left) changed = true;
+    }
+
+    @Override
+    void dropAll() {
+        super.dropAll();
+        for (int i = 0; i < HOLD; i++) if (held[i] != null) {
+            worldObj.spawnEntityInWorld(new net.minecraft.entity.item.EntityItem(worldObj, xCoord + .5, yCoord + .5, zCoord + .5, held[i]));
+            held[i] = null;
+        }
+        holding = false;
     }
 
     private void finish() {
@@ -381,7 +417,11 @@ public abstract class TileRecipeMachine extends TileMachine {
         for (int i = 0; i < j.out.length; i++) {
             if (j.out[i] == null) continue;
             int n = times(j.parallel, j.chance[i], nth++ == 0 ? 1 : bonus);
-            if (n > 0) stow(slots, j.out[i], n * j.out[i].stackSize);
+            int left = n > 0 ? stow(slots, j.out[i], n * j.out[i].stackSize) : 0;
+            if (left > 0) {
+                stow(held, j.out[i], left, 0, HOLD);
+                holding = true;
+            }
         }
         for (int i = 0; i < j.fluid.length; i++) {
             if (j.fluid[i] == null) continue;
@@ -399,8 +439,12 @@ public abstract class TileRecipeMachine extends TileMachine {
 
     /** Puts n of an item into the output slots of a; returns what didn't fit. */
     private static int stow(ItemStack[] a, ItemStack s, int n) {
+        return stow(a, s, n, IN, IN + OUT);
+    }
+
+    private static int stow(ItemStack[] a, ItemStack s, int n, int from, int to) {
         int max = Math.min(64, s.getMaxStackSize());
-        for (int pass = 0; pass < 2; pass++) for (int i = IN; i < IN + OUT && n > 0; i++) {
+        for (int pass = 0; pass < 2; pass++) for (int i = from; i < to && n > 0; i++) {
             if (pass == 0 ? a[i] == null || !same(a[i], s) : a[i] != null) continue;
             int go = Math.min(n, max - (a[i] == null ? 0 : a[i].stackSize));
             if (go <= 0) continue;
@@ -413,12 +457,20 @@ public abstract class TileRecipeMachine extends TileMachine {
         return n;
     }
 
-    /** Whether all p recipes' outputs fit, even with every chance coming true. */
+    /** Whether all p recipes' outputs fit, even with every chance coming true: some of each into the slots, the rest into {@link #held}. */
     boolean fits(ItemStack[] out, FluidStack[] fluid, int p) {
-        ItemStack[] a = new ItemStack[IN + OUT];
+        if (holding) return false;
+        ItemStack[] a = new ItemStack[IN + OUT + HOLD];
         for (int i = IN; i < IN + OUT; i++) a[i] = slots[i] == null ? null : slots[i].copy();
-        if (out != null) for (ItemStack s : out)
-            if (s != null && s.getItem() != null && s.stackSize > 0 && stow(a, s, s.stackSize * p) > 0) return false;
+        if (out != null) {
+            for (ItemStack s : out) if (s != null && s.getItem() != null && s.stackSize > 0 && stow(a, s, Math.min(s.stackSize, s.getMaxStackSize())) > 0) return false;
+            for (int i = IN; i < IN + OUT; i++) a[i] = slots[i] == null ? null : slots[i].copy();
+            for (ItemStack s : out) if (s != null && s.getItem() != null && s.stackSize > 0) {
+                int left = (int) Math.min(Integer.MAX_VALUE, (long) s.stackSize * p);
+                if (left > 0) left = stow(a, s, left);
+                if (left > 0 && stow(a, s, left, IN + OUT, a.length) > 0) return false;
+            }
+        }
         if (fluid == null) return true;
         FluidStack[] f = new FluidStack[fluidOut.length];
         for (int i = 0; i < f.length; i++) f[i] = fluidOut[i] == null ? null : fluidOut[i].copy();
@@ -465,6 +517,7 @@ public abstract class TileRecipeMachine extends TileMachine {
     @Override
     public void writeToNBT(NBTTagCompound t) {
         super.writeToNBT(t);
+        if (holding) t.setTag("Held", stacks(held));
         t.setByte("Circuit", (byte) circuit);
         t.setByte("Mode", (byte) mode);
         t.setTag("FluidIn", fluids(fluidIn));
@@ -491,6 +544,8 @@ public abstract class TileRecipeMachine extends TileMachine {
     @Override
     public void readFromNBT(NBTTagCompound t) {
         super.readFromNBT(t);
+        stacks(t.getTagList("Held", 10), held);
+        holding = t.hasKey("Held");
         circuit = Math.max(0, Math.min(24, t.getByte("Circuit")));
         mode = Math.max(0, t.getByte("Mode"));
         fluids(t.getTagList("FluidIn", 10), fluidIn);

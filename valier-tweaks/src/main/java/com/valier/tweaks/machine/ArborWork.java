@@ -109,7 +109,7 @@ final class ArborWork extends SoloWork {
         for (int u = most; u > 0 && units == 0; u--) {
             int stacks = 0;
             for (int k = 0; k < kinds; k++) if (row.get(MODES[k]) != null) stacks += (EACH[k] * u * row.get(MODES[k]).stackSize + 63) / 64;
-            if (stacks <= TileRecipeMachine.OUT - 1) units = u;
+            if (stacks <= TileRecipeMachine.OUT + TileRecipeMachine.HOLD - 1) units = u;
         }
         if (units == 0) units = 1;
         List<ItemStack> out = new ArrayList<>();

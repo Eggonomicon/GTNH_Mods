@@ -32,7 +32,7 @@ import com.gtnewhorizon.cropsnh.utility.IFDropTable;
 /** One native seed bed. The installed seed and sub-soil are working stock, never duplicated as output. */
 final class CropBed {
     private static final String FRACTIONS = "FarmFractions";
-    private static final int TICKS = 100, MOST = TileRecipeMachine.OUT - 1;
+    private static final int TICKS = 100, MOST = TileRecipeMachine.OUT + TileRecipeMachine.HOLD - 1;
     private static final String SKY = "com.valier.magic.confluence.alchemy.crops.EmbersCropCards$OpenSky";
 
     private CropBed() {}

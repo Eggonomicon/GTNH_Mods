@@ -131,6 +131,17 @@ final class FarmSelfTest {
         }
     }
 
+    /** Everything it has made, what is still held back too. */
+    private static int all(TileSoloMachine b) {
+        int n = out(b);
+        for (int i = 0; i < TileRecipeMachine.HOLD; i++) if (b.held[i] != null) {
+            n += b.held[i].stackSize;
+            b.held[i] = null;
+        }
+        b.holding = false;
+        return n;
+    }
+
     private TileSoloMachine manager(int tier) {
         TileSoloMachine b = t.machine(SoloKind.CROP_MANAGER, x, z);
         SoloSelfTest.fresh(b);
@@ -197,7 +208,7 @@ final class FarmSelfTest {
         b.writeToNBT(tag);
         b.readFromNBT(tag);
         step(b, CropPlot.ROUND);
-        int saved = out(b);
+        int saved = all(b);
         // full slots: ripe crops wait on their sticks
         ripe(l);
         for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + TileRecipeMachine.OUT; i++) b.slots[i] = new ItemStack(Blocks.dirt, 64);
@@ -208,7 +219,7 @@ final class FarmSelfTest {
         out(b);
         b.changed = true;
         step(b, 2);
-        check(mid && saved > near && waits && ripeness(l) == 0, "saved halfway it still gives the harvest (" + saved + "); with full slots the crops stay on the sticks until there is room (" + waits + ")");
+        check(mid && saved > near && waits && ripeness(l) == 0 && all(b) >= 0, "saved halfway it still gives the harvest (" + saved + "); with full slots the crops stay on the sticks until there is room (" + waits + ")");
 
         // without water it still harvests; sticks broken and other blocks in their place are left out
         b = manager(1);
@@ -287,14 +298,14 @@ final class FarmSelfTest {
                     b.updateEntity();
                     spent += System.nanoTime() - t0;
                     eu += had - b.eu;
-                    if (i % 64 == 0) items += out(b);
+                    if (i % 64 == 0) items += all(b);
                 } else {
                     g.increaseStoredEnergyUnits(100_000, true);
                     if (i % 50 == 0) g.fill(net.minecraftforge.common.util.ForgeDirection.UP, new FluidStack(FluidRegistry.WATER, 100_000), true);
-                    long had = g.getStoredEU(), t0 = System.nanoTime();
+                    long had = ((gregtech.api.metatileentity.MetaTileEntity) g.getMetaTileEntity()).getEUVar(), t0 = System.nanoTime();
                     ((TileEntity) g).updateEntity();
                     spent += System.nanoTime() - t0;
-                    eu += Math.max(0, had - g.getStoredEU());
+                    eu += Math.max(0, had - ((gregtech.api.metatileentity.MetaTileEntity) g.getMetaTileEntity()).getEUVar());
                     if (i % 64 == 0) for (int q = 0; q < g.getSizeInventory(); q++) {
                         ItemStack v = g.getStackInSlot(q);
                         if (v == null) continue;
@@ -346,13 +357,13 @@ final class FarmSelfTest {
             List<ICropStickTile> l = new ArrayList<>();
             for (int i = 0; i < side * side; i++) {
                 int[] o = Shape.offset(facing, i % side - side / 2, 1, 1 + i / side);
-                l.add(stick(x + o[0], y + o[1] - 1, z + o[2], c));
+                l.add(stick(x + o[0], y + o[1], z + o[2], c));
             }
             b.check();
             boolean whole = b.length > 0;
             ripe(l);
             step(b, CropPlot.ROUND + 1);
-            int got = out(b);
+            int got = all(b);
             if (!whole || got <= side * side || thirsty(l) > 0) s += k.title + " facing " + facing + ": whole " + whole + ", " + got + " items, " + ripeness(l) + " left, status " + b.status + "; ";
             t.clear();
         }
@@ -465,6 +476,12 @@ final class FarmSelfTest {
                     if (!fits) continue;
                     support = k.copy();
                     break;
+                }
+                if (support == null) for (String n : net.minecraftforge.oredict.OreDictionary.getOreNames()) if (n.startsWith("block")) for (ItemStack k : net.minecraftforge.oredict.OreDictionary.getOres(n)) {
+                    if (support != null || k.getItem() == null || !((SubSoilRequirement) q).isValidSubSoil(k)) continue;
+                    support = k.copy();
+                    support.stackSize = 64;
+                    SelfTest.log(c.getId() + " grows over " + n + ": " + k);
                 }
             }
             ItemStack core = b.slots[TileSoloMachine.CORE];

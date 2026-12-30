@@ -196,6 +196,7 @@ final class MassSelfTest {
                 .fluids()
                 .voltage(g.volts())
                 .find();
+            if (carve != null && carve.mOutputs[0].isItemEqual(new ItemStack(Blocks.cobblestone))) carve = null; // the same block
             if (carve != null) g.circuit = n;
         }
         if (carve == null) {

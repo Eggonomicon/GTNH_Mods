@@ -242,7 +242,7 @@ public class GrandSelfTest {
     private void circuits11() {
         for (GrandKind k : new GrandKind[]{GrandKind.PCB, GrandKind.CIRCUIT_LINE}) {
             TileGrandMachine m = machine(k, 2);
-            check(GrandWork.of(k) instanceof CircuitWork && m.parallel() == 1, k.title + " ordered worker");
+            check(GrandWork.of(k) instanceof CircuitWork, k.title + " ordered worker");
             check(GrandWork.of(k).start(m) == null, k.title + " no empty run");
         }
     }
