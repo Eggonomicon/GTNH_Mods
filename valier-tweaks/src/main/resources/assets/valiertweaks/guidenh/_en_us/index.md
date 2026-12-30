@@ -56,6 +56,7 @@ For EU and magic. [How they all work](grand.md).
 
 ## One block
 
+- [Compact fluid and ore processing](early_processing.md)
 - [Arcane single block machines](single_blocks.md)
 - [The ones with work of their own](special_blocks.md)
 - [Voltage Cores](voltage_cores.md)

@@ -60,7 +60,11 @@ public enum SoloKind implements MachineKind {
     CHARGER("charger", "Charger", 0xD289FF, 0, false),
     STATION("maintenance_station", "Maintenance Station", 0xF9A2E7, 0, false),
     SKYWELL("skywell", "Skywell", 0x6FE8FA, 0, true, "Still - water to distilled", "W-O2 - water to O2 + H2",
-        "A-O2 - air to O2 + nitrogen", "W-LQ - water to liquid O2 + H2 (HV)", "A-LQ - air to liquid O2 + nitrogen (HV)");
+        "A-O2 - air to O2 + nitrogen", "W-LQ - water to liquid O2 + H2 (HV)", "A-LQ - air to liquid O2 + nitrogen (HV)"),
+    SIPHON("siphon", "Siphon", 0x60CEF0, 1, true),
+    ROCK_BREAKER("rock_breaker", "Rock Breaker", 0xF89638, 2, false),
+    SIFTER("sifter", "Sifter", 0xD69BFF, 0, false),
+    ORE_WASHER("ore_washer", "Ore Washer", 0x5BEBBD, 0, true, "Ore washing", "Simple washing");
 
     public static final SoloKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -149,6 +153,16 @@ public enum SoloKind implements MachineKind {
                 return "Copies the element on a data orb out of UU-Matter.";
             case CHARGER:
                 return "Charges batteries, tools and armour, and wands from magic.";
+            case SIPHON:
+                return "Lift one real source below. Each retained mining pipe reaches one block deeper, up to 16.";
+            case ROCK_BREAKER:
+                return "Side water and lava make rock. Circuits 1 and 6 use catalysts. Hold G for layouts.";
+            case SIFTER:
+                return "Sifts ores. Reserve space for every possible gem before starting.";
+            case ORE_WASHER:
+                return "Switch between ore and simple washing. Supply the selected recipe by pipe.";
+            case CANNER:
+                return "Fill or drain fluid containers through the existing canning process.";
             case SKYWELL:
                 return "Water or air in. Distil or separate. HV liquefies oxygen. Drain both outputs.";
             case STATION:
@@ -160,7 +174,7 @@ public enum SoloKind implements MachineKind {
 
     /** It does its work a few at a time, more with each core; the rest work in their own way. */
     public boolean batches() {
-        return this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
+        return this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
     }
 
     /** Null when there is none of that number. */

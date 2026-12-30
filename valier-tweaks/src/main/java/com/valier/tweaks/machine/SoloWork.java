@@ -64,6 +64,10 @@ abstract class SoloWork {
                 return new SoloAid.Regulator();
             case CHARGER:
                 return new SoloAid.Charger();
+            case SIPHON:
+                return new SourceSiphon();
+            case ROCK_BREAKER:
+                return new RockBed();
             case SKYWELL:
                 return new SkywellWork();
             case STATION:

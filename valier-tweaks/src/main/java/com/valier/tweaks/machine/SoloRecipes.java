@@ -61,6 +61,10 @@ final class SoloRecipes {
                 return RecipeMaps.circuitAssemblerRecipes;
             case ENGRAVER:
                 return RecipeMaps.laserEngraverRecipes;
+            case SIFTER:
+                return RecipeMaps.sifterRecipes;
+            case ORE_WASHER:
+                return mode == 1 ? RecipeMaps.simpleWasherRecipes : RecipeMaps.oreWasherRecipes;
             case CANNER:
                 return RecipeMaps.cannerRecipes;
             case PACKAGER:

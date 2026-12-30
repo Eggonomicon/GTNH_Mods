@@ -103,6 +103,10 @@ public final class SoloWorkSelfTest extends SoloSelfTest {
         part("infuser", this::infuser);
         part("scanner", this::scanner);
         part("charger", this::charger);
+        part("siphon", this::siphon);
+        part("rock bed", this::rockBed);
+        part("fluid canner", this::fluidCanner);
+        part("ore maps", this::oreMaps);
         part("skywell", this::skywell);
         part("station", this::station);
     }
@@ -443,6 +447,94 @@ public final class SoloWorkSelfTest extends SoloSelfTest {
         check(bad.isEmpty() && goes && o != null && vis == 6 * w.getMaxVis(o) && b.charge < 15_000, "Arcane Charger: batteries filled one by one with no loss (" + s + ") and a wand with " + vis + " vis for "
             + (int) (15_000 - b.charge) + " charge (" + bad + ")");
         check(!b.isItemValidForSlot(0, new ItemStack(Items.iron_ingot)), "Arcane Charger: takes only what holds power");
+    }
+
+    private void siphon() {
+        TileSoloMachine b = at(SoloKind.SIPHON);
+        int x = b.xCoord, h = b.yCoord - 1, z = b.zCoord;
+        world.setBlock(x, h, z, net.minecraft.init.Blocks.water, 0, 2);
+        b.fluidOut[0] = new FluidStack(FluidRegistry.WATER, 63999);
+        check(SteamRecipes.start(b) == null && b.why == TileRecipeMachine.FULL && world.getBlock(x, h, z) == net.minecraft.init.Blocks.water,
+            "Siphon waits for a whole bucket");
+        fresh(b);
+        run(b, 1);
+        check(b.job != null && world.getBlock(x, h, z) == net.minecraft.init.Blocks.water, "Siphon waits for a paid stroke");
+        world.setBlock(x, h, z, net.minecraft.init.Blocks.stone, 0, 2);
+        run(b, 100);
+        check(b.finished == 0 && b.fluidOut[0] == null && world.getBlock(x, h, z) == net.minecraft.init.Blocks.stone,
+            "Replacement is neither harvested nor duplicated");
+        world.setBlock(x, h, z, net.minecraft.init.Blocks.water, 0, 2);
+        fresh(b);
+        until(b, 1, 100);
+        check(b.finished == 1 && b.fluidOut[0] != null && b.fluidOut[0].amount == 1000
+            && b.fluidOut[0].getFluid() == FluidRegistry.WATER && world.isAirBlock(x, h, z), "Siphon lifts one real bucket");
+    }
+
+    private void rockBed() {
+        TileSoloMachine b = at(SoloKind.ROCK_BREAKER);
+        int x = b.xCoord, h = b.yCoord, z = b.zCoord;
+        world.setBlock(x - 1, h, z, net.minecraft.init.Blocks.water, 0, 2);
+        world.setBlock(x + 1, h, z, net.minecraft.init.Blocks.lava, 0, 2);
+        until(b, 2, 60);
+        check(b.finished == 2 && out(b, new ItemStack(net.minecraft.init.Blocks.cobblestone)) == 2, "Side water and lava give cobble");
+        fresh(b);
+        b.circuit = 1;
+        check(SteamRecipes.start(b) == null, "A missing reagent does not silently make cobblestone");
+        b.slots[0] = GTOreDictUnificator.get(OrePrefixes.dust, Materials.Redstone, 2);
+        until(b, 2, 180);
+        check(b.finished == 2 && b.slots[0] == null && out(b, new ItemStack(net.minecraft.init.Blocks.obsidian)) == 2, "One redstone per obsidian");
+    }
+
+    private void taggedDrain(TileSoloMachine b) {
+        fresh(b);
+        FluidStack f = new FluidStack(FluidRegistry.WATER, 250);
+        f.tag = new NBTTagCompound();
+        f.tag.setString("ValierTest", "retained");
+        b.fluidOut[0] = f.copy();
+        NBTTagCompound t = new NBTTagCompound();
+        b.writeToNBT(t);
+        TileSoloMachine restored = new TileSoloMachine();
+        restored.readFromNBT(t);
+        FluidStack requested = f.copy();
+        requested.amount = 100;
+        FluidStack sample = restored.drain(requested, 100, false);
+        boolean ok = sample != null && sample.amount == 100 && sample.isFluidEqual(f)
+            && restored.fluidOut[0] != null && restored.fluidOut[0].amount == 250;
+        FluidStack taken = restored.drain(requested, 100, true);
+        check(ok && taken != null && taken.amount == 100 && taken.isFluidEqual(f)
+            && restored.fluidOut[0] != null && restored.fluidOut[0].amount == 150 && restored.fluidOut[0].isFluidEqual(f),
+            "Canner output saves tags across reload and a simulated then real partial drain");
+    }
+
+    private void fluidCanner() {
+        TileSoloMachine b = at(SoloKind.CANNER);
+        taggedDrain(b);
+        fresh(b);
+        ItemStack cell = ItemList.Cell_Empty.get(1);
+        check(b.pour(new FluidStack(FluidRegistry.WATER, 1000), true) == 1000 && b.valid(0, cell), "Canner accepts a water feed and empty cell");
+        b.slots[0] = cell.copy();
+        until(b, 1, 600);
+        ItemStack filled = b.slots[TileRecipeMachine.IN];
+        FluidStack contents = filled == null ? null : gregtech.api.util.GTUtility.getFluidForFilledItem(filled, true);
+        boolean ok = b.finished == 1 && contents != null && contents.amount == 1000 && contents.getFluid() == FluidRegistry.WATER && b.fluidIn[0] == null;
+        check(ok, "Canner trades 1000 mB and one empty cell for one water cell");
+        if (!ok) return;
+        fresh(b);
+        b.slots[0] = filled.copy();
+        b.fluidOut[0] = new FluidStack(FluidRegistry.WATER, 63999);
+        check(SteamRecipes.start(b) == null && b.why == TileRecipeMachine.FULL && b.slots[0] != null, "Canner cannot drain into a full outlet");
+        b.fluidOut[0] = null;
+        until(b, 1, 600);
+        check(b.finished == 1 && out(b, cell) == 1 && b.fluidOut[0] != null && b.fluidOut[0].isFluidEqual(contents)
+            && b.fluidOut[0].amount == 1000 && b.slots[0] == null, "Canner returns the cell and every mB");
+    }
+
+    private void oreMaps() {
+        check(SoloRecipes.map(SoloKind.ORE_WASHER, 0) == RecipeMaps.oreWasherRecipes
+            && SoloRecipes.map(SoloKind.ORE_WASHER, 1) == RecipeMaps.simpleWasherRecipes
+            && SoloRecipes.map(SoloKind.SIFTER, 0) == RecipeMaps.sifterRecipes
+            && SoloRecipes.map(SoloKind.CANNER, 0) == RecipeMaps.cannerRecipes,
+            "Compact ore processing and both canning paths use GT's recipe backends");
     }
 
     private void skywell() {

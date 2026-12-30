@@ -77,9 +77,11 @@ public final class ProgressionSelfTest {
             .unregister(this);
         if ("progressionsave".equals(step)) part("save", this::save);
         else if ("progressionload".equals(step)) part("load", this::load);
+        else if ("progressionearly".equals(step)) part("early", () -> EarlySelfTest.run(w, X, Y, Z));
         else {
             clear();
             part("pump", () -> PumpSelfTest.run(w, X, Y, Z));
+            part("early", () -> EarlySelfTest.run(w, X, Y, Z));
             for (Try t : new Try[] { this::costs, this::modes, this::gates, this::changes, this::pressure, this::outlets, this::boosts, this::fuels, this::kept }) {
                 part("skywell", t);
                 clear();

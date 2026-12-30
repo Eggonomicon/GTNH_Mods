@@ -88,6 +88,20 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
         int s = p == SoloMesh.MOVER2 ? -1 : 1;
         double wave = Math.sin(t * .12);
         switch (k) {
+            case SIPHON:
+                if (p == SoloMesh.MOVER) move(0, wave * 1.45, 0);
+                if (p == SoloMesh.MOVER2) move(0, wave * .94, 0);
+                break;
+            case ROCK_BREAKER:
+                if (p == SoloMesh.MOVER) move(0, -1.35 * blow(t), 0);
+                break;
+            case SIFTER:
+                if (p != SoloMesh.HOT) move(s * .56 * Math.sin(t * .47), 0, 0);
+                break;
+            case ORE_WASHER:
+                if (p == SoloMesh.MOVER) spin(8, 8.85, 0, t * 4.4, 0, 0, 1);
+                if (p == SoloMesh.MOVER2) move(0, wave * .72, 0);
+                break;
             case SKYWELL:
                 if (p == SoloMesh.HOT) spin(8, 0, 3.65, t * 4, 0, 1, 0);
                 else move(0, .25 + s * .95 * wave, 0);

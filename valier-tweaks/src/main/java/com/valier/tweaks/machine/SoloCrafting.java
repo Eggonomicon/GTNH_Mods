@@ -50,6 +50,14 @@ final class SoloCrafting {
         Object motor = ItemList.Electric_Motor_LV, piston = ItemList.Electric_Piston_LV, pump = ItemList.Electric_Pump_LV, conveyor = ItemList.Conveyor_Module_LV,
             arm = ItemList.Robot_Arm_LV, emitter = ItemList.Emitter_LV, glass = "blockGlass", coil = "wireGt04Copper";
         switch (k) {
+            case SIPHON:
+                return new Object[] { pump, "rotorBronze" };
+            case ROCK_BREAKER:
+                return new Object[] { piston, "gemDiamond" };
+            case SIFTER:
+                return new Object[] { motor, "wireGt02Tin" };
+            case ORE_WASHER:
+                return new Object[] { pump, "rotorSteel" };
             case BENDER:
                 return new Object[] { piston, motor };
             case EXTRUDER:

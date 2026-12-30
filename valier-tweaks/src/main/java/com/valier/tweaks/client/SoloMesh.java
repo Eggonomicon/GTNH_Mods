@@ -818,6 +818,96 @@ final class SoloMesh {
                 box("gold", 9.9, 9.6, 4.9, 10.9, 10.6, 5.9);
                 bubbles(MOVER, 0xF0C0FF, 4.6, 6, 6.6, 3.4, 3.6);
                 break;
+            case SIPHON:
+                frame(true);
+                tube("gold", Y, 8, 0, 6.5, 5, 5.9, 3.1, 2.7, 10);
+                tube("steel", Y, 8, 0, 6.5, 5.9, 6.5, 2.7, 2.1, 10);
+                lit(0x255A8A);
+                tube("glow", Y, 8, 0, 6.5, 6.5, 11, 2, 2, 10);
+                solid();
+                tube("gold", Y, 8, 0, 6.5, 11, 11.8, 2.4, 2.8, 10);
+                tube("steel", Y, 8, 0, 6.5, 11.8, 12.6, 1.6, 1.6, 10);
+                for (int side = -1; side <= 1; side += 2) {
+                    tube("copper", Y, 8 + side * 3.7, 0, 7.5, 5, 11.4, .46, .46, 6);
+                    tube("gold", X, 0, 11.4, 7.5, side < 0 ? 3.9 : 10.65, side < 0 ? 5.35 : 12.1, .6, .6, 6);
+                }
+                in(MOVER);
+                ring("gold", Y, 8, 0, 6.5, 8.3, 8.93, 2.05, 2.05, 2.68, 2.68, 10);
+                in(MOVER2);
+                lit(0x83ECFF);
+                box("glow", 7.0, 7.64, 4.19, 7.42, 8.06, 4.55);
+                box("glow", 8.5, 8.43, 4.17, 8.94, 8.87, 4.57);
+                box("glow", 7.64, 9.32, 4.15, 7.96, 9.64, 4.52);
+                in(HOT);
+                lit(0x53DFFF);
+                ring("glow", Y, 8, 0, 6.5, 10.46, 10.81, 2.03, 2.03, 2.32, 2.32, 10);
+                break;
+            case ROCK_BREAKER:
+                frame(false);
+                tube("steel", Y, 8, 0, 6.1, 5, 6, 3.4, 3.1, 8);
+                box("hull_dark", 6.6, 6, 4.6, 9.4, 7.2, 7.6);
+                for (int side = 0; side < 2; side++) {
+                    double x = side == 0 ? 4.52 : 11.48;
+                    lit(side == 0 ? 0x247DC4 : 0xBA411B);
+                    tube("glow", Y, x, 0, 7.5, 6.2, 11, .89, .89, 6);
+                    solid();
+                    tube("gold", Y, x, 0, 7.5, 5, 6.2, 1.1, 1, 6);
+                    tube("gold", Y, x, 0, 7.5, 11, 12.6, 1, 1.2, 6);
+                }
+                in(MOVER);
+                box("steel", 7.42, 10.1, 5.55, 8.58, 13.9, 6.65);
+                box("gold", 5.75, 9, 4, 10.25, 10.1, 8.2);
+                box("steel", 6, 8.58, 4.3, 10, 9, 7.9);
+                in(HOT);
+                lit(0xFFAE39);
+                for (int j = 0; j < 5; j++) {
+                    double x = 5 + 1.42 * j, h = 6.28 + (j % 2) * .53;
+                    box("glow", x, h, 3.76, x + .35, h + .36, 4.13);
+                }
+                break;
+            case SIFTER:
+                frame(true);
+                tube("copper", Y, 8, 0, 6.7, 5, 7.12, 1.5, 3.5, 8);
+                ring("gold", Y, 8, 0, 6.7, 7.12, 7.49, 2.6, 2.6, 3.68, 3.68, 8);
+                for (int i = 0; i < 2; i++) {
+                    double h = 8.15 + 2.06 * i;
+                    in(i == 0 ? MOVER : MOVER2);
+                    box("gold", 4.1, h, 3.2, 11.9, h + .62, 3.91);
+                    box("gold", 4.1, h, 9.6, 11.9, h + .62, 10.3);
+                    for (int j = 0; j < 7; j++) {
+                        double x = 4.2 + j * 1.21;
+                        box("steel", x, h + .15, 3.91, x + .36, h + .52, 9.6);
+                    }
+                    lit(i == 0 ? 0x9473C7 : 0x5396AD);
+                    for (int j = 0; j < 3; j++) crystal(5.4 + 2.5 * j, h + .55, h + 1.54, 5.0 + j, .55);
+                    solid();
+                }
+                in(HOT);
+                lit(0xD6A0FF);
+                for (int j = 0; j < 4; j++) crystal(5.4 + j * 1.7, 7.5, 8.09, 5.1, .25);
+                for (int j = 0; j < 3; j++) crystal(6.1 + 1.92 * j, 8.85, 10, 3.67, .4);
+                ring("glow", Y, 8, 0, 6.7, 6.43, 6.68, 3.18, 3.38, 3.28, 3.48, 8);
+                break;
+            case ORE_WASHER:
+                frame(false);
+                tube("copper", Z, 8, 8.85, 0, 9, 11.7, 2.9, 2.9, 12);
+                ring("gold", Z, 8, 8.85, 0, 3, 3.6, 2.61, 2.61, 3.41, 3.41, 12);
+                tube("steel", Z, 8, 8.85, 0, 2.69, 3.6, .86, .86, 8);
+                in(MOVER);
+                lit(0x218582);
+                tube("glow", Z, 8, 8.85, 0, 3.72, 9, 2.95, 2.95, 12);
+                solid();
+                box("gold", 5.62, 8.53, 3.21, 10.38, 9.17, 3.68);
+                box("steel", 7.68, 6.5, 3.15, 8.32, 11.2, 3.18);
+                in(MOVER2);
+                lit(0x80EFD9);
+                box("glow", 6.58, 7.54, 2.15, 6.96, 7.92, 2.49);
+                box("glow", 9.31, 8.03, 2.15, 9.67, 8.39, 2.50);
+                box("glow", 6.18, 9.37, 2.23, 6.41, 9.60, 2.46);
+                in(HOT);
+                lit(0x8BFFEB);
+                tube("glow", Z, 8, 8.85, 0, 2.4, 2.69, .48, .53, 8);
+                break;
             case SKYWELL:
                 frame(false);
                 // Twin glass columns, a high compression bridge, and a levitating drop.

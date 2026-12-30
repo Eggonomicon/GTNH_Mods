@@ -98,7 +98,7 @@ Put blaze powder, Ember, shards or wisp essence in the machine, name a barrel of
 | <ItemImage id="valiertweaks:arcane_machine:12"/> <ItemLink id="valiertweaks:arcane_machine:12"/> | Assembler |
 | <ItemImage id="valiertweaks:arcane_machine:13"/> <ItemLink id="valiertweaks:arcane_machine:13"/> | Circuit Assembler |
 | <ItemImage id="valiertweaks:arcane_machine:14"/> <ItemLink id="valiertweaks:arcane_machine:14"/> | Laser Engraver |
-| <ItemImage id="valiertweaks:arcane_machine:15"/> <ItemLink id="valiertweaks:arcane_machine:15"/> | Canner |
+| <ItemImage id="valiertweaks:arcane_machine:15"/> <ItemLink id="valiertweaks:arcane_machine:15"/> | Canner · [fluid handling](early_processing.md) |
 | <ItemImage id="valiertweaks:arcane_machine_2:0"/> <ItemLink id="valiertweaks:arcane_machine_2:0"/> | Packaging Unit |
 | <ItemImage id="valiertweaks:arcane_machine_2:1"/> <ItemLink id="valiertweaks:arcane_machine_2:1"/> | Autoclave |
 | <ItemImage id="valiertweaks:arcane_machine_2:2"/> <ItemLink id="valiertweaks:arcane_machine_2:2"/> | Unpackager |
