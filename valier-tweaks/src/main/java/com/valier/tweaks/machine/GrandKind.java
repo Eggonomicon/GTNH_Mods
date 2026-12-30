@@ -82,7 +82,9 @@ public enum GrandKind implements MachineKind {
     DIGESTER("solstice_digester", "Solstice Digester", 0xFFBB6A, 0, true, 1, .4, .8),
     CHEMICAL("alembic_court", "Alembic Court", 0x71E7B5, 0, true, 1, .4, .8),
     BACKFILL("grout_spire", "Grout Spire", 0xFFC678, 0, true, 1, .4, .8, "Pit", "Dry pit", "Caves"),
-    THERMAL_WELL("mantle_well", "Mantle Well", 0xE28751, 0, true, 1, .4, .8, "Steam", "Coolant");
+    THERMAL_WELL("mantle_well", "Mantle Well", 0xE28751, 0, true, 1, .4, .8, "Steam", "Coolant"),
+    MANUAL("runic_step_tower", "Runic Step Tower", 0xA77CFF, 0, false, 0, 1, 0, "Direct up", "Direct down"),
+    OXIDE("aether_oxide_cell", "Aether Oxide Cell", 0x70E2C0, 0, true, 0, 1, 0);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -217,6 +219,10 @@ public enum GrandKind implements MachineKind {
                 return "MV or higher. Feed eight slots and load the catalyst in slot nine. Set the circuit dial.";
             case BACKFILL:
                 return "MV or higher. Pipe in molten concrete: it fills what is open below, 16 blocks each way.";
+            case MANUAL:
+                return "Two to eight winding floors. Match the rear inlet and roof outlet to the tier gap.";
+            case OXIDE:
+                return "Fit an electrolyte and maintenance hatch. Feed oxygen and fuel gas for EU, then steam.";
             case THERMAL_WELL:
                 return "Superheated steam from distilled water, with the heat of the bedrock. Needs mining pipes once.";
             case HARMONY:

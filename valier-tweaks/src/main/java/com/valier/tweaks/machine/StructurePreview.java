@@ -125,6 +125,9 @@ public final class StructurePreview implements IMultiblockInfoContainer<TileMach
 
     @Override
     public String[] getDescription(ItemStack trigger) {
+        if (shape == GrandKind.MANUAL.shape) return new String[] {
+            "Hold 1 to 7 projectors for 2 to 8 winding floors. Lift the cap before extending.",
+            "Rear services take EU. Draw from above the middle row of the cap." };
         if (shape instanceof GrandShape && shape.max() > shape.min()) return new String[] {
             "Hold 1 projector for the original structure or 2-3 for extensions.",
             "Each complete section adds 25% of base parallel capacity. Keep both original services." };

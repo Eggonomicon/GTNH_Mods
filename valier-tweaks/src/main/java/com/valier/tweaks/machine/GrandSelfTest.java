@@ -88,7 +88,9 @@ public class GrandSelfTest {
         step("digester47", this::digester47);
         step("chemical48", this::chemical48);
         step("grout51", this::grout51);
+        step("oxide66", this::oxide66);
         step("mantle55", this::mantle55);
+        step("manual65", this::manual65);
         step("thermal24", this::thermal24);
         step("harmony18", this::harmony18);
         step("starforge17", this::starforge17);
@@ -215,7 +217,7 @@ public class GrandSelfTest {
             if (bank && made.add(crucible.getUnlocalizedName())) machines++;
             if (crucible.getDisplayName().contains("tile.")) names += crucible.getDisplayName() + "; ";
         }
-        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length - (MachineProfile.patterns() ? 0 : 1) - (OrbitalWork.available() ? 0 : 1) - (ElevatorWork.available() ? 0 : 1) - (StarForgeWork.available() ? 0 : 1) - (HarmonyWork.available() ? 0 : 1) && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
+        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length - (MachineProfile.patterns() ? 0 : 1) - (OrbitalWork.available() ? 0 : 1) - (ElevatorWork.available() ? 0 : 1) - (StarForgeWork.available() ? 0 : 1) - (HarmonyWork.available() ? 0 : 1) - (ManualWork.available() ? 0 : 1) - (OxideWork.available() ? 0 : 1) && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
             "every controller, block and hatch can be crafted (" + machines + ", " + parts + ", " + hatches + "; missing " + SoloCrafting.MISSING + "; no name " + names + "; with a part nothing is " + none + ")");
     }
 
@@ -451,6 +453,72 @@ public class GrandSelfTest {
         check(k.shape.part(0,2,1,3)==3 && k.shape.part(0,7,1,3)==3,"grout spindle");
         SoloSelfTest.tier(b,2);
         check(!b.pulls() && b.volts()==128 && b.parallel()==1,"grout at MV");
+        clear();
+    }
+
+    private void manual65() {
+        GrandKind k = GrandKind.MANUAL;
+        check(ManualWork.available() && ManualWork.donor().getItemDamage() == 12697
+            && GrandWork.of(k) instanceof ManualWork, "manual transformer donor and worker");
+        TileGrandMachine b = machine(k, 2);
+        SoloSelfTest.tier(b, 3);
+        b.eu = 0; // SoloSelfTest.tier normally fills a fresh test tile
+        b.check();
+        b.checkIn = 0;
+        check(b.length == 3 && k.shape.top() == 10 && k.shape.max() == 9 && k.shape.count(9)[GrandShape.SPINDLE] == 8
+            && b.parallel() == 1 && !b.pulls() && b.euCap() == 544 && b.amps() == 2, "two to eight HV+ steps");
+        b.slots[0] = new ItemStack(bartworks.common.loaders.ItemRegistry.BW_BLOCKS[2], 16, 1);
+        b.slots[1] = new ItemStack(bartworks.common.loaders.ItemRegistry.BW_BLOCKS[2], 2, 0);
+        b.slots[2] = ItemList.Hatch_Energy_LV.get(1);
+        b.slots[3] = ItemList.Hatch_Dynamo_HV.get(1);
+        b.slots[4] = ItemList.Hatch_Maintenance.get(1);
+        b.slots[5] = new ItemStack(gregtech.api.GregTechAPI.sBlockCasings1, 14, 2);
+        boolean ok = true;
+        for (int i = 0; i < 6; i++) ok &= b.valid(i, b.slots[i]);
+        TileMachinePart left = (TileMachinePart) world.getTileEntity(x0 - 1, y, z0 + 2);
+        TileMachinePart right = (TileMachinePart) world.getTileEntity(x0 + 1, y, z0 + 2);
+        TileMachinePart top = (TileMachinePart) world.getTileEntity(x0, y + 3, z0 + 1);
+        ForgeDirection rear = ForgeDirection.SOUTH;
+        ok &= !b.inputEnergyFrom(rear) && b.injectEnergyUnits(rear, 32, 1) == 0 && left.inputEnergyFrom(rear)
+            && !left.inputEnergyFrom(ForgeDirection.NORTH) && top.outputsEnergyTo(ForgeDirection.UP)
+            && !top.inputEnergyFrom(ForgeDirection.UP) && !top.outputsEnergyTo(ForgeDirection.DOWN);
+        b.slots[0].stackSize--;
+        ok &= left.injectEnergyUnits(rear, 32, 4) == 0;
+        b.slots[0].stackSize++;
+        ok &= left.injectEnergyUnits(rear, 128, 1) == 0 && left.injectEnergyUnits(rear, 32, 1) == 1
+            && right.injectEnergyUnits(rear, 32, 20) == 1 && b.eu == 64;
+        b.overclock = 3;
+        b.charge = b.drain(3);
+        ok &= right.injectEnergyUnits(rear, 32, 100) == 6 && b.eu == 256 && b.charge == 0
+            && left.injectEnergyUnits(rear, 32, 1) == 0;
+        b.mode = 1;
+        b.work();
+        ok &= b.eu == 256 && b.status == TileRecipeMachine.STOPPED;
+        check(ok, "rear pair shares 2A, paid 8A, roof output only, stored route stays locked");
+        clear();
+        MachineShots.grand(world, x0, y, z0, k, 2, 6);
+        b = (TileGrandMachine) world.getTileEntity(x0, y, z0);
+        b.check();
+        check(b.length == 9, "all eight windings and raised cap form");
+        world.setBlockToAir(x0, y + 5, z0 + 1);
+        b.check();
+        check(b.length == 0, "broken winding centre stops the tower");
+    }
+
+    private void oxide66() {
+        GrandKind k = GrandKind.OXIDE;
+        TileGrandMachine b = machine(k, 3);
+        SoloSelfTest.tier(b, 4);
+        check(k.shape.width() == 3 && k.shape.top() == 3 && b.length == 5, "oxide chamber forms");
+        check(GrandWork.of(k) instanceof OxideWork && OxideWork.available() && !b.pulls() && b.parallel() == 1,
+            "oxide generator dispatch and sockets");
+        check(!b.inputEnergyFrom(ForgeDirection.NORTH) && b.outputsEnergyTo(ForgeDirection.SOUTH)
+            && !b.outputsEnergyTo(ForgeDirection.NORTH), "oxide front generator");
+        check(b.valid(0, gregtech.api.enums.ItemList.Hatch_Maintenance.get(1L))
+            && b.valid(1, new ItemStack(kekztech.common.Blocks.yszUnit, 1))
+            && !b.valid(4, OxideWork.donor()), "oxide tier checks");
+        check(OxideWork.cost(1, 512) == 80 && OxideWork.cost(2, 2000) == 122 && OxideWork.cost(2, 30000) == 0,
+            "oxide native fuel threshold and free-batch refusal");
         clear();
     }
 
@@ -744,16 +812,16 @@ public class GrandSelfTest {
             b.each((x, yy, z) -> {
                 if (GrandShape.port(world.getBlockMetadata(x, yy, z) & 7)) at.add(new int[] { x, yy, z });
             });
-            if (at.size() != (k == GrandKind.BIO_CHAMBER ? 0 : k == GrandKind.PRECISE ? 7 : k == GrandKind.TRANSFORM ? 6 : k == GrandKind.FISHING ? 5 : k == GrandKind.DIGESTER ? 8 : k == GrandKind.CHEMICAL ? 2 : k == GrandKind.FUSION ? 21 : k == GrandKind.EXTREME ? 5 : k == GrandKind.THERMAL_BOILER ? 7 : PowerRules.rotating(k) ? 6 : PowerRules.engine(k) ? 4 : k == GrandKind.LARGE_REACTOR ? 5 : k == GrandKind.NAQUADAH_REFINERY ? 6 : 2)) bad += k + " has " + at.size() + " places for hatches; ";
+            if (at.size() != (k == GrandKind.BIO_CHAMBER ? 0 : k == GrandKind.PRECISE ? 7 : k == GrandKind.TRANSFORM ? 6 : k == GrandKind.FISHING ? 5 : k == GrandKind.DIGESTER ? 8 : k == GrandKind.CHEMICAL ? 2 : k == GrandKind.FUSION ? 21 : k == GrandKind.EXTREME ? 5 : k == GrandKind.THERMAL_BOILER ? 7 : PowerRules.rotating(k) ? 6 : (PowerRules.engine(k) || k == GrandKind.OXIDE) ? 4 : k == GrandKind.LARGE_REACTOR ? 5 : k == GrandKind.NAQUADAH_REFINERY ? 6 : 2)) bad += k + " has " + at.size() + " places for hatches; ";
             for (int h = 0; h < BlockGrandPart.HATCHES.length; h++) for (int[] p : at) {
                 world.setBlock(p[0], p[1], p[2], ModBlocks.grandHatch, h, 3);
                 b.check();
-                if (b.length == 0) bad += k + " with a " + BlockGrandPart.HATCHES[h] + "; ";
+                if ((b.length > 0) != (k != GrandKind.MANUAL || h == BlockGrandPart.ENERGY)) bad += k + " with a " + BlockGrandPart.HATCHES[h] + "; ";
                 world.setBlock(p[0], p[1], p[2], ModBlocks.grandPart, k.kiln() ? GrandShape.TAP : GrandShape.SERVICE, 3);
             }
             clear();
         }
-        check(bad.isEmpty(), "each has its declared service positions, and any hatch fits (" + bad + ")");
+        check(bad.isEmpty(), "service positions match their hatch rules (step tower takes only energy) (" + bad + ")");
         // One way only
         TileGrandMachine b = machine(GrandKind.CRYO, 2);
         List<int[]> at = new ArrayList<>();

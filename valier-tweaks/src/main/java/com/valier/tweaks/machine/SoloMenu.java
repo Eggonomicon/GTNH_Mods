@@ -164,6 +164,10 @@ public class SoloMenu extends RecipeMenu {
                 : FocusWork.slot((GrandKind) kind, s.getInteger("Mode"), slot, st);
         }
         if ((kind == SoloKind.BEAM || TesseractWork.handles(kind)) && (slot < TileRecipeMachine.IN + TileRecipeMachine.OUT || slot >= TileSoloMachine.CORE)) return false;
+        if (kind == GrandKind.MANUAL && slot >= 0 && slot < TileRecipeMachine.IN) {
+            if (!MachineProfile.gregTech() || st == null) return false;
+            return m instanceof TileGrandMachine ? m.valid(slot, st) : ManualWork.slot(null, slot, st);
+        }
         if (kind==GrandKind.CHEMICAL && slot>=0 && slot<TileRecipeMachine.IN) {
             if (!MachineProfile.gregTech() || st==null) return false;
             return m instanceof TileGrandMachine ? m.valid(slot,st) : ChemicalWork.slot(null,slot,st);
@@ -173,6 +177,8 @@ public class SoloMenu extends RecipeMenu {
             if (m instanceof TileGrandMachine) return m.valid(slot,st);
             return slot >= 7 ? RefineryWork.coil(st)>0 : RefineryWork.coil(st)==0;
         }
+        if (kind == GrandKind.OXIDE && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && OxideWork.slot(slot, st);
         if (PowerRules.engine(kind) && slot >= 0 && slot < TileRecipeMachine.IN) return EngineWork.slot((GrandKind) kind, slot, st);
         if (kind==GrandKind.BIO_CHAMBER) return false;
         if (kind == GrandKind.FISHING && slot>=0 && slot<TileRecipeMachine.IN) return false;
@@ -188,6 +194,10 @@ public class SoloMenu extends RecipeMenu {
     @Override
     boolean fits(int slot, ItemStack st) {
         if ((kind == SoloKind.BEAM || TesseractWork.handles(kind)) && (slot < TileRecipeMachine.IN + TileRecipeMachine.OUT || slot >= TileSoloMachine.CORE)) return false;
+        if (kind == GrandKind.MANUAL && slot >= 0 && slot < TileRecipeMachine.IN) {
+            if (!MachineProfile.gregTech() || st == null) return false;
+            return m instanceof TileGrandMachine ? m.valid(slot, st) : ManualWork.slot(null, slot, st);
+        }
         if (kind==GrandKind.CHEMICAL && slot>=0 && slot<TileRecipeMachine.IN) {
             if (!MachineProfile.gregTech() || st==null) return false;
             return m instanceof TileGrandMachine ? m.valid(slot,st) : ChemicalWork.slot(null,slot,st);
@@ -197,6 +207,8 @@ public class SoloMenu extends RecipeMenu {
             if (m instanceof TileGrandMachine) return m.valid(slot,st);
             return slot >= 7 ? RefineryWork.coil(st)>0 : RefineryWork.coil(st)==0;
         }
+        if (kind == GrandKind.OXIDE && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && OxideWork.slot(slot, st);
         if (PowerRules.engine(kind) && slot >= 0 && slot < TileRecipeMachine.IN) return EngineWork.slot((GrandKind) kind, slot, st);
         if (kind==GrandKind.BIO_CHAMBER) return false;
         if (kind == GrandKind.FISHING && slot>=0 && slot<TileRecipeMachine.IN) return false;

@@ -1123,3 +1123,5 @@ item.valiertweaks.voltage_core.11.name=UIV Voltage Core
 item.valiertweaks.voltage_core.12.name=UMV Voltage Core
 item.valiertweaks.voltage_core.13.name=UXV Voltage Core
 fluid.valiertweaks.steam=Steam
+tile.valiertweaks.runic_step_tower.name=Runic Step Tower
+tile.valiertweaks.aether_oxide_cell.name=Aether Oxide Cell

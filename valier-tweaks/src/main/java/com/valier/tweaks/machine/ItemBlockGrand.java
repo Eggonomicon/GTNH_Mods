@@ -14,7 +14,7 @@ import com.valier.tweaks.ValierTweaks;
 public class ItemBlockGrand extends ItemBlock {
 
     private static final String[] PART = { "The floor and walls of a large machine.", "Its brass frame: where things turn or stand.",
-        "Its windows.", "Its shafts, drums and coils.", "At a large machine's back. Any hatch may take its place.",
+        "Its windows.", "Its shafts, drums and coils.", "Service position. Check the controller guide for allowed hatches.",
         "Lined coke oven masonry.", "Firebrick for a Bloomery.", "A kiln port. Any hatch may take its place." },
         HATCH = { "Only items go in through it.", "Only items come out of it.", "Only fluids go in through it.", "Only fluids come out of it.",
             "Only essentia and other magic go in through it.", "Takes EU; each lets its machine use 16 more amps.",
@@ -120,6 +120,12 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "The circuit sets a smaller reach. Needs 144 mB of molten concrete a block.");
             return;
         }
+        if (k == GrandKind.MANUAL) {
+            tip.add(g + "HV core minimum. Select Direct up or Direct down with the buffer empty.");
+            tip.add(g + "One winding floor per tier. Feed the rear inlet and draw from the roof.");
+            tip.add(l + "Magical charge buys extra amps. It never creates EU.");
+            return;
+        }
         if (k == GrandKind.THERMAL_WELL) {
             tip.add(g + "HV or higher. Put in a mining pipe for each block of its height. They stay.");
             tip.add(l + "Pipe in distilled water for superheated steam, or coolant for hot coolant.");
@@ -177,6 +183,11 @@ public class ItemBlockGrand extends ItemBlock {
         if (k == GrandKind.COOLING || k == GrandKind.EXTREME) {
             tip.add(g + k.tip());
             tip.add(l + "Fixed 5 x 7 x 5. It needs no EU: only its magic overclock costs charge.");
+            return;
+        }
+        if (k == GrandKind.OXIDE) {
+            tip.add(g + "EV. Maintenance hatch, then 3 YSZ units. Gas fuel and oxygen in, front EU and steam out.");
+            tip.add(l + "IV upgrade: replace all 3 with GDC, put a Mk II cell in slot 5. Drain superheated steam.");
             return;
         }
         if (PowerRules.engine(k)) {

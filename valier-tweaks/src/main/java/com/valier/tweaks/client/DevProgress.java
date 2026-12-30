@@ -58,7 +58,7 @@ public final class DevProgress {
             double half = s[1] / 2.0; // it lies behind its front, whichever way that looks
             view(MANY[k].id() + "-6-turned", ox(k) + 5 * WIDE + (k % 3 == 1 ? half : k % 3 == 2 ? -half : 0) - back, back * .95 + 1, oz(k) - (k % 3 == 0 ? half : 0) - back - half, -42, 20, 5000, 0);
         }
-        int[] menu = { GrandKind.ASSEMBLY.ordinal(), GrandKind.GREENHOUSE.ordinal(), GrandKind.FUSION.ordinal(), GrandKind.LAPIDARY.ordinal() };
+        int[] menu = { GrandKind.ASSEMBLY.ordinal(), GrandKind.GREENHOUSE.ordinal(), GrandKind.FUSION.ordinal(), GrandKind.COMPONENT.ordinal() };
         for (int i = 0; i < menu.length; i++) view("menu-" + GrandKind.values()[menu[i]].id(), ox(menu[i] - MANY[0].ordinal()) + WIDE, 4, oz(menu[i] - MANY[0].ordinal()) - 6, 0, 10, 5000, 1 + i);
         view("menu-crop", (SoloKind.CROP_MANAGER.ordinal() - FEW[0].ordinal()) * 14 + 6, 3, -5, 0, 10, 5000, 5);
         for (int i = 0; i < SMALL_MENU.length; i++) {
@@ -75,7 +75,7 @@ public final class DevProgress {
         }
         int a = ask;
         if (a == done) return;
-        GrandKind[] menu = { GrandKind.ASSEMBLY, GrandKind.GREENHOUSE, GrandKind.FUSION, GrandKind.LAPIDARY };
+        GrandKind[] menu = { GrandKind.ASSEMBLY, GrandKind.GREENHOUSE, GrandKind.FUSION, GrandKind.COMPONENT };
         if (a >= 1 && a <= 4) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, ox(menu[a - 1].ordinal() - MANY[0].ordinal()) + WIDE, y0, oz(menu[a - 1].ordinal() - MANY[0].ordinal()));
         if (a >= 6 && a < 6 + SMALL_MENU.length) {
             int k = SMALL_MENU[a - 6].ordinal() - FEW[0].ordinal();

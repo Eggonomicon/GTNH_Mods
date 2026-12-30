@@ -11221,6 +11221,62 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "key": "machines.grand_runic_step_tower",
+      "name": "§b§lRunic Step Tower",
+      "desc": "§eWhy§r\nOne tower jumps up to eight voltage tiers at once, where a row of transformers takes one step each and room for every one.\n\n§eTry it§r\nUpgrade the Manual Transformer. Build a 3 by 3 base, two winding floors and a solid roof. Choose Direct up with an HV core. In slots 1 to 6 fit 16 Transformer-Winding Blocks, 2 Nickel-Zinc Ferrite Blocks, an LV Energy Hatch, an HV Dynamo Hatch, a Maintenance Hatch and 14 MV Machine Casings. Keep those parts in the tray.\n\n§eCheck the result§r\nFeed two 32 V amps through the rear service pair. Draw from above the middle row of the roof. Sixteen full LV packets make one 512 EU packet. A paid boost accepts up to eight LV amps. No extra EU appears.\n\n§eIf it stalls§r\nIf the tower stalls, check the two-tier gap and the receiver. For Direct down, fit an HV Energy Hatch and an LV Dynamo Hatch. One HV packet yields sixteen LV packets. Overclock only speeds accepted transfers.\n\n[note]Start at x1. Turquoise coil rings show paid work. Selecting a boost alone spends no charge.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_5",
+        "damage": 10
+      },
+      "x": 768,
+      "y": 1440,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_hv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_5",
+              "damage": 10
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_aether_oxide_cell",
+      "name": "§b§lAether Oxide Cell",
+      "desc": "§eWhy§r\nIt burns gas turbine fuel with oxygen at twice the pace of GregTech's cell, gives a tenth more EU for the same gas, and makes steam besides.\n\n§eTry it§r\nUpgrade the Solid-Oxide Fuel Cell Mk I. Build the 3 wide, 5 deep, 3 high shell. Fit an EV core, a Maintenance Hatch in slot 1 and one YSZ unit in each of slots 2 to 4. Leave slot 5 empty. Connect a 3 A EV load at the front before piping in fuel and gaseous oxygen separately.\n\n§eCheck the result§r\nPick a gas with a filled cell in the gas turbine list. Each ten-tick batch uses a fuel dose and 100 mB oxygen. After 250 warm-up batches the next produces 20,000 mB steam. Reserve a steam outlet. A paid boost raises EU output only. Rate the receiver for 12 A at x4.\n\n§eIf it stalls§r\nCheck that both gases are available and the exhaust is clear. Air and liquid oxygen fail. For Mk II fit IV, three GDC units and the Mk II controller in slot 5. Route superheated steam separately.\n\n[note]Start at x1. Violet halos above the cells show paid work. Selecting a boost alone spends no charge.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_5",
+        "damage": 11
+      },
+      "x": 816,
+      "y": 1440,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_5",
+              "damage": 11
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
     }
   ]
 }

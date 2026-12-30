@@ -153,7 +153,8 @@ public final class MachineShots {
         int l = s.min() + sections;
         for (int h = s.bottom(); h <= s.top(); h++) for (int d = 0; d < l; d++) for (int a = s.low(); a <= s.high(); a++) {
             int k = s.part(a, h, d, l);
-            if (k < 0 || s.part(a, h, d, s.min()) >= 0) continue;
+            if (k < 0 || s.part(a, h, d, s.min()) >= 0
+                && (kind != GrandKind.MANUAL || s.part(a, h, d, s.min()) == k)) continue;
             int[] o = Shape.offset(facing, a, h, d);
             w.setBlock(x + o[0], y + o[1], z + o[2], ModBlocks.grandPart, k, 3);
         }

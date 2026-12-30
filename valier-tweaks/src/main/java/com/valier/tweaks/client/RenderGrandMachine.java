@@ -33,6 +33,16 @@ public class RenderGrandMachine extends TileEntitySpecialRenderer implements ISi
             return;
         }
         ArtModel m = ArtModel.of(b.kind().id);
+        if (b.kind() == GrandKind.MANUAL) {
+            int last = b.length();
+            int paid = b.shownFire ? b.shownLevel & 7 : 0;
+            for (int dy = 0; dy <= last; dy++) {
+                ArtModel piece = dy == 0 ? m : ArtModel.of(dy == last ? "runic_step_cap" : "runic_step_winding");
+                if (piece != null) piece.live(b.getWorldObj(), b.xCoord, b.yCoord + dy, b.zCoord, x, y + dy, z, partial,
+                    ArtModel.facing(b.facing()), true, b.shownFire, paid, b.xCoord, b.yCoord, b.zCoord);
+            }
+            return;
+        }
         if (m != null) m.live(b.getWorldObj(), b.xCoord, b.yCoord, b.zCoord, x, y, z, partial, ArtModel.facing(b.facing()), true, b.shownFire, b.shownFire ? b.shownLevel & 7 : 0);
         GrandKind k = b.kind();
         int sections = k.shape.sections(b.length());

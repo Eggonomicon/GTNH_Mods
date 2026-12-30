@@ -19,7 +19,7 @@ public final class GrandShape extends Shape {
     private final int[][][] at;
     private final int width, depth, left;
 
-    private final boolean tower, basin;
+    private final boolean tower, basin, stepTower;
     private final boolean pile;
     private final boolean precision;
     private final boolean inverter;
@@ -55,6 +55,7 @@ public final class GrandShape extends Shape {
         engine = "cinderheart_engine".equals(id) || "wyrmheart_engine".equals(id) || "pitchfire_burner".equals(id);
         flue = "zephyr_sanctum".equals(id) ? 2 : "ember_cokery".equals(id) ? 1 : "firebrick_bloomery".equals(id) ? 3 : 0;
         tower = "prismatic_fractionator".equals(id);
+        stepTower = "runic_step_tower".equals(id);
         basin = "arcane_neutralization_basin".equals(id);
         String[] layers = layout.split("\\|");
         at = new int[layers.length][][];
@@ -82,6 +83,11 @@ public final class GrandShape extends Shape {
         int y = h - 1, x = a - left;
         int n = sections(length);
         if (x < 0 || x >= width || d < 0 || y < 0) return -2;
+        // Length is height minus one here. Slide the cap up, repeating only the middle.
+        if (stepTower) {
+            if (d >= depth || y > length || length < 3 || length > 9) return -2;
+            return at[y == 0 ? 0 : y == length ? 3 : 1][d][x];
+        }
         // The old box never moves. Only the added stock beyond the rear or crown is new.
         if (basin && d >= depth && d < depth + n) {
             if (y == 0) return CASING;
@@ -102,7 +108,7 @@ public final class GrandShape extends Shape {
 
     @Override
     public int max() {
-        return depth + (tower || basin ? 2 : 0);
+        return stepTower ? 9 : depth + (tower || basin ? 2 : 0);
     }
 
     @Override
@@ -122,7 +128,7 @@ public final class GrandShape extends Shape {
 
     @Override
     public int top() {
-        return at.length + (tower ? 2 : 0);
+        return stepTower ? 10 : at.length + (tower ? 2 : 0);
     }
 
     /** Length remains the old depth on old saves. On a tower it is the selector for extra vertical trays. */
@@ -136,13 +142,23 @@ public final class GrandShape extends Shape {
 
     @Override
     public int[] corners(int facing, int length) {
-        return super.corners(facing, tower ? depth : length);
+        return super.corners(facing, tower || stepTower ? depth : length);
     }
 
     // Validate the core once, then each extra independently. Ignore a partial outer section.
     @Override
     public int find(IBlockAccess w, int x, int y, int z, int facing) {
         if (!clearFlue(w, x, y, z, facing)) return 0;
+        if (stepTower) {
+            // Inspect the spindle position first. A casing there is the only possible cap.
+            for (int l = 3; l <= 9; l++) {
+                int[] o = offset(facing, 0, l + 1, 1);
+                if (fits(w, x + o[0], y + o[1], z + o[2], CASING))
+                    return missing(w, x, y, z, facing, l, null) == 0 ? l : 0;
+                if (!fits(w, x + o[0], y + o[1], z + o[2], SPINDLE)) return 0;
+            }
+            return 0;
+        }
         if (max() == min()) return super.find(w, x, y, z, facing);
         if (missing(w, x, y, z, facing, min(), null) != 0) return 0;
         for (int l = min() + 1; l <= max(); l++) {
@@ -190,14 +206,16 @@ public final class GrandShape extends Shape {
 
     @Override
     public boolean fits(IBlockAccess w, int x, int y, int z, int kind) {
-        if ((mantle || grout || alembic || digester || fishery || inverter || pile || precision || windmill || bloom || refinery || crucible || engine || tower || basin || flue != 0) && w instanceof net.minecraft.world.World && !((net.minecraft.world.World) w).blockExists(x, y, z)) return false;
+        if ((stepTower || mantle || grout || alembic || digester || fishery || inverter || pile || precision || windmill || bloom || refinery || crucible || engine || tower || basin || flue != 0) && w instanceof net.minecraft.world.World && !((net.minecraft.world.World) w).blockExists(x, y, z)) return false;
         Block b = w.getBlock(x, y, z);
-        return b == ModBlocks.grandPart ? (w.getBlockMetadata(x, y, z) & 7) == kind : port(kind) && b == ModBlocks.grandHatch;
+        return b == ModBlocks.grandPart ? (w.getBlockMetadata(x, y, z) & 7) == kind : port(kind) && b == ModBlocks.grandHatch
+            && (!stepTower || (w.getBlockMetadata(x,y,z) & 7) == BlockGrandPart.ENERGY);
     }
 
     @Override
     public boolean fits(ItemStack s, int kind) {
         if (s == null) return false;
-        return s.getItem() == Item.getItemFromBlock(ModBlocks.grandPart) ? s.getItemDamage() == kind : port(kind) && s.getItem() == Item.getItemFromBlock(ModBlocks.grandHatch);
+        return s.getItem() == Item.getItemFromBlock(ModBlocks.grandPart) ? s.getItemDamage() == kind : port(kind) && s.getItem() == Item.getItemFromBlock(ModBlocks.grandHatch)
+            && (!stepTower || s.getItemDamage() == BlockGrandPart.ENERGY);
     }
 }

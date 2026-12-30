@@ -55,6 +55,8 @@ final class GrandKilns {
         if ("alembic_court".equals(id)) return "BBBCBBB/B-----B/B-----B/B-----B/B-----B/B-----B/-HBBBH-|-------/-------/-------/-------/-------/-------/-------|-------/-------/-------/-------/-------/-------/-------|-------/-------/-------/-------/-------/-------/-------|-------/-------/-------/-------/-------/-------/-------|-------/-------/-------/-------/-------/-------/-------|-------/-------/-------/-------/-------/-------/-------";
         if ("grout_spire".equals(id)) return "BCB/BKB/BHH|FKF/.K./F.F|F.F/.K./F.F|F.F/.K./F.F|F.F/.K./F.F|.K./.K./.K.|.../.K./...";
         if ("mantle_well".equals(id)) return "BCB/BKB/BHH|FGF/.K./F.F|F.F/.K./F.F|F.F/.K./F.F|F.F/.K./F.F|.K./.K./.K.|.../.K./...";
+        if ("runic_step_tower".equals(id)) return "BCB/BBB/HBH|FGF/GKG/FGF|FGF/GKG/FGF|BBB/BBB/BBB";
+        if ("aether_oxide_cell".equals(id)) return "BCB/HBH/BBB/BBB/HBH|FBF/GKG/GKG/GKG/FBF|BBB/FBF/BKB/FBF/BBB";
         return GrandLayouts.of(id);
     }
 

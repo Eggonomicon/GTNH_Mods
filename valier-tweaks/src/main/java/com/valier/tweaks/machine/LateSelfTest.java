@@ -50,7 +50,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions }) {
+        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell }) {
             l.nanos = l.steps = 0;
             try {
                 q.go();
@@ -786,6 +786,138 @@ final class LateSelfTest {
     }
 
     // ---- 55 ---------------------------------------------------------------------------------------------------------------------
+
+    // ---- 65, 66 -----------------------------------------------------------------------------------------------------------------
+
+    private void time() {
+        t.world.getWorldInfo().incrementTotalWorldTime(t.world.getTotalWorldTime() + 1);
+        long from = System.nanoTime();
+        m.updateEntity();
+        nanos += System.nanoTime() - from;
+        steps++;
+    }
+
+    private void tower() {
+        TileGrandMachine g = stand(GrandKind.MANUAL);
+        int rings = g.length - 1, core = Math.max(3, rings + 1), low = core - rings;
+        ForgeDirection f = ForgeDirection.getOrientation(g.facing);
+        Sink out = new Sink();
+        int x = g.xCoord - f.offsetX, y = g.yCoord + g.length + 1, z = g.zCoord - f.offsetZ;
+        t.world.setBlock(x, y, z, Blocks.chest, 2, 2);
+        t.world.setTileEntity(x, y, z, out);
+        TileMachinePart rear = (TileMachinePart) t.world.getTileEntity(g.xCoord - 2 * f.offsetX - f.offsetZ, g.yCoord, g.zCoord - 2 * f.offsetZ + f.offsetX);
+        String s = "", rate = "";
+        fresh(core);
+        g.eu = 0;
+        g.slots[0] = new ItemStack(bartworks.common.loaders.ItemRegistry.BW_BLOCKS[2], 8 * rings, 1);
+        g.slots[1] = new ItemStack(bartworks.common.loaders.ItemRegistry.BW_BLOCKS[2], rings, 0);
+        g.slots[4] = gregtech.api.enums.ItemList.Hatch_Maintenance.get(1);
+        g.slots[5] = new ItemStack(GregTechAPI.sBlockCasings1, 14, 2);
+        double in = 0;
+        for (int mode = 0; mode < 2; mode++) {
+            int from = mode == 0 ? low : core, to = mode == 0 ? core : low;
+            g.mode = mode; // what it still holds goes along
+            g.slots[2] = gregtech.api.enums.ItemList.HATCHES_ENERGY[from].get(1);
+            g.slots[3] = gregtech.api.enums.ItemList.HATCHES_DYNAMO[to].get(1);
+            ManualWork.formed(g);
+            double plain = 0;
+            for (int level = 0; level < 4; level += 3) {
+                double had = out.got, start = in;
+                nanos = steps = 0;
+                out.amps = 1000;
+                out.volts = out.most = 0;
+                int n = (int) Math.min(20_000, Math.max(400, 8 * ItemVoltageCore.volts(core) / ItemVoltageCore.volts(low)));
+                for (int i = 0; i < n; i++) {
+                    g.overclock = level;
+                    g.charge = level > 0 ? 10_000 : 0;
+                    in += rear.injectEnergyUnits(f.getOpposite(), ItemVoltageCore.volts(from), 64) * ItemVoltageCore.volts(from);
+                    time();
+                    if (i == n / 2) {
+                        reload();
+                        ManualWork.formed(g);
+                    }
+                }
+                double each = (out.got - had) / n;
+                rate += String.format("%s x%d %.0f EU a tick, %.2f us; ", GrandWork.of(GrandKind.MANUAL).note(g), level + 1, each, nanos / 1000.0 / steps);
+                if (Math.abs(out.got + g.eu - in) > .5 || out.volts != ItemVoltageCore.volts(to) || each <= 0 || level > 0 && each < 3.5 * plain) s += "mode " + mode + " x" + (level + 1) + ": in " + in + ", out " + out.got + " at " + out.volts + " V, holds " + g.eu + ", status " + g.status + "; ";
+                plain = each;
+                out.amps = 0; // nobody takes any
+                for (int i = 0; i < 100; i++) {
+                    in += rear.injectEnergyUnits(f.getOpposite(), ItemVoltageCore.volts(from), 64) * ItemVoltageCore.volts(from);
+                    time();
+                }
+                double full = in;
+                for (int i = 0; i < 10; i++) in += rear.injectEnergyUnits(f.getOpposite(), ItemVoltageCore.volts(from), 64) * ItemVoltageCore.volts(from);
+                if (mode == 1 && full != in || g.eu > g.euCap()) s += "overfull " + g.eu + " of " + g.euCap() + "; ";
+            }
+        }
+        SelfTest.log("RIVAL Runic Step Tower, " + rings + " rings: " + rate);
+        check(s.isEmpty(), "Runic Step Tower: both ways through a reload, a blocked receiver and a change of direction, not one EU made or lost, four times the rate on magic (" + s + ")");
+    }
+
+    private void cell() {
+        TileGrandMachine g = stand(GrandKind.OXIDE);
+        Sink out = sink(g, 1000);
+        net.minecraftforge.fluids.Fluid air = gregtech.api.enums.Materials.Oxygen.getGas(1L).getFluid(), gas = null;
+        SoloWork w = GrandWork.of(GrandKind.OXIDE);
+        for (int id = 1; id < 6000 && gas == null; id++) {
+            net.minecraftforge.fluids.Fluid q = net.minecraftforge.fluids.FluidRegistry.getFluid(id);
+            if (q != null && q != air && w.takes(q)) gas = q;
+        }
+        String s = "";
+        for (int grade = 1; grade < 3; grade++) for (int level = 0; level < 4; level += 3) {
+            fresh(grade + 3);
+            g.eu = 0;
+            g.slots[0] = gregtech.api.enums.ItemList.Hatch_Maintenance.get(1);
+            for (int i = 1; i < 4; i++) g.slots[i] = new ItemStack(grade == 1 ? kekztech.common.Blocks.yszUnit : kekztech.common.Blocks.gdcUnit, 1);
+            g.slots[4] = grade == 1 ? null : kekztech.common.TileEntities.sofc2.getStackForm(1);
+            g.fluidIn[0] = new net.minecraftforge.fluids.FluidStack(gas, 4_000_000);
+            g.fluidIn[1] = new net.minecraftforge.fluids.FluidStack(air, 4_000_000);
+            g.changed = true;
+            out.amps = 1000;
+            int warm = (grade == 1 ? 250 : 50) * 10;
+            for (int i = 0; i < warm; i++) {
+                g.overclock = 0;
+                time();
+            }
+            double had = out.got, burnt = g.fluidIn[0].amount, breath = g.fluidIn[1].amount, kept = g.eu, steam = 0;
+            nanos = steps = 0;
+            out.most = out.volts = 0;
+            for (int i = 0; i < 1000; i++) {
+                g.overclock = level;
+                g.charge = level > 0 ? 10_000 : 0;
+                time();
+                for (int k = 0; k < g.fluidOut.length; k++) if (g.fluidOut[k] != null) {
+                    steam += g.fluidOut[k].amount;
+                    g.fluidOut[k] = null;
+                    g.changed = true;
+                }
+                if (i == 504) reload();
+            }
+            double each = (out.got - had) / (level + 1.0) / 100, want = grade == 1 ? 40_960 : 491_520;
+            burnt = (burnt - g.fluidIn[0].amount) / 100;
+            breath = (breath - g.fluidIn[1].amount) / 100;
+            SelfTest.log(String.format("RIVAL Aether Oxide Cell %d x%d: %.0f EU a tick (GregTech's %.0f), %.0f EU of its own from %.1f mB of %s and %.0f of oxygen (GregTech's %.0f), %.0f mB of steam, at most %d A, %.2f us a tick", grade, level + 1, each * (level + 1) / 10, want / 20, each, burnt, gas.getName(), breath, want, steam / 100, out.most, nanos / 1000.0 / steps));
+            if (Math.abs(each - want * 1.1) > want * .02 || Math.abs(steam / 100 - (grade == 1 ? 20_000 : 96_000)) > 1000 || breath != (grade == 1 ? 100 : 2000) || out.volts != g.volts()) s += grade + " x" + (level + 1) + ": " + each + " EU, " + steam / 100 + " steam, " + breath + " oxygen, status " + g.status + "; ";
+            out.amps = 0; // nobody takes any
+            for (int i = 0; i < 200; i++) time();
+            int rest = g.fluidIn[0].amount;
+            for (int i = 0; i < 400; i++) time();
+            if (g.fluidIn[0].amount != rest || g.eu > g.euCap()) s += "burns for nobody; ";
+            out.amps = 1000; // the steam has nowhere to go
+            for (int k = 0; k < g.fluidOut.length; k++) g.fluidOut[k] = new net.minecraftforge.fluids.FluidStack(net.minecraftforge.fluids.FluidRegistry.LAVA, g.fluidCap());
+            g.changed = true;
+            for (int i = 0; i < 100; i++) time();
+            rest = g.fluidIn[0].amount;
+            for (int i = 0; i < 400; i++) time();
+            if (g.fluidIn[0].amount != rest) s += "burns without room for its steam; ";
+            java.util.Arrays.fill(g.fluidOut, null);
+            g.changed = true;
+            for (int i = 0; i < 40; i++) time();
+            if (g.fluidIn[0].amount == rest) s += "doesn't go on when there is room, status " + g.status + "; ";
+        }
+        check(s.isEmpty(), "Aether Oxide Cell: both grades give a tenth more EU for the same gas at twice the pace, four times as much on magic for no more gas, through a reload, a blocked load and full steam tanks (" + s + ")");
+    }
 
     private void mantle() {
         stand(GrandKind.THERMAL_WELL);

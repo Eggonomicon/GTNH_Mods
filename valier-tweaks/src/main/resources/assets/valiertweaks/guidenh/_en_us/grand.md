@@ -10,6 +10,8 @@ navigation:
 
 For the fuel-fired pair see [Fire and first steel](kilns.md). The electric machines below run on EU, on magic, or on both. Their shells use the same five blocks. The Basin and Fractionator also accept two optional sections each.
 
+- **[Runic Step Tower](runic_step_tower.md)** matches a voltage gap to winding floors.
+- **[Aether Oxide Cell](aether_oxide_cell.md)** runs on oxygen and fuel gas.
 - **[High heat machines](high_heat.md)** need an MV, HV or EV core before work can start.
 - **[Tempest and Starfire](power.md)** need a turbine rotor and at least an HV core. EU leaves the controller front.
 - **[Oil and wood gas](oil.md)** uses the pyrolyser and cracker. Rainspire returns distilled water.

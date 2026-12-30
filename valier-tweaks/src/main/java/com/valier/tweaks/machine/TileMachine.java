@@ -396,6 +396,8 @@ public abstract class TileMachine extends TileMachineIO {
     /** What touches it: {tile, its side towards us, steam may go there}. */
     private void scan() {
         around.clear();
+        if (this instanceof TileGrandMachine && ((TileGrandMachine) this).kind() == GrandKind.MANUAL
+            && (((TileGrandMachine) this).eu <= 0 || overclock == 0 || charge >= chargeCap() || !allowed())) return;
         int l = length;
         Shape shape = shape();
         for (int h = shape.bottom(); h <= shape.top(); h++) for (int d = 0; d < l; d++) for (int a = shape.low(); a <= shape.high(); a++) {

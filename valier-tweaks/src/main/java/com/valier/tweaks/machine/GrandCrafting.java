@@ -135,6 +135,10 @@ final class GrandCrafting {
                 return new Object[] { 3, ItemList.Machine_Multi_Cleanroom, ItemList.Electric_Motor_HV };
             case ORE_RIG:
                 return new Object[] { 3, ItemList.Component_Grinder_Diamond, ItemList.Electric_Motor_HV };
+            case MANUAL:
+                return new Object[] { 3, ManualWork.donor(), ItemList.Emitter_HV };
+            case OXIDE:
+                return new Object[] { 4, OxideWork.donor(), ItemList.Electric_Pump_EV };
             case THERMAL_WELL:
                 return new Object[] { 5, ThermalWellWork.donor(), ItemList.Electric_Pump_IV };
             case FLUID_RIG:
@@ -380,6 +384,22 @@ final class GrandCrafting {
                     continue;
                 }
                 if (!ThermalWellWork.available()) continue;
+            }
+            if (k==GrandKind.MANUAL) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!ManualWork.available()) continue;
+            }
+            if (k==GrandKind.OXIDE) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!OxideWork.available()) continue;
             }
             Object[] o = of(k);
             int t = (Integer) o[0];

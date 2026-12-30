@@ -72,6 +72,8 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     boolean pulls() {
+        if (kind() == GrandKind.MANUAL) return false;
+        if (kind() == GrandKind.OXIDE) return false;
         return kind() == GrandKind.GREENHOUSE && mode == MixedGarden.MODE ? false : super.pulls();
     }
 
@@ -84,6 +86,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     int pour(net.minecraftforge.fluids.FluidStack f, boolean real) {
+        if (kind() == GrandKind.OXIDE && f != null && f.tag != null) return 0;
         if (kind() == GrandKind.GREENHOUSE && mode == MixedGarden.MODE && !GardenWork.ordinaryWater(f)) return 0;
         return super.pour(f, real);
     }
@@ -117,6 +120,9 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     boolean valid(int slot, net.minecraft.item.ItemStack s) {
+        if (kind() == GrandKind.MANUAL && slot >= 0 && slot < IN)
+            return MachineProfile.gregTech() && MachineProfile.canRun(this)
+                && ManualWork.slot(this, slot, s) && passes(s);
         if (slot >= ComponentSlots.FIRST)
             return kind() == GrandKind.COMPONENT && ComponentSlots.extra(slot) && slot < slots.length
                 && MachineProfile.gregTech() && s != null && s.getItem() != null && s.stackSize > 0
@@ -125,6 +131,8 @@ public class TileGrandMachine extends TileSoloMachine {
         if (slot >= 5 && slot < IN && kind().focus58(mode))
             return MachineProfile.gregTech() && s != null && MachineProfile.canRun(this) && passes(s)
                 && FocusWork.slot(kind(), mode, slot, s);
+        if (slot >= 0 && slot < IN && kind() == GrandKind.OXIDE)
+            return MachineProfile.gregTech() && MachineProfile.canRun(this) && s != null && passes(s) && OxideWork.slot(slot, s);
         if (slot >= 0 && slot < IN && PowerRules.engine(kind())) return EngineWork.slot(kind(), slot, s);
         if (kind() == GrandKind.ASSEMBLY && slot >= 0 && slot < IN + OUT)
             return s != null && MachineProfile.canRun(this) && passes(s) && AssemblyWork.slot(this, slot, s);
@@ -178,6 +186,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     /** What it does at once without a second setting's parts. */
     int lanes() {
+        if (kind()==GrandKind.OXIDE) return 1;
         if (kind()==GrandKind.THERMAL_WELL) return 1;
         if (kind()==GrandKind.BACKFILL) return 1;
         if (kind()==GrandKind.CHEMICAL) return MachineProfile.gregTech() ? ChemicalWork.parallel(this) : 1;
@@ -210,11 +219,13 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     public long injectEnergyUnits(net.minecraftforge.common.util.ForgeDirection side, long volts, long amps) {
+        if (kind() == GrandKind.MANUAL) return 0; // only the service pair can inject
         return kind()==GrandKind.PILE || kind()==GrandKind.WINDMILL || kind().kiln() || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN ? 0 : super.injectEnergyUnits(side, volts, amps);
     }
 
     @Override
     public boolean inputEnergyFrom(net.minecraftforge.common.util.ForgeDirection side) {
+        if (kind() == GrandKind.MANUAL) return false;
         return kind()!=GrandKind.PILE && kind()!=GrandKind.WINDMILL && !kind().kiln() && kind() != GrandKind.THERMAL_BOILER && kind() != GrandKind.BIO_CHAMBER && kind() != GrandKind.COOLING && kind() != GrandKind.EXTREME && kind() != GrandKind.RAIN && super.inputEnergyFrom(side);
     }
 
@@ -230,11 +241,13 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     int amps() {
+        if (kind() == GrandKind.MANUAL) return 2;
         return AMPS * (1 + energyHatches);
     }
 
     @Override
     double euCap() {
+        if (kind() == GrandKind.MANUAL) return MachineProfile.gregTech() ? ManualWork.capacity(this) : 0;
         if (PowerRules.engine(kind())) return volts() * 130.0; // two ticks at x4
         if (PowerRules.source(kind())) return volts() * 256.0;
         if (kind()==GrandKind.PILE || kind()==GrandKind.WINDMILL || kind().kiln() || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN) return 0;
@@ -260,6 +273,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     void formed() {
+        if (kind() == GrandKind.MANUAL && MachineProfile.gregTech()) ManualWork.formed(this);
         energyHatches = 0;
         alarms.clear();
         alarm = false;
@@ -337,6 +351,30 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     void work() {
         if (posed()) return;
+        if (kind() == GrandKind.MANUAL) {
+            SoloWork coil = MachineProfile.gregTech() ? SoloWork.of(kind()) : null;
+            if (coil == null || job != null || redstone < 0 || redstone > 2 || !allowed()) {
+                status = STOPPED;
+                used = level = 0;
+                onMagic = false;
+                if (ledger != null) ledger.sent = 0;
+            } else coil.tick(this);
+            if ((clock & 3) == 0 && lastCoilDisplay != (status == RUNNING ? 1 + level : 0)) {
+                lastCoilDisplay = status == RUNNING ? 1 + level : 0;
+                sync();
+            }
+            updateAlarm();
+            return;
+        }
+        if (kind() == GrandKind.OXIDE && (job != null || !MachineProfile.gregTech() || GrandWork.of(kind()) == null)) {
+            status = STOPPED;
+            level = 0;
+            used = 0;
+            onMagic = false;
+            if (ledger != null) ledger.sent = 0;
+            updateAlarm();
+            return;
+        }
         if (job != null && job.extra != null && job.extra.hasKey("Focus58")
             && (!MachineProfile.gregTech() || !FocusWork.ready(this))) {
             status = why == 0 ? STOPPED : why;
@@ -476,6 +514,8 @@ public class TileGrandMachine extends TileSoloMachine {
         updateAlarm();
     }
 
+    private transient int lastCoilDisplay;
+
     private void updateAlarm() {
         if (alarms.isEmpty() || clock % 10 != 0 || stuck() == alarm) return;
         alarm = !alarm;
@@ -495,7 +535,7 @@ public class TileGrandMachine extends TileSoloMachine {
     void show(NBTTagCompound t) {
         super.show(t);
         if (status != RUNNING) t.setByte("O", (byte) 0);
-        else if (kind().focus58(mode)) t.setByte("O", PowerRules.shown(true, level));
+        else if (kind() == GrandKind.MANUAL || kind().focus58(mode)) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.CONDENSER && level > 0) t.setByte("O", (byte) (level | 8));
     }
 
@@ -544,5 +584,9 @@ public class TileGrandMachine extends TileSoloMachine {
             checkIn = 1;
         }
         own = t.getCompoundTag("Own");
+        if (own.hasKey("StepRoute65")) {
+            live = null;
+            checkIn = 1;
+        }
     }
 }

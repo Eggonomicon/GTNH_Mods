@@ -60,6 +60,7 @@ public final class PowerRules {
     }
 
     public static boolean source(MachineKind k) {
+        if (k == GrandKind.OXIDE) return true;
         if (vesper(k) != 0) return true;
         if (storm(k)) return true;
         return k == GrandKind.LARGE_REACTOR || engine(k) || rotating(k) || fuelled(k) || isotope(k) || k == SoloKind.SOLAR_PANEL || k == SoloKind.STEAM_TURBINE || k == SoloKind.COMBUSTION || k == SoloKind.GAS_TURBINE

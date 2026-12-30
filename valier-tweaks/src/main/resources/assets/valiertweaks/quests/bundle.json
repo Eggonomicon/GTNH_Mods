@@ -2169,6 +2169,22 @@
       "sizeY:3": 24,
       "x:3": 936,
       "y:3": 616
+     },
+     "229:10": {
+      "questIDHigh:4": 791304605102855210,
+      "questIDLow:4": -7485563247606714598,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 768,
+      "y:3": 1440
+     },
+     "230:10": {
+      "questIDHigh:4": -712847846388379252,
+      "questIDLow:4": -7418943172238709650,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 816,
+      "y:3": 1440
      }
     }
    }
@@ -31779,7 +31795,179 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": -6620809385830362782,
+     "questIDLow:4": -6041867688182322278
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nOne tower jumps up to eight voltage tiers at once, where a row of transformers takes one step each and room for every one.\n\n§eTry it§r\nUpgrade the Manual Transformer. Build a 3 by 3 base, two winding floors and a solid roof. Choose Direct up with an HV core. In slots 1 to 6 fit 16 Transformer-Winding Blocks, 2 Nickel-Zinc Ferrite Blocks, an LV Energy Hatch, an HV Dynamo Hatch, a Maintenance Hatch and 14 MV Machine Casings. Keep those parts in the tray.\n\n§eCheck the result§r\nFeed two 32 V amps through the rear service pair. Draw from above the middle row of the roof. Sixteen full LV packets make one 512 EU packet. A paid boost accepts up to eight LV amps. No extra EU appears.\n\n§eIf it stalls§r\nIf the tower stalls, check the two-tier gap and the receiver. For Direct down, fit an HV Energy Hatch and an LV Dynamo Hatch. One HV packet yields sixteen LV packets. Overclock only speeds accepted transfers.\n\n[note]Start at x1. Turquoise coil rings show paid work. Selecting a boost alone spends no charge.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 10,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_5"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lRunic Step Tower",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 791304605102855210,
+   "questIDLow:4": -7485563247606714598,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 10,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_5"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 6206588324264632302,
+     "questIDLow:4": -7235763486233491840
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nIt burns gas turbine fuel with oxygen at twice the pace of GregTech's cell, gives a tenth more EU for the same gas, and makes steam besides.\n\n§eTry it§r\nUpgrade the Solid-Oxide Fuel Cell Mk I. Build the 3 wide, 5 deep, 3 high shell. Fit an EV core, a Maintenance Hatch in slot 1 and one YSZ unit in each of slots 2 to 4. Leave slot 5 empty. Connect a 3 A EV load at the front before piping in fuel and gaseous oxygen separately.\n\n§eCheck the result§r\nPick a gas with a filled cell in the gas turbine list. Each ten-tick batch uses a fuel dose and 100 mB oxygen. After 250 warm-up batches the next produces 20,000 mB steam. Reserve a steam outlet. A paid boost raises EU output only. Rate the receiver for 12 A at x4.\n\n§eIf it stalls§r\nCheck that both gases are available and the exhaust is clear. Air and liquid oxygen fail. For Mk II fit IV, three GDC units and the Mk II controller in slot 5. Route superheated steam separately.\n\n[note]Start at x1. Violet halos above the cells show paid work. Selecting a boost alone spends no charge.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 11,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_5"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lAether Oxide Cell",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -712847846388379252,
+   "questIDLow:4": -7418943172238709650,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 11,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_5"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
   }
  ],
- "version": "48e614dc6f374da0"
+ "version": "f74b7d249ea0a7f7"
 }

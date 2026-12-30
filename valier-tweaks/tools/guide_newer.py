@@ -222,7 +222,14 @@ for i, l in re.findall(r'"([a-z_]+)"\.equals\(id\)\) return\s+"([^"]+)"', open(o
     lay[i] = [r.split('/') for r in l.split('|')]
 LESSON = {l: re.search(r'title: "([^"]+)"', open(os.path.join(g.OUT, l + '.md'), encoding='utf-8').read()).group(1) for l in {p[0] for p in PAGES.values()}}
 late = [i for i, _ in kinds][[i for i, _ in kinds].index('tempest_steam_turbine'):]
-assert late == list(PAGES), 'PAGES and GrandKind differ'
+# These dedicated pages teach nonstandard energy and service ports.
+CURATED = ['runic_step_tower', 'aether_oxide_cell']
+assert late == list(PAGES) + CURATED, 'PAGES and GrandKind differ'
+for i in CURATED:
+    path = os.path.join(g.OUT, i + '.md')
+    with open(path, encoding='utf-8') as page_file:
+        text = page_file.read()
+    assert '  - ' + gid([x for x, _ in kinds].index(i)) + '\n' in text, path
 for n, (i, k) in enumerate(kinds):
     if i in PAGES:
         page(n, i, lay[i], k)
