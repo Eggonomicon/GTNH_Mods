@@ -30,6 +30,8 @@ public class TileGrandMachine extends TileSoloMachine {
 
     private GrandKind kind;
     private int energyHatches;
+    /** The kelvin its coils have over the recipe being started, as in GregTech's blast furnaces: 5% less EU for each 900 K, a perfect overclock for each 1,800 K. */
+    int spare;
     /** Its maintenance hatches; whether they give their signal. */
     private final List<int[]> alarms = new ArrayList<>(2);
     private boolean alarm;
@@ -73,7 +75,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     void plan(Job j, int eut, int amps, int duration) {
-        if (kind().kiln()) GrandKilns.plan(j, duration);
+        if (kind().kiln()) GrandKilns.plan(j, duration * time());
         else super.plan(j, eut, amps, duration);
     }
 
@@ -99,7 +101,12 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     double power() {
-        return kind().power;
+        return kind().power * Math.pow(.95, spare / 900);
+    }
+
+    @Override
+    int perfect() {
+        return spare / 1800;
     }
 
     @Override

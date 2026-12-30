@@ -13,10 +13,10 @@ final class GrandKilns {
         return GrandLayouts.of(id);
     }
 
-    static void plan(TileRecipeMachine.Job job, int duration) {
+    static void plan(TileRecipeMachine.Job job, double duration) {
         job.eut = 0;
         job.power = 0;
-        job.total = Math.max(1, duration * .9);
+        job.total = Math.max(1, duration);
     }
 
     static int boost(int requested, double available, double cost) {

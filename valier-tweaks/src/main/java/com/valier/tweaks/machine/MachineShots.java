@@ -190,7 +190,7 @@ public final class MachineShots {
         j.fluid = new net.minecraftforge.fluids.FluidStack[0];
         j.fluidChance = new int[0];
         j.eut = 16;
-        j.power = 16 * .8 * b.parallel();
+        j.power = b instanceof TileGrandMachine && ((TileGrandMachine) b).kind().power == 0 ? 0 : 16 * .8 * b.parallel();
         j.parallel = b.parallel();
         j.total = 256;
         j.done = 160;

@@ -100,11 +100,19 @@ final class GrandThermal extends SoloWork {
         int retortHeat = kind == GrandKind.RETORT ? heat(m.slots[slot]) : 0;
         m.why = gate(m, slot, floor, r.mEUt, kelvin);
         if (m.why != 0) return null;
-        TileRecipeMachine.Job job = SteamRecipes.run(m, r, map.getAmperage(), items, fluids);
+        TileGrandMachine g = (TileGrandMachine) m;
+        if (kind == GrandKind.INFERNAL) g.spare = Math.max(0, ThermalLimit.capacity(heat(m.slots[slot]), m.tier()) - kelvin);
+        TileRecipeMachine.Job job;
+        try {
+            job = SteamRecipes.run(m, r, map.getAmperage(), items, fluids);
+        } finally {
+            g.spare = 0;
+        }
         if (job != null) {
             job.extra = new NBTTagCompound();
             job.extra.setInteger("Kelvin", kelvin);
             job.extra.setInteger("PlanTier", m.tier());
+            if (kind == GrandKind.INFERNAL) job.extra.setInteger("BankHeat", heat(m.slots[slot])); // what its saving was planned with
             if (retortHeat > 0) {
                 // Apply the industrial retort's coil discount once. Replacing the bank must not buy it twice.
                 int grade = Math.min(14, Math.max(1, (retortHeat - 901) / 900));
@@ -123,7 +131,7 @@ final class GrandThermal extends SoloWork {
         int slot = worker.bank(m);
         int limit = worker.gate(m, slot, tag.getInteger("PlanTier"), m.job.eut, tag.getInteger("Kelvin"));
         if (limit != 0) return limit;
-        if (worker.kind == GrandKind.RETORT && heat(m.slots[slot]) < tag.getInteger("RetortHeat")) return TileSoloMachine.COLD;
+        if (slot >= 0 && heat(m.slots[slot]) < Math.max(tag.getInteger("RetortHeat"), tag.getInteger("BankHeat"))) return TileSoloMachine.COLD;
         return 0;
     }
 }

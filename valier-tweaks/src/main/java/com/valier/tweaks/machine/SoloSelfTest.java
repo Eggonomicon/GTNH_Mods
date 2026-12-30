@@ -403,6 +403,7 @@ public class SoloSelfTest {
         for (int i = 0; i < n; i++) {
             load(b, r, 1);
             for (int s = 0; s < r.mInputs.length; s++) if (b.slots[s] != null && r.mInputs[s].stackSize > 0) b.slots[s].stackSize = 64;
+            for (int f = 0; f < r.mFluidInputs.length; f++) b.fluidIn[f].amount = b.fluidCap();
             for (int s = TileSoloMachine.IN; s < TileSoloMachine.IN + TileSoloMachine.OUT; s++) b.slots[s] = null;
             b.eu = powered ? b.euCap() : 0;
             if (magic) b.charge = 15_000;
@@ -691,6 +692,22 @@ public class SoloSelfTest {
         for (GTRecipe r : some(RecipeMaps.compressorRecipes, 100_000)) if (press == null && r.mInputs.length == 1 && r.mEUt <= 30 && r.mDuration >= 200) press = r;
         compare(SoloKind.MACERATOR, ItemList.Machine_LV_Macerator, grind);
         compare(SoloKind.COMPRESSOR, ItemList.Machine_LV_Compressor, press);
+        beside(SoloKind.SIFTER, RecipeMaps.sifterRecipes);
+        beside(SoloKind.ORE_WASHER, RecipeMaps.oreWasherRecipes);
+    }
+
+    /** Beside an LV machine of GregTech's by its recipe: one at a time, in its time, at its EU. */
+    void beside(SoloKind k, RecipeMap<?> map) {
+        GTRecipe r = null;
+        for (GTRecipe q : some(map, 100_000)) if (r == null && q.mInputs.length > 0 && q.mInputs[0] != null && q.mInputs[0].stackSize <= 2 && q.mEUt <= 30 && q.mDuration >= 200) r = q;
+        if (r == null) {
+            check(false, "an LV recipe for " + k.does + " to compare with");
+            return;
+        }
+        double gt = 6000.0 / r.mDuration, each = (double) r.mEUt * r.mDuration;
+        double[] ours = measure(machine(k, bx + 10, bz + 10), r, 6000, false, true);
+        check(ours[0] > gt * 2 && ours[1] < each * .9, String.format("beside GregTech's LV %s: %.0f recipes against %.0f in 5 minutes (%.1fx), %.0f EU each against %.0f", k.does, ours[0], gt, ours[0] / gt, ours[1], each));
+        clear();
     }
 
     void compare(SoloKind k, ItemList theirs, GTRecipe r) {

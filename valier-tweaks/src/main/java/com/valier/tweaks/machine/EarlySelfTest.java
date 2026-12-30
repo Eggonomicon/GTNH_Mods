@@ -171,7 +171,7 @@ final class EarlySelfTest {
         TileSoloMachine b = at(SoloKind.SIPHON, 1);
         // a restart in the middle
         put(1, Blocks.water, 0);
-        SoloSelfTest.run(b, 20);
+        SoloSelfTest.run(b, 10);
         NBTTagCompound t = new NBTTagCompound();
         b.writeToNBT(t);
         boolean working = b.job != null;
@@ -183,7 +183,7 @@ final class EarlySelfTest {
         SoloSelfTest.fresh(b);
         b.slots[0] = pipes(5);
         put(5, Blocks.water, 0);
-        SoloSelfTest.run(b, 20);
+        SoloSelfTest.run(b, 10);
         working = b.job != null;
         b.slots[0] = null;
         SoloSelfTest.run(b, 200);
@@ -192,9 +192,9 @@ final class EarlySelfTest {
         SoloSelfTest.fresh(b);
         put(5, Blocks.air, 0);
         put(1, Blocks.water, 0);
-        SoloSelfTest.run(b, 20);
+        SoloSelfTest.run(b, 10);
         put(1, Blocks.lava, 0);
-        SoloSelfTest.run(b, 50);
+        SoloSelfTest.run(b, 12);
         long first = b.finished;
         boolean none = b.fluidOut[0] == null;
         SoloSelfTest.run(b, 100);
@@ -233,7 +233,7 @@ final class EarlySelfTest {
             put(2, Blocks.stone, 0);
             put(1, block, block instanceof net.minecraftforge.fluids.BlockFluidFinite ? 7 : 0);
             if (!is(1, block)) continue;
-            FluidStack in = ((IFluidBlock) block).drain(w, x, y - 1, z, false);
+            FluidStack in = SourceSiphon.peek(w, x, y - 1, z);
             boolean can = ((IFluidBlock) block).canDrain(w, x, y - 1, z) && in != null && in.amount > 0 && in.amount <= 1000 && w.getTileEntity(x, y - 1, z) == null;
             b.changed = true;
             for (int i = 0; i < 90 && b.finished == 0; i++) SoloSelfTest.run(b, 1);
@@ -241,9 +241,12 @@ final class EarlySelfTest {
             boolean ok = can ? b.finished == 1 && b.fluidOut[0] != null && b.fluidOut[0].isFluidEqual(in) && b.fluidOut[0].amount == in.amount && !is(1, block) : b.finished == 0 && b.fluidOut[0] == null;
             if (ok) right++;
             else s += f.getName() + " (" + block.getClass()
-                .getSimpleName() + ", " + (in == null ? 0 : in.amount) + ": " + b.finished + "); ";
+                .getSimpleName() + ", " + (in == null ? 0 : in.amount) + ": " + b.finished + ", there " + is(1, block) + ", status " + b.status + ", job " + (b.job != null) + ", may "
+                + w.canMineBlock(net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(w), x, y - 1, z) + com.valier.tweaks.LootSpawners.mayChange(net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(w), w, x, y - 1, z)
+                + ", held " + (b.fluidOut[0] == null ? "none" : b.fluidOut[0].amount + " " + b.fluidOut[0].getFluid()
+                    .getName()) + "); ";
         }
-        check(n > 20 && right == n, "Siphon: " + right + " of the pack's " + n + " fluids with a block of their own are drawn whole, or left alone where the block says so (" + (s.length() > 500 ? s.substring(0, 500) : s) + ")");
+        check(n > 20 && right == n, "Siphon: " + right + " of the pack's " + n + " fluids with a block of their own are drawn whole, or left alone where the block says so (" + (s.length() > 1500 ? s.substring(0, 1500) : s) + ")");
     }
 
     // ---- the Rock Breaker ---------------------------------------------------------------------------------------------------

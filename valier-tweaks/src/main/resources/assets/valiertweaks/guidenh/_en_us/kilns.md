@@ -30,6 +30,6 @@ Supply iron and a carbon source from the same bricked blast furnace recipe. Keep
 
 ## Running either kiln
 
-A tap can be replaced with a hatch. Neither kiln draws EU. Both run two recipes together if supplied, plus one more per [Voltage Core](voltage_cores.md) tier above LV. Each timed batch takes 90% of the usual time, with a minimum of one tick.
+A tap can be replaced with a hatch. Neither kiln draws EU. Both run four recipes together at LV, and two more for each [Voltage Core](voltage_cores.md) tier above it. Each batch takes half the usual time. One kiln at LV does the work of eight ordinary ovens on the same fuel for each recipe.
 
 Optional [magical fuel](magic.md) drives speed alone. At LV, 2x costs 2 charge per working tick, 3x costs 4 and 4x costs 8. Multiply those costs by the tier number. When charge runs short the kiln returns to base speed. Its boost setting stays selected for the next refill. Magic never replaces a recipe ingredient.

@@ -64,7 +64,7 @@ public class ItemBlockGrand extends ItemBlock {
         if (k.shape.max() > k.shape.min()) tip.add(g + (k == GrandKind.BASIN ? "Rear banks" : "Crown trays")
             + " (0-2): each adds 25% of base capacity. Hold 1-3 projectors.");
         if (k.kiln()) {
-            tip.add(g + "No EU. Two batches at base, one more per core tier.");
+            tip.add(g + "No EU. " + 2 * k.each + " batches at once at LV, " + k.each + " more each tier.");
             tip.add(l + "Magic boosts speed to x2, x3 or x4. Keep the centre clear.");
             return;
         }

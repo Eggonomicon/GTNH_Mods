@@ -55,9 +55,15 @@ final class SourceSiphon extends SoloWork {
         return -1;
     }
 
-    private static FluidStack peek(WorldServer w, int x, int y, int z) {
+    static FluidStack peek(WorldServer w, int x, int y, int z) {
         Block b = w.getBlock(x, y, z);
-        if (b instanceof IFluidBlock) return ((IFluidBlock) b).drain(w, x, y, z, false);
+        if (b instanceof IFluidBlock) {
+            int meta = w.getBlockMetadata(x, y, z);
+            FluidStack f = ((IFluidBlock) b).drain(w, x, y, z, false);
+            // some mods' blocks (flux goo, honey, Railcraft's steam) are gone after a mere look: put it back
+            if (w.getBlock(x, y, z) != b || w.getBlockMetadata(x, y, z) != meta) w.setBlock(x, y, z, b, meta, 2);
+            return f;
+        }
         if (w.getBlockMetadata(x, y, z) != 0) return null;
         if (b == Blocks.lava || b == Blocks.flowing_lava) return new FluidStack(FluidRegistry.LAVA, 1000);
         if (b == Blocks.water || b == Blocks.flowing_water) return new FluidStack(FluidRegistry.WATER, 1000);
@@ -83,7 +89,7 @@ final class SourceSiphon extends SoloWork {
             return null;
         }
         if (!permitted(w, x, y, z)) return null;
-        TileRecipeMachine.Job j = job(m, Collections.<ItemStack>emptyList(), 1, 30, 80);
+        TileRecipeMachine.Job j = job(m, Collections.<ItemStack>emptyList(), 1, 30, 25);
         j.extra = new NBTTagCompound();
         j.extra.setInteger("IntakeY", y);
         j.fluid = new FluidStack[] { f.copy() };
@@ -106,8 +112,10 @@ final class SourceSiphon extends SoloWork {
             || m.add(m.fluidOut, f, f.amount, false) != f.amount) return;
         Block b = w.getBlock(x, y, z);
         if (b instanceof IFluidBlock) {
-            f = ((IFluidBlock) b).drain(w, x, y, z, true);
-            if (f == null || f.amount <= 0) return;
+            // Forge's finite blocks clear themselves first and then report 0 mB: what counts is that the block is gone
+            int meta = w.getBlockMetadata(x, y, z);
+            ((IFluidBlock) b).drain(w, x, y, z, true);
+            if (w.getBlock(x, y, z) == b && w.getBlockMetadata(x, y, z) == meta) return;
         } else if (!w.setBlockToAir(x, y, z)) return;
         j.fluid = new FluidStack[] { f.copy() };
         m.finished++;

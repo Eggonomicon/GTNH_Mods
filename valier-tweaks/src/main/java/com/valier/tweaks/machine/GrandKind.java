@@ -32,11 +32,11 @@ public enum GrandKind implements MachineKind {
     DATA_BANK("crystal_data_bank", "Crystal Data Bank", 0xB060FF, 0, false, 0, 1, 1, "Store", "Forget"),
     PURIFIER("magical_purification_array", "Magical Purification Array", 0x60C0FF, 0, true, 0, .5, .8, "Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6", "Grade 7", "Grade 8"),
     BEAM("celestial_beam_line", "Celestial Beam Line", 0xE0A0FF, 2, false, 4, .5, .8),
-    COKERY("ember_cokery", "Ember Cokery", 0xF79840, 1, true, 1, .9, 0),
-    BLOOM("firebrick_bloomery", "Firebrick Bloomery", 0xFF5B3D, 2, false, 1, .9, 0),
-    INFERNAL("infernal_furnace", "Infernal Furnace", 0xFF8951, 0, true, 1, .9, .95),
-    RETORT("arcane_coke_retort", "Arcane Coke Retort", 0xE39A49, 0, true, 4, .9, .95),
-    ALLOY_CRUCIBLE("crucible_of_alloys", "Crucible of Alloys", 0xA683FF, 0, true, 1, .9, .95);
+    COKERY("ember_cokery", "Ember Cokery", 0xF79840, 1, true, 2, .5, 0),
+    BLOOM("firebrick_bloomery", "Firebrick Bloomery", 0xFF5B3D, 2, false, 2, .5, 0),
+    INFERNAL("infernal_furnace", "Infernal Furnace", 0xFF8951, 0, true, 4, .4, .8),
+    RETORT("arcane_coke_retort", "Arcane Coke Retort", 0xE39A49, 0, true, 16, .4, .75),
+    ALLOY_CRUCIBLE("crucible_of_alloys", "Crucible of Alloys", 0xA683FF, 0, true, 4, .4, .8);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;

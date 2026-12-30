@@ -261,7 +261,7 @@ public class GrandSelfTest {
         for (GrandKind k : new GrandKind[] { GrandKind.COKERY, GrandKind.BLOOM }) {
             TileGrandMachine b = machine(k, 2);
             SoloSelfTest.tier(b, 1);
-            boolean ok = b.length == 3 && b.parallel() == 2 && b.euCap() == 0 && !b.inputEnergyFrom(net.minecraftforge.common.util.ForgeDirection.UP);
+            boolean ok = b.length == 3 && b.parallel() == 2 * k.each && b.euCap() == 0 && !b.inputEnergyFrom(net.minecraftforge.common.util.ForgeDirection.UP);
             int[] at = Shape.offset(2, 0, k == GrandKind.COKERY ? 2 : 4, 1);
             world.setBlock(x0 + at[0], y + at[1], z0 + at[2], net.minecraft.init.Blocks.brick_block);
             b.check();
@@ -271,7 +271,7 @@ public class GrandSelfTest {
             ok &= b.length == 3;
             TileRecipeMachine.Job j = new TileRecipeMachine.Job();
             b.plan(j, 0, 1, 200);
-            ok &= j.total == 180 && j.power == 0 && j.eut == 0;
+            ok &= j.total == 200 * k.time && j.power == 0 && j.eut == 0;
             for (int lvl = 1; lvl <= 3; lvl++) {
                 double cost = b.drain(lvl);
                 ok &= GrandKilns.boost(lvl, cost - 1, cost) == 0 && GrandKilns.boost(lvl, cost, cost) == lvl;

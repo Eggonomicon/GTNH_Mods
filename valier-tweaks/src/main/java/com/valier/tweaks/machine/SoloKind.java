@@ -154,17 +154,17 @@ public enum SoloKind implements MachineKind {
             case CHARGER:
                 return "Charges batteries, tools and armour, and wands from magic.";
             case SIPHON:
-                return "Lift one real source below. Each retained mining pipe reaches one block deeper, up to 16.";
+                return "Pumps source blocks below. Mining pipes in it reach deeper.";
             case ROCK_BREAKER:
-                return "Side water and lava make rock. Circuits 1 and 6 use catalysts. Hold G for layouts.";
+                return "Makes rock from water and lava at its sides, without using them.";
             case SIFTER:
-                return "Sifts ores. Reserve space for every possible gem before starting.";
+                return "Sifts gems from ores. Needs room for every possible gem.";
             case ORE_WASHER:
-                return "Switch between ore and simple washing. Supply the selected recipe by pipe.";
+                return "Washes ores, or does simple washing.";
             case CANNER:
-                return "Fill or drain fluid containers through the existing canning process.";
+                return "Fills and empties fluid containers.";
             case SKYWELL:
-                return "Water or air in. Distil or separate. HV liquefies oxygen. Drain both outputs.";
+                return "Distils water, splits off oxygen, and liquefies it at HV.";
             case STATION:
                 return "Repairs tools and armour: put in it, or on players near it.";
             default:

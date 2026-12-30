@@ -200,6 +200,11 @@ public class TileSoloMachine extends TileRecipeMachine
         return AMPS;
     }
 
+    /** How many of its overclocks cost no more EU a recipe. */
+    int perfect() {
+        return 0;
+    }
+
     @Override
     int atOnce(int eut, int amps, int p) {
         double each = Math.max(1, eut) * power(), may = amps() * (double) volts();
@@ -210,10 +215,11 @@ public class TileSoloMachine extends TileRecipeMachine
     void plan(Job j, int eut, int amps, int duration) {
         eut = Math.max(1, eut);
         double power = eut * power() * j.count(), may = amps() * (double) volts(), time = Math.max(1, duration * time());
+        int good = perfect();
         // As GregTech overclocks: four times the EU for half the time, and nothing counts as less than LV
         for (long v = Math.max(eut, ItemVoltageCore.volts(1)) * 4; v <= volts() && power * 4 <= may && time >= 2; v *= 4) {
             power *= 4;
-            time /= 2;
+            time /= good-- > 0 && time >= 4 ? 4 : 2;
         }
         j.eut = eut;
         j.power = power * Math.max(1, amps);

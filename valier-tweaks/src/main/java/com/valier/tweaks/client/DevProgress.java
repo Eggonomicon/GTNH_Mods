@@ -35,7 +35,12 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 /** 2.23.0: {@code -PvalierDevClient=progress}: pictures of the water pump, the Skywell and both machines' sections. */
 public final class DevProgress {
 
-    static final boolean ENABLED = "progress".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
+    /** {@code heat}: the compact ore and fluid machines, the two kilns and the three high heat machines instead. */
+    static final boolean HEAT = "heat".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
+    static final boolean ENABLED = HEAT || "progress".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
+    private static final SoloKind[] SMALL = { SoloKind.SIPHON, SoloKind.ROCK_BREAKER, SoloKind.SIFTER, SoloKind.ORE_WASHER };
+    private static final GrandKind[] LARGE = { GrandKind.COKERY, GrandKind.BLOOM, GrandKind.INFERNAL, GrandKind.RETORT, GrandKind.ALLOY_CRUCIBLE };
+    private static final int ROW = 22, NEXT = 16, FACES = 80;
     private static final int PUMP = 0, WELL = 20, EU = 34, MAGIC = 54, TURN = 74;
     private static final GrandKind[] KINDS = { GrandKind.BASIN, GrandKind.FRACTIONATOR };
     static volatile boolean built;
@@ -48,7 +53,34 @@ public final class DevProgress {
         VIEWS.add(new Object[] { name, x, h, z, yaw, pitch, time, ask });
     }
 
+    private static void heat() {
+        for (int k = 0; k < SMALL.length; k++) for (int n = 0; n < 2; n++)
+            view(SMALL[k].name()
+                .toLowerCase() + (n == 0 ? "-day" : "-night"), k * 12 + 2.6, 3.9, -4.4, 0, 24, n == 0 ? 5000 : 13400, 0);
+        for (int k = 0; k < LARGE.length; k++) {
+            String name = LARGE[k].id();
+            double back = k < 2 ? 3.6 : 5.2, up = k < 2 ? 4 : 5.8;
+            for (int n = 0; n < 3; n++) view(name + (n == 0 ? "-1-idle" : n == 1 ? "-2-working" : "-3-magic"), k * NEXT - back, up, ROW + n * NEXT - back, -42, 20, n == 2 ? 13400 : 5000, 0);
+            view(name + "-4-back", k * NEXT + back, up, ROW + NEXT + back + (k < 2 ? 3 : 5), 138, 20, 5000, 0);
+            view(name + "-5-top", k * NEXT - back, up + 4, ROW + NEXT - back + 1, -42, 48, 5000, 0);
+            for (int f = 0; f < 4; f++) view(name + "-turned-" + f, f * NEXT - back - 1, up + 1, FACES + k * NEXT - back - 1, -44, 22, 5000, 0);
+        }
+        view("linings", 73, 3.4, 1, 0, 14, 5000, 0);
+        view("menu-siphon", 2.6, 3.6, -4.4, 0, 20, 5000, 1);
+        view("menu-rock", 14.6, 3.6, -4.4, 0, 20, 5000, 2);
+        view("menu-cokery", 0, 4, ROW + NEXT - 5, 0, 10, 5000, 3);
+        view("menu-infernal", 2 * NEXT, 4, ROW + NEXT - 6, 0, 10, 5000, 4);
+        view("menu-retort", 3 * NEXT, 4, ROW + 2 * NEXT - 6, 0, 10, 5000, 5);
+        for (int i = 0; i < 12; i++) view("item-" + i, 3, 3, -4, 0, -60, 5000, 10 + i);
+        view("items", 3, 3, -4, 0, -60, 5000, 22);
+    }
+
     static {
+        if (HEAT) heat();
+        else water();
+    }
+
+    private static void water() {
         view("pump-1-idle", -3.6, 3.7, -3.4, -42, 16, 5000, 0);
         view("pump-2-working", 3.4, 3.7, -3.4, -42, 16, 5000, 0);
         view("pump-3-five-long", 10.4, 3.7, -3.4, -42, 16, 5000, 0);
@@ -77,6 +109,13 @@ public final class DevProgress {
     }
 
     private static ItemStack[] items() {
+        if (HEAT) {
+            ItemStack[] a = new ItemStack[12];
+            for (int i = 0; i < 4; i++) a[i] = BlockSoloMachine.item(SMALL[i], 1);
+            for (int i = 0; i < 5; i++) a[4 + i] = BlockGrandMachine.item(LARGE[i], 1);
+            for (int i = 0; i < 3; i++) a[9 + i] = new ItemStack(ModBlocks.grandPart, 1, 5 + i);
+            return a;
+        }
         return new ItemStack[] { new ItemStack(ModBlocks.steamMachine, 1, SteamKind.WATER_PUMP.ordinal()), BlockSoloMachine.item(SoloKind.SKYWELL, 1), BlockGrandMachine.item(GrandKind.BASIN, 1),
             BlockGrandMachine.item(GrandKind.FRACTIONATOR, 1) };
     }
@@ -105,6 +144,21 @@ public final class DevProgress {
             return;
         }
         w.setWorldTime(clock);
+        if (HEAT) {
+            for (int k = 0; k < SMALL.length; k++) for (int n = 1; n < 3; n++) MachineShots.keepSolo(w, k * 12 + n * 3, y0 + 1, 0, 3, n == 2 ? 3 : 0);
+            for (int k = 0; k < LARGE.length; k++) {
+                for (int n = 1; n < 3; n++) MachineShots.keepSolo(w, k * NEXT, y0, ROW + n * NEXT, 4, n == 2 ? 3 : 0);
+                for (int f = 0; f < 4; f++) MachineShots.keepSolo(w, f * NEXT, y0, FACES + k * NEXT, 4, 0);
+            }
+            int a = ask;
+            if (a == done) return;
+            if (a == 1 || a == 2) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, a * 12 - 9, y0 + 1, 0);
+            if (a == 3) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, 0, y0, ROW + NEXT);
+            if (a == 4) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, 2 * NEXT, y0, ROW + NEXT);
+            if (a == 5) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, 3 * NEXT, y0, ROW + 2 * NEXT);
+            done = a;
+            return;
+        }
         for (int i = 0; i < 5; i++) MachineShots.keepPump(w, i * 7, y0, PUMP, i > 2 ? 15_000 : 0);
         for (int i = 0; i < 4; i++) if (i > 0) MachineShots.keepSolo(w, i * 3, y0 + 1, WELL, i == 3 ? 5 : 3, i == 3 ? 3 : i == 2 ? 1 : 0);
         for (int k = 0; k < 2; k++) {
@@ -127,7 +181,26 @@ public final class DevProgress {
         w.getGameRules()
             .setOrCreateGameRule("doMobSpawning", "false");
         y0 = w.getHeightValue(0, 0);
-        for (int x = -16; x < 145; x++) for (int z = -14; z < 94; z++) if ((x * 7 + z * 13 & 3) != 0) w.setBlock(x, y0 - 1, z, Blocks.stonebrick, (x * 3 + z * 5 & 7) == 0 ? 2 : 0, 2);
+        for (int x = -16; x < 145; x++) for (int z = -14; z < (HEAT ? 164 : 94); z++) if ((x * 7 + z * 13 & 3) != 0) w.setBlock(x, y0 - 1, z, Blocks.stonebrick, (x * 3 + z * 5 & 7) == 0 ? 2 : 0, 2);
+        if (HEAT) {
+            for (int k = 0; k < SMALL.length; k++) for (int n = 0; n < 3; n++) {
+                int x = k * 12 + n * 3;
+                if (k == 0) for (int d = -1; d <= 1; d++) for (int c = -1; c <= 1; c++) w.setBlock(x + d, y0 - 1, c, Blocks.water, 0, 2);
+                else w.setBlock(x, y0, 0, Blocks.stonebrick);
+                if (k == 1) {
+                    w.setBlock(x, y0 - 1, 1, Blocks.stonebrick, 0, 2);
+                    for (int c = 0; c < 2; c++) w.setBlock(x + (c == 0 ? 0 : 1), y0, 1, Blocks.stonebrick, 0, 2);
+                }
+                MachineShots.solo(w, x, y0 + 1, 0, SMALL[k], 2);
+            }
+            for (int k = 0; k < LARGE.length; k++) {
+                for (int n = 0; n < 3; n++) MachineShots.grand(w, k * NEXT, y0, ROW + n * NEXT, LARGE[k], 2, true);
+                for (int f = 0; f < 4; f++) MachineShots.grand(w, f * NEXT, y0, FACES + k * NEXT, LARGE[k], 2 + f, true);
+            }
+            for (int m = 0; m < 3; m++) for (int a = 0; a < 3; a++) for (int h = 0; h < 3; h++) w.setBlock(68 + m * 4 + a, y0 + h, 6, ModBlocks.grandPart, 5 + m, 3);
+            ValierTweaks.LOG.info("[DevProgress] built at {}", y0);
+            return;
+        }
         int[] length = { 3, 3, 5, 5, 7 };
         for (int i = 0; i < 5; i++) {
             MachineShots.steam(w, i * 7, y0, PUMP, SteamKind.WATER_PUMP, length[i], true, i > 2 ? 3 : 0);
@@ -218,8 +291,9 @@ public final class DevProgress {
             ItemStack[] all = items();
             if (which >= all.length) {
                 for (int i = 0; i < all.length; i++) {
-                    item(all[i], 30 + i * 90, 40, 4);
-                    item(all[i], 54 + i * 90, 130, 1);
+                    int x = i % 6, y = i / 6;
+                    item(all[i], 16 + x * 70, 16 + y * 100, 4);
+                    item(all[i], 40 + x * 70, 86 + y * 100, 1);
                 }
                 return;
             }

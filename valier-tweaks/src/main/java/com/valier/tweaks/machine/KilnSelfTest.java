@@ -188,14 +188,15 @@ final class KilnSelfTest {
                 s += "facing " + f + " doesn't form; ";
                 continue;
             }
-            feed(b, r, 2);
-            int t = fire(b, 2, 200_000);
-            if (!made(b, r, 2) || inside(b) != 0 || b.eu != 0 || Math.abs(t - r.mDuration * .9) > 2) s += "facing " + f + ": " + b.finished + " in " + t + "; ";
+            int n = 2 * k.each;
+            feed(b, r, n);
+            int t = fire(b, n, 200_000);
+            if (!made(b, r, n) || inside(b) != 0 || b.eu != 0 || Math.abs(t - r.mDuration * k.time) > 2) s += "facing " + f + ": " + b.finished + " in " + t + "; ";
             on++;
-            said = t + " ticks for two";
+            said = t + " ticks for " + n;
         }
-        SelfTest.log(k.title + ": " + all + " recipes; " + name(r) + "; " + said + ", " + String.format("%.2f", 2 / .9) + " times one of GregTech's");
-        check(on == 4 && s.isEmpty(), k.title + ": two at once at LV in 90% of the time, all of it from the recipe's own fuel and no EU, each way round (" + s + ")");
+        SelfTest.log(k.title + ": " + all + " recipes; " + name(r) + "; " + said + ", " + String.format("%.1f", 2 * k.each / k.time) + " times one of GregTech's");
+        check(on == 4 && s.isEmpty(), k.title + ": " + 2 * k.each + " at once at LV in " + Math.round(100 * k.time) + "% of the time, all of it from the recipe's own fuel and no EU, each way round (" + s + ")");
         // without its fuel, and with EU offered from every side
         clear();
         TileGrandMachine b = build(k, 2, 1);
@@ -225,13 +226,13 @@ final class KilnSelfTest {
         s = "";
         for (int t = 2; t <= 5; t++) {
             fresh(b, t);
-            int most = 1 + t;
+            int most = k.each * (1 + t);
             feed(b, r, most);
             b.updateEntity();
             if (b.job == null || b.job.parallel != most) s += "tier " + t + ": " + (b.job == null ? 0 : b.job.parallel) + "; ";
             b.job = null;
         }
-        check(s.isEmpty(), k.title + ": one more at once for each better core (" + s + ")");
+        check(s.isEmpty(), k.title + ": " + k.each + " more at once for each better core (" + s + ")");
     }
 
     private List<int[]> ports(TileGrandMachine b) {
@@ -256,6 +257,7 @@ final class KilnSelfTest {
             int[] o = Shape.offset(f, 0, 0, 1);
             int px = b.xCoord + o[0], pz = b.zCoord + o[2];
             w.setBlock(px, y + h, pz, in, 0, 2); // no one is told
+            if (w.getBlock(px, y + h, pz) != in) continue; // fire over nothing goes out at once
             for (int i = 0; i < 25; i++) b.updateEntity();
             double at = b.job == null ? -1 : b.job.done;
             for (int i = 0; i < 100; i++) b.updateEntity();
