@@ -363,7 +363,8 @@ public abstract class TileRecipeMachine extends TileMachine {
         boolean magic = lvl > 0 && charge >= Math.max(1, drain(lvl));
         if (!magic) lvl = 0; // 2.24.0: an overclock is paid in magic, never in more EU or steam
         if (!pay(lvl, magic)) {
-            status = NO_POWER;
+            status = this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.WINDMILL
+                ? TileSoloMachine.ROTOR : NO_POWER;
             return;
         }
         status = RUNNING;

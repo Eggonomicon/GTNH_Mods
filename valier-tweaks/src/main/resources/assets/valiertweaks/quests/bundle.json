@@ -1993,6 +1993,30 @@
       "sizeY:3": 24,
       "x:3": 720,
       "y:3": 1344
+     },
+     "207:10": {
+      "questIDHigh:4": 3104404651566322820,
+      "questIDLow:4": -6071510021387612748,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 736,
+      "y:3": 576
+     },
+     "208:10": {
+      "questIDHigh:4": -5845898634542819258,
+      "questIDLow:4": -8450027322367910023,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 576,
+      "y:3": 1392
+     },
+     "209:10": {
+      "questIDHigh:4": 113677738673396141,
+      "questIDLow:4": -6601046437854946288,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 624,
+      "y:3": 1392
      }
     }
    }
@@ -29751,7 +29775,257 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    },
+    "1:10": {
+     "questIDHigh:4": -6620809385830362782,
+     "questIDLow:4": -6041867688182322278
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nYeasts and bacteria grow from a drop on an empty petri dish, but often nothing grows. The Dewglass Lab tries two and a half times as fast as the HV Bio Lab, for a third of the EU.\n\n§eTry it§r\nUpgrade the HV Bio Lab with HV pumps, HV circuits and an HV hull. Fit an HV core and leave the circuit at 0. Put in 8 empty petri dishes and 8 dough, and pipe in 8,000 mB of water. Dishes come from the autoclave.\n\n§eCheck the result§r\nEach try takes 200 ticks and 76,800 EU. Three in four dough tries grow common yeast, so expect about six cultures. Then try rotten flesh: only one in three grows.\n\n§eIf it stalls§r\nA try that fails uses up its dish too. The lab does what NEI lists for the Bio Lab with a dish and one more thing; what needs a special module stays with the old one. Keep an output slot free.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 2,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_7"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lArcane Dewglass Lab",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 3104404651566322820,
+   "questIDLow:4": -6071510021387612748,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_7"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -5957488919861439984,
+     "questIDLow:4": -8231570359093198204
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nWetware and bioware boards need living help. GregTech's PCB Factory gets it from a Bio Chamber. Ours gets it from this one, in the same way.\n\n§eTry it§r\nMake two Bloom Columns in a UV assembler and upgrade GregTech's Bio Chamber with them. Stand before your Runic PCB Factory: the chamber's controller goes eight blocks to the left of the factory's, at the same height and facing the same way. Build what the projector shows.\n\n§eCheck the result§r\nAt the factory set circuit 1 and put in the parts of a board that NEI lists with the Bio upgrade. The columns light up while the board is made.\n\n§eIf it stalls§r\nSeen on a compass: a factory that faces north has it eight blocks east, south has it west, east has it south, west has it north. Both must be yours and loaded. The chamber takes no core, power or magic: give all of that to the factory.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_5"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lBloom Chamber",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -5845898634542819258,
+   "questIDLow:4": -8450027322367910023,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_5"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nDust without steam or EU. The Gale Mill grinds twice as fast as GregTech's Windmill in the same wind, and wears its rotor half as much for the same work.\n\n§eTry it§r\nBuild GregTech's Windmill controller and upgrade it with planks, brass plates and dispensers. Put up what the projector shows. Then place the Windmill's rotor block by hand, seven blocks above the controller, facing the same way, and give it a wind rotor.\n\n§eCheck the result§r\nPut 64 cobblestone in the first slot. The status line tells the wind and how many it grinds at once: 2, then 4 from wind 10, 8 from 20 and 16 from 30. Nothing needs power.\n\n§eIf it stalls§r\nNothing may stand in front of the rotor, nine blocks wide. High up there is more wind, and a storm of 50 stops it. It takes dry recipes of LV with one ingredient, and gives only the first result. Magic makes it faster, but it can't replace wind.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 1,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_5"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lGale Mill",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 113677738673396141,
+   "questIDLow:4": -6601046437854946288,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_5"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
   }
  ],
- "version": "f7c4dfbeb0b73d3d"
+ "version": "b05ce5bbac1ff4a1"
 }

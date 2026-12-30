@@ -80,6 +80,11 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "Use the PCB controller for all inputs, core, power and magic.");
             return;
         }
+        if (k == GrandKind.WINDMILL) {
+            tip.add(g + "Fit the real rotor block facing out, seven blocks above this controller.");
+            tip.add(l + "Wind grinds one dry input. Magic speeds the mill. No voltage core.");
+            return;
+        }
         if (PowerRules.managed(k)) {
             if (PowerRules.source(k)) tip.add(g + "EU leaves the front. Other sides accept fuel or equipment.");
             else if (PowerRules.link(k)) tip.add(g + "Front out. Other sides in. A core sets the rated voltage.");

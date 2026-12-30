@@ -430,12 +430,15 @@ final class LineSelfTest {
         for (int i = 0; i < 15; i++) if (i % 5 == 0 || i % 5 == 4) tray(i, (Block) g[0], (Integer) g[1]);
         else tray(i, GregTechAPI.sBlockCasings8, 11);
         int all = 0;
+        int bios = 0;
         double faster = 1e9, use = 0;
-        String s = "", odd = "";
+        String s = "", odd = "", alone = "";
         for (GTRecipe r : RecipeMaps.pcbFactoryRecipes.getAllRecipes()) {
             if (!r.mEnabled || r.mFakeRecipe || r.getMetadataOrDefault(PCBFactoryTierKey.INSTANCE, 1) != 1 || r.getMetadata(GTRecipeConstants.PCB_NANITE_MATERIAL) != null) continue;
             Object up = r.getMetadata(PCBFactoryUpgradeKey.INSTANCE);
-            if (up != null && !"NONE".equals(up.toString()) || r.mFluidInputs.length > m.fluidIn.length) continue;
+            boolean bio = BioChamberWork.required(r);
+            if (bio) bios++;
+            if (up != null && !bio && !"NONE".equals(up.toString()) || r.mFluidInputs.length > m.fluidIn.length) continue;
             boolean one = false;
             for (ItemStack q : r.mInputs) one |= q != null && q.stackSize == 0 && TileMachine.same(q, SteamRecipes.circuit(1));
             if (!one) continue; // circuits 2 and 3 are the better frameworks' recipes
@@ -447,8 +450,28 @@ final class LineSelfTest {
                 int k = 0;
                 for (ItemStack q : r.mInputs) if (q != null && q.stackSize > 0) m.slots[k++] = q.copy();
                 fluids(r, 1);
+                if (bio) { // not without its chamber, and not with a stranger's
+                    for (int i = 0; i < 120; i++) step();
+                    if (m.job != null) alone += "starts alone; ";
+                    MachineShots.grand(t.world, m.xCoord - 8, t.y, m.zCoord, GrandKind.BIO_CHAMBER, 3, true);
+                    TileGrandMachine c = (TileGrandMachine) t.world.getTileEntity(m.xCoord - 8, t.y, m.zCoord);
+                    c.check();
+                    c.owner = new java.util.UUID(7, 7);
+                    for (int i = 0; i < 120; i++) step();
+                    if (m.job != null) alone += "starts with a stranger's chamber; ";
+                    c.owner = SoloSelfTest.OWNER;
+                    for (int i = 0; i < 120 && m.job == null; i++) step();
+                    if (m.job == null) alone += "doesn't start with it (" + c.length + "); ";
+                    else if (fine == 0) {
+                        double done = m.job.done;
+                        c.owner = new java.util.UUID(7, 7);
+                        for (int i = 0; i < 20; i++) step();
+                        if (m.job == null || m.job.done > done + 1) alone += "goes on without it; ";
+                        c.owner = SoloSelfTest.OWNER;
+                    }
+                }
                 int got = run(r.mOutputs[0], 200_000), due = makes(r) * (1 + fine);
-                double theirs = r.mDuration * (fine == 1 ? 4.0 : 1), each = (double) r.mEUt * theirs;
+                double theirs = r.mDuration * (fine == 1 ? 4.0 : 1), each = (double) r.mEUt * theirs * (bio ? Math.sqrt(2) : 1);
                 boolean empty = true;
                 for (int i = 0; i < TileRecipeMachine.IN; i++) empty &= m.slots[i] == null;
                 faster = Math.min(faster, theirs / ticks);
@@ -458,6 +481,7 @@ final class LineSelfTest {
         }
         SelfTest.log(String.format("RIVAL Runic PCB Factory: %d boards, at least %.1f times as fast as GregTech's, at most %.0f%% of its EU", all, faster, use * 100));
         SelfTest.check(all > 0 && s.isEmpty(), "all " + all + " first tier boards are made whole, plain and with fine traces, faster and for less EU (" + (s.length() > 600 ? s.substring(0, 600) : s) + ")");
+        SelfTest.check(bios > 0 && alone.isEmpty(), "the " + bios + " BIO boards need the owner's Bloom Chamber eight blocks beside it, from start to end (" + alone + ")");
         // a piece of the tray gone
         for (GTRecipe r : RecipeMaps.pcbFactoryRecipes.getAllRecipes()) {
             if (r.getMetadataOrDefault(PCBFactoryTierKey.INSTANCE, 1) != 1 || !odd.isEmpty()) continue;

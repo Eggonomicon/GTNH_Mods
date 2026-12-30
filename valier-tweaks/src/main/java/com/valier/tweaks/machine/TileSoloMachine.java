@@ -192,6 +192,7 @@ public class TileSoloMachine extends TileRecipeMachine
         if (kind() == GrandKind.NAQUADAH_REFINERY) return false;
         if (kind() == GrandKind.LARGE_REACTOR) return false;
         if (kind() == GrandKind.BIO_CHAMBER) return false;
+        if (kind() == GrandKind.WINDMILL) return false;
         if (PowerRules.engine(kind())) return false; // spare controllers go in by hand
         if (RoutingWork.handles(kind()) || kind() == SoloKind.DRAWER_FRAMER) return false; // each of its slots has its own part
         return !SoloKind.genetics(kind()) && !GridWork.managed(kind()) && !PowerRules.solar(kind()) && kind() != SoloKind.INFUSER && kind() != GrandKind.CIRCUIT_LINE
@@ -235,7 +236,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     /** How long a recipe takes and the EU a tick it uses, beside GregTech's machines; the most amps it works with. */
     double time() {
-        return TIME;
+        return SoloKind.oneLane(kind()) ? .4 : TIME; // these have no recipes at once to make up for it
     }
 
     double power() {
@@ -597,6 +598,10 @@ public class TileSoloMachine extends TileRecipeMachine
         ItemStack held = p.getHeldItem();
         if (RoutingWork.handles(kind()) && ItemVoltageCore.is(held)) {
             p.addChatMessage(new ChatComponentText("No core required. Magic pays for extra transfers."));
+            return true;
+        }
+        if (kind()==GrandKind.WINDMILL && ItemVoltageCore.is(held)) {
+            p.addChatMessage(new ChatComponentText("This mill takes wind power. Fit a rotor above."));
             return true;
         }
         if (ItemVoltageCore.is(held)) { // swaps it with the one in there

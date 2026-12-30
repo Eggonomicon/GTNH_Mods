@@ -80,6 +80,7 @@ public class GrandSelfTest {
         step("liquid36", this::liquid36);
         step("refinery37", this::refinery37);
         step("bloom39", this::bloom39);
+        step("wind40", this::wind40);
         step("thermal24", this::thermal24);
         step("harmony18", this::harmony18);
         step("starforge17", this::starforge17);
@@ -358,6 +359,15 @@ public class GrandSelfTest {
         check(m.length==9 && !m.pulls() && k.shape.top()==7, "bloom frame");
         check(BioChamberWork.available() && GrandWork.of(k) instanceof BioChamberWork, "bloom donor");
         check(!m.wantsCharge(1) && m.euCap()==0 && !m.valid(0,BioChamberWork.donor()), "passive PCB companion");
+        clear();
+    }
+
+    private void wind40() {
+        GrandKind k=GrandKind.WINDMILL;
+        TileGrandMachine m=machine(k,3);
+        check(m.length==5 && !m.pulls() && k.shape.part(0,8,0,5)==-2, "manual windmill hub socket");
+        check(WindWork.available() && GrandWork.of(k) instanceof WindWork, "windmill donor");
+        check(m.tier()==1 && m.euCap()==0 && !m.valid(1,WindWork.donor()), "fixed kinetic input");
         clear();
     }
 

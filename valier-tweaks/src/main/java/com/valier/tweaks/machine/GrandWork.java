@@ -70,6 +70,9 @@ abstract class GrandWork extends SoloWork {
                 return RefineryWork.available() ? new RefineryWork() : null;
             case BIO_CHAMBER:
                 return MachineProfile.gregTech() && BioChamberWork.available() ? new BioChamberWork() : null;
+            case WINDMILL:
+                return MachineProfile.gregTech() && cpw.mods.fml.common.Loader.isModLoaded("IC2")
+                    && WindWork.available() ? new WindWork() : null;
             case HARMONY:
                 return HarmonyWork.available() ? new HarmonyWork() : null;
             case STAR_FORGE:

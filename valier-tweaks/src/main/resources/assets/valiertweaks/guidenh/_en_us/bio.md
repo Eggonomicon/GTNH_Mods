@@ -1,7 +1,6 @@
 ---
 item_ids:
   - valiertweaks:arcane_machine_7:2
-  - valiertweaks:grand_machine_5:0
   - valiertweaks:containment:5
 navigation:
   title: "Dewglass Lab and Bloom Chamber"
@@ -12,20 +11,34 @@ navigation:
 
 # Dewglass Lab
 
-Upgrade the HV Bio Lab with HV pumps, circuits and a hull. Install an HV core or better. Leave the circuit unset. Use an ordinary Bio Lab recipe in NEI, such as the dough entry. Match the displayed items and liquid. Keep space for every possible return. A chance result can miss. Check several attempts before treating it as a fault.
+It grows cultures on empty petri dishes, as the HV Bio Lab does, **two and a half times as fast for a third of the EU**.
 
-Test at normal speed first. Compare the charge meter and violet crown during a paid run. The machine processes one lane and can group short orders. Special module or display entries cannot start here. If paused, restore the core and check the output lane.
+1. Fit an **HV core** or better and leave the circuit at 0.
+2. Put in empty petri dishes and what NEI's Bio Lab page asks for: dough, rotten flesh, beer.
+3. Pipe in water, 1,000 mB for each try.
 
-# Bloom Chamber
+| Try | Time | EU | Grows |
+| --- | --- | --- | --- |
+| Dough | 200 ticks | 76,800 | 3 in 4, common yeast |
+| Fermented spider eye | 200 ticks | 76,800 | 45 in 100, E. coli |
+| Rotten flesh | 200 ticks | 76,800 | 1 in 3 |
 
-Make two Bloom Columns in the UV assembler. Each costs 33 clean stainless steel machine casings, 20 Damascus steel frames and 36 borosilicate glass. Combine the pair with the original PCB Bio Chamber, one more clean casing and the listed fittings.
+A try that fails uses up its dish as well. Recipes that need a special module stay with the old Bio Lab.
 
-## Place the companion
+# [Bloom Chamber](bloom_chamber.md)
 
-Use the Runic PCB Factory controller as the origin. Place the new controller at the same height and with the same owner and facing. For a north-facing factory move eight blocks east. For south move west, for east move south, and for west move north. Project the five wide, seven high, nine deep chamber from the front centre. Leave its full footprint loaded and redstone enabled.
+The [Runic PCB Factory](runic_pcb_factory.md) needs it for the boards that NEI lists with the **Bio** upgrade.
 
-## Try a board
+1. Make two **Bloom Columns** in a UV assembler, and craft the controller from them and GregTech's Bio Chamber.
+2. Stand before your factory. The chamber's controller goes **eight blocks to the left** of the factory's, at the same height, facing the same way.
+3. Build what the projector shows.
+4. Set circuit 1 at the factory and put the parts in there.
 
-Keep the original fifteen tray positions intact. Set circuit 1 at the PCB controller. Choose a tier-one BIO recipe there. Check power and the requested air conditions. This chamber provides a link. All inventory, energy, core and magic go to the factory. It cannot bypass later tiers or nanite requirements.
+| The factory faces | The chamber stands |
+| --- | --- |
+| North | 8 blocks east |
+| South | 8 blocks west |
+| East | 8 blocks south |
+| West | 8 blocks north |
 
-A successful operation lights the columns. Paid magic at the host lights their violet ring. If the link fails, check controller spacing, owner and redstone first. Restore the chamber to resume. Other board recipes can use the factory without the link.
+The chamber takes no core, no power and no magic: the factory pays for everything. Both must have the same owner and be loaded. If the chamber is gone in the middle of a board, the board waits for it.

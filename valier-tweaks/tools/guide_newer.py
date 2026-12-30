@@ -131,12 +131,19 @@ PAGES = {
     'astral_fractionator': ('refinery', None, 'Liquid naquadah fuels, Mk III to Mk VI, in half the time for half the EU.',
         [CORE % 'UHV', 'Put 64 field restriction coils in slot 8 and 8 of the same grade in slot 9.', 'Put the ingredients in the first seven slots and pipe in the fuels.', 'Take the finished fuel out of any side.'],
         ['The coils are missing, mixed, or of too low a grade.', 'It needs a better core for this fuel.', 'The finished fuel has no room.'], None),
+    'bloom_chamber': ('bio', None, 'The living half of wetware boards. It helps the Runic PCB Factory beside it.',
+        ['Stand before your Runic PCB Factory. This controller goes **eight blocks to the left** of the factory\'s, at the same height, facing the same way.', 'Set circuit 1 at the factory, and give it the parts, the power and the magic. The chamber takes nothing.', 'The columns light up while a board is made.'],
+        ['It stands on the wrong side, or faces another way.', 'It has another owner than the factory.', 'It is switched off by redstone, or not loaded.'], None),
+    'gale_mill': ('wind', None, 'Dust from wind alone, twice as fast as GregTech\'s Windmill.',
+        ['Place the Windmill\'s rotor block **seven blocks above the controller**, in the open spot, facing the same way.', 'Put a wind rotor in it and keep the space in front clear, nine blocks wide and high.', 'Put an ingredient of a dry LV macerator recipe in the first slot.', 'Take the dust out of any side.'],
+        ['The rotor is missing, worn out, or something stands before it.', 'There is no wind, or more than 49.', 'The ingredient needs a better macerator, or a fluid.'], 'The rotor block isn\'t part of the frame, so the picture leaves its place empty: the middle of layer 8, at the front.'),
 }
 OC = '| x2, x3, x4 | Not possible | That many times the speed, for no more EU, steam or fuel |\n'
 MORE = {'astral_research_station': 'Each unit of computation counts that many times', 'aether_elevator_relay': 'Sends that many times as much. The extra EU is made of magic: one charge for every 32 EU',
         'stellar_fuel_chalice': 'Brings that many burns at a time', 'aether_harmony_feeder': 'Sends that many times as much',
         'rime_condenser': 'That many times the help', 'emberfall_exchanger': 'That many times the speed, and 10% more steam for each level',
         **{i: 'That many times the EU, from the same fuel' for i in ('gale_turbine', 'sunspire_turbine', 'astral_turbine', 'cinderheart_engine', 'wyrmheart_engine', 'pitchfire_burner', 'celestial_crucible')},
+        'bloom_chamber': 'As the factory runs, which pays for it', 'gale_mill': 'That many times the speed, in the same wind',
         'zephyr_sanctum': 'Cleans that many times as much, for no more EU',
         'brimstone_boiler': 'That many times the steam, with as much more water, from the same hot fluid'}
 

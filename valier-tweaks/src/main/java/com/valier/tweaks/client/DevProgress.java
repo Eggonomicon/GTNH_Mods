@@ -119,6 +119,12 @@ public final class DevProgress {
             int k = laid - 1;
             for (int n = 0; n < 5; n++) MachineShots.grand(w, ox(k) + n * WIDE, y0, oz(k), MANY[k], 2, true);
             MachineShots.grand(w, ox(k) + 5 * WIDE, y0, oz(k), MANY[k], 3 + k % 3, true);
+            if (MANY[k] == GrandKind.WINDMILL && cpw.mods.fml.common.Loader.isModLoaded("IC2")) for (int n = 0; n < 6; n++) { // the rotor goes in by hand
+                w.setBlock(ox(k) + n * WIDE, y0 + 7, oz(k), bartworks.common.loaders.ItemRegistry.ROTORBLOCK, 0, 3);
+                ic2.core.block.kineticgenerator.tileentity.TileEntityWindKineticGenerator r = (ic2.core.block.kineticgenerator.tileentity.TileEntityWindKineticGenerator) w.getTileEntity(ox(k) + n * WIDE, y0 + 7, oz(k));
+                r.setFacing((short) (n < 5 ? 2 : 3 + k % 3));
+                r.rotorSlot.put(new net.minecraft.item.ItemStack(bartworks.common.loaders.ItemRegistry.COMBINED_ROTOR));
+            }
         }
         if (++laid <= MANY.length) return false;
         ValierTweaks.LOG.info("[DevProgress] built at {}", y0);

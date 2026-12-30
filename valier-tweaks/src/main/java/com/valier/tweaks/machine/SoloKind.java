@@ -109,6 +109,11 @@ public enum SoloKind implements MachineKind {
     SEISMIC("echo_sounder", "Echo Sounder", 0x48DCD1, 0, false),
     BIO_LAB("dewglass_lab", "Dewglass Lab", 0x89E8AC, 2, true);
 
+    /** One recipe at a time, whatever the core. */
+    static boolean oneLane(MachineKind k) {
+        return k == BIO_LAB || genetics(k);
+    }
+
     public static boolean genetics(MachineKind k) {
         return k == SEED_GENERATOR || k == CROP_BREEDER || k == GENE_EXTRACTOR || k == CROP_SYNTH;
     }

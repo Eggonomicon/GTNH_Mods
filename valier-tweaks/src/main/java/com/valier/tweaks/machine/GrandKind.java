@@ -73,7 +73,8 @@ public enum GrandKind implements MachineKind {
     SEMI_BURNER("pitchfire_burner", "Pitchfire Burner", 0x83D8BB, 0, true, 0, 1, 0),
     LARGE_REACTOR("celestial_crucible", "Celestial Crucible", 0x67EAC8, 0, true, 0, 1, 0),
     NAQUADAH_REFINERY("astral_fractionator", "Astral Fractionator", 0xEFB563, 0, true, 2, .5, 1.0),
-    BIO_CHAMBER("bloom_chamber", "Bloom Chamber", 0xE991C0, 0, false, 0, 1, 0);
+    BIO_CHAMBER("bloom_chamber", "Bloom Chamber", 0xE991C0, 0, false, 0, 1, 0),
+    WINDMILL("gale_mill", "Gale Mill", 0x9BE7D0, 1, false, 0, 1, 0);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -183,6 +184,8 @@ public enum GrandKind implements MachineKind {
                 return "Refines the liquid naquadah fuels, Mk III to Mk VI, twice as fast for half the EU.";
             case BIO_CHAMBER:
                 return "Supports BIO recipes on a linked Runic PCB Factory. Same owner, height and facing.";
+            case WINDMILL:
+                return "Kinetic mill. Fit a wind rotor seven blocks up. Primary LV grinding result only.";
             case HARMONY:
                 return "Face the idle Eye. Supply plain hydrogen and helium through separate tanks.";
             case STAR_FORGE:

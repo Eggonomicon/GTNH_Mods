@@ -39,7 +39,7 @@ final class SliceSelfTest {
 
     static void run(SoloWorkSelfTest t) {
         SliceSelfTest p = new SliceSelfTest(t);
-        List<Part> all = new ArrayList<>(java.util.Arrays.asList(p::rays, p::parlour, p::buck, p::seal, p::tide, p::stock, p::sieve, p::rime, p::ember, p::brimstone, p::carver, p::inlay, p::zephyr, p::eraser, p::aegis, p::sounder));
+        List<Part> all = new ArrayList<>(java.util.Arrays.asList(p::rays, p::parlour, p::buck, p::seal, p::tide, p::stock, p::sieve, p::rime, p::lab, p::mill, p::ember, p::brimstone, p::carver, p::inlay, p::zephyr, p::eraser, p::aegis, p::sounder));
         if (FarmWork.available()) all.addAll(java.util.Arrays.asList(p::press, p::basin, p::stylusAndLoom));
         for (Part q : all) {
             try {
@@ -92,6 +92,147 @@ final class SliceSelfTest {
             if (s != null && (like == null || s.isItemEqual(like) && ItemStack.areItemStackTagsEqual(s, like))) n += s.stackSize;
         }
         return n;
+    }
+
+    /** Every ordinary recipe of BartWorks' HV Bio Lab. */
+    private void lab() {
+        int all = 0;
+        double faster = 1e9, use = 0;
+        String s = "";
+        for (GTRecipe r : bartworks.API.recipe.BartWorksRecipeMaps.bioLabRecipes.getAllRecipes()) {
+            if (r.mFakeRecipe || !r.mEnabled || r.mHidden || r.mSpecialItems != null || r.mSpecialValue != 0 || r.mInputs.length != 2 || r.mFluidInputs.length != 1 || r.mOutputs.length < 1) continue;
+            all++;
+            for (int level = 0; level < 4; level += 3) {
+                TileSoloMachine b = solo(SoloKind.BIO_LAB, SoloSelfTest.tierFor(r));
+                for (int i = 0; i < 2; i++) {
+                    b.slots[i] = r.mInputs[i].copy();
+                    b.slots[i].stackSize = 8;
+                }
+                b.fluidIn[0] = r.mFluidInputs[0].copy();
+                b.fluidIn[0].amount = Math.min(b.fluidCap(), 8 * r.mFluidInputs[0].amount);
+                int from = b.slots[0].stackSize, ticks = finish(b, level, 40_000), made = from - (b.slots[0] == null ? 0 : b.slots[0].stackSize);
+                if (ticks < 0 || made < 1 || b.fluidIn[0] != null && b.fluidIn[0].amount % r.mFluidInputs[0].amount != 0) {
+                    s += r.mOutputs[0].getDisplayName() + " x" + (level + 1) + " " + ticks + " ticks, status " + b.status + "; ";
+                    continue;
+                }
+                double fast = r.mDuration * (double) made / ticks, cost = eu / ((double) r.mEUt * r.mDuration * made);
+                if (level == 0) {
+                    faster = Math.min(faster, fast);
+                    use = Math.max(use, cost);
+                }
+                if (fast < (level == 0 ? 2 : 7) || cost > .5) s += r.mOutputs[0].getDisplayName() + " x" + (level + 1) + String.format(" %.1f times as fast for %.0f%%; ", fast, cost * 100);
+            }
+        }
+        TileSoloMachine b = solo(SoloKind.BIO_LAB, 3);
+        long from = System.nanoTime();
+        for (int i = 0; i < 100_000; i++) b.work();
+        SelfTest.log(String.format("RIVAL Dewglass Lab: %d recipes, at least %.1f times as fast as BartWorks' Bio Lab, at most %.0f%% of its EU; %.2f us a tick idle", all, faster, use * 100, (System.nanoTime() - from) / 1e8));
+        check(all > 0 && s.isEmpty(), "Dewglass Lab: all " + all + " ordinary recipes, at least twice as fast for half the EU, much faster on magic (" + (s.length() > 500 ? s.substring(0, 500) : s) + ")");
+    }
+
+    private static void set(Object o, String field, Object v) throws Exception {
+        java.lang.reflect.Field f = ic2.core.block.kineticgenerator.tileentity.TileEntityWindKineticGenerator.class.getDeclaredField(field);
+        f.setAccessible(true);
+        f.set(o, v);
+    }
+
+    /** The windmill with IC2's own rotor block, in a wind of our making. */
+    private void mill() throws Exception {
+        TileGrandMachine m = grand(GrandKind.WINDMILL, t.bx + 16, t.bz + 10, 3, 1);
+        int x = m.xCoord, y = m.yCoord + 7, z = m.zCoord;
+        m.slots[TileSoloMachine.CORE] = null;
+        ItemStack ore = new ItemStack(net.minecraft.init.Blocks.cobblestone, 64);
+        m.slots[0] = ore.copy();
+        for (int i = 0; i < 200; i++) m.updateEntity();
+        check(m.length == 5 && m.job == null && m.slots[0].stackSize == 64 && m.status == TileSoloMachine.ROTOR, "Gale Mill: stands without a rotor, and waits for one (" + m.length + ", " + m.status + ")");
+        t.world.setBlock(x, y, z, bartworks.common.loaders.ItemRegistry.ROTORBLOCK, 0, 3);
+        bartworks.common.tileentities.classic.TileEntityRotorBlock hub = (bartworks.common.tileentities.classic.TileEntityRotorBlock) t.world.getTileEntity(x, y, z);
+        hub.setFacing((short) 3);
+        ItemStack sail = new ItemStack(bartworks.common.loaders.ItemRegistry.COMBINED_ROTOR);
+        String s = "";
+        double[] fast = new double[4], wear = new double[4], paid = new double[4];
+        GTRecipe r = gregtech.api.recipe.RecipeMaps.maceratorRecipes.findRecipeQuery().items(ore.copy()).voltage(32).find();
+        int[] winds = { 5, 15, 25, 35 }, lanes = { 2, 4, 8, 16 };
+        int done = 0;
+        for (int w = 0; w < 4; w++) for (int level = 0; level < (w == 1 ? 4 : 1); level++) {
+            SoloSelfTest.fresh(m);
+            m.slots[0] = ore.copy();
+            hub.rotorSlot.put(sail.copy());
+            hub.setActive(true);
+            set(hub, "windStrength", (double) winds[w]);
+            set(hub, "obstructedCrossSection", 0);
+            set(hub, "crossSection", 25);
+            set(hub, "rotationSpeed", 1f);
+            m.overclock = level;
+            int ticks = 0, grind = hub.getGrindPower();
+            while (m.finished == 0 && ticks < 20_000) {
+                m.charge = 1000;
+                m.updateEntity();
+                paid[level] += 1000 - m.charge;
+                ticks++;
+            }
+            bartworks.common.items.ItemStonageRotors kind = (bartworks.common.items.ItemStonageRotors) sail.getItem();
+            int worn = hub.rotorSlot.isEmpty() ? -1 : kind.getDamageOfStack(hub.rotorSlot.get()), used = 64 - (m.slots[0] == null ? 0 : m.slots[0].stackSize);
+            double theirs = 8.0 * r.mDuration * used / lanes[w];
+            boolean strong = winds[w] > kind.getMaxWindStrength(sail);
+            if (strong) {
+                if (m.finished > 0) s += "runs in a wind too strong for its rotor; ";
+                continue;
+            }
+            if (m.finished == 0 || used < 1) {
+                s += "wind " + winds[w] + " x" + (level + 1) + ": status " + m.status + " " + m.kind() + ", power " + grind + "; ";
+                continue;
+            }
+            done++;
+            if (w == 1) {
+                fast[level] = theirs / ticks;
+                wear[level] = worn / (theirs * grind);
+            }
+            if (theirs / ticks < 1.9 || worn < 1 || worn > theirs * grind * .55) s += "wind " + winds[w] + " x" + (level + 1) + String.format(": %d ticks for %d, GregTech's %.0f, wear %d of %.0f; ", ticks, used, theirs, worn, theirs * grind);
+        }
+        SelfTest.log(String.format("RIVAL Gale Mill: %.1f times GregTech's Windmill, x4 %.1f times; wear for the same work %.0f%%, at x4 %.0f%%; no EU; magic at x4 %.0f", fast[0], fast[3], wear[0] * 100, wear[3] * 100, paid[3]));
+        check(done >= 5 && s.isEmpty() && m.euCap() == 0 && paid[0] == 0 && paid[3] > 0 && fast[3] > 7, "Gale Mill: twice GregTech's Windmill in every wind for half the wear, eight times at x4 (" + done + " runs; " + s + ")");
+
+        // the rotor is taken out while it works, a restart, and it goes on
+        SoloSelfTest.fresh(m);
+        m.slots[0] = ore.copy();
+        hub.rotorSlot.put(sail.copy());
+        set(hub, "windStrength", 15.0);
+        for (int i = 0; i < 200 && m.job == null; i++) m.updateEntity();
+        for (int i = 0; i < 5; i++) m.updateEntity();
+        double at = m.job == null ? -1 : m.job.done;
+        hub.rotorSlot.clear();
+        for (int i = 0; i < 20; i++) m.updateEntity();
+        boolean waits = m.job != null && m.job.done <= at + 1e-6 && m.status == TileSoloMachine.ROTOR;
+        NBTTagCompound tag = new NBTTagCompound();
+        m.writeToNBT(tag);
+        m.readFromNBT(tag);
+        m.check();
+        hub.rotorSlot.put(sail.copy());
+        for (int i = 0; i < 20_000 && m.finished == 0; i++) m.updateEntity();
+        int left = m.slots[0] == null ? 0 : m.slots[0].stackSize;
+        check(at > 0 && waits && m.finished == 1 && count(m, null) > 0, "Gale Mill: without its rotor it waits, over a restart too, and then makes the batch once (" + at + ", " + waits + ", " + left + " left, made " + count(m, null) + ")");
+        long[] ns = new long[2];
+        for (int k = 0; k < 2; k++) {
+            SoloSelfTest.fresh(m);
+            hub.rotorSlot.put(sail.copy());
+            long from = 0;
+            int n = 0;
+            for (int i = 0; i < 20_000; i++) {
+                if (k == 1) {
+                    if (i % 200 == 0) hub.rotorSlot.put(sail.copy());
+                    if (m.slots[0] == null) m.slots[0] = ore.copy();
+                    for (int o = 0; o < TileRecipeMachine.OUT; o++) m.slots[TileRecipeMachine.IN + o] = null;
+                }
+                from = System.nanoTime();
+                m.updateEntity();
+                ns[k] += System.nanoTime() - from;
+                n++;
+            }
+            ns[k] /= n;
+        }
+        SelfTest.log(String.format("TPS Gale Mill: %.2f us a tick empty, %.2f us grinding", ns[0] / 1000.0, ns[1] / 1000.0));
+        t.world.setBlockToAir(x, y, z);
     }
 
     // ---- the kitchen ---------------------------------------------------------------------------------------------------------

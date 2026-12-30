@@ -76,6 +76,8 @@ public class TileGrandMachine extends TileSoloMachine {
         if (!MachineProfile.gregTech()) return 0;
         GrandKind k = kind();
         if (k == GrandKind.NAQUADAH_REFINERY) return RefineryWork.wants(this,s);
+        if (k==GrandKind.WINDMILL)
+            return cpw.mods.fml.common.Loader.isModLoaded("IC2") ? WindWork.wants(this,s) : 0;
         return k == GrandKind.ASSEMBLY ? AssemblyWork.wants(this, s) : k == GrandKind.CIRCUIT_LINE ? CircuitWork.wants(this, s) : k == GrandKind.RESEARCH ? ResearchWork.wants(this, s) : 0;
     }
 
@@ -93,6 +95,9 @@ public class TileGrandMachine extends TileSoloMachine {
             return s != null && MachineProfile.canRun(this) && passes(s) && AssemblyWork.slot(this, slot, s);
         if (kind() == GrandKind.LARGE_REACTOR && slot >= 0 && slot < IN) return false;
         if (kind()==GrandKind.BIO_CHAMBER) return false;
+        if (kind()==GrandKind.WINDMILL && slot>=0 && slot<IN)
+            return slot==0 && super.valid(slot,s) && MachineProfile.gregTech() && cpw.mods.fml.common.Loader.isModLoaded("IC2")
+                && WindWork.wants(this,s)!=0;
         if (!super.valid(slot, s)) return false;
         if (kind() == GrandKind.NAQUADAH_REFINERY && slot >= 0 && slot < IN)
             return MachineProfile.gregTech() && RefineryWork.slot(this,slot,s);
@@ -116,7 +121,19 @@ public class TileGrandMachine extends TileSoloMachine {
     }
 
     @Override
+    public int tier() {
+        return kind()==GrandKind.WINDMILL ? 1 : super.tier();
+    }
+
+    @Override
+    boolean pay(int lvl, boolean magic) {
+        if (kind()!=GrandKind.WINDMILL) return super.pay(lvl,magic);
+        return MachineProfile.gregTech() && cpw.mods.fml.common.Loader.isModLoaded("IC2") && WindWork.pay(this,lvl,magic);
+    }
+
+    @Override
     public int parallel() {
+        if (kind()==GrandKind.WINDMILL) return 16;
         GrandKind k = kind();
         if (k == GrandKind.NAQUADAH_REFINERY)
             return MachineProfile.gregTech() ? RefineryWork.parallel(this) : 1;
@@ -140,12 +157,12 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     public long injectEnergyUnits(net.minecraftforge.common.util.ForgeDirection side, long volts, long amps) {
-        return kind().kiln() || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN ? 0 : super.injectEnergyUnits(side, volts, amps);
+        return kind()==GrandKind.WINDMILL || kind().kiln() || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN ? 0 : super.injectEnergyUnits(side, volts, amps);
     }
 
     @Override
     public boolean inputEnergyFrom(net.minecraftforge.common.util.ForgeDirection side) {
-        return !kind().kiln() && kind() != GrandKind.THERMAL_BOILER && kind() != GrandKind.BIO_CHAMBER && kind() != GrandKind.COOLING && kind() != GrandKind.EXTREME && kind() != GrandKind.RAIN && super.inputEnergyFrom(side);
+        return kind()!=GrandKind.WINDMILL && !kind().kiln() && kind() != GrandKind.THERMAL_BOILER && kind() != GrandKind.BIO_CHAMBER && kind() != GrandKind.COOLING && kind() != GrandKind.EXTREME && kind() != GrandKind.RAIN && super.inputEnergyFrom(side);
     }
 
     @Override
@@ -167,7 +184,7 @@ public class TileGrandMachine extends TileSoloMachine {
     double euCap() {
         if (PowerRules.engine(kind())) return volts() * 130.0; // two ticks at x4
         if (PowerRules.source(kind())) return volts() * 256.0;
-        if (kind().kiln() || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN) return 0;
+        if (kind()==GrandKind.WINDMILL || kind().kiln() || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN) return 0;
         return volts() * (double) STORE * AMPS / 2;
     }
 

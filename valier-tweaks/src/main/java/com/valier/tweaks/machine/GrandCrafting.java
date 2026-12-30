@@ -234,6 +234,12 @@ final class GrandCrafting {
                     'H', containment(gregtech.api.casing.Casings.CleanStainlessSteelMachineCasing,1), 'B', "plateBrass", 'K', core);
                 continue;
             }
+            if (k == GrandKind.WINDMILL) {
+                if (!MachineProfile.gregTech() || !cpw.mods.fml.common.Loader.isModLoaded("IC2") || !WindWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k,1),"PDP","BXB","PDP",
+                    'P',"plankWood",'D',Blocks.dispenser,'B',"plateBrass",'X',WindWork.donor());
+                continue;
+            }
             if (k == GrandKind.ALLOY_CRUCIBLE) {
                 gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList machine =
                     gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Industrial_AlloyBlastSmelter;
