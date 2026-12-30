@@ -220,6 +220,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     void work() {
+        if (posed()) return;
         if (job != null && kind() == GrandKind.GREENHOUSE && (!MachineProfile.gregTech() || !GardenWork.ready(this))) {
             status = why == 0 ? STOPPED : why;
             used = level = 0;

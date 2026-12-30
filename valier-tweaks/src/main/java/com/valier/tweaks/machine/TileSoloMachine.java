@@ -248,12 +248,28 @@ public class TileSoloMachine extends TileRecipeMachine
         int good = perfect();
         // Four times the EU for a quarter of the time (GregTech: half), and nothing counts as less than LV
         for (long v = Math.max(eut, ItemVoltageCore.volts(1)) * 4; v <= volts() && power * 4 <= may && time >= 2; v *= 4) {
-            power *= 4;
-            time /= good-- > 0 && time >= 4 ? 4 : 2;
+            // A final 2-3 tick perfect step cannot spend four ticks of
+            // power in one tick. Move exactly the remaining work instead.
+            boolean precise = good-- > 0;
+            double factor = precise ? Math.min(4, time) : 2;
+            power *= precise ? factor : 4;
+            time /= factor;
         }
         j.eut = eut;
         j.power = power * Math.max(1, amps);
         j.total = time;
+    }
+
+    /** After the last partial batch has been sized, settle its fractional
+     * tick into the rate. Keep the exact planned EU and no unpaid carry. */
+    static void wholeBatch(Job j) {
+        if (j.total > 0) {
+            double ticks = Math.ceil(j.total);
+            if (ticks > j.total) {
+                j.power *= j.total / ticks;
+                j.total = ticks;
+            }
+        }
     }
 
     @Override
@@ -292,6 +308,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     void work() {
+        if (posed()) return;
         MachineKind type = kind();
         tickWork();
         if ((clock & 3) == 0 && worldObj != null && (type == GrandKind.RAIN || PowerRules.managed(type))) {
@@ -304,6 +321,18 @@ public class TileSoloMachine extends TileRecipeMachine
     }
 
     private int lastDisplay;
+
+    final boolean posed() {
+        if (!MachineProfile.POSED) return false;
+        status = job == null ? IDLE : RUNNING;
+        level = job == null ? 0 : overclock;
+        int display = job == null ? 0 : level + 1;
+        if (display != lastDisplay || clock % 40 == 0) {
+            lastDisplay = display;
+            sync();
+        }
+        return true;
+    }
 
     private void tickWork() {
         if (tooHigh > 0) tooHigh--;

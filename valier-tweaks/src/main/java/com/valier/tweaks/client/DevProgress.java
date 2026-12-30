@@ -37,7 +37,66 @@ public final class DevProgress {
 
     /** {@code heat}: the compact ore and fluid machines, the two kilns and the three high heat machines instead. */
     static final boolean HEAT = "heat".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
-    static final boolean ENABLED = HEAT || "progress".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
+    /** {@code late} (2.24.0): the nineteen compact and twenty-three large machines from the turbines on: idle, x1, x2, x3 and x4. */
+    static final boolean LATE = "late".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
+    private static final SoloKind[] FEW = java.util.Arrays.copyOfRange(SoloKind.values(), SoloKind.STEAM_TURBINE.ordinal(), SoloKind.values().length);
+    private static final GrandKind[] MANY = java.util.Arrays.copyOfRange(GrandKind.values(), GrandKind.TEMPEST.ordinal(), GrandKind.values().length);
+    private static final int WIDE = 20, BACK = 24;
+
+    private static void late() {
+        for (int k = 0; k < FEW.length; k++) for (int n = 0; n < 2; n++)
+            view(FEW[k].name().toLowerCase() + (n == 0 ? "-day" : "-night"), k * 14 + 6, 3.4, -5.4, 0, 14, n == 0 ? 5000 : 13400, 0);
+        String[] state = { "-0-idle", "-1-working", "-2-x2", "-3-x3", "-4-x4" };
+        for (int k = 0; k < MANY.length; k++) {
+            int[] s = MachineShots.size(MANY[k]);
+            double back = 1.4 + .75 * Math.max(Math.max(s[0], s[1]), s[2]);
+            for (int n = 0; n < 5; n++) if (n != 2 && n != 3 || k % 8 == 0)
+                view(MANY[k].id() + state[n], n * WIDE - back, back * .95, BACK + k * BACK - back, -42, 18, n < 4 ? 5000 : 13400, 0);
+            view(MANY[k].id() + "-5-back", WIDE + back, back * .95, BACK + k * BACK + s[1] - 1 + back, 138, 18, 5000, 0);
+            view(MANY[k].id() + "-6-turned", 5 * WIDE + (k % 3 == 1 ? 0 : k % 3 == 2 ? s[1] / 2.0 : -s[1] / 2.0) - back, back * .95 + 2, BACK + k * BACK - back - (k % 3 == 1 ? s[1] : 0), -44, 22, 5000, 0);
+        }
+        int[] menu = { GrandKind.ASSEMBLY.ordinal(), GrandKind.GREENHOUSE.ordinal(), GrandKind.FUSION.ordinal(), GrandKind.LAPIDARY.ordinal() };
+        for (int i = 0; i < menu.length; i++) view("menu-" + GrandKind.values()[menu[i]].id(), WIDE, 4, BACK + (menu[i] - MANY[0].ordinal()) * BACK - 6, 0, 10, 5000, 1 + i);
+        view("menu-crop", (SoloKind.CROP_MANAGER.ordinal() - FEW[0].ordinal()) * 14 + 6, 3, -5, 0, 10, 5000, 5);
+    }
+
+    private static void keepLate(WorldServer w, EntityPlayerMP p) {
+        for (int k = 0; k < FEW.length; k++) for (int n = 1; n < 5; n++) MachineShots.keepSolo(w, k * 14 + n * 3, y0 + 1, 0, 4, n - 1);
+        for (int k = 0; k < MANY.length; k++) {
+            for (int n = 1; n < 5; n++) MachineShots.keepSolo(w, n * WIDE, y0, BACK + k * BACK, 8, n - 1);
+            MachineShots.keepSolo(w, 5 * WIDE, y0, BACK + k * BACK, 8, 0);
+        }
+        int a = ask;
+        if (a == done) return;
+        GrandKind[] menu = { GrandKind.ASSEMBLY, GrandKind.GREENHOUSE, GrandKind.FUSION, GrandKind.LAPIDARY };
+        if (a >= 1 && a <= 4) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, WIDE, y0, BACK + (menu[a - 1].ordinal() - MANY[0].ordinal()) * BACK);
+        if (a == 5) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, (SoloKind.CROP_MANAGER.ordinal() - FEW[0].ordinal()) * 14 + 6, y0 + 1, 0);
+        done = a;
+    }
+
+    /** One row of machines a tick, so that no tick is long. */
+    private static int laid;
+
+    private static boolean buildLate(WorldServer w) {
+        if (laid == 0) {
+            y0 = w.getHeightValue(0, 0);
+            w.getGameRules().setOrCreateGameRule("doDaylightCycle", "false");
+            w.getGameRules().setOrCreateGameRule("doMobSpawning", "false");
+            for (int k = 0; k < FEW.length; k++) for (int n = 0; n < 5; n++) {
+                w.setBlock(k * 14 + n * 3, y0, 0, Blocks.stonebrick);
+                MachineShots.solo(w, k * 14 + n * 3, y0 + 1, 0, FEW[k], 2);
+            }
+        } else {
+            int k = laid - 1;
+            for (int n = 0; n < 5; n++) MachineShots.grand(w, n * WIDE, y0, BACK + k * BACK, MANY[k], 2, true);
+            MachineShots.grand(w, 5 * WIDE, y0, BACK + k * BACK, MANY[k], 3 + k % 3, true);
+        }
+        if (++laid <= MANY.length) return false;
+        ValierTweaks.LOG.info("[DevProgress] built at {}", y0);
+        return true;
+    }
+
+    static final boolean ENABLED = HEAT || LATE || "progress".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
     private static final SoloKind[] SMALL = { SoloKind.SIPHON, SoloKind.ROCK_BREAKER, SoloKind.SIFTER, SoloKind.ORE_WASHER };
     private static final GrandKind[] LARGE = { GrandKind.COKERY, GrandKind.BLOOM, GrandKind.INFERNAL, GrandKind.RETORT, GrandKind.ALLOY_CRUCIBLE };
     private static final int ROW = 22, NEXT = 16, FACES = 80;
@@ -76,7 +135,8 @@ public final class DevProgress {
     }
 
     static {
-        if (HEAT) heat();
+        if (LATE) late();
+        else if (HEAT) heat();
         else water();
     }
 
@@ -139,11 +199,16 @@ public final class DevProgress {
         EntityPlayerMP p = (EntityPlayerMP) w.playerEntities.get(0);
         if (!built) {
             if (++wait < 40) return;
-            build(w);
+            if (LATE && !buildLate(w)) return;
+            if (!LATE) build(w);
             built = true;
             return;
         }
         w.setWorldTime(clock);
+        if (LATE) {
+            keepLate(w, p);
+            return;
+        }
         if (HEAT) {
             for (int k = 0; k < SMALL.length; k++) for (int n = 1; n < 3; n++) MachineShots.keepSolo(w, k * 12 + n * 3, y0 + 1, 0, 3, n == 2 ? 3 : 0);
             for (int k = 0; k < LARGE.length; k++) {
@@ -238,7 +303,7 @@ public final class DevProgress {
             mc.launchIntegratedServer("valier-devprogress", "valier-devprogress", s);
             return;
         }
-        if (++ticks > 20 * 60 * 4 || shot >= VIEWS.size()) {
+        if (++ticks > 20 * 60 * (LATE ? 7 : 4) || shot >= VIEWS.size()) {
             ValierTweaks.LOG.info("[DevProgress] DONE {} of {}", shot, VIEWS.size());
             closing = true;
             mc.shutdown();

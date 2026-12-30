@@ -113,6 +113,11 @@ public final class MachineShots {
         w.markBlockForUpdate(x, y, z);
     }
 
+    /** Its width, depth and height. */
+    public static int[] size(GrandKind k) {
+        return new int[] { k.shape.width(), k.shape.min(), k.shape.baseHeight() };
+    }
+
     /** With that many optional sections (2.23.0). */
     public static void grand(World w, int x, int y, int z, GrandKind kind, int facing, int sections) {
         grand(w, x, y, z, kind, facing, true);

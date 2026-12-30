@@ -194,15 +194,26 @@ final class ElevatorWork extends SoloWork {
                 return;
             }
             long normal = voltage * Math.min(amps, 2 * tier);
-            int level = m.overclock > 0 && m.overclock <= 3 ? m.overclock : 0;
-            long budget = 0;
-            for (; level >= 0; level--) {
-                double premium = level == 0 ? 0 : m.drain(level);
-                if (m.charge < premium) continue;
-                long funds = (long) Math.max(m.eu, (m.charge - premium) * TileSoloMachine.EU_PER_CHARGE);
-                long limit = voltage * Math.min(amps, 2 * tier * TileRecipeMachine.MULT[level]);
-                budget = Math.min(limit, funds);
-                if (level == 0 || budget > normal) break;
+            // Grid draw stays inside the normal ceiling. Any boost is
+            // genuine charge conversion at the same 32 EU rate as pay().
+            int requested = m.overclock > 0 && m.overclock <= 3 ? m.overclock : 0;
+            if (requested > 0 && m.charge < m.drain(requested)) requested = 0;
+            double unit = TileSoloMachine.EU_PER_CHARGE;
+            long baseCost = Math.min(normal, (long) Math.max(m.eu, m.charge * unit));
+            long budget = baseCost;
+            int level = 0;
+            if (baseCost == normal) {
+                double free = m.charge - (m.eu >= baseCost ? 0 : baseCost / unit);
+                for (int i = 1; i <= requested; i++) {
+                    double fee = m.drain(i);
+                    if (!(fee > 0 && free >= fee)) continue;
+                    long limit = voltage * Math.min(amps, 2 * tier * TileRecipeMachine.MULT[i]);
+                    long extra = Math.min(limit - normal, (long) ((free - fee) * unit));
+                    if (extra > budget - normal) {
+                        budget = normal + extra;
+                        level = i;
+                    }
+                }
             }
             if (budget <= 0) {
                 sleep(m, view, TileRecipeMachine.NO_POWER, "Need EU or more magical charge");
@@ -213,7 +224,7 @@ final class ElevatorWork extends SoloWork {
             int first = Math.floorMod(m.own.getInteger(CURSOR), n), next = first;
             int touched = 0;
             long sent = 0;
-            double reservedCharge = level == 0 ? 0 : m.drain(level);
+            double reservedCharge = (level == 0 ? 0 : m.drain(level)) + (budget - baseCost) / unit;
             boolean reserved = false;
             for (int i = 0; i < n && touched < BURST && sent < budget; i++) {
                 int index = (first + i) % n;
@@ -230,7 +241,7 @@ final class ElevatorWork extends SoloWork {
                 if (!reserved) {
                     // Reserve a single whole tick before the first GT mutation.
                     // Refusal cannot leak even the first packet.
-                    if (!m.pay((double) budget, reservedCharge)) {
+                    if (!m.pay((double) baseCost, reservedCharge)) {
                         sleep(m, view, TileRecipeMachine.NO_POWER, "Insufficient energy for transfer");
                         return;
                     }
@@ -250,14 +261,15 @@ final class ElevatorWork extends SoloWork {
             if (reserved) {
                 // Pay only the measured delta and least boost that covers it.
                 // Restore the normal EU-first choice after partial acceptance.
-                if (m.onMagic && m.eu >= sent) {
-                    m.charge += budget / TileSoloMachine.EU_PER_CHARGE;
-                    m.eu -= sent;
+                long baseUsed = Math.min(baseCost, sent);
+                if (m.onMagic && m.eu >= baseUsed) {
+                    m.charge += baseCost / unit;
+                    m.eu -= baseUsed;
                     m.onMagic = false;
-                } else if (m.onMagic) m.charge += (budget - sent) / TileSoloMachine.EU_PER_CHARGE;
-                else m.eu += budget - sent;
-                m.charge += reservedCharge - (usedBoost == 0 ? 0 : m.drain(usedBoost));
-                m.used = sent;
+                } else if (m.onMagic) m.charge += (baseCost - baseUsed) / unit;
+                else m.eu += baseCost - baseUsed;
+                m.charge += reservedCharge - (usedBoost == 0 ? 0 : m.drain(usedBoost)) - (sent - baseUsed) / unit;
+                m.used = baseUsed;
             }
             if (sent == 0) {
                 sleep(m, view, TileRecipeMachine.IDLE, "Waiting for an enabled connected module with free capacity");

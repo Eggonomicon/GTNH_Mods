@@ -280,6 +280,7 @@ final class CircuitWork extends SoloWork {
             j.total *= (double) all / p;
             j.parallel = p = all;
         }
+        TileSoloMachine.wholeBatch(j);
         if (!pcb) j.extra.setInteger(IMPRINT, imprint.id);
         // One payment, the imprint apart from the parts
         r.consumeInput(p, liquids, items);

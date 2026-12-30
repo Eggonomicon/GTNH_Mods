@@ -208,7 +208,7 @@ final class AssemblyWork extends SoloWork {
                 if (n < fixed) return false;
                 n = fixed;
             } else if (n > once) { // a short job takes more parts instead
-                double time = cost(m, r, once).total;
+                double time = job(m, Collections.<ItemStack>emptyList(), once, r.mEUt, r.mDuration).total;
                 n = Math.min(n, time < TileSoloMachine.BATCH ? (int) Math.ceil(TileSoloMachine.BATCH / time) * once : once);
             }
             ItemStack[] output = { r.mOutput };
@@ -295,6 +295,7 @@ final class AssemblyWork extends SoloWork {
         int once = Math.min(n, m.atOnce(r.mEUt, 1, m.parallel()));
         TileRecipeMachine.Job j = job(m, Collections.<ItemStack>emptyList(), once, r.mEUt, r.mDuration);
         j.total *= (double) n / once;
+        TileSoloMachine.wholeBatch(j);
         j.made = n;
         return j;
     }

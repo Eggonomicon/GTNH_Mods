@@ -345,8 +345,13 @@ public abstract class TileRecipeMachine extends TileMachine {
     void work() {
         used = 0;
         level = 0;
-        if (clock % 5 == 0 || holding) giveOut();
-        if (holding) unload();
+        // Retry a blocked 64-stack spill on the normal output cadence.
+        // An extraction or inventory change wakes it on the next tick.
+        if (clock % 5 == 0) giveOut();
+        if (holding && (changed || clock % 5 == 0)) {
+            changed = false;
+            unload();
+        }
         boolean on = MachineProfile.canRun(this) && allowed();
         if (job == null && on) next();
         if (job == null || !on) {

@@ -179,6 +179,7 @@ final class SteamRecipes {
             j.total *= (double) all / p;
             j.parallel = p = all;
         }
+        if (solo != null) TileSoloMachine.wholeBatch(j);
         r.consumeInput(p, fl, in);
         for (int i = 0; i < TileRecipeMachine.IN; i++) if (m.slots[i] != null && m.slots[i].stackSize <= 0) m.slots[i] = null;
         for (int i = 0; i < m.fluidIn.length; i++) if (m.fluidIn[i] != null && m.fluidIn[i].amount <= 0) m.fluidIn[i] = null;

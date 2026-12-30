@@ -53,6 +53,8 @@ public final class MachineProfile {
     }
 
     /** The dev client's pictures show machines at made-up work without GregTech. */
+    /** The picture mode of 2.24.0: a machine with a job in it is shown at work, whatever its own work would say. */
+    static final boolean POSED = "late".equals(System.getProperty("valiertweaks.devclient"));
     private static final boolean PICTURES = !System.getProperty("valiertweaks.devclient", "alone")
         .equals("alone");
 

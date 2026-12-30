@@ -251,6 +251,7 @@ final class ComponentWork extends SoloWork {
             j.total *= (double) all / p;
             j.parallel = p = all;
         }
+        TileSoloMachine.wholeBatch(j);
         j.extra = new NBTTagCompound();
         j.extra.setInteger(CASE, tier);
         j.extra.setInteger(CORE, m.tier());
