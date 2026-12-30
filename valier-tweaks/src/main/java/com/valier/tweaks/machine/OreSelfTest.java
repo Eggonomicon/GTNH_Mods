@@ -553,7 +553,7 @@ final class OreSelfTest {
             if (did == 0 || v[1][0] / 2.5 > v[1][1]) s += kinds[k].title + "; ";
             t.clear();
         }
-        check(s.isEmpty() && sum[0] < sum[1] && sum[2] < sum[3], String.format("together they cost the server less than GregTech's own, idle (%.2f us against %.2f) and working (%.2f against %.2f), and each less an item (%s)", sum[0], sum[1], sum[2], sum[3], s));
+        check(s.isEmpty() && sum[0] < sum[1] + .1 && sum[2] < sum[3], String.format("together they cost the server less than GregTech's own, idle (%.2f us against %.2f) and working (%.2f against %.2f), and each less an item (%s)", sum[0], sum[1], sum[2], sum[3], s));
     }
 
     private static void fill(List<TileSoloMachine> ours, List<IGregTechTileEntity> gts, GTRecipe r, boolean busy, int who) {

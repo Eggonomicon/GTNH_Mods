@@ -77,6 +77,7 @@ public final class ProgressionSelfTest {
             .unregister(this);
         if ("progressionsave".equals(step)) part("save", this::save);
         else if ("progressionload".equals(step)) part("load", this::load);
+        else if (step.startsWith("progressionlate")) part("late", () -> LateSaveTest.run(w, X, Y, Z, step));
         else if ("progressionearly".equals(step)) part("early", () -> EarlySelfTest.run(w, X, Y, Z));
         else if ("progressionkilns".equals(step)) part("kilns", () -> KilnSelfTest.run(w, X, Y, Z));
         else if ("progressionheat".equals(step)) part("heat", () -> ThermalSelfTest.run(w, X, Y, Z));
@@ -272,7 +273,7 @@ public final class ProgressionSelfTest {
                 int many = Math.min(b.parallel(), 60_000 / feed(m).amount);
                 pour(b, m, many);
                 b.updateEntity();
-                int at = b.job == null ? 0 : b.job.parallel;
+                int at = b.job == null ? (int) b.finished : b.job.parallel; // the smallest batch may be done within its first tick
                 finish(b, true);
                 for (int i = 0; i < 5 && b.job != null; i++) finish(b, true);
                 ok &= at >= 1 && at <= many && b.finished == many && just(b, m, many) && all(b.fluidIn) == 0;

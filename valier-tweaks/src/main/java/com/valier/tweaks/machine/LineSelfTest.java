@@ -35,6 +35,13 @@ final class LineSelfTest {
     private TileGrandMachine m;
     private double eu;
     private int ticks;
+    private long nanos, steps;
+
+    /** What it cost the server so far, starting jobs included. */
+    private void cost() {
+        SelfTest.log(String.format("TPS %s: %.2f us a tick over %d ticks at work", m.kind().title, nanos / 1000.0 / Math.max(1, steps), steps));
+        nanos = steps = 0;
+    }
 
     private LineSelfTest(SoloWorkSelfTest t) {
         this.t = t;
@@ -48,21 +55,28 @@ final class LineSelfTest {
     static void go(SoloWorkSelfTest t) {
         LineSelfTest l = new LineSelfTest(t);
         l.boards();
+        l.cost();
         t.clear();
         l.circuits();
+        l.cost();
         t.clear();
         l.assembly();
+        l.cost();
         t.clear();
         l.research();
+        l.cost();
     }
 
     static void heavy(SoloWorkSelfTest t) {
         LineSelfTest l = new LineSelfTest(t);
         l.components();
+        l.cost();
         t.clear();
         l.fusion();
+        l.cost();
         t.clear();
         l.siphon();
+        l.cost();
     }
 
     private void put(int a, int h, int d, Block b, int meta) {
@@ -254,17 +268,23 @@ final class LineSelfTest {
                     all++;
                     eu = ticks = 0;
                     long got = 0;
+                    double spent = 0;
+                    int last = 0;
                     for (int i = 0; i < 400; i++) {
                         step();
-                        if (m.fluidOut[0] != null && m.fluidOut[0].isFluidEqual(gas)) got += m.fluidOut[0].amount;
+                        if (m.fluidOut[0] != null && m.fluidOut[0].isFluidEqual(gas)) {
+                            got += m.fluidOut[0].amount;
+                            last = ticks;
+                            spent = eu;
+                        }
                         m.fluidOut[0] = null;
                     }
-                    double theirs = 400.0 / (int) (20 / 2.1) * gas.amount; // GregTech's strokes with the same coils
+                    double theirs = (double) last / (int) (20 / 2.1) * gas.amount; // GregTech's strokes with the same coils
                     double x = got / theirs;
                     int kept = 0;
                     for (int i = 0; i < TileRecipeMachine.IN; i++) if (m.slots[i] != null) kept += m.slots[i].stackSize;
-                    if (x < 1.1 || kept != 64 * depth) s += r.planet + " depth " + depth + " " + String.format("%.2f", x) + "x status " + m.status + "; ";
-                    said += r.planet.replace("planet.", "") + " " + depth + " " + gas.getLocalizedName() + String.format(" %.1fx for %.0f%% of the EU a bucket, ", x, 100 * (eu / got) / ((double) raw * (int) (20 / 2.1) / gas.amount));
+                    if (x < 1.5 || kept != 64 * depth) s += r.planet + " depth " + depth + " " + String.format("%.2f", x) + "x status " + m.status + "; ";
+                    said += r.planet.replace("planet.", "") + " " + depth + " " + gas.getLocalizedName() + String.format(" %.1fx for %.0f%% of the EU a bucket, ", x, 100 * (spent / got) / ((double) raw * (int) (20 / 2.1) / gas.amount));
                 }
                 cpw.mods.fml.relauncher.ReflectionHelper.setPrivateValue(net.minecraft.world.World.class, t.world, was, "provider", "field_73011_w");
             }
@@ -319,7 +339,10 @@ final class LineSelfTest {
     private void step() {
         m.eu = m.euCap();
         m.cleanroom = CLEAN;
+        long from = System.nanoTime();
         m.updateEntity();
+        nanos += System.nanoTime() - from;
+        steps++;
         eu += m.euCap() - m.eu;
         ticks++;
     }

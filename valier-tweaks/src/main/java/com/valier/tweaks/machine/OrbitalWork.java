@@ -19,7 +19,7 @@ import micdoodle8.mods.galacticraft.api.world.IOrbitDimension;
 /** The orbital machine never invokes the single-block water collector or a generic fluid recipe. */
 final class OrbitalWork extends SoloWork {
     /** Its time and so its EU beside GregTech's. */
-    private static final double FASTER = .75;
+    private static final double FASTER = .5;
 
     static boolean available() {
         return Loader.isModLoaded("gregtech") && Loader.isModLoaded("IC2")

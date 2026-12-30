@@ -53,7 +53,8 @@ public final class DevProgress {
             for (int n = 0; n < 5; n++) if (n != 2 && n != 3 || k % 8 == 0)
                 view(MANY[k].id() + state[n], n * WIDE - back, back * .95, BACK + k * BACK - back, -42, 18, n < 4 ? 5000 : 13400, 0);
             view(MANY[k].id() + "-5-back", WIDE + back, back * .95, BACK + k * BACK + s[1] - 1 + back, 138, 18, 5000, 0);
-            view(MANY[k].id() + "-6-turned", 5 * WIDE + (k % 3 == 1 ? 0 : k % 3 == 2 ? s[1] / 2.0 : -s[1] / 2.0) - back, back * .95 + 2, BACK + k * BACK - back - (k % 3 == 1 ? s[1] : 0), -44, 22, 5000, 0);
+            double half = s[1] / 2.0; // it lies behind its front, whichever way that looks
+            view(MANY[k].id() + "-6-turned", 5 * WIDE + (k % 3 == 1 ? half : k % 3 == 2 ? -half : 0) - back, back * .95 + 1, BACK + k * BACK - (k % 3 == 0 ? half : 0) - back - half, -42, 20, 5000, 0);
         }
         int[] menu = { GrandKind.ASSEMBLY.ordinal(), GrandKind.GREENHOUSE.ordinal(), GrandKind.FUSION.ordinal(), GrandKind.LAPIDARY.ordinal() };
         for (int i = 0; i < menu.length; i++) view("menu-" + GrandKind.values()[menu[i]].id(), WIDE, 4, BACK + (menu[i] - MANY[0].ordinal()) * BACK - 6, 0, 10, 5000, 1 + i);
@@ -66,6 +67,7 @@ public final class DevProgress {
             for (int n = 1; n < 5; n++) MachineShots.keepSolo(w, n * WIDE, y0, BACK + k * BACK, 8, n - 1);
             MachineShots.keepSolo(w, 5 * WIDE, y0, BACK + k * BACK, 8, 0);
         }
+        if (Math.abs(p.posX - px) + Math.abs(p.posZ - pz) > 12) p.playerNetServerHandler.setPlayerLocation(px, y0 + 12, pz, 0, 0); // the chunks come with it
         int a = ask;
         if (a == done) return;
         GrandKind[] menu = { GrandKind.ASSEMBLY, GrandKind.GREENHOUSE, GrandKind.FUSION, GrandKind.LAPIDARY };
@@ -76,6 +78,7 @@ public final class DevProgress {
 
     /** One row of machines a tick, so that no tick is long. */
     private static int laid;
+    private static volatile double px, pz;
 
     private static boolean buildLate(WorldServer w) {
         if (laid == 0) {
@@ -315,6 +318,8 @@ public final class DevProgress {
         Object[] v = VIEWS.get(shot);
         int in = t - 80 - shot * 34, want = (Integer) v[7];
         clock = (Long) v[6];
+        px = (Double) v[1];
+        pz = (Double) v[3];
         DevClient.camera(mc, (Double) v[1] + .5, y0 + (Double) v[2], (Double) v[3] + .5, ((Double) v[4]).floatValue(), ((Double) v[5]).floatValue());
         mc.gameSettings.hideGUI = want == 0;
         if (want == 0 && mc.currentScreen != null) mc.displayGuiScreen(null);
