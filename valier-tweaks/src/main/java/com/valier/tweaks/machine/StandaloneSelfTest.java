@@ -483,7 +483,11 @@ public final class StandaloneSelfTest {
         b.setTag(TileArcaneBoiler.TAG_STEAM, "workshop-steam");
         s.setTag(TileSteamMachine.TAG_STEAM, "workshop-steam");
         w.setSpawnLocation(x, y, z);
-        for (int i = 0; i < 3000; i++) b.updateEntity(); // hot, and steam in the barrel
+        for (int i = 0; i < 3000; i++) { // hot, and steam in the barrel
+            b.water = 16_000;
+            b.updateEntity();
+        }
+        b.setTag(TileArcaneBoiler.TAG_STEAM, ""); // what it makes now stays in it, for its gauge
         FMLCommonHandler.instance()
             .bus()
             .register(new Guest(x, y, z));

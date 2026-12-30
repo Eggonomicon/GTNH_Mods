@@ -165,6 +165,13 @@ public final class SelfTest {
             runAll(sender, "all".equals(step) ? ALL : step.substring(4).split(","));
             return;
         }
+        if (step.startsWith("grandsave") || step.startsWith("grandload") || step.startsWith("grandcost")) { // 2.22.0, opt-in
+            passed = failed = 0;
+            failures.clear();
+            stepName = step;
+            com.valier.tweaks.machine.GrandSaveTest.start(step);
+            return;
+        }
         if (!"trees".equals(step) && !"peaceful".equals(step) && !"boilers".equals(step) && !"lootspawner".equals(step)
             && !"xpcrafter".equals(step) && !"railboiler".equals(step) && !"mod".equals(step) && !"pipes".equals(step) && !"pipeperf".equals(step)
             && !"barrels".equals(step) && !"barrelperf".equals(step) && !"barrelcontroller".equals(step) && !"barrelskins".equals(step) && !"tankbarrels".equals(step) && !"tankcontroller".equals(step) && !"aestorage".equals(step) && !"conduits".equals(step) && !"conduitperf".equals(step) && !"machines".equals(step) && !"steammachines".equals(step) && !"solomachines".equals(step) && !"soloworks".equals(step) && !"grandmachines".equals(step) && !"recipedump".equals(step) && !"satchels".equals(step)

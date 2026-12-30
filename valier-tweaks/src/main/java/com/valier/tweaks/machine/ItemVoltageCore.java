@@ -69,7 +69,7 @@ public class ItemVoltageCore extends Item {
     @Override
     @SideOnly(Side.CLIENT)
     public void getSubItems(Item item, CreativeTabs tab, List list) {
-        for (int t = MIN; t <= MAX; t++) list.add(new ItemStack(item, 1, t));
+        if (MachineProfile.gregTech()) for (int t = MIN; t <= MAX; t++) list.add(new ItemStack(item, 1, t));
     }
 
     @Override

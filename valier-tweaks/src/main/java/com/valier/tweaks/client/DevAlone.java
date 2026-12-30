@@ -114,7 +114,7 @@ public final class DevAlone {
             check(mc.theWorld.getBlock(x - 5, y + 1, z + 2) == ModBlocks.arcaneBoiler && mc.theWorld.getBlock(x + 5, y + 1, z + 2) == ModBlocks.steamMachine,
                 "both machines are in front of the player");
             check(MachineProfile.steam()
-                .getIcon() != null || !Loader.isModLoaded("Railcraft"), "the steam has a picture (" + MachineProfile.steam()
+                .getIcon() != null, "the steam has a picture (" + MachineProfile.steam()
                     .getIcon() + ")");
             listed();
             if (Loader.isModLoaded("NotEnoughItems")) Nei.load();
