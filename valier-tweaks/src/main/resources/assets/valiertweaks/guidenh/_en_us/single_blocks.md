@@ -127,6 +127,8 @@ Put blaze powder, Ember, shards or wisp essence in the machine, name a barrel of
 - **Tags:** write the name of a linked Valier Barrel or fluid barrel on the menu's **Tags** page. It takes from that barrel and gives to it, with no pipes. Several names go in one box with commas between them. Wireless pipe faces with the tag work too.
 - **Filter:** the six filter places limit what it takes. Empty means everything it can use.
 
+See [Processing salt](salt_processing.md) for the two reactor salt machines.
+
 ## All of them
 
 | Machine | Does what |

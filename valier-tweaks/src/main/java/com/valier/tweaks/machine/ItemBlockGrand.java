@@ -120,6 +120,11 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "The circuit sets a smaller reach. Needs 144 mB of molten concrete a block.");
             return;
         }
+        if (k == GrandKind.SOLAR_TOWER) {
+            tip.add(g + "EV core or better. Sun and 36 to 340 Solar Tower Reflectors heat cold solar salt.");
+            tip.add(l + "Keep a full ring under open sky. Feed magic for faster heating after warm-up.");
+            return;
+        }
         if (k == GrandKind.MANUAL) {
             tip.add(g + "HV core minimum. Select Direct up or Direct down with the buffer empty.");
             tip.add(g + "One winding floor per tier. Feed the rear inlet and draw from the roof.");
@@ -183,6 +188,23 @@ public class ItemBlockGrand extends ItemBlock {
         if (k == GrandKind.COOLING || k == GrandKind.EXTREME) {
             tip.add(g + k.tip());
             tip.add(l + "Fixed 5 x 7 x 5. It needs no EU: only its magic overclock costs charge.");
+            return;
+        }
+        if (k == GrandKind.NUCLEAR_SALT) {
+            tip.add(g + "IV core or better. Keep two air outlets above the roof open.");
+            tip.add(l + "Fit 58 IV casings, 30 insulated, two matching IV+ energy hatches, two IV mufflers and maintenance.");
+            tip.add(l + "Set the dial. Feed two fluids directly from the plant recipe.");
+            return;
+        }
+        if (k == GrandKind.SPARGE) {
+            tip.add(g + "IV. 45 sparge tower exteriors in slot 1, maintenance hatch in slot 2.");
+            tip.add(l + "Clear the central column. Feed gas and salt, drain all seven fluids.");
+            return;
+        }
+        if (k == GrandKind.FUEL_PROCESSING) {
+            tip.add(g + "EV+ core and hatch. Fluid-only recipes. Clear the level 2 rear vent.");
+            tip.add(l + "Slots 1-4 need 17 seals, 7 structural, 5 containment and 4 shields.");
+            tip.add(l + "5-7 maintenance, LuV muffler, power. 8-9 extra EV fluid inputs.");
             return;
         }
         if (k == GrandKind.OXIDE) {

@@ -137,6 +137,8 @@ final class GrandCrafting {
                 return new Object[] { 3, ItemList.Component_Grinder_Diamond, ItemList.Electric_Motor_HV };
             case MANUAL:
                 return new Object[] { 3, ManualWork.donor(), ItemList.Emitter_HV };
+            case SPARGE:
+                return new Object[] { 6, SpargeWork.donor(), ItemList.Electric_Pump_LuV };
             case OXIDE:
                 return new Object[] { 4, OxideWork.donor(), ItemList.Electric_Pump_EV };
             case THERMAL_WELL:
@@ -400,6 +402,51 @@ final class GrandCrafting {
                     continue;
                 }
                 if (!OxideWork.available()) continue;
+            }
+            if (k == GrandKind.SOLAR_TOWER) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!SolarTowerWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "IHO", "BKB", 'C', ValierRecipes.circuit(4),
+                    'X', SolarTowerWork.donor(), 'I', SolarTowerWork.input(), 'O', SolarTowerWork.output(), 'H', SoloCrafting.HULL[4],
+                    'B', brass, 'K', core);
+                continue;
+            }
+            if (k == GrandKind.SPARGE) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!SpargeWork.available()) continue;
+            }
+            if (k == GrandKind.NUCLEAR_SALT) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!NuclearSaltWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "IXO", "LCM", "BKB",
+                    'I', NuclearSaltWork.input(), 'X', NuclearSaltWork.donor(), 'O', NuclearSaltWork.output(),
+                    'L', NuclearSaltWork.inputBus(), 'C', ValierRecipes.circuit(5), 'M', NuclearSaltWork.outputBus(),
+                    'B', brass, 'K', core);
+                continue;
+            }
+            if (k == GrandKind.FUEL_PROCESSING) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!FuelProcessingWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "IXI", "CHO", "BKB",
+                    'I', FuelProcessingWork.input(), 'X', FuelProcessingWork.donor(), 'O', FuelProcessingWork.output(),
+                    'C', ValierRecipes.circuit(6), 'H', SoloCrafting.HULL[6], 'B', brass, 'K', core);
+                continue;
             }
             Object[] o = of(k);
             int t = (Integer) o[0];

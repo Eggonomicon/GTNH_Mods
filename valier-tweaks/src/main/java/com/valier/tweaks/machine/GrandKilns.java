@@ -57,6 +57,10 @@ final class GrandKilns {
         if ("mantle_well".equals(id)) return "BCB/BKB/BHH|FGF/.K./F.F|F.F/.K./F.F|F.F/.K./F.F|F.F/.K./F.F|.K./.K./.K.|.../.K./...";
         if ("runic_step_tower".equals(id)) return "BCB/BBB/HBH|FGF/GKG/FGF|FGF/GKG/FGF|BBB/BBB/BBB";
         if ("aether_oxide_cell".equals(id)) return "BCB/HBH/BBB/BBB/HBH|FBF/GKG/GKG/GKG/FBF|BBB/FBF/BKB/FBF/BBB";
+        if ("heliostat_spire".equals(id)) return "BBCBB/BBBBB/BBKBB/BBBBB/BHBHB|FGGGF/GBBBG/GBKBG/GBBBG/FGGGF|...../.FGF./.GKG./.FGF./.....|...../.FGF./.GKG./.FGF./.....|...../.FGF./.GKG./.FGF./.....|...../.FGF./.GKG./.FGF./.....|...../.FGF./.GKG./.FGF./.....|FBBBF/BGGGB/BGKGB/BGGGB/FBBBF|FGGGF/G...G/G.K.G/G...G/FGGGF|..F../.BGB./FGKGF/.BGB./..F..";
+        if ("aether_sparge_tower".equals(id)) return "BCB/HBH/BHH|FGF/G.G/FHF|FGF/G.G/FHF|FGF/G.G/FHF|FGF/G.G/FHF|FGF/G.G/FHF|FGF/G.G/FHF|FBF/BKB/FHF";
+        if ("prismatic_salt_works".equals(id)) return "BBBBCBBBB/BKBBKBBKB/BHBBBBBHB|FGFGBGFGF/GKGFKFGKG/FGFGBGFGF|FGFGBGFGF/GKGFKFGKG/FGFGBGFGF|FGFGBGFGF/GKGFKFGKG/FGFGBGFGF|FBFBBBFBF/BKBGKGBKB/FBFBBBFBF";
+        if ("aether_fuel_refinery".equals(id)) return "BCB/HBH/HHH|FHF/KBK/FHF|.G./GKG/.G.|.G./GKG/.G.|.F./FKF/.F.|.G./GKG/.G.|.G./GKG/.G.|.../.B./...";
         return GrandLayouts.of(id);
     }
 

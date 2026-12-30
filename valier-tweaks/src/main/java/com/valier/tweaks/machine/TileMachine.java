@@ -396,6 +396,10 @@ public abstract class TileMachine extends TileMachineIO {
     /** What touches it: {tile, its side towards us, steam may go there}. */
     private void scan() {
         around.clear();
+        if (this instanceof TileGrandMachine && ((TileGrandMachine) this).kind() == GrandKind.SOLAR_TOWER
+            && (overclock == 0 || charge >= chargeCap() || !MachineProfile.gregTech()
+                || !SolarTowerWork.enabled((TileGrandMachine) this) || worldObj.provider == null
+                || worldObj.provider.hasNoSky || !worldObj.isDaytime())) return;
         if (this instanceof TileGrandMachine && ((TileGrandMachine) this).kind() == GrandKind.MANUAL
             && (((TileGrandMachine) this).eu <= 0 || overclock == 0 || charge >= chargeCap() || !allowed())) return;
         int l = length;

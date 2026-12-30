@@ -44,6 +44,8 @@ abstract class GrandWork extends SoloWork {
 
     private static SoloWork make(GrandKind k) {
         switch (k) {
+            case SOLAR_TOWER:
+                return MachineProfile.gregTech() && SolarTowerWork.available() ? new SolarTowerWork() : null;
             case MANUAL:
                 return MachineProfile.gregTech() && ManualWork.available() ? new ManualWork() : null;
             case TEMPEST:
@@ -90,6 +92,12 @@ abstract class GrandWork extends SoloWork {
                 return MachineProfile.gregTech() && ChemicalWork.available() ? new ChemicalWork() : null;
             case BACKFILL:
                 return MachineProfile.gregTech() && BackfillWork.available() ? new BackfillWork() : null;
+            case NUCLEAR_SALT:
+                return MachineProfile.gregTech() && NuclearSaltWork.available() ? new NuclearSaltWork() : null;
+            case SPARGE:
+                return MachineProfile.gregTech() && SpargeWork.available() ? new SpargeWork() : null;
+            case FUEL_PROCESSING:
+                return MachineProfile.gregTech() && FuelProcessingWork.available() ? new FuelProcessingWork() : null;
             case OXIDE:
                 return MachineProfile.gregTech() && MachineProfile.loaded() && OxideWork.available() ? new OxideWork() : null;
             case THERMAL_WELL:

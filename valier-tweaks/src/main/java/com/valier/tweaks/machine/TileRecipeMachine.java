@@ -397,6 +397,8 @@ public abstract class TileRecipeMachine extends TileMachine {
             FishingWork.paid((TileGrandMachine)this);
         if (this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.DIGESTER && MachineProfile.gregTech())
             DigesterWork.paid((TileGrandMachine)this);
+        if (this instanceof TileGrandMachine && ((TileGrandMachine)this).kind()==GrandKind.NUCLEAR_SALT && MachineProfile.gregTech())
+            NuclearSaltWork.paid((TileGrandMachine)this);
         double did = MULT[lvl] * (clock < helpUntil ? 1 + help : 1) + carry;
         if (this instanceof TileGrandMachine && ((TileGrandMachine) this).kind() == GrandKind.PCB) did = CoolingWork.cool((TileGrandMachine) this, did - carry, MULT[lvl]) + carry;
         carry = 0;

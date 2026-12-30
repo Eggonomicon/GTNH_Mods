@@ -88,9 +88,13 @@ public class GrandSelfTest {
         step("digester47", this::digester47);
         step("chemical48", this::chemical48);
         step("grout51", this::grout51);
+        step("prism70", this::prism70);
+        step("refinery71", this::refinery71);
+        step("sparge69", this::sparge69);
         step("oxide66", this::oxide66);
         step("mantle55", this::mantle55);
         step("manual65", this::manual65);
+        step("solar68", this::solar68);
         step("thermal24", this::thermal24);
         step("harmony18", this::harmony18);
         step("starforge17", this::starforge17);
@@ -217,7 +221,7 @@ public class GrandSelfTest {
             if (bank && made.add(crucible.getUnlocalizedName())) machines++;
             if (crucible.getDisplayName().contains("tile.")) names += crucible.getDisplayName() + "; ";
         }
-        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length - (MachineProfile.patterns() ? 0 : 1) - (OrbitalWork.available() ? 0 : 1) - (ElevatorWork.available() ? 0 : 1) - (StarForgeWork.available() ? 0 : 1) - (HarmonyWork.available() ? 0 : 1) - (ManualWork.available() ? 0 : 1) - (OxideWork.available() ? 0 : 1) && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
+        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length - (MachineProfile.patterns() ? 0 : 1) - (OrbitalWork.available() ? 0 : 1) - (ElevatorWork.available() ? 0 : 1) - (StarForgeWork.available() ? 0 : 1) - (HarmonyWork.available() ? 0 : 1) - (ManualWork.available() ? 0 : 1) - (OxideWork.available() ? 0 : 1) - (SolarTowerWork.available() ? 0 : 1) - (SpargeWork.available() ? 0 : 1) - (NuclearSaltWork.available() ? 0 : 1) - (FuelProcessingWork.available() ? 0 : 1) && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
             "every controller, block and hatch can be crafted (" + machines + ", " + parts + ", " + hatches + "; missing " + SoloCrafting.MISSING + "; no name " + names + "; with a part nothing is " + none + ")");
     }
 
@@ -456,6 +460,33 @@ public class GrandSelfTest {
         clear();
     }
 
+    private void solar68() {
+        GrandKind k = GrandKind.SOLAR_TOWER;
+        check(SolarTowerWork.available() && SolarTowerWork.donor().getItemDamage() == 863
+            && SolarTowerWork.reflector().getItemDamage() == 864 && GrandWork.of(k) instanceof SolarTowerWork,
+            "solar tower, reflector, hatches and real salt pair");
+        TileGrandMachine b = machine(k, 2);
+        SoloSelfTest.tier(b, 4);
+        b.eu = 0;
+        b.check();
+        b.checkIn = 0;
+        check(b.length == 5 && k.shape.top() == 10 && b.parallel() == 1 && !b.pulls()
+            && b.euCap() == 0 && b.amps() == 0 && !b.inputEnergyFrom(ForgeDirection.SOUTH)
+            && b.injectEnergyUnits(ForgeDirection.SOUTH, 32, 1) == 0, "solar field without EU inputs");
+        int[] n = { 64, 64, 64, 58, 64, 2, 60, 60, 1 };
+        boolean good = true;
+        for (int i = 0; i < n.length; i++) {
+            ItemStack retained = SolarTowerWork.stock(i);
+            retained.stackSize = n[i];
+            good &= b.valid(i, retained);
+        }
+        net.minecraftforge.fluids.FluidStack cold = new net.minecraftforge.fluids.FluidStack(SolarTowerWork.salt(false), 1000);
+        good &= b.pour(cold, false) == 1000 && b.pour(new net.minecraftforge.fluids.FluidStack(SolarTowerWork.salt(true), 1), false) == 0;
+        cold.tag = new net.minecraft.nbt.NBTTagCompound();
+        good &= b.pour(cold, false) == 0 && b.chargeCap() >= b.drain(3) * SolarTowerWork.CYCLE;
+        check(good, "retained casing stock and cold-only salt inlet");
+    }
+
     private void manual65() {
         GrandKind k = GrandKind.MANUAL;
         check(ManualWork.available() && ManualWork.donor().getItemDamage() == 12697
@@ -503,6 +534,119 @@ public class GrandSelfTest {
         world.setBlockToAir(x0, y + 5, z0 + 1);
         b.check();
         check(b.length == 0, "broken winding centre stops the tower");
+    }
+
+    private void prism70() {
+        GrandKind k = GrandKind.NUCLEAR_SALT;
+        TileGrandMachine b = machine(k, 2);
+        SoloSelfTest.tier(b, 5);
+        b.checkIn = 0;
+        SoloWork w = GrandWork.of(k);
+        check(w instanceof NuclearSaltWork && NuclearSaltWork.available() && NuclearSaltWork.donor().getItemDamage() == 749
+            && b.length == 3 && k.shape.width() == 9 && k.shape.top() == 5 && !b.pulls(), "plant and native donor");
+        boolean installed = true;
+        for (int i = 0; i < 7; i++) {
+            ItemStack s = NuclearSaltWork.stock(i);
+            s.stackSize = i == 0 ? 58 : i == 1 ? 30 : 1;
+            installed &= b.valid(i, s);
+            b.slots[i] = s;
+        }
+        check(installed && b.parallel() == 10 && b.amps() == 4 && b.ampsWanted(8192L) == 4
+            && b.ampsWanted(32768L) == 0, "retained hardware and sealed IV service pair");
+        int tested = 0;
+        for (gregtech.api.util.GTRecipe r : gregtech.api.recipe.RecipeMaps.nuclearSaltProcessingPlantRecipes.getAllRecipes()) {
+            if (!r.mEnabled || r.mHidden || r.mFakeRecipe || r.mInputs.length != 1 || r.mFluidInputs.length != 2
+                || r.mEUt > 8192 || r.mInputs[0] == null || r.mInputs[0].stackSize != 0) continue;
+            b.circuit = r.mInputs[0].getItemDamage();
+            b.fluidIn[0] = r.mFluidInputs[1].copy();
+            b.fluidIn[1] = r.mFluidInputs[0].copy();
+            b.job = w.start(b);
+            check(b.job != null && b.job.count() == 1 && b.fluidIn[0] == null && b.fluidIn[1] == null,
+                "native salt row on circuit " + b.circuit);
+            if (b.job == null) continue;
+            b.live = null;
+            check(NuclearSaltWork.ready(b), "restore the paid recipe");
+            ItemStack spare = b.slots[5];
+            b.slots[5] = null;
+            check(!NuclearSaltWork.ready(b), "no second muffler, no further payments");
+            b.slots[5] = spare;
+            b.job = null;
+            b.live = null;
+            tested++;
+        }
+        check(tested > 0, "cell-free plant rows tested " + tested);
+    }
+
+    private void refinery71() {
+        GrandKind k = GrandKind.FUEL_PROCESSING;
+        TileGrandMachine b = machine(k, 3);
+        SoloSelfTest.tier(b, 4);
+        b.checkIn = 0;
+        check(b.length == 3 && k.shape.width() == 3 && k.shape.top() == 8, "fuel column and cap");
+        SoloWork w = GrandWork.of(k);
+        check(w instanceof FuelProcessingWork && FuelProcessingWork.available() && FuelProcessingWork.donor().getItemDamage() == 835,
+            "real #835 and dedicated fuel map");
+        boolean valid = true;
+        for (int i = 0; i < 9; ++i) {
+            ItemStack s = FuelProcessingWork.stock(i);
+            valid &= b.valid(i, s);
+            b.slots[i] = s;
+        }
+        check(valid && !b.pulls() && b.parallel() == 1 && b.amps() == 2 && b.ampsWanted(2048) == 2
+            && b.ampsWanted(8192) == 0, "fixed stock and one EV energy hatch");
+        int tested = 0;
+        if (w instanceof FuelProcessingWork)
+            for (gregtech.api.util.GTRecipe r : gregtech.api.recipe.RecipeMaps.fissionFuelProcessingRecipes.getAllRecipes()) {
+                if (r.mEUt > 2048 || r.mFluidInputs.length != 4) continue;
+                for (int i = 0; i < 4; ++i) b.fluidIn[3 - i] = r.mFluidInputs[i].copy();
+                b.slots[8] = null;
+                check(w.start(b) == null && b.fluidIn[0] != null, "extra input port required");
+                b.slots[8] = FuelProcessingWork.stock(8);
+                TileRecipeMachine.Job j = w.start(b);
+                check(j != null && j.fluid.length == 1 && j.fluid[0].amount == 1000
+                    && j.fluid[0].isFluidEqual(r.mFluidOutputs[0]) && j.parallel == 1
+                    && b.fluidIn[0] == null && b.fluidIn[3] == null && b.slots[0].stackSize == 17, "fuel input debit");
+                tested++;
+                break;
+            }
+        check(tested == 1, "real EV fuel row");
+        clear();
+    }
+
+    private void sparge69() {
+        GrandKind k = GrandKind.SPARGE;
+        TileGrandMachine b = machine(k, 3);
+        SoloSelfTest.tier(b, 5);
+        check(b.length == 3 && k.shape.width() == 3 && k.shape.top() == 8, "sparge tower forms");
+        SoloWork w = GrandWork.of(k);
+        check(w instanceof SpargeWork && SpargeWork.available() && !b.pulls() && b.parallel() == 1,
+            "sparge worker and installed stock");
+        b.slots[0] = gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Casing_Sparge_Tower_Exterior.get(45L);
+        b.slots[1] = gregtech.api.enums.ItemList.Hatch_Maintenance.get(1L);
+        check(b.valid(0, b.slots[0]) && b.valid(1, b.slots[1]) && !b.valid(2, b.slots[1]), "sparge slots");
+        java.util.Collection<gregtech.api.util.GTRecipe> rows = gregtech.api.recipe.RecipeMaps.spargeTowerRecipes.getAllRecipes();
+        check(!rows.isEmpty(), "sparge recipes present");
+        if (w instanceof SpargeWork && !rows.isEmpty()) {
+            gregtech.api.util.GTRecipe r = rows.iterator().next();
+            b.fluidIn[0] = r.mFluidInputs[1].copy();
+            b.fluidIn[1] = r.mFluidInputs[0].copy();
+            TileRecipeMachine.Job j = w.start(b);
+            check(j != null && j.fluid.length == 7 && b.fluidIn[0] == null && b.fluidIn[1] == null, "sparge batch");
+            if (j != null) {
+                int amount = 0;
+                for (FluidStack x : j.fluid) {
+                    amount += x.amount;
+                    check(b.add(b.fluidOut, x, x.amount, true) == x.amount, "sparge output tank");
+                }
+                check(amount == r.mFluidInputs[0].amount + 50, "carrier conservation");
+                for (int i = j.fluid.length - 1; i >= 0; i--) {
+                    FluidStack x = j.fluid[i];
+                    FluidStack drained = b.drain(x, x.amount, true);
+                    check(drained != null && drained.isFluidEqual(x) && drained.amount == x.amount, "sparge filtered outlet");
+                }
+            }
+        }
+        clear();
     }
 
     private void oxide66() {
@@ -812,7 +956,7 @@ public class GrandSelfTest {
             b.each((x, yy, z) -> {
                 if (GrandShape.port(world.getBlockMetadata(x, yy, z) & 7)) at.add(new int[] { x, yy, z });
             });
-            if (at.size() != (k == GrandKind.BIO_CHAMBER ? 0 : k == GrandKind.PRECISE ? 7 : k == GrandKind.TRANSFORM ? 6 : k == GrandKind.FISHING ? 5 : k == GrandKind.DIGESTER ? 8 : k == GrandKind.CHEMICAL ? 2 : k == GrandKind.FUSION ? 21 : k == GrandKind.EXTREME ? 5 : k == GrandKind.THERMAL_BOILER ? 7 : PowerRules.rotating(k) ? 6 : (PowerRules.engine(k) || k == GrandKind.OXIDE) ? 4 : k == GrandKind.LARGE_REACTOR ? 5 : k == GrandKind.NAQUADAH_REFINERY ? 6 : 2)) bad += k + " has " + at.size() + " places for hatches; ";
+            if (at.size() != (k == GrandKind.BIO_CHAMBER ? 0 : k == GrandKind.PRECISE ? 7 : k == GrandKind.TRANSFORM ? 6 : k == GrandKind.FISHING ? 5 : k == GrandKind.DIGESTER ? 8 : k == GrandKind.CHEMICAL ? 2 : k == GrandKind.FUSION ? 21 : k == GrandKind.EXTREME ? 5 : k == GrandKind.THERMAL_BOILER ? 7 : PowerRules.rotating(k) ? 6 : k == GrandKind.FUEL_PROCESSING ? 7 : k == GrandKind.SPARGE ? 11 : (PowerRules.engine(k) || k == GrandKind.OXIDE) ? 4 : k == GrandKind.LARGE_REACTOR ? 5 : k == GrandKind.NAQUADAH_REFINERY ? 6 : 2)) bad += k + " has " + at.size() + " places for hatches; ";
             for (int h = 0; h < BlockGrandPart.HATCHES.length; h++) for (int[] p : at) {
                 world.setBlock(p[0], p[1], p[2], ModBlocks.grandHatch, h, 3);
                 b.check();

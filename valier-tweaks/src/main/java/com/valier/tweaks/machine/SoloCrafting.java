@@ -321,6 +321,17 @@ final class SoloCrafting {
                 continue;
             }
             if (TileEngraving.handles(k) && !TileEngraving.available(k)) continue;
+            if (SoloKind.salt(k)) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    LATER.add(k);
+                    continue;
+                }
+                gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList base = k == SoloKind.COLD_TRAP ? gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.ColdTrap_IV : gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.ReactorProcessingUnit_IV;
+                if (base.hasBeenSet()) craft(BlockSoloMachine.item(k, 1), "XTX", "CHC", "BKB",
+                    'X', MOTOR[5], 'T', base.get(1), 'C', ValierRecipes.circuit(5), 'H', HULL[5], 'B', "plateBrass", 'K', core);
+                continue;
+            }
             if (k == SoloKind.SEISMIC) {
                 if (!TileSurvey.available()) continue;
                 craft(BlockSoloMachine.item(k, 1), "XTX", "CHC", "BKB", 'X', ItemList.Sensor_EV,

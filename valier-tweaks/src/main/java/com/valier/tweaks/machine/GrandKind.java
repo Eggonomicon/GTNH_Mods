@@ -84,7 +84,11 @@ public enum GrandKind implements MachineKind {
     BACKFILL("grout_spire", "Grout Spire", 0xFFC678, 0, true, 1, .4, .8, "Pit", "Dry pit", "Caves"),
     THERMAL_WELL("mantle_well", "Mantle Well", 0xE28751, 0, true, 1, .4, .8, "Steam", "Coolant"),
     MANUAL("runic_step_tower", "Runic Step Tower", 0xA77CFF, 0, false, 0, 1, 0, "Direct up", "Direct down"),
-    OXIDE("aether_oxide_cell", "Aether Oxide Cell", 0x70E2C0, 0, true, 0, 1, 0);
+    OXIDE("aether_oxide_cell", "Aether Oxide Cell", 0x70E2C0, 0, true, 0, 1, 0),
+    SOLAR_TOWER("heliostat_spire", "Heliostat Spire", 0xFFBD56, 0, true, 0, 1, 0),
+    SPARGE("aether_sparge_tower", "Aether Sparge Tower", 0x7CDDE3, 0, true, 1, .4, .8),
+    NUCLEAR_SALT("prismatic_salt_works", "Prismatic Salt Works", 0x8BD9F2, 0, true, 2, .2, .8),
+    FUEL_PROCESSING("aether_fuel_refinery", "Aether Fuel Refinery", 0xB2E88E, 0, true, 1, .4, .8);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -221,6 +225,14 @@ public enum GrandKind implements MachineKind {
                 return "MV or higher. Pipe in molten concrete: it fills what is open below, 16 blocks each way.";
             case MANUAL:
                 return "Two to eight winding floors. Match the rear inlet and roof outlet to the tier gap.";
+            case SOLAR_TOWER:
+                return "Convert cold solar salt under open sky. Form complete reflector rings around the tower.";
+            case SPARGE:
+                return "Bubble gas through reactor salt. Leave six central spaces open and drain seven fluids.";
+            case NUCLEAR_SALT:
+                return "Separate reactor salts in bulk without filled cells. Keep both top flues clear.";
+            case FUEL_PROCESSING:
+                return "Blend two to four fluid feeds into reactor fuel. Keep the exhaust clear.";
             case OXIDE:
                 return "Fit an electrolyte and maintenance hatch. Feed oxygen and fuel gas for EU, then steam.";
             case THERMAL_WELL:

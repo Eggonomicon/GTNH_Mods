@@ -118,7 +118,13 @@ public enum SoloKind implements MachineKind {
     LOCKER("aegis_locker", "Aegis Locker", 0x81C6FE, 0, false),
     BEAM("lumen_bridge", "Lumen Bridge", 0x94DDFF, 0, false),
     TESSERACT_GENERATOR("fold_anchor", "Fold Anchor", 0xFFD08D, 0, false),
-    TESSERACT_TERMINAL("fold_mirror", "Fold Mirror", 0x77E2E0, 0, false);
+    TESSERACT_TERMINAL("fold_mirror", "Fold Mirror", 0x77E2E0, 0, false),
+    SALT_PROCESSOR("salt_processor", "Runic Salt Processor", 0x78DD96, 2, true),
+    COLD_TRAP("cold_trap", "Crystal Cold Trap", 0x88DAFF, 2, true);
+
+    public static boolean salt(MachineKind k) {
+        return k == SALT_PROCESSOR || k == COLD_TRAP;
+    }
 
     /** One recipe at a time, whatever the core. */
     static boolean oneLane(MachineKind k) {
@@ -243,6 +249,10 @@ public enum SoloKind implements MachineKind {
                 return "Burns long rods of enriched naquadah or tiberium and gives LuV. It needs no core.";
             case NAQUADAH_REACTOR_V:
                 return "Burns naquadria rods or long tiberium rods and gives UV. It needs no core.";
+            case SALT_PROCESSOR:
+                return "Reactor salt and cells into gas. Circuits 1, 7, 8, 17 and 18, from IV.";
+            case COLD_TRAP:
+                return "Uranium gases and sodium fluoride cells into crystals. Circuit 8, from IV.";
             case SEISMIC:
                 return "Finds the ores and oil around it and writes them on a data stick, for 16 TNT.";
             case OWNER_DETECTOR:

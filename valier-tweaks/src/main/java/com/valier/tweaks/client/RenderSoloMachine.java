@@ -211,6 +211,14 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
             case NAQUADAH_REACTOR_V:
                 if (p == SoloMesh.MOVER) spin(8,0,7,-t*2.58,0,1,0);
                 break;
+            case SALT_PROCESSOR:
+                if (p == SoloMesh.MOVER) spin(8, 0, 6.5, t * 2.9, 0, 1, 0);
+                if (p == SoloMesh.MOVER2) spin(8, 0, 6.5, -t * 1.65, 0, 1, 0);
+                break;
+            case COLD_TRAP:
+                if (p == SoloMesh.MOVER) move(0, .38 * Math.sin(t * .12), 0);
+                if (p == SoloMesh.MOVER2) move(0, -.45 * Math.sin(t * .12), 0);
+                break;
             case SEISMIC:
                 if (p == SoloMesh.MOVER) move(0,.62-.94*Math.cos(t*.34),0);
                 break;
@@ -576,7 +584,7 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
                 items[n] = GLAllocation.generateDisplayLists(1);
                 GL11.glNewList(items[n], GL11.GL_COMPILE);
                 Tessellator.instance.startDrawingQuads();
-                for (int p = 0; p < (com.valier.tweaks.machine.PowerRules.managed(k) || k == SoloKind.DEHYDRATOR || k == SoloKind.PROSPECTOR || k == SoloKind.CROP_MANAGER || k == SoloKind.AMPLIFAB || k == SoloKind.MASSFAB || k == SoloKind.RAY_OVEN || k == SoloKind.FROST_PARLOUR || SoloKind.genetics(k) || k == SoloKind.ITEM_ROUTER || k == SoloKind.RECIPE_FILTER ? SoloMesh.HOT : SoloMesh.BOOST); p++) for (int g = 0; g < 2; g++) SoloMesh.of(k)
+                for (int p = 0; p < (com.valier.tweaks.machine.PowerRules.managed(k) || k == SoloKind.DEHYDRATOR || k == SoloKind.PROSPECTOR || k == SoloKind.CROP_MANAGER || k == SoloKind.AMPLIFAB || k == SoloKind.MASSFAB || k == SoloKind.RAY_OVEN || k == SoloKind.FROST_PARLOUR || SoloKind.genetics(k) || SoloKind.salt(k) || k == SoloKind.ITEM_ROUTER || k == SoloKind.RECIPE_FILTER ? SoloMesh.HOT : SoloMesh.BOOST); p++) for (int g = 0; g < 2; g++) SoloMesh.of(k)
                     .draw(p, 3, -.5, -.5, -.5, g, 0);
                 Tessellator.instance.draw();
                 GL11.glEndList();

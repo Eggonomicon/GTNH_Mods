@@ -19,6 +19,9 @@ final class ArcaneDrive {
         if (k == GrandKind.THERMAL_BOILER || k == SoloKind.GEOTHERMAL) return 4;
         if (k == GrandKind.AIR_FILTER) return 1;
         if (PowerRules.rotating(k)) return k == GrandKind.PLASMA_TURBINE ? 8 : 5;
+        if (k == GrandKind.NUCLEAR_SALT) return 5;
+        if (k == GrandKind.SPARGE) return 5;
+        if (k == GrandKind.FUEL_PROCESSING) return 4;
         if (k == GrandKind.OXIDE) return 4;
         if (PowerRules.engine(k)) return k == GrandKind.EXTREME_ENGINE ? 5 : 4;
         if (k == GrandKind.LARGE_REACTOR) return 8;
@@ -31,6 +34,7 @@ final class ArcaneDrive {
         if (k == GrandKind.DIGESTER) return 5;
         if (k == GrandKind.CHEMICAL) return 2;
         if (k == GrandKind.BACKFILL) return 2;
+        if (k == GrandKind.SOLAR_TOWER) return 4;
         if (k == GrandKind.MANUAL) return 3;
         if (k == GrandKind.THERMAL_WELL) return 3;
         if (k == GrandKind.COPIER) return 4;

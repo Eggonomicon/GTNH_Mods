@@ -12,6 +12,10 @@ For the fuel-fired pair see [Fire and first steel](kilns.md). The electric machi
 
 - **[Runic Step Tower](runic_step_tower.md)** matches a voltage gap to winding floors.
 - **[Aether Oxide Cell](aether_oxide_cell.md)** runs on oxygen and fuel gas.
+- **[Heliostat Spire](heliostat_spire.md)** heats solar salt with banks of reflectors.
+- **[Aether Sparge Tower](aether_sparge_tower.md)** separates gas fractions and returns the carrier.
+- **[Prismatic Salt Works](prismatic_salt_works.md)** processes salt and gas directly from tanks.
+- **[Aether Fuel Refinery](aether_fuel_refinery.md)** blends fluid reactor fuels.
 - **[High heat machines](high_heat.md)** need an MV, HV or EV core before work can start.
 - **[Tempest and Starfire](power.md)** need a turbine rotor and at least an HV core. EU leaves the controller front.
 - **[Oil and wood gas](oil.md)** uses the pyrolyser and cracker. Rainspire returns distilled water.

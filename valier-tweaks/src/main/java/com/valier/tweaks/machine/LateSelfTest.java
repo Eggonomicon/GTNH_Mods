@@ -50,7 +50,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell }) {
+        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery }) {
             l.nanos = l.steps = 0;
             try {
                 q.go();
@@ -340,6 +340,7 @@ final class LateSelfTest {
     private void every(RecipeMap<?> map, int least, int perfect, String rival) {
         int all = 0, above = 0, off = 0;
         double faster = 1e9, use = 0, boost = 1e9;
+        boolean lanes = m.parallel() > 1; // one batch here, but they do several at once
         String s = "";
         for (GTRecipe r : map.getAllRecipes()) {
             if (r.mFakeRecipe || r.mHidden) continue;
@@ -364,12 +365,12 @@ final class LateSelfTest {
                     if (theirs > 8) faster = Math.min(faster, theirs / ticks);
                     use = Math.max(use, eu / raw);
                 } else if (theirs > 40) boost = Math.min(boost, theirs / ticks);
-                if (got != r.mOutputs[0].stackSize || r.mFluidOutputs.length > 0 && wet != r.mFluidOutputs[0].amount || m.slots[0] != null || ticks > Math.max(2, theirs / (level == 0 ? 2 : 7)) || eu > raw * .5)
+                if (r.getOutputChance(0) >= 10_000 && got != r.mOutputs[0].stackSize || r.mFluidOutputs.length > 0 && wet != r.mFluidOutputs[0].amount || m.slots[0] != null || ticks > Math.max(2, theirs / (level == 0 ? 2 : 7) * (lanes ? 1.65 : 1)) || eu > raw * (lanes ? .65 : .5))
                     s += r.mOutputs[0].getDisplayName() + " x" + (level + 1) + " " + got + "/" + r.mOutputs[0].stackSize + " and " + wet + " mB in " + ticks + " of " + (int) theirs + ", " + (int) (eu / raw * 100) + "% EU, status " + m.status + "; ";
             }
         }
         SelfTest.log(String.format("RIVAL %s: %d recipes, at least %.1f times as fast as the %s, at least %.1f times on magic, at most %.0f%% of its EU; %d above UXV, %d switched off", m.kind().title(), all, faster, rival, boost, use * 100, above, off));
-        check(all > 0 && s.isEmpty(), m.kind().title() + ": all " + all + " recipes, at least twice as fast for half the EU (" + (s.length() > 700 ? s.substring(0, 700) : s) + ")");
+        check(all > 0 && s.isEmpty(), m.kind().title() + ": all " + all + " recipes, " + (lanes ? "faster one by one, for two thirds of" : "at least twice as fast, for half") + " the EU (" + (s.length() > 700 ? s.substring(0, 700) : s) + ")");
     }
 
     /** One of its blocks gone for a while, and a restart in the middle: it waits, and then makes the thing once. */
@@ -853,6 +854,227 @@ final class LateSelfTest {
         }
         SelfTest.log("RIVAL Runic Step Tower, " + rings + " rings: " + rate);
         check(s.isEmpty(), "Runic Step Tower: both ways through a reload, a blocked receiver and a change of direction, not one EU made or lost, four times the rate on magic (" + s + ")");
+    }
+
+    private void salt() {
+        m = solo(SoloKind.SALT_PROCESSOR);
+        every(RecipeMaps.reactorProcessingUnitRecipes, 5, 2, "Reactor Processing Unit");
+        t.clear();
+        m = solo(SoloKind.COLD_TRAP);
+        every(RecipeMaps.coldTrapRecipes, 5, 2, "Cold Trap");
+        t.clear();
+        String s = "";
+        for (int i = 0; i < 2; i++) { // all lanes full
+            m = solo(i == 0 ? SoloKind.SALT_PROCESSOR : SoloKind.COLD_TRAP);
+            for (GTRecipe r : (i == 0 ? RecipeMaps.reactorProcessingUnitRecipes : RecipeMaps.coldTrapRecipes).getAllRecipes()) {
+                fresh(5);
+                int n = m.parallel(), wet = 0;
+                SoloSelfTest.load(m, r, n);
+                run(r.mOutputs[0], 0, 400_000);
+                for (net.minecraftforge.fluids.FluidStack q : m.fluidOut) if (q != null) wet += q.amount;
+                double theirs = r.mDuration;
+                for (long v = Math.max(32, r.mEUt) * 4L; v <= ItemVoltageCore.volts(5); v *= 4) theirs /= 2;
+                SelfTest.log(String.format("RIVAL %s, IV, %d batches together: %.1f times GregTech's rate, %.0f%% of its EU", m.kind().title(), n, n * theirs / ticks, 100 * eu / n / r.mEUt / r.mDuration));
+                if (wet != n * r.mFluidOutputs[0].amount || n * theirs / ticks < 2.5) s += r.mOutputs[0].getDisplayName() + " " + wet + " mB in " + ticks + "; ";
+            }
+            t.clear();
+        }
+        check(s.isEmpty(), "The salt pair fills every lane (" + s + ")");
+        m = solo(SoloKind.COLD_TRAP);
+    }
+
+    private void sun() {
+        TileGrandMachine g = stand(GrandKind.SOLAR_TOWER);
+        ForgeDirection f = ForgeDirection.getOrientation(g.facing);
+        long day = t.world.getWorldTime();
+        int dark = t.world.skylightSubtracted;
+        t.world.setWorldTime(6000);
+        t.world.skylightSubtracted = 0;
+        java.util.List<int[]> field = new java.util.ArrayList<>();
+        for (int i = 0; i < 88; i++) field.add(SolarTowerWork.mirror(g, i));
+        for (int[] p : field) {
+            t.world.setBlock(p[0], p[1], p[2], GregTechAPI.sBlockMachines, GregTechAPI.METATILEENTITIES[864].getTileEntityBaseType(), 2);
+            gregtech.api.metatileentity.BaseMetaTileEntity b = (gregtech.api.metatileentity.BaseMetaTileEntity) t.world.getTileEntity(p[0], p[1], p[2]);
+            b.setInitialValuesAsNBT(new NBTTagCompound(), (short) 864);
+            b.setOwnerUuid(SoloSelfTest.OWNER);
+        }
+        String s = "";
+        net.minecraftforge.fluids.Fluid cold = SolarTowerWork.salt(false), hot = SolarTowerWork.salt(true);
+        double plain = 0;
+        for (int level = 0; level < 4; level += 3) {
+            fresh(4);
+            SolarTowerWork.formed(g);
+            int[] n = { 64, 64, 64, 58, 64, 2, 60, 60, 1 };
+            for (int i = 0; i < 9; i++) (g.slots[i] = SolarTowerWork.stock(i)).stackSize = n[i];
+            g.fluidIn[0] = new net.minecraftforge.fluids.FluidStack(cold, 4_000_000);
+            nanos = steps = 0;
+            int pulses = level == 0 ? 150 : 40, heat = 0;
+            double theirs = 0;
+            for (int i = 0; i < pulses; i++) { // GregTech's own sum: a hundred to warm up, then all heat above 30,000 goes into salt
+                double e = (7000 - Math.pow(Math.abs(heat - 50000), .8)) / 7000;
+                heat = Math.min(100_000, heat + (int) (88 * e * 12)) - 10;
+                if (i >= 100 && heat >= 30_000) {
+                    theirs += heat;
+                    heat = 0;
+                }
+            }
+            for (int i = 0; i < pulses * SolarTowerWork.CYCLE; i++) {
+                g.overclock = level;
+                g.charge = level > 0 ? 100_000 : 0;
+                time();
+                if (i == 777) {
+                    reload();
+                    SolarTowerWork.formed(g);
+                }
+            }
+            double made = 0;
+            for (net.minecraftforge.fluids.FluidStack q : g.fluidOut) if (q != null && q.getFluid() == hot) made += q.amount;
+            SelfTest.log(String.format("RIVAL Heliostat Spire x%d, 88 mirrors: %.0f mB of hot salt in %d ticks from cold (GregTech's %.0f), %.2f us a tick", level + 1, made, pulses * 200, theirs, nanos / 1000.0 / steps));
+            boolean whole = made == 4_000_000 - (g.fluidIn[0] == null ? 0 : g.fluidIn[0].amount);
+            made += g.own.getInteger("HelioHeat68"); // the heat it holds counts too, on both sides
+            theirs += heat;
+            if (!whole || made <= 1.05 * theirs) s += "x" + (level + 1) + " " + made + " of " + theirs + ", heat " + g.own + ", status " + g.status + "; ";
+            if (level == 0) plain = made / pulses;
+            else if (made / pulses < 3 * plain) s += "x4 only " + made / pulses + " a pulse against " + plain + "; ";
+        }
+        int[] p = field.get(20); // a gap in the first ring
+        t.world.setBlockToAir(p[0], p[1], p[2]);
+        int rest = g.fluidIn[0].amount, warm = g.own.getInteger("HelioHeat68");
+        for (int i = 0; i < 1000; i++) time();
+        if (g.fluidIn[0].amount != rest || g.own.getInteger("HelioHeat68") > warm) s += "works through a gap; ";
+        for (int[] q : field) t.world.setBlockToAir(q[0], q[1], q[2]);
+        t.world.setWorldTime(day);
+        t.world.skylightSubtracted = dark;
+        check(s.isEmpty(), "Heliostat Spire: more hot salt than a Solar Tower with the same mirrors, three times as much and more on magic, one for one with the cold, through a reload; nothing through a gap in its ring (" + s + ")");
+    }
+
+    private void sparge() {
+        TileGrandMachine g = stand(GrandKind.SPARGE);
+        ForgeDirection f = ForgeDirection.getOrientation(g.facing);
+        for (int i = 1; i <= 6; i++) { // left by a taller tower before it
+            net.minecraft.block.Block b = t.world.getBlock(g.xCoord - f.offsetX, g.yCoord + i, g.zCoord - f.offsetZ);
+            if (b != Blocks.air) SelfTest.log("in the shaft at " + i + ": " + b.getUnlocalizedName());
+            t.world.setBlockToAir(g.xCoord - f.offsetX, g.yCoord + i, g.zCoord - f.offsetZ);
+        }
+        String s = "";
+        for (GTRecipe r : RecipeMaps.spargeTowerRecipes.getAllRecipes()) for (int level = 0; level < 4; level += 3) {
+            fresh(5);
+            (g.slots[0] = gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Casing_Sparge_Tower_Exterior.get(45)).stackSize = 45;
+            g.slots[1] = gregtech.api.enums.ItemList.Hatch_Maintenance.get(1);
+            for (int i = 0; i < 2; i++) (g.fluidIn[i] = r.mFluidInputs[i].copy()).amount *= 20;
+            g.changed = true;
+            eu = magic = ticks = 0;
+            int gas = r.mFluidInputs[0].amount * 20;
+            NBTTagCompound had = null;
+            do {
+                step(level);
+                if (ticks == 20) { // a restart keeps the split
+                    had = jobFluids();
+                    reload();
+                    if (!had.equals(jobFluids())) s += "another split after a reload; ";
+                }
+                if (ticks == 30 && g.job == null) {
+                    s += r.mFluidInputs[1].getLocalizedName() + " x" + (level + 1) + ": no batch, status " + g.status + ", " + GrandWork.of(GrandKind.SPARGE).note(g) + ", " + r.mEUt + " EU " + r.mDuration + " ticks; ";
+                    break;
+                }
+                if (ticks == 30 && level == 0) { // something in its shaft
+                    int x = g.xCoord - f.offsetX, z = g.zCoord - f.offsetZ;
+                    double done = g.job.done;
+                    t.world.setBlock(x, g.yCoord + 3, z, Blocks.stone);
+                    for (int i = 0; i < 60; i++) step(0);
+                    if (g.job == null || g.job.done > done + 30) s += "works through a block in its shaft; ";
+                    t.world.setBlockToAir(x, g.yCoord + 3, z);
+                    ticks -= 60;
+                }
+            } while ((g.job != null || g.fluidIn[0] != null) && ticks < 20_000);
+            int rest = 0, kinds = 0, salt = 0;
+            for (net.minecraftforge.fluids.FluidStack q : g.fluidOut) if (q != null) {
+                kinds++;
+                if (q.isFluidEqual(r.mFluidOutputs[0])) salt += q.amount;
+                else rest += q.amount;
+            }
+            double theirs = 20.0 * r.mDuration, use = eu / theirs / r.mEUt;
+            SelfTest.log(String.format("RIVAL Aether Sparge Tower x%d, %s: 20 batches in %d ticks (GregTech's %.0f), %.0f%% of its EU, %.0f magic", level + 1, r.mFluidInputs[1].getLocalizedName(), ticks, theirs, use * 100, magic));
+            if (kinds != 7 || salt != 1000 || rest != gas || ticks > theirs / (level == 0 ? 2.2 : 8) || use > (level == 0 ? .36 : .1)) s += r.mFluidInputs[1].getLocalizedName() + " x" + (level + 1) + ": " + kinds + " kinds, " + salt + " salt, " + rest + " of " + gas + " gas in " + ticks + ", EU " + use + ", status " + g.status + "; ";
+        }
+        check(s.isEmpty(), "Aether Sparge Tower: all its recipes twice as fast and more for a third of the EU, eight times as fast on magic, every mB accounted for; it keeps its split over a restart and waits while its shaft is blocked (" + s + ")");
+    }
+
+    private void works() {
+        TileGrandMachine g = stand(GrandKind.NUCLEAR_SALT);
+        air(g, 1, 3, 5);
+        air(g, 1, -3, 5);
+        String s = "";
+        for (GTRecipe r : RecipeMaps.nuclearSaltProcessingPlantRecipes.getAllRecipes()) for (int level = 0; level < 4; level += 3) {
+            fresh(5);
+            int dial = -1, n = 4;
+            for (int c : new int[] { 1, 7, 8, 17, 18 }) if (r.mInputs.length > 0 && r.mInputs[0].isItemEqual(SteamRecipes.circuit(c))) dial = c;
+            int[] parts = { 58, 30, 1, 1, 1, 1, 1 };
+            for (int i = 0; i < 7; i++) (g.slots[i] = NuclearSaltWork.stock(i)).stackSize = parts[i];
+            for (int i = 0; i < 2; i++) (g.fluidIn[i] = r.mFluidInputs[i].copy()).amount *= n;
+            g.circuit = dial;
+            g.changed = true;
+            eu = magic = ticks = 0;
+            int[] got = new int[r.mFluidOutputs.length];
+            int batches = 0;
+            do {
+                step(level);
+                if (ticks == 20) reload();
+                if (ticks == 25) g.circuit = 0; // what it holds goes on
+                if (ticks == 60) g.circuit = dial;
+                if (ticks == 20 && g.job != null) batches = g.job.parallel;
+                for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + g.outs(); i++) g.slots[i] = null;
+            } while ((g.job != null || g.fluidIn[0] != null) && ticks < 200_000 && (ticks < 100 || g.job != null));
+            boolean bad = false;
+            for (net.minecraftforge.fluids.FluidStack q : g.fluidOut) if (q != null) for (int i = 0; i < got.length; i++) if (q.isFluidEqual(r.mFluidOutputs[i])) got[i] += q.amount;
+            for (int i = 0; i < got.length; i++) bad |= r.getFluidOutputChance(i) >= 10_000 && got[i] != n * r.mFluidOutputs[i].amount;
+            // GregTech's: 2.5 times its table's speed, as many at once as four amperes allow
+            double all = (double) r.mDuration * r.mEUt * n, theirs = r.mDuration / 2.5;
+            int p = (int) Math.min(n, 4 * ItemVoltageCore.volts(5) / r.mEUt);
+            for (long e = r.mEUt * (long) p * 4; e <= 4 * ItemVoltageCore.volts(5); e *= 4) theirs /= 2;
+            theirs *= (double) n / p;
+            SelfTest.log(String.format("RIVAL Prismatic Salt Works x%d, circuit %d, %s: %d batches (%d at once) in %d ticks (GregTech's %.0f), %.0f%% of the table's EU (its plant 40%%), %.0f magic", level + 1, dial, r.mFluidInputs[1].getLocalizedName(), n, batches, ticks, theirs, 100 * eu / all, magic));
+            if (bad || ticks > theirs / (level == 0 ? 1.8 : 6) + 5 || eu > all * .3) s += dial + " " + r.mFluidInputs[1].getLocalizedName() + " x" + (level + 1) + ": " + java.util.Arrays.toString(got) + " in " + ticks + " of " + theirs + ", EU " + eu / all + ", status " + g.status + " " + GrandWork.of(GrandKind.NUCLEAR_SALT).note(g) + "; ";
+        }
+        check(s.isEmpty(), "Prismatic Salt Works: all its recipes about twice as fast as the plant for less EU, six times and more on magic; through a reload and with its circuit changed (" + s + ")");
+    }
+
+    private void refinery() {
+        TileGrandMachine g = stand(GrandKind.FUEL_PROCESSING);
+        air(g, 3, 0, 1);
+        String s = "";
+        for (GTRecipe r : RecipeMaps.fissionFuelProcessingRecipes.getAllRecipes()) for (int level = 0; level < 4; level += 3) {
+            int grade = r.mEUt <= ItemVoltageCore.volts(4) ? 4 : 5;
+            fresh(grade);
+            for (int i = 0; i < 9; i++) g.slots[i] = FuelProcessingWork.stock(i);
+            if (grade == 5) g.slots[6] = gregtech.api.enums.ItemList.Hatch_Energy_IV.get(1);
+            for (int i = 0; i < r.mFluidInputs.length; i++) g.fluidIn[i] = r.mFluidInputs[i].copy();
+            g.changed = true;
+            eu = magic = ticks = 0;
+            do {
+                step(level);
+                if (ticks == 20) reload();
+                if (ticks == 25) g.circuit = 3;
+            } while (ticks < 200_000 && (ticks < 30 || g.job != null));
+            int got = 0;
+            for (net.minecraftforge.fluids.FluidStack q : g.fluidOut) if (q != null && q.isFluidEqual(r.mFluidOutputs[0])) got += q.amount;
+            double all = (double) r.mDuration * r.mEUt;
+            SelfTest.log(String.format("RIVAL Aether Fuel Refinery x%d, %s: %d mB in %d ticks (GregTech's %d), %.0f%% of its EU, %.0f magic", level + 1, r.mFluidOutputs[0].getLocalizedName(), got, ticks, r.mDuration, 100 * eu / all, magic));
+            if (got != r.mFluidOutputs[0].amount || ticks > r.mDuration / (level == 0 ? 2.4 : 9) || eu > all * .35) s += r.mFluidOutputs[0].getLocalizedName() + " x" + (level + 1) + ": " + got + " mB in " + ticks + " of " + r.mDuration + ", EU " + eu / all + ", status " + g.status + " " + GrandWork.of(GrandKind.FUEL_PROCESSING).note(g) + "; ";
+        }
+        check(s.isEmpty(), "Aether Fuel Refinery: all its fuels 2.4 times as fast and more for a third of the EU, nine times on magic, through a reload (" + s + ")");
+    }
+
+    /** Clears a place of its own that a taller machine before it may have left full: this deep, this far across, this high. */
+    private void air(TileGrandMachine g, int d, int a, int up) {
+        int[] o = Shape.offset(g.facing, a, up + 1, d);
+        t.world.setBlockToAir(g.xCoord + o[0], g.yCoord + o[1], g.zCoord + o[2]);
+    }
+
+    private NBTTagCompound jobFluids() {
+        NBTTagCompound tag = new NBTTagCompound();
+        for (int i = 0; m.job != null && i < m.job.fluid.length; i++) tag.setTag("" + i, m.job.fluid[i].writeToNBT(new NBTTagCompound()));
+        return tag;
     }
 
     private void cell() {

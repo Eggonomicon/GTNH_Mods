@@ -19,7 +19,7 @@ public final class GrandShape extends Shape {
     private final int[][][] at;
     private final int width, depth, left;
 
-    private final boolean tower, basin, stepTower;
+    private final boolean tower, basin, stepTower, spire;
     private final boolean pile;
     private final boolean precision;
     private final boolean inverter;
@@ -56,6 +56,7 @@ public final class GrandShape extends Shape {
         flue = "zephyr_sanctum".equals(id) ? 2 : "ember_cokery".equals(id) ? 1 : "firebrick_bloomery".equals(id) ? 3 : 0;
         tower = "prismatic_fractionator".equals(id);
         stepTower = "runic_step_tower".equals(id);
+        spire = "heliostat_spire".equals(id);
         basin = "arcane_neutralization_basin".equals(id);
         String[] layers = layout.split("\\|");
         at = new int[layers.length][][];
@@ -206,7 +207,7 @@ public final class GrandShape extends Shape {
 
     @Override
     public boolean fits(IBlockAccess w, int x, int y, int z, int kind) {
-        if ((stepTower || mantle || grout || alembic || digester || fishery || inverter || pile || precision || windmill || bloom || refinery || crucible || engine || tower || basin || flue != 0) && w instanceof net.minecraft.world.World && !((net.minecraft.world.World) w).blockExists(x, y, z)) return false;
+        if ((spire || stepTower || mantle || grout || alembic || digester || fishery || inverter || pile || precision || windmill || bloom || refinery || crucible || engine || tower || basin || flue != 0) && w instanceof net.minecraft.world.World && !((net.minecraft.world.World) w).blockExists(x, y, z)) return false;
         Block b = w.getBlock(x, y, z);
         return b == ModBlocks.grandPart ? (w.getBlockMetadata(x, y, z) & 7) == kind : port(kind) && b == ModBlocks.grandHatch
             && (!stepTower || (w.getBlockMetadata(x,y,z) & 7) == BlockGrandPart.ENERGY);

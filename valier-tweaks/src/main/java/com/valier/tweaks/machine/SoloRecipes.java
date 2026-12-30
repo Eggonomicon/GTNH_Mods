@@ -111,6 +111,10 @@ final class SoloRecipes {
                 return RecipeMaps.implosionRecipes;
             case PLATER:
                 return RecipeMaps.cableRecipes;
+            case SALT_PROCESSOR:
+                return RecipeMaps.reactorProcessingUnitRecipes;
+            case COLD_TRAP:
+                return RecipeMaps.coldTrapRecipes;
             case AUTOCLAVE:
                 return RecipeMaps.autoclaveRecipes;
             default: // 2.21.0: SoloWork
