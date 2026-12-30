@@ -27,7 +27,7 @@ Power for days from one radioactive pellet, for a place without pipes.
 
 Use wire that is safe for the strongest pellet you own. Another kind waits until the last one is used up.
 
-## Resonance Reactor
+## Resonance Reactor IV
 
 Naquadria bolts and tiberium sticks, at 131,072 V: 524,288 EU a tick. A naquadria bolt leaves a naquadah bolt. It starts none without room for that.
 

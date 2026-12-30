@@ -623,7 +623,7 @@ final class SliceSelfTest {
         }
         String all = java.util.Arrays.toString(cut) + " cleaned, " + java.util.Arrays.toString(eu) + " EU, " + java.util.Arrays.toString(state);
         SelfTest.log("RIVAL Zephyr Sanctum at LV, a steel rotor and 8 mufflers: " + cut[0] + " a second, " + cut[1] + " with a filter, " + cut[2] + " at x4, for 600 EU; GregTech's " + theirs + " and " + 2 * theirs + " (" + all + ")");
-        check(clean != null && cut[0] >= theirs * 2.4 && Math.abs(cut[1] - 2 * cut[0]) < 5 && Math.abs(cut[2] - 4 * cut[1]) < 9 && eu[0] == 600 && eu[1] == 600 && eu[2] == 600, "Zephyr Sanctum: 2.5 times GregTech's air for the same EU, twice that with a filter, four times that at x4 for no more EU");
+        check(clean != null && cut[0] >= theirs * 4.9 && Math.abs(cut[1] - 2 * cut[0]) < 5 && Math.abs(cut[2] - 4 * cut[1]) < 9 && eu[0] == 600 && eu[1] == 600 && eu[2] == 600, "Zephyr Sanctum: 5 times GregTech's air for the same EU, twice that with a filter, four times that at x4 for no more EU");
         check(cut[3] == 0 && eu[3] == 0 && cut[4] == 0 && state[4] == TileSoloMachine.LACKS && cut[5] == 0 && state[5] == TileSoloMachine.BETTER_CORE, "Zephyr Sanctum: rests below 10,000, says what it lacks, and a better controller needs its core (" + all + ")");
         // a filter's whole life, then a blocked shaft
         SoloSelfTest.fresh(m);

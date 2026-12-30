@@ -268,7 +268,7 @@ final class SoloCrafting {
                 continue;
             }
             if ((k == SoloKind.AUTO_CHISEL || k == SoloKind.DRAWER_FRAMER) && !FinishWork.available(k)) continue;
-            if (k == SoloKind.RTG || k == SoloKind.NAQUADAH_REACTOR) {
+            if (PowerRules.isotope(k)) {
                 ItemStack donor = IsotopeWork.donor(k);
                 if (donor == null) continue;
                 int v = IsotopeWork.tier(k);

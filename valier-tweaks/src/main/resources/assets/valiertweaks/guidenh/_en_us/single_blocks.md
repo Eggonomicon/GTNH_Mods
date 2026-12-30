@@ -93,6 +93,8 @@ See [Growing crops and trees](farms.md) for the LV Crop Manager.
 
 [Personal workbenches](engraving.md) explains holding, installing and extracting parts.
 
+[Reactor grades](reactor_grades.md) lists the fuel shapes and return lanes.
+
 ## Overclocking with magic
 
 | Level | Without magic | With magical charge |

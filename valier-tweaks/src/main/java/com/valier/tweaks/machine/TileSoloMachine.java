@@ -135,7 +135,7 @@ public class TileSoloMachine extends TileRecipeMachine
     }
 
     public int tier() {
-        return kind == SoloKind.RTG ? 3 : kind == SoloKind.NAQUADAH_REACTOR ? 7 : ItemVoltageCore.tier(slots[CORE]);
+        return PowerRules.isotope(kind) ? PowerRules.isotopeTier(kind) : ItemVoltageCore.tier(slots[CORE]);
     }
 
     @Override

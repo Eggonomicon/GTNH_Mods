@@ -14,6 +14,7 @@ import gregtech.api.interfaces.tileentity.IBasicEnergyContainer;
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
 import gregtech.api.metatileentity.implementations.MTEBasicGenerator;
 import gregtech.api.metatileentity.implementations.MTECable;
+import gregtech.api.recipe.RecipeMap;
 import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.util.GTRecipe;
 import gregtech.api.util.GTUtility;
@@ -33,11 +34,33 @@ final class IsotopeWork extends SoloWork {
     }
 
     static int tier(SoloKind k) {
+        if (k == SoloKind.NAQUADAH_REACTOR_I) return 4;
+        if (k == SoloKind.NAQUADAH_REACTOR_II) return 5;
+        if (k == SoloKind.NAQUADAH_REACTOR_III) return 6;
+        if (k == SoloKind.NAQUADAH_REACTOR_V) return 8;
         return k == SoloKind.RTG ? 3 : k == SoloKind.NAQUADAH_REACTOR ? 7 : 0;
     }
 
     private static int id(SoloKind k) {
+        if (k == SoloKind.NAQUADAH_REACTOR_I) return MetaTileEntityIDs.NAQUADAH_REACTOR_EV.ID;
+        if (k == SoloKind.NAQUADAH_REACTOR_II) return MetaTileEntityIDs.NAQUADAH_REACTOR_IV.ID;
+        if (k == SoloKind.NAQUADAH_REACTOR_III) return MetaTileEntityIDs.NAQUADAH_REACTOR_LuV.ID;
+        if (k == SoloKind.NAQUADAH_REACTOR_V) return MetaTileEntityIDs.NAQUADAH_REACTOR_UV.ID;
         return k == SoloKind.RTG ? MetaTileEntityIDs.RTG.ID : MetaTileEntityIDs.NAQUADAH_REACTOR_ZPM.ID;
+    }
+
+    static RecipeMap<?> gradeMap(SoloKind k) {
+        if (k == SoloKind.RTG) return RecipeMaps.rtgFuels;
+        if (k == SoloKind.NAQUADAH_REACTOR_I) return RecipeMaps.smallNaquadahReactorFuels;
+        if (k == SoloKind.NAQUADAH_REACTOR_II) return RecipeMaps.largeNaquadahReactorFuels;
+        if (k == SoloKind.NAQUADAH_REACTOR_III) return RecipeMaps.hugeNaquadahReactorFuels;
+        if (k == SoloKind.NAQUADAH_REACTOR) return RecipeMaps.extremeNaquadahReactorFuels;
+        return k == SoloKind.NAQUADAH_REACTOR_V ? RecipeMaps.ultraHugeNaquadahReactorFuels : null;
+    }
+
+    static int gradeEfficiency(SoloKind k) {
+        int t = tier(k);
+        return t == 4 ? 80 : t >= 5 ? 100 + 50 * (t - 5) : t == 3 ? 100 : 0;
     }
 
     private static MTEBasicGenerator machine(SoloKind k) {
@@ -51,8 +74,8 @@ final class IsotopeWork extends SoloWork {
             if (g.mTier != tier(k) || g.getRecipeMap() == null || g.getPollution() != 0) return null;
             if (k == SoloKind.RTG) return g.getClass() == MTERTGenerator.class && g.getEfficiency() == 100
                 && g.getRecipeMap() == RecipeMaps.rtgFuels ? g : null;
-            return g.getClass() == MTENaquadahReactor.class && g.getEfficiency() == 200
-                && g.getRecipeMap() == RecipeMaps.extremeNaquadahReactorFuels ? g : null;
+            return g.getClass() == MTENaquadahReactor.class && g.getEfficiency() == gradeEfficiency(k)
+                && g.getRecipeMap() == gradeMap(k) ? g : null;
         } catch (RuntimeException | LinkageError unavailable) {
             return null;
         }
@@ -118,8 +141,11 @@ final class IsotopeWork extends SoloWork {
                     return null;
             }
             long eu = g.getFuelValue(s, true);
-            if (eu != 10L * r.mSpecialValue * g.getEfficiency() || eu < 131072 || eu > Integer.MAX_VALUE) return null;
-            return new Fuel(eu, 131072, result);
+            // The UV Naquadria rod exceeds signed int range even before the VT bonus.
+            int voltage = 8 << (2 * g.mTier);
+            long ceiling = g.mTier == 8 ? 2_500_000_000L : Integer.MAX_VALUE;
+            if (eu != 10L * r.mSpecialValue * g.getEfficiency() || eu < voltage || eu > ceiling) return null;
+            return new Fuel(eu, voltage, result);
         } catch (RuntimeException | LinkageError unavailable) {
             return null;
         }
@@ -138,7 +164,7 @@ final class IsotopeWork extends SoloWork {
 
     @Override
     String note(TileSoloMachine m) {
-        if (kind == SoloKind.NAQUADAH_REACTOR) return "Fuel in, 131,072 V out the front";
+        if (kind != SoloKind.RTG) return String.format("Fuel in, %,d V out the front", 8L << 2 * tier(kind));
         int c = m.ledger == null ? 0 : m.ledger.steam;
         return c > 0 && c < VOLTS.length && m.ledger.milli >= VOLTS[c] * 1000L
             ? VOLTS[c] + " V out the front" : "Pellet in, EU out the front";
@@ -188,7 +214,7 @@ final class IsotopeWork extends SoloWork {
         m.changed = false;
         m.status = TileRecipeMachine.IDLE;
         if (l.steam < 0 || l.steam >= VOLTS.length) l.steam = 0;
-        long v = kind == SoloKind.RTG ? VOLTS[l.steam] : 131072, bank = l.milli;
+        long v = kind == SoloKind.RTG ? VOLTS[l.steam] : 8L << (2 * tier(kind)), bank = l.milli;
         Fuel fuel = null;
         int input = -1, output = -1;
         if (v == 0 || bank < v * AMPS * 1000) {
@@ -219,6 +245,11 @@ final class IsotopeWork extends SoloWork {
         if (sent <= 0) {
             m.status = TileRecipeMachine.FULL;
             return;
+        }
+        // what was left of the last one was enough: the new one stays whole
+        if (fuel != null && (sent + level) / (1 + level) * 1000 <= l.milli) {
+            fuel = null;
+            bank = l.milli;
         }
         if (fuel != null) {
             if (--m.slots[input].stackSize == 0) m.slots[input] = null;

@@ -133,20 +133,20 @@ final class PowerSelfTest {
     /** Every pellet and reactor fuel into a buffer in front. */
     private void isotopes() {
         String s = "";
-        for (SoloKind k : new SoloKind[] { SoloKind.RTG, SoloKind.NAQUADAH_REACTOR }) {
+        for (SoloKind k : new SoloKind[] { SoloKind.RTG, SoloKind.NAQUADAH_REACTOR, SoloKind.NAQUADAH_REACTOR_I, SoloKind.NAQUADAH_REACTOR_II, SoloKind.NAQUADAH_REACTOR_III, SoloKind.NAQUADAH_REACTOR_V }) {
             int fuels = 0;
-            gregtech.api.recipe.RecipeMap<?> map = k == SoloKind.RTG ? gregtech.api.recipe.RecipeMaps.rtgFuels : gregtech.api.recipe.RecipeMaps.extremeNaquadahReactorFuels;
+            gregtech.api.recipe.RecipeMap<?> map = k == SoloKind.RTG ? gregtech.api.recipe.RecipeMaps.rtgFuels : IsotopeWork.gradeMap(k);
             for (gregtech.api.util.GTRecipe r : map.getAllRecipes()) {
                 if (r.mInputs == null || r.mInputs.length == 0 || r.mInputs[0] == null) continue;
                 ItemStack fuel = r.mInputs[0].copy();
                 String name = k.title + " on " + fuel.getDisplayName();
-                double volts = k == SoloKind.RTG ? r.mEUt : 131072;
-                double theirs = k == SoloKind.RTG ? Math.min(Integer.MAX_VALUE, r.mSpecialValue * 1728000.0 * r.mEUt) : r.mSpecialValue * 2000.0;
+                double volts = k == SoloKind.RTG ? r.mEUt : ItemVoltageCore.volts(IsotopeWork.tier(k));
+                double theirs = k == SoloKind.RTG ? Math.min(Integer.MAX_VALUE, r.mSpecialValue * 1728000.0 * r.mEUt) : r.mSpecialValue * 10.0 * IsotopeWork.gradeEfficiency(k);
                 double[] rate = new double[2], used = new double[2];
                 long nanos = 0;
                 boolean kept = true, back = true;
                 for (int i = 0; i < 2; i++) {
-                    TileSoloMachine b = solo(k, 0), sink = ready(t.machine(SoloKind.ACCUMULATOR, x, z - 1), k == SoloKind.RTG ? 3 : 7);
+                    TileSoloMachine b = solo(k, 0), sink = ready(t.machine(SoloKind.ACCUMULATOR, x, z - 1), IsotopeWork.tier(k));
                     sink.mode = 1;
                     b.slots[0] = fuel.copy();
                     int had = b.slots[0].stackSize = Math.min(2, fuel.getMaxStackSize());
@@ -596,7 +596,7 @@ final class PowerSelfTest {
             }
             int gone = 1_000_000 - Pollution.getPollution(w, cx, cz);
             long worn = b.slots[0] == null ? -1 : ItemAirFilter.getFilterDamage(b.slots[0]);
-            int due = 5 * 1500 * tier * tier * (1 + level);
+            int due = 5 * 4500 * tier * tier * (1 + level);
             SelfTest.log(String.format("Scrubber at %s, x%d: %,d pollution a second for %.0f EU a tick, %d filter uses in 5 s", ItemVoltageCore.NAME[tier], level + 1, gone / 5, eu / 100, worn));
             if (gone != due || worn != 5 * (1 + level) || level == 0 && eu / 100 > b.volts()) s += ItemVoltageCore.NAME[tier] + " x" + (level + 1) + ": " + gone + " of " + due + ", " + worn + "; ";
             t.clear();
@@ -607,8 +607,8 @@ final class PowerSelfTest {
         double flow = ((MetaGeneratedTool) r.getItem()).getToolStats(r)
             .getSpeedMultiplier() * Materials.Steel.mToolSpeed * 50;
         double theirs = (long) (600 * eff) / 100000 * 6 / 100.0 * flow / 2;
-        SelfTest.log(String.format("RIVAL the Scrubber at LV: 1,500 a second; GT++'s reconditioner with a large steel rotor %.0f", theirs));
-        check(s.isEmpty() && theirs * 1.5 < 1500, "the Scrubber takes out what its page says, for less than an amp and one filter use a second, and more than GT++'s (" + s + ")");
+        SelfTest.log(String.format("RIVAL the Scrubber at LV: 4,500 a second; GT++'s reconditioner with a large steel rotor %.0f", theirs));
+        check(s.isEmpty() && theirs * 2 < 4500, "the Scrubber takes out what its page says, for less than an amp and one filter use a second, and more than GT++'s (" + s + ")");
         TileSoloMachine b = solo(SoloKind.SCRUBBER, 1);
         Pollution.addPollution(w, cx, cz, 100_000 - Pollution.getPollution(w, cx, cz));
         b.eu = b.euCap();
@@ -617,7 +617,7 @@ final class PowerSelfTest {
         b.slots[0] = new ItemStack(filter(), 1, 0);
         ItemAirFilter.setFilterDamage(b.slots[0], 49);
         for (int i = 0; i < 21; i++) b.work();
-        boolean last = b.slots[0] == null && Pollution.getPollution(w, cx, cz) == 98_500;
+        boolean last = b.slots[0] == null && Pollution.getPollution(w, cx, cz) == 95_500;
         Pollution.addPollution(w, cx, cz, 300 - Pollution.getPollution(w, cx, cz));
         b.slots[0] = new ItemStack(filter(), 1, 0);
         for (int i = 0; i < 100; i++) b.work();

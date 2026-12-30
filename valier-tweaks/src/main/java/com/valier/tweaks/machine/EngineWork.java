@@ -256,7 +256,7 @@ final class EngineWork extends SoloWork {
         m.used = 0;
         m.level = 0;
         m.onMagic = false;
-        if (m.length != depth || m.checkIn > 0 || !m.allowed() || m.facing < 2 || m.facing > 5
+        if (m.length != depth || !m.allowed() || m.facing < 2 || m.facing > 5
             || m.mode != 0 || m.job != null || !MachineProfile.gregTech() || !Double.isFinite(m.eu) || m.eu < 0
             || m.eu > m.euCap() || !Double.isFinite(m.charge) || m.charge < 0) {
             m.status = TileRecipeMachine.STOPPED;

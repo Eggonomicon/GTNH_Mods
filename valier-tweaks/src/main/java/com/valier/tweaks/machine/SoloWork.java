@@ -83,6 +83,10 @@ abstract class SoloWork {
             case AUTO_CHISEL:
             case DRAWER_FRAMER:
                 return FinishWork.available(k) ? new FinishWork(k) : null;
+            case NAQUADAH_REACTOR_I:
+            case NAQUADAH_REACTOR_II:
+            case NAQUADAH_REACTOR_III:
+            case NAQUADAH_REACTOR_V:
             case RTG:
             case NAQUADAH_REACTOR:
                 return new IsotopeWork((SoloKind) k);

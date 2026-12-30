@@ -130,6 +130,7 @@ public final class SoloWorkSelfTest extends SoloSelfTest {
         net.minecraft.world.storage.WorldInfo info = world.getWorldInfo();
         boolean rain = info.isRaining(), storm = info.isThundering();
         info.setRaining(false);
+        world.rainingStrength = world.prevRainingStrength = 0; // it ebbs away slowly
         info.setThundering(false);
         try {
             SoloKind[] kinds = { SoloKind.SOLAR_BOILER, SoloKind.SOLAR_ADVANCED, SoloKind.SOLAR_PANEL };

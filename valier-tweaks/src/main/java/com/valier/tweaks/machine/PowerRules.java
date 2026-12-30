@@ -19,7 +19,18 @@ public final class PowerRules {
 
     /** Item fuel; the voltage is the fuel's. */
     public static boolean isotope(MachineKind k) {
-        return k == SoloKind.RTG || k == SoloKind.NAQUADAH_REACTOR;
+        return k == SoloKind.RTG || k == SoloKind.NAQUADAH_REACTOR
+            || k == SoloKind.NAQUADAH_REACTOR_I || k == SoloKind.NAQUADAH_REACTOR_II
+            || k == SoloKind.NAQUADAH_REACTOR_III || k == SoloKind.NAQUADAH_REACTOR_V;
+    }
+
+    static int isotopeTier(MachineKind k) {
+        if (k == SoloKind.RTG) return 3;
+        if (k == SoloKind.NAQUADAH_REACTOR_I) return 4;
+        if (k == SoloKind.NAQUADAH_REACTOR_II) return 5;
+        if (k == SoloKind.NAQUADAH_REACTOR_III) return 6;
+        if (k == SoloKind.NAQUADAH_REACTOR) return 7;
+        return k == SoloKind.NAQUADAH_REACTOR_V ? 8 : 0;
     }
 
     /** The lowest core a generator works with. */
@@ -94,15 +105,15 @@ public final class PowerRules {
 
     /** Pollution one use of a filter takes out. GT++'s reconditioner needs a rotor as well and does about half at LV with a steel one. */
     static int filterUse(int tier) {
-        return 1500 * tier * tier;
+        return 4500 * tier * tier;
     }
 
     static int wash(int pollution, int tier, int level) {
         return Math.max(0, Math.min(pollution, filterUse(tier) * (1 + level)));
     }
 
-    /** 0.4 EU each: a full wash stays under one amp. */
+    /** 2 EU for 15: a full wash stays under one amp. */
     static long washCost(int removed) {
-        return (removed * 2L + 4) / 5;
+        return (removed * 2L + 14) / 15;
     }
 }

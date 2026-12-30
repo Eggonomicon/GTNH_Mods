@@ -99,9 +99,13 @@ public enum SoloKind implements MachineKind {
     AUTO_CHISEL("glyph_carver", "Glyph Carver", 0xDDB06B, 0, false),
     DRAWER_FRAMER("inlay_bench", "Inlay Bench", 0x88DEBD, 0, false),
     RTG("afterglow_cell", "Afterglow Cell", 0x84EECC, 0, false),
-    NAQUADAH_REACTOR("resonance_reactor", "Resonance Reactor", 0xBC86FF, 0, false),
+    NAQUADAH_REACTOR("resonance_reactor", "Resonance Reactor IV", 0xBC86FF, 0, false),
     NAME_REMOVER("name_eraser", "Name Eraser", 0xB29FED, 0, false),
-    MODIFICATION_TABLE("aegis_bench", "Aegis Bench", 0xDDA452, 0, false);
+    MODIFICATION_TABLE("aegis_bench", "Aegis Bench", 0xDDA452, 0, false),
+    NAQUADAH_REACTOR_I("resonance_reactor_i", "Resonance Reactor I", 0x73D5C5, 0, false),
+    NAQUADAH_REACTOR_II("resonance_reactor_ii", "Resonance Reactor II", 0xE2B868, 0, false),
+    NAQUADAH_REACTOR_III("resonance_reactor_iii", "Resonance Reactor III", 0x70B6F2, 0, false),
+    NAQUADAH_REACTOR_V("resonance_reactor_v", "Resonance Reactor V", 0xFE859E, 0, false);
 
     public static boolean genetics(MachineKind k) {
         return k == SEED_GENERATOR || k == CROP_BREEDER || k == GENE_EXTRACTOR || k == CROP_SYNTH;
@@ -213,6 +217,14 @@ public enum SoloKind implements MachineKind {
                 return "Carves blocks into another look: show it the one you want in a ghost slot.";
             case DRAWER_FRAMER:
                 return "Frames custom drawers: drawer, sides, trim and front in slots 1 to 4.";
+            case NAQUADAH_REACTOR_I:
+                return "Burns enriched naquadah or tiberium bolts and gives EV. It needs no core.";
+            case NAQUADAH_REACTOR_II:
+                return "Burns enriched naquadah or tiberium rods and gives IV. It needs no core.";
+            case NAQUADAH_REACTOR_III:
+                return "Burns long rods of enriched naquadah or tiberium and gives LuV. It needs no core.";
+            case NAQUADAH_REACTOR_V:
+                return "Burns naquadria rods or long tiberium rods and gives UV. It needs no core.";
             case RTG:
                 return "EU from radioactive pellets. The pellet sets the voltage; no core needed.";
             case NAQUADAH_REACTOR:

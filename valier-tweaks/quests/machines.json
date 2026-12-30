@@ -10119,7 +10119,7 @@
     },
     {
       "key": "machines.solo_resonance_reactor",
-      "name": "§b§lArcane Resonance Reactor",
+      "name": "§b§lArcane Resonance Reactor IV",
       "desc": "§eWhy§r\nThe top of the small generators: half a million EU a tick out of one block, from a handful of naquadria.\n\n§eTry it§r\nPut a ZPM battery buffer at the front, with ZPM wire that carries 4 A, and one naquadria bolt in the input. It needs no core.\n\n§eCheck the result§r\nA naquadah bolt comes out at once, and the reactor turns for a long time on what it took. Tiberium sticks work too and leave nothing.\n\n§eIf it stalls§r\nIt starts no bolt without room for the spent one, or when nothing takes the EU. On magic it sends up to 16 A, 2 million EU a tick, from the same bolt: be sure that the wire can carry that.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_6",
@@ -10176,7 +10176,7 @@
     {
       "key": "machines.grand_zephyr_sanctum",
       "name": "§b§lZephyr Sanctum",
-      "desc": "§eWhy§r\nSmog makes you ill and kills the trees. This tower takes it out of nine chunks at once, with 2.5 times the air of an Electric Air Filter for the same EU.\n\n§eTry it§r\nFit an LV core and give it power. Put a turbine rotor and eight LV muffler hatches in its slots. Leave the two blocks inside the tower empty.\n\n§eCheck the result§r\nAs soon as there are 10,000 pollution around it, the green columns rise and a Pollution Detector shows less every second. An Adsorption Filter doubles that for five minutes.\n\n§eIf it stalls§r\nBelow 10,000 it rests and costs nothing. It needs room for the used filter. For 25 or 49 chunks, put a better air filter controller in a slot; those need an HV or an IV core.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note] If its menu says that pollution is off, this world has none and you can do without it.",
+      "desc": "§eWhy§r\nSmog makes you ill and kills the trees. This tower takes it out of nine chunks at once, with 5 times the air of an Electric Air Filter for the same EU.\n\n§eTry it§r\nFit an LV core and give it power. Put a turbine rotor and eight LV muffler hatches in its slots. Leave the two blocks inside the tower empty.\n\n§eCheck the result§r\nAs soon as there are 10,000 pollution around it, the green columns rise and a Pollution Detector shows less every second. An Adsorption Filter doubles that for five minutes.\n\n§eIf it stalls§r\nBelow 10,000 it rests and costs nothing. It needs room for the used filter. For 25 or 49 chunks, put a better air filter controller in a slot; those need an HV or an IV core.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note] If its menu says that pollution is off, this world has none and you can do without it.",
       "icon": {
         "id": "valiertweaks:grand_machine_4",
         "damage": 7
@@ -10413,6 +10413,118 @@
             {
               "id": "valiertweaks:grand_machine_4",
               "damage": 13
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_resonance_reactor_i",
+      "name": "§b§lArcane Resonance Reactor I",
+      "desc": "§eWhy§r\nOne bolt of enriched naquadah holds as much EU as eighty buckets of diesel. This block takes it out four times as fast as GregTech's reactor, and a tenth more of it.\n\n§eTry it§r\nPut an EV battery buffer at the front, with wire that carries 4 A. Put one enriched naquadah bolt in. It needs no core.\n\n§eCheck the result§r\nThe buffer fills with 8,192 EU a tick, and a naquadah bolt comes out for you to enrich again. One bolt gives 44 million EU.\n\n§eIf it stalls§r\nIt stops when nothing takes the EU or the used bolt has no room. Tiberium bolts work too, for a quarter of the EU. At x4 the wire has to carry 16 A.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_6",
+        "damage": 13
+      },
+      "x": 776,
+      "y": 536,
+      "requires": [
+        "machines.solo",
+        "machines.core_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_6",
+              "damage": 13
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_resonance_reactor_ii",
+      "name": "§b§lArcane Resonance Reactor II",
+      "desc": "§eWhy§r\nThe step to IV: 32,768 EU a tick from one block, without a turbine hall.\n\n§eTry it§r\nPut an IV battery buffer at the front, with wire that carries 4 A. Put one enriched naquadah rod in.\n\n§eCheck the result§r\nThe buffer fills, and a naquadah rod comes out. One rod gives 275 million EU: more than six bolts in the smaller reactor.\n\n§eIf it stalls§r\nIt takes rods, not bolts. What is left of a rod stays inside when you take the wire away. Tiberium rods work too, for a quarter of the EU.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_6",
+        "damage": 14
+      },
+      "x": 816,
+      "y": 536,
+      "requires": [
+        "machines.solo",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_6",
+              "damage": 14
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_resonance_reactor_iii",
+      "name": "§b§lArcane Resonance Reactor III",
+      "desc": "§eWhy§r\n131,072 EU a tick, enough for a whole row of LuV machines, and it takes up one block.\n\n§eTry it§r\nPut a LuV battery buffer at the front, with wire that carries 4 A. Put one long rod of enriched naquadah in.\n\n§eCheck the result§r\nThe buffer fills, and a long naquadah rod comes out. Each gives 825 million EU, three times what a short rod gives in Reactor II.\n\n§eIf it stalls§r\nOnly long rods fit. The used rod needs a free slot, or no new one is lit. Tiberium burns here as a long rod as well.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_6",
+        "damage": 15
+      },
+      "x": 616,
+      "y": 576,
+      "requires": [
+        "machines.solo",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_6",
+              "damage": 15
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_resonance_reactor_v",
+      "name": "§b§lArcane Resonance Reactor V",
+      "desc": "§eWhy§r\nThe strongest of the small generators: two million EU a tick from one block. At full load a rod of naquadria lasts a minute.\n\n§eTry it§r\nPut a UV battery buffer at the front, with wire that carries 4 A. Put one naquadria rod in.\n\n§eCheck the result§r\nThe buffer fills, and a naquadah rod comes out. One rod gives 2.75 billion EU.\n\n§eIf it stalls§r\nReactor IV takes the bolts, this one the rods. A thin wire burns: 4 A of UV, or 16 A at x4. What is left of a rod stays inside when you switch it off.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_7",
+        "damage": 0
+      },
+      "x": 656,
+      "y": 576,
+      "requires": [
+        "machines.solo",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_7",
+              "damage": 0
             }
           ],
           "consume": false

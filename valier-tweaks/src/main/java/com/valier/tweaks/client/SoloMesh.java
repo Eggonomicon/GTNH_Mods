@@ -1558,6 +1558,102 @@ final class SoloMesh {
                 solid();
                 break;
             }
+            case NAQUADAH_REACTOR_I: {
+                powerFrame(0x73D5C5);
+                tube("copper",Y,8,0,7,4.87,6.31,2.75,1.52,12);
+                tube("steel",Y,8,0,7,11.12,12.66,1.08,2.62,8);
+                crystal(8,6.22,11.35,7,1.48);
+                in(MOVER);
+                ring("gold",Y,8,0,7,8.2,8.73,1.94,1.94,2.63,2.64,10);
+                for(int i=-1;i<=1;i+=2){
+                    tube("stud",Y,8+i*2.3,0,7,7.52,9.43,.42,.52,6);
+                }
+                in(HOT);
+                lit(0x77E7D2);
+                crystal(8,6.12,11.44,7,1.6);
+                in(BOOST);
+                lit(0xD698FF);
+                for(double h:new double[]{6.98,10.1})
+                    ring("glow",Y,8,0,7,h,h+.31,1.2,1.35,2.06,1.86,12);
+                solid();
+                break;
+            }
+            case NAQUADAH_REACTOR_II: {
+                powerFrame(0xE2B868);
+                for(int i=-1;i<=1;i+=2){
+                    double x=8+i*1.94;
+                    tube("gold",Y,x,0,7,4.85,6.7,1.52,.88,8);
+                    tube("hull_dark",Y,x,0,7,6.67,10.7,.63,.63,8);
+                    tube("steel",Y,x,0,7,10.55,12.7,.74,1.45,8);
+                    for(int n=0;n<3;n++){
+                        double y=6.99+1.28*n;
+                        tube("copper",Y,x,0,7,y,y+.47,1.28,1.11,8);
+                        in(HOT);
+                        lit(0xFFBA5B);
+                        tube("glow",Y,x,0,7,y+.48,y+1.1,.72,.72,8);
+                        solid();
+                        in(BODY);
+                    }
+                }
+                in(MOVER);
+                tube("gold",Y,8,0,7,5.34,12.5,.29,.31,6);
+                crystal(8,7.04,10.43,7,.61);
+                in(BOOST);
+                lit(0xEEABFF);
+                for(int i=-1;i<=1;i+=2)
+                    ring("glow",Y,8+i*1.94,0,7,10.86,11.27,1.15,1.15,1.59,1.58,10);
+                solid();
+                break;
+            }
+            case NAQUADAH_REACTOR_III: {
+                powerFrame(0x70B6F2);
+                for(int i=-1;i<=1;i+=2){
+                    box("steel",7.42+i*3.68,5.32,6.2,8.58+i*3.68,12.26,7.81);
+                    tube("gold",X,0,8.67,7,7.5+i*3.06,8.5+i*3.06,1.65,1.65,10);
+                }
+                tube("copper",X,0,8.67,7,5.36,10.64,.67,.67,12);
+                in(MOVER);
+                ring("gold",X,0,8.67,7,7.53,8.47,1.63,1.63,2.38,2.38,12);
+                for(int i=0;i<6;i++){
+                    double a=i*Math.PI/3;
+                    double y=8.67+Math.cos(a)*2.54,z=7+Math.sin(a)*2.54;
+                    tube("stud",X,0,y,z,7.33,8.67,.49,.49,6);
+                }
+                in(HOT);
+                lit(0x78CAFF);
+                tube("glow",X,0,8.67,7,5.45,10.55,.85,.85,8);
+                in(BOOST);
+                lit(0xD07EFF);
+                for(double x:new double[]{6.0,9.52})
+                    ring("glow",X,0,8.67,7,x,x+.48,1.53,1.53,2.25,2.25,12);
+                solid();
+                break;
+            }
+            case NAQUADAH_REACTOR_V: {
+                powerFrame(0xFE859E);
+                tube("steel",Y,8,0,7,4.87,6.37,3.15,1.21,10);
+                tube("gold",Y,8,0,7,11.03,12.68,1.34,3.32,10);
+                crystal(8,6.25,11.23,7,1.42);
+                in(MOVER);
+                for(int i=0;i<5;i++){
+                    double a=Math.PI*2*i/5;
+                    double x=8+Math.sin(a)*2.78,z=7+Math.cos(a)*2.78;
+                    tube("gold",Y,x,0,z,6.05,7.27,.24,.68,6);
+                    crystal(x,7.14,10.3,z,.75);
+                    tube("copper",Y,x,0,z,10.23,11.38,.63,.29,6);
+                }
+                in(HOT);
+                lit(0xFF829C);
+                crystal(8,6.12,11.37,7,1.57);
+                in(BOOST);
+                lit(0xD682FF);
+                for(int i=0;i<3;i++){
+                    double h=6.11+i*2.45;
+                    ring("glow",Y,8,0,7,h,h+.2,3.62,3.62,3.91,3.91,16);
+                }
+                solid();
+                break;
+            }
             case RTG: {
                 powerFrame(0x84EECC);
                 tube("steel",Y,8,0,7,4.84,5.72,2.13,1.6,12);

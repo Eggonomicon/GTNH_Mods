@@ -1937,6 +1937,38 @@
       "sizeY:3": 24,
       "x:3": 624,
       "y:3": 1344
+     },
+     "200:10": {
+      "questIDHigh:4": 4394899584135747662,
+      "questIDLow:4": -4834919955827070170,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 776,
+      "y:3": 536
+     },
+     "201:10": {
+      "questIDHigh:4": 5293323799500052719,
+      "questIDLow:4": -7802180769620843031,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 816,
+      "y:3": 536
+     },
+     "202:10": {
+      "questIDHigh:4": -7652581897456558451,
+      "questIDLow:4": -5432392074814344615,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 616,
+      "y:3": 576
+     },
+     "203:10": {
+      "questIDHigh:4": 4338938880765940188,
+      "questIDLow:4": -5128487994952522566,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 656,
+      "y:3": 576
      }
     }
    }
@@ -28203,7 +28235,7 @@
      "isMain:1": 0,
      "isSilent:1": 0,
      "lockedProgress:1": 0,
-     "name:8": "§b§lArcane Resonance Reactor",
+     "name:8": "§b§lArcane Resonance Reactor IV",
      "notification_duration:5": -1.0,
      "notification_effect:3": -1,
      "notification_fade_in:5": -1.0,
@@ -28359,7 +28391,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eWhy§r\nSmog makes you ill and kills the trees. This tower takes it out of nine chunks at once, with 2.5 times the air of an Electric Air Filter for the same EU.\n\n§eTry it§r\nFit an LV core and give it power. Put a turbine rotor and eight LV muffler hatches in its slots. Leave the two blocks inside the tower empty.\n\n§eCheck the result§r\nAs soon as there are 10,000 pollution around it, the green columns rise and a Pollution Detector shows less every second. An Adsorption Filter doubles that for five minutes.\n\n§eIf it stalls§r\nBelow 10,000 it rests and costs nothing. It needs room for the used filter. For 25 or 49 chunks, put a better air filter controller in a slot; those need an HV or an IV core.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note] If its menu says that pollution is off, this world has none and you can do without it.",
+     "desc:8": "§eWhy§r\nSmog makes you ill and kills the trees. This tower takes it out of nine chunks at once, with 5 times the air of an Electric Air Filter for the same EU.\n\n§eTry it§r\nFit an LV core and give it power. Put a turbine rotor and eight LV muffler hatches in its slots. Leave the two blocks inside the tower empty.\n\n§eCheck the result§r\nAs soon as there are 10,000 pollution around it, the green columns rise and a Pollution Detector shows less every second. An Adsorption Filter doubles that for five minutes.\n\n§eIf it stalls§r\nBelow 10,000 it rests and costs nothing. It needs room for the used filter. For 25 or 49 chunks, put a better air filter controller in a slot; those need an HV or an IV core.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note] If its menu says that pollution is off, this world has none and you can do without it.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -29093,7 +29125,351 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    },
+    "1:10": {
+     "questIDHigh:4": 6206588324264632302,
+     "questIDLow:4": -7235763486233491840
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nOne bolt of enriched naquadah holds as much EU as eighty buckets of diesel. This block takes it out four times as fast as GregTech's reactor, and a tenth more of it.\n\n§eTry it§r\nPut an EV battery buffer at the front, with wire that carries 4 A. Put one enriched naquadah bolt in. It needs no core.\n\n§eCheck the result§r\nThe buffer fills with 8,192 EU a tick, and a naquadah bolt comes out for you to enrich again. One bolt gives 44 million EU.\n\n§eIf it stalls§r\nIt stops when nothing takes the EU or the used bolt has no room. Tiberium bolts work too, for a quarter of the EU. At x4 the wire has to carry 16 A.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 13,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_6"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lArcane Resonance Reactor I",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 4394899584135747662,
+   "questIDLow:4": -4834919955827070170,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 13,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_6"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    },
+    "1:10": {
+     "questIDHigh:4": 8890548198443143926,
+     "questIDLow:4": -5783336493201444722
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nThe step to IV: 32,768 EU a tick from one block, without a turbine hall.\n\n§eTry it§r\nPut an IV battery buffer at the front, with wire that carries 4 A. Put one enriched naquadah rod in.\n\n§eCheck the result§r\nThe buffer fills, and a naquadah rod comes out. One rod gives 275 million EU: more than six bolts in the smaller reactor.\n\n§eIf it stalls§r\nIt takes rods, not bolts. What is left of a rod stays inside when you take the wire away. Tiberium rods work too, for a quarter of the EU.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 14,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_6"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lArcane Resonance Reactor II",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 5293323799500052719,
+   "questIDLow:4": -7802180769620843031,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 14,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_6"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    },
+    "1:10": {
+     "questIDHigh:4": 8890548198443143926,
+     "questIDLow:4": -5783336493201444722
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\n131,072 EU a tick, enough for a whole row of LuV machines, and it takes up one block.\n\n§eTry it§r\nPut a LuV battery buffer at the front, with wire that carries 4 A. Put one long rod of enriched naquadah in.\n\n§eCheck the result§r\nThe buffer fills, and a long naquadah rod comes out. Each gives 825 million EU, three times what a short rod gives in Reactor II.\n\n§eIf it stalls§r\nOnly long rods fit. The used rod needs a free slot, or no new one is lit. Tiberium burns here as a long rod as well.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 15,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_6"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lArcane Resonance Reactor III",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -7652581897456558451,
+   "questIDLow:4": -5432392074814344615,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 15,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_6"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    },
+    "1:10": {
+     "questIDHigh:4": 8890548198443143926,
+     "questIDLow:4": -5783336493201444722
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nThe strongest of the small generators: two million EU a tick from one block. At full load a rod of naquadria lasts a minute.\n\n§eTry it§r\nPut a UV battery buffer at the front, with wire that carries 4 A. Put one naquadria rod in.\n\n§eCheck the result§r\nThe buffer fills, and a naquadah rod comes out. One rod gives 2.75 billion EU.\n\n§eIf it stalls§r\nReactor IV takes the bolts, this one the rods. A thin wire burns: 4 A of UV, or 16 A at x4. What is left of a rod stays inside when you switch it off.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_7"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lArcane Resonance Reactor V",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 4338938880765940188,
+   "questIDLow:4": -5128487994952522566,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_7"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
   }
  ],
- "version": "99fece331ab932ed"
+ "version": "805d2cbb48c281cd"
 }

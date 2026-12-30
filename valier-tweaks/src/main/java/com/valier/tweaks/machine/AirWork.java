@@ -307,7 +307,7 @@ final class AirWork extends GrandWork {
         // returning the spent element at the end. A fresh element starts on the next pass.
         if (left > CYCLE) vents = (int) (vents * MTEAirFilterBase.BOOST_PER_FILTER);
         int nativeRate = (int) (vents * eff * g.getBonusByTier() * MTEAirFilterBase.GLOBAL_MULTIPLIER);
-        long normal = (long) nativeRate * 5 / 2; // for the same EU
+        long normal = (long) nativeRate * 5; // for the same EU
         if (normal <= 0) return;
         long eut = g.getEUt(), bill = SECOND * eut;
         double magicBase = m.eu >= bill ? 0 : bill / TileSoloMachine.EU_PER_CHARGE;
