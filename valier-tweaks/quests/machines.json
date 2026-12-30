@@ -3898,7 +3898,7 @@
     {
       "key": "machines.solo_arc",
       "name": "§2§lSparks Will Fly",
-      "desc": "Every machine you no longer need is a pile of ingots that hasn't been told yet.\n\nThe §6Arcane Arc Furnace§r melts hulls, pipes and tools back to metal, and with a little oxygen it makes §6annealed copper§r in seconds.\n\n§eHow to use it:§r\n1. For the oxygen recipes, bring §6oxygen§r by pipe. An electrolyzer on water makes it. The others need none.\n2. NEI has two numbers for most things. §61§r melts them as they are. §611§r burns oxygen with it and turns copper into §6annealed copper§r, which later cables and circuits want.\n3. Throw in old machines, pipes and armour. Name a scrap barrel in §6Items from§r and put everything you don't need there.\n4. Out come ingots, ash and slag. Give all of them a place.\n\n§eTry it§r\nPick one oxygen-consuming arc recipe. Supply oxygen separately, then insert the matching feed at the required voltage.\n\n§eCheck the result§r\nThe gas gauge falls as the arc processes a batch. Compare the resulting material to the recipe.\n\n§eIf it stalls§r\nCheck for a residual gas and confirm the circuit before refilling.",
+      "desc": "Every machine you no longer need is a pile of ingots that hasn't been told yet.\n\nThe §6Arcane Arc Furnace§r melts hulls, pipes and tools back to metal, and with a little oxygen it makes §6annealed copper§r in seconds.\n\n§eHow to use it:§r\n1. For the oxygen recipes, bring §6oxygen§r by pipe. An electrolyzer on water makes it. Check the exact fluid on each recipe. Some take plasma instead.\n2. Read the selector in NEI. For example, §61§r melts them as they are. §611§r burns oxygen with it and turns copper into §6annealed copper§r, which later cables and circuits want.\n3. Throw in old machines, pipes and armour. Name a scrap barrel in §6Items from§r and put everything you don't need there.\n4. Out come ingots, ash and slag. Give all of them a place.\n\n§eTry it§r\nPick one oxygen-consuming arc recipe. Supply oxygen separately, then insert the matching feed at the required voltage.\n\n§eCheck the result§r\nThe gas gauge falls as the arc processes a batch. Compare the resulting material to the recipe.\n\n§eTry a plasma recipe§r\nStay with this furnace. Look for an Arc Furnace recipe in NEI that lists nitrogen plasma or argon plasma. Check its core voltage, feed and circuit. Use 11 only when shown. Drain the old fluid, supply the listed plasma and leave output space for the returned gas. Run a single order before connecting your scrap barrel.\n\n§eIf it stalls§r\nCheck for a residual gas and confirm the circuit before refilling.",
       "icon": {
         "id": "valiertweaks:arcane_machine",
         "damage": 10
@@ -7374,7 +7374,7 @@
     {
       "key": "machines.grand_void_matter_condenser",
       "name": "§3§lNothing, Compressed",
-      "desc": "Start with the Compress setting. Supply an ordinary compressor recipe from NEI. Make room for its full result and check that power is available.\n\n§eTry it§r\nRun one batch. Compare the output with the recipe page. Then look at the item count for a singularity in Condense.\n\n§eKnow the limit§r\nThe nine input slots can hold at most 576 stackable blocks. A named barrel can refill slots but cannot hold a reservation for this controller. Use a native high-capacity compressor for larger recipes. Recipes requiring black-hole compression need the corresponding native machine.\n\n§eIf it stalls§r\nCheck the selected setting, voltage, item count and free output space. Disconnect a bulk feed before changing products.\n\n[note]Hold G on the controller for its layers. The optional task lists its blocks.[/note]",
+      "desc": "Seven thousand two hundred and ninety-six blocks of iron, pressed into one thing you can hold. You will need dozens of kinds.\n\nThe §6Void Matter Condenser§r makes singularities straight from a named barrel, more than five times as fast as GregTech's Neutronium Compressor.\n\n§eMake an iron singularity:§r\n1. Fit the voltage core NEI asks for. Choose §6Condense§r, leave the circuit at §60§r and the input slots empty.\n2. Name the barrel with your iron blocks in §6Items from§r. Name another barrel, with room in it, in §6Items to§r.\n3. Fill the first barrel with §67,296 iron blocks§r. The machine takes what is there and waits for the rest.\n4. Take the singularity out of the second barrel.\n\nRight-click it with an empty hand to see how far it is. Sneak and right-click to cancel: the blocks go back.\n\n§eIf it goes wrong:§r Both barrels must belong to your team, with one name in each field. What needs a §6black hole§r still needs GregTech's machine.\n\n[note]§6Compress§r runs plain compressor recipes by the stack. Hold G on the controller for its layers.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine",
         "damage": 15
@@ -10920,7 +10920,7 @@
     {
       "key": "machines.grand_solstice_digester",
       "name": "§b§lSolstice Digester",
-      "desc": "§eWhy§r\nThe first step to the rare earths. It dissolves Monazite, Bastnasite and the like two and a half times as fast as GregTech's Digester, for a third of the EU.\n\n§eTry it§r\nMake an Acid Basin in the assembler and upgrade the Digester with it. Build what the projector shows. Then place 16 heating coils of one kind in the gaps of the second layer. Fit an IV core.\n\n§eCheck the result§r\nPut in 2 Crushed Monazite Ore and pipe in 700 mB of Nitric Acid. Take out 1 Silicon Dioxide Dust and pipe away 400 mB of Muddy Rare Earth (Monazite) Solution.\n\n§eIf it stalls§r\nNEI shows the heat a recipe needs: cupronickel coils give 1801 K, and a better core gives none. Keep the middle empty and the block above the right hatch at the back free. Give both products a way out.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "desc": "§eWhy§r\nThe first step to the rare earths. It dissolves Monazite, Bastnasite and the like two and a half times as fast as GregTech's Digester, for a third of the EU.\n\n§eTry it§r\nMake an Acid Basin in the assembler and upgrade the Digester with it. Build what the projector shows. Then place 16 heating coils of one kind in the gaps of the second layer. Fit an IV core.\n\n§eCheck the result§r\nPut in 2 Crushed Monazite Ore and pipe in 700 mB of Nitric Acid. Take out 1 Silicon Dioxide Dust and pipe away 400 mB of Muddy Monazite Rare Earth Solution.\n\n§eIf it stalls§r\nNEI shows the heat a recipe needs: cupronickel coils give 1801 K, and a better core gives none. Keep the middle empty and the block above the right hatch at the back free. Set the circuit NEI shows when a recipe has one. Give both products a way out.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine_5",
         "damage": 6
@@ -10966,6 +10966,144 @@
             {
               "id": "valiertweaks:grand_machine_5",
               "damage": 7
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_vesper_font",
+      "name": "§b§lArcane Vesper Font",
+      "desc": "§eWhy§r\nBlood magic slates, wisp essence, enchanted things: magic burns well. The Vesper Font makes a tenth more EU of it than GregTech's Magic Energy Converter, at four times the power.\n\n§eTry it§r\nInfuse the LV Magic Energy Converter and upgrade it. Turn the Font's front to an LV battery buffer. Leave the circuit at 0. It takes no voltage core.\n\n§eCheck the result§r\nPut in one reinforced slate. 418,000 EU flow into the buffer, 4 amps at a time, and a blank slate comes back.\n\n§eIf it stalls§r\nA full buffer stops it, and so does a blank slate without room. On magic it sends up to 16 amps: lay a cable that carries them first. NEI lists every fuel under Magic Fuels.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_7",
+        "damage": 7
+      },
+      "x": 696,
+      "y": 616,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_7",
+              "damage": 7
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_vesper_prism",
+      "name": "§b§lArcane Vesper Prism",
+      "desc": "§eWhy§r\nFour times the power of the Font: 4 amps of MV. It gets a little less out of the same fuel, so keep the Font for what is rare.\n\n§eTry it§r\nInfuse the MV Magic Energy Converter and upgrade it. Turn its front to an MV battery buffer, on a line of its own.\n\n§eCheck the result§r\nPut in one reinforced slate. It gives 396,000 EU, four times as fast as the Font.\n\n§eIf it stalls§r\nNever join it to an LV line: the machines on it blow up. Name a barrel in Items from and it feeds itself.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_7",
+        "damage": 8
+      },
+      "x": 736,
+      "y": 616,
+      "requires": [
+        "machines.solo_vesper_font",
+        "machines.core_mv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_7",
+              "damage": 8
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_vesper_crown",
+      "name": "§b§lArcane Vesper Crown",
+      "desc": "§eWhy§r\n4 amps of HV out of magic alone, and 16 at x4. For when the slates pile up faster than you can burn them.\n\n§eTry it§r\nInfuse the HV Magic Energy Converter and upgrade it. Turn its front to an HV battery buffer.\n\n§eCheck the result§r\nPut in one reinforced slate. It gives 374,000 EU in 9 seconds.\n\n§eIf it stalls§r\nAt x4 it needs a line for 16 amps of HV. Give the magic its own slot or tag, never in with the fuel.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_7",
+        "damage": 9
+      },
+      "x": 776,
+      "y": 616,
+      "requires": [
+        "machines.solo_vesper_prism",
+        "machines.core_hv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_7",
+              "damage": 9
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_grout_spire",
+      "name": "§b§lGrout Spire",
+      "desc": "§eWhy§r\nAn old quarry is a hole where monsters live and you fall in. The Grout Spire fills it with concrete, two and a half times as fast as GregTech's Backfiller, for a third of the EU and without a single mining pipe.\n\n§eTry it§r\nBuild GregTech's MV Concrete Backfiller and upgrade it. Project the spire over the hole: the middle of its foot belongs above the deepest spot. Fit an MV core.\n\n§eCheck the result§r\nDig a hole two blocks deep. Set the circuit to 1, so it fills only 3 by 3. Then pipe in 288 mB of molten concrete and look: two grey blocks.\n\n§eIf it stalls§r\nSet the circuit before the concrete comes. At 0 it fills every opening 16 blocks each way, your cellar too. On the Caves setting it starts at bedrock. When it says everything is filled, turn the circuit to have it look again.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_5",
+        "damage": 8
+      },
+      "x": 672,
+      "y": 1440,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_mv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_5",
+              "damage": 8
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_aegis_locker",
+      "name": "§b§lArcane Aegis Locker",
+      "desc": "§eWhy§r\nChanging four pieces of armour by hand takes time you don't have when the door gives in. The Aegis Locker swaps your whole suit with one click, and charges it while it waits.\n\n§eTry it§r\nBuild GregTech's ULV Locker and upgrade it. Set it down with its front to where you will stand. Bring a cable to its back.\n\n§eCheck the result§r\nPut on any armour and click the front with an empty hand: the suit is in the locker. Click again to put it back on.\n\n§eIf it stalls§r\nClick it with a voltage core in your hand to charge better gear: HV for a nanosuit. Bring that voltage to its back. Only you can open your locker, and it can't be broken while your suit is in it.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_7",
+        "damage": 10
+      },
+      "x": 816,
+      "y": 616,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_7",
+              "damage": 10
             }
           ],
           "consume": false

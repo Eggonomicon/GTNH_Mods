@@ -72,6 +72,12 @@ final class ChemicalWork extends GrandWork {
             && !s.hasTagCompound() && !GTUtility.isAnyIntegratedCircuit(s) && !MTEChemicalPlant.isCatalyst(s);
     }
 
+    /** An ingredient: Forestry's leaves carry their kind in a tag, and GregTech takes them. */
+    private static boolean raw(ItemStack s) {
+        return s != null && s.getItem() != null && s.stackSize > 0 && s.stackSize <= Math.min(64, s.getMaxStackSize())
+            && !GTUtility.isAnyIntegratedCircuit(s) && !MTEChemicalPlant.isCatalyst(s);
+    }
+
     private static boolean clean(FluidStack f) {
         return f != null && f.amount > 0 && f.tag == null && f.getFluid() != null
             && FluidRegistry.getFluid(f.getFluid().getName()) == f.getFluid();
@@ -88,7 +94,7 @@ final class ChemicalWork extends GrandWork {
     }
 
     private static boolean feed(ItemStack s) {
-        return plain(s) && RecipeMaps.chemicalPlantRecipes.containsInput(s);
+        return raw(s) && RecipeMaps.chemicalPlantRecipes.containsInput(s);
     }
 
     static boolean slot(TileGrandMachine m, int i, ItemStack s) {
@@ -320,7 +326,7 @@ final class ChemicalWork extends GrandWork {
             } else if (GTUtility.isAnyIntegratedCircuit(s)) {
                 if (s.stackSize != 0 || circuit || s.getItemDamage() != m.circuit) return TileSoloMachine.PICK;
                 circuit = true;
-            } else if (plain(s)) cost = true;
+            } else if (raw(s)) cost = true;
             else return TileRecipeMachine.IDLE;
         }
         if (!cost) return TileRecipeMachine.IDLE;
@@ -350,7 +356,7 @@ final class ChemicalWork extends GrandWork {
             for (int i = 0; i < bins.length; i++) {
                 ItemStack s = m.slots[i];
                 if (s == null) continue;
-                if (i == SOCKET ? damage(s) < 0 : !plain(s)) return false;
+                if (i == SOCKET ? damage(s) < 0 : !raw(s)) return false;
                 for (int k = 0; k < m.slots.length; k++) if (k != i && s == m.slots[k]) return false;
                 bins[items.size()] = i;
                 items.add(s.copy());

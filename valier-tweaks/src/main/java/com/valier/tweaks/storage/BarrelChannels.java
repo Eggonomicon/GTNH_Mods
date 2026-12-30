@@ -31,6 +31,52 @@ public final class BarrelChannels extends WorldSavedData {
 
     final Map<String, Channel> channels = new HashMap<>();
 
+    // Material and both stores share this one server-thread save boundary.
+    // No entry in a barrel and no per-store listener, scan or tick.
+    private final Map<String, NBTTagCompound> condenser = new HashMap<>();
+
+    public NBTTagCompound condenserOrder(String address) {
+        NBTTagCompound n = condenser.get(address);
+        return n == null ? null : (NBTTagCompound) n.copy();
+    }
+
+    public void setCondenserOrder(String address, NBTTagCompound n) {
+        if (n == null) condenser.remove(address);
+        else condenser.put(address, (NBTTagCompound) n.copy());
+        markDirty();
+    }
+
+    /** Tests: how much is in a barrel. */
+    public void condenserFill(String scope, String name, net.minecraft.item.ItemStack what, long n) {
+        Channel c = find(scope, name);
+        if (c != null) c.store.insert(what, n - c.store.count, false);
+    }
+
+    private void readOrders(NBTTagCompound root) {
+        condenser.clear();
+        NBTTagList list = root.getTagList("CondenserOrders", 10);
+        for (int i=0; i<list.tagCount(); i++) {
+            NBTTagCompound row = list.getCompoundTagAt(i);
+            if (!row.getString("At").isEmpty() && row.hasKey("Job",10))
+                condenser.put(row.getString("At"), (NBTTagCompound) row.getCompoundTag("Job").copy());
+        }
+    }
+
+    private void writeOrders(NBTTagCompound root) {
+        if (condenser.isEmpty()) {
+            root.removeTag("CondenserOrders");
+            return;
+        }
+        NBTTagList list = new NBTTagList();
+        for (Map.Entry<String, NBTTagCompound> entry : condenser.entrySet()) {
+            NBTTagCompound row = new NBTTagCompound();
+            row.setString("At", entry.getKey());
+            row.setTag("Job", entry.getValue().copy());
+            list.appendTag(row);
+        }
+        root.setTag("CondenserOrders", list);
+    }
+
     public BarrelChannels(String name) {
         super(name);
     }
@@ -225,6 +271,7 @@ public final class BarrelChannels extends WorldSavedData {
     @Override
     public void readFromNBT(NBTTagCompound nbt) {
         channels.clear();
+        readOrders(nbt);
         NBTTagList list = nbt.getTagList("Channels", 10);
         for (int i = 0; i < list.tagCount(); i++) {
             NBTTagCompound t = list.getCompoundTagAt(i);
@@ -260,5 +307,6 @@ public final class BarrelChannels extends WorldSavedData {
             list.appendTag(t);
         }
         nbt.setTag("Channels", list);
+        writeOrders(nbt);
     }
 }

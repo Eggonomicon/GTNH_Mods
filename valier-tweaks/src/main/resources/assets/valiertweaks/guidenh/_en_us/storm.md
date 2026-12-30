@@ -38,7 +38,7 @@ GregTech's HV Lightning Rod, rebuilt. A strike gives **52,500,000 EU**, and it l
 | | Arrives of one strike |
 | --- | --- |
 | GregTech's rod | 27.8 million EU |
-| Storm Spire | 35 million EU |
-| Storm Spire at x4 | 46 million EU |
+| Storm Spire | 36 million EU |
+| Storm Spire at x4 | 47 million EU |
 
 The higher the mast, the more often it is struck. In rain without thunder it is struck seldom, and only when the top is at height 128 or more. What nobody takes leaks away.

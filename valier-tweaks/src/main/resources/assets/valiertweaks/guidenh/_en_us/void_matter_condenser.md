@@ -18,11 +18,20 @@ An iron singularity is 7,296 blocks of iron. You will need dozens of kinds, and 
 
 Drag the picture to turn it. The **Layer** slider takes it apart layer by layer. Point at a block to see what goes there.
 
-## Running it
+## A singularity
 
-1. **Condense** runs neutronium compressor recipes: singularities, from iron to eternal.
-2. **Compress** runs plain compressor recipes, by the stack.
-3. Name the block barrel in **Items from**. A singularity needs far more than one slot holds, and the machine draws from the barrel until it has enough.
+1. Build it, fit the voltage core NEI asks for, and choose **Condense**. Leave the circuit at **0** and the input slots empty.
+2. Name the barrel with the blocks in **Items from**. Name another barrel, with room for the singularity, in **Items to**. One name each. Both barrels must belong to your team.
+3. The machine takes the blocks straight out of the barrel, all **7,296** at once if they are there. If not, it takes what there is and waits for the rest.
+4. The singularity lands in the second barrel, and the next one starts.
+
+Right-click with an empty hand to see how many blocks it has. **Sneak and right-click** with an empty hand to cancel: the blocks go back to their barrel.
+
+It makes everything NEI lists for one kind of block or item. What needs a **black hole** still needs GregTech's own machine.
+
+## Compress, and small orders
+
+**Compress** runs plain compressor recipes, by the stack. Small condenser recipes run from the input slots too. For both, clear at least one of the two barrel names.
 
 | Core | None, LV | MV | HV | EV | IV | LuV | ZPM | UV |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -32,7 +41,11 @@ One recipe takes 18% of the time and 70% of the EU a tick that GregTech lists.
 
 ## When it stops
 
-- It keeps what it has so far and waits. Nothing is lost when the barrel runs dry.
+- A barrel's name is spelled differently, or the barrel isn't your team's.
+- Something lies in an input slot or tank, or the circuit isn't 0.
+- The second barrel is full.
+- The blocks are of another kind than those it began with.
+- It was broken while the first barrel was full: put it back in the same place, make room and cancel once more. The blocks are kept until then.
 
 ## Blocks
 

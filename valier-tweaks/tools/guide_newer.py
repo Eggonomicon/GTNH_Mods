@@ -155,6 +155,9 @@ PAGES = {
     'alembic_court': ('chemical', None, 'Chemical Plant recipes, more than twice as fast for a third of the EU.',
         ['Place the upper layers by hand: the [Alembic Court](chemical.md) page draws them.', CORE % 'MV', 'Set the circuit the recipe asks for.', 'Put ingredients in the first eight slots, and a catalyst, if the recipe needs one, in the ninth.', 'Take the products out of any side.'],
         ['The catalyst is missing or used up.', 'The circuit is another one.', 'The metal casings are of too low a grade for this recipe.', 'The machine casings are worse than the voltage core.', 'Something stands in one of the empty places.', 'A product has no room.'], 'The projector shows only the lowest layer\'s rim. All else you place by hand: 71 metal casings, 57 machine casings, 27 heating coils and 18 pipe casings, each kind all alike. The [Alembic Court](chemical.md) page draws every layer.'),
+    'grout_spire': ('backfill', None, 'It fills the holes below it with concrete, 16 blocks each way at MV and 64 from EV on.',
+        [CORE % 'MV', 'Set the circuit to the reach you want, before it gets concrete. 0 is as far as it can.', 'Pipe in molten concrete, 144 mB a block.', 'It fills from the floor up, and stops under its own foot.'],
+        ['It has no molten concrete.', 'The core is below MV.', 'All in reach is filled. Turn the circuit to have it look again.', 'The land is not your team\'s, or not loaded.'], None),
 }
 OC = '| x2, x3, x4 | Not possible | That many times the speed, for no more EU, steam or fuel |\n'
 MORE = {'astral_research_station': 'Each unit of computation counts that many times', 'aether_elevator_relay': 'Sends that many times as much. The extra EU is made of magic: one charge for every 32 EU',

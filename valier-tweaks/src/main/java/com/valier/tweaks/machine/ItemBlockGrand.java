@@ -115,6 +115,11 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "Keep ingredients separate from the single catalyst in slot nine.");
             return;
         }
+        if (k == GrandKind.BACKFILL) {
+            tip.add(g + "Fills every hole below with concrete, from the bottom: 16 blocks each way at MV, 32 at HV, 64 at EV.");
+            tip.add(l + "The circuit sets a smaller reach. Needs 144 mB of molten concrete a block.");
+            return;
+        }
         if (PowerRules.managed(k)) {
             if (PowerRules.source(k)) tip.add(g + "EU leaves the front. Other sides accept fuel or equipment.");
             else if (PowerRules.link(k)) tip.add(g + "Front out. Other sides in. A core sets the rated voltage.");

@@ -95,6 +95,10 @@ abstract class SoloWork {
             case ABSORBER:
             case LIGHTNING:
                 return MachineProfile.gregTech() ? new StormWork((SoloKind) k) : null;
+            case MAGIC_CONVERTER:
+            case MAGIC_CONVERTER_MV:
+            case MAGIC_CONVERTER_HV:
+                return MachineProfile.gregTech() ? new MagicConverterWork((SoloKind) k) : null;
             case BIO_LAB:
                 return MachineProfile.gregTech() && BioLabWork.available() ? new BioLabWork() : null;
             case NAQUADAH_REACTOR_I:

@@ -86,6 +86,8 @@ abstract class GrandWork extends SoloWork {
                 return MachineProfile.gregTech() && DigesterWork.available() ? new DigesterWork() : null;
             case CHEMICAL:
                 return MachineProfile.gregTech() && ChemicalWork.available() ? new ChemicalWork() : null;
+            case BACKFILL:
+                return MachineProfile.gregTech() && BackfillWork.available() ? new BackfillWork() : null;
             case HARMONY:
                 return HarmonyWork.available() ? new HarmonyWork() : null;
             case STAR_FORGE:

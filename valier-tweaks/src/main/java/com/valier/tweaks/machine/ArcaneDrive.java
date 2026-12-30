@@ -29,6 +29,7 @@ final class ArcaneDrive {
         if (k == GrandKind.FISHING) return 1;
         if (k == GrandKind.DIGESTER) return 5;
         if (k == GrandKind.CHEMICAL) return 2;
+        if (k == GrandKind.BACKFILL) return 2;
         if (k == GrandKind.COPIER) return 4;
         if (SoloKind.genetics(k)) return k == SoloKind.CROP_SYNTH || k == SoloKind.GENE_EXTRACTOR ? 4 : 1;
         if (k == SoloKind.ITEM_ROUTER || k == SoloKind.RECIPE_FILTER) return 1;

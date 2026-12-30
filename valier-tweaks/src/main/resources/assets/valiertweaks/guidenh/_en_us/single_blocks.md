@@ -103,6 +103,10 @@ See [Growing crops and trees](farms.md) for the LV Crop Manager.
 
 [Beacon and Lantern](signals.md) shows how to pair a presence signal with a lamp.
 
+[Vesper generators](conversion.md) turn magical fuel into fixed-voltage EU.
+
+[Aegis Locker](locker.md) explains swapping a suit and charging at ULV.
+
 ## Overclocking with magic
 
 | Level | Without magic | With magical charge |

@@ -45,7 +45,9 @@ import betterquesting.questing.QuestLineDatabase;
  * default). The line and its quests come from {@code assets/valiertweaks/quests/bundle.json} in the jar, written by
  * {@code tools/build_quests.py}.
  * <ul>
- * <li>It only ever adds or updates the bundle's own quests and line (fixed ids: uuid5 of
+ * <li>Two quests of the pack, on the Vending Machine and its uplink, get our steps under their own text
+ * ({@link #lessons}). Nothing else of the pack is changed.</li>
+ * <li>Apart from that it only ever adds or updates the bundle's own quests and line (fixed ids: uuid5 of
  * {@code valiertweaks:quest:<key>} and {@code valiertweaks:questline:<key>}). It never removes or changes anyone
  * else's quests or lines, and never touches progress: a quest it updates keeps every player's progress.</li>
  * <li>It is idempotent: when every quest and the line already match, nothing is written.</li>
@@ -80,8 +82,11 @@ public final class QuestInstaller {
         /** Quests present whose progress a reload emptied, with kept progress to give back. */
         public int restorable;
 
+        /** Quests of the pack that get our steps under their own text. */
+        public int lessons;
+
         public boolean changed() {
-            return added + updated + linesAdded + linesUpdated + restorable > 0;
+            return added + updated + linesAdded + linesUpdated + restorable + lessons > 0;
         }
 
         public String summary() {
@@ -286,6 +291,7 @@ public final class QuestInstaller {
                 if (now.hasNoTags() || now.equals(emptyProgress(e.tag))) restore.add(e.id);
             }
             r.restorable = restore.size();
+            r.lessons = lessons(true);
             if (dryRun) return finish(r);
             if (!r.changed()) {
                 STASH.clear(); // nothing was taken out: the kept progress isn't needed
@@ -323,6 +329,7 @@ public final class QuestInstaller {
                     .readProgressFromNBT(STASH.get(id), false);
                 r.progressRestored++;
             }
+            lessons(false);
             STASH.clear(); // what wasn't given back stays where it is: nothing to bring back later
             SaveLoadHandler.INSTANCE.markDirty();
             MinecraftServer server = MinecraftServer.getServer();
@@ -335,6 +342,45 @@ public final class QuestInstaller {
             ValierTweaks.LOG.error("Valier Logistics quests: install failed", t);
         }
         return finish(r);
+    }
+
+    static final String LESSONS = "/assets/valiertweaks/quests/packlessons.json";
+
+    /**
+     * Puts our steps under the pack's own text of the quests listed in {@link #LESSONS}: once, and only where the quest still asks for
+     * that machine. What the pack wrote stays as it is, and so does everybody's progress. Gives how many differ.
+     */
+    static int lessons(boolean dryRun) throws Exception {
+        if (!com.valier.tweaks.machine.MachineProfile.gregTech()) return 0;
+        int n = 0;
+        try (InputStream in = QuestInstaller.class.getResourceAsStream(LESSONS)) {
+            for (JsonElement e : new JsonParser().parse(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonArray()) {
+                JsonObject o = e.getAsJsonObject();
+                IQuest q = QuestDatabase.INSTANCE.get(UUID.fromString(o.get("quest").getAsString()));
+                if (q == null || !asks(q, o.get("damage").getAsInt())) continue;
+                String was = q.getProperty(NativeProps.DESC), mark = "\n\n" + o.get("mark").getAsString();
+                if (was == null) continue;
+                int at = was.indexOf(mark);
+                String now = (at < 0 ? was : was.substring(0, at)) + mark + "\n" + o.get("text").getAsString();
+                if (now.equals(was)) continue;
+                n++;
+                if (!dryRun) q.setProperty(NativeProps.DESC, now);
+            }
+        }
+        return n;
+    }
+
+    /** Does one of its tasks ask for this machine of GregTech's? */
+    private static boolean asks(IQuest q, int damage) {
+        NBTTagList tasks = q.writeToNBT(new NBTTagCompound()).getTagList("tasks", 10);
+        for (int i = 0; i < tasks.tagCount(); i++) {
+            NBTTagList items = tasks.getCompoundTagAt(i).getTagList("requiredItems", 10);
+            for (int k = 0; k < items.tagCount(); k++) {
+                NBTTagCompound s = items.getCompoundTagAt(k);
+                if (s.getString("id").equals("gregtech:gt.blockmachines") && s.getInteger("Damage") == damage) return true;
+            }
+        }
+        return false;
     }
 
     private static Result finish(Result r) {

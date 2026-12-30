@@ -147,6 +147,18 @@ public final class QuestSelfTest {
             // dry run, and the switch
             qdb.remove(first);
             QuestInstaller.Result dry = QuestInstaller.install("self-test: dry run", true);
+            IQuest coins = qdb.get(java.util.UUID.fromString("31c9a88c-6249-4b79-bc7d-2e9ce2894999"));
+            if (coins != null) {
+                String full = coins.getProperty(NativeProps.DESC), mark = "\n\n§eBuild your first counter§r";
+                boolean there = full.contains(mark) && full.indexOf(mark) == full.lastIndexOf(mark) && full.startsWith("Finally, a use for all of these coins!");
+                NBTTagCompound done = coins.writeProgressToNBT(new NBTTagCompound(), null);
+                coins.setProperty(NativeProps.DESC, full.substring(0, Math.max(0, full.indexOf(mark))));
+                int left = QuestInstaller.lessons(true);
+                QuestInstaller.lessons(false);
+                SelfTest.check(there && left == 1 && full.equals(coins.getProperty(NativeProps.DESC)) && QuestInstaller.lessons(true) == 0
+                    && done.equals(coins.writeProgressToNBT(new NBTTagCompound(), null)),
+                    "quests: the pack's Vending Machine quest keeps its text and progress, with our steps under it once (" + there + ", " + left + ")");
+            }
             SelfTest.check(dry.added == 1 && qdb.get(first) == null, "quests: a dry run counts 1 to add and adds nothing");
             TweaksConfig.questsAutoInstall = false;
             QuestAutoInstall.INSTANCE.request("self-test, switched off");

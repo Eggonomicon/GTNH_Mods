@@ -327,6 +327,18 @@ final class GrandCrafting {
                     'B',ItemList.Hatch_Maintenance,'K',core,'A',ItemContainment.pack(10,1));
                 continue;
             }
+            if (k == GrandKind.BACKFILL) {
+                if (!MachineProfile.gregTech() || !BackfillWork.available() || !ItemList.ConcreteBackfiller1.hasBeenSet()) continue;
+                ItemStack donor=ItemList.ConcreteBackfiller1.get(1);
+                if (donor==null || donor.getItemDamage()!=143 ||
+                    gregtech.api.GregTechAPI.METATILEENTITIES[143]==null ||
+                    gregtech.common.blocks.ItemMachines.getMetaTileEntity(donor)!=gregtech.api.GregTechAPI.METATILEENTITIES[143]) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k,1),"CDC","XHY","BKA",
+                    'C',ValierRecipes.circuit(2),'D',donor,'X',ItemList.Hatch_Input_Bus_MV,
+                    'H',ItemList.Electric_Pump_MV,'Y',ItemList.Hatch_Input_MV,
+                    'B',ItemList.Hatch_Maintenance,'K',core,'A',ItemList.Hatch_Energy_MV);
+                continue;
+            }
             if (k == GrandKind.ALLOY_CRUCIBLE) {
                 gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList machine =
                     gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.Industrial_AlloyBlastSmelter;

@@ -25,6 +25,7 @@ public final class GrandShape extends Shape {
     private final boolean inverter;
     private final boolean fishery;
     private final boolean alembic;
+    private final boolean grout;
     private final boolean digester;
     private final boolean windmill;
     private final boolean bloom;
@@ -43,6 +44,7 @@ public final class GrandShape extends Shape {
         inverter = "prism_inverter".equals(id);
         fishery = "tideglass_fishery".equals(id);
         alembic = "alembic_court".equals(id);
+        grout = "grout_spire".equals(id);
         digester = "solstice_digester".equals(id);
         windmill = "gale_mill".equals(id);
         bloom = "bloom_chamber".equals(id);
@@ -186,7 +188,7 @@ public final class GrandShape extends Shape {
 
     @Override
     public boolean fits(IBlockAccess w, int x, int y, int z, int kind) {
-        if ((alembic || digester || fishery || inverter || pile || precision || windmill || bloom || refinery || crucible || engine || tower || basin || flue != 0) && w instanceof net.minecraft.world.World && !((net.minecraft.world.World) w).blockExists(x, y, z)) return false;
+        if ((grout || alembic || digester || fishery || inverter || pile || precision || windmill || bloom || refinery || crucible || engine || tower || basin || flue != 0) && w instanceof net.minecraft.world.World && !((net.minecraft.world.World) w).blockExists(x, y, z)) return false;
         Block b = w.getBlock(x, y, z);
         return b == ModBlocks.grandPart ? (w.getBlockMetadata(x, y, z) & 7) == kind : port(kind) && b == ModBlocks.grandHatch;
     }

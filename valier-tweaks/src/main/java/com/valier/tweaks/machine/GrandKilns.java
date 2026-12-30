@@ -53,6 +53,7 @@ final class GrandKilns {
         if ("tideglass_fishery".equals(id)) return "BBBBCBBBB/BBBBBBBBB/BBBBBBBBB/BBBBBBBBB/BBBBBBBBB/BBBBBBBBB/BBBBBBBBB/BBBBBBBBB/BBBBBBBBB|BBBBBBBBB/B-------B/B-------B/B--BBB--B/B--BBB--B/B--BBB--B/B-------B/B-------B/BBBBBBBBB|BBBBBBBBB/B.......B/B..FFF..B/B.FBBBF.B/B.FBBBF.B/B.FBBBF.B/B..FFF..B/B.......B/BBHHHHHBB|........./........./...KKK.../..KBBBK../..KBBBK../..KBBBK../...KKK.../........./.........";
         if ("solstice_digester".equals(id)) return ".BBCBB./BFFFFFB/BFKKKFB/BFKKKFB/BFKKKFB/BFFFFFB/.HHBHH.|.H---H./B-...-B/-.....-/-.....-/-.....-/B-...-B/.H---H.|..BBB../.B...B./B.....B/B.....B/B.....B/.B...B./..BBB..|......./.BBBBB./.B...B./.B...B./.B...B./.BBBBB./.......";
         if ("alembic_court".equals(id)) return "BBBCBBB/B-----B/B-----B/B-----B/B-----B/B-----B/-HBBBH-|-------/-------/-------/-------/-------/-------/-------|-------/-------/-------/-------/-------/-------/-------|-------/-------/-------/-------/-------/-------/-------|-------/-------/-------/-------/-------/-------/-------|-------/-------/-------/-------/-------/-------/-------|-------/-------/-------/-------/-------/-------/-------";
+        if ("grout_spire".equals(id)) return "BCB/BKB/BHH|FKF/.K./F.F|F.F/.K./F.F|F.F/.K./F.F|F.F/.K./F.F|.K./.K./.K.|.../.K./...";
         return GrandLayouts.of(id);
     }
 

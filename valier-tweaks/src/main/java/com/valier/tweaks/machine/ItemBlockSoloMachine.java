@@ -90,6 +90,16 @@ public class ItemBlockSoloMachine extends ItemBlock {
             tip.add(l + (k == SoloKind.OWNER_DETECTOR ? "Redstone 15 while its owner is there. Others can see it." : "Shines as strongly as the redstone beside it. No core."));
             return;
         }
+        if (PowerRules.vesper(k) != 0) {
+            tip.add(g + k.tip());
+            tip.add(l + "Fixed voltage. Front output up to 16 A with magic. Leave space for returns.");
+            return;
+        }
+        if (k == SoloKind.LOCKER) {
+            tip.add(g + k.tip());
+            tip.add(l + "A voltage core lets it charge better armour, 16 A at its back. Take the suit out before breaking it.");
+            return;
+        }
         if (PowerRules.storm(k)) {
             tip.add(g + k.tip());
             tip.add(l + (k==SoloKind.LIGHTNING ? "Front output up to 512 A HV. Never feed a weak circuit." :

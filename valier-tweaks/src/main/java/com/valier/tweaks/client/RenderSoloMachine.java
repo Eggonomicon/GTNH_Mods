@@ -226,6 +226,18 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
             case LIGHTNING:
                 if (p==SoloMesh.MOVER) spin(8,0,7,-3.2*t,0,1,0);
                 break;
+            case MAGIC_CONVERTER:
+                if (p==SoloMesh.MOVER) move(0,.49*Math.sin(t*.15),0);
+                break;
+            case MAGIC_CONVERTER_MV:
+                if (p==SoloMesh.MOVER) spin(8,8.8,0,2.84*t,0,0,1);
+                break;
+            case MAGIC_CONVERTER_HV:
+                if (p==SoloMesh.MOVER) spin(8,0,7,-2.52*t,0,1,0);
+                break;
+            case LOCKER:
+                if (p==SoloMesh.MOVER) move(0,.72*Math.sin(.13*t),0);
+                break;
             case BIO_LAB:
                 if (p==SoloMesh.MOVER) spin(8,0,7,3.16*t,0,1,0);
                 break;

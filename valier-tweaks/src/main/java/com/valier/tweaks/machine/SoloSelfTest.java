@@ -208,6 +208,19 @@ public class SoloSelfTest {
                 check(b instanceof TileSignal && !b.pulls() && !b.burnsEssentia() && b.machine() == null && b.room() == 0 && b.euCap() == 0 && b.getSizeInventory() == 0, "signal block, no services");
                 check(!((TileSignal) b).isArmed() && b.comparator() == 0, "signal off on placement");
             }
+            if (PowerRules.vesper(k) != 0) {
+                int t = PowerRules.vesper(k);
+                check(MagicConverterWork.tier(k)==t && b.volts()==ItemVoltageCore.volts(t), "fixed Vesper voltage");
+                check(SoloWork.of(k) instanceof MagicConverterWork && SoloWork.of(k).ticks(), "dedicated converter");
+                check(PowerRules.source(k) && PowerRules.packets(k,0,true)==0 &&
+                    PowerRules.packets(k,0,false)==4, "front output only");
+                if (MagicConverterWork.available(k))
+                    check(MagicConverterWork.donor(k).getItemDamage()==1122+t,"real infused generator");
+            }
+            if (k == SoloKind.LOCKER) {
+                check(b.tier()==1 && b.volts()==32 && b.euCap()==10240 && b.room()==0,"locker LV rear only");
+                check(b.amps()==16 && !b.pulls() && !b.burnsEssentia(),"locker no generic feed");
+            }
             if (PowerRules.storm(k)) {
                 boolean rod = k == SoloKind.LIGHTNING;
                 check(rod || !b.pulls(), "no automatic enchantment feed");
@@ -233,7 +246,7 @@ public class SoloSelfTest {
             ItemStack s = BlockSoloMachine.item(k, 1);
             List<ItemStack> drops = world.getBlock(b.xCoord, y, b.zCoord)
                 .getDrops(world, b.xCoord, y, b.zCoord, world.getBlockMetadata(b.xCoord, y, b.zCoord), 0);
-            if (b.kind() != k || b.tier() != (k==SoloKind.LIGHTNING ? 3 : k==SoloKind.SEISMIC ? 4 : PowerRules.isotope(k) ? IsotopeWork.tier(k) : 1) || b.parallel() != (k==SoloKind.SEISMIC || k==SoloKind.BIO_LAB ? 1 : 1 + b.tier()) || b.length != 1 || drops.size() != 1 || !TileMachine.same(drops.get(0), s) || s.getDisplayName()
+            if (b.kind() != k || b.tier() != (PowerRules.vesper(k)>0 ? PowerRules.vesper(k) : k==SoloKind.LIGHTNING ? 3 : k==SoloKind.SEISMIC ? 4 : PowerRules.isotope(k) ? IsotopeWork.tier(k) : 1) || b.parallel() != (k==SoloKind.SEISMIC || k==SoloKind.BIO_LAB ? 1 : 1 + b.tier()) || b.length != 1 || drops.size() != 1 || !TileMachine.same(drops.get(0), s) || s.getDisplayName()
                 .contains("tile.") || !s.getDisplayName()
                     .equals(k.title)) bad += k + " (" + s.getDisplayName() + "); ";
         }

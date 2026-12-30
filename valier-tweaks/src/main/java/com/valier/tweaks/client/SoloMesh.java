@@ -1774,6 +1774,112 @@ final class SoloMesh {
                 solid();
                 break;
             }
+            case MAGIC_CONVERTER: {
+                powerFrame(0x60E5BC);
+                tube("steel",Y,8,0,7.2,5,5.47,3.44,2.59,12);
+                tube("gold",Y,8,0,7.2,5.47,5.85,2.59,1.51,12);
+                tube("copper",Y,8,0,7.2,5.85,6.59,1.51,2.88,12);
+                ring("gold",Y,8,0,7.2,6.59,7.08,2.56,2.88,3.21,3.58,12);
+                tube("hull_dark",Y,8,0,7.2,6.59,6.74,2.56,2.64,12);
+                tube("steel",Y,8,0,7.2,11.97,12.6,1.16,1.9,8);
+                in(MOVER);
+                crystal(8,7.7,11.23,7.2,1.44);
+                in(HOT);lit(0x61EAB8);
+                tube("glow",Y,8,0,7.2,6.75,6.9,2.6,2.68,12);
+                for(int s=-1;s<=1;s+=2) crystal(8+2.32*s,7.6,8.59,7.2,.33);
+                in(BOOST);lit(0xE1A8FF);
+                ring("glow",Y,8,0,7.2,9.12,9.47,2.46,2.64,2.82,2.98,12);
+                for(int s=-1;s<=1;s+=2) crystal(8+3.05*s,9.87,11.51,7.2,.45);
+                solid();
+                break;
+            }
+            case MAGIC_CONVERTER_MV: {
+                powerFrame(0x70C3FF);
+                for(int s=-1;s<=1;s+=2){
+                    double x=8+3.8*s;
+                    tube("steel",Y,x,0,7.1,5,12.6,.55,.55,8);
+                    for(int j=0;j<2;j++){
+                        double y=5.63+j*5.54;
+                        tube("gold",Y,x,0,7.1,y,y+.55,.81,.81,8);
+                    }
+                }
+                crystal(8,6.76,10.84,7.1,1.53);
+                in(MOVER);
+                ring("gold",Z,8,8.8,0,6.29,7.83,2.53,2.6,3.11,3.09,6);
+                for(int j=0;j<6;j++){
+                    double a=j*Math.PI/3;
+                    tube("copper",Z,8+Math.cos(a)*2.75,8.8+Math.sin(a)*2.75,0,5.93,6.29,.32,.39,8);
+                }
+                in(HOT);lit(0x6FE4FF);
+                ring("glow",Z,8,8.8,0,6.02,6.48,2.18,2.22,2.36,2.36,12);
+                in(BOOST);lit(0xD096FF);
+                for(int s=-1;s<=1;s+=2)
+                    for(int j=0;j<3;j++){
+                        double y=7.11+j*1.23;
+                        ring("glow",Y,8+3.8*s,0,7.1,y,y+.43,.58,.58,.84,.84,8);
+                    }
+                solid();
+                break;
+            }
+            case MAGIC_CONVERTER_HV: {
+                powerFrame(0xFFB261);
+                tube("steel",Y,8,0,7,5,6.03,3.13,2.34,10);
+                tube("gold",Y,8,0,7,6.03,6.39,2.34,2.49,10);
+                tube("copper",Y,8,0,7,6.39,7.06,2.49,1.18,10);
+                crystal(8,7.06,11.91,7,1.49);
+                in(MOVER);
+                ring("gold",Y,8,0,7,7.61,8.06,2.45,2.57,3.07,3.25,10);
+                for(int j=0;j<5;j++){
+                    double a=j*Math.PI*.4, x=8+2.92*Math.cos(a),z=7+2.92*Math.sin(a);
+                    tube("copper",Y,x,0,z,8.06,9.6,.38,.24,8);
+                    tube("gold",Y,x,0,z,9.6,9.91,.33,.53,8);
+                    crystal(x,9.91,11.67,z,.55);
+                }
+                in(HOT);lit(0xFFB261);
+                ring("glow",Y,8,0,7,7.13,7.46,2.49,2.55,2.9,3.03,12);
+                in(BOOST);lit(0xD78BFF);
+                for(int j=0;j<2;j++){
+                    double y=8.7+1.44*j;
+                    ring("glow",Y,8,0,7,y,y+.29,3.69,3.69,3.97,3.97,12);
+                }
+                solid();
+                break;
+            }
+            case LOCKER: {
+                frame(true,true);
+                // Raised gorget and split pauldrons on an enclosed stand.
+                box("hull_dark", 3.3,5.01,7.7,12.7,12.58,10.6);
+                box("gold", 4.03,5.1,7.36,4.46,12.52,7.7);
+                box("gold",11.54,5.1,7.36,11.97,12.52,7.7);
+                box("steel",6.21,6.06,4.1,9.79,8.84,7.08);
+                box("copper",6.4,5.64,4.46,9.6,6.06,6.76);
+                box("steel",5.68,8.84,3.89,10.32,10.27,7.08);
+                box("gold",6.35,10.27,4.25,9.65,10.38,6.89);
+                box("gold",7.85,10.39,2.14,8.15,11.62,2.31);
+                box("hull_dark",7.07,10.38,5.16,8.93,10.97,6.48);
+                box("steel",6.69,10.38,2.51,9.31,11.96,5.16);
+                box("gold",6.64,11.38,2.31,9.36,11.61,2.51);
+                box("hull_dark",6.92,10.84,2.31,9.08,11.38,2.51);
+                for(int i=0;i<2;i++){
+                    double x=i==0 ? 4.34 : 10.46;
+                    box("gold",x,9.33,4.34,x+1.2,10.49,6.91);
+                    box("steel",x,8.74,4.57,x+1.2,9.33,6.88);
+                    box("copper",x,7.89,4.78,x+1.2,8.74,6.77);
+                }
+                crystal(8,8.33,9.92,3.63,.56);
+                in(MOVER);
+                ring("gold",Y,8,0,5.8,6.91,7.16,2.97,2.97,3.25,3.25,12);
+                in(HOT);lit(0x82D8FF);
+                tube("glow",Y,8,0,8,15.82,15.94,1.3,1.29,8);
+                crystal(8,8.26,9.98,3.58,.61);
+                for(int i=0;i<3;i++) {
+                    double y=6.14+i*.88;
+                    box("glow",4.53,y,7.15,5.33,y+.47,7.61);
+                    box("glow",10.67,y,7.15,11.47,y+.47,7.61);
+                }
+                solid();
+                break;
+            }
             case BIO_LAB: {
                 powerFrame(0x89E8AC);
                 for(int i=-1;i<=1;i+=2){

@@ -138,6 +138,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     public int parallel() {
+        if (kind()==GrandKind.BACKFILL) return 1;
         if (kind()==GrandKind.CHEMICAL) return MachineProfile.gregTech() ? ChemicalWork.parallel(this) : 1;
         if (kind()==GrandKind.DIGESTER) return 1;
         if (kind()==GrandKind.FISHING) return MachineProfile.gregTech() ? FishingWork.parallel(this) : 1;
@@ -232,6 +233,10 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     void unform() {
+        if (kind() == GrandKind.CONDENSER) {
+            used = level = 0;
+            onMagic = false;
+        }
         if (kind() == GrandKind.FUSION && MachineProfile.gregTech() && worldObj != null && !worldObj.isRemote)
             FusionWork.quench(this);
         super.unform();
@@ -265,8 +270,44 @@ public class TileGrandMachine extends TileSoloMachine {
     }
 
     @Override
+    void pullTags() {
+        if (kind() == GrandKind.CONDENSER && MachineProfile.gregTech() && CondenserWork.linked(this)) {
+            CondenserWork.service(this);
+            pullMagic(TAG_MAGIC, null);
+            return;
+        }
+        super.pullTags();
+    }
+
+    @Override
+    boolean click(net.minecraft.entity.player.EntityPlayer p) {
+        if (kind() == GrandKind.CONDENSER && MachineProfile.gregTech() && CondenserWork.click(this, p))
+            return true;
+        return super.click(p);
+    }
+
+    @Override
+    void dropAll() {
+        // The block may already be air. Use only the marker on this server tile.
+        if (own.hasKey("Reserve49") && MachineProfile.gregTech()) CondenserWork.broken(this);
+        super.dropAll();
+    }
+
+    @Override
     void work() {
         if (posed()) return;
+        if (kind() == GrandKind.CONDENSER && MachineProfile.gregTech() && CondenserWork.tick(this)) {
+            updateAlarm();
+            return;
+        }
+        // A saved ticket must never run through the ordinary finisher in a different profile.
+        if (job != null && job.extra != null && job.extra.hasKey("Reserve49")) {
+            status = STOPPED;
+            used = level = 0;
+            onMagic = false;
+            updateAlarm();
+            return;
+        }
         if (job != null && kind() == GrandKind.GREENHOUSE && (!MachineProfile.gregTech() || !GardenWork.ready(this))) {
             status = why == 0 ? STOPPED : why;
             used = level = 0;
@@ -404,6 +445,7 @@ public class TileGrandMachine extends TileSoloMachine {
     void show(NBTTagCompound t) {
         super.show(t);
         if (status != RUNNING) t.setByte("O", (byte) 0);
+        else if (kind() == GrandKind.CONDENSER && level > 0) t.setByte("O", (byte) (level | 8));
     }
 
     @Override

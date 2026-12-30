@@ -115,11 +115,48 @@ public class BlockSoloMachine extends BlockArcaneBoiler {
         for (int i = 0; i < SoloKind.PAGE; i++) if (SoloKind.at(page, i) != null) list.add(new ItemStack(item, 1, i));
     }
 
+    private static boolean lockerGuarded(IBlockAccess w, int x, int y, int z) {
+        TileMachine t = at(w, x, y, z);
+        return t instanceof TileSoloMachine && ((TileSoloMachine) t).lockerGuarded();
+    }
+
+    @Override
+    public boolean onBlockActivated(World w, int x, int y, int z, net.minecraft.entity.player.EntityPlayer p,
+        int side, float hx, float hy, float hz) {
+        if (SoloKind.at(page, w.getBlockMetadata(x, y, z)) != SoloKind.LOCKER)
+            return super.onBlockActivated(w, x, y, z, p, side, hx, hy, hz);
+        if (w.isRemote) return true;
+        TileMachine t = at(w, x, y, z);
+        return !(t instanceof TileSoloMachine) || ((TileSoloMachine) t).useLocker(p, side);
+    }
+
+    // Both Forge removal overloads end here. Never create a second copy in the dropped block.
+    @Override
+    public boolean removedByPlayer(World w, net.minecraft.entity.player.EntityPlayer p, int x, int y, int z) {
+        if (!w.isRemote && lockerGuarded(w, x, y, z)) {
+            if (p != null) p.addChatMessage(new net.minecraft.util.ChatComponentText("Retrieve the armour before dismantling."));
+            w.markBlockForUpdate(x, y, z);
+            return false;
+        }
+        return super.removedByPlayer(w, p, x, y, z);
+    }
+
+    @Override
+    public boolean canEntityDestroy(IBlockAccess w, int x, int y, int z, net.minecraft.entity.Entity entity) {
+        return !lockerGuarded(w, x, y, z) && super.canEntityDestroy(w, x, y, z, entity);
+    }
+
+    @Override
+    public float getExplosionResistance(net.minecraft.entity.Entity e, World w, int x, int y, int z, double a, double b, double c) {
+        return lockerGuarded(w, x, y, z) ? 3600000F : super.getExplosionResistance(e, w, x, y, z, a, b, c);
+    }
+
     /** Wrenches turn it. */
     @Override
     public boolean rotateBlock(World w, int x, int y, int z, ForgeDirection axis) {
         TileMachine b = at(w, x, y, z);
         if (b == null || w.isRemote) return false;
+        if (b instanceof TileSoloMachine && ((TileSoloMachine) b).lockerGuarded()) return false;
         b.facing = axis.offsetY == 0 && axis != ForgeDirection.UNKNOWN && axis.ordinal() != b.facing ? axis.ordinal() : new int[] { 0, 0, 5, 4, 2, 3 }[b.facing];
         b.saveSoon();
         w.markBlockForUpdate(x, y, z);

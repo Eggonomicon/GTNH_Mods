@@ -280,6 +280,22 @@ final class SoloCrafting {
                 continue;
             }
             if ((k == SoloKind.AUTO_CHISEL || k == SoloKind.DRAWER_FRAMER) && !FinishWork.available(k)) continue;
+            if (PowerRules.vesper(k) != 0) {
+                if (!MachineProfile.gregTech() || !MagicConverterWork.available(k)) continue;
+                int v = PowerRules.vesper(k);
+                ItemStack donor = MagicConverterWork.donor(k);
+                if (donor == null) continue;
+                craft(BlockSoloMachine.item(k,1),"XTX","CHC","BKB",
+                    'X', v == 1 ? ItemList.Emitter_LV : v == 2 ? ItemList.Emitter_MV : ItemList.Emitter_HV,
+                    'T',donor,'C',ValierRecipes.circuit(v),'H',HULL[v],'B',"plateBrass",'K',core);
+                continue;
+            }
+            if (k == SoloKind.LOCKER) {
+                if (!MachineProfile.gregTech() || !LockerWork.available()) continue;
+                SoloCrafting.craft(BlockSoloMachine.item(k,1),"BRB","XLX"," K ",
+                    'B',"plateBrass",'R',"ringIron",'X',"plateIron",'L',LockerWork.donor(),'K',core);
+                continue;
+            }
             if (PowerRules.isotope(k)) {
                 ItemStack donor = IsotopeWork.donor(k);
                 if (donor == null) continue;

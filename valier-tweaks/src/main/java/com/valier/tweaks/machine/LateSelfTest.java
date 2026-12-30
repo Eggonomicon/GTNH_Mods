@@ -1,6 +1,7 @@
 package com.valier.tweaks.machine;
 
 import java.lang.reflect.Proxy;
+import java.util.Arrays;
 
 import net.minecraft.block.Block;
 import net.minecraft.enchantment.Enchantment;
@@ -24,7 +25,7 @@ import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.util.GTRecipe;
 import gregtech.api.util.GlassTier;
 
-/** Part of {@code selftest soloworks}, 2.24.0: batches 42 to 47, beside GregTech's own. */
+/** Part of {@code selftest soloworks}, 2.24.0: batches 42 to 50, beside GregTech's own. */
 final class LateSelfTest {
 
     private interface Part {
@@ -49,13 +50,13 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical }) {
+        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker }) {
             l.nanos = l.steps = 0;
             try {
                 q.go();
                 if (l.steps > 0) SelfTest.log(String.format("TPS %s: %.2f us a tick over %d ticks", l.m.kind().title(), l.nanos / 1000.0 / l.steps, l.steps));
             } catch (Throwable e) {
-                com.valier.tweaks.ValierTweaks.LOG.error("[ValierTweaks SelfTest] batches 42 to 47", e);
+                com.valier.tweaks.ValierTweaks.LOG.error("[ValierTweaks SelfTest] batches 42 to 48", e);
                 check(false, "the newest machines ran without an exception (" + e + ")");
             }
             t.clear();
@@ -498,6 +499,302 @@ final class LateSelfTest {
         for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) if (Math.abs(dx) > 1 || Math.abs(dz) > 1) put(dx, 1, -4 + dz, Blocks.air, 0);
     }
 
+    // ---- 52 ---------------------------------------------------------------------------------------------------------------------
+
+    private void locker() {
+        m = solo(SoloKind.LOCKER);
+        m.slots[TileSoloMachine.CORE] = null;
+        String[] names = { "nanoBoots", "nanoLeggings", "nanoBodyarmor", "nanoHelmet" };
+        net.minecraft.server.MinecraftServer server = net.minecraft.server.MinecraftServer.getServer();
+        class Wearer extends net.minecraft.entity.player.EntityPlayerMP {
+
+            Wearer(java.util.UUID id, String name) {
+                super(server, (net.minecraft.world.WorldServer) t.world, new com.mojang.authlib.GameProfile(id, name), new net.minecraft.server.management.ItemInWorldManager(t.world));
+                setPosition(m.xCoord + 1.5, m.yCoord, m.zCoord + 1.5);
+            }
+
+            @Override
+            public void addChatMessage(net.minecraft.util.IChatComponent c) {}
+        }
+        Wearer me = new Wearer(SoloSelfTest.OWNER, "vtlate"), other = new Wearer(new java.util.UUID(7, 7), "vtother");
+        String s = "";
+        for (int i = 0; i < 4; i++) {
+            ItemStack a = gregtech.api.util.GTModHandler.getIC2Item(names[i], 1);
+            if (a == null) s += "no " + names[i] + "; ";
+            else {
+                a = a.copy();
+                ic2.api.item.ElectricItem.manager.discharge(a, 1e9, 9, true, false, false);
+            }
+            me.inventory.armorInventory[i] = a;
+        }
+        t.world.getWorldInfo().incrementTotalWorldTime(t.world.getTotalWorldTime() + 10);
+        m.useLocker(other, m.facing);
+        boolean alone = !m.lockerGuarded();
+        m.useLocker(me, m.facing);
+        boolean kept = m.lockerGuarded() && me.inventory.armorInventory[0] == null && me.inventory.armorInventory[3] == null;
+        ForgeDirection back = ForgeDirection.getOrientation(m.facing).getOpposite();
+        long low = 0;
+        for (int i = 0; i < 100; i++) {
+            low += m.injectEnergyUnits(back, 32, 16) * 32;
+            tick(0);
+        }
+        boolean weak = m.used == 0; // a nanosuit is HV: LV doesn't charge it
+        m.slots[TileSoloMachine.CORE] = new ItemStack(com.valier.tweaks.ModBlocks.voltageCore, 1, 3);
+        m.eu = 0;
+        nanos = steps = 0;
+        long in = 0;
+        int n = 0, still = 0;
+        while (n < 4000 && still < 60) {
+            long a = m.injectEnergyUnits(back, 512, 64);
+            in += a * 512;
+            tick(0);
+            n++;
+            still = m.used > 0 ? 0 : still + 1;
+            if (n == 300) {
+                NBTTagCompound tag = new NBTTagCompound();
+                m.writeToNBT(tag);
+                m.readFromNBT(tag);
+            }
+        }
+        n -= still;
+        boolean front = m.injectEnergyUnits(back.getOpposite(), 512, 1) == 0;
+        t.world.getWorldInfo().incrementTotalWorldTime(t.world.getTotalWorldTime() + 10);
+        m.useLocker(me, m.facing);
+        double charge = 0, full = 0;
+        for (ItemStack a : me.inventory.armorInventory) if (a != null) {
+            charge += ic2.api.item.ElectricItem.manager.getCharge(a);
+            full += ((ic2.api.item.IElectricItem) a.getItem()).getMaxCharge(a);
+        }
+        SelfTest.log(String.format("RIVAL Aegis Locker at HV: a nanosuit of %.0f EU charged in %d ticks (GregTech's HV Locker, one amp a piece: %.0f)", full, n, full / 2048));
+        check(s.isEmpty() && alone && kept && weak && front && full > 0 && charge >= full * .999 && n < full / 4096 && in >= charge + m.eu && in < (charge + m.eu) * 1.01 && !m.lockerGuarded(),
+            "Aegis Locker: only its owner swaps, a core sets the voltage, a nanosuit fills sooner than in GregTech's, over a restart (" + s + alone + kept + weak + front + ", " + (long) charge + " of " + (long) full + " from " + in + ", " + (long) m.eu + " left, " + n + " ticks)");
+        nanos = steps = 0;
+        for (int i = 0; i < 4000; i++) tick(0);
+    }
+
+    // ---- 51 ---------------------------------------------------------------------------------------------------------------------
+
+    private void grout() {
+        stand(GrandKind.BACKFILL);
+        int cx = m.xCoord, cz = m.zCoord - 1, top = m.yCoord;
+        String s = "";
+        net.minecraftforge.fluids.FluidStack mix = gregtech.api.enums.Materials.Concrete.getMolten(1);
+        for (int run = 0; run < 3; run++) {
+            // a pit of 7 x 7 x 6 under it, a puddle on its floor, a pillar in it, on rock
+            for (int x = -5; x <= 5; x++) for (int z = -5; z <= 5; z++) for (int y = 1; y <= 7; y++) {
+                boolean pit = Math.abs(x) <= 3 && Math.abs(z) <= 3 && y <= 6;
+                t.world.setBlock(cx + x, top - y, cz + z, !pit || x == 2 && z == 2 ? Blocks.stone : y == 6 && x < 0 ? Blocks.water : Blocks.air, 0, 2);
+            }
+            int free = 48 * 6 - (run == 1 ? 21 : 0), level = run == 2 ? 3 : 0;
+            fresh(run == 2 ? 4 : 2);
+            ((TileGrandMachine) m).setMode(run == 1 ? 1 : 0);
+            m.circuit = 3;
+            eu = magic = ticks = 0;
+            nanos = steps = 0;
+            boolean cut = false, waits = true;
+            for (int i = 0; i < 20_000; i++) {
+                if (m.fluidIn[0] == null || m.fluidIn[0].amount < 2000) m.fluidIn[0] = new net.minecraftforge.fluids.FluidStack(mix, 4000);
+                step(level);
+                if (i == 300) { // a restart
+                    reload();
+                    cut = true;
+                }
+                if (((TileGrandMachine) m).own.getBoolean("Full")) break;
+            }
+            int full = 0, water = 0, stone = 0, out = 0;
+            for (int x = -5; x <= 5; x++) for (int z = -5; z <= 5; z++) for (int y = 1; y <= 7; y++) {
+                Block b = t.world.getBlock(cx + x, top - y, cz + z);
+                if (b == GregTechAPI.sBlockConcretes) full++;
+                if (b == Blocks.water || b == Blocks.flowing_water) water++;
+                if (b == Blocks.stone) stone++;
+            }
+            int theirs = run == 2 ? 15 : 60;
+            SelfTest.log(String.format("RIVAL Grout Spire at %s x%d: %d blocks in %d ticks, %.0f EU a block (GregTech's %d ticks and %d EU a block), %.0f magic, %.1f us a block", run == 2 ? "EV" : "MV", level + 1, full, ticks, eu / Math.max(1, full), theirs, run == 2 ? 23040 : 5760, magic, nanos / 1000.0 / Math.max(1, full)));
+            if (run == 1 ? full > free || full < free - 45 : full != free) s += "run " + run + ": " + full + " of " + free + " filled; "; // the puddle spreads
+            if (stone != 121 * 7 - 48 * 6 || run != 1 && water > 0 || run == 1 && water == 0) s += "run " + run + ": " + stone + " stone, " + water + " water; ";
+            if (ticks > full * theirs / 2 || eu > full * 2000.0) s += "run " + run + " is slow; ";
+        }
+        check(s.isEmpty(), "Grout Spire: fills a pit from the floor, water too unless told not to, leaves stone, over a restart, at twice GregTech's speed for a third of the EU (" + s + ")");
+        // a place taken while it pours, with the tank full again: no concrete is lost
+        fresh(2);
+        ((TileGrandMachine) m).setMode(0);
+        m.circuit = 1;
+        t.world.setBlockToAir(cx, top - 1, cz);
+        m.fluidIn[0] = new net.minecraftforge.fluids.FluidStack(mix, m.fluidCap());
+        for (int i = 0; i < 40 && m.job == null; i++) step(0);
+        boolean poured = m.job != null;
+        t.world.setBlock(cx, top - 1, cz, Blocks.stone, 0, 2);
+        m.fluidIn[0] = new net.minecraftforge.fluids.FluidStack(mix, m.fluidCap() - 44);
+        for (int i = 0; i < 60 && m.job != null; i++) step(0);
+        reload();
+        int owed = ((TileGrandMachine) m).own.getInteger("Credit"), has = m.fluidIn[0].amount;
+        check(poured && owed == 100 && has == m.fluidCap(), "Grout Spire: gives back the concrete of a place that was taken, full tank or not (" + poured + ", " + owed + " owed, " + has + " in the tank)");
+        // no concrete, and nothing left to do
+        fresh(2);
+        m.circuit = 3;
+        for (int i = 0; i < 30; i++) step(0);
+        boolean idle = m.job == null;
+        nanos = steps = 0;
+        for (int i = 0; i < 4000; i++) step(0);
+        check(idle, "Grout Spire: waits without concrete");
+        for (int x = -5; x <= 5; x++) for (int z = -5; z <= 5; z++) for (int y = 1; y <= 7; y++) t.world.setBlock(cx + x, top - y, cz + z, y > 3 ? Blocks.stone : Blocks.air, 0, 2);
+    }
+
+    // ---- 49 ---------------------------------------------------------------------------------------------------------------------
+
+    private static final String IN = "vtlate_blocks", OUT = "vtlate_done";
+
+    private void turns(int n, int level) {
+        for (int i = 0; i < n; i++) {
+            m.eu = m.euCap();
+            tick(level);
+        }
+    }
+
+    private void condenser() {
+        GTRecipe iron = null;
+        int holes = 0;
+        String let = "";
+        stand(GrandKind.CONDENSER);
+        fresh(12);
+        for (GTRecipe r : RecipeMaps.neutroniumCompressorRecipes.getAllRecipes()) {
+            if (r.getMetadataOrDefault(gregtech.api.util.GTRecipeConstants.COMPRESSION_TIER, 0) > 0) {
+                holes++;
+                if (SoloRecipes.refuses(m, r) == 0) let += r.mOutputs[0].getDisplayName() + "; ";
+            } else if (r.mInputs.length == 1 && r.mInputs[0].getItem() == net.minecraft.item.Item.getItemFromBlock(Blocks.iron_block) && r.mInputs[0].stackSize == 7296) iron = r;
+        }
+        check(holes > 0 && let.isEmpty(), "Void Matter Condenser: leaves the " + holes + " black hole recipes to GregTech's machine (" + let + ")");
+        check(iron != null, "the iron singularity is 7,296 iron blocks");
+        if (iron == null) return;
+        serverutils.lib.data.Universe u = serverutils.lib.data.Universe.get();
+        boolean mine = u.getPlayer(SoloSelfTest.OWNER) == null;
+        if (mine) u.players.put(SoloSelfTest.OWNER, new serverutils.lib.data.ForgePlayer(u, SoloSelfTest.OWNER, "vtlate"));
+        String sc = String.valueOf(com.valier.tweaks.pipe.TeamScope.of(SoloSelfTest.OWNER));
+        com.valier.tweaks.storage.BarrelChannels d = com.valier.tweaks.storage.BarrelChannels.get();
+        try {
+            com.valier.tweaks.storage.ChannelRig.clear("vtlate_");
+            int tier = Math.max(1, SoloSelfTest.tierFor(iron)), x = m.xCoord + 6, z = m.zCoord + 4, n = 24;
+            ItemStack one = new ItemStack(Blocks.iron_block);
+            String err = "" + com.valier.tweaks.storage.ChannelRig.items(t.world, x, t.y, z, SoloSelfTest.OWNER, IN, one, 7296 * n + 100)
+                + com.valier.tweaks.storage.ChannelRig.items(t.world, x + 1, t.y, z, SoloSelfTest.OWNER, OUT, iron.mOutputs[0], 1);
+            String s = "";
+            long left = com.valier.tweaks.storage.ChannelRig.items(sc, IN);
+            for (int level = 0; level < 4; level += 3) {
+                fresh(tier);
+                m.setTag(TileRecipeMachine.TAG_IN, IN);
+                m.setTag(TileRecipeMachine.TAG_OUT, OUT);
+                long was = com.valier.tweaks.storage.ChannelRig.items(sc, OUT), stock = com.valier.tweaks.storage.ChannelRig.items(sc, IN);
+                nanos = steps = 0;
+                int at = 0;
+                boolean cut = false;
+                while (at < 4000 && com.valier.tweaks.storage.ChannelRig.items(sc, OUT) - was < stock / 7296) {
+                    turns(1, level);
+                    at++;
+                    if (!cut && m.job != null && m.job.done > 2) { // a restart in the middle
+                        reload();
+                        cut = true;
+                    }
+                }
+                turns(200, level);
+                long made = com.valier.tweaks.storage.ChannelRig.items(sc, OUT) - was;
+                NBTTagCompound o = d.condenserOrder(m.owner + ":" + t.world.provider.dimensionId + ":" + m.xCoord + ":" + m.yCoord + ":" + m.zCoord);
+                int held = o == null ? 0 : o.getInteger("Stored");
+                left = com.valier.tweaks.storage.ChannelRig.items(sc, IN);
+                double theirs = Math.ceil(n / 8.0) * iron.mDuration;
+                SelfTest.log(String.format("RIVAL Void Matter Condenser x%d at tier %d: %d iron singularities in %d ticks from a barrel (GregTech's 8 at a time: %.0f), %.2f us a tick", level + 1, tier, made, at, theirs, nanos / 1000.0 / steps));
+                if (made != n || held != stock - n * 7296L || left != 0 || !cut || at > theirs) s += "x" + (level + 1) + " " + made + " made, " + held + " held, " + left + " left, " + cut + ", " + at + " ticks, status " + m.status + "; ";
+                // what is held comes back when it is cancelled, or broken
+                net.minecraftforge.common.util.FakePlayer p = net.minecraftforge.common.util.FakePlayerFactory.get(t.world, new com.mojang.authlib.GameProfile(SoloSelfTest.OWNER, "vtlate"));
+                p.setPosition(m.xCoord + 2.5, m.yCoord, m.zCoord + 2.5);
+                if (level == 0) {
+                    p.setSneaking(true);
+                    CondenserWork.click((TileGrandMachine) m, p);
+                    p.setSneaking(false);
+                    if (!m.tags[TileRecipeMachine.TAG_IN].isEmpty()) s += "still names its barrel; ";
+                } else {
+                    t.world.setBlock(m.xCoord, m.yCoord, m.zCoord, Blocks.air, 0, 3);
+                }
+                long back = com.valier.tweaks.storage.ChannelRig.items(sc, IN);
+                if (back != stock - n * 7296L || d.condenserOrder(m.owner + ":" + t.world.provider.dimensionId + ":" + m.xCoord + ":" + m.yCoord + ":" + m.zCoord) != null) s += "x" + (level + 1) + " gave back " + back + "; ";
+                d.condenserFill(sc, IN, one, 7296L * n + 100);
+            }
+            check("nullnull".equals(err) && s.isEmpty(), "Void Matter Condenser: " + n + " iron singularities from one barrel into another, over a restart, sooner than GregTech's, and what is held comes back (" + err + s + ")");
+        } finally {
+            com.valier.tweaks.storage.ChannelRig.clear("vtlate_");
+            if (mine) u.players.remove(SoloSelfTest.OWNER);
+        }
+    }
+
+    // ---- 50 ---------------------------------------------------------------------------------------------------------------------
+
+    private void vesper() {
+        SoloKind[] kinds = { SoloKind.MAGIC_CONVERTER, SoloKind.MAGIC_CONVERTER_MV, SoloKind.MAGIC_CONVERTER_HV };
+        String s = "";
+        int fuels = 0, wet = 0;
+        for (int k = 0; k < 3; k++) for (int level = 0; level < 4; level += 3) {
+            int eff = 95 - 5 * k, volts = 32 << 2 * k, all = 0;
+            m = solo(kinds[k]);
+            Sink sink = sink(m, 1000);
+            for (GTRecipe r : RecipeMaps.magicFuels.getAllRecipes()) {
+                boolean dry = r.mInputs.length == 1 && r.mInputs[0] != null;
+                double worth = r.mSpecialValue * 10.0 * eff * 1.1;
+                net.minecraftforge.fluids.FluidStack held = dry ? gregtech.api.util.GTUtility.getFluidForFilledItem(r.mInputs[0], true) : null;
+                if (held != null) worth *= held.amount / 1000.0;
+                if (!dry || worth > 1500.0 * 4 * volts) continue; // the long ones burn alike
+                ItemStack in = r.mInputs[0].copy();
+                in.stackSize = 1;
+                SoloSelfTest.fresh(m);
+                m.ledger = null;
+                m.slots[0] = in;
+                m.changed = true;
+                sink.got = sink.most = 0;
+                int n = 0;
+                while (n < 1700 && (m.slots[0] != null || m.ledger().milli >= volts * 1000L || n < 40)) {
+                    tick(level);
+                    n++;
+                }
+                double got = sink.got / (level + 1.0) + m.ledger().milli / 1000.0;
+                boolean cell = net.minecraftforge.fluids.FluidContainerRegistry.isFilledContainer(in), back = r.mOutputs.length == 0 && (!cell || m.slots[TileRecipeMachine.IN] != null) || r.mOutputs.length > 0 && m.slots[TileRecipeMachine.IN] != null && TileMachine.same(m.slots[TileRecipeMachine.IN], r.mOutputs[0]) && m.slots[TileRecipeMachine.IN].stackSize == r.mOutputs[0].stackSize;
+                all++;
+                if (Math.abs(got - worth) > 1 || m.slots[0] != null || !back || sink.most > 4 * (level + 1) || worth > 8 * volts && sink.most < 4 * (level + 1) || sink.volts != volts) s += kinds[k].title() + " x" + (level + 1) + " " + in.getDisplayName() + " " + (long) got + " of " + (long) worth + " at " + sink.most + " A of " + sink.volts + " V, back " + back + "; ";
+            }
+            fuels = Math.max(fuels, all);
+            for (int id = 1; id < 6000 && level == 0; id++) { // a fluid it takes
+                net.minecraftforge.fluids.Fluid f = net.minecraftforge.fluids.FluidRegistry.getFluid(id);
+                if (f == null || !SoloWork.of(kinds[k]).takes(f)) continue;
+                wet++;
+                SoloSelfTest.fresh(m);
+                m.ledger = null;
+                m.fluidIn[0] = new net.minecraftforge.fluids.FluidStack(f, 100);
+                m.changed = true;
+                sink.got = 0;
+                for (int i = 0; i < 1000; i++) tick(0);
+                if (sink.got == 0) s += kinds[k].title() + " gets nothing from " + f.getName() + "; ";
+                break;
+            }
+            sink.amps = 0; // nobody takes any: it burns nothing
+            SoloSelfTest.fresh(m);
+            m.ledger = null;
+            for (GTRecipe r : RecipeMaps.magicFuels.getAllRecipes()) if (r.mInputs.length == 1 && r.mInputs[0] != null && m.slots[0] == null && SoloWork.of(kinds[k]).takes(null, 0, r.mInputs[0])) m.slots[0] = r.mInputs[0].copy();
+            m.changed = true;
+            for (int i = 0; i < 60; i++) tick(0);
+            if (m.slots[0] == null || m.ledger().milli != 0) s += kinds[k].title() + " burns for nobody; ";
+            t.clear();
+        }
+        check(fuels > 0 && s.isEmpty(), "Vesper generators: " + fuels + " magic fuels and " + wet + " fluids give a tenth more EU than GregTech's converters at 4 A, 16 on magic, and give the empties back (" + (s.length() > 800 ? s.substring(0, 800) : s) + ")");
+        m = solo(SoloKind.MAGIC_CONVERTER_HV);
+        sink(m, 1000);
+        nanos = steps = 0;
+        for (int i = 0; i < 4000; i++) {
+            if (m.slots[0] == null) for (GTRecipe r : RecipeMaps.magicFuels.getAllRecipes()) if (r.mInputs.length == 1 && r.mInputs[0] != null && r.mSpecialValue > 50 && SoloWork.of(m.kind()).takes(null, 0, r.mInputs[0])) {
+                m.slots[0] = r.mInputs[0].copy();
+                break;
+            }
+            Arrays.fill(m.slots, TileRecipeMachine.IN, TileRecipeMachine.IN + TileRecipeMachine.OUT, null);
+            tick(0);
+        }
+    }
+
     // ---- 48 ---------------------------------------------------------------------------------------------------------------------
 
     private void court(int shell, int casing, int coil, int pipe) {
@@ -510,6 +807,7 @@ final class LateSelfTest {
                 if (corner || i == 6) put(dx, i, dz - 3, (Block) metal[shell][0], (Integer) metal[shell][1]);
                 else if (i == 0 || far == 2 && (i == 1 || i == 5)) put(dx, i, dz - 3, GregTechAPI.sBlockCasings1, casing);
                 else if (far <= 1) put(dx, i, dz - 3, i % 2 == 1 ? GregTechAPI.sBlockCasings5 : GregTechAPI.sBlockCasings2, i % 2 == 1 ? coil : 11 + pipe);
+                else put(dx, i, dz - 3, Blocks.air, 0);
             }
         }
         ((TileGrandMachine) m).live = null;

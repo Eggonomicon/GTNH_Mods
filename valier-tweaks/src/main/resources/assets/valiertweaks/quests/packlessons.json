@@ -1,0 +1,14 @@
+[
+ {
+  "quest": "31c9a88c-6249-4b79-bc7d-2e9ce2894999",
+  "damage": 2741,
+  "mark": "§eBuild your first counter§r",
+  "text": "1. Craft six casings: iron plates in the corners, iron foil in the four edge spaces, an iron frame in the middle.\n2. One casing goes into the controller: a wrench between two stone buttons on top, the casing between two iron plates, a hopper below it.\n3. Hold the controller and the five other casings together, so that this quest counts them.\n4. Build a wall two wide and three high. Seen from the front, the controller is on the right of the middle row. Casings fill the other five places.\n\n§eMake one purchase§r\nFinish Clay: The Gathering. Look up a clay ball in NEI: 25 Adventure buys 64. Clear a slot, buy once, and compare the coins and the clay.\n\n§eIf an offer is locked§r\nIt waits for the quest named on it, or for its timer. More coins don't help. Check which wallet is chosen before you spend: the team's belongs to all of you."
+ },
+ {
+  "quest": "fc7bbaff-f879-4c36-b345-7704799bf252",
+  "damage": 2742,
+  "mark": "§eTry the uplink with a small order§r",
+  "text": "1. Make the hatch from an ME Interface and a dispenser in an MV assembler.\n2. Put it in place of one casing of your counter. The controller and the other four stay.\n3. Connect it to your ME network, powered and with a free channel.\n4. Pick a trade you have unlocked and buy once. Your wallet pays first. The network gives only what is missing.\n\n§eIf the total looks wrong§r\nThe number shown counts both. Take the uplink out to see what the wallet holds alone. If the network gives nothing, check its power, its channels and whether you may take from it."
+ }
+]

@@ -50,7 +50,7 @@ final class LateSaveTest {
     private List<TileSoloMachine> build() {
         List<TileSoloMachine> all = new ArrayList<>();
         int n = 0;
-        for (int cx = x0 - 8 >> 4; cx <= x0 + 144 >> 4; cx++) for (int cz = z0 - 8 >> 4; cz <= z0 + 136 >> 4; cz++) w.theChunkProviderServer.loadChunk(cx, cz);
+        for (int cx = x0 - 8 >> 4; cx <= x0 + 144 >> 4; cx++) for (int cz = z0 - 8 >> 4; cz <= z0 + 184 >> 4; cz++) w.theChunkProviderServer.loadChunk(cx, cz);
         clear();
         for (GrandKind k : GrandKind.values()) if (k.ordinal() >= GrandKind.TEMPEST.ordinal()) {
             int x = x0 + n % 7 * 20, z = z0 + n / 7 * 20; // back to back they need 17
@@ -60,7 +60,7 @@ final class LateSaveTest {
         }
         n = 0;
         for (SoloKind k : SoloKind.values()) if (k.ordinal() >= SoloKind.STEAM_TURBINE.ordinal() && !TileEngraving.handles(k) && k != SoloKind.SEISMIC) { // the benches hold nothing
-            int x = x0 + n % 28 * 4, z = z0 + 120 + n / 28 * 4;
+            int x = x0 + n % 28 * 4, z = z0 + 160 + n / 28 * 4;
             MachineShots.solo(w, x, y0, z, k, 2 + n % 4);
             all.add((TileSoloMachine) w.getTileEntity(x, y0, z));
             n++;
@@ -73,7 +73,7 @@ final class LateSaveTest {
     }
 
     private void clear() {
-        for (int x = x0 - 8; x < x0 + 144; x++) for (int z = z0 - 8; z < z0 + 136; z++) for (int h = y0 - 1; h < y0 + 10; h++) if (!w.isAirBlock(x, h, z)) w.setBlock(x, h, z, Blocks.air, 0, 2);
+        for (int x = x0 - 8; x < x0 + 144; x++) for (int z = z0 - 8; z < z0 + 184; z++) for (int h = y0 - 1; h < y0 + 10; h++) if (!w.isAirBlock(x, h, z)) w.setBlock(x, h, z, Blocks.air, 0, 2);
     }
 
     /** Those that work tick by tick in their own way never hold a job's outputs back. */

@@ -48,11 +48,19 @@ public final class PowerRules {
         return k == GrandKind.LARGE_ENGINE || k == GrandKind.EXTREME_ENGINE || k == GrandKind.SEMI_BURNER;
     }
 
+    public static int vesper(MachineKind k) {
+        if (k == SoloKind.MAGIC_CONVERTER) return 1;
+        if (k == SoloKind.MAGIC_CONVERTER_MV) return 2;
+        if (k == SoloKind.MAGIC_CONVERTER_HV) return 3;
+        return 0;
+    }
+
     public static boolean storm(MachineKind k) {
         return k == SoloKind.ABSORBER || k == SoloKind.LIGHTNING;
     }
 
     public static boolean source(MachineKind k) {
+        if (vesper(k) != 0) return true;
         if (storm(k)) return true;
         return k == GrandKind.LARGE_REACTOR || engine(k) || rotating(k) || fuelled(k) || isotope(k) || k == SoloKind.SOLAR_PANEL || k == SoloKind.STEAM_TURBINE || k == SoloKind.COMBUSTION || k == SoloKind.GAS_TURBINE
             || k == SoloKind.SEMIFLUID || k == GrandKind.TEMPEST || k == GrandKind.STARFIRE;
@@ -76,6 +84,7 @@ public final class PowerRules {
 
     /** Amps a tick. GregTech's: 1 for a generator, 1 to 4 for a transformer, 1 a battery for a buffer. */
     static int packets(MachineKind k, int mode, boolean input) {
+        if (vesper(k) != 0) return input ? 0 : 4;
         if (storm(k)) return input ? 0 : (k == SoloKind.LIGHTNING ? 512 : 8);
         if (solar(k)) return !input && k == SoloKind.SOLAR_PANEL ? 2 : 0;
         if (k == SoloKind.TRANSFORMER) return (mode == 0) == input ? 4 : 16;

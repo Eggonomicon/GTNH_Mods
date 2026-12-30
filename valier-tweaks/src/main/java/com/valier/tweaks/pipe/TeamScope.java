@@ -31,6 +31,17 @@ public final class TeamScope {
 
     private TeamScope() {}
 
+    /** Current machine authority for a material debit. Unavailable is not a private fallback. */
+    public static String debitScope(UUID owner) {
+        if (owner == null) return null;
+        if (!SU) return "p:" + owner;
+        try {
+            return Su.debitScope(owner);
+        } catch (RuntimeException | LinkageError unavailable) {
+            return null;
+        }
+    }
+
     /** The scope of an owner's Wireless tags: "t:<team>" or "p:<uuid>". */
     public static Object of(UUID owner) {
         if (owner == null) return "nobody";
@@ -79,6 +90,14 @@ public final class TeamScope {
 
     /** ServerUtilities itself (loaded only when it is installed). */
     private static final class Su {
+
+        static String debitScope(UUID id) {
+            if (!Universe.loaded()) return null;
+            ForgePlayer p = Universe.get().getPlayer(id);
+            if (p == null) return null;
+            if (!p.hasTeam()) return "p:" + id;
+            return p.team != null && p.team.isValid() ? "t:" + p.team.getUID() : null;
+        }
 
         static String team(UUID id) {
             if (!Universe.loaded()) return null;
