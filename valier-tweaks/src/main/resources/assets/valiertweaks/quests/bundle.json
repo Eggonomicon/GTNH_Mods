@@ -2385,6 +2385,14 @@
       "sizeY:3": 24,
       "x:3": 1536,
       "y:3": 1488
+     },
+     "256:10": {
+      "questIDHigh:4": 2631402539851535741,
+      "questIDLow:4": -9004180672700429290,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 1584,
+      "y:3": 1488
      }
     }
    }
@@ -34317,7 +34325,93 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": -6620809385830362782,
+     "questIDLow:4": -6041867688182322278
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nA Bacterial Vat needs its outlet kept half full by hand to work at full rate. The Lumen Cistern always works at that rate, so a pipe may empty it at once.\n\n§eTry it§r\nUpgrade the Bacterial Vat. Project five wide, four high and five deep. Keep both inner layers clear. Fit an HV core. Load 43 clean stainless casings in slot 6, 32 matching rated glass in 7, an HV output hatch in 8 and an HV energy hatch in 9.\n\n§eCheck the result§r\nCheck the wine recipe in NEI. Place its exact dish in slot 5. With the outlet empty supply 100 mB of grape juice. Check for 12 mB of wine. No circuit or extra rear hatch is needed for this example.\n\n§eIf it stalls§r\nCheck the glass rating, the exact dish and room for the result. Give it more fluid at once for a larger batch. Pink bands show work. Violet shows paid acceleration. Hold G for the large batch test.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 3,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_7"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lLumen Cistern",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 2631402539851535741,
+   "questIDLow:4": -9004180672700429290,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_7"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
   }
  ],
- "version": "53a3c8143b4761e8"
+ "version": "b129708742d6bf6c"
 }

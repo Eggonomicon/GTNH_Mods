@@ -79,6 +79,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.ROCKETDYNE) return false;
         if (kind() == GrandKind.MICROWAVE_GRINDER) return false;
         if (kind() == GrandKind.ALGAE_POND) return false;
+        if (kind() == GrandKind.CULTURE_VAT) return false;
         if (kind() == GrandKind.LFTR) return false;
         if (kind() == GrandKind.SPARGE) return false;
         if (PowerRules.xl(kind()) > 0) return false;
@@ -113,6 +114,7 @@ public class TileGrandMachine extends TileSoloMachine {
             || f.amount <= 0 || !pours(f.getFluid()))) return 0;
         if (kind() == GrandKind.UNIVERSAL_ENGINE && (!MachineProfile.gregTech() || !UniversalWork.intake(this, f))) return 0;
         if (kind() == GrandKind.ROCKETDYNE && (!MachineProfile.gregTech() || !RocketWork.intake(this, f))) return 0;
+        if (kind() == GrandKind.CULTURE_VAT && (!MachineProfile.gregTech() || !VatWork.intake(this, f) || !pours(f.getFluid()))) return 0;
         if (kind() == GrandKind.LFTR && (!MachineProfile.gregTech() || !LFTRWork.intake(this, f))) return 0;
         if (kind() == GrandKind.SPARGE && f != null && f.tag != null) return 0;
         if (kind() == GrandKind.EXOTHERMIC_HEARTH && (!MachineProfile.gregTech() || f == null
@@ -190,6 +192,8 @@ public class TileGrandMachine extends TileSoloMachine {
             return MachineProfile.gregTech() && MachineProfile.canRun(this) && s != null && (slot >= 7 || passes(s)) && RayVaultWork.slot(slot, s);
         if (slot >= 0 && slot < IN && kind() == GrandKind.ALGAE_POND)
             return MachineProfile.gregTech() && MachineProfile.canRun(this) && s != null && (slot >= 4 || passes(s)) && PondWork.slot(slot, s);
+        if (slot >= 0 && slot < IN && kind() == GrandKind.CULTURE_VAT)
+            return MachineProfile.gregTech() && MachineProfile.canRun(this) && s != null && (slot >= 4 || passes(s)) && VatWork.slot(slot, s);
         if (slot >= 0 && slot < IN && kind() == GrandKind.LFTR)
             return MachineProfile.gregTech() && MachineProfile.canRun(this) && s != null && passes(s) && LFTRWork.slot(slot, s);
         if (slot >= 0 && slot < IN && kind() == GrandKind.SPARGE)
@@ -273,6 +277,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind()==GrandKind.ROCKETDYNE) return 1;
         if (kind()==GrandKind.MICROWAVE_GRINDER) return 1;
         if (kind()==GrandKind.ALGAE_POND) return 1;
+        if (kind()==GrandKind.CULTURE_VAT) return 1;
         if (kind()==GrandKind.LFTR) return 1;
         if (kind()==GrandKind.SPARGE) return 1;
         if (PowerRules.xl(kind()) > 0) return 1;
@@ -330,6 +335,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.XL_EXCHANGER) return 0;
         if (kind() == GrandKind.FUEL_PROCESSING) return MachineProfile.gregTech() && FuelProcessingWork.supply(this, voltage) ? 2 : 0;
         if (kind() == GrandKind.ALGAE_POND) return MachineProfile.gregTech() && PondWork.supply(this, voltage) ? 1 : 0;
+        if (kind() == GrandKind.CULTURE_VAT) return MachineProfile.gregTech() && VatWork.supply(this, voltage) ? 1 : 0;
         if (kind() == GrandKind.NUCLEAR_SALT) return MachineProfile.gregTech() && NuclearSaltWork.supply(this, voltage) ? 4 : 0;
         return super.ampsWanted(voltage);
     }
@@ -389,6 +395,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.XL_EXCHANGER) return 0;
         if (kind() == GrandKind.SOLAR_TOWER) return 0;
         if (kind() == GrandKind.ALGAE_POND) return 1;
+        if (kind() == GrandKind.CULTURE_VAT) return 1;
         if (kind() == GrandKind.NUCLEAR_SALT) return 4;
         if (kind() == GrandKind.UNIVERSAL_ENGINE) return MachineProfile.gregTech() ? UniversalWork.amps(this) : 0;
         if (kind() == GrandKind.ROCKETDYNE) return MachineProfile.gregTech() ? RocketWork.amps(this) : 0;
@@ -667,6 +674,21 @@ public class TileGrandMachine extends TileSoloMachine {
             updateAlarm();
             return;
         }
+        if (kind() == GrandKind.CULTURE_VAT) {
+            onMagic = false;
+            if (!MachineProfile.gregTech() || !VatWork.local(this) || GrandWork.of(kind()) == null) {
+                status = STOPPED;
+                level = 0;
+                used = 0;
+            } else super.work();
+            int display = status == RUNNING ? level + 1 : 0;
+            if (display != lastMist) {
+                lastMist = display;
+                sync();
+            }
+            updateAlarm();
+            return;
+        }
         if (kind() == GrandKind.NUCLEAR_SALT) {
             if (!MachineProfile.gregTech() || !NuclearSaltWork.ready(this)) {
                 status = why == 0 ? STOPPED : why;
@@ -927,6 +949,7 @@ public class TileGrandMachine extends TileSoloMachine {
         else if (kind() == GrandKind.ROCKETDYNE) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.MICROWAVE_GRINDER) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.ALGAE_POND) t.setByte("O", PowerRules.shown(true, level));
+        else if (kind() == GrandKind.CULTURE_VAT) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.LFTR) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.XL_EXCHANGER) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.LAPOTRONIC) t.setByte("O", PowerRules.shown(true, level));

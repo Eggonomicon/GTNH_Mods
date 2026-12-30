@@ -247,6 +247,12 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "Fill both open layers with 18 still water sources. Optional compost in 1 to 4.");
             return;
         }
+        if (k == GrandKind.CULTURE_VAT) {
+            tip.add(g + "HV+. Match the energy hatch and core. Check recipe glass and the retained focus.");
+            tip.add(l + "5 to 9: focus, 43 clean stainless, 32 rated glass, output hatch, energy hatch.");
+            tip.add(l + "Peak at half-full output. Optional radio hatch outside the rear wall, one up.");
+            return;
+        }
         if (k == GrandKind.XL_PLASMA) {
             tip.add(g + "ZPM+. Fit twelve matched GT rotors. Leave room for cooled fluid.");
             tip.add(l + "Three barrels. 352 reinforced plasma turbine casings, 72 tungstensteel pipe casings and 100 Naquadah coils.");

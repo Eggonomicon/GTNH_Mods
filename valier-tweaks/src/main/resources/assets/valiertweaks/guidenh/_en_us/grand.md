@@ -35,6 +35,7 @@ For the fuel-fired pair see [Fire and first steel](kilns.md). The electric machi
 - **[Aether Implosion Press](aether_implosion_press.md)** compresses paired inputs in a formed impact chamber.
 - **[Aether Containment Press](aether_containment_press.md)** presses high-density products with a matched containment bank.
 - **[Bloom Basin](bloom_basin.md)** grows algae in a powered pool with optional compost.
+- **[Lumen Cistern](lumen_cistern.md)** grows bacteria a thousand portions at a time, with no reserve to look after.
 - **[High heat machines](high_heat.md)** need an MV, HV or EV core before work can start.
 - **[Tempest and Starfire](power.md)** need a turbine rotor and at least an HV core. EU leaves the controller front.
 - **[Oil and wood gas](oil.md)** uses the pyrolyser and cracker. Rainspire returns distilled water.

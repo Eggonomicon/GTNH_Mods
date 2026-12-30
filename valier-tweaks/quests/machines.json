@@ -11977,6 +11977,34 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "key": "machines.grand_lumen_cistern",
+      "name": "§b§lLumen Cistern",
+      "desc": "§eWhy§r\nA Bacterial Vat needs its outlet kept half full by hand to work at full rate. The Lumen Cistern always works at that rate, so a pipe may empty it at once.\n\n§eTry it§r\nUpgrade the Bacterial Vat. Project five wide, four high and five deep. Keep both inner layers clear. Fit an HV core. Load 43 clean stainless casings in slot 6, 32 matching rated glass in 7, an HV output hatch in 8 and an HV energy hatch in 9.\n\n§eCheck the result§r\nCheck the wine recipe in NEI. Place its exact dish in slot 5. With the outlet empty supply 100 mB of grape juice. Check for 12 mB of wine. No circuit or extra rear hatch is needed for this example.\n\n§eIf it stalls§r\nCheck the glass rating, the exact dish and room for the result. Give it more fluid at once for a larger batch. Pink bands show work. Violet shows paid acceleration. Hold G for the large batch test.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_7",
+        "damage": 3
+      },
+      "x": 1584,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_hv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_7",
+              "damage": 3
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
     }
   ]
 }

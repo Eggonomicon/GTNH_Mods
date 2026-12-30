@@ -107,7 +107,8 @@ public enum GrandKind implements MachineKind {
     MICROWAVE_GRINDER("aether_ray_vault", "Aether Ray Vault", 0xFFB346, 0, false, 1, .4, .8),
     IMPLOSION("aether_implosion_press", "Aether Implosion Press", 0xC483FA, 2, false, 1, .5, .9),
     ELECTRIC_IMPLOSION("aether_containment_press", "Aether Containment Press", 0x57DEEF, 2, true, 1, .5, .9),
-    ALGAE_POND("bloom_basin", "Bloom Basin", 0x71DE94, 0, false, 1, .4, .8);
+    ALGAE_POND("bloom_basin", "Bloom Basin", 0x71DE94, 0, false, 1, .4, .8),
+    CULTURE_VAT("lumen_cistern", "Lumen Cistern", 0xFF7597, 0, true, 1, .4, .8);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -290,6 +291,8 @@ public enum GrandKind implements MachineKind {
                 return "Use a UEV or higher core and 24 matching containment blocks. Check the barrel and service stack.";
             case ALGAE_POND:
                 return "Fill both inner layers with source water. Keep fittings in slots 5 to 9.";
+            case CULTURE_VAT:
+                return "Slot 5 holds the exact special item. Aim for a half-full outlet. Keep fittings in slots 6 to 9.";
             case OXIDE:
                 return "Fit an electrolyte and maintenance hatch. Feed oxygen and fuel gas for EU, then steam.";
             case THERMAL_WELL:

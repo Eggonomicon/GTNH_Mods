@@ -710,6 +710,19 @@ final class GrandCrafting {
                     'C', ValierRecipes.circuit(2), 'M', PondWork.maintenance(), 'B', brass, 'K', core);
                 continue;
             }
+            if (k == GrandKind.CULTURE_VAT) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!VatWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "IXM", "JCO", "BKB",
+                    'I', VatWork.input(), 'X', VatWork.donor(), 'M', VatWork.maintenance(),
+                    'J', VatWork.inputBus(), 'C', ValierRecipes.circuit(4), 'O', VatWork.outputBus(),
+                    'B', brass, 'K', core);
+                continue;
+            }
             Object[] o = of(k);
             int t = (Integer) o[0];
             SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THT", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'H', SoloCrafting.HULL[t], 'B',

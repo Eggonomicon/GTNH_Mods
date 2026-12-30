@@ -94,6 +94,8 @@ abstract class GrandWork extends SoloWork {
                 return MachineProfile.gregTech() && BackfillWork.available() ? new BackfillWork() : null;
             case ALGAE_POND:
                 return MachineProfile.gregTech() && PondWork.available() ? new PondWork() : null;
+            case CULTURE_VAT:
+                return MachineProfile.gregTech() && VatWork.available() ? new VatWork() : null;
             case NUCLEAR_SALT:
                 return MachineProfile.gregTech() && NuclearSaltWork.available() ? new NuclearSaltWork() : null;
             case LFTR:

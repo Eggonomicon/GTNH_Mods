@@ -50,7 +50,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond }) {
+        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat }) {
             l.nanos = l.steps = 0;
             try {
                 q.go();
@@ -1807,6 +1807,50 @@ final class LateSelfTest {
         }
         if (Math.abs(took[0] - 640) > 3 || Math.abs(took[1] - 560) > 3 || Math.abs(took[2] - 160) > 3 || Math.abs(took[3] - 140) > 3) s += java.util.Arrays.toString(took);
         check(s.isEmpty(), "Bloom Basin: 2.5 times GregTech's farm, ten times on magic (" + s + ")");
+    }
+
+    private void vat() {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.CULTURE_VAT);
+        for (int d = 1; d < 4; d++) for (int a = -1; a < 2; a++) for (int h = 0; h < 2; h++) air(g, d, a, h);
+        String s = "";
+        int n = 0;
+        for (gregtech.api.util.GTRecipe r : bartworks.API.recipe.BartWorksRecipeMaps.bacterialVatRecipes.getAllRecipes()) {
+            if (n >= 6 || !r.mEnabled || r.mFakeRecipe || r.mHidden || r.mEUt > 512 || !(r.mSpecialItems instanceof ItemStack) || r.mFluidInputs.length != 1 || r.mFluidOutputs.length != 1) continue;
+            gregtech.api.util.recipe.Sievert ray = r.getMetadataOrDefault(gregtech.api.util.GTRecipeConstants.SIEVERT, null);
+            if (ray != null && ray.sievert > 0 || r.getMetadataOrDefault(gregtech.api.util.GTRecipeConstants.GLASS, 0) > 3) continue;
+            int want = Math.min(1001, Math.min(64_000 / r.mFluidOutputs[0].amount, 1_000_000 / r.mFluidInputs[0].amount));
+            for (int level = 0; level < 4; level += 3) {
+                fresh(3);
+                java.util.Arrays.fill(g.fluidIn, null);
+                java.util.Arrays.fill(g.fluidOut, null);
+                g.circuit = 0;
+                int at = 0;
+                for (ItemStack i : r.mInputs) if (i != null) {
+                    if (i.stackSize == 0) g.circuit = i.getItemDamage();
+                    else g.slots[at++] = i.copy();
+                }
+                g.slots[4] = ((ItemStack) r.mSpecialItems).copy();
+                g.slots[4].stackSize = 1;
+                g.slots[5] = VatWork.stock(5);
+                g.slots[5].stackSize = 43;
+                g.slots[6] = new ItemStack(bartworks.API.BorosilicateGlass.getGlassBlock(), 32, 0);
+                g.slots[7] = VatWork.stock(7);
+                g.slots[8] = VatWork.stock(8);
+                for (int i = 0; i < 9; i++) if (g.slots[i] != null && !g.valid(i, g.slots[i])) s += "refuses " + g.slots[i] + " in " + i + "; ";
+                g.fluidIn[0] = r.mFluidInputs[0].copy();
+                g.fluidIn[0].amount *= want;
+                g.changed = true;
+                nanos = steps = 0;
+                long got = drain(level, 20_000);
+                gregtech.api.util.OverclockCalculator oc = new gregtech.api.util.OverclockCalculator().setRecipeEUt(r.mEUt).setDuration(r.mDuration).setEUt(512).setAmperage(1).calculate();
+                double rival = (double) oc.getConsumption() * oc.getDuration();
+                SelfTest.log(String.format("RIVAL Lumen Cistern x%d, %s: %d mB in %d ticks for %.0f EU and %.0f magic (GregTech's from an empty outlet %d mB in %d for %.0f), %.2f us a tick", level + 1, r.mFluidOutputs[0].getFluid().getName(), got, ticks, eu, magic, r.mFluidOutputs[0].amount, oc.getDuration(), rival, nanos / 1000.0 / Math.max(1, steps)));
+                if (got < (long) want * r.mFluidOutputs[0].amount || ticks > oc.getDuration() / 2.0 + 2 || eu > rival) s += r.mFluidOutputs[0].getFluid().getName() + " x" + (level + 1) + ": " + got + " of " + want * r.mFluidOutputs[0].amount + " in " + ticks + " for " + eu + ", status " + g.status + "/" + g.why + " " + GrandWork.of(GrandKind.CULTURE_VAT).note(g) + "; ";
+            }
+            n++;
+        }
+        check(n > 0 && s.isEmpty(), "Lumen Cistern: a thousand portions at a time from an empty outlet, twice as fast, for less EU (" + n + " recipes; " + s + ")");
     }
 
     /** What works in pulses pays for a whole pulse of magic or for none. */

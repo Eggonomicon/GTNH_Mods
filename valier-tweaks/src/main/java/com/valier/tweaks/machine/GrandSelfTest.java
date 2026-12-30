@@ -109,6 +109,7 @@ public class GrandSelfTest {
         step("active83", this::active83);
         step("ray88", this::ray88);
         step("pond91", this::pond91);
+        step("vat92", this::vat92);
         step("neutral86", this::neutral86);
         step("ember87", this::ember87);
         step("press90", this::press90);
@@ -330,7 +331,7 @@ public class GrandSelfTest {
             if (bank && made.add(crucible.getUnlocalizedName())) machines++;
             if (crucible.getDisplayName().contains("tile.")) names += crucible.getDisplayName() + "; ";
         }
-        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length - (MachineProfile.patterns() ? 0 : 1) - (OrbitalWork.available() ? 0 : 1) - (ElevatorWork.available() ? 0 : 1) - (StarForgeWork.available() ? 0 : 1) - (HarmonyWork.available() ? 0 : 1) - (ManualWork.available() ? 0 : 1) - (OxideWork.available() ? 0 : 1) - (SolarTowerWork.available() ? 0 : 1) - (SpargeWork.available() ? 0 : 1) - (NuclearSaltWork.available() ? 0 : 1) - (FuelProcessingWork.available() ? 0 : 1) - (LFTRWork.available() ? 0 : 1) - (ThoriumWork.available() ? 0 : 1) - (GasCooledWork.available() ? 0 : 1) - (CascadeWork.available() ? 0 : 1) - (XLTurbineWork.available() ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_HP) ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_SC) ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_GAS) ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_PLASMA) ? 0 : 1) - (LapotronicWork.available() ? 0 : 1) - (ActiveWork.available() ? 0 : 1) - (UniversalWork.available() ? 0 : 1) - (RocketWork.available() ? 0 : 1) - (NeutralWork.available() ? 0 : 1) - (EmberWork.available() ? 0 : 1) - (RayVaultWork.available() ? 0 : 1) - (ImplosionWork.available() ? 0 : 1) - (ElectricImplosionWork.available() ? 0 : 1) - (PondWork.available() ? 0 : 1) && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
+        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length - (MachineProfile.patterns() ? 0 : 1) - (OrbitalWork.available() ? 0 : 1) - (ElevatorWork.available() ? 0 : 1) - (StarForgeWork.available() ? 0 : 1) - (HarmonyWork.available() ? 0 : 1) - (ManualWork.available() ? 0 : 1) - (OxideWork.available() ? 0 : 1) - (SolarTowerWork.available() ? 0 : 1) - (SpargeWork.available() ? 0 : 1) - (NuclearSaltWork.available() ? 0 : 1) - (FuelProcessingWork.available() ? 0 : 1) - (LFTRWork.available() ? 0 : 1) - (ThoriumWork.available() ? 0 : 1) - (GasCooledWork.available() ? 0 : 1) - (CascadeWork.available() ? 0 : 1) - (XLTurbineWork.available() ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_HP) ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_SC) ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_GAS) ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_PLASMA) ? 0 : 1) - (LapotronicWork.available() ? 0 : 1) - (ActiveWork.available() ? 0 : 1) - (UniversalWork.available() ? 0 : 1) - (RocketWork.available() ? 0 : 1) - (NeutralWork.available() ? 0 : 1) - (EmberWork.available() ? 0 : 1) - (RayVaultWork.available() ? 0 : 1) - (ImplosionWork.available() ? 0 : 1) - (ElectricImplosionWork.available() ? 0 : 1) - (PondWork.available() ? 0 : 1) - (VatWork.available() ? 0 : 1) && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
             "every controller, block and hatch can be crafted (" + machines + ", " + parts + ", " + hatches + "; missing " + SoloCrafting.MISSING + "; no name " + names + "; with a part nothing is " + none + ")");
     }
 
@@ -645,6 +646,21 @@ public class GrandSelfTest {
         for (int d=1;d<=3;d++) for (int h=2;h<=3;h++) for (int a=-1;a<=1;a++)
             if (k.shape.part(a,h,d,5)==-2) spaces++;
         check(spaces==18 && !PondWork.water(b), "an empty open well cannot run");
+    }
+
+    private void vat92() {
+        GrandKind k = GrandKind.CULTURE_VAT;
+        TileGrandMachine b = machine(k, 2);
+        SoloSelfTest.tier(b, 3);
+        b.checkIn = 0;
+        check(GrandWork.of(k) instanceof VatWork && VatWork.available() && VatWork.donor().getItemDamage()==12712,
+            "native vat and stock");
+        check(b.length==5 && k.shape.width()==5 && k.shape.top()==4 && b.ampsWanted(512)==0
+            && !b.pulls() && b.amps()==1, "Cistern and unpowered tray");
+        check(b.valid(5,VatWork.stock(5)) && b.valid(7,VatWork.stock(7)), "casing and output port");
+        b.slots[8]=VatWork.stock(8);
+        check(b.ampsWanted(512)==1 && b.ampsWanted(2048)==0 && VatWork.multiplier(0,64000,1000)==1001
+            && VatWork.multiplier(32000,64000,1000)==1001, "HV, and the full rate with any outlet");
     }
 
     private void neutral86() {
