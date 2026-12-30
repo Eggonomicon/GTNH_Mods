@@ -54,14 +54,14 @@ public class SoloMenu extends RecipeMenu {
     @Override
     void power(NBTTagCompound t) {
         t.setLong("Volts", m.volts());
-        t.setInteger("Amps", m.amps());
+        t.setInteger("Amps", GridWork.managed(kind) ? GridWork.packets(m, false) : m.amps());
         t.setBoolean("ArcaneProcess", kind == GrandKind.RAIN);
         if (kind == GrandKind.RAIN) t.setBoolean("PowerFlow", true);
         if (PowerRules.managed(kind)) {
             t.setBoolean("PowerFlow", true);
             t.setLong("SentEU", m.ledger == null ? 0 : m.ledger.sent);
-            t.setLong("OutV", PowerRules.voltage(kind, m.mode, m.volts(), false));
-            t.setLong("InV", PowerRules.voltage(kind, m.mode, m.volts(), true));
+            t.setLong("OutV", GridWork.managed(kind) ? GridWork.voltage(m, false) : PowerRules.voltage(kind, m.mode, m.volts(), false));
+            t.setLong("InV", GridWork.managed(kind) ? GridWork.voltage(m, true) : PowerRules.voltage(kind, m.mode, m.volts(), true));
         }
         t.setDouble("EU", m.eu);
         t.setDouble("Cap", m.euCap());

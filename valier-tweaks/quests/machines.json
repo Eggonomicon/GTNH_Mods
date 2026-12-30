@@ -9566,6 +9566,252 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "key": "machines.solo_ray_oven",
+      "name": "§b§lArcane Ray Oven",
+      "desc": "§eWhy§r\nThe microwave's recipes, two and a half times as fast. Ordinary smelting stays with the Arcane Furnace, which already does all of the Electric Oven's.\n\n§eTry it§r\nUpgrade an LV microwave. Put one plain book in and give it LV power.\n\n§eCheck the result§r\nCollect the microwave's manual. Then heat eight of one thing: they take 104 ticks and 112 EU each, against 256 ticks and 128 EU each in the microwave. Try them again at x4.\n\n§eIf it stalls§r\nIt takes one kind at a time, from the first full slot. What would burn or explode in a microwave it leaves where it is. Named or enchanted items wait too.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_5",
+        "damage": 8
+      },
+      "x": 456,
+      "y": 616,
+      "requires": [
+        "machines.solo_furnace1"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_5",
+              "damage": 8
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_frost_parlour",
+      "name": "§b§lArcane Frost Parlour",
+      "desc": "§eWhy§r\nIce cream, good food for two gold credits. It needs no power, only money and now and then a repair.\n\n§eTry it§r\nUpgrade the ice cream machine and fit an MV core. Put two Greg gold credits in one slot, keep an output slot empty and read the status line. If it asks for a repair, put just that part beside the coins: duct tape, a screw, a small iron gear, fine copper wire or an LV motor.\n\n§eCheck the result§r\nCollect one flavour, picked by luck, after 200 ticks. Magic serves you faster but doesn't add to the day's stock.\n\n§eIf it stalls§r\nIt has one to eight portions a day, and a day is 24,000 ticks. Sold out, it keeps your coins until the next one. Without its core an order waits; put the core back.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_5",
+        "damage": 9
+      },
+      "x": 496,
+      "y": 616,
+      "requires": [
+        "machines.solo",
+        "machines.core_mv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_5",
+              "damage": 9
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_seed_press",
+      "name": "§b§lArcane Seed Press",
+      "desc": "§eWhy§r\nA good seed is worth more than one plant. The Press copies it with all its stats, and you never risk the original.\n\n§eTry it§r\nUpgrade CropsNH's LV Seed Generator. Put in one analyzed seed and pipe in enriched fertilizer. Some crops also want a catalyst: NEI shows which.\n\n§eCheck the result§r\nCollect a copy with the same three stats. The seed you put in stays. A copy costs 36 mB for each stat point, so a 1/2/3 seed takes 216 mB.\n\n§eIf it stalls§r\nTake the seed out and the work waits until it is back. High stats need more fertilizer than a small machine may hold: fit a better core. Garden seeds and seeds that were not analyzed do nothing here.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_5",
+        "damage": 10
+      },
+      "x": 616,
+      "y": 496,
+      "requires": [
+        "machines.solo_crop_manager"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_5",
+              "damage": 10
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_crossing_basin",
+      "name": "§b§lArcane Crossing Basin",
+      "desc": "§eWhy§r\nNew crops come from crossing old ones. Here you choose the parents, and nothing is left to weeds or weather, only to the odds.\n\n§eTry it§r\nLook up a mutation in NEI. Put in one analyzed seed of each parent, then its catalyst if it has one, and pipe in enriched fertilizer. Use copies from the Seed Press.\n\n§eCheck the result§r\nEach try uses up one of each parent. It succeeds 4 times in 10 at LV and 1 in 10 more for each better core, always at ZPM. The child gets the average of the parents' stats.\n\n§eIf it stalls§r\nAt LV and MV three slots can be filled, from HV on six. The status tells when a better core is needed. A few crossings only happen in the open and no machine makes them.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_5",
+        "damage": 11
+      },
+      "x": 656,
+      "y": 496,
+      "requires": [
+        "machines.solo_seed_press"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_5",
+              "damage": 11
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_gene_stylus",
+      "name": "§b§lArcane Gene Stylus",
+      "desc": "§eWhy§r\nRead the best of several seeds and write it down. With four orbs you can build the seed you want instead of hoping for it.\n\n§eTry it§r\nFit an EV core. Put in one seed and one blank data orb. Circuit 1 reads the species, 2 growth, 3 gain and 4 resistance.\n\n§eCheck the result§r\nEach reading uses up its seed and fills the orb. Make one orb with each circuit, four seeds and four orbs in all. The three stats can come from three different plants.\n\n§eIf it stalls§r\nIt never writes over a full orb. Check the circuit, the output slot and the core: crops of a high tier ask for a better one.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_5",
+        "damage": 12
+      },
+      "x": 696,
+      "y": 496,
+      "requires": [
+        "machines.solo_crossing_basin",
+        "machines.core_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_5",
+              "damage": 12
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_seed_loom",
+      "name": "§b§lArcane Seed Loom",
+      "desc": "§eWhy§r\nThis ends the breeding. Four orbs and UU-Matter make a seed with the stats you chose, again and again.\n\n§eTry it§r\nFit an EV core or better and give it 3 amps. Put in the four orbs, one of each reading, and pipe in UU-Matter.\n\n§eCheck the result§r\nLook at the new seed: the species and stats are those on the orbs, and the orbs stay. A seed of a tier 1 crop with 5/2/3 costs 1,750 mB.\n\n§eIf it stalls§r\nTwo orbs with the same reading stop it, and so does a missing one; put it back and it goes on. Too little UU-Matter or a core below the crop's tier stops it too.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_5",
+        "damage": 13
+      },
+      "x": 736,
+      "y": 496,
+      "requires": [
+        "machines.solo_gene_stylus"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_5",
+              "damage": 13
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_prism_buck",
+      "name": "§b§lArcane Prism Buck",
+      "desc": "§eWhy§r\nOne IV line can run the whole old base. The Buck gives any lower voltage from it, on four sides at once, without a tower of transformers.\n\n§eTry it§r\nFit an IV core. Bring up to 2 amps of IV in at the back. Set circuit 2 for LV; 1 is ULV, 3 is MV and so on. Pick the amps with the mode, from 1 to 64 for all four sides together.\n\n§eCheck the result§r\nPut an LV machine at one side and see it fill. Turn the mode up and add more. With magic it fills in the amps the line can't give, never above the mode.\n\n§eIf it stalls§r\nCircuit 0 turns it off. To change the voltage let it run empty first: it says so. The front has no outlet. Use a cable that carries the amps you pick.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_5",
+        "damage": 14
+      },
+      "x": 616,
+      "y": 416,
+      "requires": [
+        "machines.solo_transformer",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_5",
+              "damage": 14
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_current_seal",
+      "name": "§b§lArcane Current Seal",
+      "desc": "§eWhy§r\nPower lets itself be drained backwards through a battery. The Seal lets it through one way only, and no more amps than you allow.\n\n§eTry it§r\nTurn its front to the machines. Bring power of its own voltage in on any other side and set the circuit to the amps you want, 1 to 16. The ULV mode is for 8 V lines.\n\n§eCheck the result§r\nSet circuit 1 and see one packet a tick go through. Set 4 and see four. Then try to feed it at its front: nothing goes in.\n\n§eIf it stalls§r\nCircuit 0 shuts it. It passes a voltage on and never changes it, so the line must have just its core's voltage. A long cable that loses some of it is refused.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_5",
+        "damage": 15
+      },
+      "x": 656,
+      "y": 416,
+      "requires": [
+        "machines.solo_transformer"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_5",
+              "damage": 15
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_tide_transformer",
+      "name": "§b§lArcane Tide Transformer",
+      "desc": "§eWhy§r\nThe same as the Transformer for four times the power: 16 amps of the higher voltage against 64 of the lower.\n\n§eTry it§r\nTurn its front to the higher voltage. In Step down it takes 16 amps there and gives 64 amps of a quarter of the voltage on the other sides. Step up is the way back.\n\n§eCheck the result§r\nFeed one packet and count four on the other side. The half modes stop at 8 and 32 amps, for thinner cables.\n\n§eIf it stalls§r\nBefore you turn it around let it run empty: what it holds only leaves at the voltage it came for. Its core is the higher voltage. Mind the cable: 64 amps burn a thin one.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_6",
+        "damage": 0
+      },
+      "x": 696,
+      "y": 416,
+      "requires": [
+        "machines.solo_transformer"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_6",
+              "damage": 0
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
     }
   ]
 }

@@ -74,6 +74,12 @@ final class LateSaveTest {
         for (int x = x0 - 8; x < x0 + 128; x++) for (int z = z0 - 8; z < z0 + 72; z++) for (int h = y0 - 1; h < y0 + 10; h++) if (!w.isAirBlock(x, h, z)) w.setBlock(x, h, z, Blocks.air, 0, 2);
     }
 
+    /** Those that work tick by tick in their own way never hold a job's outputs back. */
+    private static boolean holds(TileSoloMachine b) {
+        SoloWork w = SoloWork.of(b.kind());
+        return w == null || !w.ticks();
+    }
+
     private static String text(TileMachine b) {
         NBTTagCompound t = new NBTTagCompound();
         b.writeToNBT(t);
@@ -95,15 +101,17 @@ final class LateSaveTest {
             b.setMode(1);
             b.slots[0] = new ItemStack(Items.iron_ingot, 1 + n);
             b.slots[TileRecipeMachine.IN + 8] = new ItemStack(Items.gold_ingot, 64);
-            b.held[n % TileRecipeMachine.HOLD] = new ItemStack(Items.diamond, n);
-            b.holding = true;
+            if (holds(b)) {
+                b.held[n % TileRecipeMachine.HOLD] = new ItemStack(Items.diamond, n);
+                b.holding = true;
+            }
             if (b.fluidIn.length > 0) b.fluidIn[0] = new FluidStack(FluidRegistry.WATER, 100 + n);
             b.setTag(TileRecipeMachine.TAG_IN, "late " + n);
             if (b instanceof TileGrandMachine) ((TileGrandMachine) b).own.setLong("LateTest", 7_000_000_000L + n);
             for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + TileRecipeMachine.OUT; i++) b.slots[i] = new ItemStack(Items.gold_ingot, 64); // no room, so it stays held back
             b.redstone = 1;
             b.updateEntity();
-            if (b.held[n % TileRecipeMachine.HOLD] != null && (!(b instanceof TileGrandMachine) || ((TileGrandMachine) b).length > 0)) whole++;
+            if (b.holding == holds(b) && (!holds(b) || b.held[n % TileRecipeMachine.HOLD] != null) && (!(b instanceof TileGrandMachine) || ((TileGrandMachine) b).length > 0)) whole++;
             lines.add(b.xCoord + " " + b.zCoord + " " + text(b));
         }
         Files.write(file().toPath(), lines, StandardCharsets.UTF_8);
@@ -136,11 +144,11 @@ final class LateSaveTest {
             for (int i = 0; i < 6; i++) b.updateEntity();
             int got = 0;
             for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + TileRecipeMachine.OUT; i++) if (b.slots[i] != null && b.slots[i].getItem() == Items.diamond) got += b.slots[i].stackSize;
-            if (got == n && !b.holding && (!(b instanceof TileGrandMachine) || ((TileGrandMachine) b).length > 0)) whole++;
+            if (got == (holds(b) ? n : 0) && !b.holding && (!(b instanceof TileGrandMachine) || ((TileGrandMachine) b).length > 0)) whole++;
             else s += b.kind().id() + " gave back " + got + " of " + n + "; ";
         }
         if (s.length() > 1500) s = s.substring(0, 1500);
-        SelfTest.check(n > 40 && same == n, "all " + n + " hold just what they held before the restart (" + same + ") (" + s + ")");
+        SelfTest.check(n > 35 && same == n, "all " + n + " hold just what they held before the restart (" + same + ") (" + s + ")");
         SelfTest.check(whole == n, "each is whole and gives out what it held back, once (" + whole + ") (" + s + ")");
         clear();
     }

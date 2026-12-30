@@ -56,6 +56,12 @@ final class SoloCrafting {
                 return new Object[] { ItemList.Electric_Pump_LV, ItemList.Machine_HP_Solar };
             case SOLAR_PANEL:
                 return new Object[] { ItemList.Electric_Motor_LV, ItemList.Machine_ULV_SolarPanel };
+            case RAY_OVEN:
+                return new Object[] { ItemList.Electric_Motor_LV, ItemList.Machine_LV_Microwave };
+            case DIODE:
+                return new Object[] { "wireGt02Copper", bartworks.common.loaders.ItemRegistry.diode2A[0] };
+            case WET_TRANSFORMER:
+                return new Object[] { ItemList.Electric_Pump_LV, ItemList.WetTransformer_LV_ULV };
             case AMPLIFAB:
                 return new Object[] { ItemList.Electric_Pump_LV, ItemList.Machine_LV_Amplifab };
             case MASSFAB:
@@ -230,6 +236,27 @@ final class SoloCrafting {
     static void register() {
         ItemStack core = new ItemStack(ModBlocks.machinePart, 1, BlockMachinePart.CORE);
         for (SoloKind k : SoloKind.ALL) {
+            if (k == SoloKind.SEED_GENERATOR || k == SoloKind.CROP_BREEDER
+                || k == SoloKind.GENE_EXTRACTOR || k == SoloKind.CROP_SYNTH) {
+                if (!FarmWork.available()) continue;
+                ItemStack donor = GeneticsWork.donor(k);
+                if (donor == null) continue;
+                int v = k == SoloKind.SEED_GENERATOR || k == SoloKind.CROP_BREEDER ? 1 : 4;
+                craft(BlockSoloMachine.item(k, 1), "XTX", "CHC", "BKB", 'X', MOTOR[v],
+                    'T', donor, 'C', ValierRecipes.circuit(v), 'H', HULL[v], 'B', "plateBrass", 'K', core);
+                continue;
+            }
+            if (k == SoloKind.BUCK) {
+                craft(BlockSoloMachine.item(k, 1), "XTX", "CHC", "BKB", 'X', MOTOR[5],
+                    'T', tectech.thing.CustomItemList.Machine_BuckConverter_IV.get(1L),
+                    'C', ValierRecipes.circuit(5), 'H', HULL[5], 'B', "plateBrass", 'K', core);
+                continue;
+            }
+            if (k == SoloKind.FROST_PARLOUR) {
+                craft(BlockSoloMachine.item(k, 1), "XTX", "CHC", "BKB", 'X', ItemList.Electric_Motor_MV,
+                    'T', ItemList.Ice_Cream_Machine, 'C', ValierRecipes.circuit(2), 'H', ItemList.Hull_MV, 'B', "plateBrass", 'K', core);
+                continue;
+            }
             if (k == SoloKind.DEHYDRATOR) {
                 craft(BlockSoloMachine.item(k, 1), "XTX", "CHC", "BKB", 'X', ItemList.Electric_Pump_MV,
                     'T', gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.GT_Dehydrator_MV,

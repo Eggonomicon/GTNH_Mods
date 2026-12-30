@@ -1154,6 +1154,214 @@ final class SoloMesh {
                 solid();
                 break;
             }
+            case RAY_OVEN: {
+                powerFrame(0xFF903C);
+                tube("copper",Y,8,0,7,5,5.59,1.4,1.75,10);
+                tube("gold",Y,8,0,7,11.7,12.6,1.07,3.12,12);
+                for(int s=0;s<2;s++){
+                    double x=s==0?4.12:11.88;
+                    tube("steel",Y,x,0,7,5,12.6,.43,.43,8);
+                    tube("copper",Y,x,0,7,7.18,10.37,.69,.69,8);
+                }
+                in(MOVER);
+                tube("gold",Y,8,0,7,5.59,6.19,2.89,3.18,10);
+                tube("steel",Y,8,0,7,6.19,6.42,2.87,2.87,10);
+                box("copper",6.17,6.42,6,9.83,7.16,8);
+                box("gold",6.64,7.16,6.16,9.36,7.5,7.84);
+                in(HOT);
+                lit(0xFFA341);
+                for (int i=0;i<3;i++) {
+                    double y=8.23+i*1.09;
+                    ring("glow",Y,8,0,7,y,y+.27,2.27-i*.61,2.05-i*.61,2.5-i*.61,2.28-i*.61,12);
+                }
+                in(BOOST);
+                lit(0xC692FF);
+                both("glow",3.75,7.64,6.28,4.49,9.96,6.43);
+                crystal(8,8.03,10.51,7,.63);
+                solid();
+                break;
+            }
+            case FROST_PARLOUR: {
+                powerFrame(0x8AFBFF);
+                tube("steel",Y,8,0,7,5,5.71,2.44,2.16,8);
+                tube("copper",Y,8,0,7,5.71,8.17,.56,1.86,8);
+                ring("gold",Y,8,0,7,7.66,8.02,1.78,1.93,1.94,2.15,8);
+                tube("lens",Y,8,0,7,8.17,8.73,1.81,1.14,8);
+                tube("lens",Y,8,0,7,8.73,9.24,1.2,.37,8);
+                tube("gold",Y,8,0,7,11.78,12.6,1.5,2.74,10);
+                in(MOVER);
+                tube("steel",Y,8,0,7,10.08,11.39,.47,1.15,10);
+                in(MOVER2);
+                for(int i=0;i<4;i++){
+                    double x=8+Math.cos(i*Math.PI/2)*3.47, z=7+Math.sin(i*Math.PI/2)*3.47;
+                    crystal(x,6.78,9.56,z,.57);
+                }
+                in(HOT);
+                lit(0xA4ECFF);
+                ring("glow",Y,8,0,7,8.36,8.65,1.69,1.69,1.96,1.96,12);
+                tube("glow",Y,8,0,7,9.24,10.02,.16,.21,6);
+                in(BOOST);
+                lit(0xDC8DFF);
+                ring("glow",Y,8,0,7,6.19,6.61,2.36,2.36,2.71,2.71,12);
+                solid();
+                break;
+            }
+            case SEED_GENERATOR: {
+                powerFrame(0xA1FF78);
+                tube("copper",Y,8,0,7,5,6.2,1.9,3.4,10);
+                tube("lens",Y,8,0,7,6.2,6.63,3.27,3.14,10);
+                tube("gold",Y,8,0,7,11.65,12.6,1.66,2.25,8);
+                in(MOVER);
+                tube("steel",Y,8,0,7,10.51,11.28,.75,.75,8);
+                tube("gold",Y,8,0,7,9.93,10.51,2.75,2.52,8);
+                in(MOVER2);
+                for(int i=0;i<2;i++) {
+                    double x=i==0?6.75:9.25;
+                    tube("copper",Y,x,0,7,6.65,7.47,.41,1.17,8);
+                    tube("gold",Y,x,0,7,7.47,8.95,1.16,.13,8);
+                }
+                in(HOT);
+                lit(0x86F687);
+                ring("glow",Y,8,0,7,6.29,6.77,3.31,3.31,3.55,3.55,10);
+                in(BOOST);
+                lit(0xDE97FF);
+                both("glow",4.41,7.25,6.79,4.88,9.39,7.21);
+                solid();
+                break;
+            }
+            case CROP_BREEDER: {
+                powerFrame(0x62EBB7);
+                tube("gold",Y,8,0,7,5,5.76,2.74,3.68,12);
+                tube("lens",Y,8,0,7,5.76,6.01,3.49,3.42,12);
+                tube("copper",Y,8,0,7,11.83,12.6,2.68,2.22,10);
+                for (int side=0;side<2;side++) {
+                    in(side==0?MOVER:MOVER2);
+                    for(int i=0;i<7;i++) {
+                        double a=i*.65+side*Math.PI;
+                        double x=8+Math.cos(a)*2.42, z=7+Math.sin(a)*2.42, y=6.13+i*.79;
+                        tube(side==0?"lens":"gold",Y,x,0,z,y,y+.72,.54,.31,6);
+                    }
+                }
+                in(HOT);
+                lit(0x6AEB99);
+                crystal(8,6.6,11.45,7,1.06);
+                in(BOOST);
+                lit(0xE396FF);
+                ring("glow",Y,8,0,7,8.45,8.79,3.21,3.21,3.59,3.59,12);
+                solid();
+                break;
+            }
+            case GENE_EXTRACTOR: {
+                powerFrame(0x7CCFFF);
+                tube("steel",Y,8,0,7,5,6.1,3.1,2.12,10);
+                tube("gold",Y,8,0,7,6.1,6.62,1.71,2.27,10);
+                tube("lens",Y,8,0,7,6.62,7.57,1.35,1.9,10);
+                tube("lens",Y,8,0,7,7.57,8.67,1.9,.84,10);
+                tube("gold",Y,8,0,7,11.75,12.6,1.3,1.94,10);
+                in(MOVER);
+                tube("steel",Y,8,0,7,9.27,10.56,.13,.48,8);
+                tube("copper",Y,8,0,7,10.56,11.26,1.03,.95,8);
+                in(MOVER2);
+                for(int j=0;j<2;j++){
+                    double x=j==0?4.9:11.1;
+                    tube("gold",Y,x,0,7,6.68,9.14,.29,.29,6);
+                    tube("copper",Y,x,0,7,9.14,9.65,.48,.48,6);
+                }
+                in(HOT);
+                lit(0x72DDFF);
+                ring("glow",Y,8,0,7,7.41,7.75,1.92,1.92,2.13,2.13,12);
+                in(BOOST);
+                lit(0xDD8CFF);
+                ring("glow",Y,8,0,7,9.68,9.94,1.14,1.14,1.47,1.47,12);
+                solid();
+                break;
+            }
+            case CROP_SYNTH: {
+                powerFrame(0xD794FF);
+                tube("copper",Y,8,0,7,5,6.44,2.82,1.81,12);
+                tube("gold",Y,8,0,7,6.44,6.87,2.24,2.24,12);
+                tube("steel",Y,8,0,7,11.44,12.6,1.23,2.04,10);
+                crystal(8,7.01,11.23,7,1.31);
+                in(MOVER);
+                for(int i=0;i<4;i++){
+                    double a=i*Math.PI*.5;
+                    double x=8+3.52*Math.cos(a),z=7+3.52*Math.sin(a);
+                    tube("gold",Y,x,0,z,7.69,8.61,.42,1.07,8);
+                    tube("lens",Y,x,0,z,8.61,9.79,1.07,.36,8);
+                }
+                in(MOVER2);
+                ring("gold",Y,8,0,7,10.22,10.53,2.56,2.56,2.95,2.95,10);
+                in(HOT);
+                lit(0xAFEF7D);
+                ring("glow",Y,8,0,7,7.41,7.74,1.58,1.58,1.96,1.96,10);
+                in(BOOST);
+                lit(0xE88EFF);
+                ring("glow",Y,8,0,7,8.48,8.84,1.87,1.87,2.15,2.15,12);
+                solid();
+                break;
+            }
+            case BUCK: {
+                powerFrame(0xAD94FF);
+                tube("steel",Y,8,0,7,5,6.11,3.52,2.47,8);
+                tube("gold",Y,8,0,7,11.41,12.6,1.63,2.84,8);
+                tube("lens",Y,8,0,7,6.11,8.4,.41,1.97,4);
+                tube("lens",Y,8,0,7,8.4,11.41,1.97,.28,4);
+                for(int j=0;j<2;j++){
+                    in(j==0?MOVER:MOVER2);
+                    double y=j==0?6.79:9.68;
+                    for(int x=-1;x<=1;x+=2) for(int z=-1;z<=1;z+=2)
+                        tube("gold",Y,8+2.31*x,0,7+2.31*z,y,y+1.12,.72,.54,6);
+                }
+                in(HOT);
+                lit(0x95E7FF);
+                ring("glow",Y,8,0,7,8.31,8.62,2.07,2.07,2.47,2.47,8);
+                in(BOOST);
+                lit(0xEBA8FF);
+                ring("glow",Y,8,0,7,8.24,8.7,3.67,3.67,4.12,4.12,8);
+                solid();
+                break;
+            }
+            case DIODE: {
+                powerFrame(0x54E7CF);
+                tube("steel",Z,8,8.7,0,8.72,11.8,1.46,3.06,10);
+                tube("copper",Z,8,8.7,0,6.47,8.72,2.88,1.46,10);
+                tube("gold",Z,8,8.7,0,6.08,6.47,3.1,3.1,10);
+                tube("lens",Z,8,8.7,0,4.02,6.08,.32,2.79,10);
+                in(MOVER);
+                ring("gold",Z,8,8.7,0,2.8,3.25,1.21,1.21,1.66,1.66,8);
+                in(HOT);
+                lit(0x62FFDA);
+                tube("glow",Z,8,8.7,0,1.87,4.02,.31,.21,8);
+                ring("glow",Z,8,8.7,0,5.46,5.71,2.48,2.48,2.73,2.73,10);
+                in(BOOST);
+                lit(0xE391FF);
+                ring("glow",Z,8,8.7,0,2.84,3.2,2.3,2.3,2.67,2.67,10);
+                solid();
+                break;
+            }
+            case WET_TRANSFORMER: {
+                powerFrame(0x6BE3FF);
+                tube("lens",X,0,8.72,7.61,4.16,11.84,1.73,1.73,12);
+                for(int i=0;i<2;i++){
+                    double x=i==0?4.84:11.16;
+                    tube("steel",Y,x,0,7.61,5,7.37,.92,.69,10);
+                    tube("gold",X,0,8.72,7.61,x-.69,x+.69,2.54,2.54,10);
+                    in(i==0?MOVER:MOVER2);
+                    for(int j=0;j<6;j++){
+                        double a=j*Math.PI/3;
+                        tube("copper",X,0,8.72+2.81*Math.cos(a),7.61+2.81*Math.sin(a),x-.61,x+.61,.27,.27,6);
+                    }
+                    in(BODY);
+                }
+                in(HOT);
+                lit(0x69D5FF);
+                for(int i=0;i<4;i++)ring("glow",X,0,8.72,7.61,6.22+1.08*i,6.52+1.08*i,1.78,1.78,2.11,2.11,12);
+                in(BOOST);
+                lit(0xCE89FF);
+                ring("glow",X,0,8.72,7.61,7.86,8.14,2.44,2.44,3.17,3.17,12);
+                solid();
+                break;
+            }
             case AMPLIFAB: {
                 powerFrame(0xFFAA41);
                 tube("copper", Y, 8, 0, 7, 5, 6.6, 3.6, 3.83, 10);

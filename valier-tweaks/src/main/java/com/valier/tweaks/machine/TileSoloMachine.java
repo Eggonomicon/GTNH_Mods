@@ -75,6 +75,8 @@ public class TileSoloMachine extends TileRecipeMachine
     /** What a Crop Manager remembers of its field. */
     Object farm;
     PowerLedger ledger;
+    GridWork.State gridState;
+    long gridBand;
 
     PowerLedger ledger() {
         if (ledger == null) ledger = new PowerLedger();
@@ -172,6 +174,8 @@ public class TileSoloMachine extends TileRecipeMachine
     @Override
     boolean valid(int slot, ItemStack s) {
         if (slot == CORE || !super.valid(slot, s)) return false; // pipes leave its core alone
+        if (slot < IN && SoloKind.genetics(kind()))
+            return MachineProfile.gregTech() && FarmWork.available() && GeneticsWork.slot(this, slot, s);
         if (kind() != SoloKind.APIARY || slot >= IN || slots[slot] != null || s.getMaxStackSize() == 1) return true;
         int free = 0; // drones leave room for a queen
         for (int i = 0; i < IN; i++) if (slots[i] == null) free++;
@@ -181,7 +185,7 @@ public class TileSoloMachine extends TileRecipeMachine
     /** An infusion may have more parts than it has slots: it takes those straight from the barrels. */
     @Override
     boolean pulls() {
-        return !PowerRules.solar(kind()) && kind() != SoloKind.INFUSER && kind() != GrandKind.CIRCUIT_LINE
+        return !SoloKind.genetics(kind()) && !GridWork.managed(kind()) && !PowerRules.solar(kind()) && kind() != SoloKind.INFUSER && kind() != GrandKind.CIRCUIT_LINE
             && kind() != GrandKind.RESEARCH && kind() != GrandKind.ASSEMBLY && kind() != GrandKind.MOLECULAR && kind() != GrandKind.ELEVATOR && kind() != GrandKind.FUSION && kind() != GrandKind.STAR_FORGE && kind() != GrandKind.HARMONY;
     }
 
@@ -227,7 +231,7 @@ public class TileSoloMachine extends TileRecipeMachine
     }
 
     int amps() {
-        return kind() == SoloKind.MASSFAB ? 8 : AMPS; // as GregTech's at LV
+        return kind() == SoloKind.MASSFAB ? 8 : kind() == SoloKind.CROP_SYNTH ? 3 : AMPS; // as GregTech's and CropsNH's
     }
 
     /** How many of its overclocks cost no more EU a recipe. */
@@ -321,6 +325,8 @@ public class TileSoloMachine extends TileRecipeMachine
     }
 
     private int lastDisplay;
+    /** What the Frost Parlour has left today, and the part it asks for. */
+    NBTTagCompound parlour;
 
     final boolean posed() {
         if (!MachineProfile.POSED) return false;
@@ -334,14 +340,31 @@ public class TileSoloMachine extends TileRecipeMachine
         return true;
     }
 
+    @Override
+    int wants(ItemStack s) {
+        return SoloKind.genetics(kind()) && MachineProfile.gregTech() && FarmWork.available() ? GeneticsWork.wants(this, s) : super.wants(s);
+    }
+
     private void tickWork() {
+        if (SoloKind.genetics(kind()) && (!MachineProfile.gregTech() || !FarmWork.available() || job != null && !GeneticsWork.ready(this))) {
+            status = why == 0 ? STOPPED : why;
+            level = 0;
+            used = 0;
+            return;
+        }
+        if (kind() == SoloKind.FROST_PARLOUR && job != null && tier() < 2) {
+            status = BETTER_CORE;
+            level = 0;
+            used = 0;
+            return;
+        }
         if (tooHigh > 0) tooHigh--;
         SoloWork w = SoloWork.of(kind());
         if (w != null && w.ticks() && MachineProfile.gregTech()) {
             if (clock % 5 == 0) {
                 level = 0;
                 used = 0;
-                if (kind() != GrandKind.STAR_FORGE && kind() != GrandKind.HARMONY) giveOut();
+                if (!GridWork.managed(kind()) && kind() != GrandKind.STAR_FORGE && kind() != GrandKind.HARMONY) giveOut();
             }
             if (!allowed()) {
                 status = STOPPED;
@@ -418,6 +441,7 @@ public class TileSoloMachine extends TileRecipeMachine
     /** Amps it asks for at a voltage: what it uses, and one more to fill up. */
     long ampsWanted(long volts) {
         double need = needs(charge < Math.max(1, drain(overclock)) ? Math.min(1, overclock) : overclock, charge >= Math.max(1, drain(overclock)) && overclock > 0);
+        if (kind() == SoloKind.CROP_SYNTH) return 3;
         if (kind() == SoloKind.CHARGER) return SoloAid.Charger.AMPS_IN * MULT[overclock];
         return Math.min(32 * amps() / AMPS, 1 + (long) Math.ceil(need / volts));
     }
@@ -432,10 +456,15 @@ public class TileSoloMachine extends TileRecipeMachine
                 ampTick = tick;
                 ampsIn = 0;
             }
-            int boost = PowerRules.boost(overclock, charge, drain(overclock));
-            long packets = PowerRules.packets(kind(), mode, true) * (1L + boost);
-            long limit = PowerRules.voltage(kind(), mode, volts(), true);
-            long accepted = PowerRules.accept(volts, amps, limit, ampsIn, packets, euCap() - eu);
+            long accepted;
+            if (GridWork.managed(kind())) {
+                accepted = GridWork.accept(this, volts, amps, ampsIn);
+            } else {
+                int boost = PowerRules.boost(overclock, charge, drain(overclock));
+                long packets = PowerRules.packets(kind(), mode, true) * (1L + boost);
+                long limit = PowerRules.voltage(kind(), mode, volts(), true);
+                accepted = PowerRules.accept(volts, amps, limit, ampsIn, packets, euCap() - eu);
+            }
             if (accepted > 0) {
                 ampsIn += accepted;
                 eu += accepted * volts;
@@ -611,8 +640,10 @@ public class TileSoloMachine extends TileRecipeMachine
         super.writeToNBT(t);
         if (prospectY >= 0) t.setInteger("ProspectBelow", prospectY);
         if (prospectAt > 0) t.setInteger("ProspectAt", prospectAt);
+        if (parlour != null) t.setTag("ParlourTicket", parlour.copy());
         if (ledger != null) t.setTag("ArcanePower", ledger.write());
         t.setDouble("EU", eu);
+        if (eu > 0 && gridBand > 0) t.setLong("GridBand", gridBand);
         if (essentia.isEmpty()) return;
         NBTTagCompound e = new NBTTagCompound();
         for (java.util.Map.Entry<String, Integer> a : essentia.entrySet()) e.setInteger(a.getKey(), a.getValue());
@@ -625,9 +656,12 @@ public class TileSoloMachine extends TileRecipeMachine
         if (shape() == ONE) length = 1;
         prospectAt = Math.max(0, t.getInteger("ProspectAt"));
         prospectY = t.hasKey("ProspectBelow") ? Math.max(0, t.getInteger("ProspectBelow")) : -1;
+        parlour = t.hasKey("ParlourTicket", 10) ? t.getCompoundTag("ParlourTicket") : null;
         ledger = null;
         if (t.hasKey("ArcanePower")) ledger().read(t.getCompoundTag("ArcanePower"));
         eu = Math.max(0, t.getDouble("EU"));
+        gridState = null;
+        gridBand = eu > 0 ? t.getLong("GridBand") : 0;
         essentia.clear();
         NBTTagCompound e = t.getCompoundTag("Essentia");
         for (Object k : e.func_150296_c()) if (e.getInteger((String) k) > 0) essentia.put((String) k, e.getInteger((String) k));

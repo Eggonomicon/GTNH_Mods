@@ -136,6 +136,36 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
             case SOLAR_PANEL:
                 if (p == SoloMesh.MOVER) spin(8,8.8,0,t*3.66,0,0,1);
                 break;
+            case RAY_OVEN:
+                if (p == SoloMesh.MOVER) spin(8,0,7,t*4.35,0,1,0);
+                break;
+            case FROST_PARLOUR:
+                if (p == SoloMesh.MOVER) move(0,wave*.33,0);
+                if (p == SoloMesh.MOVER2) spin(8,0,7,-t*2.9,0,1,0);
+                break;
+            case SEED_GENERATOR:
+                if (p == SoloMesh.MOVER) move(0,wave*.31,0);
+                if (p == SoloMesh.MOVER2) spin(8,0,7,t*2.41,0,1,0);
+                break;
+            case CROP_BREEDER:
+                if (p == SoloMesh.MOVER || p == SoloMesh.MOVER2) spin(8,0,7,t*3.13,0,1,0);
+                break;
+            case GENE_EXTRACTOR:
+                if (p == SoloMesh.MOVER) move(0,wave*.42,0);
+                if (p == SoloMesh.MOVER2) spin(8,0,7,t*3.41,0,1,0);
+                break;
+            case CROP_SYNTH:
+                if (p == SoloMesh.MOVER || p == SoloMesh.MOVER2) spin(8,0,7,s*t*2.94,0,1,0);
+                break;
+            case BUCK:
+                if (p == SoloMesh.MOVER || p == SoloMesh.MOVER2) spin(8,0,7,s*t*3.62,0,1,0);
+                break;
+            case DIODE:
+                if (p == SoloMesh.MOVER) move(0,0,wave*.66);
+                break;
+            case WET_TRANSFORMER:
+                if (p == SoloMesh.MOVER || p == SoloMesh.MOVER2) spin(0,8.72,7.61,s*t*2.85,1,0,0);
+                break;
             case AMPLIFAB:
                 if (p == SoloMesh.MOVER) move(0, .55 * wave, 0);
                 break;
@@ -450,7 +480,7 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
                 items[n] = GLAllocation.generateDisplayLists(1);
                 GL11.glNewList(items[n], GL11.GL_COMPILE);
                 Tessellator.instance.startDrawingQuads();
-                for (int p = 0; p < (com.valier.tweaks.machine.PowerRules.managed(k) || k == SoloKind.DEHYDRATOR || k == SoloKind.PROSPECTOR || k == SoloKind.CROP_MANAGER || k == SoloKind.AMPLIFAB || k == SoloKind.MASSFAB ? SoloMesh.HOT : SoloMesh.BOOST); p++) for (int g = 0; g < 2; g++) SoloMesh.of(k)
+                for (int p = 0; p < (com.valier.tweaks.machine.PowerRules.managed(k) || k == SoloKind.DEHYDRATOR || k == SoloKind.PROSPECTOR || k == SoloKind.CROP_MANAGER || k == SoloKind.AMPLIFAB || k == SoloKind.MASSFAB || k == SoloKind.RAY_OVEN || k == SoloKind.FROST_PARLOUR || SoloKind.genetics(k) ? SoloMesh.HOT : SoloMesh.BOOST); p++) for (int g = 0; g < 2; g++) SoloMesh.of(k)
                     .draw(p, 3, -.5, -.5, -.5, g, 0);
                 Tessellator.instance.draw();
                 GL11.glEndList();

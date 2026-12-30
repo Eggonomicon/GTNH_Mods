@@ -41,6 +41,20 @@ public class ItemBlockSoloMachine extends ItemBlock {
         String g = EnumChatFormatting.GRAY.toString(), l = EnumChatFormatting.LIGHT_PURPLE.toString();
         SoloKind k = kind(s.getItemDamage());
         tip.add(EnumChatFormatting.WHITE + k.tip());
+        if (SoloKind.genetics(k)) {
+            tip.add(l + "CropsNH. Keep planting stock in place. Magic pays for speed.");
+            return;
+        }
+        if (k == SoloKind.RAY_OVEN || k == SoloKind.FROST_PARLOUR) {
+            tip.add(g + (k == SoloKind.RAY_OVEN ? "LV. Plain microwave inputs." : "MV. Check service first. Two Greg gold credits."));
+            tip.add(l + "Magic pays for speed. Clear an outlet before starting.");
+            return;
+        }
+        if (k == SoloKind.BUCK || k == SoloKind.DIODE || k == SoloKind.WET_TRANSFORMER) {
+            tip.add(g + k.tip());
+            tip.add(l + "Drain before changing voltage. Paid magic fills a shortfall within capacity.");
+            return;
+        }
         if (PowerRules.solar(k)) {
             tip.add(g + (k == SoloKind.SOLAR_PANEL ? "Daylight to EU. Front emits at 8V."
                 : k == SoloKind.SOLAR_ADVANCED ? "Daylight + water. Clean rate 396 mB/s steam." : "Daylight + water. Clean rate 132 mB/s steam."));

@@ -45,42 +45,56 @@ public final class DevProgress {
 
     private static void late() {
         for (int k = 0; k < FEW.length; k++) for (int n = 0; n < 2; n++)
-            view(FEW[k].name().toLowerCase() + (n == 0 ? "-day" : "-night"), k * 14 + 6, 3.4, -5.4, 0, 14, n == 0 ? 5000 : 13400, 0);
+            view(FEW[k].name().toLowerCase() + (n == 0 ? "-day" : "-night"), fx(k) + 6, 3.4, fz(k) - 5.4, 0, 14, n == 0 ? 5000 : 13400, 0);
         String[] state = { "-0-idle", "-1-working", "-2-x2", "-3-x3", "-4-x4" };
         for (int k = 0; k < MANY.length; k++) {
             int[] s = MachineShots.size(MANY[k]);
             double back = 1.4 + .75 * Math.max(Math.max(s[0], s[1]), s[2]);
             for (int n = 0; n < 5; n++) if (n != 2 && n != 3 || k % 8 == 0)
-                view(MANY[k].id() + state[n], n * WIDE - back, back * .95, BACK + k * BACK - back, -42, 18, n < 4 ? 5000 : 13400, 0);
-            view(MANY[k].id() + "-5-back", WIDE + back, back * .95, BACK + k * BACK + s[1] - 1 + back, 138, 18, 5000, 0);
+                view(MANY[k].id() + state[n], ox(k) + n * WIDE - back, back * .95, oz(k) - back, -42, 18, n < 4 ? 5000 : 13400, 0);
+            view(MANY[k].id() + "-5-back", ox(k) + WIDE + back, back * .95, oz(k) + s[1] - 1 + back, 138, 18, 5000, 0);
             double half = s[1] / 2.0; // it lies behind its front, whichever way that looks
-            view(MANY[k].id() + "-6-turned", 5 * WIDE + (k % 3 == 1 ? half : k % 3 == 2 ? -half : 0) - back, back * .95 + 1, BACK + k * BACK - (k % 3 == 0 ? half : 0) - back - half, -42, 20, 5000, 0);
+            view(MANY[k].id() + "-6-turned", ox(k) + 5 * WIDE + (k % 3 == 1 ? half : k % 3 == 2 ? -half : 0) - back, back * .95 + 1, oz(k) - (k % 3 == 0 ? half : 0) - back - half, -42, 20, 5000, 0);
         }
         int[] menu = { GrandKind.ASSEMBLY.ordinal(), GrandKind.GREENHOUSE.ordinal(), GrandKind.FUSION.ordinal(), GrandKind.LAPIDARY.ordinal() };
-        for (int i = 0; i < menu.length; i++) view("menu-" + GrandKind.values()[menu[i]].id(), WIDE, 4, BACK + (menu[i] - MANY[0].ordinal()) * BACK - 6, 0, 10, 5000, 1 + i);
+        for (int i = 0; i < menu.length; i++) view("menu-" + GrandKind.values()[menu[i]].id(), ox(menu[i] - MANY[0].ordinal()) + WIDE, 4, oz(menu[i] - MANY[0].ordinal()) - 6, 0, 10, 5000, 1 + i);
         view("menu-crop", (SoloKind.CROP_MANAGER.ordinal() - FEW[0].ordinal()) * 14 + 6, 3, -5, 0, 10, 5000, 5);
     }
 
     private static void keepLate(WorldServer w, EntityPlayerMP p) {
-        for (int k = 0; k < FEW.length; k++) for (int n = 1; n < 5; n++) MachineShots.keepSolo(w, k * 14 + n * 3, y0 + 1, 0, 4, n - 1);
+        for (int k = 0; k < FEW.length; k++) for (int n = 1; n < 5; n++) MachineShots.keepSolo(w, fx(k) + n * 3, y0 + 1, fz(k), 4, n - 1);
         for (int k = 0; k < MANY.length; k++) {
-            for (int n = 1; n < 5; n++) MachineShots.keepSolo(w, n * WIDE, y0, BACK + k * BACK, 8, n - 1);
-            MachineShots.keepSolo(w, 5 * WIDE, y0, BACK + k * BACK, 8, 0);
+            for (int n = 1; n < 5; n++) MachineShots.keepSolo(w, ox(k) + n * WIDE, y0, oz(k), 8, n - 1);
+            MachineShots.keepSolo(w, ox(k) + 5 * WIDE, y0, oz(k), 8, 0);
         }
-        p.setPosition(px, y0 + 12, pz);
-        w.getPlayerManager()
-            .updatePlayerPertinentChunks(p); // the chunks come with the camera: a client in none sends no place of its own
         int a = ask;
         if (a == done) return;
         GrandKind[] menu = { GrandKind.ASSEMBLY, GrandKind.GREENHOUSE, GrandKind.FUSION, GrandKind.LAPIDARY };
-        if (a >= 1 && a <= 4) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, WIDE, y0, BACK + (menu[a - 1].ordinal() - MANY[0].ordinal()) * BACK);
+        if (a >= 1 && a <= 4) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, ox(menu[a - 1].ordinal() - MANY[0].ordinal()) + WIDE, y0, oz(menu[a - 1].ordinal() - MANY[0].ordinal()));
         if (a == 5) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, (SoloKind.CROP_MANAGER.ordinal() - FEW[0].ordinal()) * 14 + 6, y0 + 1, 0);
         done = a;
     }
 
     /** One row of machines a tick, so that no tick is long. */
     private static int laid;
-    private static volatile double px, pz;
+
+    /** The client only gets the chunks around its spawn, so the rows lie in three blocks beside each other. */
+    private static int ox(int k) {
+        return k >= 8 && k < 16 ? 130 : 0;
+    }
+
+    private static int oz(int k) {
+        return k < 16 ? BACK + k % 8 * BACK : -56 - (k - 16) * BACK;
+    }
+
+    private static int fx(int k) {
+        return k % 20 * 14;
+    }
+
+    private static int fz(int k) {
+        return k < 20 ? 0 : -20;
+    }
+
 
     private static boolean buildLate(WorldServer w) {
         if (laid == 0) {
@@ -88,13 +102,13 @@ public final class DevProgress {
             w.getGameRules().setOrCreateGameRule("doDaylightCycle", "false");
             w.getGameRules().setOrCreateGameRule("doMobSpawning", "false");
             for (int k = 0; k < FEW.length; k++) for (int n = 0; n < 5; n++) {
-                w.setBlock(k * 14 + n * 3, y0, 0, Blocks.stonebrick);
-                MachineShots.solo(w, k * 14 + n * 3, y0 + 1, 0, FEW[k], 2);
+                w.setBlock(fx(k) + n * 3, y0, fz(k), Blocks.stonebrick);
+                MachineShots.solo(w, fx(k) + n * 3, y0 + 1, fz(k), FEW[k], 2);
             }
         } else {
             int k = laid - 1;
-            for (int n = 0; n < 5; n++) MachineShots.grand(w, n * WIDE, y0, BACK + k * BACK, MANY[k], 2, true);
-            MachineShots.grand(w, 5 * WIDE, y0, BACK + k * BACK, MANY[k], 3 + k % 3, true);
+            for (int n = 0; n < 5; n++) MachineShots.grand(w, ox(k) + n * WIDE, y0, oz(k), MANY[k], 2, true);
+            MachineShots.grand(w, ox(k) + 5 * WIDE, y0, oz(k), MANY[k], 3 + k % 3, true);
         }
         if (++laid <= MANY.length) return false;
         ValierTweaks.LOG.info("[DevProgress] built at {}", y0);
@@ -324,8 +338,6 @@ public final class DevProgress {
         Object[] v = VIEWS.get(shot);
         int in = t - 80 - shot * 34, want = (Integer) v[7];
         clock = (Long) v[6];
-        px = (Double) v[1];
-        pz = (Double) v[3];
         DevClient.camera(mc, (Double) v[1] + .5, y0 + (Double) v[2], (Double) v[3] + .5, ((Double) v[4]).floatValue(), ((Double) v[5]).floatValue());
         mc.gameSettings.hideGUI = want == 0;
         if (want == 0 && mc.currentScreen != null) mc.displayGuiScreen(null);

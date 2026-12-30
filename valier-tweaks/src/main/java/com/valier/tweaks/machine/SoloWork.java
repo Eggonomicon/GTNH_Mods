@@ -39,6 +39,7 @@ abstract class SoloWork {
     }
 
     private static SoloWork make(SoloKind k) {
+        if (GridWork.managed(k)) return new GridWork();
         switch (k) {
             case WORKTABLE:
                 return new SoloCrafts(false);
@@ -68,6 +69,14 @@ abstract class SoloWork {
             case SOLAR_ADVANCED:
             case SOLAR_PANEL:
                 return new SolarWork(k);
+            case SEED_GENERATOR:
+            case CROP_BREEDER:
+            case GENE_EXTRACTOR:
+            case CROP_SYNTH:
+                return FarmWork.available() ? new GeneticsWork(k) : null;
+            case RAY_OVEN:
+            case FROST_PARLOUR:
+                return new KitchenWork(k);
             case AMPLIFAB:
             case MASSFAB:
                 return new MassWork(k);

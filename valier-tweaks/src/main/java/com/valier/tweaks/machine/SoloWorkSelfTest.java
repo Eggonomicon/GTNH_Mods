@@ -111,6 +111,7 @@ public final class SoloWorkSelfTest extends SoloSelfTest {
         part("lines", () -> LineSelfTest.go(this));
         part("heavy", () -> LineSelfTest.heavy(this));
         part("sun", this::sun);
+        part("slices", () -> SliceSelfTest.run(this));
         part("lessons", () -> LineSelfTest.lessons(this));
         part("siphon", this::siphon);
         part("rock bed", this::rockBed);

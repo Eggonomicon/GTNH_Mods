@@ -205,6 +205,9 @@ public final class QuestSelfTest {
     /** The highest damage value each Valier Tweaks item in the quests makes. */
     static int maxDamage(String id) {
         String name = id.substring(id.indexOf(':') + 1);
+        int page = name.matches(".*_\\d+") ? Integer.parseInt(name.substring(name.lastIndexOf('_') + 1)) - 1 : 0;
+        if (name.startsWith("arcane_machine")) return Math.min(com.valier.tweaks.machine.SoloKind.PAGE, com.valier.tweaks.machine.SoloKind.ALL.length - page * com.valier.tweaks.machine.SoloKind.PAGE) - 1;
+        if (name.startsWith("grand_machine")) return Math.min(com.valier.tweaks.machine.GrandKind.PAGE, com.valier.tweaks.machine.GrandKind.ALL.length - page * com.valier.tweaks.machine.GrandKind.PAGE) - 1;
         switch (name) {
             case "item_pipe":
             case "fluid_pipe":
@@ -223,16 +226,6 @@ public final class QuestSelfTest {
                 return 1;
             case "voltage_core":
                 return com.valier.tweaks.machine.ItemVoltageCore.MAX;
-            case "arcane_machine":
-            case "arcane_machine_2":
-            case "arcane_machine_3":
-                return com.valier.tweaks.machine.SoloKind.PAGE - 1;
-            case "arcane_machine_4":
-                return (com.valier.tweaks.machine.SoloKind.ALL.length - 1) % com.valier.tweaks.machine.SoloKind.PAGE;
-            case "grand_machine":
-                return com.valier.tweaks.machine.GrandKind.PAGE - 1;
-            case "grand_machine_2":
-                return (com.valier.tweaks.machine.GrandKind.ALL.length - 1) % com.valier.tweaks.machine.GrandKind.PAGE;
             case "grand_part":
                 return com.valier.tweaks.machine.GrandShape.KINDS - 1;
             case "grand_hatch":

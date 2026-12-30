@@ -165,6 +165,18 @@ public class SoloSelfTest {
     void blocks() {
         String bad = "";
         for (SoloKind k : SoloKind.ALL) {
+            if (SoloKind.genetics(k)) {
+                if (FarmWork.available()) {
+                    check(GeneticsWork.donor(k) != null && SoloWork.of(k) instanceof GeneticsWork, "crop donor and dispatch");
+                    check(SoloWork.of(k).pages().length > 0 && !k.batches(), "crop recipe page, private batch");
+                } else check(SoloWork.of(k) == null, "inactive crop route");
+            }
+            if (k == SoloKind.RAY_OVEN || k == SoloKind.FROST_PARLOUR) {
+                check(SoloWork.of(k) instanceof KitchenWork && SoloWork.of(k).pages().length == 1, k + " kitchen page");
+            }
+            if (k == SoloKind.FURNACE) {
+                check(SoloRecipes.map(k, 0) == gregtech.api.recipe.RecipeMaps.furnaceRecipes, "electric oven map");
+            }
             if (PowerRules.solar(k)) {
                 check(SoloWork.of(k) instanceof SolarWork && SoloWork.of(k).ticks(), k + " solar tick route");
                 for (int face=0; face<6; face++) {
@@ -175,6 +187,19 @@ public class SoloSelfTest {
             }
             int n = k.ordinal();
             TileSoloMachine b = machine(k, bx + n % 8 * 2, bz + n / 8 * 2);
+            if (GridWork.managed(k)) {
+                check(SoloWork.of(k) instanceof GridWork && !b.pulls(), "grid dispatch");
+                if (k == SoloKind.DIODE) {
+                    check(GridWork.voltage(b, false) == 0, "unconfigured seal off");
+                    b.circuit = 1;
+                    check(GridWork.voltage(b, false) == 8 && GridWork.packets(b, false) == 1, "one ULV seal");
+                    b.circuit = 0;
+                }
+                if (k == SoloKind.BUCK) check(GridWork.packets(b,true) == 0, "LV cannot run an IV converter");
+                if (k == SoloKind.WET_TRANSFORMER)
+                    check(GridWork.packets(b,true)==16 && GridWork.packets(b,false)==64, "full down");
+            }
+            if (k == SoloKind.CROP_SYNTH) check(b.amps() == 3 && b.ampsWanted(32) == 3, "seed synthesis needs 3 amps");
             ItemStack s = BlockSoloMachine.item(k, 1);
             List<ItemStack> drops = world.getBlock(b.xCoord, y, b.zCoord)
                 .getDrops(world, b.xCoord, y, b.zCoord, world.getBlockMetadata(b.xCoord, y, b.zCoord), 0);

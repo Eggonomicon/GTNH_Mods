@@ -80,7 +80,20 @@ public enum SoloKind implements MachineKind {
     MASSFAB("mass_fabricator", "Mass Fabricator", 0xD58DFF, 0, true),
     SOLAR_BOILER("sun_boiler", "Sun Boiler", 0xFFD56B, 0, true),
     SOLAR_ADVANCED("high_sun_boiler", "High Sun Boiler", 0x8DE5F8, 0, true),
-    SOLAR_PANEL("dawn_panel", "Dawn Panel", 0xCEBCFF, 0, false);
+    SOLAR_PANEL("dawn_panel", "Dawn Panel", 0xCEBCFF, 0, false),
+    RAY_OVEN("ray_oven", "Ray Oven", 0xFFA851, 0, false),
+    FROST_PARLOUR("frost_parlour", "Frost Parlour", 0xB6EFFF, 0, false),
+    SEED_GENERATOR("seed_press", "Seed Press", 0x8CEB73, 1, true),
+    CROP_BREEDER("crossing_basin", "Crossing Basin", 0xF7C056, 1, true),
+    GENE_EXTRACTOR("gene_stylus", "Gene Stylus", 0x8ADFFF, 1, false),
+    CROP_SYNTH("seed_loom", "Seed Loom", 0xD794FF, 1, true),
+    BUCK("prism_buck", "Prism Buck", 0xAB97FF, 0, false, "1 A","2 A","4 A","8 A","16 A","32 A","64 A"),
+    DIODE("current_seal", "Current Seal", 0x78EADB, 0, false, "ULV","Core"),
+    WET_TRANSFORMER("tide_transformer", "Tide Transformer", 0x65C8FF, 0, false, "Step down","Step up","Half down","Half up");
+
+    public static boolean genetics(MachineKind k) {
+        return k == SEED_GENERATOR || k == CROP_BREEDER || k == GENE_EXTRACTOR || k == CROP_SYNTH;
+    }
 
     public static final SoloKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -174,6 +187,24 @@ public enum SoloKind implements MachineKind {
                 return "Steam from water and sunlight. Distilled water keeps it clean.";
             case SOLAR_PANEL:
                 return "EU from sunlight, 8 V out of its front.";
+            case BUCK:
+                return "IV core. Power in at the back, a lower voltage out of the four sides. The circuit picks it, the mode the amps.";
+            case DIODE:
+                return "Lets power through one way, out of its front. The circuit sets the amps, 1 to 16.";
+            case WET_TRANSFORMER:
+                return "The higher voltage is at its front, a quarter of it on the other sides: 16 amps to 64, or back.";
+            case SEED_GENERATOR:
+                return "Copies an analyzed CropsNH seed with liquid fertilizer. The seed stays.";
+            case CROP_BREEDER:
+                return "Crosses two to four analyzed CropsNH seeds. A better core succeeds more often.";
+            case GENE_EXTRACTOR:
+                return "EV core. Reads a seed onto a data orb: circuit 1 species, 2 growth, 3 gain, 4 resistance.";
+            case CROP_SYNTH:
+                return "EV core, 3 amps. Makes a seed from four different orbs and UU-Matter. The orbs stay.";
+            case RAY_OVEN:
+                return "GregTech's microwave recipes, 2.5 times as fast. What would burn or blow up it leaves alone.";
+            case FROST_PARLOUR:
+                return "Ice cream for two gold credits. It may ask for a repair part first, and sells one to eight a day.";
             case AMPLIFAB:
                 return "Turns scrap into UU-Amplifier for the Mass Fabricator.";
             case MASSFAB:
@@ -219,7 +250,7 @@ public enum SoloKind implements MachineKind {
 
     /** It does its work a few at a time, more with each core; the rest work in their own way. */
     public boolean batches() {
-        return this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
+        return !genetics(this) && this != RAY_OVEN && this != FROST_PARLOUR && this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
     }
 
     /** Null when there is none of that number. */

@@ -16,6 +16,9 @@ final class ArcaneDrive {
         if (k == GrandKind.STAR_FORGE) return 12;
         if (k == GrandKind.HARMONY) return 8;
         if (k == GrandKind.COPIER) return 4;
+        if (SoloKind.genetics(k)) return k == SoloKind.CROP_SYNTH || k == SoloKind.GENE_EXTRACTOR ? 4 : 1;
+        if (k == SoloKind.RAY_OVEN) return 1;
+        if (k == SoloKind.FROST_PARLOUR) return 2;
         if (k == SoloKind.AMPLIFAB || k == SoloKind.MASSFAB) return 1;
         return FarmKinds.minimum(k);
     }

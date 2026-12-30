@@ -75,6 +75,12 @@ See [Growing crops and trees](farms.md) for the LV Crop Manager.
 
 [Harnessing daylight](solar.md) covers both solar boilers and the Dawn Panel.
 
+[A hot plate and a cold counter](culinary.md) explains safe heating, service and daily orders.
+
+[Seed genetics](genetics.md) covers seed stock, parent costs and reusable data orbs.
+
+[Controlled power](grid.md) explains fixed-current and voltage routes.
+
 ## Overclocking with magic
 
 | Level | Without magic | With magical charge |

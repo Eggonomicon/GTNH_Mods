@@ -9,7 +9,7 @@ public final class PowerRules {
     }
 
     public static boolean managed(MachineKind k) {
-        return solar(k) || source(k) || link(k) || k == SoloKind.POLLUTION_DETECTOR || k == SoloKind.SCRUBBER;
+        return GridWork.managed(k) || solar(k) || source(k) || link(k) || k == SoloKind.POLLUTION_DETECTOR || k == SoloKind.SCRUBBER;
     }
 
     public static boolean source(MachineKind k) {
@@ -22,12 +22,14 @@ public final class PowerRules {
     }
 
     static boolean input(MachineKind k, int mode, int face, int side) {
+        if (GridWork.managed(k)) return GridWork.port(k, mode, face, side, true);
         if (side < 0 || side >= 6 || solar(k) || source(k) || k == SoloKind.POLLUTION_DETECTOR) return false;
         if (link(k) && side == face) return false;
         return k != SoloKind.ACCUMULATOR || mode != 2;
     }
 
     static boolean output(MachineKind k, int mode, int face, int side) {
+        if (GridWork.managed(k)) return GridWork.port(k, mode, face, side, false);
         return side == face && (source(k) || link(k)) && (k != SoloKind.ACCUMULATOR || mode != 1);
     }
 
