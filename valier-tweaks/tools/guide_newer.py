@@ -48,7 +48,7 @@ PAGES = {
         'The **-** places are the field. In Seed bed mode they can stay empty.'),
     'arcane_greenhouse': ('farms', None, 'For crops that ask for a special block, tier or climate, and for plain flowers and vegetables.',
         [CORE % 'EV', '**Crop sticks**: plant the 3x3 inside. It also helps them grow.', '**Seed bed**: as in the [Farm](arcane_farm.md).',
-         '**Garden**: plain seeds, carrots, potatoes, nether wart, cactus, sugar cane or flowers of one kind, and a bucket of water for each. The plants stay.'],
+         '**Garden**: plain seeds, carrots, potatoes, nether wart, cactus, sugar cane or flowers of one kind, and a bucket of water for each. The plants stay, and each gives six harvests a round.'],
         ['**Lacks** in Garden: two kinds at once, or renamed items.', 'No start in Seed bed: the bed or the core is below what the seed asks for.'],
         'The **-** places are the field. In Seed bed and Garden they can stay empty.'),
     'verdant_arboretum': ('farms', None, 'Logs, leaves and fruit without end from one sapling.',

@@ -369,7 +369,7 @@ final class FarmSelfTest {
             ItemStack v = b.slots[TileRecipeMachine.IN + i];
             if (v != null && v.getItem() == Items.wheat) wheat += v.stackSize;
         }
-        check(wheat == 4 && b.slots[0] != null && b.slots[0].stackSize == 4 && b.fluidIn[0] == null, "one watered wheat round");
+        check(wheat == 4 * GardenWork.HARVESTS && b.slots[0] != null && b.slots[0].stackSize == 4 && b.fluidIn[0] == null, "one watered wheat round");
     }
 
     private void inside() {

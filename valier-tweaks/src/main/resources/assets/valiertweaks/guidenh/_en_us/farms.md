@@ -28,7 +28,7 @@ Use the projector. Fit an MV or higher core to the [Arcane Farm](arcane_farm.md)
 
 ## Garden mode in the Greenhouse
 
-Empty the EV Greenhouse and select Garden. Put four plain wheat seeds in the item inputs and add 4,000 mB ordinary water. Leave the outlets clear. Collect four wheat after one round. The original four seeds stay in place. Surplus seeds accumulate over repeated rounds.
+Empty the EV Greenhouse and select Garden. Put four plain wheat seeds in the item inputs and add 4,000 mB ordinary water. Leave the outlets clear. Collect 24 wheat after one round: each plant gives six harvests, with no fertilizer. The original four seeds stay in place. Surplus seeds accumulate over repeated rounds.
 
 Try plain carrots, potatoes, nether wart, cactus, sugar cane or flowers in separate runs. For fruit load melon or pumpkin seeds. Keep one species per job. Named or modified items are refused. Missing stock pauses work. Restore the seed type and amount to resume. Use Seed bed for analyzed crops.
 

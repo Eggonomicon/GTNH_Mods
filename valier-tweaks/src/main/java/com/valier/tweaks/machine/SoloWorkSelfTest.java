@@ -110,12 +110,70 @@ public final class SoloWorkSelfTest extends SoloSelfTest {
         part("mass", () -> MassSelfTest.go(this));
         part("lines", () -> LineSelfTest.go(this));
         part("heavy", () -> LineSelfTest.heavy(this));
+        part("sun", this::sun);
+        part("lessons", () -> LineSelfTest.lessons(this));
         part("siphon", this::siphon);
         part("rock bed", this::rockBed);
         part("fluid canner", this::fluidCanner);
         part("ore maps", this::oreMaps);
         part("skywell", this::skywell);
         part("station", this::station);
+    }
+
+    // ---- sunlight (2.24.0) --------------------------------------------------------------------------------------------------
+
+    /** What the three tutorials promise: so much a pulse, at x1 and on magic, none under a roof, and nothing lost when it is full. */
+    private void sun() {
+        long was = world.getWorldTime();
+        world.setWorldTime(6000);
+        net.minecraft.world.storage.WorldInfo info = world.getWorldInfo();
+        boolean rain = info.isRaining(), storm = info.isThundering();
+        info.setRaining(false);
+        info.setThundering(false);
+        try {
+            SoloKind[] kinds = { SoloKind.SOLAR_BOILER, SoloKind.SOLAR_ADVANCED, SoloKind.SOLAR_PANEL };
+            int[] want = { 1200, 3600, 200 }, theirs = { 480, 1440, 80 };
+            for (int k = 0; k < 3; k++) for (int level = 0; level < 4; level++) {
+                TileSoloMachine b = at(kinds[k]);
+                boolean panel = k == 2;
+                String s = "";
+                b.eu = 0;
+                if (!panel) b.fluidIn[0] = new FluidStack(net.minecraftforge.fluids.FluidRegistry.getFluid("ic2distilledwater"), 1000);
+                b.overclock = level;
+                b.charge = level == 0 ? 0 : 1000;
+                b.changed = true;
+                int t = 0;
+                while (b.finished == 0 && t++ < 400) b.updateEntity();
+                double paid = level == 0 ? 0 : 1000 - b.charge;
+                int got = panel ? (int) b.eu : b.fluidOut[0] == null ? 0 : b.fluidOut[0].amount, due = want[k] * (level + 1);
+                int[] fee = { 0, 40, 80, 160 };
+                if (got != due || Math.abs(paid - fee[level]) > .01) s += got + " of " + due + " for " + paid + " magic; ";
+                int from = t;
+                while (b.finished == 1 && t++ < 800) b.updateEntity();
+                if (t - from != SolarWork.PERIOD) s += (t - from) + " ticks a pulse; ";
+                check(s.isEmpty(), String.format("%s at x%d: %d %s every %d ticks, %.1f times GregTech's (%s)", kinds[k].title, level + 1, due, panel ? "EU" : "mB of steam", SolarWork.PERIOD, (double) due / theirs[k], s));
+                clear();
+            }
+            TileSoloMachine b = at(SoloKind.SOLAR_BOILER);
+            b.fluidIn[0] = new FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER, 1000);
+            world.setBlock(b.xCoord, b.yCoord + 3, b.zCoord, net.minecraft.init.Blocks.stone);
+            b.changed = true;
+            for (int i = 0; i < 400; i++) b.updateEntity();
+            boolean dark = b.finished == 0 && b.fluidIn[0].amount == 1000;
+            world.setBlockToAir(b.xCoord, b.yCoord + 3, b.zCoord);
+            world.setWorldTime(18000);
+            world.skylightSubtracted = 11;
+            for (int i = 0; i < 400; i++) b.updateEntity();
+            boolean night = b.finished == 0;
+            world.setWorldTime(6000);
+            world.skylightSubtracted = 0;
+            for (int i = 0; i < 400; i++) b.updateEntity();
+            check(dark && night && b.finished > 0, "no steam under a roof (" + dark + ") or at night (" + night + "), and it goes on by itself in the sun (" + b.finished + " pulses)");
+        } finally {
+            world.setWorldTime(was);
+            info.setRaining(rain);
+            info.setThundering(storm);
+        }
     }
 
     // ---- crafting -----------------------------------------------------------------------------------------------------------

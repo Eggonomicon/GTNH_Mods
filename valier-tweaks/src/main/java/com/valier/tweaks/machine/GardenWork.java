@@ -18,6 +18,10 @@ final class GardenWork {
     private static final int WHEAT = 1, PUMPKIN = 2, MELON = 3, CARROT = 4, POTATO = 5, WART = 6;
     private static final int CANE = 7, CACTUS = 8, YELLOW = 9, RED = 16, TALL = 32;
     private static final int WATER = 1000, EV = 4, UMV = 12, PER_SEED = 2880;
+    /** Harvests of a plant each round. GregTech's greenhouse gives one, and five with all the fertilizer it takes; this one needs none. */
+    static final int HARVESTS = 6;
+    /** The most stacks of one job: nine in the slots, the rest held back until they empty. */
+    private static final int STACKS = 40;
     private static final String PLANT = "GardenPlant", COUNT = "GardenCount", CORE = "BedTier";
 
     private static int type(ItemStack s) {
@@ -143,7 +147,7 @@ final class GardenWork {
         int batch = (TileSoloMachine.BATCH + period - 1) / period;
         int high = (int) Math.min(water / WATER, (long) count * batch);
 
-        // Two possible drop types, never more than nine legal stacks. Measure shared free space once.
+        // Two possible drop types. A place for each is enough to start; what the slots can't take waits in the held buffer.
         int empty = 0, first = 0, second = 0;
         int cap = Math.min(64, main.getMaxStackSize());
         int alt = side == null ? 64 : Math.min(64, side.getMaxStackSize());
@@ -157,9 +161,9 @@ final class GardenWork {
         int room = 0;
         while (room < high) {
             int mid = (room + high + 1) / 2;
-            int fruit = (a + mid * rate) / 100, surplus = (b + mid * by) / 100;
-            if (stacks(fruit - first, cap) + stacks(surplus - second, alt) <= empty
-                && stacks(fruit, cap) + stacks(surplus, alt) <= TileRecipeMachine.OUT) room = mid;
+            int fruit = (a + mid * rate * HARVESTS) / 100, surplus = (b + mid * by * HARVESTS) / 100;
+            if ((fruit <= 0 || first > 0 || empty > 0) && (surplus <= 0 || second > 0 || empty > (first > 0 ? 0 : 1))
+                && stacks(fruit, cap) + stacks(surplus, alt) <= STACKS) room = mid;
             else high = mid - 1;
         }
         if (room == 0) return waitFor(m, TileRecipeMachine.FULL);
@@ -177,7 +181,7 @@ final class GardenWork {
             }
         }
         int harvest = rounds * planted;
-        int fruit = a + rate * harvest, surplus = b + by * harvest;
+        int fruit = a + rate * harvest * HARVESTS, surplus = b + by * harvest * HARVESTS;
         int split = stacks(fruit / 100, cap);
         ItemStack[] out = new ItemStack[split + stacks(surplus / 100, alt)];
         stack(out, 0, main, fruit / 100, cap);
@@ -193,7 +197,7 @@ final class GardenWork {
         j.power = power;
         j.out = out;
         j.chance = GrandWork.sure(out.length);
-        j.made = harvest;
+        j.made = harvest * HARVESTS;
         j.extra = new NBTTagCompound();
         j.extra.setInteger(PLANT, id);
         j.extra.setInteger(COUNT, planted);

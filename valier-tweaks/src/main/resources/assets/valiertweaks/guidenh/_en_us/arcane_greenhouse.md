@@ -23,7 +23,7 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 1. Fit an **EV** [Voltage Core](voltage_cores.md) or better.
 2. **Crop sticks**: plant the 3x3 inside. It also helps them grow.
 3. **Seed bed**: as in the [Farm](arcane_farm.md).
-4. **Garden**: plain seeds, carrots, potatoes, nether wart, cactus, sugar cane or flowers of one kind, and a bucket of water for each. The plants stay.
+4. **Garden**: plain seeds, carrots, potatoes, nether wart, cactus, sugar cane or flowers of one kind, and a bucket of water for each. The plants stay, and each gives six harvests a round.
 
 The whole story, step by step: [Growing crops and trees](farms.md).
 

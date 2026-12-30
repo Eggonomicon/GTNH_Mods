@@ -67,6 +67,40 @@ final class LineSelfTest {
         l.cost();
     }
 
+    /** The two firsts the tutorials walk through, with just the parts they name. */
+    static void lessons(SoloWorkSelfTest t) {
+        LineSelfTest l = new LineSelfTest(t);
+        int found = 0;
+        String s = "";
+        for (GTRecipe r : RecipeMaps.fusionRecipes.getAllRecipes()) {
+            if (r.mFluidInputs.length != 2 || r.mFluidOutputs.length != 1) continue;
+            String a = r.mFluidInputs[0].getFluid().getName() + " " + r.mFluidInputs[1].getFluid().getName();
+            if (!a.contains("deuterium") || !a.contains("tritium")) continue;
+            found++;
+            s += r.mFluidInputs[0].amount + " and " + r.mFluidInputs[1].amount + " to " + r.mFluidOutputs[0].amount + " " + r.mFluidOutputs[0].getLocalizedName() + " from " + r.getMetadataOrDefault(GTRecipeConstants.FUSION_THRESHOLD, 0L) + " EU; ";
+            if (r.mFluidInputs[0].amount != 125 || r.mFluidInputs[1].amount != 125 || r.mFluidOutputs[0].amount != 125 || r.getMetadataOrDefault(GTRecipeConstants.FUSION_THRESHOLD, 0L) != 40_000_000L) found = 99;
+        }
+        SelfTest.check(found == 1, "the fusion lesson's numbers are the pack's: " + s);
+        String motor = "";
+        boolean right = false;
+        for (GTRecipe r : goodgenerator.api.recipe.GoodGeneratorRecipeMaps.componentAssemblyLineRecipes.getAllRecipes()) if (r.mOutputs.length == 1 && ItemList.Electric_Motor_LV.isStackEqual(r.mOutputs[0], false, true)) {
+            int[] want = { 24, 48, 12, 6 }, have = new int[4];
+            int n = 0;
+            boolean plain = r.mFluidInputs.length == 0;
+            for (ItemStack q : r.mInputs) {
+                if (q.stackSize == 0) plain = false;
+                motor += q.stackSize + " " + q.getDisplayName() + ", ";
+                if (n < 4) have[n] = q.stackSize;
+                n++;
+            }
+            java.util.Arrays.sort(want);
+            java.util.Arrays.sort(have);
+            right |= plain && n == 4 && java.util.Arrays.equals(want, have) && r.mOutputs[0].stackSize == 64;
+            motor += "to " + r.mOutputs[0].stackSize + "; ";
+        }
+        SelfTest.check(right, "the component lesson's numbers are the pack's: " + motor);
+    }
+
     static void heavy(SoloWorkSelfTest t) {
         LineSelfTest l = new LineSelfTest(t);
         l.components();
