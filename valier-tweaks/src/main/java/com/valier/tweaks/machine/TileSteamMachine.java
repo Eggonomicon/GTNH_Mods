@@ -143,6 +143,11 @@ public class TileSteamMachine extends TileRecipeMachine {
     // ---- a tick -------------------------------------------------------------------------------------------------------
 
     @Override
+    boolean lazy() {
+        return kind() != SteamKind.WATER_PUMP;
+    }
+
+    @Override
     void work() {
         if (kind() == SteamKind.WATER_PUMP) SteamWaterPump.work(this);
         else super.work();

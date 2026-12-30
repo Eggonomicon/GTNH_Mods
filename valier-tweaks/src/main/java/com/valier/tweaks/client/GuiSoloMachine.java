@@ -95,9 +95,9 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         { "Fluid barrels, and Wireless fluid pipe", "faces on Push with this tag." }, { "Item barrels with ember, shards or wisp", "essence, or essentia barrels." } };
 
     public GuiSoloMachine(SoloMenu c) {
-        super(c, c.kind.title(), tags(c.kind), tips(c.kind), c.kind instanceof GrandKind ? ((GrandKind) c.kind).shape : LongShape.SHAPE, TileSoloMachine.SLOTS,
+        super(c, c.kind.title(), tags(c.kind), tips(c.kind), c.kind instanceof GrandKind ? ((GrandKind) c.kind).shape : LongShape.SHAPE, c.kind == GrandKind.COMPONENT ? TileGrandMachine.COMPONENT_SLOTS : TileSoloMachine.SLOTS,
             c.kind.modes(), c.kind.colour());
-        if (large()) tanks(TileGrandMachine.TANKS_IN, TileGrandMachine.TANKS_OUT);
+        if (large()) tanks(c.kind == GrandKind.COMPONENT ? TileGrandMachine.COMPONENT_TANKS : TileGrandMachine.TANKS_IN, TileGrandMachine.TANKS_OUT);
         if (routing() || targetAddress()) tanks(0, 0);
     }
 

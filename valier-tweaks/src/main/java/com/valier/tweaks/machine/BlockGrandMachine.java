@@ -45,7 +45,9 @@ public class BlockGrandMachine extends BlockArcaneBoiler {
     @Override
     public TileEntity createNewTileEntity(World w, int meta) {
         if (GrandKind.at(page, meta) == GrandKind.MOLECULAR && MachineProfile.patterns()) return MolecularBridge.create();
-        return new TileGrandMachine();
+        TileGrandMachine machine = new TileGrandMachine();
+        if (GrandKind.at(page, meta) == GrandKind.COMPONENT) ComponentSlots.prepare(machine);
+        return machine;
     }
 
     @Override

@@ -181,9 +181,9 @@ final class SteamRecipes {
         for (int i = 0; i < j.out.length; i++) j.chance[i] = (int) ((long) r.getOutputChance(i) * clean / 10_000);
         j.fluidChance = new int[j.fluid.length];
         for (int i = 0; i < j.fluid.length; i++) j.fluidChance[i] = r.getFluidOutputChance(i);
+        if (solo != null) p = quickest(solo, r.mEUt, amps, r.mDuration, p, optics);
         j.parallel = p;
-        if (optics == null) m.plan(j, r.mEUt, amps, r.mDuration);
-        else solo.planAt(j, r.mEUt, amps, r.mDuration, optics.volts, optics.power, solo.time() * .95);
+        plan(m, j, r.mEUt, amps, r.mDuration, optics);
         if (solo != null && j.total < TileSoloMachine.BATCH) {
             int most = (int) Math.min(100_000, Math.ceil(TileSoloMachine.BATCH / j.total) * p), all = Math.max(p, (int) r.maxParallelCalculatedByInputs(most, fl, in));
             while (all > p && !m.fits(r.mOutputs, r.mFluidOutputs, all)) all = Math.max(p, all * 3 / 4);
@@ -195,6 +195,36 @@ final class SteamRecipes {
         for (int i = 0; i < TileRecipeMachine.IN; i++) if (m.slots[i] != null && m.slots[i].stackSize <= 0) m.slots[i] = null;
         for (int i = 0; i < m.fluidIn.length; i++) if (m.fluidIn[i] != null && m.fluidIn[i].amount <= 0) m.fluidIn[i] = null;
         return j;
+    }
+
+    private static void plan(TileRecipeMachine m, TileRecipeMachine.Job j, int eut, int amps, int duration, FocusWork.Rating optics) {
+        if (optics == null) m.plan(j, eut, amps, duration);
+        else {
+            TileSoloMachine solo = (TileSoloMachine) m;
+            solo.planAt(j, eut, amps, duration, optics.volts, optics.power, solo.time() * .95);
+        }
+    }
+
+    /** How many of at most p to do at once: fewer may leave the amps for one more overclock, and so make more a tick for the same EU. */
+    static int quickest(TileSoloMachine m, int eut, int amps, int duration, int p, FocusWork.Rating optics) {
+        TileRecipeMachine.Job t = new TileRecipeMachine.Job();
+        double may = m.amps() * (double) m.volts(), fast = 0, eu = 0;
+        int best = p;
+        for (int q = p; q > 0;) {
+            t.parallel = q;
+            plan(m, t, eut, amps, duration, optics);
+            double rate = q / t.total, each = t.power * t.total / q;
+            if (q == p || rate > fast * 1.001 && each <= eu * 1.001) {
+                best = q;
+                fast = rate;
+                if (q == p) eu = each;
+            }
+            double lane = t.power / Math.max(1, amps) / q * 4;
+            int next = lane > 0 ? (int) (may / lane) : q;
+            if (next >= q) break;
+            q = next;
+        }
+        return best;
     }
 
     private static ItemStack[] copy(ItemStack[] a) {

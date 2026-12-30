@@ -609,7 +609,7 @@ public final class ProgressionSelfTest {
                 b.eu = b.euCap();
                 b.updateEntity();
                 int power = (int) (b.amps() * (double) b.volts() / (r.mEUt * b.power())), at = b.job == null ? 0 : b.job.parallel;
-                boolean ok = b.length == k.shape.min() + n && b.parallel() == cap && b.amps() == (h + 1) * 16 && at > 0 && at % Math.min(cap, Math.max(1, power)) == 0; // short jobs go together, whole loads of them
+                boolean ok = b.length == k.shape.min() + n && b.parallel() == cap && b.amps() == (h + 1) * 16 && at > 0 && at / b.job.total >= .99 * Math.min(cap, Math.max(1, power)) / (r.mDuration * b.time()); // fewer at once when that leaves room for an overclock
                 if (f == 2) said += (h > 0 ? "hatches " : "plain ") + n + ": " + at + (power < cap ? " (its amps allow no more)" : "") + "; ";
                 int[] owned = { 0, 0 };
                 b.each((x, y, z) -> {
@@ -654,12 +654,11 @@ public final class ProgressionSelfTest {
         for (GrandKind k : GROWS) {
             GTRecipe r = GrandSaveTest.sure(k);
             TileGrandMachine b = grand(X + 20, Z + 20, k, 3, 2, true);
-            GrandSaveTest.feed(b, r, k.each * 6);
-            SoloSelfTest.run(b, 1);
-            int loads = b.job == null ? 1 : (int) Math.max(1, Math.ceil(TileSoloMachine.BATCH / b.job.total)), most = k.each * 6 * loads; // how many go together
-            GrandSaveTest.feed(b, r, most + k.each * 5 * loads);
+            int fed = k.each * 200;
+            GrandSaveTest.feed(b, r, fed);
             SoloSelfTest.run(b, 5);
-            boolean ran = b.job != null && b.job.parallel == most;
+            int most = b.job == null ? 0 : b.job.parallel; // how many go together
+            boolean ran = most > 0 && most < fed && b.parallel() == k.each * 6;
             section(b, 2, false);
             SoloSelfTest.run(b, 5);
             boolean on = b.length == k.shape.min() + 1 && b.job != null && b.job.parallel == most;
@@ -677,11 +676,11 @@ public final class ProgressionSelfTest {
             boolean still = b.length == 0 && b.job != null && b.job.done <= done + 5;
             w.setBlock(core[0], core[1], core[2], ModBlocks.grandPart, GrandShape.CASING, 3);
             SoloSelfTest.run(b, 5);
-            boolean again = b.length == k.shape.min() + 1;
+            boolean again = b.length == k.shape.min() + 1 && b.parallel() == k.each * 5;
             while (b.job != null && b.finished < most) SoloSelfTest.run(b, 1);
             int next = b.job == null ? 0 : b.job.parallel;
-            for (int i = 0; i < 50 && b.job != null; i++) finish(b, true);
-            check(ran && on && still && again && next == k.each * 5 * loads && made(b, r, k.each * 11 * loads), k.title + ": a section taken off mid-job lets the job end and makes the next one smaller; broken it stands still, mended it goes on; every output once ("
+            for (int i = 0; i < 1000 && b.job != null; i++) finish(b, true);
+            check(ran && on && still && again && next > 0 && made(b, r, fed), k.title + ": a section taken off mid-job lets the job end and makes the next one smaller; broken it stands still, mended it goes on; every output once ("
                 + ran + on + still + again + " " + next + ", " + b.finished + ")");
             clear();
         }

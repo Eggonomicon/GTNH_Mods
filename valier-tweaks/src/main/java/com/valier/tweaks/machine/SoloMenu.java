@@ -66,7 +66,13 @@ public class SoloMenu extends RecipeMenu {
         return super.act(p, action, a, button, null, text);
     }
 
-    private static final int[][] AT = places(237, 128), LINE = line();
+    private static final int[][] AT = places(237, 128), LINE = line(), COMPONENT = ComponentSlots.grid(AT);
+
+    private static int[][] layout(World w, int x, int y, int z) {
+        if (!(w.getBlock(x, y, z) instanceof BlockGrandMachine)) return AT;
+        GrandKind k = BlockGrandMachine.kind(w, x, y, z);
+        return k == GrandKind.COMPONENT ? COMPONENT : k == GrandKind.ASSEMBLY ? LINE : AT;
+    }
 
     /** The assembly line: sixteen parts in rows of six, the data stick after them, and one place for what it makes. */
     private static int[][] line() {
@@ -81,13 +87,13 @@ public class SoloMenu extends RecipeMenu {
     public final MachineKind kind;
 
     SoloMenu(EntityPlayer p, TileSoloMachine b, World w, int x, int y, int z) {
-        super(p, b, w, x, y, z, w.getBlock(x, y, z) instanceof BlockGrandMachine && BlockGrandMachine.kind(w, x, y, z) == GrandKind.ASSEMBLY ? LINE : AT);
+        super(p, b, w, x, y, z, layout(w, x, y, z));
         m = b;
         kind = w.getBlock(x, y, z) instanceof BlockGrandMachine ? BlockGrandMachine.kind(w, x, y, z) : BlockSoloMachine.kind(w, x, y, z);
     }
 
     public int at(int slot, int xy) {
-        return (kind == GrandKind.ASSEMBLY ? LINE : AT)[slot][xy];
+        return (kind == GrandKind.COMPONENT ? COMPONENT : kind == GrandKind.ASSEMBLY ? LINE : AT)[slot][xy];
     }
 
     @Override
@@ -144,6 +150,8 @@ public class SoloMenu extends RecipeMenu {
 
     @Override
     boolean mayGo(int slot, ItemStack st) {
+        if (kind == GrandKind.COMPONENT && ComponentSlots.extra(slot))
+            return MachineProfile.gregTech() && st != null && takes(0, st);
         if (kind instanceof GrandKind && slot >= 5 && slot < TileRecipeMachine.IN
             && ((GrandKind) kind).focus58(m == null ? s.getInteger("Mode") : m.mode)) {
             if (!MachineProfile.gregTech()) return false;

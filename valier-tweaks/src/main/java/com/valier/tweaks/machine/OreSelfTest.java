@@ -530,9 +530,10 @@ final class OreSelfTest {
                 gts.add(g);
             }
             double[][] v = new double[2][2];
-            for (int busy = 0; busy < 2; busy++) for (int who = 0; who < 2; who++) {
-                double best = 1e9;
-                for (int round = -4; round < 15; round++) {
+            for (int busy = 0; busy < 2; busy++) {
+                v[busy][0] = v[busy][1] = 1e9;
+                for (int round = -8; round < 40; round++) { // by turns, so that whatever else the PC does hits both
+                    int who = round & 1;
                     long spent = 0;
                     for (int i = 0; i < 200; i++) {
                         if (i % 20 == 0) fill(ours, gts, r, busy == 1, who);
@@ -541,9 +542,8 @@ final class OreSelfTest {
                         else for (IGregTechTileEntity g : gts) ((TileEntity) g).updateEntity();
                         spent += System.nanoTime() - t0;
                     }
-                    if (round >= 0) best = Math.min(best, spent / 1000.0 / 200 / 32);
+                    if (round >= 0) v[busy][who] = Math.min(v[busy][who], spent / 1000.0 / 200 / 32);
                 }
-                v[busy][who] = best;
             }
             long did = 0;
             for (TileSoloMachine b : ours) did += b.finished;

@@ -46,7 +46,8 @@ public abstract class TileMachine extends TileMachineIO {
     int facing = 2;
     /** 0: not finished. */
     int length;
-    final ItemStack[] slots, filter;
+    ItemStack[] slots; // grown once by a Lumen line, with all previous positions preserved
+    final ItemStack[] filter;
     /** Every slot, for pipes. */
     int[] all;
     final String[] tags;
@@ -60,7 +61,7 @@ public abstract class TileMachine extends TileMachineIO {
     int status, level;
     int clock, checkIn = 10, scanIn = 1;
     final List<Object[]> around = new ArrayList<>();
-    private String sent = "";
+    private NBTTagCompound sent;
     private int sentComparator = -1;
     // The player's side, from the server.
     public int shownCharge, shownLevel, shownStatus;
@@ -217,7 +218,7 @@ public abstract class TileMachine extends TileMachineIO {
         formed();
         scanIn = 1;
         if (fresh) {
-            sent = "";
+            sent = null;
             saveSoon();
         }
     }
@@ -348,7 +349,8 @@ public abstract class TileMachine extends TileMachineIO {
     }
 
     void eatMagicNow() {
-        for (int i = magicSlot(); i < slots.length; i++) {
+        int end = this instanceof TileGrandMachine && slots.length == ComponentSlots.SIZE ? TileSoloMachine.CORE : slots.length;
+        for (int i = magicSlot(); i < end; i++) {
             MagicFuels.Fuel f = MagicFuels.of(slots[i]);
             while (f != null && slots[i] != null && wantsCharge(f.charge)) {
                 addCharge(f.charge, f.saving);
@@ -452,7 +454,7 @@ public abstract class TileMachine extends TileMachineIO {
                 eatMagicNow();
                 if (burnsEssentia() && wantsCharge(50) && Loader.isModLoaded("Thaumcraft")) Tc.draw(this);
             }
-            work();
+            if (!dozes()) work();
         } else idle();
         if (clock % 20 == 0) {
             sync();
@@ -463,6 +465,11 @@ public abstract class TileMachine extends TileMachineIO {
                 worldObj.func_147453_f(xCoord, yCoord, zCoord, getBlockType());
             }
         }
+    }
+
+    /** 2.24.0: nothing to do and nothing new since the last look: this tick is let go. */
+    boolean dozes() {
+        return false;
     }
 
     boolean allowed() {
@@ -507,7 +514,7 @@ public abstract class TileMachine extends TileMachineIO {
     }
 
     void sync() {
-        String s = shown().toString();
+        NBTTagCompound s = shown();
         if (s.equals(sent)) return;
         sent = s;
         tell();

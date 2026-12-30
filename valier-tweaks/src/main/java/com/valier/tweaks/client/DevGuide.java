@@ -27,6 +27,7 @@ public final class DevGuide {
         "firebrick_bloomery", "infernal_furnace", "infernal_furnace#300", "arcane_coke_retort", "crucible_of_alloys", "arcane_water_pump", "arcane_skywell",
         "tempest_steam_turbine", "arcane_farm", "arcane_farm#500", "runic_pcb_factory#300", "arcane_assembly_line", "arcane_assembly_line#500", "lumen_component_line#350", "astral_gas_siphon", "aether_fusion_ring", "aether_fusion_ring#300", "aether_fusion_ring#750", "aether_harmony_feeder", "farms", "circuits", "research", "solar",
         "thermal", "routing", "emberfall_exchanger", "geothermal", "fuels", "finishing", "isotopes", "brimstone_boiler", "brimstone_boiler#300", "air", "engraving", "turbines", "engines", "reactor_grades", "survey", "large_reactor", "zephyr_sanctum", "gale_turbine", "cinderheart_engine",
+        "tesseract", "tesseract#300", "runic_laser_engraver#500", "runic_polarizer#500", "circuits", "circuits#300", "circuits#600",
         "locker", "transfer", "transfer#300", "backfill", "backfill#300", "spending_coins",
         "spending_coins#300", "conversion", "chemical", "aether_elevator_relay", "aether_oil_cracker", "alchemical_dissection_apparatus",
         "alchemical_dissolution_tank", "alchemical_washer", "alembic_court", "alembic_court#300", "alloy_fuser", "arcane_circuit_line",

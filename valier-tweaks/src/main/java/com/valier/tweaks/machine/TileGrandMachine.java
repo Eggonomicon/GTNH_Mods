@@ -26,6 +26,8 @@ public class TileGrandMachine extends TileSoloMachine {
 
     public static final int TANKS_IN = 6, TANKS_OUT = 12, FLUID_CAP = 4_000_000, CHARGE_CAP = 200_000;
     public static final int AMPS = 16;
+    public static final int COMPONENT_SLOTS = ComponentSlots.SIZE;
+    public static final int COMPONENT_TANKS = ComponentSlots.TANKS;
     /** Magical charge a tick at each overclock level, for each tier. */
     public static final double[] DRAIN = { 0, 2, 4, 8 };
 
@@ -52,6 +54,8 @@ public class TileGrandMachine extends TileSoloMachine {
             GrandKind k = b instanceof BlockGrandMachine ? GrandKind.at(((BlockGrandMachine) b).page, getBlockMetadata()) : null;
             if (k != null) kind = k;
         }
+        // Older tile data has no extension marker. Grow in place once its actual block is known.
+        if (kind == GrandKind.COMPONENT && slots.length == ComponentSlots.FIRST) ComponentSlots.prepare(this);
         return kind == null ? GrandKind.SIFTER : kind;
     }
 
@@ -68,6 +72,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     int partSlot(int part) {
+        if (kind() == GrandKind.COMPONENT) return ComponentSlots.index(part);
         return kind() == GrandKind.ASSEMBLY ? AssemblyWork.slotOf(part) : part;
     }
 
@@ -75,6 +80,7 @@ public class TileGrandMachine extends TileSoloMachine {
     int wants(net.minecraft.item.ItemStack s) {
         if (!MachineProfile.gregTech()) return 0;
         GrandKind k = kind();
+        if (k == GrandKind.COMPONENT) return ComponentWork.wants(this, s);
         if (k.focus58(mode)) return FocusWork.wants(this, s);
         if (k==GrandKind.CHEMICAL) return MachineProfile.gregTech() ? ChemicalWork.wants(this,s) : 0;
         if (k == GrandKind.NAQUADAH_REFINERY) return RefineryWork.wants(this,s);
@@ -92,6 +98,11 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     boolean valid(int slot, net.minecraft.item.ItemStack s) {
+        if (slot >= ComponentSlots.FIRST)
+            return kind() == GrandKind.COMPONENT && ComponentSlots.extra(slot) && slot < slots.length
+                && MachineProfile.gregTech() && s != null && s.getItem() != null && s.stackSize > 0
+                && s.stackSize <= Math.min(64, s.getMaxStackSize()) && MachineProfile.canRun(this)
+                && passes(s) && MachineProfile.accepts(this, s);
         if (slot >= 5 && slot < IN && kind().focus58(mode))
             return MachineProfile.gregTech() && s != null && MachineProfile.canRun(this) && passes(s)
                 && FocusWork.slot(kind(), mode, slot, s);
@@ -495,6 +506,8 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     public void writeToNBT(NBTTagCompound t) {
         super.writeToNBT(t);
+        if (slots.length == ComponentSlots.SIZE) t.setBoolean(ComponentSlots.MARKER, true);
+        else t.removeTag(ComponentSlots.MARKER);
         if (length == 10) t.setString("LongEngine", "wyrmheart_engine");
         else t.removeTag("LongEngine");
         if (!own.hasNoTags()) t.setTag("Own", own);
@@ -502,6 +515,8 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     public void readFromNBT(NBTTagCompound t) {
+        // Chunk loading may call this before the tile has a world. Restore capacity BEFORE decoding.
+        if (t.getBoolean(ComponentSlots.MARKER)) ComponentSlots.prepare(this);
         super.readFromNBT(t);
         // The last occupied depth of a 10-block body is offset nine. Recheck before use.
         if (t.getByte("Length") == 10 && "wyrmheart_engine".equals(t.getString("LongEngine"))) {

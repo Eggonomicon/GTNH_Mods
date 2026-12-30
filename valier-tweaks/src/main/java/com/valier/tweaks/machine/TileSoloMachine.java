@@ -248,6 +248,7 @@ public class TileSoloMachine extends TileRecipeMachine
     /** An infusion may have more parts than it has slots: it takes those straight from the barrels. */
     @Override
     boolean pulls() {
+        if (kind() == GrandKind.COMPONENT) return false;
         if (kind() instanceof GrandKind && ((GrandKind) kind()).focus58(mode)) return false;
         if (kind() == SoloKind.BEAM) return false;
         if (kind() == SoloKind.LOCKER) return false;
@@ -437,6 +438,19 @@ public class TileSoloMachine extends TileRecipeMachine
         if (kind() == SoloKind.LOCKER) return 0;
         if (RoutingWork.handles(kind())) return RoutingWork.wants(this, s);
         return SoloKind.genetics(kind()) && MachineProfile.gregTech() && FarmWork.available() ? GeneticsWork.wants(this, s) : super.wants(s);
+    }
+
+    /** 1: lazy, -1: not. */
+    private byte lazy;
+
+    @Override
+    boolean lazy() {
+        if (lazy == 0) {
+            SoloWork w = SoloWork.of(kind());
+            lazy = (byte) ((getClass() == TileSoloMachine.class || getClass() == TileGrandMachine.class) && kind() != SoloKind.BEAM && kind() != SoloKind.LOCKER && kind() != GrandKind.CONDENSER
+                && !PowerRules.managed(kind()) && !RoutingWork.handles(kind()) && (w == null || !w.ticks()) ? 1 : -1);
+        }
+        return lazy > 0 && tooHigh == 0;
     }
 
     private void tickWork() {

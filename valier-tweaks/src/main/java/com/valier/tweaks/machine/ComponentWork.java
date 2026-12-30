@@ -36,7 +36,7 @@ final class ComponentWork extends SoloWork {
         TileGrandMachine m = (TileGrandMachine) base;
         Frame f = m.live instanceof Frame ? (Frame) m.live : null;
         return f == null || !f.ok ? "43 casings of one tier, UV glass"
-            : ItemVoltageCore.NAME[Math.min(f.tier, ItemVoltageCore.NAME.length - 1)] + " casings";
+            : ItemVoltageCore.NAME[Math.min(f.tier, ItemVoltageCore.NAME.length - 1)] + " casings · 18 inputs · 8 fluids";
     }
 
     /** Shape.offset uses one-based height. Three 5 by 5 layers, starting one block up. */
@@ -149,22 +149,78 @@ final class ComponentWork extends SoloWork {
         return 0;
     }
 
-    /** Scratch copies let GT unify and pool split stacks without a partial live debit. */
-    private static final class Batch {
-        final ItemStack[] slots = new ItemStack[TileRecipeMachine.IN];
-        final FluidStack[] tanks;
-        final List<ItemStack> items = new ArrayList<>();
-        final List<FluidStack> liquids = new ArrayList<>();
+    /** Per-selector high-water marks of positive inputs in the loaded map. Build once on the
+     * first valid tag pull. Never grant access to a recipe here. GT matches each actual batch. */
+    private static final class StockLimits {
+        static final java.util.Map<Long, Integer> COUNTS = collect();
+        private static long key(ItemStack s, int circuit) {
+            return ((long) circuit << 48) | ((long) net.minecraft.item.Item.getIdFromItem(s.getItem()) << 16)
+                | (s.getItemDamage() & 65535L);
+        }
+        private static java.util.Map<Long, Integer> collect() {
+            java.util.Map<Long, Integer> index = new java.util.HashMap<>();
+            for (GTRecipe r : MAP.getAllRecipes()) {
+                if (r == null || !r.mEnabled || r.mFakeRecipe || r.mInputs == null) continue;
+                int dial = 0;
+                for (ItemStack part : r.mInputs) if (part != null && part.stackSize == 0
+                    && GTUtility.isAnyIntegratedCircuit(part)) dial = part.getItemDamage();
+                if (dial < 0 || dial > 24) continue;
+                for (ItemStack part : r.mInputs) if (part != null && part.stackSize > 0 && part.getItem() != null)
+                    index.merge(key(part, dial), Math.min(64 * ComponentSlots.COUNT, part.stackSize), Math::max);
+            }
+            return index;
+        }
+    }
 
-        Batch(TileGrandMachine m) { tanks = new FluidStack[m.fluidIn.length]; }
+    /** One bounded stack top-up per tag. Fill a matching partial pile before using an empty slot. */
+    static int wants(TileGrandMachine m, ItemStack s) {
+        if (m.kind() != GrandKind.COMPONENT || !MachineProfile.canRun(m) || s == null || s.getItem() == null
+            || !m.passes(s) || GTUtility.isAnyIntegratedCircuit(s) || !MAP.containsInput(s)) return 0;
+        int size = s.getMaxStackSize();
+        if (size <= 0 || size > 64) return 0;
+        Integer target = StockLimits.COUNTS.get(StockLimits.key(s, m.circuit));
+        // Other legal ore-dictionary variants may not have the canonical registry ID.
+        int max = target == null ? 1 : Math.min(ComponentSlots.COUNT, (target + size - 1) / size);
+        int empty = -1, seen = 0;
+        for (int i = 0; i < ComponentSlots.COUNT; ++i) {
+            ItemStack pile = m.slots[ComponentSlots.index(i)];
+            if (pile == null) {
+                if (empty < 0) empty = i;
+            } else if (TileMachine.same(pile, s)) {
+                if (pile.stackSize > 0 && pile.stackSize < size) return 1 << i;
+                ++seen;
+            }
+        }
+        return empty >= 0 && seen < max ? 1 << empty : 0;
+    }
+
+    /** The real GT matcher may pool split stacks. It operates only on our scratch copies. */
+    private static final class Batch {
+        final ItemStack[] slots = new ItemStack[ComponentSlots.COUNT];
+        final FluidStack[] tanks = new FluidStack[ComponentSlots.TANKS];
+        final ItemStack[] origin = new ItemStack[slots.length];
+        final FluidStack[] fluidOrigin = new FluidStack[tanks.length];
+        final int[] before = new int[slots.length], amounts = new int[tanks.length];
+        final List<ItemStack> items = new ArrayList<>(ComponentSlots.COUNT + 1);
+        final List<FluidStack> liquids = new ArrayList<>(ComponentSlots.TANKS);
+
+        int tier, circuit, facing;
+        java.util.UUID owner;
 
         boolean read(TileGrandMachine m) {
+            owner = m.owner;
+            tier = m.tier();
+            circuit = m.circuit;
+            facing = m.facing;
+            if (m.slots.length != ComponentSlots.SIZE || m.fluidIn.length != tanks.length) return false;
             for (int i = 0; i < slots.length; i++) {
-                ItemStack s = m.slots[i];
+                int at = ComponentSlots.index(i);
+                ItemStack s = m.slots[at];
                 if (s == null) continue;
-                if (s.stackSize <= 0 || s.stackSize > Math.min(64, s.getMaxStackSize())
+                if (s.getItem() == null || s.stackSize <= 0 || s.stackSize > Math.min(64, s.getMaxStackSize())
                     || GTUtility.isAnyIntegratedCircuit(s)) return false;
-                for (int k = 0; k < i; k++) if (m.slots[k] == s) return false;
+                origin[i] = s;
+                before[i] = s.stackSize;
                 slots[i] = s.copy();
                 items.add(slots[i]);
             }
@@ -173,8 +229,9 @@ final class ComponentWork extends SoloWork {
             for (int i = 0; i < tanks.length; i++) {
                 FluidStack f = m.fluidIn[i];
                 if (f == null) continue;
-                if (f.amount <= 0) return false;
-                for (int k = 0; k < i; k++) if (m.fluidIn[k] == f) return false;
+                if (f.getFluid() == null || f.amount <= 0 || f.amount > m.fluidCap()) return false;
+                fluidOrigin[i] = f;
+                amounts[i] = f.amount;
                 tanks[i] = f.copy();
                 liquids.add(tanks[i]);
             }
@@ -182,28 +239,41 @@ final class ComponentWork extends SoloWork {
         }
 
         boolean paidExactly(TileGrandMachine m, GTRecipe r, int n) {
+            if (m.owner != owner || m.tier() != tier || m.circuit != circuit || m.mode != 0 || m.facing != facing) return false;
+            if (n < 1 || m.slots.length != ComponentSlots.SIZE || m.fluidIn.length != tanks.length) return false;
             long want = 0, spent = 0;
             for (ItemStack need : r.mInputs) want += need.stackSize;
-            for (int i = 0; i < slots.length; i++) if (slots[i] != null) {
-                int left = slots[i].stackSize;
-                if (left < 0 || left > m.slots[i].stackSize) return false;
-                spent += m.slots[i].stackSize - left;
+            for (int i = 0; i < slots.length; i++) {
+                ItemStack live = m.slots[ComponentSlots.index(i)], copy = slots[i];
+                if (live != origin[i]) return false;
+                if (live == null) continue;
+                int at = ComponentSlots.index(i);
+                for (int k = 0; k < m.slots.length; k++) if (k != at && m.slots[k] == live) return false;
+                if (live.stackSize != before[i] || !TileMachine.same(live, copy)
+                    || copy.stackSize < 0 || copy.stackSize > before[i]) return false;
+                spent += before[i] - copy.stackSize;
             }
             if (want == 0 || spent != want * n) return false;
             want = spent = 0;
             for (FluidStack need : r.mFluidInputs) want += need.amount;
-            for (int i = 0; i < tanks.length; i++) if (tanks[i] != null) {
-                int left = tanks[i].amount;
-                if (left < 0 || left > m.fluidIn[i].amount) return false;
-                spent += m.fluidIn[i].amount - left;
+            for (int i = 0; i < tanks.length; i++) {
+                FluidStack live = m.fluidIn[i], copy = tanks[i];
+                if (live != fluidOrigin[i]) return false;
+                if (live == null) continue;
+                for (int k = 0; k < i; k++) if (m.fluidIn[k] == live) return false;
+                for (FluidStack out : m.fluidOut) if (out == live) return false;
+                if (live.amount != amounts[i] || !live.isFluidEqual(copy)
+                    || copy.amount < 0 || copy.amount > amounts[i]) return false;
+                spent += amounts[i] - copy.amount;
             }
             return spent == want * n;
         }
 
         void commit(TileGrandMachine m) {
             for (int i = 0; i < slots.length; i++) if (slots[i] != null) {
-                if (slots[i].stackSize == 0) m.slots[i] = null;
-                else m.slots[i].stackSize = slots[i].stackSize;
+                int at = ComponentSlots.index(i);
+                if (slots[i].stackSize == 0) m.slots[at] = null;
+                else m.slots[at].stackSize = slots[i].stackSize;
             }
             for (int i = 0; i < tanks.length; i++) if (tanks[i] != null) {
                 if (tanks[i].amount == 0) m.fluidIn[i] = null;
@@ -212,12 +282,14 @@ final class ComponentWork extends SoloWork {
         }
     }
 
+
     @Override TileRecipeMachine.Job start(TileSoloMachine base) {
         TileGrandMachine m = (TileGrandMachine) base;
         m.why = TileRecipeMachine.IDLE;
         if (m.kind() != GrandKind.COMPONENT || m.job != null || m.mode != 0
             || m.circuit < 0 || m.circuit > 24) return null;
-        Batch b = new Batch(m);
+        if (m.holding || m.isInvalid() || m.unloaded || !MachineProfile.canRun(m) || !m.allowed()) return null;
+        Batch b = new Batch();
         if (!b.read(m)) return null;
         ItemStack[] items = b.items.toArray(new ItemStack[0]);
         FluidStack[] fluids = b.liquids.toArray(new FluidStack[0]);
@@ -243,7 +315,8 @@ final class ComponentWork extends SoloWork {
         j.fluidChance = new int[0];
         int most = m.parallel(), p = m.atOnce(r.mEUt, MAP.getAmperage(), (int) Math.min(most, r.maxParallelCalculatedByInputs(most, fluids, items)));
         while (p > 1 && !m.fits(r.mOutputs, r.mFluidOutputs, p)) p--;
-        j.parallel = p;
+        if (p < 1) return null;
+        j.parallel = p = SteamRecipes.quickest(m, r.mEUt, MAP.getAmperage(), duration, p, null);
         m.plan(j, r.mEUt, MAP.getAmperage(), duration);
         if (j.total < TileSoloMachine.BATCH) {
             int batch = (int) Math.min(100_000, Math.ceil(TileSoloMachine.BATCH / j.total) * p), all = Math.max(p, (int) r.maxParallelCalculatedByInputs(batch, fluids, items));
@@ -257,7 +330,9 @@ final class ComponentWork extends SoloWork {
         j.extra.setInteger(CORE, m.tier());
         j.extra.setBoolean(AIR, clean(r));
         r.consumeInput(p, fluids, items);
-        if (!b.paidExactly(m, r, p)) {
+        if (m.job != null || m.holding || m.isInvalid() || m.unloaded || m.length != 7
+            || !MachineProfile.canRun(m) || !m.allowed() || !b.paidExactly(m, r, p)
+            || !m.fits(r.mOutputs, r.mFluidOutputs, p)) {
             m.why = TileSoloMachine.LACKS;
             return null;
         }

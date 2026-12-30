@@ -31,7 +31,7 @@ The whole story, step by step: [Components and patterns](components.md).
 
 - **Better casings** are needed for a higher tier. Each tier above the recipe's halves the time.
 - It checks the inside every two seconds.
-- A few recipes from UHV up need more than nine stacks or six fluids, and can't be made here.
+- Set the program first. Count parts in the left and middle trays together (18 slots) and check all eight fluid inlets. Leave the right tray clear for output.
 
 ## Blocks
 

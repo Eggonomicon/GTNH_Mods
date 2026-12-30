@@ -15,7 +15,6 @@ import bartworks.API.recipe.BartWorksRecipeMaps;
 import gregtech.api.GregTechAPI;
 import gregtech.api.recipe.RecipeMap;
 import gregtech.api.recipe.RecipeMaps;
-import gregtech.api.recipe.metadata.PCBFactoryTierKey;
 import gregtech.api.recipe.metadata.PCBFactoryUpgrade;
 import gregtech.api.recipe.metadata.PCBFactoryUpgradeKey;
 import gregtech.api.util.GTRecipe;
@@ -81,7 +80,7 @@ final class CircuitWork extends SoloWork {
 
     @Override String note(TileSoloMachine base) {
         TileGrandMachine m = (TileGrandMachine) base;
-        if (pcb) return "Circuit 1. Tier 1 boards";
+        if (pcb) return PcbWing.note(m, probe(m).wing);
         CircuitImprint id = bound(m);
         return id == null ? "Imprint in slot 9, parts by NEI's order" : "Makes " + id.circuit.get(1).getDisplayName();
     }
@@ -114,19 +113,28 @@ final class CircuitWork extends SoloWork {
     }
 
     private static final class Probe {
+        final PcbWing.Probe wing = new PcbWing.Probe();
+        boolean seen;
         int tick, facing, glass;
         boolean ok;
     }
 
-    // All fifteen at the start, every 40 ticks of a job and just before its end; nothing on the other ticks.
-    private static boolean hardware(TileGrandMachine m, boolean full) {
-        if (m.length <= 0) return false;
+    private static Probe probe(TileGrandMachine m) {
         Probe p = m.live instanceof Probe ? (Probe) m.live : null;
         if (p == null || p.facing != m.facing) {
             p = new Probe();
             p.facing = m.facing;
             m.live = p;
-        } else if (!full && m.clock - p.tick < (p.ok ? 40 : 10)) return p.ok;
+        }
+        return p;
+    }
+
+    // All fifteen at the start, every 40 ticks of a job and just before its end; nothing on the other ticks.
+    private static boolean hardware(TileGrandMachine m, boolean full) {
+        if (m.length <= 0) return false;
+        Probe p = probe(m);
+        if (!full && p.seen && m.clock - p.tick < (p.ok ? 40 : 10)) return p.ok;
+        p.seen = true;
         p.tick = m.clock;
         p.glass = -1;
         p.ok = false;
@@ -160,6 +168,8 @@ final class CircuitWork extends SoloWork {
             if (id == null || !n.hasKey(IMPRINT, 3) || id.id != n.getInteger(IMPRINT))
                 return stop(m, TileSoloMachine.PICK);
         }
+        int grade = n.getInteger("BoardGrade");
+        if (grade > 1 && (m.circuit != grade || PcbWing.more(m, probe(m).wing, false) == 0)) return stop(m, TileSoloMachine.LACKS);
         if (board && !BioChamberWork.ready(m, j)) return stop(m, TileSoloMachine.LACKS);
         if (!hardware(m, j.total - j.done <= workTicks)) return stop(m, TileRecipeMachine.STOPPED);
         m.why = 0;
@@ -196,8 +206,7 @@ final class CircuitWork extends SoloWork {
                 return TileRecipeMachine.IDLE;
         boolean board = m.kind() == GrandKind.PCB;
         PCBFactoryUpgrade upgrade = r.getMetadata(PCBFactoryUpgradeKey.INSTANCE);
-        if (r.getMetadataOrDefault(PCBFactoryTierKey.INSTANCE, 1) != 1
-            || r.getMetadata(GTRecipeConstants.PCB_NANITE_MATERIAL) != null
+        if (!(board ? PcbWing.permitted(m, r) : r.getMetadata(GTRecipeConstants.PCB_NANITE_MATERIAL) == null)
             || upgrade != null && upgrade != PCBFactoryUpgrade.NONE && !(board && upgrade == PCBFactoryUpgrade.BIO)) return TileSoloMachine.LACKS;
         if (board) {
             if (r.mSpecialItems != null) return TileSoloMachine.LACKS;
@@ -208,7 +217,7 @@ final class CircuitWork extends SoloWork {
         for (int i = 0; i < r.mInputs.length; i++) {
             ItemStack need = r.mInputs[i];
             if (need == null || need.stackSize < 0 || r.getInputChance(i) != 10000) return TileRecipeMachine.IDLE;
-            if (board && need.stackSize == 0 && TileMachine.same(need, SteamRecipes.circuit(1))) {
+            if (board && need.stackSize == 0 && TileMachine.same(need, SteamRecipes.circuit(m.circuit))) {
                 selectors++;
                 continue;
             }
@@ -223,7 +232,7 @@ final class CircuitWork extends SoloWork {
         TileGrandMachine m = (TileGrandMachine) base;
         m.why = TileSoloMachine.PICK;
         if (m.job != null || m.kind() != (pcb ? GrandKind.PCB : GrandKind.CIRCUIT_LINE)
-            || m.circuit != (pcb ? 1 : 0)) return null;
+            || (pcb ? m.circuit < 1 || m.circuit > 3 : m.circuit != 0)) return null;
         boolean fine = pcb && m.mode == 1;
         boolean engrave = !pcb && !m.own.hasKey(IMPRINT);
         CircuitImprint imprint = null;
@@ -242,7 +251,7 @@ final class CircuitWork extends SoloWork {
             inputs.add(s);
         }
         if (inputs.isEmpty()) return null;
-        if (pcb) inputs.add(SteamRecipes.circuit(1));
+        if (pcb) inputs.add(SteamRecipes.circuit(m.circuit));
         ItemStack[] items = inputs.toArray(new ItemStack[0]);
         FluidStack[] liquids = SteamRecipes.fluids(m);
         if (liquids.length == 0) return null;
@@ -255,7 +264,13 @@ final class CircuitWork extends SoloWork {
             return null;
         }
         boolean bio = pcb && BioChamberWork.required(r);
-        int most = bio ? 1 : m.parallel(), p = m.atOnce(r.mEUt, map.getAmperage(), (int) Math.min(most, r.maxParallelCalculatedByInputs(most, liquids, items)));
+        int more = pcb ? PcbWing.more(m, probe(m).wing, true) : 0;
+        if (pcb && m.circuit > 1 && more == 0) {
+            m.why = TileSoloMachine.LACKS;
+            return null;
+        }
+        int eut = bio ? (int) Math.ceil(r.mEUt * Math.sqrt(2)) : r.mEUt; // GregTech's price for a second structure
+        int most = m.parallel() + more, p = m.atOnce(eut, map.getAmperage(), (int) Math.min(most, r.maxParallelCalculatedByInputs(most, liquids, items)));
         while (p > 0 && !m.fits(r.mOutputs, r.mFluidOutputs, p * (fine ? 2 : 1))) p--;
         if (p < 1 || !(r.maxParallelCalculatedByInputs(1, liquids, items) >= 1)) {
             if (p < 1) m.why = TileRecipeMachine.FULL;
@@ -275,12 +290,15 @@ final class CircuitWork extends SoloWork {
         j.extra = new NBTTagCompound();
         j.extra.setInteger("CircuitWork", pcb ? 1 : 2);
         j.extra.setBoolean("NeedsCleanAir", clean(r));
-        if (bio) {
-            if (!BioChamberWork.plan(m, r, j, fine)) {
-                m.why = TileSoloMachine.LACKS;
-                return null;
-            }
-        } else m.plan(j, r.mEUt, map.getAmperage(), r.mDuration * (fine ? 4 : 1));
+        if (pcb && m.circuit > 1) j.extra.setInteger("BoardGrade", m.circuit);
+        if (bio && !BioChamberWork.link(m, j)) {
+            m.why = TileSoloMachine.LACKS;
+            return null;
+        }
+        int time = r.mDuration * (fine ? 4 : 1);
+        j.parallel = p = SteamRecipes.quickest(m, eut, map.getAmperage(), time, p, null);
+        m.plan(j, eut, map.getAmperage(), time);
+        j.eut = r.mEUt;
         if (j.total < TileSoloMachine.BATCH) {
             int batch = (int) Math.min(100_000, Math.ceil(TileSoloMachine.BATCH / j.total) * p), all = Math.max(p, (int) r.maxParallelCalculatedByInputs(batch, liquids, items));
             while (all > p && !m.fits(j.out, j.fluid, all)) all = Math.max(p, all * 3 / 4);

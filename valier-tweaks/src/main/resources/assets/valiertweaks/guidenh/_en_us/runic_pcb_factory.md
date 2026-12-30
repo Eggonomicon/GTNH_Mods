@@ -30,7 +30,7 @@ The whole story, step by step: [Boards and imprints](circuits.md).
 ## When it stops
 
 - The shell is whole but it doesn't run: look at the tray.
-- It makes the boards of the first framework tier. Boards that need nanites are not made here.
+- Start on circuit 1. For 2 use Silver Nanites in rear annex II or III. For 3 fit Gold Nanites in III. See the Boards and imprints guide for the layers.
 - Some boards need a cleanroom.
 
 ## Blocks

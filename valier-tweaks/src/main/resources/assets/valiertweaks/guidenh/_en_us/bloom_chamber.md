@@ -21,7 +21,7 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 ## Running it
 
 1. Stand before your Runic PCB Factory. This controller goes **eight blocks to the left** of the factory's, at the same height, facing the same way.
-2. Set circuit 1 at the factory, and give it the parts, the power and the magic. The chamber takes nothing.
+2. Try circuit 1 at the factory first. Later, match circuit 2 or 3 to the rear annex and nanites. Supply parts, power and magic at the factory. The chamber takes nothing.
 3. The columns light up while a board is made.
 
 The whole story, step by step: [Dewglass Lab and Bloom Chamber](bio.md).

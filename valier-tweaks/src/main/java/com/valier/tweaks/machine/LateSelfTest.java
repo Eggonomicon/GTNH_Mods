@@ -757,6 +757,12 @@ final class LateSelfTest {
         c.setTag(TileRecipeMachine.TAG_IN, "other");
         if (c.getSizeInventory() != 0) s += "open under another name; ";
         c.setTag(TileRecipeMachine.TAG_IN, "test fold");
+        for (int i = 0; i < 25; i++) c.updateEntity();
+        boolean back = c.getSizeInventory() == 3;
+        a.setTag(TileRecipeMachine.TAG_IN, "elsewhere");
+        if (!back || c.getSizeInventory() != 0) s += "open to an anchor of another name; ";
+        a.setTag(TileRecipeMachine.TAG_IN, "test fold");
+        a.updateEntity();
         // another team's mirror, a block that is gone, and tanks
         c.owner = new java.util.UUID(7, 7);
         for (int i = 0; i < 25; i++) c.updateEntity();

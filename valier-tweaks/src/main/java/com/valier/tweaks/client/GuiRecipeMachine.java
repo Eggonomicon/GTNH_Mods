@@ -39,11 +39,14 @@ abstract class GuiRecipeMachine extends GuiMachine {
     }
 
     private final List<Gauge> tanks = new ArrayList<>();
+    private boolean componentGrid;
 
     /** Its tanks; without this, two each way. */
     void tanks(int in, int out) {
         tanks.clear();
-        if (in <= 2) for (int i = 0; i < in; i++) tanks.add(new Gauge(FLUID_X[i], GAUGE_Y, 14, GAUGE_H, "In" + i));
+        componentGrid = in == com.valier.tweaks.machine.TileGrandMachine.COMPONENT_TANKS;
+        if (componentGrid) for (int i = 0; i < in; i++) tanks.add(new Gauge(43 + i % 2 * 8, GAUGE_Y + i / 2 * 14, 6, 12, "In" + i));
+        else if (in <= 2) for (int i = 0; i < in; i++) tanks.add(new Gauge(FLUID_X[i], GAUGE_Y, 14, GAUGE_H, "In" + i));
         else for (int i = 0; i < in; i++) tanks.add(new Gauge(46 + 11 * (i % 3), GAUGE_Y + i / 3 * 30, 9, 28, "In" + i));
         if (out <= 2) for (int i = 0; i < out; i++) tanks.add(new Gauge(FLUID_X[2 + i], GAUGE_Y, 14, GAUGE_H - 4, "Out" + i));
         else for (int i = 0; i < out; i++) tanks.add(new Gauge(222 + i % 3 * 10, GAUGE_Y + i / 3 * 14, 8, 12, "Out" + i));
@@ -149,6 +152,11 @@ abstract class GuiRecipeMachine extends GuiMachine {
             FluidStack f = fluid(g.key);
             gauge(g.x, g.y, g.w, g.h, f == null ? 0 : f.amount / (double) Math.max(1, i("FluidCap")), f == null ? null : f.getFluid(), 0xFF3A6AE0);
         }
+        if (componentGrid) {
+            drawRect(guiLeft + 60, guiTop + 74, guiLeft + 220, guiTop + 76, 0xFF443942);
+            drawRect(guiLeft + 60, guiTop + 74, guiLeft + 60 + i("Done") * 160 / 1000, guiTop + 76, 0xFF000000 | colour);
+            return;
+        }
         if (!arrow()) { // a bar under what comes out
             drawRect(guiLeft + 198, guiTop + 59, guiLeft + 214, guiTop + 62, 0xFF8B8B8B);
             drawRect(guiLeft + 198, guiTop + 59, guiLeft + 198 + i("Done") * 16 / 1000, guiTop + 62, 0xFF000000 | colour);
@@ -189,7 +197,7 @@ abstract class GuiRecipeMachine extends GuiMachine {
     @Override
     List<String> mainTip(int gx, int gy) {
         String w = EnumChatFormatting.WHITE.toString(), g = EnumChatFormatting.GRAY.toString(), p = EnumChatFormatting.LIGHT_PURPLE.toString();
-        if ((arrow() ? gx >= 136 && gx < 160 && gy >= 36 && gy < 58 : gx >= 197 && gx < 215 && gy >= 57 && gy < 64) && c.s.hasKey("Making")) {
+        if ((componentGrid ? gx >= 60 && gx < 220 && gy >= 74 && gy < 77 : arrow() ? gx >= 136 && gx < 160 && gy >= 36 && gy < 58 : gx >= 197 && gx < 215 && gy >= 57 && gy < 64) && c.s.hasKey("Making")) {
             List<String> l = new ArrayList<>();
             l.add(w + "Making, " + i("At") + " at once:");
             NBTTagList t = c.s.getTagList("Making", 10);

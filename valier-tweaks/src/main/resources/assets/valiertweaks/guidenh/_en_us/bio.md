@@ -32,7 +32,7 @@ The [Runic PCB Factory](runic_pcb_factory.md) needs it for the boards that NEI l
 1. Make two **Bloom Columns** in a UV assembler, and craft the controller from them and GregTech's Bio Chamber.
 2. Stand before your factory. The chamber's controller goes **eight blocks to the left** of the factory's, at the same height, facing the same way.
 3. Build what the projector shows.
-4. Set circuit 1 at the factory and put the parts in there.
+4. Start on circuit 1 at the factory. Select 2 or 3 only with a matching rear annex and nanites. Put all parts in the factory.
 
 | The factory faces | The chamber stands |
 | --- | --- |

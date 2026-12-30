@@ -10,11 +10,9 @@ import net.minecraftforge.fluids.Fluid;
 import gregtech.api.GregTechAPI;
 import gregtech.api.enums.MetaTileEntityIDs;
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
-import gregtech.api.recipe.metadata.PCBFactoryTierKey;
 import gregtech.api.recipe.metadata.PCBFactoryUpgrade;
 import gregtech.api.recipe.metadata.PCBFactoryUpgradeKey;
 import gregtech.api.util.GTRecipe;
-import gregtech.api.util.GTRecipeConstants;
 import gregtech.common.blocks.ItemMachines;
 import gregtech.common.tileentities.machines.multi.pcb.MTEPCBBioChamber;
 
@@ -98,18 +96,9 @@ final class BioChamberWork extends GrandWork {
             && pcb.owner.equals(t.owner) && t.allowed() && MachineProfile.canRun(t) ? t : null;
     }
 
-    /** Keep the original hardware, recipe, clean-air, circuit and imprint checks above this call. */
-    static boolean plan(TileGrandMachine pcb, GTRecipe r, TileRecipeMachine.Job j, boolean fine) {
-        if (!required(r) || r.getMetadataOrDefault(PCBFactoryTierKey.INSTANCE, 0) != 1
-            || r.getMetadata(GTRecipeConstants.PCB_NANITE_MATERIAL) != null || r.mSpecialItems != null
-            || r.mFakeRecipe || r.mHidden || !r.mEnabled || r.mEUt < 1 || r.mEUt > pcb.volts()
-            || r.mDuration < 1 || j.parallel != 1 || pcb.circuit != 1 || pcb.mode != (fine ? 1 : 0)
-            || partner(pcb) == null) return false;
-        // Two active structures, one native board line. No free electrical OC.
-        // CoolingWork remains an independently paid VT service on the front axis.
-        j.power = Math.ceil(r.mEUt * Math.sqrt(2.0)) * pcb.power();
-        j.total = Math.max(1.0, r.mDuration * (fine ? 4.0 : 1.0) * pcb.time());
-        if (!(j.power > 0 && j.power <= pcb.volts() * pcb.amps()) || !Double.isFinite(j.total)) return false;
+    /** Binds a job to the chamber beside the factory; false: there is none. */
+    static boolean link(TileGrandMachine pcb, TileRecipeMachine.Job j) {
+        if (partner(pcb) == null) return false;
         NBTTagCompound n = j.extra;
         n.setBoolean(LINK, true);
         n.setInteger("BioFacing", pcb.facing);

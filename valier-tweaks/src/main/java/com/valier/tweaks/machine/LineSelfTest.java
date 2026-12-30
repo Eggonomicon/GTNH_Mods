@@ -212,7 +212,7 @@ final class LineSelfTest {
     private void components() {
         stand(GrandKind.COMPONENT, 4);
         Object[] g = glass(8);
-        int cased = 0, all = 0, big = 0, high = 0, ran = 0;
+        int cased = 0, all = 0, big = 0, high = 0, ran = 0, wide = 0, wideRan = 0, maxSlots = 0, maxFluids = 0;
         double faster = 1e9, use = 0;
         String s = "", odd = "", large = "";
         java.util.List<GTRecipe> list = new java.util.ArrayList<>(goodgenerator.api.recipe.GoodGeneratorRecipeMaps.componentAssemblyLineRecipes.getAllRecipes());
@@ -223,9 +223,20 @@ final class LineSelfTest {
             int stacks = 0, circuit = 0;
             for (ItemStack q : r.mInputs) if (q != null) {
                 if (q.stackSize == 0) circuit = q.getItemDamage();
-                else stacks += (q.stackSize + q.getMaxStackSize() - 1) / q.getMaxStackSize();
+                else {
+                    int cap = Math.max(1, Math.min(64, q.getMaxStackSize()));
+                    stacks += (q.stackSize + cap - 1) / cap;
+                }
             }
-            if (stacks > TileRecipeMachine.IN || r.mFluidInputs.length > m.fluidIn.length) {
+            maxSlots = Math.max(maxSlots, stacks);
+            maxFluids = Math.max(maxFluids, r.mFluidInputs.length);
+            boolean expanded = stacks > TileRecipeMachine.IN || r.mFluidInputs.length > TileGrandMachine.TANKS_IN;
+            if (expanded) {
+                wide++;
+                SelfTest.log("Lumen wide " + r.mOutputs[0].getDisplayName() + " circuit " + circuit
+                    + ", " + stacks + " stacks and " + r.mFluidInputs.length + " fluids, EU/t " + r.mEUt);
+            }
+            if (stacks > ComponentSlots.COUNT || r.mFluidInputs.length > m.fluidIn.length) {
                 big++;
                 if (big <= 6) large += r.mOutputs[0].getDisplayName() + " " + stacks + " stacks and " + r.mFluidInputs.length + " fluids; ";
                 continue;
@@ -245,10 +256,12 @@ final class LineSelfTest {
                 }
             }
             ran++;
+            if (expanded) wideRan++;
             load(r, tier, circuit);
             int got = run(r.mOutputs[0], r.mDuration + 100);
             boolean empty = true;
-            for (int i = 0; i < TileRecipeMachine.IN; i++) empty &= m.slots[i] == null;
+            for (int i = 0; i < ComponentSlots.COUNT; i++) empty &= m.slots[ComponentSlots.index(i)] == null;
+            for (FluidStack f : m.fluidIn) empty &= f == null;
             faster = Math.min(faster, (double) r.mDuration / ticks);
             use = Math.max(use, eu / ((double) r.mEUt * r.mDuration));
             if (got != makes(r) || !empty || ticks > r.mDuration || eu > (double) r.mEUt * r.mDuration)
@@ -260,6 +273,10 @@ final class LineSelfTest {
                 put(0, 3, 3, goodgenerator.loader.Loaders.componentAssemblylineCasing, cased - 1);
             }
         }
+        SelfTest.log("Lumen capacity: " + wide + " above the old 9/6, " + wideRan
+            + " advanced to execution after the independent core gate. Peak inputs " + maxSlots + "/" + maxFluids);
+        SelfTest.check(big == 0 && m.slots.length == ComponentSlots.SIZE && m.fluidIn.length == ComponentSlots.TANKS,
+            "registered Lumen inputs fit the two trays and eight tanks");
         SelfTest.log(String.format("RIVAL Lumen Component Line: %d recipes, %d too large for it and %d above a UMV core, %d run, at least %.1f times as fast as GregTech's, at most %.0f%% of its EU. Too large: %s", all, big, high, ran, faster, use * 100, large));
         SelfTest.check(ran > 0 && s.isEmpty() && odd.isEmpty(), "all " + ran + " component recipes that fit are made whole, faster and for less EU, and not with a casing gone (" + odd + (s.length() > 600 ? s.substring(0, 600) : s) + ")");
     }
@@ -268,10 +285,10 @@ final class LineSelfTest {
         fresh(tier);
         m.circuit = circuit;
         int k = 0;
-        for (ItemStack q : r.mInputs) for (int left = q == null ? 0 : q.stackSize; left > 0; left -= q.getMaxStackSize()) {
+        for (ItemStack q : r.mInputs) for (int left = q == null ? 0 : q.stackSize; left > 0; left -= Math.min(64, q.getMaxStackSize())) {
             ItemStack c = q.copy();
-            c.stackSize = Math.min(left, q.getMaxStackSize());
-            m.slots[k++] = c;
+            c.stackSize = Math.min(left, Math.min(64, q.getMaxStackSize()));
+            m.slots[ComponentSlots.index(k++)] = c;
         }
         pour(r.mFluidInputs);
     }
@@ -573,6 +590,7 @@ final class LineSelfTest {
         SelfTest.log(String.format("RIVAL Runic PCB Factory: %d boards, at least %.1f times as fast as GregTech's, at most %.0f%% of its EU", all, faster, use * 100));
         SelfTest.check(all > 0 && s.isEmpty(), "all " + all + " first tier boards are made whole, plain and with fine traces, faster and for less EU (" + (s.length() > 600 ? s.substring(0, 600) : s) + ")");
         SelfTest.check(bios > 0 && alone.isEmpty(), "the " + bios + " BIO boards need the owner's Bloom Chamber eight blocks beside it, from start to end (" + alone + ")");
+        better();
         // a piece of the tray gone
         for (GTRecipe r : RecipeMaps.pcbFactoryRecipes.getAllRecipes()) {
             if (r.getMetadataOrDefault(PCBFactoryTierKey.INSTANCE, 1) != 1 || !odd.isEmpty()) continue;
@@ -598,6 +616,77 @@ final class LineSelfTest {
             odd = stops && got == makes(r) ? "ok" : "stops " + stops + ", " + got + " of " + makes(r);
         }
         SelfTest.check(odd.equals("ok"), "without a piece of its tray it stops and keeps the job; saved, loaded and mended it finishes it once (" + odd + ")");
+    }
+
+    /** Its rear annex, or air. */
+    private void annex(int tier, int nanites) {
+        net.minecraftforge.common.util.ForgeDirection f = net.minecraftforge.common.util.ForgeDirection.getOrientation(m.facing);
+        for (int y = 0; y < 8; y++) for (int d = 8; d < 15; d++) for (int a = -3; a < 4; a++) {
+            char c = tier > 0 && y < PcbWing.height(tier) ? PcbWing.cell(tier, a, y, d) : '.';
+            int x = m.xCoord - f.offsetX * d - f.offsetZ * a, z = m.zCoord - f.offsetZ * d + f.offsetX * a;
+            t.world.setBlockToAir(x, m.yCoord + y, z);
+            if (c == 'H') t.world.setBlock(x, m.yCoord + y, z, GregTechAPI.sBlockFrames, gregtech.api.enums.Materials.Duranium.mMetaItemSubID, 2);
+            else if (c != '.' && c != 'N') t.world.setBlock(x, m.yCoord + y, z, GregTechAPI.sBlockCasings8, c == 'G' ? 12 : c == 'I' ? 13 : 10, 2);
+            else if (c == 'N') {
+                int id = gregtech.api.enums.MetaTileEntityIDs.HATCH_NANITE.ID;
+                t.world.setBlock(x, m.yCoord, z, GregTechAPI.sBlockMachines, GregTechAPI.METATILEENTITIES[id].getTileEntityBaseType(), 3);
+                gregtech.api.metatileentity.BaseMetaTileEntity bus = (gregtech.api.metatileentity.BaseMetaTileEntity) t.world.getTileEntity(x, m.yCoord, z);
+                bus.setInitialValuesAsNBT(new NBTTagCompound(), (short) id);
+                bus.setFrontFacing(f.getOpposite());
+                gregtech.api.metatileentity.implementations.MTEHatchNanite b = (gregtech.api.metatileentity.implementations.MTEHatchNanite) bus.getMetaTileEntity();
+                b.setItemStack(gregtech.api.util.GTOreDictUnificator.get(gregtech.api.enums.OrePrefixes.nanite, tier == 2 ? gregtech.api.enums.Materials.Silver : gregtech.api.enums.Materials.Gold, 1));
+                b.setItemCount(nanites);
+            }
+        }
+    }
+
+    /** Boards of the second and third grade. */
+    private void better() {
+        String s = "", gone = "";
+        int[] all = new int[4];
+        double faster = 1e9, use = 0;
+        for (int grade = 2; grade < 4; grade++) {
+            annex(grade, 1);
+            for (GTRecipe r : RecipeMaps.pcbFactoryRecipes.getAllRecipes()) {
+                m.circuit = grade;
+                if (!r.mEnabled || r.mFakeRecipe || !PcbWing.permitted(m, r) || r.mFluidInputs.length > m.fluidIn.length) continue;
+                boolean bio = BioChamberWork.required(r);
+                Object up = r.getMetadata(PCBFactoryUpgradeKey.INSTANCE);
+                if (up != null && !bio && !"NONE".equals(up.toString())) continue;
+                all[grade]++;
+                fresh(SoloSelfTest.tierFor(r));
+                m.circuit = grade;
+                m.live = null;
+                int k = 0;
+                for (ItemStack q : r.mInputs) if (q != null && q.stackSize > 0) m.slots[k++] = q.copy();
+                fluids(r, 1);
+                if (gone.isEmpty()) { // the bus emptied during a job
+                    step();
+                    net.minecraftforge.common.util.ForgeDirection f = net.minecraftforge.common.util.ForgeDirection.getOrientation(m.facing);
+                    gregtech.api.metatileentity.implementations.MTEHatchNanite bus = (gregtech.api.metatileentity.implementations.MTEHatchNanite) ((gregtech.api.metatileentity.BaseMetaTileEntity) t.world.getTileEntity(m.xCoord - 14 * f.offsetX, m.yCoord, m.zCoord - 14 * f.offsetZ)).getMetaTileEntity();
+                    boolean ran = m.job != null;
+                    bus.setItemCount(0);
+                    for (int i = 0; i < 45; i++) step();
+                    double done = m.job == null ? -1 : m.job.done;
+                    for (int i = 0; i < 200; i++) step();
+                    boolean waits = m.job != null && m.job.done == done;
+                    bus.setItemCount(1);
+                    gone = ran && waits ? "ok" : "ran " + ran + ", waits " + waits + " (bus " + bus.getItemStack() + ", status " + m.status + ")";
+                    for (int i = 0; i < 45; i++) step();
+                }
+                int got = run(r.mOutputs[0], 200_000), due = makes(r);
+                double each = (double) r.mEUt * r.mDuration * (bio ? Math.sqrt(2) : 1);
+                if (gone.equals("ok") && all[2] == 1 && grade == 2) gone = "fine";
+                else {
+                    faster = Math.min(faster, (double) r.mDuration / ticks);
+                    use = Math.max(use, eu / each);
+                }
+                if (got != due || eu > each) s += grade + ": " + r.mOutputs[0].getDisplayName() + " " + got + "/" + due + " status " + m.status + "; ";
+            }
+            annex(0, 0);
+        }
+        SelfTest.log(String.format("RIVAL Runic PCB Factory, better boards: %d of the second grade and %d of the third, at least %.1f times as fast as GregTech's with one nanite, at most %.0f%% of its EU", all[2], all[3], faster, use * 100));
+        SelfTest.check(all[2] > 0 && all[3] > 0 && s.isEmpty() && gone.equals("fine"), "boards of the second and third grade are made whole with their annex, and wait without nanites (" + gone + "; " + (s.length() > 600 ? s.substring(0, 600) : s) + ")");
     }
 
     private void circuits() {

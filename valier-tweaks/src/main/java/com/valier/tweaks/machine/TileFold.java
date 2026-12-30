@@ -41,6 +41,8 @@ public final class TileFold extends TileSoloMachine {
     private int wait;
     /** A mirror: its anchor can pay; somebody used it since the last bill. An anchor: a mirror paid since the last look. */
     private boolean open, asked;
+    /** The name an anchor is known by, and the one a mirror opened to: another name counts at once. */
+    private String listed;
     /** The block behind an anchor stands on land its owner may use. */
     private boolean mine;
     private double bill;
@@ -57,8 +59,7 @@ public final class TileFold extends TileSoloMachine {
 
     private String key() {
         String name = tags[TAG_IN] == null ? "" : tags[TAG_IN].trim().toLowerCase(java.util.Locale.ROOT);
-        String team = name.isEmpty() || owner == null ? null : TeamScope.debitScope(owner);
-        return team == null ? null : team + "|" + name;
+        return name.isEmpty() || owner == null ? null : TeamScope.of(owner) + "|" + name;
     }
 
     private boolean here() {
@@ -70,6 +71,7 @@ public final class TileFold extends TileSoloMachine {
     void setTag(int i, String s) {
         super.setTag(i, s);
         open = false;
+        listed = null;
         wait = 0;
         ANCHORS.values().removeIf(r -> r.get() == null || r.get() == this);
     }
@@ -95,10 +97,12 @@ public final class TileFold extends TileSoloMachine {
             String k = key();
             WeakReference<TileFold> r = k == null ? null : ANCHORS.get(k);
             TileFold other = r == null ? null : r.get();
+            listed = null;
             if (k == null) note = "Name it under Tags";
             else if (other != null && other != this && other.here() && k.equals(other.key())) note = "Another anchor has this name";
             else {
                 if (other != this) ANCHORS.put(k, new WeakReference<>(this));
+                listed = k;
                 note = !mine ? "That land isn't yours" : behind() == null ? "Nothing to reach behind it" : bill > 0 ? "In use" : "Ready";
             }
             eu20 = bill;
@@ -120,6 +124,7 @@ public final class TileFold extends TileSoloMachine {
                 else if (!anchor.charge(cross, was)) note = "The anchor needs power";
                 else {
                     open = true;
+                    listed = k;
                     note = anchor.behind() == null ? "Nothing behind the anchor" : was ? "In use" : "Ready";
                     if (was) eu20 = 1;
                 }
@@ -151,7 +156,7 @@ public final class TileFold extends TileSoloMachine {
 
     /** The far block, or null. Looked up anew each time, since land may unload between two calls. */
     private TileEntity far() {
-        if (!mirror() || !open || busy || anchor == null || worldObj == null || worldObj.isRemote || !anchor.here()) return null;
+        if (!mirror() || !open || busy || anchor == null || worldObj == null || worldObj.isRemote || !anchor.here() || !listed.equals(anchor.listed)) return null;
         TileEntity te = anchor.behind();
         if (te != null) asked = true;
         return te;

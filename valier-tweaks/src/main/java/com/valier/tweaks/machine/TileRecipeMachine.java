@@ -55,7 +55,8 @@ public abstract class TileRecipeMachine extends TileMachine {
 
     int circuit, mode;
     double carry;
-    public final FluidStack[] fluidIn, fluidOut;
+    public FluidStack[] fluidIn; // the Lumen upgrade appends two sockets, never remapping old ones
+    public final FluidStack[] fluidOut;
     Job job;
     /** The recipe found last (GregTech's); why the next can't start (a status; 0: nothing to do). */
     Object last;
@@ -340,6 +341,16 @@ public abstract class TileRecipeMachine extends TileMachine {
     }
 
     // ---- a tick -------------------------------------------------------------------------------------------------------
+
+    @Override
+    boolean dozes() {
+        return job == null && status == IDLE && !changed && !holding && clock % 5 != 0 && lazy();
+    }
+
+    /** It does nothing on its own while it has no job. */
+    boolean lazy() {
+        return false;
+    }
 
     @Override
     void work() {
