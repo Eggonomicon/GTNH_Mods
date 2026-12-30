@@ -46,6 +46,12 @@ public final class MachineShots {
         b.setTag(TileArcaneBoiler.TAG_MAGIC, "ember shards");
     }
 
+    /** 2.25.0: its steam tank full, so it waits. */
+    public static void full(World w, int x, int y, int z) {
+        TileArcaneBoiler b = (TileArcaneBoiler) w.getTileEntity(x, y + 1, z);
+        if (b != null) b.steam = b.steamCap();
+    }
+
     /** A steam machine (2.19.0), whole or only its controller. */
     public static void steam(World w, int x, int y, int z, SteamKind kind, int length, boolean whole, int overclock) {
         w.setBlock(x, y + 1, z, ModBlocks.steamMachine, kind.ordinal(), 3);

@@ -10,6 +10,10 @@ navigation:
 
 # Arcane Macerator
 
+<FloatingImage src="/pictures/arcane_macerator.png" displayWidth="300" wrap="inline" alt="Finished" />
+
+Finished. Below are the blocks it is built from: place the last one and it turns into this.
+
 <GameScene width="380" height="160" interactive={true}>
   <ImportStructureLib controller="valiertweaks:steam_machine:1" tier="3" />
 </GameScene>
@@ -61,7 +65,7 @@ There is nothing to swap, and nothing to get wrong. Every place takes the one bl
 2. Right-click it. The menu lists the missing blocks and outlines them in the world, and **Build it** places the ones you carry.
 3. Or use the <ItemImage id="structurelib:item.structurelib.constructableTrigger"/> <ItemLink id="structurelib:item.structurelib.constructableTrigger"/> on the controller. One projector in the stack shows it 3 long, five show it 7 long. Sneak and right-click to build from your inventory.
 
-You can make it longer later. Add the blocks and it notices by itself.
+You can make it longer later: **Make it longer** in its menu takes the blocks for one more row from your inventory and moves its back along.
 
 ## Overclocking with magic
 

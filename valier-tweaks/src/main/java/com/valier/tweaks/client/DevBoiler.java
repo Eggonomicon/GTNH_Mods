@@ -88,6 +88,7 @@ public final class DevBoiler {
             MachineShots.keep(w, MAGIC[0], y0, MAGIC[1], 15_000);
             MachineShots.keep(w, SMALL[0], y0, SMALL[1], 0);
             MachineShots.keep(w, LARGE[0], y0, LARGE[1], 9000);
+            MachineShots.full(w, LARGE[0], y0, LARGE[1]);
             MachineShots.work(w, -9, y0, -4);
             MachineShots.work(w, -7, y0, -4);
             int a = ask;

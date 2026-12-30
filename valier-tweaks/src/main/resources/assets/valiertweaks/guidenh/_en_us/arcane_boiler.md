@@ -10,6 +10,10 @@ navigation:
 
 # Arcane Boiler
 
+<FloatingImage src="/pictures/arcane_boiler.png" displayWidth="300" wrap="inline" alt="Finished" />
+
+Finished. Below are the blocks it is built from: place the last one and it turns into this.
+
 <GameScene width="380" height="160" interactive={true}>
   <ImportStructureLib controller="valiertweaks:arcane_boiler" tier="3" />
 </GameScene>
@@ -61,7 +65,9 @@ There is nothing to swap, and nothing to get wrong. Every place takes the one bl
 2. Right-click it. The menu lists the missing blocks and outlines them in the world, and **Build it** places the ones you carry.
 3. Or use the <ItemImage id="structurelib:item.structurelib.constructableTrigger"/> <ItemLink id="structurelib:item.structurelib.constructableTrigger"/> on the controller. One projector in the stack shows it 3 long, five show it 7 long. Sneak and right-click to build from your inventory.
 
-You can make it longer later. Add the blocks and it notices by itself.
+The menu starts at 5 long: **-** and **+** beside it choose 3 to 7.
+
+To make a finished one longer, carry 3 Arcane Brick Casings and 6 Brass-Bound Boiler Shells for each step and press **Make it longer** in its menu. The tanks move back by themselves and it keeps its steam.
 
 ## Overclocking with magic
 

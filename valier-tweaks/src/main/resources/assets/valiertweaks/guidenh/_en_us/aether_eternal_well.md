@@ -10,6 +10,10 @@ navigation:
 
 # Aether Eternal Well
 
+<FloatingImage src="/pictures/aether_eternal_well.png" displayWidth="300" wrap="inline" alt="Finished" />
+
+Finished. Below are the blocks it is built from: place the last one and it turns into this.
+
 <GameScene width="380" height="160" interactive={true}>
   <ImportStructureLib controller="valiertweaks:grand_machine_7:8" />
 </GameScene>

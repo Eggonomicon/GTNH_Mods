@@ -25,6 +25,7 @@ public final class TweaksConfig {
     public static String lootSpawnerItem = "minecraft:diamond_block";
     public static int lootSpawnerItemCount = 1;
     public static double lootSpawnerSpeed = 1.0;
+    public static double lootSpawnerFocus = 1.0;
     public static boolean lootSpawnerNeedsPlayer = false;
     public static String[] lootSpawnerBlockedMobs = { "WitherBoss", "EnderDragon" };
     public static String lootSpawnerFilterItem = "minecraft:emerald_block";
@@ -270,6 +271,9 @@ public final class TweaksConfig {
         lootSpawnerSpeed = c.getFloat("lootSpawnerSpeed", cat, 1.0F, 0.05F, 20.0F,
             "1 = as fast as the spawner itself would spawn mobs (a vanilla spawner: up to 4 mobs every 10 to 40 "
                 + "seconds). 2 = twice as often.");
+        lootSpawnerFocus = c.getFloat("lootSpawnerFocus", cat, 1.0F, 0F, 4.0F,
+            "A loot spawner with a Keep list destroys everything else its mobs drop. The fewer items the list names, the faster its "
+                + "batches come: at 1, twice as fast for one item, 1.5 times for two, 1.33 times for three. 0: no faster.");
         lootSpawnerNeedsPlayer = c.getBoolean("lootSpawnerNeedsPlayer", cat, false,
             "Only make loot while a player is within 16 blocks, like a vanilla spawner. Off: whenever its chunk is "
                 + "loaded.");

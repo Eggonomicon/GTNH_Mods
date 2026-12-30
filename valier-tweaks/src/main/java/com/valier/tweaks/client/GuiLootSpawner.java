@@ -16,7 +16,7 @@ import com.valier.tweaks.pipe.PipeActionMessage;
 
 /**
  * A loot spawner's menu ({@link LootMenu}): what it is doing on top, then three tabs. Store: the loot it is keeping
- * (take it out). Allow and Void: its loot filter, with the pipe lists' toolbar and ghost slots (click with an item or
+ * (take it out). Keep (all else is voided) and Void: its loot filter, with the pipe lists' toolbar and ghost slots (click with an item or
  * drag one from NEI to set, right-click to clear). 2.5.0: the lists have pages (arrows and "2/3" under the slots, or
  * the mouse wheel over them).
  */
@@ -87,19 +87,26 @@ public class GuiLootSpawner extends ValierScreen {
 
     @Override
     List<String> snapshotTip() {
-        return lines(EnumChatFormatting.WHITE + "Snapshot", "The " + FaceConfig.LIST_NAMES[c.list] + " list becomes what",
+        return lines(EnumChatFormatting.WHITE + "Snapshot", "The " + listName(c.list) + " list becomes what",
             "the store holds now (each item once).");
+    }
+
+    /** 2.25.0: "Keep", as it voids everything else. */
+    @Override
+    String listName(int list) {
+        return list == FaceConfig.ALLOW ? "Keep" : FaceConfig.LIST_NAMES[list];
     }
 
     @Override
     List<String> listExplain(int list) {
-        List<String> out = lines(EnumChatFormatting.WHITE + FaceConfig.LIST_NAMES[list] + " list (" + listAt(list).entries() + ")");
+        List<String> out = lines(EnumChatFormatting.WHITE + listName(list) + " list (" + listAt(list).entries() + ")");
         if (list == FaceConfig.ALLOW) {
             out.add("Only the items it names come out (empty: all).");
-            out.add("Everything else is destroyed as it is made.");
+            out.add("Everything else is voided as it is made.");
+            out.add(EnumChatFormatting.GREEN + "The fewer items here, the faster: one is 2×, two 1.5×.");
         } else {
             out.add(EnumChatFormatting.LIGHT_PURPLE + "The items it names are destroyed as they");
-            out.add(EnumChatFormatting.LIGHT_PURPLE + "are made. Wins over the Allow list.");
+            out.add(EnumChatFormatting.LIGHT_PURPLE + "are made. Wins over the Keep list.");
         }
         out.add(EnumChatFormatting.GRAY + "Match NBT to pick e.g. one enchanted book.");
         return out;
@@ -276,14 +283,14 @@ public class GuiLootSpawner extends ValierScreen {
         if (c.store) return !filters ? "No loot filter: everything comes out"
             : "Voided in the last hour: " + number(c.voided);
         if (!c.note.isEmpty()) return c.note;
-        if (c.list == FaceConfig.ALLOW) return fl().active() ? "Only what this list names comes out" : "Empty: everything comes out";
+        if (c.list == FaceConfig.ALLOW) return fl().active() ? c.focus.isEmpty() ? "All else is voided" : "All else is voided: " + c.focus + "× as fast" : "Empty: everything comes out";
         return "What this list names is destroyed";
     }
 
     /** The same, short beside the page arrows (2.5.0; the long one shows on hover). */
     String shortInfo() {
         if (c.store || !c.note.isEmpty() || c.pages <= 1) return info();
-        if (c.list == FaceConfig.ALLOW) return fl().active() ? "Rest is voided" : "Empty: all out";
+        if (c.list == FaceConfig.ALLOW) return fl().active() ? "Rest is voided" + (c.focus.isEmpty() ? "" : ", " + c.focus + "×") : "Empty: all out";
         return "Voided as made";
     }
 
@@ -299,7 +306,7 @@ public class GuiLootSpawner extends ValierScreen {
         }
         int slot = ghostAt(mx, my);
         if (slot >= 0 && fl().get(slot) == null && mc.thePlayer.inventory.getItemStack() == null) {
-            drawHoveringText(lines(EnumChatFormatting.WHITE + FaceConfig.LIST_NAMES[c.list] + " slot " + (slot + 1)
+            drawHoveringText(lines(EnumChatFormatting.WHITE + listName(c.list) + " slot " + (slot + 1)
                 + (c.pages > 1 ? " (page " + (c.page + 1) + ")" : ""), "Click with an item (or drag one from NEI)", "to set it.",
                 EnumChatFormatting.GRAY + (c.pages > 1 ? "Right-click clears. Wheel: page." : "Right-click clears.")), mx, my,
                 fontRendererObj);

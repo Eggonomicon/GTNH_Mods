@@ -147,6 +147,15 @@ public class LootSpawnerTile extends TileEntityMobSpawner implements ISidedInven
         return 1 + speedLevel();
     }
 
+    /**
+     * 2.25.0: giving up the rest of its loot makes it faster. A Keep list that names one item: twice as fast, two items:
+     * half as fast again, and so on (config). A list of mods gives nothing: one entry could name all of its loot.
+     */
+    double focusFactor() {
+        int named = allow.kind == com.valier.tweaks.pipe.FaceConfig.Kind.ITEMS ? allow.entries() : 0;
+        return named > 0 ? 1 + TweaksConfig.lootSpawnerFocus / named : 1;
+    }
+
     /** True if this vanilla spawner carries the loot spawner mark. */
     public static boolean isMarked(TileEntityMobSpawner spawner) {
         MobSpawnerBaseLogic.WeightedRandomMinecart data = spawner.func_145881_a()

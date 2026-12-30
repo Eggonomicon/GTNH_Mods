@@ -67,6 +67,8 @@ final class GrandCrafting {
                 return new Object[] { 9, goodgenerator.loader.Loaders.CompAssline.copy(), ItemList.Robot_Arm_UHV };
             case MOLECULAR:
                 return new Object[] { 5, ItemList.LargeMolecularAssembler, ItemList.Emitter_IV };
+            case SMELTERY:
+                return new Object[] { 3, SmelteryWork.donor(), ItemList.Electric_Pump_HV };
             case DECAY:
                 return new Object[] { 4, DecayWork.donor(), ItemList.Conveyor_Module_EV };
             case PLASMA:
@@ -978,7 +980,7 @@ final class GrandCrafting {
                 ValierRecipes.assembler(BlockGrandMachine.item(k, 1), 60, gregtech.api.enums.TierEU.RECIPE_HV, parts);
                 continue;
             }
-            if (k == GrandKind.QUANTUM && !QuantumWork.available() || k == GrandKind.ARENA && !ArenaWork.available() || k == GrandKind.DECAY && !DecayWork.available()
+            if (k == GrandKind.QUANTUM && !QuantumWork.available() || k == GrandKind.ARENA && !ArenaWork.available() || k == GrandKind.DECAY && !DecayWork.available() || k == GrandKind.SMELTERY && !SmelteryWork.available()
                 || k == GrandKind.PLASMA && !PlasmaWork.available()) continue;
             Object[] o = of(k);
             int t = (Integer) o[0];

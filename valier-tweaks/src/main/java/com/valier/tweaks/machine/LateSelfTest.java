@@ -18,6 +18,7 @@ import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityChest;
+import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.valier.tweaks.SelfTest;
@@ -56,7 +57,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma }) {
+        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward }) {
             l.nanos = l.steps = 0;
             try {
                 q.go();
@@ -2915,6 +2916,118 @@ final class LateSelfTest {
         reload();
         check(run(o.out.copy(), 0, 100) == 3 * o.out.stackSize, "Waning Vault: three dusts, and a reload while they decay");
         check(!g.valid(0, new ItemStack(Items.redstone)), "Waning Vault: only dusts that decay");
+    }
+
+    // ---- the Essentia Smeltery ------------------------------------------------------------------------------------------------
+
+    private int essentia(ItemStack s) {
+        return SoloThaum.Transposer.sum(SoloThaum.Transposer.aspects(s));
+    }
+
+    private void smelt() {
+        TileGrandMachine g = stand(GrandKind.SMELTERY);
+        ItemStack[] mix = { new ItemStack(Items.blaze_powder), new ItemStack(Blocks.log), new ItemStack(Items.gold_ingot), new ItemStack(Blocks.cobblestone), new ItemStack(Items.ender_pearl), new ItemStack(Items.redstone),
+            new ItemStack(Items.wheat), new ItemStack(Items.bone), new ItemStack(Blocks.obsidian) };
+        String s = "";
+        nanos = steps = 0;
+        for (int tier = 3; tier <= 13; tier++) for (int level = 0; level < 4; level += 3) {
+            fresh(tier);
+            g.essentia.clear();
+            java.util.Map<String, Integer> want = new java.util.HashMap<>(), got = new java.util.HashMap<>();
+            int all = 0;
+            for (int i = 0; i < 9; i++) {
+                int n = Math.min(64, mix[i].getMaxStackSize());
+                g.slots[i] = many(mix[i].copy(), n);
+                if (!g.valid(i, g.slots[i])) s += "no place for " + mix[i].getDisplayName() + "; ";
+                thaumcraft.api.aspects.AspectList l = SoloThaum.Transposer.aspects(mix[i]);
+                for (thaumcraft.api.aspects.Aspect a : l.getAspects()) want.merge(a.getTag(), l.getAmount(a) * n, Integer::sum);
+                all += essentia(mix[i]) * n;
+            }
+            eu = magic = ticks = 0;
+            do {
+                step(level);
+                for (java.util.Map.Entry<String, Integer> e : g.essentia.entrySet()) got.merge(e.getKey(), e.getValue(), Integer::sum);
+                g.essentia.clear();
+            } while ((g.job != null || g.slots[8] != null) && ticks < 20_000);
+            double ours = all / (double) ticks, each = eu / all;
+            // theirs: 480 EU a tick for 32 ticks a point, each four times the EU a quarter of the time, 72 items a tick at the very most; 64 amps
+            double theirs = Math.min(64.0 * ItemVoltageCore.volts(tier) / (480 * 32), 72.0 * all / 528);
+            String line = String.format("core %d x%d: %d essentia in %d ticks, %.1f a tick for %.0f EU each; the Large Essentia Smeltery on 64 A %.1f a tick for 15,360 EU each", tier, level + 1, all, (int) ticks, ours, each, theirs);
+            SelfTest.log("RIVAL Thaumic Essentia Smeltery " + line);
+            if (!got.equals(want) || ours < theirs * 2 * (level == 0 ? 1 : 1.5) || each > 510) s += line + (got.equals(want) ? "" : " gives " + got + " for " + want) + "; ";
+        }
+        check(s.isEmpty(), "Essentia Smeltery: all the essentia and no more, at least twice the Large Essentia Smeltery's speed on 64 amps, for a thirtieth of the EU (" + s + ")");
+        check(nanos / 1000.0 / steps < 100, String.format("Essentia Smeltery: %.2f us a tick", nanos / 1000.0 / steps));
+        fresh(2);
+        g.slots[0] = new ItemStack(Items.blaze_powder, 4);
+        step(0);
+        check(g.job == null && g.why == TileSoloMachine.BETTER_CORE, "Essentia Smeltery: an MV core is too weak");
+        fresh(3);
+        g.essentia.clear();
+        g.fluidIn[0] = new FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER, 5500);
+        for (int i = 0; i < 3; i++) step(0);
+        reload();
+        for (int i = 0; i < 60; i++) step(0);
+        int water = essentia(new ItemStack(Blocks.water));
+        check(water > 0 && g.essentiaHeld() == 5 * water && g.fluidIn[0].amount == 500, "Essentia Smeltery: five buckets of water give " + g.essentiaHeld() + " essentia, half a bucket stays, and a reload changes nothing");
+        // full: nothing is eaten
+        fresh(8);
+        g.essentia.clear();
+        g.essentia.put("terra", SmelteryWork.CAP);
+        g.slots[0] = new ItemStack(Blocks.log, 64);
+        for (int i = 0; i < 10; i++) step(0);
+        check(g.slots[0].stackSize == 64 && g.job == null && g.why == TileRecipeMachine.FULL, "Essentia Smeltery: full, it takes nothing in");
+        check(!g.burnsEssentia() && g.takeEssentia("terra", 64) == 64, "Essentia Smeltery: tubes take essentia out, and it burns none of it");
+        g.essentia.clear();
+    }
+
+    // ---- the Nightward ------------------------------------------------------------------------------------------------------------
+
+    private static boolean spawns(World w, net.minecraft.entity.EntityLiving e, double x, double y, double z) {
+        e.setPosition(x, y, z);
+        net.minecraftforge.event.entity.living.LivingSpawnEvent.CheckSpawn c = new net.minecraftforge.event.entity.living.LivingSpawnEvent.CheckSpawn(e, w, (float) x, (float) y, (float) z);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(c);
+        return c.getResult() != cpw.mods.fml.common.eventhandler.Event.Result.DENY;
+    }
+
+    private void ward() {
+        TileSoloMachine b = solo(SoloKind.WARD);
+        m = b;
+        World w = t.world;
+        net.minecraft.entity.EntityLiving zombie = new net.minecraft.entity.monster.EntityZombie(w), bat = new net.minecraft.entity.passive.EntityBat(w), cow = new net.minecraft.entity.passive.EntityCow(w);
+        double x = b.xCoord + .5, y = b.yCoord + .5, z = b.zCoord + .5;
+        String s = "";
+        for (int tier = 1; tier <= 13; tier++) for (int mode = 0; mode < 4; mode++) for (int level = 0; level < 4; level++) {
+            SoloSelfTest.fresh(b);
+            if (tier > 1) SoloSelfTest.tier(b, tier);
+            b.mode = mode;
+            eu = 0;
+            for (int i = 0; i < 40; i++) step(level);
+            double share = 1 / Math.pow(2, mode), r = (32 + 64 * tier) * share * new double[] { 1, 1.25, 1.5, 2 }[level], theirs = 16 + 48 * tier, cost = eu / 40;
+            boolean in = spawns(w, zombie, x + r - 1, y, z), up = spawns(w, bat, x, y + r - 1, z), out = !spawns(w, zombie, x + r + 1, y, z), calf = !spawns(w, cow, x + 1, y, z);
+            if (in || up || out || calf || cost > Math.pow(4, tier) / 3.9 || mode == 0 && r < 1.3 * theirs || Math.abs(cost - Math.pow(4, tier - 1) * share * share) > .01 * cost + .01)
+                s += String.format("core %d mode %d x%d: %.0f blocks for %.2f EU a tick, GregTech's %.0f for %.0f (%b %b %b %b); ", tier, mode, level + 1, r, cost, theirs, Math.pow(4, tier), in, up, out, calf);
+            if (mode == 0 && level == 0) SelfTest.log(String.format("RIVAL Nightward core %d: %.0f blocks for %.0f EU a tick; the Monster Repellator %.0f for %.0f", tier, r, cost, theirs, Math.pow(4, tier)));
+        }
+        check(s.isEmpty(), "Nightward: 1.3 to 1.5 times the Repellator's reach for a quarter of the EU, less when told so, cattle left alone (" + s + ")");
+        SoloSelfTest.fresh(b);
+        SoloSelfTest.tier(b, 3);
+        b.mode = 0;
+        b.eu = b.charge = 0;
+        b.overclock = 0;
+        for (int i = 0; i < 40; i++) b.updateEntity();
+        check(!spawns(w, zombie, x + 55, y, z) && spawns(w, zombie, x + 57, y, z) && b.status == TileRecipeMachine.NO_POWER, "Nightward: without power it still keeps a quarter of its reach, 56 blocks at HV (the Repellator 40)");
+        // Many of them, far off, and a crowd of spawns
+        long from = System.nanoTime();
+        for (int i = 0; i < 20_000; i++) WardWork.warded(w, x + 5000, y, z + i);
+        double check = (System.nanoTime() - from) / 20_000.0;
+        nanos = steps = 0;
+        for (int i = 0; i < 400; i++) step(0);
+        check(check < 2000 && nanos / 1000.0 / steps < 20, String.format("Nightward: %.2f us a tick, %.0f ns for each spawn it looks at", nanos / 1000.0 / steps, check));
+        w.setBlockToAir(b.xCoord, b.yCoord, b.zCoord);
+        long until = w.getTotalWorldTime();
+        w.getWorldInfo().incrementTotalWorldTime(until + 60);
+        check(spawns(w, zombie, x + 5, y, z), "Nightward: broken, it is forgotten within two seconds");
     }
 
     private ItemStack coil(int kelvin) {

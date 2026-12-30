@@ -124,6 +124,7 @@
         "machines.solo_glyph_carver": [
           "machines.solo_inlay_bench",
           "machines.solo_oath_beacon",
+          "machines.solo_nightward",
           "machines.solo_aegis_bench",
           "machines.solo_aegis_locker",
           "machines.solo_name_eraser",
@@ -224,7 +225,8 @@
         ],
         "machines.grand_alchemical_dissolution_tank": [
           "machines.grand_astral_gas_siphon",
-          "machines.grand_waning_vault"
+          "machines.grand_waning_vault",
+          "machines.grand_thaumic_essentia_smeltery"
         ],
         "machines.grand_runic_pcb_factory": [
           "machines.grand_arcane_circuit_line",

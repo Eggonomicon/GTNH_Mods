@@ -181,10 +181,26 @@ abstract class GuiMachine extends ValierScreen {
         less.text = () -> "-";
         more.text = () -> "+";
         less.visible = more.visible = () -> !formed() && !fixed();
+        Widget longer = add(xSize - 92, 140, 84, 12, b -> send(MachineMenu.BUILD, i("Length") + 1, 0)); // 2.24.3
+        longer.visible = () -> main() && !fixed() && !(shape instanceof com.valier.tweaks.machine.GrandShape) && i("Length") < shape.max();
+        longer.text = () -> "Make it longer";
+        longer.tip = this::longerTip;
         Widget build = add(xSize - 92, 122, 84, 16, b -> send(MachineMenu.BUILD, size, 0));
         build.visible = () -> !formed();
         build.text = () -> "Build it";
         build.tip = () -> lines(EnumChatFormatting.WHITE + "Build it", "Places the blocks you carry", "where they belong.");
+    }
+
+    /** What one block more takes. */
+    private List<String> longerTip() {
+        int l = i("Length");
+        List<String> out = lines(EnumChatFormatting.WHITE + "Make it longer: " + l + " to " + (l + 1) + " (at most " + shape.max() + ")",
+            "Takes from your inventory:");
+        int[] now = shape.count(l), then = shape.count(l + 1);
+        for (int k = 0; k < now.length; k++) if (then[k] > now[k]) out.add((then[k] - now[k]) + " x " + shape.item(k)
+            .getDisplayName());
+        out.add(EnumChatFormatting.GRAY + "Its back moves along by itself. It keeps what it holds.");
+        return out;
     }
 
     private void leaveFields() {
@@ -269,7 +285,7 @@ abstract class GuiMachine extends ValierScreen {
         fontRendererObj.drawString("Inventory", (xSize - 160) / 2, 143, TEXT);
         if (!formed()) {
             if (!fixed()) {
-                fontRendererObj.drawString("Length to build", 10, 28, 0x303030);
+                fontRendererObj.drawString("Length, " + shape.min() + " to " + shape.max(), 10, 28, 0x303030);
                 fontRendererObj.drawString(String.valueOf(size), 145, 28, TEXT);
             }
             int[] miss = c.s.getIntArray("Missing" + size), all = needs();

@@ -134,6 +134,8 @@ abstract class GrandWork extends SoloWork {
                 return MachineProfile.gregTech() && SolarFactoryWork.available() ? new SolarFactoryWork() : null;
             case QUANTUM:
                 return MachineProfile.gregTech() && QuantumWork.available() ? new QuantumWork() : null;
+            case SMELTERY:
+                return MachineProfile.gregTech() && SmelteryWork.available() ? new SmelteryWork() : null;
             case DECAY:
                 return MachineProfile.gregTech() && DecayWork.available() ? new DecayWork() : null;
             case PLASMA:

@@ -200,6 +200,8 @@ final class SoloCrafting {
                 return new Object[] { emitter, ItemList.Sensor_LV };
             case REPLICATOR:
                 return new Object[] { emitter, ItemList.Field_Generator_LV };
+            case WARD:
+                return new Object[] { emitter, ItemList.MobRep_LV };
             case CHARGER:
                 return new Object[] { "wireGt04Tin", "batteryBasic" };
             case STATION:

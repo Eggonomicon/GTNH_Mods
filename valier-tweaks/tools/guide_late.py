@@ -81,7 +81,7 @@ def page(i, lay, kind):
             s += '| %s |' % {len(lay[0]) - 1: 'Back', 0: 'Front'}.get(d, '')
             s += ''.join(' %s |' % ' '.join({'C': 'C', '.': '-'}.get(q) or NAMES[q][0] for q in reversed(y[d])) for y in some) + '\n'
         s += '\n'
-    s += g.BUILD.replace(' One projector in the stack shows it 3 long, five show it 7 long.', '').replace('You can make it longer later. Add the blocks and it notices by itself.\n\n', '')
+    s += g.BUILD.replace(' One projector in the stack shows it 3 long, five show it 7 long.', '').replace('You can make it longer later: **Make it longer** in its menu takes the blocks for one more row from your inventory and moves its back along.\n\n', '')
     s += g.OC % oc + g.TAGS + '## Recipe\n\n<RecipesFor id="%s" />\n' % c
     g.write(i + '.md', s)
 

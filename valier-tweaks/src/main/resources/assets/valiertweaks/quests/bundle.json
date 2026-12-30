@@ -29,7 +29,7 @@
       "questIDLow:4": -7353412893166052931,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 156,
+      "x:3": 198,
       "y:3": 72
      },
      "1:10": {
@@ -37,7 +37,7 @@
       "questIDLow:4": -4812991852333077975,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 156,
+      "x:3": 198,
       "y:3": 30
      },
      "2:10": {
@@ -45,7 +45,7 @@
       "questIDLow:4": -6337171296094792848,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 114,
+      "x:3": 156,
       "y:3": 30
      },
      "3:10": {
@@ -53,7 +53,7 @@
       "questIDLow:4": -4855991855434346510,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 156,
+      "x:3": 198,
       "y:3": -12
      },
      "4:10": {
@@ -61,7 +61,7 @@
       "questIDLow:4": -6527162387812218125,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 72,
+      "x:3": 114,
       "y:3": 30
      },
      "5:10": {
@@ -69,7 +69,7 @@
       "questIDLow:4": -5372907332120775064,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 114,
+      "x:3": 156,
       "y:3": 72
      },
      "6:10": {
@@ -77,7 +77,7 @@
       "questIDLow:4": -7523118580242874424,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 72,
+      "x:3": 114,
       "y:3": 72
      },
      "7:10": {
@@ -85,7 +85,7 @@
       "questIDLow:4": -7340149844350025433,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 114,
+      "x:3": 156,
       "y:3": -12
      },
      "8:10": {
@@ -93,7 +93,7 @@
       "questIDLow:4": -4702504065762278837,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 72,
+      "x:3": 114,
       "y:3": -12
      },
      "9:10": {
@@ -101,7 +101,7 @@
       "questIDLow:4": -6123257232574396140,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 30,
+      "x:3": 72,
       "y:3": -12
      },
      "10:10": {
@@ -109,7 +109,7 @@
       "questIDLow:4": -7734949870558962083,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": -12,
+      "x:3": 30,
       "y:3": -12
      },
      "11:10": {
@@ -117,7 +117,7 @@
       "questIDLow:4": -7862643874550322822,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 30,
+      "x:3": 72,
       "y:3": 30
      },
      "12:10": {
@@ -125,7 +125,7 @@
       "questIDLow:4": -7813839681245281407,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": -12,
+      "x:3": 30,
       "y:3": 30
      },
      "13:10": {
@@ -133,7 +133,7 @@
       "questIDLow:4": -6321939167960422973,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 198,
+      "x:3": 240,
       "y:3": 72
      },
      "14:10": {
@@ -141,7 +141,7 @@
       "questIDLow:4": -8999572052661055455,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 198,
+      "x:3": 240,
       "y:3": 30
      },
      "15:10": {
@@ -149,7 +149,7 @@
       "questIDLow:4": -6379828275455152514,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 198,
+      "x:3": 240,
       "y:3": -12
      },
      "16:10": {
@@ -157,7 +157,7 @@
       "questIDLow:4": -6282795277732054240,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 240,
+      "x:3": 282,
       "y:3": 72
      },
      "17:10": {
@@ -165,7 +165,7 @@
       "questIDLow:4": -4702357488680793586,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 282,
+      "x:3": 324,
       "y:3": 72
      },
      "18:10": {
@@ -173,7 +173,7 @@
       "questIDLow:4": -6894653088299666850,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 240,
+      "x:3": 282,
       "y:3": -12
      },
      "19:10": {
@@ -181,7 +181,7 @@
       "questIDLow:4": -5578833664022798488,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 240,
+      "x:3": 282,
       "y:3": 30
      },
      "20:10": {
@@ -189,7 +189,7 @@
       "questIDLow:4": -8391060365255592269,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 282,
+      "x:3": 324,
       "y:3": 30
      },
      "21:10": {
@@ -197,7 +197,7 @@
       "questIDLow:4": -8787518925382542594,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 282,
+      "x:3": 324,
       "y:3": -12
      },
      "22:10": {
@@ -205,7 +205,7 @@
       "questIDLow:4": -8409487993830001388,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 324,
+      "x:3": 366,
       "y:3": -12
      },
      "23:10": {
@@ -213,7 +213,7 @@
       "questIDLow:4": -5410842032745873708,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 324,
+      "x:3": 366,
       "y:3": 30
      },
      "24:10": {
@@ -221,7 +221,7 @@
       "questIDLow:4": -7622596665476005290,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 198,
+      "x:3": 156,
       "y:3": 156
      },
      "25:10": {
@@ -229,7 +229,7 @@
       "questIDLow:4": -4807765114968097814,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 198,
+      "x:3": 156,
       "y:3": 198
      },
      "26:10": {
@@ -237,7 +237,7 @@
       "questIDLow:4": -7243004166483593807,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 198,
+      "x:3": 156,
       "y:3": 114
      },
      "27:10": {
@@ -245,7 +245,7 @@
       "questIDLow:4": -6532711302633228955,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 156,
+      "x:3": 114,
       "y:3": 156
      },
      "28:10": {
@@ -253,7 +253,7 @@
       "questIDLow:4": -6792083622450973981,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 156,
+      "x:3": 114,
       "y:3": 198
      },
      "29:10": {
@@ -261,7 +261,7 @@
       "questIDLow:4": -8725678964387590237,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 156,
+      "x:3": 114,
       "y:3": 114
      },
      "30:10": {
@@ -269,7 +269,7 @@
       "questIDLow:4": -9209600871258672033,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 114,
+      "x:3": 72,
       "y:3": 114
      },
      "31:10": {
@@ -277,7 +277,7 @@
       "questIDLow:4": -4914984202707567511,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 114,
+      "x:3": 72,
       "y:3": 156
      },
      "32:10": {
@@ -285,7 +285,7 @@
       "questIDLow:4": -7419507162858567770,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 72,
+      "x:3": 30,
       "y:3": 156
      },
      "33:10": {
@@ -293,7 +293,7 @@
       "questIDLow:4": -7784369720802282673,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 72,
+      "x:3": 30,
       "y:3": 114
      },
      "34:10": {
@@ -301,7 +301,7 @@
       "questIDLow:4": -7896586073013493347,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 30,
+      "x:3": -12,
       "y:3": 114
      },
      "35:10": {
@@ -309,8 +309,16 @@
       "questIDLow:4": -8274593778688077826,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 30,
+      "x:3": -12,
       "y:3": 156
+     },
+     "36:10": {
+      "questIDHigh:4": -2669064972737750946,
+      "questIDLow:4": -4713872964488369432,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 198,
+      "y:3": 114
      }
     }
    }
@@ -1409,8 +1417,8 @@
       "questIDLow:4": -7385363040155844443,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 408,
-      "y:3": 492
+      "x:3": 450,
+      "y:3": 576
      },
      "99:10": {
       "questIDHigh:4": 8518856596287674003,
@@ -1442,7 +1450,7 @@
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 492,
-      "y:3": 492
+      "y:3": 576
      },
      "103:10": {
       "questIDHigh:4": 4394899584135747662,
@@ -1497,8 +1505,8 @@
       "questIDLow:4": -6033458202217070844,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 408,
-      "y:3": 618
+      "x:3": 492,
+      "y:3": 492
      },
      "110:10": {
       "questIDHigh:4": 4236884278618447412,
@@ -1513,50 +1521,58 @@
       "questIDLow:4": -8984886695423140036,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 450,
-      "y:3": 576
+      "x:3": 408,
+      "y:3": 534
      },
      "112:10": {
+      "questIDHigh:4": 3675639213142265952,
+      "questIDLow:4": -5512723543845050878,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 408,
+      "y:3": 576
+     },
+     "113:10": {
       "questIDHigh:4": -1128391282550941622,
       "questIDLow:4": -4881353625724631792,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 408,
-      "y:3": 534
+      "y:3": 492
      },
-     "113:10": {
+     "114:10": {
       "questIDHigh:4": 8129842769177303407,
       "questIDLow:4": -7713850853047015652,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 492,
-      "y:3": 576
-     },
-     "114:10": {
-      "questIDHigh:4": 5892176440200089708,
-      "questIDLow:4": -6998096550648954905,
-      "sizeX:3": 24,
-      "sizeY:3": 24,
-      "x:3": 492,
+      "x:3": 408,
       "y:3": 618
      },
      "115:10": {
-      "questIDHigh:4": -2251874577377831141,
-      "questIDLow:4": -4732346823184832799,
+      "questIDHigh:4": 5892176440200089708,
+      "questIDLow:4": -6998096550648954905,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 450,
       "y:3": 618
      },
      "116:10": {
+      "questIDHigh:4": -2251874577377831141,
+      "questIDLow:4": -4732346823184832799,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 450,
+      "y:3": 660
+     },
+     "117:10": {
       "questIDHigh:4": 7178605155889143156,
       "questIDLow:4": -6173913014845755076,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 408,
-      "y:3": 576
+      "x:3": 492,
+      "y:3": 618
      },
-     "117:10": {
+     "118:10": {
       "questIDHigh:4": 8145077234405562835,
       "questIDLow:4": -7802812531224553812,
       "sizeX:3": 24,
@@ -1564,7 +1580,7 @@
       "x:3": 618,
       "y:3": 324
      },
-     "118:10": {
+     "119:10": {
       "questIDHigh:4": -4745663087650840792,
       "questIDLow:4": -5328694450565117408,
       "sizeX:3": 24,
@@ -1572,7 +1588,7 @@
       "x:3": 828,
       "y:3": 408
      },
-     "119:10": {
+     "120:10": {
       "questIDHigh:4": 4201245024567386048,
       "questIDLow:4": -6749972969520369036,
       "sizeX:3": 24,
@@ -1580,7 +1596,7 @@
       "x:3": 870,
       "y:3": 408
      },
-     "120:10": {
+     "121:10": {
       "questIDHigh:4": 367147497559183539,
       "questIDLow:4": -8983423265902222826,
       "sizeX:3": 24,
@@ -1588,7 +1604,7 @@
       "x:3": 912,
       "y:3": 324
      },
-     "121:10": {
+     "122:10": {
       "questIDHigh:4": -6757843741903334429,
       "questIDLow:4": -8496817584330042593,
       "sizeX:3": 24,
@@ -2631,6 +2647,14 @@
       "y:3": 198
      },
      "126:10": {
+      "questIDHigh:4": 8068170767399935831,
+      "questIDLow:4": -4645118649726540563,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 534,
+      "y:3": 72
+     },
+     "127:10": {
       "questIDHigh:4": -6026066687932738805,
       "questIDLow:4": -7106250899783070877,
       "sizeX:3": 36,
@@ -2638,7 +2662,7 @@
       "x:3": 66,
       "y:3": 150
      },
-     "127:10": {
+     "128:10": {
       "questIDHigh:4": -6620809385830362782,
       "questIDLow:4": -6041867688182322278,
       "sizeX:3": 36,
@@ -2646,7 +2670,7 @@
       "x:3": 276,
       "y:3": 150
      },
-     "128:10": {
+     "129:10": {
       "questIDHigh:4": 6206588324264632302,
       "questIDLow:4": -7235763486233491840,
       "sizeX:3": 36,
@@ -2654,7 +2678,7 @@
       "x:3": 486,
       "y:3": 150
      },
-     "129:10": {
+     "130:10": {
       "questIDHigh:4": 8890548198443143926,
       "questIDLow:4": -5783336493201444722,
       "sizeX:3": 36,
@@ -2662,7 +2686,7 @@
       "x:3": 696,
       "y:3": 150
      },
-     "130:10": {
+     "131:10": {
       "questIDHigh:4": 6875415669092668156,
       "questIDLow:4": -8457518170086124654,
       "sizeX:3": 36,
@@ -5694,7 +5718,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Craft a §6Grid Controller§r.\n\n1. Recipe: MV hull, 2 MV emitters and an MV field generator.\n2. On a network, it charges your team's online players' items every half second, in any dimension: armour, inventory and baubles (GregTech, IC2 and RF items).\n3. Each player can turn it off for themselves (\"not me\") in its menu.",
+     "desc:8": "§eWhy§r\nArmour, drills and jetpacks run dry just when you are far from home. A controller fills them wherever you are, in any dimension, with nobody near a charger. It does the work of GregTech's Wireless Charger with no range to stay in.\n\n§eGoal:§r Craft a §6Grid Controller§r.\n\n1. Recipe: MV hull, 2 MV emitters and an MV field generator.\n2. Give it the name of a network that has a §6Grid Cell§r. It charges the items of your team's online players twice a second: armour first, then the inventory, then baubles. GregTech, IC2 and RF items all work.\n3. How fast depends on the best plug, point or cell of the network: 4 amps of its voltage for §6each player§r, and never less than 8,192 EU a tick.\n4. Each player can turn it off for themselves (\"not me\") in its menu. A limit set there is for the whole team together.\n\n§eCheck the result:§r Put an empty battery in your inventory and go to the Nether. It fills there.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -6614,6 +6638,74 @@
       }
      },
      "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -6116582967261242733,
+     "questIDLow:4": -7353412893166052931
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nA mob farm needs darkness, room and a way to kill, and its mobs slow the server down. A Loot Spawner makes the loot without the mob, and can throw away everything but the one item you came for.\n\n§eTry it§r\nFind a mob spawner. Sneak and right-click it with a §6Block of Diamond§r. Put a chest or a pipe against it.\n\n§eUse it§r\n1. Right-click it. On the §6Keep§r tab, click a slot with the item you want or drag it from NEI. All else is voided.\n2. The fewer items you name there, the faster it works: 2x for one, 1.5x for two.\n3. The + buttons add Looting (Blocks of Lapis) and Speed (Cursed Earth). XP bottles take a Block of Gold.\n4. A wrench picks it up with its mob and settings.\n\n§eCheck the result§r\nFor a wisp spawner, put one Ethereal Essence in Keep. Only essence arrives, of every aspect. The line under the slots says how fast it now is.\n\n§eIf it stalls§r\nThe top of the menu says why: nothing takes items beside it, or everything is full.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:loot_spawner"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§a§lValier Loot Spawner",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -2669064972737750946,
+   "questIDLow:4": -4713872964488369432,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
     }
    }
   },
@@ -23366,6 +23458,93 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nLighting up a whole base takes thousands of torches, and one dark corner is enough for a Creeper. The Nightward keeps monsters from spawning at all, half as far again as GregTech's Monster Repellator for a quarter of its EU. You can also tell it to reach less, so a mob farm nearby goes on working.\n\n§eTry it§r\nCraft it with an LV Monster Repellator and place it in the middle of your base. Give it 1 EU a tick by cable or Grid Point.\n\n§eUse it§r\n1. As crafted it covers 96 blocks every way, up and down too. Each better core adds 64.\n2. Choose Full, Half, Quarter or Eighth reach in the menu. Half costs a quarter of the EU.\n3. Keep mob farms outside: spawners in its reach stop as well.\n\n§eCheck the result§r\nThe menu says how far it reaches. Wait out a night in the dark inside it: nothing new appears. What was there before stays until you deal with it.\n\n§eOverclock it§r\nOn magic x2, x3 and x4 reach a quarter, half and twice as far again for the same EU.\n\n§eIf it stalls§r\nWithout power it keeps only a quarter of its reach. A redstone signal can switch it off, if its menu says so.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_8"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§9§lArcane Nightward",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "OR",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 3675639213142265952,
+   "questIDLow:4": -5512723543845050878,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_8"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524,
+     "type:1": 1
+    },
+    "1:10": {
+     "questIDHigh:4": 3782212126760851600,
+     "questIDLow:4": -7492668548753904212
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
      "desc:8": "§eWhy§r\nA lamp that shows how strong a signal is, from 0 to 15, and not just on or off. A dark one costs the server nothing.\n\n§eTry it§r\nCraft it with a Redstone Lamp and place it beside a lever.\n\n§eCheck the result§r\nPull the lever: full light. Now run redstone dust between them and move the lantern away. It dims by one step a block.\n\n§eIf it stalls§r\nIf it stays lit, something else beside it gives a signal.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
      "globalShare:1": 1,
      "icon:10": {
@@ -37148,7 +37327,94 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -6620809385830362782,
+     "questIDLow:4": -6041867688182322278,
+     "type:1": 1
+    },
+    "1:10": {
+     "questIDHigh:4": -680513338829547893,
+     "questIDLow:4": -9011997186850061975
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nOne infusion can eat hundreds of points of essentia, and a Transposer or an Alchemical Furnace gives them a few at a time. GregTech's Large Essentia Smeltery is quick, but it takes 15,360 EU for every point and drains an aura node until it stops. This one takes 500 EU a point, needs no node, and swallows 576 items at once.\n\n§eTry it§r\nPut a Large Essentia Smeltery with two HV Electric Pumps, an HV hull, HV circuits, Runic Brass and a Runic Brass Core on a crafting table. It is five wide, five deep and five high. Hold G on it for the floors. Fit an HV core.\n\n§eUse it§r\n1. Make a few Valier essentia barrels and give each a tag. Name them all under Essentia to, with commas between them.\n2. Put in a stack of anything that has aspects. Mixed items are fine: nine kinds at once.\n3. For a farm, name the barrel with your crops or mob drops under Items from. Water and lava by pipe work as well.\n\n§eCheck the result§r\nHold Shift over a log to see its aspects, then smelt 64 of them. The barrels gain exactly 64 times that.\n\n§eOverclock it§r\nOn magic it goes up to four times as fast for the same EU. It never gives more essentia than there was: feed it embers, shards or blaze powder, not essentia.\n\n§eIf it stalls§r\nFull means an aspect has no barrel. Add an empty one, or set a full one to void its overflow.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 11,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_8"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§d§lThaumic Essentia Smeltery",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "OR",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 8068170767399935831,
+   "questIDLow:4": -4645118649726540563,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 11,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_8"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
   }
  ],
- "version": "b8f44b7e252fab83"
+ "version": "438ccee30341a218"
 }

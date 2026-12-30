@@ -103,6 +103,7 @@ Breaks items down into **all** the essentia in them, with none lost.
 - Jars and essentia barrels touching it are filled too.
 - Essentia tubes can take from any side.
 - It holds 4,096 and stops when it is full.
+- For whole loads there is the [Essentia Smeltery](thaumic_essentia_smeltery.md).
 
 <RecipesFor id="valiertweaks:arcane_machine_3:13" />
 

@@ -10,6 +10,10 @@ navigation:
 
 # Astral Separatorium
 
+<FloatingImage src="/pictures/astral_separatorium.png" displayWidth="300" wrap="inline" alt="Finished" />
+
+Finished. Below are the blocks it is built from: place the last one and it turns into this.
+
 <GameScene width="380" height="160" interactive={true}>
   <ImportStructureLib controller="valiertweaks:grand_machine_8:6" />
 </GameScene>
@@ -35,7 +39,7 @@ Takes things apart and puts them together: spins, electrolyzes, mixes, bathes, w
 
 One recipe takes 12% of the time and 80% of the EU a tick that GregTech lists.
 
-**Centrifuge** is better still: 65% of the EU, and from a **ZPM core** up three times as many at once. From UIV on each core also doubles the speed. That is more than twice what a Spinmatron-2737 does with the best rotors there are. It needs no rotors, no spin fluid and no coils, and it does the Spinmatron's heavy recipes as well. At that size send its goods to tagged barrels: its nine slots alone pass on 576 items a tick.
+**Centrifuge** is better still: 65% of the EU, and from a **ZPM core** up three times as many at once. A UIV core doubles the speed as well, and a UMV core makes it eight times. That is more than twice what a Spinmatron-2737 does with the best rotors there are. It needs no rotors, no spin fluid and no coils, and it does the Spinmatron's heavy recipes as well. At that size send its goods to tagged barrels: its nine slots alone pass on 576 items a tick.
 
 **Items from** and **Fluid from** fill it from barrels you tag, **Items to** and **Fluid to** empty it. The filter says what it may take. Pipes, hoppers and ME interfaces work too.
 

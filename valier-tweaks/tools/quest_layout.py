@@ -14,6 +14,8 @@ quest_layout.json, for each page (the key of its line):
   "main"    quests on the page's backbone, which runs to the right
   "also"    quests of another page shown here too
   "big"     hubs drawn larger
+  "fold"    how many rows a long page is folded into, like a snake: cut only where one line runs on
+  "place"   a quest's place beside another: {"quest": ["the other", right, down]}, for one that hangs on nothing here
   "fixed"   every quest's place, in cells, instead of all that
 Python 3, standard library only (Pillow for --draw).
 """
@@ -236,6 +238,14 @@ def main():
         for q in qs:  # an earlier run's own links go
             q["requires"] = [r for r in q.get("requires", []) if not (isinstance(r, dict) and r.get("type") == "beside")]
         at, beside, lines = page(line, qs, by_key, c)
+        for q in c.get("place", {}):
+            assert not any(at[q] in l for l in lines), f"{q} has a line to another quest"
+            at.pop(q)
+        if c.get("fold"):
+            at, lines = fold(at, lines, c["fold"])
+        for q, (other, right, down) in c.get("place", {}).items():
+            at[q] = (at[other][0] + right, at[other][1] + down)
+            assert list(at.values()).count(at[q]) == 1, f"{q} is on another quest"
         cell = c.get("cell", 42)
         taken = [(a, b) for a, b in lines]
         for k, (x, y) in at.items():
@@ -281,6 +291,26 @@ def main():
             if l != j["line"]:
                 q["line"] = l
         f.write_text(json.dumps(j, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
+def fold(at, lines, rows):
+    """Cuts a long page into rows and turns every second one round, so the backbone runs on at the edge."""
+    x0, x1 = min(x for x, _ in at.values()), max(x for x, _ in at.values())
+    cuts = [c for c in range(x0 + 1, x1 + 1) if sum(min(a[0], b[0]) < c <= max(a[0], b[0]) for a, b in lines) == 1
+            and all(a[1] == b[1] for a, b in lines if min(a[0], b[0]) < c <= max(a[0], b[0]))]
+    best = [min(cuts, key=lambda c: abs(c - x0 - (x1 + 1 - x0) * i / rows)) for i in range(1, rows)]
+    edges = [x0] + sorted(set(best)) + [x1 + 1]
+    new, bottom, edge = {}, None, 0
+    for i, (a, b) in enumerate(zip(edges, edges[1:])):
+        part = {q: p for q, p in at.items() if a <= p[0] < b}
+        top = min(y for _, y in part.values())
+        down = 0 if bottom is None else bottom + 2 - top
+        for q, (x, y) in part.items():
+            new[q] = (edge + (x - a) * (1 if i % 2 == 0 else -1), y + down)
+        edge += (b - a - 1) * (1 if i % 2 == 0 else -1)
+        bottom = max(y + down for _, y in part.values())
+    name = {p: q for q, p in at.items()}
+    return new, [(new[name[a]], new[name[b]]) for a, b in lines]
 
 
 def draw(line, at, lines, by_key, conf, folder):

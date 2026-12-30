@@ -72,6 +72,8 @@ abstract class SoloWork {
                 return Loader.isModLoaded("Thaumcraft") ? new SoloThaum.Infuser() : null;
             case REGULATOR:
                 return new SoloAid.Regulator();
+            case WARD:
+                return new WardWork();
             case CHARGER:
                 return new SoloAid.Charger();
             case SOLAR_BOILER:

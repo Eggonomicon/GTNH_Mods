@@ -120,7 +120,9 @@ public enum SoloKind implements MachineKind {
     TESSERACT_GENERATOR("fold_anchor", "Fold Anchor", 0xFFD08D, 0, false),
     TESSERACT_TERMINAL("fold_mirror", "Fold Mirror", 0x77E2E0, 0, false),
     SALT_PROCESSOR("salt_processor", "Runic Salt Processor", 0x78DD96, 2, true),
-    COLD_TRAP("cold_trap", "Crystal Cold Trap", 0x88DAFF, 2, true);
+    COLD_TRAP("cold_trap", "Crystal Cold Trap", 0x88DAFF, 2, true),
+    // 2.25.0
+    WARD("nightward", "Nightward", 0xA8B4FF, 0, false, "Full reach", "Half reach", "Quarter reach", "Eighth reach");
 
     public static boolean salt(MachineKind k) {
         return k == SALT_PROCESSOR || k == COLD_TRAP;
@@ -212,6 +214,8 @@ public enum SoloKind implements MachineKind {
                 return "Keeps Forestry's bees, whatever the weather, light or flowers.";
             case REGULATOR:
                 return "Valier machines touching it work 20% faster, up to 50% on magic.";
+            case WARD:
+                return "Keeps monsters and bats from spawning around it.";
             case TRANSPOSER:
                 return "Breaks items down into all their essentia.";
             case INFUSER:
@@ -352,7 +356,7 @@ public enum SoloKind implements MachineKind {
 
     /** It does its work a few at a time, more with each core; the rest work in their own way. */
     public boolean batches() {
-        return this != TESSERACT_GENERATOR && this != TESSERACT_TERMINAL && this != BEAM && this != LOCKER && this != OWNER_DETECTOR && this != SIGNAL_LAMP && this != BIO_LAB && this != SEISMIC && this != NAME_REMOVER && this != MODIFICATION_TABLE && this != AUTO_CHISEL && this != DRAWER_FRAMER && this != ITEM_ROUTER && this != RECIPE_FILTER && !genetics(this) && this != RAY_OVEN && this != FROST_PARLOUR && this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
+        return this != WARD && this != TESSERACT_GENERATOR && this != TESSERACT_TERMINAL && this != BEAM && this != LOCKER && this != OWNER_DETECTOR && this != SIGNAL_LAMP && this != BIO_LAB && this != SEISMIC && this != NAME_REMOVER && this != MODIFICATION_TABLE && this != AUTO_CHISEL && this != DRAWER_FRAMER && this != ITEM_ROUTER && this != RECIPE_FILTER && !genetics(this) && this != RAY_OVEN && this != FROST_PARLOUR && this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
     }
 
     /** Null when there is none of that number. */

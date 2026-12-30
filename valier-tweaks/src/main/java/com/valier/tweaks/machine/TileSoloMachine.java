@@ -406,7 +406,7 @@ public class TileSoloMachine extends TileRecipeMachine
     private static int aidPeriod(MachineKind k) {
         if (k == SoloKind.CHARGER || k == GrandKind.EXCHANGER) return 5;
         if (k == SoloKind.REGULATOR) return 10;
-        if (k == SoloKind.STATION || k == GrandKind.CLEANROOM) return 20;
+        if (k == SoloKind.STATION || k == SoloKind.WARD || k == GrandKind.CLEANROOM) return 20;
         return 0;
     }
 
@@ -587,7 +587,7 @@ public class TileSoloMachine extends TileRecipeMachine
     boolean burnsEssentia() {
         if (kind() == SoloKind.LOCKER) return false;
         if (PowerRules.vesper(kind()) != 0 || PowerRules.storm(kind())) return false;
-        return kind() != SoloKind.TRANSPOSER && kind() != SoloKind.INFUSER;
+        return kind() != SoloKind.TRANSPOSER && kind() != SoloKind.INFUSER && kind() != GrandKind.SMELTERY;
     }
 
     @Override

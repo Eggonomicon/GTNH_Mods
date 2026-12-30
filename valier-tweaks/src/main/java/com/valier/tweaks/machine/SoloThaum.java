@@ -45,7 +45,7 @@ final class SoloThaum {
     static final class Transposer extends SoloWork {
 
         static final int CAP = 4_096, EUT = 16, EACH = 2;
-        private final Map<Long, AspectList> known = new HashMap<>();
+        private static final Map<Long, AspectList> known = new HashMap<>();
 
         static AspectList of(ItemStack s) {
             ItemStack one = s.copy();
@@ -54,7 +54,7 @@ final class SoloThaum {
             return ThaumcraftCraftingManager.getBonusTags(one, l);
         }
 
-        private AspectList aspects(ItemStack s) {
+        static AspectList aspects(ItemStack s) {
             if (s.hasTagCompound()) return of(s);
             AspectList l = known.get(key(s));
             if (l == null) {
@@ -66,7 +66,7 @@ final class SoloThaum {
             return l;
         }
 
-        private static int sum(AspectList l) {
+        static int sum(AspectList l) {
             int n = 0;
             if (l != null) for (Aspect a : l.getAspects()) if (a != null) n += l.getAmount(a);
             return n;

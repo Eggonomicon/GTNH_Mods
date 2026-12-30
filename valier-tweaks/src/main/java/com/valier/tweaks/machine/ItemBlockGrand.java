@@ -351,6 +351,12 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "Radium leaves 25 mB of helium a dust, and up to 3 times that on magic.");
             return;
         }
+        if (k == GrandKind.SMELTERY) {
+            tip.add(g + "HV+ | Up to 576 items or buckets at once into all the essentia in them, mixed as they come.");
+            tip.add(l + "240 essentia a second at HV, four times that with each better core, for 500 EU a point.");
+            tip.add(l + "To essentia barrels by the Essentia to tag, or by tube from a hatch. No aura node, no flux.");
+            return;
+        }
         if (k == GrandKind.PLASMA) {
             tip.add(g + "UIV+ | The recipes of the Transcendent Plasma Mixer and the Plasma Forge, for 80% of the EU in 40% of the time.");
             tip.add(l + "Catalyst at half price from the first recipe on. 16 heating coils go in the middle tray to forge.");

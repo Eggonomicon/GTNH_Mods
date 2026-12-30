@@ -14,6 +14,9 @@ Sorted 30 Dec 2026 from Codex's `gap-status.csv` (53 open, 5 partial, 1 staged, 
 | Transcendent Plasma Mixer (1006), Plasma Forge (1004) | Astral Worldheart | `soloworks`: 9 mixes, 81 forgings; at least 4.9 times the forge's speed |
 | Spinmatron-2737 (1033) | Astral Separatorium, **Centrifuge** | `soloworks`: its heavy recipes too |
 | Compact Fusion Computers (32019 and up), FusionTech (965) | Aether Fusion Ring with compact computers in it | `soloworks`: twice the speed, 75% of the EU |
+| Monster Repellator (1135 to 1137, 1146 to 1150) | Nightward | `soloworks`: 1.3 to 1.5 times the reach for a quarter of the EU |
+| Large Essentia Smeltery (32024) | Thaumic Essentia Smeltery | `soloworks`: at least twice its speed on 64 amps, 500 EU a point against 15,360 |
+| Wireless Charger | Grid Controller, now as fast as its network | `grid`: twice the UV charger, every world, no range |
 | Volcanus (963) | Infernal Furnace, Skyfire Foundry | same recipes (blast furnace) |
 | Hi-Amp Transformer (877), Naquadah Reactor (1188), Modification Table (12071), Name Remover (12070) | Transformer, Resonance Reactors I to V, Aegis Bench, Name Eraser | `soloworks` |
 
@@ -47,10 +50,6 @@ Each recipe is run in our machine and must give GregTech's goods and chances, in
 | Electric Auto Workbench | Worktable |
 | Teleporter | Fold Anchor and Mirror move goods; nothing of ours moves people |
 | Extreme Entity Crusher (14201) | Duskbell Arena (2.25.0): every mob of its table compared, no mob in the world |
-
-## Recheck: nothing of ours
-
-Monster Repellator, Large Essentia Smeltery, Wireless Charger. The first two are small jobs; the third needs a look at how it finds players, for TPS.
 
 ## Open: groups to plan as one project each
 

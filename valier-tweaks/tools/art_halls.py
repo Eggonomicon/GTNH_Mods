@@ -606,9 +606,96 @@ def worldheart():
                    '#.############.#', '#...########...#', '.#...######...#.', '.#.....##.....#.', '..#....##....#..', '...#...##...#...', '....##....##....', '......####......'])
 
 
+
+def smeltery():
+    """A great cauldron over violet fire, six phials of essentia on a wheel over it, a retort at each corner."""
+    m = Model('thaumic_essentia_smeltery', 5, 5, 5, 0xC58CFF)
+    c = 40
+    m.plate(80, 80)
+    m.panel(c)
+    # the hearth: a ring of ribs with fire between them
+    m.tube('hull_dark', Y, c, 0, c, 9, 12, 24, 22, sides=20)
+    m.tube('gold', Y, c, 0, c, 11.6, 13, 22.8, sides=20)
+    for k in range(8):
+        a = k * math.pi / 4 + math.pi / 8
+        x, z = c + 17.5 * math.cos(a), c + 17.5 * math.sin(a)
+        m.tube('hull_dark', Y, x, 0, z, 12.6, 22, 2.8, 2, sides=8)
+        m.tube('gold', Y, x, 0, z, 20.6, 22.4, 2.7, sides=8)
+    # the cauldron on them
+    for y0, y1, r0, r1 in ((22, 25, 11, 16.4), (25, 31, 16.4, 19.6), (31, 38, 19.6, 19.6), (38, 42, 19.6, 17.4)):
+        m.tube('hull', Y, c, 0, c, y0, y1, r0, r1, sides=24)
+    m.tube('gold', Y, c, 0, c, 30, 31.6, 20.2, sides=24)
+    m.tube('copper', Y, c, 0, c, 41.6, 44.6, 19.6, inner=16.4, sides=24)
+    m.tube('gold', Y, c, 0, c, 44, 45.4, 20.2, inner=16, sides=24)
+    m.tube('chamber_void', Y, c, 0, c, 41.6, 43, 16.6, sides=24)
+    for k in range(6):
+        a = k * math.pi / 3
+        x, z = c + 19.4 * math.cos(a), c + 19.4 * math.sin(a)
+        m.tube('steel', Y, x, 0, z, 33, 37, 2.2, sides=8)
+        m.tube('stud', Y, x, 0, z, 37, 38.4, 1.5, .8, sides=8)
+    # corner retorts, each piped to the rim
+    for x in (12, 68):
+        for z in (12, 68):
+            dx, dz = (1 if x < c else -1), (1 if z < c else -1)
+            m.box('hull_dark', x - 8, 9, z - 8, x + 8, 13, z + 8)
+            m.box('gold', x - 8.5, 12, z - 8.5, x + 8.5, 13.6, z + 8.5)
+            m.tube('steel', Y, x, 0, z, 13.6, 17, 6.4, 5.4, sides=12)
+            m.tube('lens', Y, x, 0, z, 17, 30, 5.2, sides=12)
+            m.tube('gold', Y, x, 0, z, 22.6, 24, 5.8, sides=12)
+            m.tube('copper', Y, x, 0, z, 30, 36, 6.2, 2.4, sides=12)
+            m.tube('copper', Y, x, 0, z, 36, 52, 1.9, sides=8)
+            m.box('copper', min(x, x + 15 * dx) - (1.6 if dx < 0 else 0), 49.4, z - 1.6, max(x, x + 15 * dx) + (1.6 if dx > 0 else 0), 52.6, z + 1.6)
+            m.box('copper', x + 15 * dx - 1.6, 49.4, min(z, z + 15 * dz), x + 15 * dx + 1.6, 52.6, max(z, z + 15 * dz))
+            m.tube('copper', Y, x + 15 * dx, 0, z + 15 * dz, 44, 52, 1.9, sides=8)
+            m.tube('gold', Y, x, 0, z, 47.6, 49.4, 2.8, sides=8)
+            m.tube('gold', Y, x + 15 * dx, 0, z, 48.8, 53.2, 2.6, sides=8)
+    # the still over it: a stem, a dome, a finial
+    m.tube('steel', Y, c, 0, c, 43, 66, 2.2, sides=10)
+    m.tube('hull_dark', Y, c, 0, c, 66, 69, 13, 11.6, sides=20)
+    m.tube('gold', Y, c, 0, c, 65.4, 66.8, 13.6, sides=20)
+    m.tube('copper', Y, c, 0, c, 69, 74, 11, 6, sides=20)
+    m.tube('gold', Y, c, 0, c, 73.4, 75, 6.6, sides=16)
+    m.tube('steel', Y, c, 0, c, 75, 78, 2.6, 1, sides=8)
+    # the wheel of phials, each an aspect: turns
+    m.part = 1
+    m.m[1] = [0, Y, c, 0, c, 3]
+    m.tube('gold', Y, c, 0, c, 59.4, 61, 15.4, inner=13.6, sides=28)
+    m.tube('gold', Y, c, 0, c, 55, 57, 4, sides=10)
+    for k, (s, light) in enumerate((('chamber_amber', 0xFFE070), ('chamber_rose', 0xFF6A3C), ('chamber_cyan', 0x4CC8FF), ('chamber_green', 0x5CE070), ('chamber_ice', 0xF0F4FF), ('chamber_rose', 0xC060FF))):
+        a = k * math.pi / 3
+        x, z = c + 14.5 * math.cos(a), c + 14.5 * math.sin(a)
+        for q in (5, 8.4, 11.6):
+            m.tube('steel', Y, c + q * math.cos(a), 0, c + q * math.sin(a), 59.6, 60.8, 1.2, sides=6)
+        m.tube('gold', Y, x, 0, z, 57.4, 62, 2.6, sides=10)
+        m.tube(s, Y, x, 0, z, 49.6, 57.4, 3.4, sides=10)
+        m.tube('gold', Y, x, 0, z, 48.4, 49.8, 3.7, 3.7, sides=10)
+        m.tube('glow', Y, x, 0, z, 50.4, 55, 2.2, sides=8, light=light)
+        m.tube('steel', Y, x, 0, z, 46.6, 48.4, .5, 1.6, sides=8)
+    # the brew heaves
+    m.part = 2
+    m.m[2] = [1, Y, 0, 0, 0, .7]
+    m.tube('glow', Y, c, 0, c, 42.4, 43.8, 15.6, sides=24, light=0xA05CE8)
+    for x, z, r in ((34, 36, 3), (46, 38, 2.2), (39, 48, 2.6), (47, 47, 1.6), (31, 44, 1.6)):
+        m.tube('glow', Y, x, 0, z, 43.6, 45, r, r * .5, sides=10, light=0xD8A8FF)
+    m.part = 3
+    m.tube('glow', Y, c, 0, c, 13, 13.8, 14.4, sides=20, light=0x9A50FF)
+    for k in range(8):
+        a = k * math.pi / 4
+        r = 13.4 if k % 2 else 9
+        m.crystal('glow', c + r * math.cos(a), 13.4, 21.4 if k % 2 else 23, c + r * math.sin(a), 2.2, 0xB46CFF if k % 2 else 0xE4B8FF)
+    for x in (12, 68):
+        for z in (12, 68):
+            m.tube('glow', Y, x, 0, z, 17.4, 26, 3.6, sides=10)
+    m.crown([(12, 52, 12, 1.6), (68, 52, 12, 1.6), (12, 52, 68, 1.6), (68, 52, 68, 1.6), (29, 69, 40, 1.4), (51, 69, 40, 1.4), (40, 69, 29, 1.4), (40, 69, 51, 1.4)])
+    m.save()
+    glyph(m.name, ['................', '...#...#....#...', '..#...##...##...', '..##...#....#...', '...#..#....#....', '................', '.##############.', '################',
+                   '.##..........##.', '.##############.', '.##############.', '..############..', '...##########...', '....#......#....', '...#........#...', '................'])
+
+
 metalworks()
 separatorium()
 manufactory()
 arena()
 vault()
 worldheart()
+smeltery()

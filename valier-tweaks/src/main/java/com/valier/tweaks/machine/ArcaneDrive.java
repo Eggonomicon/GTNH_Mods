@@ -41,6 +41,7 @@ final class ArcaneDrive {
         if (k == GrandKind.PROCESSION) return 6;
         if (k == GrandKind.SOLAR_FACTORY) return 3;
         if (k == GrandKind.SCRIPTORIUM) return 2;
+        if (k == GrandKind.SMELTERY) return SmelteryWork.MIN_TIER;
         if (k == GrandKind.DECAY) return DecayWork.MIN_TIER;
         if (k == GrandKind.PLASMA) return PlasmaWork.MIN_TIER;
         if (k == GrandKind.ARENA) return ArenaWork.MIN_TIER;

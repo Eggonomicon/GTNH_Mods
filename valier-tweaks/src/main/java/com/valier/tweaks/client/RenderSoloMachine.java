@@ -430,6 +430,10 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
             case REPLICATOR:
                 if (p != SoloMesh.HOT) move(0, 0, -s * .8 * wave);
                 break;
+            case WARD:
+                if (p == SoloMesh.MOVER) spin(8, 0, 7, t * 2.2, 0, 1, 0);
+                if (p == SoloMesh.MOVER2) move(0, .3 * wave, 0);
+                break;
             case CHARGER:
                 if (p == SoloMesh.MOVER) spin(8, 0, 5.4, t * 6, 0, 1, 0);
                 break;

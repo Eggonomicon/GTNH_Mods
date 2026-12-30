@@ -365,7 +365,7 @@ public final class LootSpawners {
         NBTTagList lore = new NBTTagList();
         lore.appendTag(new NBTTagString(grey + "Makes the loot of each " + mob + ", no mobs."));
         if (t.noDamaged) lore.appendTag(new NBTTagString(grey + "Throws damaged items away."));
-        if (t.filters()) lore.appendTag(new NBTTagString(grey + "Filters its loot (Allow " + t.allow.entries() + ", Void "
+        if (t.filters()) lore.appendTag(new NBTTagString(grey + "Filters its loot (Keep " + t.allow.entries() + ", Void "
             + t.voids.entries() + ")."));
         if (t.xpBottles) lore.appendTag(new NBTTagString(grey + "Turns its XP into bottles o' enchanting."));
         int looting = t.looting.level(), speed = t.speed.level();
@@ -1335,7 +1335,7 @@ public final class LootSpawners {
     static int nextDelay(LootSpawnerTile t, World world) {
         int min = Math.max(1, t.minDelay), max = t.maxDelay;
         int ticks = max <= min ? min : min + world.rand.nextInt(max - min);
-        return Math.max(20, (int) Math.round(ticks / (Math.max(0.01, TweaksConfig.lootSpawnerSpeed) * t.speedFactor())));
+        return Math.max(20, (int) Math.round(ticks / (Math.max(0.01, TweaksConfig.lootSpawnerSpeed) * t.speedFactor() * t.focusFactor())));
     }
 
     /** Pushes what the spawner holds to its neighbours. Returns whether anything that can take items touches it. */
@@ -1454,7 +1454,7 @@ public final class LootSpawners {
         if (mobs != null) msg.appendSibling(new ChatComponentText(mobs));
         else msg.appendSibling(mobName(t.candidates.get(0).type));
         int count = Math.max(1, t.spawnCount);
-        double speed = Math.max(0.01, TweaksConfig.lootSpawnerSpeed) * t.speedFactor();
+        double speed = Math.max(0.01, TweaksConfig.lootSpawnerSpeed) * t.speedFactor() * t.focusFactor();
         msg.appendSibling(new ChatComponentText(". Every " + seconds(t.minDelay / speed) + "–" + seconds(t.maxDelay / speed)
             + " s it makes the loot of " + count + (count == 1 ? " mob" : " mobs")
             + " and puts it into the chests, inventories and pipes touching it. Now: " + t.status.words));
@@ -1462,6 +1462,8 @@ public final class LootSpawners {
         if (held > 0) msg.appendSibling(new ChatComponentText(" (holding " + held + (held == 1 ? " stack" : " stacks") + ")"));
         if (t.timer > 0 && t.status != Status.NO_PLAYER) msg.appendSibling(new ChatComponentText(", next batch in " + seconds(t.timer) + " s"));
         msg.appendSibling(new ChatComponentText("."));
+        if (t.allow.active()) msg.appendSibling(new ChatComponentText(" Only what its Keep list names comes out; the rest is voided."
+            + (t.focusFactor() > 1 ? " Naming so few things makes it " + times(t.focusFactor()) + "× as fast." : "")));
         if (t.noDamaged) msg.appendSibling(new ChatComponentText(" Damaged items are thrown away."));
         else if (itemOf(TweaksConfig.lootSpawnerFilterItem) != null) msg.appendSibling(new ChatComponentText(" Sneak-right-click it with ")
             .appendSibling(costText(TweaksConfig.lootSpawnerFilterItem, TweaksConfig.lootSpawnerFilterItemCount))
@@ -1508,6 +1510,12 @@ public final class LootSpawners {
                 .getEntityNameToSpawn()))
             .appendSibling(new ChatComponentText(" it would have spawned, put into the chests and pipes touching it."));
         return msg;
+    }
+
+    /** "1.8", "2". */
+    static String times(double f) {
+        long tenths = Math.round(f * 10);
+        return tenths % 10 == 0 ? Long.toString(tenths / 10) : tenths / 10 + "." + tenths % 10;
     }
 
     private static String seconds(double ticks) {

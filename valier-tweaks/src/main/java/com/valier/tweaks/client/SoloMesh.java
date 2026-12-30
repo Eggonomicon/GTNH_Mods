@@ -2790,6 +2790,35 @@ final class SoloMesh {
                 lit(0xF0C8FF);
                 crystal(8, 6.6, 11, 7.4, 1.1);
                 break;
+            case WARD: {
+                frame(true);
+                tube("steel", Y, 8, 0, 7, 4.9, 5.7, 3.3, 2.7, 12);
+                tube("gold", Y, 8, 0, 7, 5.7, 6.1, 2.8, 2.4, 12);
+                // a watching eye between four thorns
+                for (int i = 0; i < 4; i++) {
+                    double a = Math.PI * (i * .5 + .25), x = 8 + 2.9 * Math.cos(a), z = 7 + 2.9 * Math.sin(a);
+                    tube("hull_dark", Y, x, 0, z, 5.4, 9, .5, .34, 6);
+                    tube("gold", Y, x, 0, z, 8.7, 9.2, .55, .55, 6);
+                    tube("steel", Y, x, 0, z, 9.2, 12.4, .42, .06, 6);
+                }
+                in(MOVER);
+                ring("gold", Z, 8, 9, 0, 6.6, 7.4, 1.9, 1.9, 2.45, 2.45, 16);
+                for (int i = 0; i < 8; i++) {
+                    double a = i * Math.PI / 4;
+                    tube("steel", Z, 8 + 2.7 * Math.cos(a), 9 + 2.7 * Math.sin(a), 0, 6.75, 7.25, .3, .3, 6);
+                }
+                in(MOVER2);
+                tube("hull_dark", Y, 8, 0, 7, 8, 10, .5, .5, 8);
+                in(HOT);
+                lit(0xA8B4FF);
+                crystal(8, 7.2, 10.8, 7, 1.15);
+                ring("glow", Y, 8, 0, 7, 6.1, 6.35, 1.5, 1.5, 1.95, 1.95, 12);
+                in(BOOST);
+                lit(0xB66BFF);
+                ring("glow", Y, 8, 0, 7, 11.6, 11.85, 2.7, 2.7, 3.05, 3.05, 16);
+                solid();
+                break;
+            }
             case CHARGER:
                 frame(false);
                 for (int s = 0; s < 2; s++) {

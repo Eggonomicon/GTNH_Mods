@@ -359,6 +359,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind()==GrandKind.PROCESSION) return 16;
         if (kind()==GrandKind.SOLAR_FACTORY) return MachineProfile.gregTech() ? Math.max(1, SolarFactoryWork.parallel(this)) : 1;
         if (kind()==GrandKind.SCRIPTORIUM || kind()==GrandKind.QUANTUM) return 1;
+        if (kind()==GrandKind.SMELTERY) return MachineProfile.gregTech() ? SmelteryWork.LOAD : 1;
         if (kind()==GrandKind.DECAY) return MachineProfile.gregTech() ? DecayWork.LANES : 1;
         if (kind()==GrandKind.PLASMA) return MachineProfile.gregTech() ? PlasmaWork.lanes(mode) : 1;
         if (kind()==GrandKind.ARENA) return MachineProfile.gregTech() ? ArenaWork.kills(this) : 1;
@@ -491,7 +492,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     /** And how much faster: more at once would find no room for what they make. */
     static int spin(int tier) {
-        return tier < 11 ? 1 : tier == 11 ? 2 : tier == 12 ? 4 : 8;
+        return tier < 11 ? 1 : tier == 11 ? 2 : 8; // from core 12 a full load of 64 stacks takes one tick
     }
 
     private boolean spins() {

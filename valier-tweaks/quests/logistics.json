@@ -9,7 +9,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 0
       },
-      "x": 156,
+      "x": 198,
       "y": 72,
       "main": true,
       "requires": [],
@@ -48,7 +48,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 0
       },
-      "x": 156,
+      "x": 198,
       "y": 30,
       "main": true,
       "requires": [
@@ -97,7 +97,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 0
       },
-      "x": 114,
+      "x": 156,
       "y": 30,
       "requires": [
         "logistics.pipes"
@@ -137,7 +137,7 @@
         "id": "valiertweaks:fluid_pipe",
         "damage": 0
       },
-      "x": 156,
+      "x": 198,
       "y": -12,
       "requires": [
         "logistics.pipes"
@@ -183,7 +183,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 1
       },
-      "x": 72,
+      "x": 114,
       "y": 30,
       "requires": [
         "logistics.pipes.faces"
@@ -223,7 +223,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 2
       },
-      "x": 114,
+      "x": 156,
       "y": 72,
       "requires": [
         "logistics.pipes.faces"
@@ -263,7 +263,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 2
       },
-      "x": 72,
+      "x": 114,
       "y": 72,
       "requires": [
         "logistics.pipes.filters"
@@ -303,7 +303,7 @@
         "id": "valiertweaks:pipe_configurator",
         "damage": 0
       },
-      "x": 114,
+      "x": 156,
       "y": -12,
       "requires": [
         "logistics.pipes.fluid"
@@ -349,7 +349,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 1
       },
-      "x": 72,
+      "x": 114,
       "y": -12,
       "requires": [
         "logistics.pipes.request",
@@ -402,7 +402,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 2
       },
-      "x": 30,
+      "x": 72,
       "y": -12,
       "requires": [
         "logistics.pipes.advanced",
@@ -455,7 +455,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 3
       },
-      "x": -12,
+      "x": 30,
       "y": -12,
       "requires": [
         "logistics.pipes.elite"
@@ -507,7 +507,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 4
       },
-      "x": 30,
+      "x": 72,
       "y": 30,
       "requires": [
         "logistics.pipes.elite",
@@ -560,7 +560,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 5
       },
-      "x": -12,
+      "x": 30,
       "y": 30,
       "requires": [
         "logistics.pipes.superior",
@@ -613,7 +613,7 @@
         "id": "valiertweaks:barrel",
         "damage": 0
       },
-      "x": 198,
+      "x": 240,
       "y": 72,
       "main": true,
       "requires": [
@@ -660,7 +660,7 @@
         "id": "valiertweaks:barrel",
         "damage": 0
       },
-      "x": 198,
+      "x": 240,
       "y": 30,
       "requires": [
         "logistics.barrels"
@@ -700,7 +700,7 @@
         "id": "valiertweaks:barrel",
         "damage": 1
       },
-      "x": 198,
+      "x": 240,
       "y": -12,
       "requires": [
         "logistics.barrels.settings"
@@ -740,7 +740,7 @@
         "id": "valiertweaks:barrel_controller",
         "damage": 0
       },
-      "x": 240,
+      "x": 282,
       "y": 72,
       "requires": [
         "logistics.barrels"
@@ -786,7 +786,7 @@
         "id": "valiertweaks:barrel_controller",
         "damage": 0
       },
-      "x": 282,
+      "x": 324,
       "y": 72,
       "requires": [
         "logistics.barrels.controller",
@@ -830,7 +830,7 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 1
       },
-      "x": 240,
+      "x": 282,
       "y": -12,
       "requires": [
         "logistics.barrels.linked",
@@ -877,7 +877,7 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 2
       },
-      "x": 240,
+      "x": 282,
       "y": 30,
       "requires": [
         "logistics.barrels.lv",
@@ -924,7 +924,7 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 3
       },
-      "x": 282,
+      "x": 324,
       "y": 30,
       "requires": [
         "logistics.barrels.mv",
@@ -971,7 +971,7 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 4
       },
-      "x": 282,
+      "x": 324,
       "y": -12,
       "requires": [
         "logistics.barrels.hv",
@@ -1018,7 +1018,7 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 5
       },
-      "x": 324,
+      "x": 366,
       "y": -12,
       "requires": [
         "logistics.barrels.ev",
@@ -1065,7 +1065,7 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 6
       },
-      "x": 324,
+      "x": 366,
       "y": 30,
       "requires": [
         "logistics.barrels.iv",
@@ -1112,7 +1112,7 @@
         "id": "valiertweaks:grid_plug",
         "damage": 0
       },
-      "x": 198,
+      "x": 156,
       "y": 156,
       "main": true,
       "requires": [
@@ -1164,7 +1164,7 @@
         "id": "valiertweaks:grid_point",
         "damage": 0
       },
-      "x": 198,
+      "x": 156,
       "y": 198,
       "requires": [
         "logistics.grid"
@@ -1204,7 +1204,7 @@
         "id": "valiertweaks:grid_point",
         "damage": 0
       },
-      "x": 198,
+      "x": 156,
       "y": 114,
       "requires": [
         "logistics.grid"
@@ -1244,7 +1244,7 @@
         "id": "valiertweaks:grid_cell",
         "damage": 0
       },
-      "x": 156,
+      "x": 114,
       "y": 156,
       "requires": [
         "logistics.grid"
@@ -1285,12 +1285,12 @@
     {
       "key": "logistics.grid.controller",
       "name": "§6§lGrid Controller",
-      "desc": "§eGoal:§r Craft a §6Grid Controller§r.\n\n1. Recipe: MV hull, 2 MV emitters and an MV field generator.\n2. On a network, it charges your team's online players' items every half second, in any dimension: armour, inventory and baubles (GregTech, IC2 and RF items).\n3. Each player can turn it off for themselves (\"not me\") in its menu.",
+      "desc": "§eWhy§r\nArmour, drills and jetpacks run dry just when you are far from home. A controller fills them wherever you are, in any dimension, with nobody near a charger. It does the work of GregTech's Wireless Charger with no range to stay in.\n\n§eGoal:§r Craft a §6Grid Controller§r.\n\n1. Recipe: MV hull, 2 MV emitters and an MV field generator.\n2. Give it the name of a network that has a §6Grid Cell§r. It charges the items of your team's online players twice a second: armour first, then the inventory, then baubles. GregTech, IC2 and RF items all work.\n3. How fast depends on the best plug, point or cell of the network: 4 amps of its voltage for §6each player§r, and never less than 8,192 EU a tick.\n4. Each player can turn it off for themselves (\"not me\") in its menu. A limit set there is for the whole team together.\n\n§eCheck the result:§r Put an empty battery in your inventory and go to the Nether. It fills there.",
       "icon": {
         "id": "valiertweaks:grid_controller",
         "damage": 0
       },
-      "x": 156,
+      "x": 114,
       "y": 198,
       "requires": [
         "logistics.grid.networks",
@@ -1337,7 +1337,7 @@
         "id": "valiertweaks:grid_plug",
         "damage": 1
       },
-      "x": 156,
+      "x": 114,
       "y": 114,
       "requires": [
         "logistics.grid",
@@ -1390,7 +1390,7 @@
         "id": "valiertweaks:grid_plug",
         "damage": 2
       },
-      "x": 114,
+      "x": 72,
       "y": 114,
       "requires": [
         "logistics.grid.mv",
@@ -1443,7 +1443,7 @@
         "id": "valiertweaks:grid_plug",
         "damage": 3
       },
-      "x": 114,
+      "x": 72,
       "y": 156,
       "requires": [
         "logistics.grid.hv",
@@ -1496,7 +1496,7 @@
         "id": "valiertweaks:grid_plug",
         "damage": 4
       },
-      "x": 72,
+      "x": 30,
       "y": 156,
       "requires": [
         "logistics.grid.ev",
@@ -1549,7 +1549,7 @@
         "id": "valiertweaks:grid_plug",
         "damage": 5
       },
-      "x": 72,
+      "x": 30,
       "y": 114,
       "requires": [
         "logistics.grid.iv",
@@ -1602,7 +1602,7 @@
         "id": "valiertweaks:grid_plug",
         "damage": 6
       },
-      "x": 30,
+      "x": -12,
       "y": 114,
       "requires": [
         "logistics.grid.luv",
@@ -1655,7 +1655,7 @@
         "id": "valiertweaks:grid_plug",
         "damage": 7
       },
-      "x": 30,
+      "x": -12,
       "y": 156,
       "requires": [
         "logistics.grid.zpm",
@@ -1697,6 +1697,25 @@
               "count": 5
             }
           ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.spawner",
+      "name": "§a§lValier Loot Spawner",
+      "desc": "§eWhy§r\nA mob farm needs darkness, room and a way to kill, and its mobs slow the server down. A Loot Spawner makes the loot without the mob, and can throw away everything but the one item you came for.\n\n§eTry it§r\nFind a mob spawner. Sneak and right-click it with a §6Block of Diamond§r. Put a chest or a pipe against it.\n\n§eUse it§r\n1. Right-click it. On the §6Keep§r tab, click a slot with the item you want or drag it from NEI. All else is voided.\n2. The fewer items you name there, the faster it works: 2x for one, 1.5x for two.\n3. The + buttons add Looting (Blocks of Lapis) and Speed (Cursed Earth). XP bottles take a Block of Gold.\n4. A wrench picks it up with its mob and settings.\n\n§eCheck the result§r\nFor a wisp spawner, put one Ethereal Essence in Keep. Only essence arrives, of every aspect. The line under the slots says how fast it now is.\n\n§eIf it stalls§r\nThe top of the menu says why: nothing takes items beside it, or everything is full.",
+      "icon": {
+        "id": "valiertweaks:loot_spawner",
+        "damage": 0
+      },
+      "x": 198,
+      "y": 114,
+      "requires": [
+        "logistics.intro"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
         }
       ]
     }

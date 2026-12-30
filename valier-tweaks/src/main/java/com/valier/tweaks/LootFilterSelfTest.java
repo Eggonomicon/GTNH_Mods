@@ -56,6 +56,7 @@ final class LootFilterSelfTest {
             voidItems();
             matching();
             allow();
+            keepIsFaster();
             xpBottles();
             menu();
             upgrades();
@@ -128,6 +129,63 @@ final class LootFilterSelfTest {
             "only what the Allow list names comes out");
         t.voids.set(0, new ItemStack(Items.rotten_flesh));
         SelfTest.check(!t.lets(new ItemStack(Items.rotten_flesh)), "the Void list wins over the Allow list");
+    }
+
+    /** 2.25.0: the fewer items a Keep list names, the faster. */
+    void keepIsFaster() {
+        LootSpawnerTile t = new LootSpawnerTile();
+        t.setWorldObj(world);
+        double was = delay(t);
+        t.voids.set(0, new ItemStack(Items.bone));
+        SelfTest.check(t.focusFactor() == 1, "a Void list alone makes it no faster");
+        t.allow.set(0, new ItemStack(Items.rotten_flesh));
+        double one = delay(t);
+        t.allow.set(1, new ItemStack(Items.carrot));
+        double two = delay(t);
+        SelfTest.check(Math.abs(was / one - 2) < .08 && Math.abs(was / two - 1.5) < .06, "a Keep list of one item: twice as fast, of two: 1.5 times ("
+            + Math.round(was) + ", " + Math.round(one) + " and " + Math.round(two) + " ticks a batch)");
+        t.allow.kind = FaceConfig.Kind.MODS;
+        SelfTest.check(t.focusFactor() == 1, "a Keep list of mods: no faster");
+        t.allow.kind = FaceConfig.Kind.ITEMS;
+        t.allow.clear();
+        SelfTest.check(Math.abs(was / delay(t) - 1) < .04, "Keep list emptied: back to its own speed");
+        if (!cpw.mods.fml.common.Loader.isModLoaded("Thaumcraft")) return;
+        int[] q = { bx + 14, y, bz + 10 };
+        world.setBlock(q[0], q[1], q[2], Blocks.mob_spawner);
+        TileEntityMobSpawner v = (TileEntityMobSpawner) world.getTileEntity(q[0], q[1], q[2]);
+        v.func_145881_a().setEntityName("Thaumcraft.Wisp");
+        world.setBlock(q[0], q[1] - 1, q[2], Blocks.chest);
+        LootSpawnerTile.mark(v);
+        LootSpawnerTile w = LootSpawners.swap(world, v);
+        w.xpBottles = true;
+        net.minecraft.item.Item essence = (net.minecraft.item.Item) net.minecraft.item.Item.itemRegistry.getObject("Thaumcraft:ItemWispEssence");
+        ItemStack any = new ItemStack(essence);
+        w.allow.set(0, any);
+        IInventory chest = chestUnder(q);
+        int essences = 0, others = 0;
+        java.util.Set<String> aspects = new java.util.HashSet<>();
+        for (int i = 0; i < 40; i++) {
+            cycle(w);
+            for (int k = 0; k < chest.getSizeInventory(); k++) {
+                ItemStack s = chest.getStackInSlot(k);
+                if (s == null) continue;
+                if (s.getItem() == essence) {
+                    essences += s.stackSize;
+                    aspects.add(String.valueOf(s.getTagCompound()));
+                } else others += s.stackSize;
+                chest.setInventorySlotContents(k, null);
+            }
+        }
+        SelfTest.check(essences > 20 && others == 0 && aspects.size() > 5, "a wisp spawner keeping Ethereal Essence: " + essences + " essences of "
+            + aspects.size() + " aspects from 40 batches, nothing else (" + w.voidedLastHour() + " voided, " + LootSpawners.times(w.focusFactor()) + "x as fast)");
+        SelfTest.check(w.focusFactor() == 2, "and it works twice as fast");
+    }
+
+    /** Its mean time between batches, in ticks. */
+    double delay(LootSpawnerTile t) {
+        long sum = 0;
+        for (int i = 0; i < 20000; i++) sum += LootSpawners.nextDelay(t, world);
+        return sum / 20000.0;
     }
 
     void xpBottles() {

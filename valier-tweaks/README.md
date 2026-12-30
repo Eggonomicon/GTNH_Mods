@@ -985,7 +985,7 @@ pulls from the spawner's store on its timer, as before (so it keeps the pipe tie
   the config's item missing or empty, the button can't switch it.
 - **Store tab:** the 27 slots of loot nothing touching it took yet. Take from them; nothing goes in. The line under it
   says how much the filter destroyed in the last hour.
-- **Allow and Void tabs**, the loot filter, each a full filter like a pipe face's list: 54 entries in three pages of 18 ghost slots (2.5.0; click with an
+- **Keep and Void tabs** (Keep was called Allow before 2.25.0), the loot filter, each a full filter like a pipe face's list: 54 entries in three pages of 18 ghost slots (2.5.0; click with an
   item, drag one from NEI, or shift-click one in your inventory; right-click clears), items or mods, damage (exact, any,
   only damaged, only undamaged, worn 25/50/75%), NBT, ore dictionary, snapshot (the list becomes what the store holds),
   clear.
@@ -1230,6 +1230,24 @@ spawn by themselves, and new land comes without them. Bred animals, spawn eggs, 
 ever, and animals already there stay. Setting: `pdimNoAnimals` (default true).
 
 Personal Space is optional: without it, `/pdim peaceful` simply finds no personal dimensions.
+
+## Nightward, Essentia Smeltery and a faster Grid Controller (2.25.0)
+
+- **Arcane Nightward**: no monsters or bats spawn around it. 1.3 to 1.5 times the reach of GregTech's Monster Repellator for a quarter of its EU, and it can be told to reach less. It costs 0.3 us a tick.
+- **Thaumic Essentia Smeltery** (5 x 5 x 5): 576 items or buckets at once into all the essentia in them, for 500 EU a point where the Large Essentia Smeltery takes 15,360 and an aura node.
+- **Grid Controller**: charges each player of the team with 4 amps at the best voltage of its network, at least 8,192 EU a tick. When everyone is full it looks four times less often.
+
+## Longer machines and guide pictures (2.25.0)
+
+- **Make it longer**: a button on a finished Arcane Boiler or steam machine. One block a press, up to 7, from the player's inventory; its back moves along and it keeps what it holds.
+- With Angelica, every machine could lose its fire, runes, glass and circles until the game was restarted (`MachineMesh` kept a `Tessellator` that was only for recording a display list). Test client: `-PvalierDevClient=boiler -PvalierAngelica`.
+- A boiler whose steam tank is full keeps a low fire and slow circles while it is hot; it burns nothing extra.
+- A finished boiler or steam machine no longer shows its plain controller block in front of its model (the chunk was never redrawn).
+- Every multiblock's guide page begins with a picture of the finished machine (`tools/guide_pictures.py`, run after the other guide tools).
+
+## Loot spawners keep what you name (2.25.0)
+
+The Allow list of a loot spawner is now called **Keep**. As before, everything it doesn't name is voided; new is that a short list makes its batches come faster: 2x for one item, 1.5x for two, 1.33x for three (`lootSpawnerFocus`). It has a guide page and a lesson.
 
 ## Flying without hitches (2.25.0)
 

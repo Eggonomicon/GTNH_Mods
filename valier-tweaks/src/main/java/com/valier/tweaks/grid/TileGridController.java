@@ -24,7 +24,9 @@ public class TileGridController extends TileGrid {
 
     @Override
     public long maxPerTick() {
-        long m = GridTier.perTick(2) * 4; // HV-sized: 8,192 EU a tick
+        // 2.25.0: four amps for each player at the best voltage on its network, at least 8,192 EU a tick
+        GridNet n = network;
+        long m = Math.max(GridTier.perTick(2) * 4, n == null ? 0 : GridTier.volts(n.bestTier()) * 4);
         return limit > 0 ? Math.min(limit, m) : m;
     }
 

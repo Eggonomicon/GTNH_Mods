@@ -10,6 +10,10 @@ navigation:
 
 # Enchanted Gas Collector
 
+<FloatingImage src="/pictures/enchanted_gas_collector.png" displayWidth="300" wrap="inline" alt="Finished" />
+
+Finished. Below are the blocks it is built from: place the last one and it turns into this.
+
 <GameScene width="380" height="160" interactive={true}>
   <ImportStructureLib controller="valiertweaks:grand_machine_2:3" />
 </GameScene>

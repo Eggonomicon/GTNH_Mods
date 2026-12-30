@@ -271,6 +271,26 @@ public final class GridSelfTest { // public: Forge calls its tick handler from a
         long used = GridEnergy.charge(player, 5000);
         SelfTest.check(used > 0, "a controller's charging reaches a GregTech battery in a player's inventory (" + used + " EU)");
         player.inventory.setInventorySlotContents(3, null);
+        // 2.25.0: a controller gives each player four amps at the best voltage on its network, out of the cells
+        TileGridCell deep = (TileGridCell) grid(world, bx + 18, y, bz + 10, ModBlocks.gridCell, 7, "selftest-fast");
+        TileGridController fast = (TileGridController) grid(world, bx + 18, y, bz + 12, ModBlocks.gridController, 0, "selftest-fast");
+        deep.stored = 1_000_000_000L;
+        player.inventory.setInventorySlotContents(3, ItemList.Energy_LapotronicOrb.get(1));
+        GridNet.testers = java.util.Collections.<net.minecraft.entity.player.EntityPlayer>singletonList(player);
+        long rate = 10 * 4 * GridTier.volts(7), left = deep.stored;
+        for (int i = 1; i <= 10; i++) deep.network.tick(i);
+        SelfTest.check(fast.maxPerTick() * 10 == rate && left - deep.stored == rate, "a controller on a UV network charges a player with " + (left - deep.stored) / 10
+            + " EU a tick, twice GregTech's UV Wireless Charger from close by (1,048,576)");
+        fast.limit = 1000;
+        left = deep.stored;
+        for (int i = 11; i <= 20; i++) deep.network.tick(i);
+        SelfTest.check(left - deep.stored == 10_000, "its limit still holds: " + (left - deep.stored) + " EU in ten ticks at 1,000");
+        fast.limit = 0;
+        player.inventory.setInventorySlotContents(3, null);
+        left = deep.stored;
+        for (int i = 21; i <= 200; i++) deep.network.tick(i);
+        SelfTest.check(left == deep.stored, "and with nothing to charge it takes nothing");
+        GridNet.testers = null;
         // A placement Forge undoes (another mod cancelled it) drops nothing: the item kept the cell's energy.
         int ux = bx + 14, uz = bz + 10;
         TileGridCell spare = (TileGridCell) grid(world, ux, y, uz, ModBlocks.gridCell, 0, "");

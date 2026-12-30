@@ -74,6 +74,8 @@ For EU and magic. [How they all work](grand.md).
 - [Alembic Court](chemical.md)
 - [Solstice Digester](digester.md)
 - [Oath Beacon and Signal Lantern](signals.md)
+- [Nightward](nightward.md)
+- [Valier Loot Spawner](loot_spawner.md)
 - [Tideglass Fishery](fishing.md)
 - [Prism Inverter](transform.md)
 - [Rune Siphon and Storm Spire](storm.md)

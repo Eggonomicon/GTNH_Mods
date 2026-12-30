@@ -10,6 +10,10 @@ navigation:
 
 # Infernal Furnace
 
+<FloatingImage src="/pictures/infernal_furnace.png" displayWidth="300" wrap="inline" alt="Finished" />
+
+Finished. Below are the blocks it is built from: place the last one and it turns into this.
+
 <GameScene width="380" height="160" interactive={true}>
   <ImportStructureLib controller="valiertweaks:grand_machine_2:10" />
 </GameScene>

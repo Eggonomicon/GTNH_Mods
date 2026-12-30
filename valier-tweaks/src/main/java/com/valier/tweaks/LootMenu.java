@@ -58,7 +58,7 @@ public class LootMenu extends Container implements ValierMenu {
     /** 2.5.0: the page of the list the ghosts show (from 0), and how many it has (the client's from the server). */
     public int page, pages = 1;
     /** From the server, for the screen. */
-    public String line1 = "", line2 = "", line3 = "", full = "", note = "";
+    public String line1 = "", line2 = "", line3 = "", full = "", note = "", focus = "";
     public long voided;
     /** Its upgrades, from the server: levels, items in it, and what one costs (null: none can be put in here). */
     public int looting, lootingIn, speed, speedIn, xpPerBottle = 7;
@@ -310,6 +310,7 @@ public class LootMenu extends Container implements ValierMenu {
         t.setString("Full", LootSpawners.status(tile)
             .getUnformattedText());
         t.setLong("Voided", tile.voidedLastHour());
+        t.setString("Focus", tile.focusFactor() > 1.04 ? LootSpawners.times(tile.focusFactor()) : "");
         t.setString("Note", note);
         t.setByte("Looting", (byte) tile.looting.level());
         t.setInteger("LootingIn", tile.looting.blocks);
@@ -360,6 +361,7 @@ public class LootMenu extends Container implements ValierMenu {
         line3 = t.getString("L3");
         full = t.getString("Full");
         voided = t.getLong("Voided");
+        focus = t.getString("Focus");
         note = t.getString("Note");
         looting = t.getByte("Looting");
         lootingIn = t.getInteger("LootingIn");

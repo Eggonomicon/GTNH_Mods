@@ -10,6 +10,10 @@ navigation:
 
 # Arcane Water Pump
 
+<FloatingImage src="/pictures/arcane_water_pump.png" displayWidth="300" wrap="inline" alt="Finished" />
+
+Finished. Below are the blocks it is built from: place the last one and it turns into this.
+
 <GameScene width="380" height="160" interactive={true}>
 <ImportStructureLib controller="valiertweaks:steam_machine:8" tier="3" />
 </GameScene>

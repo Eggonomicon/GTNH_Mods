@@ -39,13 +39,32 @@ public final class DevProgress {
     static final boolean HEAT = "heat".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
     /** {@code late} (2.24.0): the nineteen compact and twenty-three large machines from the turbines on: idle, x1, x2, x3 and x4. */
     static final boolean LATE = "late".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
-    private static final SoloKind[] FEW = java.util.Arrays.copyOfRange(SoloKind.values(), SoloKind.STEAM_TURBINE.ordinal(), SoloKind.values().length);
-    private static final GrandKind[] MANY = java.util.Arrays.copyOfRange(GrandKind.values(), GrandKind.TEMPEST.ordinal(), GrandKind.values().length);
+    /** 2.25.0, env VALIER_PICTURES=0 (or the number to start at: about 90 fit): every large machine once, finished and on magic, for its page in the guide. */
+    private static final boolean PICTURES = System.getenv("VALIER_PICTURES") != null;
+    private static final SoloKind[] FEW = PICTURES ? new SoloKind[0] : java.util.Arrays.copyOfRange(SoloKind.values(), SoloKind.STEAM_TURBINE.ordinal(), SoloKind.values().length);
+    private static final GrandKind[] MANY = PICTURES ? java.util.Arrays.copyOfRange(GrandKind.values(), Integer.parseInt(System.getenv("VALIER_PICTURES")), GrandKind.values().length) : java.util.Arrays.copyOfRange(GrandKind.values(), GrandKind.TEMPEST.ordinal(), GrandKind.values().length);
     private static final int WIDE = 20, BACK = 24;
 
     private static final SoloKind[] SMALL_MENU = { SoloKind.GEOTHERMAL, SoloKind.AUTO_CHISEL, SoloKind.DRAWER_FRAMER, SoloKind.NAQUADAH_REACTOR };
 
+    /** Where a machine stands for its picture: six in the place of each row of {@link #late}. */
+    private static int px(int k) {
+        return ox(k / 6) + k % 6 * WIDE;
+    }
+
+    private static int pz(int k) {
+        return oz(k / 6);
+    }
+
     private static void late() {
+        if (PICTURES) {
+            for (int k = 0; k < MANY.length; k++) {
+                int[] s = MachineShots.size(MANY[k]);
+                double back = 1.6 + .66 * Math.max(Math.max(s[0], s[1]), s[2]);
+                view("page-" + MANY[k].id(), px(k) - back, back * 1.25 + .5, pz(k) - back, -42, 30, 5000, 0);
+            }
+            return;
+        }
         for (int k = 0; k < FEW.length; k++) for (int n = 0; n < 2; n++)
             view(FEW[k].name().toLowerCase() + (n == 0 ? "-day" : "-night"), fx(k) + 6, 3.4, fz(k) - 5.4, 0, 14, n == 0 ? 5000 : 13400, 0);
         String[] state = { "-0-idle", "-1-working", "-2-x2", "-3-x3", "-4-x4" };
@@ -68,6 +87,10 @@ public final class DevProgress {
     }
 
     private static void keepLate(WorldServer w, EntityPlayerMP p) {
+        if (PICTURES) {
+            for (int k = 0; k < MANY.length; k++) MachineShots.keepSolo(w, px(k), y0, pz(k), 8, 3);
+            return;
+        }
         for (int k = 0; k < FEW.length; k++) for (int n = 1; n < 5; n++) MachineShots.keepSolo(w, fx(k) + n * 3, y0 + 1, fz(k), 4, n - 1);
         for (int k = 0; k < MANY.length; k++) {
             for (int n = 1; n < 5; n++) MachineShots.keepSolo(w, ox(k) + n * WIDE, y0, oz(k), 8, n - 1);
@@ -115,6 +138,9 @@ public final class DevProgress {
                 w.setBlock(fx(k) + n * 3, y0, fz(k), Blocks.stonebrick);
                 MachineShots.solo(w, fx(k) + n * 3, y0 + 1, fz(k), FEW[k], 2);
             }
+        } else if (PICTURES) {
+            MachineShots.grand(w, px(laid - 1), y0, pz(laid - 1), MANY[laid - 1], 2, true);
+            MachineShots.byHand(w, px(laid - 1), y0, pz(laid - 1), MANY[laid - 1], 2);
         } else {
             int k = laid - 1;
             for (int n = 0; n < 5; n++) MachineShots.grand(w, ox(k) + n * WIDE, y0, oz(k), MANY[k], 2, true);

@@ -90,7 +90,7 @@ BUILD = '''## Building it
 2. Right-click it. The menu lists the missing blocks and outlines them in the world, and **Build it** places the ones you carry.
 3. Or use the <ItemImage id="structurelib:item.structurelib.constructableTrigger"/> <ItemLink id="structurelib:item.structurelib.constructableTrigger"/> on the controller. One projector in the stack shows it 3 long, five show it 7 long. Sneak and right-click to build from your inventory.
 
-You can make it longer later. Add the blocks and it notices by itself.
+You can make it longer later: **Make it longer** in its menu takes the blocks for one more row from your inventory and moves its back along.
 
 '''
 
@@ -164,7 +164,7 @@ SPECIAL = {
               '- **Keep breeding** puts the new princess and one drone back in. **Give all the bees** sends them out.\n- A better core makes her work more, in less time.\n- Mutations have the same chances as in an apiary.',
     'temperature_regulator': 'Every Valier machine that touches it works faster: 20%, or 30%, 40% and 50% when it is overclocked. That counts for multiblocks as well, by any of their blocks. Two of them don\'t add up.',
     'essentia_transposer': 'Breaks items down into **all** the essentia in them, with none lost.\n\n- **Essentia to** names essentia barrels. Each aspect goes to the barrel that has it, or to an empty one.\n'
-                           '- Jars and essentia barrels touching it are filled too.\n- Essentia tubes can take from any side.\n- It holds 4,096 and stops when it is full.',
+                           '- Jars and essentia barrels touching it are filled too.\n- Essentia tubes can take from any side.\n- It holds 4,096 and stops when it is full.\n- For whole loads there is the [Essentia Smeltery](thaumic_essentia_smeltery.md).',
     'infuser': 'Thaumcraft\'s infusions in one block: no altar, no pedestals, and nothing goes wrong.\n\n- Put what you want in the **Make** row.\n'
                '- **Essentia from** names the essentia barrels it may use, with commas between them. Jars touching it count as well.\n- Parts come by pipe, or straight from the barrels in **Items from**. An infusion of more than nine different parts needs some of them from barrels.\n- Whoever placed it needs to have done the **research**.\n'
                '- Unstable infusions need a better core:\n\n| Instability | Core |\n| --- | --- |\n| 0 to 2 | None, LV |\n| 3 to 5 | MV |\n| 6 to 8 | HV |\n| 9 to 11 | EV |\n| 12 and up | IV |',
@@ -233,7 +233,7 @@ def grands(out):
                 # from behind the front, as you stand before it: the model's west is on the right
                 s += '| %s |' % {len(l[0]) - 1: 'Back', 0: 'Front'}.get(d, '') + ''.join(' %s |' % ' '.join({'C': 'C', '.': '-'}.get(q) or 'ABGSH'[letters.index(q)] for q in reversed(y[d])) for y in some) + '\n'
             s += '\n'
-        s += BUILD.replace(' One projector in the stack shows it 3 long, five show it 7 long.', '').replace('You can make it longer later. Add the blocks and it notices by itself.\n\n', '') + TAGS
+        s += BUILD.replace(' One projector in the stack shows it 3 long, five show it 7 long.', '').replace('You can make it longer later: **Make it longer** in its menu takes the blocks for one more row from your inventory and moves its back along.\n\n', '') + TAGS
         s += '## Recipe\n\n<RecipesFor id="%s" />\n' % c
         write('%s.md' % i, s)
     write('grand.md', head('Large Machines', [], 'index.md', gid(0), 21)

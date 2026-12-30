@@ -197,7 +197,26 @@ public final class GridNet {
                 }
                 i = j;
             }
-            if (controllers.size() > 0 && worldTick % 10 == 0 && pool > 0) out += charge(pool);
+            if (controllers.size() > 0 && worldTick % (full ? 40 : 10) == 0) {
+                // 2.25.0: it charges for the ten ticks since, so the cells give ten ticks' worth
+                long more = 0;
+                if (loss == 0) for (TileGridCell c : cells) if (c.active()) more += spare(c);
+                long used = pool + more > 0 ? charge(pool + more) : 0;
+                full = used <= 0;
+                long extra = Math.max(0, used - pool);
+                out += used - extra;
+                outNow += extra;
+                for (TileGridCell c : cells) {
+                    if (extra <= 0) break;
+                    if (!c.active()) continue;
+                    long k = Math.min(extra, spare(c));
+                    if (k <= 0) continue;
+                    c.stored -= k;
+                    c.moved += k;
+                    extra -= k;
+                    c.markChunk();
+                }
+            }
             long lost = loss > 0 ? lossOn(out, loss) : 0, lostRf = loss > 0 ? lossOn(rfOut, loss) : 0;
             lostNow += lost + (long) (lostRf / per);
             take(out + lost, rfOut + lostRf);
@@ -287,24 +306,54 @@ public final class GridNet {
         return eu;
     }
 
-    /** Controllers charge the team's online players' items; returns EU used. */
+    /** The self-test's player, who never logged in. */
+    static List<net.minecraft.entity.player.EntityPlayer> testers;
+    /** Nobody's items took anything the last time: it looks less often. */
+    private boolean full;
+
+    /** What a cell can give over ten ticks beyond this one's part. */
+    private static long spare(TileGridCell c) {
+        long m = c.maxPerTick();
+        return Math.min(Math.max(0, c.stored - m), m * 9);
+    }
+
+    /** The best voltage among its plugs, points and cells. */
+    int bestTier() {
+        int t = 0;
+        for (TileGrid g : plugs) t = Math.max(t, g.tier);
+        for (TileGrid g : points) t = Math.max(t, g.tier);
+        for (TileGrid g : cells) t = Math.max(t, g.tier);
+        return t;
+    }
+
+    /** Controllers charge the team's online players' items; returns EU used. A limit set on one is for all of them together. */
     private long charge(long pool) {
-        long budget = 0;
-        for (TileGridController c : controllers) if (c.active()) budget += c.maxPerTick() * 10;
-        budget = Math.min(budget, pool);
-        if (budget <= 0) return 0;
+        if (testers != null) return charge(testers, pool);
         MinecraftServer server = MinecraftServer.getServer();
         if (server == null) return 0;
         TileGridController first = controllers.get(0);
-        long used = 0;
+        List<EntityPlayerMP> team = new ArrayList<>();
         for (Object o : server.getConfigurationManager().playerEntityList) {
-            if (used >= budget) break;
             EntityPlayerMP p = (EntityPlayerMP) o;
             if (!scope.equals(String.valueOf(TeamScope.of(p.getUniqueID())))) continue;
             boolean skip = false;
             for (TileGridController c : controllers) skip |= c.skip.contains(p.getUniqueID());
             if (skip) continue;
             if (!TweaksConfig.gridControllerCrossDimension && p.worldObj != first.getWorldObj()) continue;
+            team.add(p);
+        }
+        return charge(team, pool);
+    }
+
+    long charge(List<? extends net.minecraft.entity.player.EntityPlayer> team, long pool) {
+        if (team.isEmpty()) return 0;
+        long budget = 0;
+        for (TileGridController c : controllers) if (c.active()) budget += c.maxPerTick() * 10 * (c.limit > 0 ? 1 : team.size());
+        budget = Math.min(budget, pool);
+        if (budget <= 0) return 0;
+        long used = 0;
+        for (net.minecraft.entity.player.EntityPlayer p : team) {
+            if (used >= budget) break;
             long n = GridEnergy.charge(p, budget - used);
             if (n > 0) {
                 used += n;

@@ -163,6 +163,11 @@ public abstract class ValierScreen extends GuiContainer {
     }
 
     /** Tabs of 52 × 11, one per list, from x. */
+    /** What this screen calls a list. */
+    String listName(int list) {
+        return FaceConfig.LIST_NAMES[list];
+    }
+
     void addListTabs(int x, int y, int... lists) {
         for (int k = 0; k < lists.length; k++) {
             int list = lists[k];
@@ -170,7 +175,7 @@ public abstract class ValierScreen extends GuiContainer {
                 selected = -1;
                 pickList(list);
             });
-            t.text = () -> FaceConfig.LIST_NAMES[list] + " " + listAt(list).entries();
+            t.text = () -> listName(list) + " " + listAt(list).entries();
             t.on = () -> listShown() == list;
             t.colour = () -> listUsed(list) ? LIST_COLOURS[list] : 0x909090;
             t.tip = () -> listExplain(list);

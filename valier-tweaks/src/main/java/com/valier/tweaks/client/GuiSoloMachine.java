@@ -131,14 +131,14 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         return k == SoloKind.INFUSER;
     }
 
-    /** Two of them deal in essentia rather than fluids. */
+    /** Three of them deal in essentia rather than fluids. */
     private static String[] tags(MachineKind k) {
         if (k == SoloKind.BEAM) return new String[] { "Send EU to", "Magic from" };
         if (k == SoloKind.TESSERACT_GENERATOR) return new String[] { "Name", "Magic from" };
         if (k == SoloKind.TESSERACT_TERMINAL) return new String[] { "Anchor's name" };
         String[] t = TAG.clone();
         if (uses(k)) t[2] = "Essentia from";
-        if (k == SoloKind.TRANSPOSER) t[3] = "Essentia to";
+        if (k == SoloKind.TRANSPOSER || k == com.valier.tweaks.machine.GrandKind.SMELTERY) t[3] = "Essentia to";
         return t;
     }
 
@@ -150,7 +150,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         String[][] t = TAG_TIP.clone();
         if (uses(k)) t[2] = new String[] { "Essentia barrels, one for each aspect:", "\"ignis, ordo, vitreus\"." };
         if (uses(k)) t[0] = new String[] { "Barrels its parts are in. It takes them straight", "from there, so an infusion may have any number." };
-        if (k == SoloKind.TRANSPOSER) t[3] = new String[] { "Essentia barrels: each aspect goes to the one", "holding it, or to an empty one." };
+        if (k == SoloKind.TRANSPOSER || k == com.valier.tweaks.machine.GrandKind.SMELTERY) t[3] = new String[] { "Essentia barrels: each aspect goes to the one", "holding it, or to an empty one." };
         return t;
     }
 

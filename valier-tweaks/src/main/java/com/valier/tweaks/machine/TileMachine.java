@@ -279,6 +279,66 @@ public abstract class TileMachine extends TileMachineIO {
         return shape.missing(worldObj, xCoord, yCoord, zCoord, facing, l, null);
     }
 
+    /**
+     * 2.24.3: makes a finished one longer, to l: what stood at its old end moves along, the rest comes from the player's
+     * inventory. All of it or nothing. Returns why not, or null.
+     */
+    String extend(EntityPlayer p, int l) {
+        Shape s = shape();
+        int old = length;
+        if (old <= 0 || l <= old || l > s.max() || s instanceof GrandShape) return "It can't be made longer.";
+        int[] need = new int[s.kinds()];
+        java.util.List<int[]> gone = new java.util.ArrayList<>(), put = new java.util.ArrayList<>();
+        for (int h = s.bottom(); h <= s.top(); h++) for (int d = 0; d < l; d++) for (int a = s.low(); a <= s.high(); a++) {
+            int now = d < old ? s.part(a, h, d, old) : -2, then = s.part(a, h, d, l);
+            if (now == then) continue;
+            int[] o = Shape.offset(facing, a, h, d);
+            int x = xCoord + o[0], y = yCoord + o[1], z = zCoord + o[2];
+            if (!worldObj.blockExists(x, y, z) || y < 1 || y > 254) return "There is no room for it.";
+            if (now < 0 && s.fits(worldObj, x, y, z, then)) continue;
+            if (!LootSpawners.mayChange(p, worldObj, x, y, z)) return "The land behind it is protected.";
+            if (now >= 0) {
+                gone.add(new int[] { x, y, z });
+                need[now]--;
+            } else if (!worldObj.getBlock(x, y, z)
+                .isReplaceable(worldObj, x, y, z)) return worldObj.getBlock(x, y, z)
+                    .getLocalizedName() + " is in the way at " + x + " " + y + " " + z + ".";
+            else if (!worldObj.checkNoEntityCollision(AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1)))
+                return "Someone is standing in the way.";
+            if (then >= 0) {
+                put.add(new int[] { x, y, z, then });
+                need[then]++;
+            }
+        }
+        if (!p.capabilities.isCreativeMode) {
+            StringBuilder lacks = new StringBuilder();
+            for (int k = 0; k < need.length; k++) {
+                int have = 0;
+                for (ItemStack i : p.inventory.mainInventory) if (s.fits(i, k)) have += i.stackSize;
+                if (have < need[k]) lacks.append(lacks.length() > 0 ? ", " : "")
+                    .append(need[k] - have)
+                    .append(" x ")
+                    .append(s.item(k)
+                        .getDisplayName());
+            }
+            if (lacks.length() > 0) return "You need " + lacks + " more.";
+            for (int k = 0; k < need.length; k++) {
+                for (int i = 0; i < need[k]; i++) takeFrom(p, s, k);
+                for (int i = need[k]; i < 0; i++) LootSpawners.give(p, s.item(k));
+            }
+        }
+        unform();
+        for (int[] g : gone) worldObj.setBlockToAir(g[0], g[1], g[2]);
+        for (int[] g : put) {
+            ItemStack i = s.item(g[3]);
+            worldObj.setBlock(g[0], g[1], g[2], net.minecraft.block.Block.getBlockFromItem(i.getItem()), i.getItemDamage(), 3);
+        }
+        p.inventoryContainer.detectAndSendChanges();
+        find();
+        sync();
+        return null;
+    }
+
     private static ItemStack takeFrom(EntityPlayer p, Shape shape, int kind) {
         for (int i = 0; i < p.inventory.mainInventory.length; i++) {
             ItemStack s = p.inventory.mainInventory[i];
@@ -577,7 +637,10 @@ public abstract class TileMachine extends TileMachineIO {
     public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
         NBTTagCompound t = pkt.func_148857_g();
         facing = t.getByte("F");
+        int was = length;
         length = t.getByte("L");
+        // 2.24.3: its own block is part of the chunk's mesh until it is finished; nothing else redraws that
+        if (was != length && worldObj != null) worldObj.func_147479_m(xCoord, yCoord, zCoord);
         shownStatus = t.getByte("S");
         shownLevel = t.getByte("O");
         shownFire = t.getBoolean("B");
