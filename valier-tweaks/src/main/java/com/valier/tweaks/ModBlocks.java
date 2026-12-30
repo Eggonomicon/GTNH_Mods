@@ -139,6 +139,7 @@ public final class ModBlocks {
             GameRegistry.registerBlock(grandMachines[i], com.valier.tweaks.machine.ItemBlockGrand.class, com.valier.tweaks.machine.BlockGrandMachine.name(i));
         }
         GameRegistry.registerTileEntity(com.valier.tweaks.machine.TileGrandMachine.class, ValierTweaks.MODID + ".GrandMachine");
+        if (com.valier.tweaks.machine.MachineProfile.patterns()) com.valier.tweaks.machine.MolecularBridge.register();
         grandPart = new com.valier.tweaks.machine.BlockGrandPart(false);
         grandPart.setCreativeTab(tab);
         GameRegistry.registerBlock(grandPart, com.valier.tweaks.machine.ItemBlockGrand.class, "grand_part");

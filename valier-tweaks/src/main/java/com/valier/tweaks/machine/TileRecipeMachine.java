@@ -463,7 +463,12 @@ public abstract class TileRecipeMachine extends TileMachine {
         ItemStack[] a = new ItemStack[IN + OUT + HOLD];
         for (int i = IN; i < IN + OUT; i++) a[i] = slots[i] == null ? null : slots[i].copy();
         if (out != null) {
-            for (ItemStack s : out) if (s != null && s.getItem() != null && s.stackSize > 0 && stow(a, s, Math.min(s.stackSize, s.getMaxStackSize())) > 0) return false;
+            for (int i = 0; i < out.length; i++) { // one stack of each kind at least
+                ItemStack s = out[i];
+                boolean seen = s == null || s.getItem() == null || s.stackSize <= 0;
+                for (int k = 0; k < i && !seen; k++) seen = out[k] != null && same(out[k], s);
+                if (!seen && stow(a, s, Math.min(s.stackSize, s.getMaxStackSize())) > 0) return false;
+            }
             for (int i = IN; i < IN + OUT; i++) a[i] = slots[i] == null ? null : slots[i].copy();
             for (ItemStack s : out) if (s != null && s.getItem() != null && s.stackSize > 0) {
                 int left = (int) Math.min(Integer.MAX_VALUE, (long) s.stackSize * p);

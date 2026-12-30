@@ -73,6 +73,7 @@ public class GrandSelfTest {
             .unregister(this);
         step("crafting", this::crafting);
         step("expansion", this::expansion);
+        step("components13", this::components13);
         step("research12", this::research12);
         step("circuits11", this::circuits11);
         step("masschain", this::masschain);
@@ -192,7 +193,7 @@ public class GrandSelfTest {
             if (bank && made.add(crucible.getUnlocalizedName())) machines++;
             if (crucible.getDisplayName().contains("tile.")) names += crucible.getDisplayName() + "; ";
         }
-        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
+        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length - (MachineProfile.patterns() ? 0 : 1) && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
             "every controller, block and hatch can be crafted (" + machines + ", " + parts + ", " + hatches + "; missing " + SoloCrafting.MISSING + "; no name " + names + "; with a part nothing is " + none + ")");
     }
 
@@ -225,6 +226,17 @@ public class GrandSelfTest {
             }
             check(ok, k.title + " facing " + f + " keeps the old core and steps through both additions");
             clear();
+        }
+    }
+
+    private void components13() {
+        TileGrandMachine a = machine(GrandKind.COMPONENT, 2);
+        check(GrandWork.of(GrandKind.COMPONENT) instanceof ComponentWork && a.parallel() == 1, "component gate");
+        check(GrandWork.of(GrandKind.COMPONENT).start(a) == null, "empty line");
+        if (MachineProfile.patterns()) {
+            TileGrandMachine m = machine(GrandKind.MOLECULAR, 3);
+            check(!m.pulls() && GrandWork.of(m.kind()).ticks(), "network-only pattern admission");
+            check(m.getClass() != TileGrandMachine.class, "pattern tile specialization");
         }
     }
 
@@ -830,22 +842,22 @@ public class GrandSelfTest {
             return;
         }
         // The first chunk it looks in; a few below it
-        int cx = (x0 >> 4) - 3, cz = (z0 >> 4) - 3, n = 0;
+        int cx = (x0 >> 4) - 3, cz = (z0 >> 4) - 3, n = 0, oy = Math.min(40, b.yCoord - 6);
         b.updateEntity();
         boolean mud = b.status == TileSoloMachine.NO_MUD || b.status == TileSoloMachine.SEEKING;
         fresh(b);
         world.getChunkFromChunkCoords(cx, cz);
-        for (int i = 0; i < 6; i++) world.setBlock((cx << 4) + 5, 40, (cz << 4) + 3 + i, Block.getBlockFromItem(kind.getItem()), kind.getItemDamage(), 2);
+        for (int i = 0; i < 6; i++) world.setBlock((cx << 4) + 5, oy, (cz << 4) + 3 + i, Block.getBlockFromItem(kind.getItem()), kind.getItemDamage(), 2);
         pour(b, new FluidStack(GrandDrills.Ore.fluid(), 1), 400_000);
         int had = 400_000;
-        for (int i = 0; i < 40_000 && world.getBlock((cx << 4) + 5, 40, (cz << 4) + 8) != Blocks.cobblestone && b.status != TileRecipeMachine.FULL; i++) {
+        for (int i = 0; i < 40_000 && world.getBlock((cx << 4) + 5, oy, (cz << 4) + 8) != Blocks.cobblestone && b.status != TileRecipeMachine.FULL; i++) {
             b.eu = b.euCap();
             b.updateEntity();
         }
         for (int i = 0; i < 6; i++) {
-            Block q = world.getBlock((cx << 4) + 5, 40, (cz << 4) + 3 + i);
-            if (gregtech.common.ores.OreManager.getOreInfo(q, world.getBlockMetadata((cx << 4) + 5, 40, (cz << 4) + 3 + i)) == null) n++;
-            world.setBlock((cx << 4) + 5, 40, (cz << 4) + 3 + i, Blocks.stone, 0, 2);
+            Block q = world.getBlock((cx << 4) + 5, oy, (cz << 4) + 3 + i);
+            if (gregtech.common.ores.OreManager.getOreInfo(q, world.getBlockMetadata((cx << 4) + 5, oy, (cz << 4) + 3 + i)) == null) n++;
+            world.setBlock((cx << 4) + 5, oy, (cz << 4) + 3 + i, Blocks.stone, 0, 2);
         }
         int crushed = 0;
         String what = "";

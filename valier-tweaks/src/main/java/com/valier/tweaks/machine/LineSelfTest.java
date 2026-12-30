@@ -59,6 +59,7 @@ final class LineSelfTest {
         int x = t.bx + 16, z = t.bz + 16;
         MachineShots.grand(t.world, x, t.y, z, k, facing, true);
         m = (TileGrandMachine) t.world.getTileEntity(x, t.y, z);
+        m.owner = SoloSelfTest.OWNER;
         fresh(1);
         m.check();
     }
@@ -112,6 +113,12 @@ final class LineSelfTest {
         for (int i = 0; i < r.mFluidInputs.length; i++) m.fluidIn[i] = new FluidStack(r.mFluidInputs[i], r.mFluidInputs[i].amount * n);
     }
 
+    private static int makes(GTRecipe r) {
+        int n = 0;
+        for (ItemStack q : r.mOutputs) if (q != null && TileMachine.same(q, r.mOutputs[0])) n += q.stackSize;
+        return n;
+    }
+
     private void boards() {
         stand(GrandKind.PCB, 3);
         Object[] g = glass(1);
@@ -135,7 +142,7 @@ final class LineSelfTest {
                 int k = 0;
                 for (ItemStack q : r.mInputs) if (q != null && q.stackSize > 0) m.slots[k++] = q.copy();
                 fluids(r, 1);
-                int got = run(r.mOutputs[0], 200_000), due = r.mOutputs[0].stackSize * (1 + fine);
+                int got = run(r.mOutputs[0], 200_000), due = makes(r) * (1 + fine);
                 double theirs = r.mDuration * (fine == 1 ? 4.0 : 1), each = (double) r.mEUt * theirs;
                 boolean empty = true;
                 for (int i = 0; i < TileRecipeMachine.IN; i++) empty &= m.slots[i] == null;
@@ -168,7 +175,7 @@ final class LineSelfTest {
             m.live = null;
             tray(7, GregTechAPI.sBlockCasings8, 11);
             got = run(r.mOutputs[0], 200_000);
-            odd = stops && got == r.mOutputs[0].stackSize ? "ok" : "stops " + stops + ", " + got + " of " + r.mOutputs[0].stackSize;
+            odd = stops && got == makes(r) ? "ok" : "stops " + stops + ", " + got + " of " + makes(r);
         }
         SelfTest.check(odd.equals("ok"), "without a piece of its tray it stops and keeps the job; saved, loaded and mended it finishes it once (" + odd + ")");
     }
@@ -197,7 +204,7 @@ final class LineSelfTest {
             double each = (double) r.mEUt * r.mDuration;
             faster = Math.min(faster, (double) r.mDuration / ticks);
             use = Math.max(use, eu / each);
-            if (got != r.mOutputs[0].stackSize || ticks > r.mDuration || eu > each || m.slots[8] == null || m.slots[8].stackSize != 1) s += r.mOutputs[0].getDisplayName() + " " + got + " status " + m.status + "; ";
+            if (got != makes(r) || ticks > r.mDuration || eu > each || m.slots[8] == null || m.slots[8].stackSize != 1) s += r.mOutputs[0].getDisplayName() + " " + got + " of " + makes(r) + " from " + r.mInputs.length + " and " + r.mFluidInputs.length + " fluids, special " + r.mSpecialValue + ", outputs " + r.mOutputs.length + ", status " + m.status + "; ";
             if (r.mInputs.length > 1 && !r.mInputs[0].isItemEqual(r.mInputs[1])) { // set for good, and in order only
                 bound++;
                 m.slots[8] = null;
@@ -207,7 +214,7 @@ final class LineSelfTest {
                 if (run(r.mOutputs[0], 200) != 0 || eu > 0) order += r.mOutputs[0].getDisplayName() + " out of order; ";
                 for (int i = 0; i < r.mInputs.length; i++) m.slots[i] = r.mInputs[i].copy();
                 m.changed = true;
-                if (run(r.mOutputs[0], 200_000) != r.mOutputs[0].stackSize) order += r.mOutputs[0].getDisplayName() + " not again; ";
+                if (run(r.mOutputs[0], 200_000) != makes(r)) order += r.mOutputs[0].getDisplayName() + " not again; ";
             }
         }
         SelfTest.log(String.format("RIVAL Arcane Circuit Line: %d circuits, at least %.1f times as fast as GregTech's, at most %.0f%% of its EU", all, faster, use * 100));

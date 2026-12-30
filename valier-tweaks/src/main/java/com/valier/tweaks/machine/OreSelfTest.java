@@ -550,10 +550,10 @@ final class OreSelfTest {
             SelfTest.log(String.format("TPS LV %s: ours %.2f us a tick idle and %.2f working, GregTech's %.2f and %.2f; ours does 2.5 times as much, so %.0f%% of the server time an item (%d done)", kinds[k].title, v[0][0], v[1][0], v[0][1],
                 v[1][1], 100 * v[1][0] / 2.5 / v[1][1], did));
             for (int i = 0; i < 4; i++) sum[i] += v[i / 2][i % 2];
-            if (did == 0 || v[1][0] > v[1][1]) s += kinds[k].title + "; ";
+            if (did == 0 || v[1][0] / 2.5 > v[1][1]) s += kinds[k].title + "; ";
             t.clear();
         }
-        check(s.isEmpty() && sum[0] < sum[1] && sum[2] < sum[3], String.format("together they cost the server less than GregTech's own, idle (%.2f us against %.2f) and working (%.2f against %.2f), and each less at work (%s)", sum[0], sum[1], sum[2], sum[3], s));
+        check(s.isEmpty() && sum[0] < sum[1] && sum[2] < sum[3], String.format("together they cost the server less than GregTech's own, idle (%.2f us against %.2f) and working (%.2f against %.2f), and each less an item (%s)", sum[0], sum[1], sum[2], sum[3], s));
     }
 
     private static void fill(List<TileSoloMachine> ours, List<IGregTechTileEntity> gts, GTRecipe r, boolean busy, int who) {

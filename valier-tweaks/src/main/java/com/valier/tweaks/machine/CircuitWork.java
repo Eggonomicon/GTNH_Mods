@@ -167,7 +167,7 @@ final class CircuitWork extends SoloWork {
             || Boolean.TRUE.equals(r.getMetadata(GTRecipeConstants.LOW_GRAVITY))) return TileRecipeMachine.IDLE;
         for (int i = 0; i < r.mOutputs.length; i++) {
             ItemStack s = r.mOutputs[i];
-            if (s == null || s.stackSize <= 0 || s.stackSize > 64 || r.getOutputChance(i) != 10000)
+            if (s == null || s.stackSize <= 0 || r.getOutputChance(i) != 10000)
                 return TileRecipeMachine.IDLE;
         }
         for (int i = 0; i < r.mFluidInputs.length; i++)

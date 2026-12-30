@@ -44,6 +44,7 @@ public class BlockGrandMachine extends BlockArcaneBoiler {
 
     @Override
     public TileEntity createNewTileEntity(World w, int meta) {
+        if (GrandKind.at(page, meta) == GrandKind.MOLECULAR && MachineProfile.patterns()) return MolecularBridge.create();
         return new TileGrandMachine();
     }
 
@@ -92,6 +93,7 @@ public class BlockGrandMachine extends BlockArcaneBoiler {
     @SideOnly(Side.CLIENT)
     public void getSubBlocks(Item item, CreativeTabs tab, List list) {
         if (!MachineProfile.gregTech()) return;
-        for (int i = 0; i < GrandKind.PAGE; i++) if (GrandKind.at(page, i) != null) list.add(new ItemStack(item, 1, i));
+        for (int i = 0; i < GrandKind.PAGE; i++) if (GrandKind.at(page, i) != null
+            && (GrandKind.at(page, i) != GrandKind.MOLECULAR || MachineProfile.patterns())) list.add(new ItemStack(item, 1, i));
     }
 }

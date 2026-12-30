@@ -18,6 +18,10 @@ public final class MachineProfile {
 
     private MachineProfile() {}
 
+    public static boolean patterns() {
+        return GT && Loader.isModLoaded("appliedenergistics2");
+    }
+
     public static boolean gregTech() {
         return GT;
     }

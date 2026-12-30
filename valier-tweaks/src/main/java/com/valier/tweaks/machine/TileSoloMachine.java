@@ -182,7 +182,7 @@ public class TileSoloMachine extends TileRecipeMachine
     @Override
     boolean pulls() {
         return kind() != SoloKind.INFUSER && kind() != GrandKind.CIRCUIT_LINE
-            && kind() != GrandKind.RESEARCH && kind() != GrandKind.ASSEMBLY;
+            && kind() != GrandKind.RESEARCH && kind() != GrandKind.ASSEMBLY && kind() != GrandKind.MOLECULAR;
     }
 
     @Override
@@ -314,7 +314,7 @@ public class TileSoloMachine extends TileRecipeMachine
             }
             if (!allowed()) {
                 status = STOPPED;
-                if (PowerRules.managed(kind()) || kind() == GrandKind.RESEARCH) {
+                if (PowerRules.managed(kind()) || kind() == GrandKind.RESEARCH || kind() == GrandKind.MOLECULAR) {
                     level = 0;
                     used = 0;
                     if (ledger != null) {

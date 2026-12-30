@@ -48,6 +48,10 @@ abstract class GrandWork extends SoloWork {
                 return new PowerWork(k);
             case RAIN:
                 return new Rainspire();
+            case COMPONENT:
+                return new ComponentWork();
+            case MOLECULAR:
+                return MachineProfile.patterns() ? MolecularBridge.work() : null;
             case RESEARCH:
                 return new ResearchWork();
             case ASSEMBLY:

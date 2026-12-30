@@ -340,6 +340,7 @@ final class FarmSelfTest {
     private TileGrandMachine large(GrandKind k, int facing, int tier) {
         MachineShots.grand(w, x, y, z, k, facing, true);
         TileGrandMachine b = (TileGrandMachine) w.getTileEntity(x, y, z);
+        b.owner = SoloSelfTest.OWNER;
         SoloSelfTest.fresh(b);
         SoloSelfTest.tier(b, tier);
         b.check();
@@ -429,7 +430,7 @@ final class FarmSelfTest {
                 }
                 t.clear();
             }
-            if (v[1][0] < 1.8 * v[0][0] || v[3][0] < 3.5 * v[0][0] || v[3][1] > 1.05 * v[0][1]) s += k.title + " " + ItemVoltageCore.NAME[tier] + " magic " + (int) v[0][0] + " " + (int) v[1][0] + " " + (int) v[2][0] + " " + (int) v[3][0] + "; ";
+            if (v[1][0] < 1.8 * v[0][0] || v[3][0] < 3.5 * v[0][0] || v[3][1] > 1.05 * v[0][1]) s += k.title + " " + ItemVoltageCore.NAME[tier] + " " + c.getId() + " magic " + (int) v[0][0] + " " + (int) v[1][0] + " " + (int) v[2][0] + " " + (int) v[3][0] + "; ";
         }
         check(s.isEmpty(), "a seed bed in ours makes at least half as much again as the Industrial Farm's for less EU an item, two to four times that on magic for no more, and keeps bed and seeds (" + s + ")");
         // nothing without water, without a bed, with two kinds of seed, or with a core below the bed
