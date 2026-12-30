@@ -18,8 +18,8 @@ The drops and experience of the mobs in your Powered Spawners, whole rounds at a
 
 ## Why build it
 
-- **No mob is ever in the world.** A mob farm costs the server for every mob it moves. The bell costs the same for one kill or a thousand.
-- At least twice the crusher's kills, for less EU, on the same core.
+- **No mob is ever in the world.** A mob farm costs the server for every mob it moves. The bell costs it next to nothing, for one kill or a thousand.
+- At least twice the crusher's kills for less EU, on the same power, up to a **UV core**. Above that a round is as big as it gets, and the crusher can catch up.
 - The weapon doesn't wear, and up to eight spawners take turns.
 
 ## Running it
