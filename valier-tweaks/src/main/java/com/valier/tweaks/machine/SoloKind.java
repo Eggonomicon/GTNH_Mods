@@ -115,7 +115,8 @@ public enum SoloKind implements MachineKind {
     MAGIC_CONVERTER("vesper_font", "Vesper Font", 0x61EAB8, 0, true),
     MAGIC_CONVERTER_MV("vesper_prism", "Vesper Prism", 0x70C3FF, 0, true),
     MAGIC_CONVERTER_HV("vesper_crown", "Vesper Crown", 0xF7A352, 0, true),
-    LOCKER("aegis_locker", "Aegis Locker", 0x81C6FE, 0, false);
+    LOCKER("aegis_locker", "Aegis Locker", 0x81C6FE, 0, false),
+    BEAM("lumen_bridge", "Lumen Bridge", 0x94DDFF, 0, false);
 
     /** One recipe at a time, whatever the core. */
     static boolean oneLane(MachineKind k) {
@@ -258,6 +259,8 @@ public enum SoloKind implements MachineKind {
                 return "HV. Separate the high-voltage output from lower tiers.";
             case LOCKER:
                 return "Keeps and charges your suit. Click its front with an empty hand to swap.";
+            case BEAM:
+                return "Sends EU to one far block, at the voltage that block wants. Set its place in Tags.";
             case BIO_LAB:
                 return "HV core or higher. Standard Bio Laboratory recipes only. No circuit or special module.";
             case RTG:
@@ -333,7 +336,7 @@ public enum SoloKind implements MachineKind {
 
     /** It does its work a few at a time, more with each core; the rest work in their own way. */
     public boolean batches() {
-        return this != LOCKER && this != OWNER_DETECTOR && this != SIGNAL_LAMP && this != BIO_LAB && this != SEISMIC && this != NAME_REMOVER && this != MODIFICATION_TABLE && this != AUTO_CHISEL && this != DRAWER_FRAMER && this != ITEM_ROUTER && this != RECIPE_FILTER && !genetics(this) && this != RAY_OVEN && this != FROST_PARLOUR && this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
+        return this != BEAM && this != LOCKER && this != OWNER_DETECTOR && this != SIGNAL_LAMP && this != BIO_LAB && this != SEISMIC && this != NAME_REMOVER && this != MODIFICATION_TABLE && this != AUTO_CHISEL && this != DRAWER_FRAMER && this != ITEM_ROUTER && this != RECIPE_FILTER && !genetics(this) && this != RAY_OVEN && this != FROST_PARLOUR && this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
     }
 
     /** Null when there is none of that number. */

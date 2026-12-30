@@ -11110,6 +11110,34 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "key": "machines.solo_lumen_bridge",
+      "name": "§b§lArcane Lumen Bridge",
+      "desc": "§eWhy§r\nA drill far from home needs power, and a cable that long loses most of it. The Lumen Bridge sends it straight there, four times what GregTech's transmitter does, for half the loss.\n\n§eTry it§r\nBuild GregTech's HV Microwave Energy Transmitter and upgrade it. Look at the block to power, press F3 and note its x, y and z. Write them in the bridge's Tags, under Send EU to. Bring HV power to the bridge.\n\n§eCheck the result§r\nIts screen reads Sending, with the EU a tick, and the far machine fills up.\n\n§eIf it stalls§r\nIt loads no land: the receiver has to be in loaded chunks. If it finds nothing, check the three numbers. Another dimension needs a block of osmiridium under the bridge and the dimension's number at the end.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_7",
+        "damage": 11
+      },
+      "x": 856,
+      "y": 616,
+      "requires": [
+        "machines.solo",
+        "machines.core_hv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_7",
+              "damage": 11
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
     }
   ]
 }

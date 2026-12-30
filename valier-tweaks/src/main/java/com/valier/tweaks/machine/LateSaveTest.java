@@ -79,7 +79,7 @@ final class LateSaveTest {
     /** Those that work tick by tick in their own way never hold a job's outputs back. */
     private static boolean holds(TileSoloMachine b) {
         SoloWork w = SoloWork.of(b.kind());
-        return !(b instanceof TileSignal) && (w == null || !w.ticks());
+        return !(b instanceof TileSignal) && b.kind() != SoloKind.LOCKER && (w == null || !w.ticks());
     }
 
     private static String text(TileMachine b) {
@@ -112,6 +112,13 @@ final class LateSaveTest {
             b.setTag(TileRecipeMachine.TAG_IN, "late " + n);
             if (b instanceof TileGrandMachine) ((TileGrandMachine) b).own.setLong("LateTest", 7_000_000_000L + n);
             for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + TileRecipeMachine.OUT; i++) b.slots[i] = new ItemStack(Items.gold_ingot, 64); // no room, so it stays held back
+            if (b.kind() == SoloKind.LOCKER) { // a suit is in it over the restart
+                LateSelfTest.Wearer p = new LateSelfTest.Wearer(b, OWNER, "vtlate");
+                net.minecraft.item.Item[] suit = { Items.diamond_boots, Items.diamond_leggings, Items.diamond_chestplate, Items.diamond_helmet };
+                for (int i = 0; i < 4; i++) p.inventory.armorInventory[i] = new ItemStack(suit[i], 1, 10 + i);
+                b.useLocker(p, b.facing);
+                if (!b.lockerGuarded() || !text(b).contains("minecraft:") && !text(b).contains("Damage:13s")) s += "the locker took no suit; ";
+            }
             b.redstone = 1;
             b.updateEntity();
             if (b.holding == holds(b) && (!holds(b) || b.held[n % TileRecipeMachine.HOLD] != null) && (!(b instanceof TileGrandMachine) || ((TileGrandMachine) b).length > 0)) whole++;
@@ -146,6 +153,13 @@ final class LateSaveTest {
             b.redstone = 0;
             b.changed = true;
             for (int i = 0; i < 6; i++) b.updateEntity();
+            if (b.kind() == SoloKind.LOCKER) {
+                LateSelfTest.Wearer who = new LateSelfTest.Wearer(b, OWNER, "vtlate");
+                b.useLocker(who, b.facing);
+                ItemStack[] a = who.inventory.armorInventory;
+                for (int i = 0; i < 4; i++) if (a[i] == null || a[i].getItemDamage() != 10 + i) s += "the locker lost piece " + i + "; ";
+                if (s.contains("the locker lost")) continue;
+            }
             int got = 0;
             for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + TileRecipeMachine.OUT; i++) if (b.slots[i] != null && b.slots[i].getItem() == Items.diamond) got += b.slots[i].stackSize;
             if (got == (holds(b) ? n : 0) && !b.holding && (!(b instanceof TileGrandMachine) || ((TileGrandMachine) b).length > 0)) whole++;

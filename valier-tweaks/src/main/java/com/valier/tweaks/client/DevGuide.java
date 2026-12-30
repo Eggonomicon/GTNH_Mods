@@ -26,7 +26,23 @@ public final class DevGuide {
         "runic_cryogenic_condenser", "runic_cryogenic_condenser#300", "runic_cryogenic_condenser#700", "celestial_beam_line", "thaumic_ore_drilling_rig", "arcane_cleanroom", "early_processing", "early_processing#300", "kilns", "kilns#300", "high_heat", "high_heat#300", "ember_cokery",
         "firebrick_bloomery", "infernal_furnace", "infernal_furnace#300", "arcane_coke_retort", "crucible_of_alloys", "arcane_water_pump", "arcane_skywell",
         "tempest_steam_turbine", "arcane_farm", "arcane_farm#500", "runic_pcb_factory#300", "arcane_assembly_line", "arcane_assembly_line#500", "lumen_component_line#350", "astral_gas_siphon", "aether_fusion_ring", "aether_fusion_ring#300", "aether_fusion_ring#750", "aether_harmony_feeder", "farms", "circuits", "research", "solar",
-        "thermal", "routing", "emberfall_exchanger", "geothermal", "fuels", "finishing", "isotopes", "brimstone_boiler", "brimstone_boiler#300", "air", "engraving", "turbines", "engines", "reactor_grades", "survey", "large_reactor", "zephyr_sanctum", "gale_turbine", "cinderheart_engine" };
+        "thermal", "routing", "emberfall_exchanger", "geothermal", "fuels", "finishing", "isotopes", "brimstone_boiler", "brimstone_boiler#300", "air", "engraving", "turbines", "engines", "reactor_grades", "survey", "large_reactor", "zephyr_sanctum", "gale_turbine", "cinderheart_engine",
+        "locker", "transfer", "transfer#300", "backfill", "backfill#300", "spending_coins",
+        "spending_coins#300", "conversion", "chemical", "aether_elevator_relay", "aether_oil_cracker", "alchemical_dissection_apparatus",
+        "alchemical_dissolution_tank", "alchemical_washer", "alembic_court", "alembic_court#300", "alloy_fuser", "arcane_circuit_line",
+        "arcane_copier", "arcane_fluid_drilling_station", "arcane_furnace", "arcane_greenhouse", "arcane_mixer", "arcane_molecular_assembler",
+        "arcane_neutralization_basin", "arcane_particle_cyclotron", "arcane_separator", "arcane_vacuum_sifter", "astral_fractionator", "astral_material_scanner",
+        "astral_pattern_loom", "astral_research_station", "astral_turbine", "bio", "bloom_chamber", "celestial_crucible",
+        "charcoal", "components", "crystal_data_bank", "culinary", "digester", "duskwood_pyrolyser",
+        "earthfire_retort", "elevator", "enchanted_brewery", "enchanted_gas_collector", "fishing", "foamglass_cell",
+        "fusion", "gale_mill", "genetics", "grid", "grout_spire", "grout_spire#300",
+        "harmony", "lapidary_works", "magic", "magical_fluid_shaper", "magical_purification_array", "mass",
+        "moonfall_mill", "oil", "orbit", "ore", "pitchfire_burner", "power",
+        "precision", "prism_inverter", "prismatic_assembler", "prismatic_fractionator", "rainspire_coolant_tower", "refinery",
+        "rime_condenser", "runic_hammer", "runic_laser_engraver", "runic_polarizer", "runic_squasher", "signals",
+        "solstice_digester", "special_blocks", "starfire_gas_turbine", "starforge", "stellar_fuel_chalice", "stellar_neutron_activator",
+        "storm", "sunspire_turbine", "thaumic_heat_exchanger", "thaumic_solidification_chamber", "tideglass_fishery", "transform",
+        "verdant_arboretum", "void_matter_condenser", "void_matter_condenser#300", "wind", "wyrmheart_engine" };
     /** VALIER_GUIDE_FROM: a page to begin with, to look at the newest ones only. */
     private static final int FROM = Math.max(0, java.util.Arrays.asList(PAGE)
         .indexOf(System.getenv("VALIER_GUIDE_FROM")));

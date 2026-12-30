@@ -102,6 +102,8 @@ abstract class GuiMachine extends ValierScreen {
         ValierTweaks.NET.sendToServer(new PipeActionMessage(c.windowId, action, a, b, null, null));
     }
 
+    boolean targetAddress() { return false; }
+
     private void sendTag(int n) {
         known[n] = fields[n].getText()
             .trim();
@@ -278,7 +280,10 @@ abstract class GuiMachine extends ValierScreen {
         } else if (tagPage) {
             int gap = tag.length > 4 ? 19 : 24;
             for (int n = 0; n < tag.length; n++) fontRendererObj.drawString(tag[n], 8, 27 + gap * n, TEXT);
-            if (tag.length <= 4) {
+            if (targetAddress()) {
+                fontRendererObj.drawString("Use x,y,z or x,y,z,dimension.", 8, 121, 0x606060);
+                fontRendererObj.drawString("The machine works out the voltage.", 8, 131, 0x606060);
+            } else if (tag.length <= 4) {
                 fontRendererObj.drawString("Names of your team's barrel channels;", 8, 121, 0x606060);
                 fontRendererObj.drawString("commas between several.", 8, 131, 0x606060);
             }
@@ -294,7 +299,7 @@ abstract class GuiMachine extends ValierScreen {
         else if (formed()) for (int n = 0; n < tag.length; n++) if (gx >= 6 && gx < xSize - 8 && gy >= 23 + gap * n && gy < 23 + gap * n + 17) {
             tip = new java.util.ArrayList<>(java.util.Arrays.asList(tagTip[n]));
             tip.add(0, EnumChatFormatting.WHITE + tag[n] + "...");
-            tip.add(EnumChatFormatting.GRAY + "Names of your team's barrel channels, with commas between.");
+            if (!targetAddress() || n != 0) tip.add(EnumChatFormatting.GRAY + "Names of your team's barrel channels, with commas between.");
         }
         if (tip != null) drawHoveringText(tip, mx, my, fontRendererObj);
         else widgetTip(mx, my);

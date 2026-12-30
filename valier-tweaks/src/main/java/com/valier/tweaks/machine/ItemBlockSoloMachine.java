@@ -100,6 +100,11 @@ public class ItemBlockSoloMachine extends ItemBlock {
             tip.add(l + "A voltage core lets it charge better armour, 16 A at its back. Take the suit out before breaking it.");
             return;
         }
+        if (k == SoloKind.BEAM) {
+            tip.add(g + k.tip());
+            tip.add(l + "HV as crafted, a voltage core for more. Set the receiver's coordinates in Tags.");
+            return;
+        }
         if (PowerRules.storm(k)) {
             tip.add(g + k.tip());
             tip.add(l + (k==SoloKind.LIGHTNING ? "Front output up to 512 A HV. Never feed a weak circuit." :

@@ -17,11 +17,25 @@ public class SoloMenu extends RecipeMenu {
 
     @Override
     public boolean canInteractWith(EntityPlayer p) {
+        if (kind == SoloKind.BEAM && m != null && !TransferWork.mayUse(m, p)) return false;
         return (!routing() || m == null || RoutingWork.mayEdit(m, p)) && super.canInteractWith(p);
     }
 
     @Override
     boolean act(EntityPlayer p, int action, int a, int button, ItemStack stack, String text) {
+        if (kind == SoloKind.BEAM) {
+            if (m == null || p == null || p.openContainer != this || !canInteractWith(p)
+                || stack != null || button != 0) return false;
+            if (action == TAG && a == 0) {
+                boolean ok = TransferWork.mayUse(m, p) && TransferWork.edit(m, text);
+                if (!ok) p.addChatMessage(new net.minecraft.util.ChatComponentText("Invalid target. Use x,y,z or x,y,z,dimension. The previous target remains."));
+                return ok;
+            }
+            if (action == TAG && a == 1 && text != null && text.length() <= TileMachine.MAX_TAGS_TEXT)
+                return super.act(p, TAG, TileSoloMachine.TAG_MAGIC, 0, null, text);
+            if (action != OVERCLOCK && action != REDSTONE || text != null) return false;
+            return super.act(p, action, a, 0, null, null);
+        }
         if (!routing()) return super.act(p, action, a, button, stack, text);
         if (m == null || m.kind() != kind || p == null || p.openContainer != this || !canInteractWith(p)
             || stack != null || !MachineProfile.gregTech()) return false;
@@ -96,6 +110,11 @@ public class SoloMenu extends RecipeMenu {
 
     @Override
     void power(NBTTagCompound t) {
+        if (kind == SoloKind.BEAM) {
+            t.setString("Tag1", m.tags[TileSoloMachine.TAG_MAGIC]);
+            t.setBoolean("PowerFlow", true);
+            t.setBoolean("ArcaneProcess", true);
+        }
         if (routing() && m.routing != null) m.routing.write(t);
         t.setLong("Volts", m.volts());
         t.setInteger("Amps", GridWork.managed(kind) ? GridWork.packets(m, false) : m.amps());
@@ -122,6 +141,7 @@ public class SoloMenu extends RecipeMenu {
 
     @Override
     boolean mayGo(int slot, ItemStack st) {
+        if (kind == SoloKind.BEAM && (slot < TileRecipeMachine.IN + TileRecipeMachine.OUT || slot >= TileSoloMachine.CORE)) return false;
         if (kind==GrandKind.CHEMICAL && slot>=0 && slot<TileRecipeMachine.IN) {
             if (!MachineProfile.gregTech() || st==null) return false;
             return m instanceof TileGrandMachine ? m.valid(slot,st) : ChemicalWork.slot(null,slot,st);
@@ -145,6 +165,7 @@ public class SoloMenu extends RecipeMenu {
 
     @Override
     boolean fits(int slot, ItemStack st) {
+        if (kind == SoloKind.BEAM && (slot < TileRecipeMachine.IN + TileRecipeMachine.OUT || slot >= TileSoloMachine.CORE)) return false;
         if (kind==GrandKind.CHEMICAL && slot>=0 && slot<TileRecipeMachine.IN) {
             if (!MachineProfile.gregTech() || st==null) return false;
             return m instanceof TileGrandMachine ? m.valid(slot,st) : ChemicalWork.slot(null,slot,st);
@@ -167,6 +188,8 @@ public class SoloMenu extends RecipeMenu {
     public static Object server(EntityPlayer p, World w, int x, int y, int z) {
         if (!w.blockExists(x, y, z)) return null;
         TileEntity te = w.getTileEntity(x, y, z);
+        if (te instanceof TileSoloMachine && ((TileSoloMachine) te).kind() == SoloKind.BEAM
+            && !TransferWork.mayUse((TileSoloMachine) te, p)) return null;
         if (te instanceof TileSurvey || te instanceof TileSoloMachine && ((TileSoloMachine)te).kind()==SoloKind.SEISMIC) return null;
         if (te instanceof TileEngraving) return null; // they have no menu
         if (te instanceof TileSoloMachine && RoutingWork.handles(((TileSoloMachine) te).kind()) && !RoutingWork.mayEdit((TileSoloMachine) te, p)) return null;

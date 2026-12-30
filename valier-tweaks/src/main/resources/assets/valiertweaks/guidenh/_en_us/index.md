@@ -66,6 +66,7 @@ For EU and magic. [How they all work](grand.md).
 - [Liquid generators](fuels.md)
 - [Cleaning the air](air.md)
 - [Vesper generators](conversion.md)
+- [Lumen Bridge](transfer.md)
 - [Aegis Locker](locker.md)
 - [Grout Spire](backfill.md)
 - [Alembic Court](chemical.md)

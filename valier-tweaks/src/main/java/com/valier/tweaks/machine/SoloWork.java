@@ -99,6 +99,8 @@ abstract class SoloWork {
             case MAGIC_CONVERTER_MV:
             case MAGIC_CONVERTER_HV:
                 return MachineProfile.gregTech() ? new MagicConverterWork((SoloKind) k) : null;
+            case BEAM:
+                return MachineProfile.gregTech() && TransferWork.available() ? new TransferWork() : null;
             case BIO_LAB:
                 return MachineProfile.gregTech() && BioLabWork.available() ? new BioLabWork() : null;
             case NAQUADAH_REACTOR_I:

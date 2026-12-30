@@ -2137,6 +2137,14 @@
       "sizeY:3": 24,
       "x:3": 816,
       "y:3": 616
+     },
+     "225:10": {
+      "questIDHigh:4": 8145077234405562835,
+      "questIDLow:4": -7802812531224553812,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 856,
+      "y:3": 616
      }
     }
    }
@@ -31407,7 +31415,93 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    },
+    "1:10": {
+     "questIDHigh:4": -6620809385830362782,
+     "questIDLow:4": -6041867688182322278
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nA drill far from home needs power, and a cable that long loses most of it. The Lumen Bridge sends it straight there, four times what GregTech's transmitter does, for half the loss.\n\n§eTry it§r\nBuild GregTech's HV Microwave Energy Transmitter and upgrade it. Look at the block to power, press F3 and note its x, y and z. Write them in the bridge's Tags, under Send EU to. Bring HV power to the bridge.\n\n§eCheck the result§r\nIts screen reads Sending, with the EU a tick, and the far machine fills up.\n\n§eIf it stalls§r\nIt loads no land: the receiver has to be in loaded chunks. If it finds nothing, check the three numbers. Another dimension needs a block of osmiridium under the bridge and the dimension's number at the end.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 11,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_7"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lArcane Lumen Bridge",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 8145077234405562835,
+   "questIDLow:4": -7802812531224553812,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 11,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_7"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
   }
  ],
- "version": "71cba0fdd6f96607"
+ "version": "d7b5cd05b491bb12"
 }

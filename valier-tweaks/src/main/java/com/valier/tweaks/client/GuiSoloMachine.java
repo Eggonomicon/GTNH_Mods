@@ -19,6 +19,15 @@ import com.valier.tweaks.machine.TileSoloMachine;
 /** 2.20.0: the single block machines' menu: {@link GuiRecipeMachine} on EU, or magic alone, with a slot for its voltage core. */
 public class GuiSoloMachine extends GuiRecipeMachine {
 
+    @Override
+    boolean targetAddress() { return ((SoloMenu) c).kind == SoloKind.BEAM; }
+
+    @Override
+    List<String> pageTip() {
+        if (targetAddress()) return lines("Set receiver coordinates and a magic channel.");
+        return super.pageTip();
+    }
+
     private boolean routing() { return ((SoloMenu)c).routing(); }
     private boolean sieve() { return ((SoloMenu)c).kind == SoloKind.RECIPE_FILTER; }
 
@@ -89,7 +98,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         super(c, c.kind.title(), tags(c.kind), tips(c.kind), c.kind instanceof GrandKind ? ((GrandKind) c.kind).shape : LongShape.SHAPE, TileSoloMachine.SLOTS,
             c.kind.modes(), c.kind.colour());
         if (large()) tanks(TileGrandMachine.TANKS_IN, TileGrandMachine.TANKS_OUT);
-        if (routing()) tanks(0, 0);
+        if (routing() || targetAddress()) tanks(0, 0);
     }
 
     @Override
@@ -124,6 +133,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     /** Two of them deal in essentia rather than fluids. */
     private static String[] tags(MachineKind k) {
+        if (k == SoloKind.BEAM) return new String[] { "Send EU to", "Magic from" };
         String[] t = TAG.clone();
         if (uses(k)) t[2] = "Essentia from";
         if (k == SoloKind.TRANSPOSER) t[3] = "Essentia to";
@@ -131,6 +141,8 @@ public class GuiSoloMachine extends GuiRecipeMachine {
     }
 
     private static String[][] tips(MachineKind k) {
+        if (k == SoloKind.BEAM) return new String[][] {
+            { "The place of the block to power: x, y, z.", "A fourth number is another dimension, which", "needs a block of osmiridium under this one.", "Empty: it sends nothing." }, TAG_TIP[4] };
         String[][] t = TAG_TIP.clone();
         if (uses(k)) t[2] = new String[] { "Essentia barrels, one for each aspect:", "\"ignis, ordo, vitreus\"." };
         if (uses(k)) t[0] = new String[] { "Barrels its parts are in. It takes them straight", "from there, so an infusion may have any number." };
@@ -146,6 +158,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     List<String> filterTip(ItemStack f) {
+        if (targetAddress()) return lines("Set the receiver in Tags. No item filters.");
         if (!((SoloMenu) c).kind.makes()) return super.filterTip(f);
         return f == null
             ? lines(EnumChatFormatting.WHITE + "What to make", "Click with an item, or drag one from NEI.", "It makes whichever it has the parts for,", "the first in this row first.")
@@ -204,6 +217,10 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     List<String> powerTip() {
+        if (targetAddress()) return lines("HV input, up to 512 V and 3 A.",
+            String.format("%,.0f of 131,072 EU", c.s.getDouble("EU")),
+            "Needs over 8,192 EU and redstone.", "Distance loss and standby apply.",
+            "Magic pays for additional packets only.", c.s.getString("Note"));
         if (routing()) return lines("No EU. One transfer per tick.", "Magic pays only for extra transfers.");
         String g = EnumChatFormatting.GRAY.toString();
         if (energyWork()) {
@@ -224,6 +241,13 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     String[] statusNames() {
+        if (targetAddress()) {
+            String[] state = STATUS.clone();
+            state[3] = "Needs EU";
+            state[4] = "Target full";
+            state[5] = "Inactive";
+            return state;
+        }
         return STATUS;
     }
 
@@ -234,6 +258,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     String using() {
+        if (targetAddress()) return c.s.getString("Note");
         if (routing()) return c.s.getString("Note");
         if (energyWork()) {
             MachineKind k = ((SoloMenu) c).kind;
@@ -261,6 +286,9 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     List<String> levelTip(int k) {
+        if (targetAddress()) return lines("Up to " + (k + 1) + " packets per tick.",
+            k == 0 ? "No magic required." : "Up to " + times(TileSoloMachine.DRAIN[k] * 3) + " charge per tick.",
+            "Only extra accepted packets cost magic.", "Each packet also costs EU and distance loss.");
         if (routing()) return lines("Up to " + (k + 1) + " transfers per tick.",
             k == 0 ? "Base transfer is free." : "Up to " + times(TileSoloMachine.DRAIN[k]) + " charge per productive tick.",
             "Only successful extra transfers cost magic.");
@@ -296,6 +324,10 @@ public class GuiSoloMachine extends GuiRecipeMachine {
     @Override
     void drawMainText() {
         super.drawMainText();
+        if (targetAddress()) {
+            fontRendererObj.drawString("Fixed HV", 181, 133, TEXT);
+            return;
+        }
         if (routing()) {
             fontRendererObj.drawString("No core", 191, 133, TEXT);
             return;
@@ -305,6 +337,8 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     List<String> mainTip(int gx, int gy) {
+        if (targetAddress() && gx >= 236 && gx < 254 && gy >= 127 && gy < 145)
+            return lines("Fixed HV. No voltage core.");
         if (routing() && gx >= 236 && gx < 254 && gy >= 127 && gy < 145)
             return lines("No core needed. No EU input.");
         ItemStack core = ((net.minecraft.inventory.Slot) inventorySlots.inventorySlots.get(TileSoloMachine.CORE)).getStack();

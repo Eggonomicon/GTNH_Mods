@@ -50,7 +50,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker }) {
+        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge }) {
             l.nanos = l.steps = 0;
             try {
                 q.go();
@@ -499,24 +499,25 @@ final class LateSelfTest {
         for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) if (Math.abs(dx) > 1 || Math.abs(dz) > 1) put(dx, 1, -4 + dz, Blocks.air, 0);
     }
 
+    /** Somebody in front of a machine, to wear armour. */
+    static final class Wearer extends net.minecraft.entity.player.EntityPlayerMP {
+
+        Wearer(TileSoloMachine m, java.util.UUID id, String name) {
+            super(net.minecraft.server.MinecraftServer.getServer(), (net.minecraft.world.WorldServer) m.getWorldObj(), new com.mojang.authlib.GameProfile(id, name), new net.minecraft.server.management.ItemInWorldManager(m.getWorldObj()));
+            setPosition(m.xCoord + 1.5, m.yCoord, m.zCoord + 1.5);
+        }
+
+        @Override
+        public void addChatMessage(net.minecraft.util.IChatComponent c) {}
+    }
+
     // ---- 52 ---------------------------------------------------------------------------------------------------------------------
 
     private void locker() {
         m = solo(SoloKind.LOCKER);
         m.slots[TileSoloMachine.CORE] = null;
         String[] names = { "nanoBoots", "nanoLeggings", "nanoBodyarmor", "nanoHelmet" };
-        net.minecraft.server.MinecraftServer server = net.minecraft.server.MinecraftServer.getServer();
-        class Wearer extends net.minecraft.entity.player.EntityPlayerMP {
-
-            Wearer(java.util.UUID id, String name) {
-                super(server, (net.minecraft.world.WorldServer) t.world, new com.mojang.authlib.GameProfile(id, name), new net.minecraft.server.management.ItemInWorldManager(t.world));
-                setPosition(m.xCoord + 1.5, m.yCoord, m.zCoord + 1.5);
-            }
-
-            @Override
-            public void addChatMessage(net.minecraft.util.IChatComponent c) {}
-        }
-        Wearer me = new Wearer(SoloSelfTest.OWNER, "vtlate"), other = new Wearer(new java.util.UUID(7, 7), "vtother");
+        Wearer me = new Wearer(m, SoloSelfTest.OWNER, "vtlate"), other = new Wearer(m, new java.util.UUID(7, 7), "vtother");
         String s = "";
         for (int i = 0; i < 4; i++) {
             ItemStack a = gregtech.api.util.GTModHandler.getIC2Item(names[i], 1);
@@ -570,6 +571,77 @@ final class LateSelfTest {
             "Aegis Locker: only its owner swaps, a core sets the voltage, a nanosuit fills sooner than in GregTech's, over a restart (" + s + alone + kept + weak + front + ", " + (long) charge + " of " + (long) full + " from " + in + ", " + (long) m.eu + " left, " + n + " ticks)");
         nanos = steps = 0;
         for (int i = 0; i < 4000; i++) tick(0);
+    }
+
+    // ---- 54 ---------------------------------------------------------------------------------------------------------------------
+
+    private void bridge() {
+        m = solo(SoloKind.BEAM);
+        String s = "";
+        int x = m.xCoord, y = m.yCoord, z = m.zCoord + 40;
+        ItemStack hatch = gregtech.api.enums.ItemList.Hatch_Energy_HV.get(1);
+        t.world.setBlock(x, y, z, GregTechAPI.sBlockMachines, GregTechAPI.METATILEENTITIES[hatch.getItemDamage()].getTileEntityBaseType(), 3);
+        gregtech.api.metatileentity.BaseMetaTileEntity to = (gregtech.api.metatileentity.BaseMetaTileEntity) t.world.getTileEntity(x, y, z);
+        NBTTagCompound none = new NBTTagCompound();
+        to.setInitialValuesAsNBT(none, (short) hatch.getItemDamage());
+        check(!TransferWork.edit(m, "1, 2") && !TransferWork.edit(m, "1, 300, 2") && TransferWork.edit(m, x + ", " + y + ", " + z), "Lumen Bridge: takes a place, refuses nonsense");
+        SoloSelfTest.tier(m, 3);
+        m.slots[TileSoloMachine.CORE] = null;
+        double theirs = 512 + 512 * TransferWork.loss(0, 0, 40, false, gregtech.common.config.MachineStats.microwaveEnergyTransmitter.maxLoss, gregtech.common.config.MachineStats.microwaveEnergyTransmitter.maxLossDistance) / 100;
+        long hv = to.getInputAmperage();
+        for (int level : new int[] { 0, 3 }) {
+            nanos = steps = 0;
+            magic = 0;
+            double paid = 0, got = 0;
+            int n = 200;
+            for (int i = 0; i < n; i++) {
+                m.overclock = level;
+                m.charge = 1000;
+                double had = m.eu = m.euCap();
+                to.decreaseStoredEnergyUnits(to.getStoredEU(), true);
+                t.world.getWorldInfo().incrementTotalWorldTime(t.world.getTotalWorldTime() + 1);
+                to.updateEntity();
+                long from = System.nanoTime();
+                m.updateEntity();
+                nanos += System.nanoTime() - from;
+                steps++;
+                got += to.getStoredEU();
+                paid += had - m.eu;
+                magic += 1000 - m.charge;
+                if (i == 100) {
+                    NBTTagCompound tag = new NBTTagCompound();
+                    m.writeToNBT(tag);
+                    m.readFromNBT(tag);
+                }
+            }
+            double each = paid / Math.max(1, got / 512);
+            SelfTest.log(String.format("RIVAL Lumen Bridge x%d: %.0f EU a tick into an HV hatch taking %d A, %.1f EU a packet of 512 (GregTech's 512 a tick, %.0f), %.1f magic a tick, %.2f us a tick", level + 1, got / n, hv, each, theirs, magic / n, nanos / 1000.0 / steps));
+            if (got / n < 512 * Math.min(hv, 4) * .9 || each >= theirs || each < 512 || level > 0 != magic > 0 && hv > 4) s += "x" + (level + 1) + ": " + got / n + " a tick at " + each + "; ";
+        }
+        // one of ours, at its own voltage; a full one; and one that is gone
+        t.world.setBlock(x, y, z, Blocks.air);
+        TileSoloMachine bridge = m, other = null;
+        other = t.machine(SoloKind.BENDER, x, z);
+        other.owner = SoloSelfTest.OWNER;
+        other.eu = 0;
+        bridge.overclock = 0;
+        for (int i = 0; i < 60; i++) {
+            bridge.eu = bridge.euCap();
+            t.world.getWorldInfo().incrementTotalWorldTime(t.world.getTotalWorldTime() + 1);
+            bridge.updateEntity();
+        }
+        boolean mine = other.eu > 0 && other.eu <= other.euCap() + 32;
+        t.world.setBlock(x, y, z, Blocks.air);
+        double was = 0;
+        for (int i = 0; i < 40; i++) {
+            if (i == 20) was = bridge.eu;
+            bridge.updateEntity();
+        }
+        boolean gone = bridge.eu == was && bridge.used == 0;
+        TransferWork.edit(bridge, "");
+        nanos = steps = 0;
+        for (int i = 0; i < 4000; i++) tick(0);
+        check(s.isEmpty() && mine && gone, "Lumen Bridge: more packets than GregTech's for less loss, to GregTech's and our blocks, nothing spent without a receiver (" + s + mine + gone + ")");
     }
 
     // ---- 51 ---------------------------------------------------------------------------------------------------------------------

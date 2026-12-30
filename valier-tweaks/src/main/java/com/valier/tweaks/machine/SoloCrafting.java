@@ -296,6 +296,13 @@ final class SoloCrafting {
                     'B',"plateBrass",'R',"ringIron",'X',"plateIron",'L',LockerWork.donor(),'K',core);
                 continue;
             }
+            if (k == SoloKind.BEAM) {
+                if (!MachineProfile.gregTech() || !TransferWork.available()) continue;
+                SoloCrafting.craft(BlockSoloMachine.item(k,1),"EDE","CHC","BKB",
+                    'E',ItemList.Emitter_HV,'D',TransferWork.donor(),'C',ValierRecipes.circuit(3),
+                    'H',HULL[3],'B',"plateBrass",'K',core);
+                continue;
+            }
             if (PowerRules.isotope(k)) {
                 ItemStack donor = IsotopeWork.donor(k);
                 if (donor == null) continue;

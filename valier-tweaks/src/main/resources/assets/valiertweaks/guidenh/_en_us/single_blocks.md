@@ -107,6 +107,8 @@ See [Growing crops and trees](farms.md) for the LV Crop Manager.
 
 [Aegis Locker](locker.md) explains swapping a suit and charging at ULV.
 
+[Lumen Bridge](transfer.md) sends power to a far block without a cable.
+
 ## Overclocking with magic
 
 | Level | Without magic | With magical charge |

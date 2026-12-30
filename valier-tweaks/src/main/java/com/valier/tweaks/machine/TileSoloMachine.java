@@ -78,6 +78,8 @@ public class TileSoloMachine extends TileRecipeMachine
     Object farm;
     PowerLedger ledger;
 
+    TransferWork.Link beam;
+
     // The four suit pieces are not part of any inventory exposed to a pipe or a GUI.
     private LockerWork.Rack rack;
     private static final int[] NO_LOCKER_SLOTS = new int[0];
@@ -184,6 +186,7 @@ public class TileSoloMachine extends TileRecipeMachine
     }
 
     public int tier() {
+        if (kind()==SoloKind.BEAM) return slots[CORE] == null ? 3 : Math.max(3, ItemVoltageCore.tier(slots[CORE]));
         if (kind()==SoloKind.LOCKER) return slots[CORE] == null ? 1 : ItemVoltageCore.tier(slots[CORE]);
         int fixedVesper = PowerRules.vesper(kind());
         if (fixedVesper != 0) return fixedVesper;
@@ -229,6 +232,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     boolean valid(int slot, ItemStack s) {
+        if (kind() == SoloKind.BEAM && (slot < IN + OUT || slot >= CORE)) return false;
         if (kind() == SoloKind.LOCKER) return false;
         if (slot < IN && RoutingWork.handles(kind())) return RoutingWork.slot(this, slot, s);
         if (slot == CORE || !super.valid(slot, s)) return false; // pipes leave its core alone
@@ -244,6 +248,7 @@ public class TileSoloMachine extends TileRecipeMachine
     /** An infusion may have more parts than it has slots: it takes those straight from the barrels. */
     @Override
     boolean pulls() {
+        if (kind() == SoloKind.BEAM) return false;
         if (kind() == SoloKind.LOCKER) return false;
         if (kind()==GrandKind.FISHING) return false;
         if (kind()==SoloKind.ABSORBER) return false;
@@ -286,6 +291,7 @@ public class TileSoloMachine extends TileRecipeMachine
     }
 
     double euCap() {
+        if (kind()==SoloKind.BEAM) return TransferWork.cap(this);
         if (kind()==SoloKind.LOCKER) return LockerWork.cap(this);
         if (kind()==SoloKind.ABSORBER) return StormWork.LV_CAP;
         if (kind()==SoloKind.LIGHTNING) return StormWork.HV_CAP;
@@ -308,6 +314,7 @@ public class TileSoloMachine extends TileRecipeMachine
     }
 
     int amps() {
+        if (kind()==SoloKind.BEAM) return TransferWork.AMPS;
         if (kind()==SoloKind.LOCKER) return LockerWork.AMPS;
         return kind() == SoloKind.MASSFAB ? 8 : kind() == SoloKind.CROP_SYNTH ? 3 : AMPS; // as GregTech's and CropsNH's
     }
@@ -393,7 +400,7 @@ public class TileSoloMachine extends TileRecipeMachine
         if (posed()) return;
         MachineKind type = kind();
         tickWork();
-        if ((clock & 3) == 0 && worldObj != null && (type == SoloKind.LOCKER || type == GrandKind.RAIN || type == GrandKind.THERMAL_BOILER || type == GrandKind.COOLING || type == GrandKind.EXTREME || PowerRules.managed(type) || RoutingWork.handles(type))) {
+        if ((clock & 3) == 0 && worldObj != null && (type == SoloKind.BEAM || type == SoloKind.LOCKER || type == GrandKind.RAIN || type == GrandKind.THERMAL_BOILER || type == GrandKind.COOLING || type == GrandKind.EXTREME || PowerRules.managed(type) || RoutingWork.handles(type))) {
             int display = status == RUNNING ? level + 1 + (kind() == SoloKind.POLLUTION_DETECTOR ? 4 * comparator() : 0) : 0;
             if (display != lastDisplay) {
                 lastDisplay = display;
@@ -426,6 +433,13 @@ public class TileSoloMachine extends TileRecipeMachine
     }
 
     private void tickWork() {
+        if (kind() == SoloKind.BEAM && (!TransferWork.available() || !allowed() || SoloWork.of(kind()) == null)) {
+            level = 0;
+            onMagic = false;
+            used = 0;
+            status = STOPPED;
+            return;
+        }
         if (kind() == SoloKind.LOCKER) {
             LockerWork.tick(this, rack);
             return;
@@ -490,6 +504,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     void giveOut() {
+        if (kind() == SoloKind.BEAM) return;
         if (kind() == SoloKind.LOCKER) return;
         if (RoutingWork.handles(kind()) && (!RoutingWork.here(this) || !allowed())) return;
         super.giveOut();
@@ -537,6 +552,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     /** Amps it asks for at a voltage: what it uses, and one more to fill up. */
     long ampsWanted(long volts) {
+        if (kind()==SoloKind.BEAM) return eu < euCap() ? TransferWork.AMPS : 0;
         if (kind()==SoloKind.LOCKER) return eu < euCap() ? LockerWork.AMPS : 0;
         if (RoutingWork.handles(kind())) return 0;
         double need = needs(charge < Math.max(1, drain(overclock)) ? Math.min(1, overclock) : overclock, charge >= Math.max(1, drain(overclock)) && overclock > 0);
@@ -549,6 +565,18 @@ public class TileSoloMachine extends TileRecipeMachine
     public long injectEnergyUnits(ForgeDirection side, long volts, long amps) {
         if (RoutingWork.handles(kind())) return 0;
         if (volts <= 0 || amps <= 0 || worldObj == null || worldObj.isRemote) return 0;
+        if (kind() == SoloKind.BEAM) {
+            long tick = worldObj.getTotalWorldTime();
+            long taken = ampTick == tick ? ampsIn : 0;
+            long accepted = TransferWork.accept(this, volts, amps, taken);
+            if (accepted > 0) {
+                ampTick = tick;
+                ampsIn = taken + accepted;
+                eu += accepted * volts;
+                saveSoon();
+            }
+            return accepted;
+        }
         if (kind() == SoloKind.LOCKER) {
             long tick = worldObj.getTotalWorldTime();
             long taken = ampTick == tick ? ampsIn : 0;
@@ -603,6 +631,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     public boolean inputEnergyFrom(ForgeDirection side) {
+        if (kind() == SoloKind.BEAM) return side != null && side.ordinal() < 6 && MachineProfile.gregTech();
         if (kind() == SoloKind.LOCKER) return LockerWork.rear(this, side);
         if (RoutingWork.handles(kind())) return false;
         if (PowerRules.managed(kind())) return MachineProfile.gregTech() && side != null
@@ -671,6 +700,10 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     void pullTags() {
+        if (kind() == SoloKind.BEAM) {
+            pullMagic(TAG_MAGIC, null);
+            return;
+        }
         if (kind() == SoloKind.LOCKER) return;
         if (RoutingWork.handles(kind()) && (!RoutingWork.here(this) || !allowed())) return;
         if (!MachineProfile.gregTech()) return;
@@ -681,6 +714,9 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     boolean click(EntityPlayer p) {
+        if (kind() == SoloKind.BEAM) {
+            if (!TransferWork.mayUse(this, p)) return true;
+        }
         if (kind() == SoloKind.LOCKER) return true;
         if (RoutingWork.handles(kind()) && !RoutingWork.mayEdit(this, p)) return true;
         if (!LootSpawners.mayChange(p, worldObj, xCoord, yCoord, zCoord)) {
@@ -748,7 +784,7 @@ public class TileSoloMachine extends TileRecipeMachine
     @Override
     void show(NBTTagCompound t) {
         t.removeTag("C"); // drawn nowhere
-        t.setByte("O", kind()==GrandKind.BIO_CHAMBER || PowerRules.managed(kind()) || RoutingWork.handles(kind()) || kind() == GrandKind.RAIN || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME ? PowerRules.shown(status == RUNNING, level)
+        t.setByte("O", kind() == SoloKind.BEAM || kind()==GrandKind.BIO_CHAMBER || PowerRules.managed(kind()) || RoutingWork.handles(kind()) || kind() == GrandKind.RAIN || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME ? PowerRules.shown(status == RUNNING, level)
             : (byte) (level | (level > 0 && charge >= 1 || onMagic && status == RUNNING ? 8 : 0)));
         if (kind() == SoloKind.POLLUTION_DETECTOR) t.setByte("Dial", (byte) comparator());
         t.setBoolean("B", status == RUNNING);
@@ -788,6 +824,9 @@ public class TileSoloMachine extends TileRecipeMachine
         if (prospectY >= 0) t.setInteger("ProspectBelow", prospectY);
         if (prospectAt > 0) t.setInteger("ProspectAt", prospectAt);
         if (routing != null) routing.write(t);
+        if (beam != null) {
+            beam.write(t);
+        }
         if (rack != null) {
             rack.write(t);
             t.setLong("RackAmpTick", ampTick);
@@ -810,6 +849,7 @@ public class TileSoloMachine extends TileRecipeMachine
         prospectAt = Math.max(0, t.getInteger("ProspectAt"));
         prospectY = t.hasKey("ProspectBelow") ? Math.max(0, t.getInteger("ProspectBelow")) : -1;
         routing = RoutingWork.Plan.read(t);
+        beam = TransferWork.Link.read(t);
         rack = LockerWork.Rack.read(t);
         if (rack != null) {
             ampTick = t.getLong("RackAmpTick");

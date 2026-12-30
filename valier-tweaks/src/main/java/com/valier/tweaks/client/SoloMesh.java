@@ -1880,6 +1880,36 @@ final class SoloMesh {
                 solid();
                 break;
             }
+            case BEAM: {
+                powerFrame(0x7FEAFF);
+                tube("steel",Z,8,8.8,0,9.81,11.79,1.45,2.74,10);
+                ring("copper",Z,8,8.8,0,8.15,9.82,2.45,1.24,3.15,1.65,12);
+                ring("gold",Z,8,8.8,0,7.81,8.15,2.82,2.45,3.48,3.15,12);
+                ring("steel",Z,8,8.8,0,6.48,7.77,1.84,2.45,2.28,2.82,12);
+                crystal(8,7.16,10.44,6.18,1.21);
+                for(int s=-1;s<=1;s+=2){
+                    double x=8+4.26*s;
+                    tube("gold",Y,x,0,7,5,6.22,.9,.66,8);
+                    tube("copper",Y,x,0,7,6.22,11.6,.39,.39,8);
+                    tube("gold",Y,x,0,7,11.6,12.6,.66,.9,8);
+                    crystal(x,7.82,9.78,7,.74);
+                }
+                in(MOVER);
+                ring("gold",Z,8,8.8,0,3.82,4.38,1.98,2.12,2.39,2.58,12);
+                for(int i=0;i<3;i++) {
+                    double a=i*Math.PI*2/3;
+                    tube("gold",Z,8+2.69*Math.cos(a),8.8+2.69*Math.sin(a),0,3.39,4.67,.42,.53,6);
+                }
+                in(HOT);lit(0x77EEFF);
+                tube("glow",Z,8,8.8,0,1.18,5.04,.29,.45,8);
+                ring("glow",Z,8,8.8,0,2.21,2.55,1,1.12,1.22,1.33,12);
+                in(BOOST);lit(0xD99CFF);
+                ring("glow",Z,8,8.8,0,.52,.85,2.51,2.66,2.83,2.96,12);
+                ring("glow",Z,8,8.8,0,1.29,1.67,1.6,1.78,1.86,2.02,12);
+                for(int s=-1;s<=1;s+=2) crystal(8+4.26*s,7.73,9.86,7,.78);
+                solid();
+                break;
+            }
             case BIO_LAB: {
                 powerFrame(0x89E8AC);
                 for(int i=-1;i<=1;i+=2){
