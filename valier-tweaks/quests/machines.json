@@ -9812,6 +9812,116 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "key": "machines.solo_stock_regulator",
+      "name": "§b§lArcane Stock Regulator",
+      "desc": "§eWhy§r\nMachines work best with just enough of each part in them. The Regulator keeps up to nine kinds in stock, each in the slot you choose, so nothing clogs.\n\n§eTry it§r\nPlace it with its back to your Arcane Furnace. Left-click the first sample with a potato on the cursor, then scroll over it until it says 4. Put four potatoes in the Regulator.\n\n§eCheck the result§r\nThe furnace gets its four. Put in four more: they wait. Take two out of the furnace and just two follow. Shift-click a sample to send it to another slot, right-click to clear it.\n\n§eIf it stalls§r\nIt only fills Valier single block machines of your own team, right behind it and in the same chunk (F9 shows the borders). It waits until it has all that is missing. Magic moves up to four kinds a tick and is only paid when they move.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_6",
+        "damage": 1
+      },
+      "x": 616,
+      "y": 456,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_6",
+              "damage": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_recipe_sieve",
+      "name": "§b§lArcane Recipe Sieve",
+      "desc": "§eWhy§r\nSort a mixed stream by what a machine can use, without listing a single item. New ores are sorted right from the first one.\n\n§eTry it§r\nHold a GregTech Macerator on the cursor and left-click the sample; you keep it. Leave the mode at Allow and send cobblestone in.\n\n§eCheck the result§r\nThe cobblestone comes out in the output slots, for a pipe or an output tag. A saddle doesn't go in. Set Deny and it is the other way round.\n\n§eIf it stalls§r\nWithout a sample nothing passes. Named or enchanted items only pass in the + NBT modes. It knows an item is used by some recipe, not whether the rest of that recipe is there.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_6",
+        "damage": 2
+      },
+      "x": 656,
+      "y": 456,
+      "requires": [
+        "machines.solo_stock_regulator"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_6",
+              "damage": 2
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_rime_condenser",
+      "name": "§b§lRime Condenser",
+      "desc": "§eWhy§r\nBoards take long at the higher tiers. This tower cools your Runic PCB Factory while it works, and a cool factory is a fast one.\n\n§eTry it§r\nUpgrade a PCB Cooling Tower and fit a UV core. Build it so that its controller and the factory's look at each other, at the same height, with seven blocks between them. Pipe in distilled water.\n\n§eCheck the result§r\nStart a long board. The factory works 15 percent faster for 10 mB a second. Super Coolant gives 25 percent, and at x4 it doubles the speed. The factory uses no more EU a tick, so each board costs less.\n\n§eIf it stalls§r\nIt only helps a factory that is working, of the same owner. Check both cores, the height and the distance. A Temperature Regulator beside the factory doesn't add to it: the stronger one counts.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_4",
+        "damage": 4
+      },
+      "x": 624,
+      "y": 1200,
+      "requires": [
+        "machines.grand_runic_pcb_factory",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_4",
+              "damage": 4
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_emberfall_exchanger",
+      "name": "§b§lEmberfall Exchanger",
+      "desc": "§eWhy§r\nThe heat of a reactor's coolant, lava or a plasma, turned into steam for the big turbines: twice as fast as the Extreme Heat Exchanger and with a tenth more steam.\n\n§eTry it§r\nUpgrade an Extreme Heat Exchanger, fit a UV core and leave the circuit at 0. Pipe in 128,000 mB of hot coolant and 160,000 mB of distilled water. Give the steam and the coolant a hatch each.\n\n§eCheck the result§r\nOut come 128,000 mB of coolant and 28,160,000 mB of supercritical steam. Magic makes it faster, and each level gives another tenth of steam: 40 percent more at x4.\n\n§eIf it stalls§r\nToo little water or a full outlet stops it before it takes anything. With less than the full amount of hot fluid it may give a lower grade of steam. Circuits 2 to 24 let it reach the high grade with less, for 1.5 percent less steam each.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_4",
+        "damage": 5
+      },
+      "x": 672,
+      "y": 1200,
+      "requires": [
+        "machines.grand_rainspire_coolant_tower",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_4",
+              "damage": 5
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
     }
   ]
 }

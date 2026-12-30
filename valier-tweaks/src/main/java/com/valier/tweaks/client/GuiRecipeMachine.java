@@ -45,8 +45,8 @@ abstract class GuiRecipeMachine extends GuiMachine {
         tanks.clear();
         if (in <= 2) for (int i = 0; i < in; i++) tanks.add(new Gauge(FLUID_X[i], GAUGE_Y, 14, GAUGE_H, "In" + i));
         else for (int i = 0; i < in; i++) tanks.add(new Gauge(46 + 11 * (i % 3), GAUGE_Y + i / 3 * 30, 9, 28, "In" + i));
-        if (out <= 2) for (int i = 0; i < out; i++) tanks.add(new Gauge(FLUID_X[2 + i], GAUGE_Y, 14, GAUGE_H, "Out" + i));
-        else for (int i = 0; i < out; i++) tanks.add(new Gauge(222 + i % 3 * 10, GAUGE_Y + i / 3 * 15, 8, 13, "Out" + i));
+        if (out <= 2) for (int i = 0; i < out; i++) tanks.add(new Gauge(FLUID_X[2 + i], GAUGE_Y, 14, GAUGE_H - 4, "Out" + i));
+        else for (int i = 0; i < out; i++) tanks.add(new Gauge(222 + i % 3 * 10, GAUGE_Y + i / 3 * 14, 8, 12, "Out" + i));
     }
 
     private final String[] modes;
@@ -95,7 +95,7 @@ abstract class GuiRecipeMachine extends GuiMachine {
         levels(62, 86);
         redstone(236, 106);
         Widget circuit = add(215, 106, 18, 18, b -> send(MachineMenu.CIRCUIT, b == 0 ? 1 : b == 1 ? -1 : 0, 0));
-        circuit.visible = this::main;
+        circuit.visible = () -> main() && visibleFilters() > 0;
         circuit.text = () -> i("Circuit") == 0 ? "-" : String.valueOf(i("Circuit"));
         circuit.wheel = d -> send(MachineMenu.CIRCUIT, d, 0);
         circuit.tip = () -> lines(EnumChatFormatting.WHITE + (i("Circuit") == 0 ? "No programmed circuit" : "Programmed circuit " + i("Circuit")),
@@ -104,7 +104,7 @@ abstract class GuiRecipeMachine extends GuiMachine {
         Widget mode = add(178, 106, 36, 18, b -> send(MachineMenu.MODE, 0, 0));
         mode.visible = this::main;
         mode.text = () -> modeName().split(" ")[0];
-        mode.tip = () -> lines(EnumChatFormatting.WHITE + modeName(), EnumChatFormatting.GRAY + "Click for the next set of recipes.");
+        mode.tip = () -> lines(EnumChatFormatting.WHITE + modeName(), visibleFilters() == 0 ? "Allow or deny recipe inputs. + admits NBT." : EnumChatFormatting.GRAY + "Click for the next set of recipes.");
     }
 
     private String modeName() {
@@ -168,7 +168,7 @@ abstract class GuiRecipeMachine extends GuiMachine {
         String[] names = statusNames();
         int st = Math.max(0, Math.min(names.length - 1, i("Status")));
         String s = names[st] + (st == TileRecipeMachine.RUNNING && !c.s.getBoolean("Pump") && !c.s.getBoolean("PowerFlow") ? ", " + i("At") + " of " + i("Max") + " at once" : "");
-        fontRendererObj.drawString("Magic", 219, 80, 0x7A2AA0);
+        fontRendererObj.drawString("Magic", 219, 77, 0x7A2AA0);
         fontRendererObj.drawString(s, Math.min(80, 214 - fontRendererObj.getStringWidth(s)), 77, statusColour(st));
         fontRendererObj.drawString("Overclock", 8, 89, TEXT);
         fontRendererObj.drawString(filterName(), 8, 111, TEXT);

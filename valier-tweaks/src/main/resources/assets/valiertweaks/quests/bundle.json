@@ -1761,6 +1761,38 @@
       "sizeY:3": 24,
       "x:3": 696,
       "y:3": 416
+     },
+     "178:10": {
+      "questIDHigh:4": -7594341941049663592,
+      "questIDLow:4": -7991175149807860667,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 616,
+      "y:3": 456
+     },
+     "179:10": {
+      "questIDHigh:4": 4420155686206658253,
+      "questIDLow:4": -8606951387243820323,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 656,
+      "y:3": 456
+     },
+     "180:10": {
+      "questIDHigh:4": -4567827846640871821,
+      "questIDLow:4": -9026723171136071465,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 624,
+      "y:3": 1200
+     },
+     "181:10": {
+      "questIDHigh:4": 8170304352197303841,
+      "questIDLow:4": -4752522478774520236,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 672,
+      "y:3": 1200
      }
     }
    }
@@ -27061,7 +27093,343 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nMachines work best with just enough of each part in them. The Regulator keeps up to nine kinds in stock, each in the slot you choose, so nothing clogs.\n\n§eTry it§r\nPlace it with its back to your Arcane Furnace. Left-click the first sample with a potato on the cursor, then scroll over it until it says 4. Put four potatoes in the Regulator.\n\n§eCheck the result§r\nThe furnace gets its four. Put in four more: they wait. Take two out of the furnace and just two follow. Shift-click a sample to send it to another slot, right-click to clear it.\n\n§eIf it stalls§r\nIt only fills Valier single block machines of your own team, right behind it and in the same chunk (F9 shows the borders). It waits until it has all that is missing. Magic moves up to four kinds a tick and is only paid when they move.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 1,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_6"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lArcane Stock Regulator",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -7594341941049663592,
+   "questIDLow:4": -7991175149807860667,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_6"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -7594341941049663592,
+     "questIDLow:4": -7991175149807860667
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nSort a mixed stream by what a machine can use, without listing a single item. New ores are sorted right from the first one.\n\n§eTry it§r\nHold a GregTech Macerator on the cursor and left-click the sample; you keep it. Leave the mode at Allow and send cobblestone in.\n\n§eCheck the result§r\nThe cobblestone comes out in the output slots, for a pipe or an output tag. A saddle doesn't go in. Set Deny and it is the other way round.\n\n§eIf it stalls§r\nWithout a sample nothing passes. Named or enchanted items only pass in the + NBT modes. It knows an item is used by some recipe, not whether the rest of that recipe is there.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 2,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_6"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lArcane Recipe Sieve",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 4420155686206658253,
+   "questIDLow:4": -8606951387243820323,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_6"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -5957488919861439984,
+     "questIDLow:4": -8231570359093198204
+    },
+    "1:10": {
+     "questIDHigh:4": 8890548198443143926,
+     "questIDLow:4": -5783336493201444722
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nBoards take long at the higher tiers. This tower cools your Runic PCB Factory while it works, and a cool factory is a fast one.\n\n§eTry it§r\nUpgrade a PCB Cooling Tower and fit a UV core. Build it so that its controller and the factory's look at each other, at the same height, with seven blocks between them. Pipe in distilled water.\n\n§eCheck the result§r\nStart a long board. The factory works 15 percent faster for 10 mB a second. Super Coolant gives 25 percent, and at x4 it doubles the speed. The factory uses no more EU a tick, so each board costs less.\n\n§eIf it stalls§r\nIt only helps a factory that is working, of the same owner. Check both cores, the height and the distance. A Temperature Regulator beside the factory doesn't add to it: the stronger one counts.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 4,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_4"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lRime Condenser",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -4567827846640871821,
+   "questIDLow:4": -9026723171136071465,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_4"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 2314441907762451834,
+     "questIDLow:4": -8664314423156359466
+    },
+    "1:10": {
+     "questIDHigh:4": 8890548198443143926,
+     "questIDLow:4": -5783336493201444722
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nThe heat of a reactor's coolant, lava or a plasma, turned into steam for the big turbines: twice as fast as the Extreme Heat Exchanger and with a tenth more steam.\n\n§eTry it§r\nUpgrade an Extreme Heat Exchanger, fit a UV core and leave the circuit at 0. Pipe in 128,000 mB of hot coolant and 160,000 mB of distilled water. Give the steam and the coolant a hatch each.\n\n§eCheck the result§r\nOut come 128,000 mB of coolant and 28,160,000 mB of supercritical steam. Magic makes it faster, and each level gives another tenth of steam: 40 percent more at x4.\n\n§eIf it stalls§r\nToo little water or a full outlet stops it before it takes anything. With less than the full amount of hot fluid it may give a lower grade of steam. Circuits 2 to 24 let it reach the high grade with less, for 1.5 percent less steam each.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 5,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_4"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lEmberfall Exchanger",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 8170304352197303841,
+   "questIDLow:4": -4752522478774520236,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 5,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_4"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
   }
  ],
- "version": "a802afb983950186"
+ "version": "24cd1cb1e8ee7ec0"
 }

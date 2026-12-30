@@ -48,6 +48,10 @@ abstract class GrandWork extends SoloWork {
                 return new PowerWork(k);
             case RAIN:
                 return new Rainspire();
+            case COOLING:
+                return new CoolingWork();
+            case EXTREME:
+                return new ExtremeWork();
             case HARMONY:
                 return HarmonyWork.available() ? new HarmonyWork() : null;
             case STAR_FORGE:

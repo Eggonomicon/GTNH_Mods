@@ -81,6 +81,8 @@ See [Growing crops and trees](farms.md) for the LV Crop Manager.
 
 [Controlled power](grid.md) explains fixed-current and voltage routes.
 
+[Item routing](routing.md) explains sample controls, target counts and recipes.
+
 ## Overclocking with magic
 
 | Level | Without magic | With magical charge |

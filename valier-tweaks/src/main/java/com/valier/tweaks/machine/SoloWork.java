@@ -77,6 +77,9 @@ abstract class SoloWork {
             case RAY_OVEN:
             case FROST_PARLOUR:
                 return new KitchenWork(k);
+            case ITEM_ROUTER:
+            case RECIPE_FILTER:
+                return new RoutingWork(k);
             case AMPLIFAB:
             case MASSFAB:
                 return new MassWork(k);

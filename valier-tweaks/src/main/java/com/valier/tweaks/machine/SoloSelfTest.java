@@ -187,6 +187,11 @@ public class SoloSelfTest {
             }
             int n = k.ordinal();
             TileSoloMachine b = machine(k, bx + n % 8 * 2, bz + n / 8 * 2);
+            if (RoutingWork.handles(k)) {
+                check(SoloWork.of(k) instanceof RoutingWork && !b.pulls() && b.euCap() == 0, "fixed item routing");
+                check(b.wants(new ItemStack(net.minecraft.init.Items.stick)) == 0, "unset ghost is closed");
+                check(RoutingWork.donor(k) != null, "real routing donor");
+            }
             if (GridWork.managed(k)) {
                 check(SoloWork.of(k) instanceof GridWork && !b.pulls(), "grid dispatch");
                 if (k == SoloKind.DIODE) {

@@ -9,6 +9,48 @@ import net.minecraft.world.World;
 /** 2.20.0: the single block machines' menu. */
 public class SoloMenu extends RecipeMenu {
 
+    public static final int ROUTE_KEY = 51, ROUTE_COUNT = 52, ROUTE_TARGET = 53;
+
+    public boolean routing() {
+        return kind == SoloKind.ITEM_ROUTER || kind == SoloKind.RECIPE_FILTER;
+    }
+
+    @Override
+    public boolean canInteractWith(EntityPlayer p) {
+        return (!routing() || m == null || RoutingWork.mayEdit(m, p)) && super.canInteractWith(p);
+    }
+
+    @Override
+    boolean act(EntityPlayer p, int action, int a, int button, ItemStack stack, String text) {
+        if (!routing()) return super.act(p, action, a, button, stack, text);
+        if (m == null || m.kind() != kind || p == null || p.openContainer != this || !canInteractWith(p)
+            || stack != null || !MachineProfile.gregTech()) return false;
+        if (action == TAG) {
+            if (a < 0 || a >= m.tags.length || text == null || text.length() > TileMachine.MAX_TAGS_TEXT
+                || button != 0 || a == 2 || a == 3 || a == 1 && kind == SoloKind.ITEM_ROUTER) return false;
+        } else {
+            if (text != null) return false;
+            switch (action) {
+                case ROUTE_KEY:
+                case ROUTE_COUNT:
+                case ROUTE_TARGET:
+                    return RoutingWork.edit(m, p, action, a, button);
+                case MODE:
+                    if (kind != SoloKind.RECIPE_FILTER || a != 0 || button != 0) return false;
+                    break;
+                case OVERCLOCK:
+                    if (a < 0 || a >= TileMachine.LEVELS || button != 0) return false;
+                    break;
+                case REDSTONE:
+                    if (a != 0 || button != 0) return false;
+                    break;
+                default:
+                    return false;
+            }
+        }
+        return super.act(p, action, a, button, null, text);
+    }
+
     private static final int[][] AT = places(237, 128), LINE = line();
 
     /** The assembly line: sixteen parts in rows of six, the data stick after them, and one place for what it makes. */
@@ -47,16 +89,18 @@ public class SoloMenu extends RecipeMenu {
 
     @Override
     boolean filters(ItemStack st) {
+        if (routing()) return false;
         SoloWork w = kind.makes() ? SoloWork.of(kind) : null;
         return kind.makes() ? w != null && w.makes(st) : super.filters(st);
     }
 
     @Override
     void power(NBTTagCompound t) {
+        if (routing() && m.routing != null) m.routing.write(t);
         t.setLong("Volts", m.volts());
         t.setInteger("Amps", GridWork.managed(kind) ? GridWork.packets(m, false) : m.amps());
-        t.setBoolean("ArcaneProcess", kind == GrandKind.RAIN);
-        if (kind == GrandKind.RAIN) t.setBoolean("PowerFlow", true);
+        t.setBoolean("ArcaneProcess", kind == GrandKind.RAIN || routing());
+        if (kind == GrandKind.RAIN || routing() || kind == GrandKind.COOLING || kind == GrandKind.EXTREME) t.setBoolean("PowerFlow", true);
         if (PowerRules.managed(kind)) {
             t.setBoolean("PowerFlow", true);
             t.setLong("SentEU", m.ledger == null ? 0 : m.ledger.sent);
@@ -78,17 +122,22 @@ public class SoloMenu extends RecipeMenu {
 
     @Override
     boolean mayGo(int slot, ItemStack st) {
+        if (routing() && slot == TileSoloMachine.CORE) return false;
+        if (routing() && slot < TileRecipeMachine.IN) return st != null; // the server knows its samples
         if (kind == GrandKind.ASSEMBLY && slot < 18) return slot != 9 && takes(0, st);
         return slot == TileSoloMachine.CORE ? !PowerRules.solar(kind) && ItemVoltageCore.is(st) : super.mayGo(slot, st);
     }
 
     @Override
     boolean fits(int slot, ItemStack st) {
+        if (routing() && slot == TileSoloMachine.CORE) return false;
         return slot == TileSoloMachine.CORE ? !PowerRules.solar(kind) && ItemVoltageCore.is(st) : super.fits(slot, st);
     }
 
     public static Object server(EntityPlayer p, World w, int x, int y, int z) {
+        if (!w.blockExists(x, y, z)) return null;
         TileEntity te = w.getTileEntity(x, y, z);
+        if (te instanceof TileSoloMachine && RoutingWork.handles(((TileSoloMachine) te).kind()) && !RoutingWork.mayEdit((TileSoloMachine) te, p)) return null;
         return te instanceof TileSoloMachine ? new SoloMenu(p, (TileSoloMachine) te, w, x, y, z) : null;
     }
 

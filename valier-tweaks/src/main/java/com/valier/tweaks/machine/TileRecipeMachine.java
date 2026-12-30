@@ -369,6 +369,7 @@ public abstract class TileRecipeMachine extends TileMachine {
         status = RUNNING;
         level = lvl;
         double did = MULT[lvl] * (clock < helpUntil ? 1 + help : 1) + carry;
+        if (this instanceof TileGrandMachine && ((TileGrandMachine) this).kind() == GrandKind.PCB) did = CoolingWork.cool((TileGrandMachine) this, did - carry, MULT[lvl]) + carry;
         carry = 0;
         job.done += did;
         job.bonus += did * (magic ? BONUS[lvl] : 1);

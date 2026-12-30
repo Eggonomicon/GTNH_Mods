@@ -39,7 +39,7 @@ final class SliceSelfTest {
 
     static void run(SoloWorkSelfTest t) {
         SliceSelfTest p = new SliceSelfTest(t);
-        List<Part> all = new ArrayList<>(java.util.Arrays.asList(p::rays, p::parlour, p::buck, p::seal, p::tide));
+        List<Part> all = new ArrayList<>(java.util.Arrays.asList(p::rays, p::parlour, p::buck, p::seal, p::tide, p::stock, p::sieve, p::rime, p::ember));
         if (FarmWork.available()) all.addAll(java.util.Arrays.asList(p::press, p::basin, p::stylusAndLoom));
         for (Part q : all) {
             try {
@@ -100,12 +100,17 @@ final class SliceSelfTest {
         TileSoloMachine b = solo(SoloKind.RAY_OVEN, 1);
         int ran = 0, wrong = 0, left = 0;
         String s = "";
-        for (GTRecipe r : RecipeMaps.microwaveRecipes.getAllRecipes()) {
-            if (r.mInputs.length != 1 || r.mInputs[0] == null) continue;
+        // GregTech's microwave has no list: it asks the furnace's recipes each time
+        for (Object in0 : net.minecraft.item.crafting.FurnaceRecipes.smelting().getSmeltingList().keySet()) {
+            ItemStack one = ((ItemStack) in0).copy();
+            one.stackSize = 1;
+            if (one.getItemDamage() == 32767) one.setItemDamage(0);
+            GTRecipe r = SteamRecipes.find(RecipeMaps.microwaveRecipes, new ItemStack[] { one }, new net.minecraftforge.fluids.FluidStack[0], 32, null);
+            if (r == null || r.mInputs.length != 1 || r.mInputs[0] == null || r.mOutputs.length == 0 || r.mOutputs[0] == null || ran + left > 400) continue;
             solo(SoloKind.RAY_OVEN, 1);
             b = (TileSoloMachine) t.world.getTileEntity(t.bx + 12, t.y, t.bz + 12);
-            b.slots[0] = r.mInputs[0].copy();
-            b.slots[0].stackSize = Math.min(8, b.slots[0].getMaxStackSize());
+            b.slots[0] = one.copy();
+            b.slots[0].stackSize = Math.min(8, one.getMaxStackSize());
             int in = b.slots[0].stackSize;
             b.changed = true;
             int ticks = finish(b, 0, 130);
@@ -217,7 +222,7 @@ final class SliceSelfTest {
     private void buck() {
         String s = "";
         TileSoloMachine b = solo(SoloKind.BUCK, 5); // faces north, fed from the south
-        TileSoloMachine[] out = { sink(1, 0, 1, 4), sink(-1, 0, 1, 5) };
+        TileSoloMachine[] out = { sink(1, 0, 1, 5), sink(-1, 0, 1, 4) };
         for (int mode = 0; mode < 5; mode++) {
             b.mode = mode;
             b.circuit = 2; // LV
@@ -259,7 +264,7 @@ final class SliceSelfTest {
 
     private void tide() {
         TileSoloMachine b = solo(SoloKind.WET_TRANSFORMER, 2); // MV at its front, LV elsewhere
-        TileSoloMachine[] low = { sink(0, 1, 1, 3), sink(1, 0, 1, 4), sink(-1, 0, 1, 5) };
+        TileSoloMachine[] low = { sink(0, 1, 1, 3), sink(1, 0, 1, 5), sink(-1, 0, 1, 4) };
         double[] down = feed(b, low, ForgeDirection.NORTH, 128, 16, 0, 40);
         t.world.setBlockToAir(b.xCoord, b.yCoord, b.zCoord + 1);
         t.world.setBlockToAir(b.xCoord + 1, b.yCoord, b.zCoord);
@@ -279,6 +284,219 @@ final class SliceSelfTest {
         double held = b.eu;
         b.work();
         check(ok && b.eu == held, "Tide Transformer: 16 amps of MV and 64 of LV into each other, none lost, and what it holds at one voltage never leaves at another (" + down[1] + " of " + down[0] + ", " + up[1] + " of " + up[0] + ")");
+    }
+
+    // ---- items and heat ------------------------------------------------------------------------------------------------------
+
+    private static int at(TileSoloMachine b, int slot) {
+        return b.slots[slot] == null ? 0 : b.slots[slot].stackSize;
+    }
+
+    /** The router faces north, a furnace right behind it, both in one chunk. */
+    private void stock() {
+        int x = t.bx + 12, z = t.bz + 12;
+        while ((z & 15) > 12) z--;
+        TileSoloMachine b = t.machine(SoloKind.ITEM_ROUTER, x, z), f = t.machine(SoloKind.FURNACE, x, z + 1);
+        SoloSelfTest.fresh(b);
+        SoloSelfTest.fresh(f);
+        b.owner = f.owner = SoloSelfTest.OWNER;
+        b.facing = f.facing = 2;
+        b.check();
+        f.check();
+        net.minecraft.item.Item[] of = { Items.potato, Items.porkchop, Items.beef, Items.chicken };
+        RoutingWork.Plan plan = b.routing = new RoutingWork.Plan();
+        for (int i = 0; i < 4; i++) plan.keys[i] = new ItemStack(of[i], 4);
+        boolean shut = b.wants(new ItemStack(Items.apple)) == 0 && b.wants(new ItemStack(of[0])) == 1 && !b.valid(1, new ItemStack(of[0])) && b.valid(1, new ItemStack(of[1]));
+        b.slots[0] = new ItemStack(of[0], 4);
+        b.changed = true;
+        b.work();
+        boolean first = at(f, 0) == 4 && b.slots[0] == null;
+        b.slots[0] = new ItemStack(of[0], 4);
+        b.changed = true;
+        for (int i = 0; i < 30; i++) b.work();
+        boolean waits = at(f, 0) == 4 && at(b, 0) == 4;
+        f.slots[0].stackSize = 2;
+        for (int i = 0; i < 130; i++) b.work();
+        boolean tops = at(f, 0) == 4 && at(b, 0) == 2;
+        java.util.Arrays.fill(f.slots, 0, 9, null);
+        for (int i = 0; i < 4; i++) b.slots[i] = new ItemStack(of[i], 4);
+        b.overclock = 3;
+        b.charge = 100;
+        b.changed = true;
+        b.work();
+        double paid = 100 - b.charge;
+        int moved = at(f, 0) + at(f, 1) + at(f, 2) + at(f, 3);
+        NBTTagCompound n = new NBTTagCompound();
+        b.writeToNBT(n);
+        TileSoloMachine c = new TileSoloMachine();
+        c.readFromNBT(n);
+        boolean kept = c.routing != null && c.routing.keys[3] != null && c.routing.keys[3].stackSize == 4 && c.routing.cursor == b.routing.cursor;
+        java.util.Arrays.fill(f.slots, 0, 9, null);
+        for (int i = 0; i < 4; i++) b.slots[i] = new ItemStack(of[i], 4);
+        f.owner = new java.util.UUID(7, 7);
+        b.changed = true;
+        for (int i = 0; i < 25; i++) b.work();
+        boolean foreign = at(f, 0) == 0 && at(b, 0) == 4;
+        java.util.Arrays.fill(b.slots, 0, 9, null);
+        long from = System.nanoTime();
+        for (int i = 0; i < 100_000; i++) b.work();
+        double idle = (System.nanoTime() - from) / 1e8;
+        SelfTest.log(String.format("TPS Stock Regulator: %.2f us a tick idle", idle));
+        check(shut && first && waits && tops, "Stock Regulator: only its samples go in; it fills the furnace to 4 potatoes, waits, and brings back just the 2 taken (" + shut + first + waits + tops + ")");
+        check(moved == 16 && Math.abs(paid - b.drain(3)) < 1e-6 && kept, "Stock Regulator at x4: four kinds in one tick for " + paid + " magic; its settings survive a save (" + moved + ", " + kept + ")");
+        check(foreign, "Stock Regulator: another player's machine gets nothing");
+    }
+
+    private void sieve() {
+        TileSoloMachine b = solo(SoloKind.RECIPE_FILTER, 0);
+        b.owner = SoloSelfTest.OWNER;
+        ItemStack yes = new ItemStack(net.minecraft.init.Blocks.cobblestone, 8), no = new ItemStack(Items.saddle);
+        boolean unset = b.wants(yes) == 0;
+        b.routing = new RoutingWork.Plan();
+        b.routing.keys[0] = ItemList.Machine_LV_Macerator.get(1);
+        boolean allow = b.wants(yes) != 0 && b.wants(no) == 0;
+        b.slots[0] = yes.copy();
+        b.changed = true;
+        b.work();
+        boolean out = at(b, 0) == 0 && count(b, yes) == 8;
+        b.mode = 1;
+        boolean deny = b.wants(yes) == 0 && b.wants(no) != 0;
+        ItemStack named = yes.copy();
+        named.setStackDisplayName("x");
+        b.mode = 0;
+        boolean plain = b.wants(named) == 0;
+        b.mode = 2;
+        boolean tagged = b.wants(named) != 0;
+        b.routing.map = null;
+        b.routing.keys[0] = new ItemStack(Items.stick);
+        b.mode = 1;
+        boolean closed = b.wants(yes) == 0 && b.wants(no) == 0;
+        check(unset && allow && out && deny && plain && tagged && closed, "Recipe Sieve: a macerator's inputs pass, others don't, Deny turns it round, named items only with + NBT, and without a machine nothing passes ("
+            + unset + allow + out + deny + plain + tagged + closed + ")");
+    }
+
+    private TileGrandMachine grand(GrandKind k, int x, int z, int facing, int tier) {
+        MachineShots.grand(t.world, x, t.y, z, k, facing, true);
+        TileGrandMachine m = (TileGrandMachine) t.world.getTileEntity(x, t.y, z);
+        SoloSelfTest.fresh(m);
+        m.owner = SoloSelfTest.OWNER;
+        m.own = new NBTTagCompound();
+        SoloSelfTest.tier(m, tier);
+        m.check();
+        return m;
+    }
+
+    /** A job in the PCB factory with the tower at its front: how much faster, what the tower pays. */
+    private void rime() {
+        int x = t.bx + 16, z = t.bz + 10;
+        TileGrandMachine pcb = grand(GrandKind.PCB, x, z + 8, 2, 8), tower = grand(GrandKind.COOLING, x, z, 3, 8);
+        double[] speed = new double[5], used = new double[5], fee = new double[5];
+        net.minecraftforge.fluids.FluidStack water = gregtech.api.util.GTModHandler.getDistilledWater(1000), cold = Materials.SuperCoolant.getFluid(1000);
+        for (int i = 0; i < 5; i++) { // none, water, super coolant, that at x4, another's tower
+            SoloSelfTest.fresh(tower);
+            tower.own = new NBTTagCompound();
+            SoloSelfTest.tier(tower, 8);
+            tower.fluidIn[0] = i == 0 ? null : i == 1 ? water.copy() : cold.copy();
+            tower.owner = i == 4 ? new java.util.UUID(7, 7) : SoloSelfTest.OWNER;
+            tower.overclock = i == 3 ? 3 : 0;
+            tower.charge = 10_000;
+            pcb.cooling = null;
+            pcb.job = new TileRecipeMachine.Job();
+            for (int k = 0; k < 40; k++) {
+                tower.own.removeTag("PcbCoolingPulse"); // a tick of its own
+                speed[i] += CoolingWork.cool(pcb, 1, 1) / 40;
+            }
+            used[i] = tower.fluidIn[0] == null ? 0 : 1000 - tower.fluidIn[0].amount;
+            fee[i] = 10_000 - tower.charge;
+        }
+        pcb.job = null;
+        String s = pcb.length + " " + tower.length + " speed " + java.util.Arrays.toString(speed) + " mB " + java.util.Arrays.toString(used) + " magic " + java.util.Arrays.toString(fee);
+        check(Math.abs(speed[0] - 1) < 1e-6 && Math.abs(speed[1] - 1.15) < 1e-6 && Math.abs(speed[2] - 1.25) < 1e-6 && Math.abs(speed[3] - 2) < 1e-6 && Math.abs(speed[4] - 1) < 1e-6 && used[1] == 20 && used[2] == 20 && used[4] == 0
+            && fee[1] == 0 && Math.abs(fee[3] - 40 * tower.drain(3)) < 1e-6,
+            "Rime Condenser: water makes the PCB factory 15% faster, super coolant 25%, at x4 twice as fast, 10 mB a second; another's tower does nothing (" + s + ")");
+        tower.owner = SoloSelfTest.OWNER;
+        SoloSelfTest.fresh(tower);
+        long from = System.nanoTime();
+        for (int i = 0; i < 100_000; i++) tower.work();
+        SelfTest.log(String.format("TPS Rime Condenser: %.2f us a tick idle", (System.nanoTime() - from) / 1e8));
+    }
+
+    private void ember() {
+        TileGrandMachine m = grand(GrandKind.EXTREME, t.bx + 16, t.bz + 16, 3, 8);
+        int ran = 0;
+        String s = "";
+        net.minecraftforge.fluids.FluidStack water = gregtech.api.util.GTModHandler.getDistilledWater(1);
+        long nanos = 0;
+        for (GTRecipe r0 : goodgenerator.api.recipe.GoodGeneratorRecipeMaps.extremeHeatExchangerFuels.getAllRecipes()) {
+            goodgenerator.api.recipe.ExtremeHeatExchangerRecipe r = (goodgenerator.api.recipe.ExtremeHeatExchangerRecipe) r0;
+            int hot = r.getMaxHotFluidConsume();
+            SoloSelfTest.fresh(m);
+            m.own = new NBTTagCompound();
+            SoloSelfTest.tier(m, 8);
+            if (hot > m.fluidCap()) continue;
+            m.fluidIn[0] = r.mFluidInputs[0].copy();
+            m.fluidIn[0].amount = hot;
+            m.fluidIn[1] = water.copy();
+            m.fluidIn[1].amount = m.fluidCap();
+            m.changed = true;
+            long from = System.nanoTime();
+            ExtremeWork w = (ExtremeWork) GrandWork.of(m.kind());
+            w.tick(m);
+            nanos += System.nanoTime() - from;
+            long steam = 0, back = 0, wet = m.fluidCap() - (m.fluidIn[1] == null ? 0 : m.fluidIn[1].amount), fed = hot - (m.fluidIn[0] == null ? 0 : m.fluidIn[0].amount);
+            for (net.minecraftforge.fluids.FluidStack f : m.fluidOut) if (f != null) {
+                if (f.isFluidEqual(r.mFluidOutputs[2])) back += f.amount;
+                else steam += f.amount;
+            }
+            if (fed <= 0 || back != fed || steam <= 0) {
+                s += r.mFluidInputs[0].getLocalizedName() + " " + fed + " in, " + back + " back, " + steam + " steam, status " + m.status + "; ";
+                continue;
+            }
+            ran++;
+            if (ran <= 5) SelfTest.log("RIVAL Emberfall Exchanger, " + r.mFluidInputs[0].getLocalizedName() + ": " + fed + " mB and " + wet + " water give " + steam + " " + (m.fluidOut[1] == null ? "" : m.fluidOut[1].getLocalizedName()) + " every 10 ticks; GregTech's gives 10/11 of it in 20");
+        }
+        check(ran > 2 && s.isEmpty(), "Emberfall Exchanger: all " + ran + " hot fluids give back as much cold and their steam in half GregTech's time (" + cut(s) + ")");
+        SelfTest.log(String.format("TPS Emberfall Exchanger: %.2f us a conversion", nanos / 1000.0 / Math.max(1, ran)));
+        // hot coolant, the quest's own numbers; then x4, a full outlet, no water
+        long[] made = new long[2];
+        double fee = 0;
+        for (int level = 0; level < 4; level += 3) {
+            SoloSelfTest.fresh(m);
+            m.own = new NBTTagCompound();
+            SoloSelfTest.tier(m, 8);
+            m.overclock = level;
+            m.charge = 100_000;
+            m.fluidIn[0] = net.minecraftforge.fluids.FluidRegistry.getFluidStack("ic2hotcoolant", 128_000 * 4);
+            m.fluidIn[1] = water.copy();
+            m.fluidIn[1].amount = 160_000 * 4;
+            int doses = 0;
+            for (int i = 0; i < 10; i++) {
+                m.changed = true;
+                long until = m.own.getLong("HeatSettles") - t.world.getTotalWorldTime();
+                m.own.setLong("HeatSettles", t.world.getTotalWorldTime() + Math.max(0, until - 1)); // a tick later
+                int had = m.fluidIn[0] == null ? 0 : m.fluidIn[0].amount;
+                GrandWork.of(m.kind()).tick(m);
+                if (had != (m.fluidIn[0] == null ? 0 : m.fluidIn[0].amount)) doses++;
+            }
+            for (net.minecraftforge.fluids.FluidStack f : m.fluidOut) if (f != null && !"ic2coolant".equals(f.getFluid().getName())) made[level / 3] += f.amount;
+            if (level == 0) check(doses == 1 && made[0] == 28_160_000L, "Emberfall lesson: 128,000 hot coolant and 160,000 distilled water give 28,160,000 steam, once in ten ticks (" + made[0] + ", " + doses + ")");
+            else fee = 100_000 - m.charge;
+            if (level == 3) check(doses == 4 || doses == 2 && m.status == TileRecipeMachine.FULL, "Emberfall at x4: up to four conversions in ten ticks, waiting for room for the steam (" + doses + ", " + made[1] + " steam, " + fee + " magic, status " + m.status + ")");
+        }
+        SoloSelfTest.fresh(m);
+        SoloSelfTest.tier(m, 8);
+        m.own = new NBTTagCompound();
+        m.charge = 0;
+        m.fluidIn[0] = net.minecraftforge.fluids.FluidRegistry.getFluidStack("ic2hotcoolant", 128_000);
+        m.changed = true;
+        GrandWork.of(m.kind()).tick(m);
+        boolean dry = m.fluidIn[0].amount == 128_000 && m.status != TileRecipeMachine.RUNNING;
+        m.fluidIn[1] = water.copy();
+        m.fluidIn[1].amount = 160_000;
+        for (int i = 0; i < m.fluidOut.length; i++) m.fluidOut[i] = new net.minecraftforge.fluids.FluidStack(net.minecraftforge.fluids.FluidRegistry.LAVA, m.fluidCap());
+        m.changed = true;
+        GrandWork.of(m.kind()).tick(m);
+        check(dry && m.fluidIn[0].amount == 128_000 && m.fluidIn[1].amount == 160_000 && m.status == TileRecipeMachine.FULL, "Emberfall Exchanger: without water or room it takes nothing (" + dry + ", status " + m.status + ")");
     }
 
     // ---- seeds ---------------------------------------------------------------------------------------------------------------

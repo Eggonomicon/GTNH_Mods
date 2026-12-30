@@ -89,7 +89,9 @@ public enum SoloKind implements MachineKind {
     CROP_SYNTH("seed_loom", "Seed Loom", 0xD794FF, 1, true),
     BUCK("prism_buck", "Prism Buck", 0xAB97FF, 0, false, "1 A","2 A","4 A","8 A","16 A","32 A","64 A"),
     DIODE("current_seal", "Current Seal", 0x78EADB, 0, false, "ULV","Core"),
-    WET_TRANSFORMER("tide_transformer", "Tide Transformer", 0x65C8FF, 0, false, "Step down","Step up","Half down","Half up");
+    WET_TRANSFORMER("tide_transformer", "Tide Transformer", 0x65C8FF, 0, false, "Step down","Step up","Half down","Half up"),
+    ITEM_ROUTER("stock_regulator", "Stock Regulator", 0x96EF9E, 0, false),
+    RECIPE_FILTER("recipe_sieve", "Recipe Sieve", 0xC490FA, 0, false, "Allow","Deny","Allow+ NBT","Deny+ NBT");
 
     public static boolean genetics(MachineKind k) {
         return k == SEED_GENERATOR || k == CROP_BREEDER || k == GENE_EXTRACTOR || k == CROP_SYNTH;
@@ -193,6 +195,10 @@ public enum SoloKind implements MachineKind {
                 return "Lets power through one way, out of its front. The circuit sets the amps, 1 to 16.";
             case WET_TRANSFORMER:
                 return "The higher voltage is at its front, a quarter of it on the other sides: 16 amps to 64, or back.";
+            case ITEM_ROUTER:
+                return "Keeps up to nine kinds of items in stock in the Valier machine right behind it.";
+            case RECIPE_FILTER:
+                return "Lets through only what a GregTech machine's recipes use, or everything else.";
             case SEED_GENERATOR:
                 return "Copies an analyzed CropsNH seed with liquid fertilizer. The seed stays.";
             case CROP_BREEDER:
@@ -250,7 +256,7 @@ public enum SoloKind implements MachineKind {
 
     /** It does its work a few at a time, more with each core; the rest work in their own way. */
     public boolean batches() {
-        return !genetics(this) && this != RAY_OVEN && this != FROST_PARLOUR && this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
+        return this != ITEM_ROUTER && this != RECIPE_FILTER && !genetics(this) && this != RAY_OVEN && this != FROST_PARLOUR && this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
     }
 
     /** Null when there is none of that number. */

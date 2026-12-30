@@ -22,6 +22,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * The finished one is drawn whole by its controller.
  */
 public class TileGrandMachine extends TileSoloMachine {
+    transient CoolingWork.Link cooling;
 
     public static final int TANKS_IN = 6, TANKS_OUT = 12, FLUID_CAP = 4_000_000, CHARGE_CAP = 200_000;
     public static final int AMPS = 16;
@@ -93,6 +94,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (slot >= 0 && slot < IN && kind() == GrandKind.FUSION)
             return MachineProfile.gregTech() && FusionWork.slot(slot, s);
         if (slot >= 0 && slot < IN && kind() == GrandKind.STAR_FORGE) return false;
+        if (slot >= 0 && slot < IN && (kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME)) return false;
         if (slot >= 0 && slot < IN && kind() == GrandKind.HARMONY) return false;
         if (slot >= 0 && slot < IN && kind() == GrandKind.RESEARCH)
             return MachineProfile.gregTech() && ResearchWork.slot(this, slot, s);
@@ -104,7 +106,7 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     public int parallel() {
         GrandKind k = kind();
-        if (k == GrandKind.RESEARCH || k == GrandKind.SIPHON || k == GrandKind.ELEVATOR || k == GrandKind.FUSION || k == GrandKind.STAR_FORGE || k == GrandKind.HARMONY) return 1;
+        if (k == GrandKind.RESEARCH || k == GrandKind.SIPHON || k == GrandKind.ELEVATOR || k == GrandKind.FUSION || k == GrandKind.STAR_FORGE || k == GrandKind.HARMONY || k == GrandKind.COOLING || k == GrandKind.EXTREME) return 1;
         if (k == GrandKind.MOLECULAR) return MachineProfile.patterns() ? MolecularBridge.parallel(tier()) : 1;
         int base = Math.max(1, k.each * (1 + tier()));
         return base + base / 4 * k.shape.sections(length);
@@ -123,12 +125,12 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     public long injectEnergyUnits(net.minecraftforge.common.util.ForgeDirection side, long volts, long amps) {
-        return kind().kiln() || kind() == GrandKind.RAIN ? 0 : super.injectEnergyUnits(side, volts, amps);
+        return kind().kiln() || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN ? 0 : super.injectEnergyUnits(side, volts, amps);
     }
 
     @Override
     public boolean inputEnergyFrom(net.minecraftforge.common.util.ForgeDirection side) {
-        return !kind().kiln() && kind() != GrandKind.RAIN && super.inputEnergyFrom(side);
+        return !kind().kiln() && kind() != GrandKind.COOLING && kind() != GrandKind.EXTREME && kind() != GrandKind.RAIN && super.inputEnergyFrom(side);
     }
 
     @Override
@@ -149,7 +151,7 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     double euCap() {
         if (PowerRules.source(kind())) return volts() * 256.0;
-        if (kind().kiln() || kind() == GrandKind.RAIN) return 0;
+        if (kind().kiln() || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN) return 0;
         return volts() * (double) STORE * AMPS / 2;
     }
 
@@ -160,7 +162,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     int fluidCap() {
-        return kind() == GrandKind.HARMONY ? 32_768_000 : FLUID_CAP;
+        return kind() == GrandKind.EXTREME ? 64_000_000 : kind() == GrandKind.HARMONY ? 32_768_000 : FLUID_CAP;
     }
 
     @Override

@@ -60,7 +60,9 @@ public enum GrandKind implements MachineKind {
     ELEVATOR("aether_elevator_relay", "Aether Elevator Relay", 0x84EFBF, 0, false, 1, 1, 1),
     FUSION("aether_fusion_ring", "Aether Fusion Ring", 0x7EE6FC, 1, true, 1, 1, 1),
     STAR_FORGE("stellar_fuel_chalice", "Stellar Fuel Chalice", 0xFF9642, 0, true, 1, 1, 1),
-    HARMONY("aether_harmony_feeder", "Aether Harmony Feeder", 0x829FFF, 0, true, 1, 1, 1);
+    HARMONY("aether_harmony_feeder", "Aether Harmony Feeder", 0x829FFF, 0, true, 1, 1, 1),
+    COOLING("rime_condenser", "Rime Condenser", 0x86EDFF, 0, true, 1, 1, 1),
+    EXTREME("emberfall_exchanger", "Emberfall Exchanger", 0xFF8345, 0, true, 1, 1, 1);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -144,6 +146,10 @@ public enum GrandKind implements MachineKind {
                 return "Steam, one GT turbine rotor and an outlet for distilled water. HV core or better.";
             case STARFIRE:
                 return "Feed GT gas fuel and a turbine rotor. HV core or better.";
+            case COOLING:
+                return "UV. Face a same-owner PCB controller eight blocks ahead. Cool with distilled water or Super Coolant.";
+            case EXTREME:
+                return "UV. Pipe in a supported hot fluid and distilled water. Separate the products and leave steam space.";
             case HARMONY:
                 return "Face the idle Eye. Supply plain hydrogen and helium through separate tanks.";
             case STAR_FORGE:

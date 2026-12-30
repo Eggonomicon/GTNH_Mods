@@ -50,6 +50,11 @@ public class ItemBlockSoloMachine extends ItemBlock {
             tip.add(l + "Magic pays for speed. Clear an outlet before starting.");
             return;
         }
+        if (k == SoloKind.ITEM_ROUTER || k == SoloKind.RECIPE_FILTER) {
+            tip.add(g + k.tip());
+            tip.add(l + "Only a paid transfer shows the violet ring.");
+            return;
+        }
         if (k == SoloKind.BUCK || k == SoloKind.DIODE || k == SoloKind.WET_TRANSFORMER) {
             tip.add(g + k.tip());
             tip.add(l + "Drain before changing voltage. Paid magic fills a shortfall within capacity.");

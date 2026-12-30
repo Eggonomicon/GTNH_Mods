@@ -1362,6 +1362,53 @@ final class SoloMesh {
                 solid();
                 break;
             }
+            case ITEM_ROUTER: {
+                powerFrame(0x88EABC);
+                box("steel",3.7,5,8.96,12.3,12.6,11.76);
+                for (int row=0;row<3;row++) {
+                    for (int col=0;col<3;col++) {
+                        double x=4.04+col*2.79,y=5.35+row*2.35;
+                        box("gold",x,y,8.55,x+2.29,y+2.01,8.96);
+                        box("hull_dark",x+.23,y+.24,8.19,x+2.06,y+1.77,8.55);
+                        in(HOT);
+                        lit(col==row?0xA5FD94:0xFFCD73);
+                        box("glow",x+.65,y+.68,8.05,x+1.65,y+1.27,8.19);
+                        solid();in(BODY);
+                    }
+                }
+                tube("steel",X,0,5.74,4.77,3.3,12.7,.45,.45,8);
+                in(MOVER);
+                box("copper",7.22,5.1,4.06,8.78,6.55,5.55);
+                tube("gold",Y,8,0,4.77,6.55,8.72,.38,.51,8);
+                crystal(8,8.72,10.56,4.77,.69);
+                in(BOOST);lit(0xCC9AFF);
+                both("glow",3.67,6.45,6.5,4.02,11.48,6.93);
+                solid();
+                break;
+            }
+            case RECIPE_FILTER: {
+                powerFrame(0xB785FF);
+                tube("copper",Y,8,0,7,5,6.5,1.13,2.79,10);
+                ring("gold",Y,8,0,7,6.5,6.9,2.56,2.56,3,3,10);
+                tube("steel",Y,8,0,7,11.71,12.6,1.54,3.23,10);
+                in(MOVER);
+                ring("gold",Y,8,0,7,8.37,8.92,3.14,3.14,3.63,3.63,12);
+                for (int j=-2;j<=2;j++) {
+                    double half=Math.sqrt(10.4-j*j*1.44);
+                    box("steel",8+j*1.2-.16,8.53,7-half,8+j*1.2+.16,8.77,7+half);
+                }
+                in(MOVER2);
+                for(int i=0;i<3;i++){
+                    double a=i*Math.PI*2/3;
+                    crystal(8+Math.cos(a)*2.15,9.63,11.42,7+Math.sin(a)*2.15,.65);
+                }
+                in(HOT);lit(0x67FACC);
+                for(int i=-1;i<=1;i++)crystal(8+i*1.28,6.83,7.98,7,.31);
+                in(BOOST);lit(0xDD9CFF);
+                ring("glow",Y,8,0,7,9.74,10.07,3.12,3.12,3.53,3.53,12);
+                solid();
+                break;
+            }
             case AMPLIFAB: {
                 powerFrame(0xFFAA41);
                 tube("copper", Y, 8, 0, 7, 5, 6.6, 3.6, 3.83, 10);

@@ -57,6 +57,7 @@ abstract class GuiMachine extends ValierScreen {
     }
 
     static final int FILTERS = 6;
+    int visibleFilters() { return FILTERS; }
 
     /** Where one of its slots is, x or y. */
     abstract int slotAt(int slot, int xy);
@@ -165,7 +166,7 @@ abstract class GuiMachine extends ValierScreen {
         page.visible = this::formed;
         page.text = () -> tagPage ? back : "Tags";
         page.tip = () -> tagPage ? lines("Back to the machine") : pageTip();
-        for (int n = 0; n < FILTERS; n++) {
+        for (int n = 0; n < visibleFilters(); n++) {
             int k = n;
             Widget w = add(filterX + 19 * n, filterY, 18, 18, b -> send(MachineMenu.FILTER, k, b));
             w.flat = true;
@@ -247,7 +248,7 @@ abstract class GuiMachine extends ValierScreen {
         }
         if (m) {
             drawMain(mx, my);
-            for (int n = 0; n < FILTERS; n++) {
+            for (int n = 0; n < visibleFilters(); n++) {
                 slot(guiLeft + filterX + 1 + 19 * n, guiTop + filterY + 1, false, true);
                 item(filter(n), guiLeft + filterX + 1 + 19 * n, guiTop + filterY + 1);
             }
@@ -335,7 +336,7 @@ abstract class GuiMachine extends ValierScreen {
     @Override
     public boolean dropped(int mx, int my, ItemStack stack) {
         if (!main() || stack == null) return false;
-        for (int n = 0; n < FILTERS; n++) {
+        for (int n = 0; n < visibleFilters(); n++) {
             int x = guiLeft + filterX + 19 * n, y = guiTop + filterY;
             if (mx < x || mx >= x + 18 || my < y || my >= y + 18) continue;
             ItemStack one = stack.copy();

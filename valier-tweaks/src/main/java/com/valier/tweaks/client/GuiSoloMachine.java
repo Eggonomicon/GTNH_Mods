@@ -19,6 +19,64 @@ import com.valier.tweaks.machine.TileSoloMachine;
 /** 2.20.0: the single block machines' menu: {@link GuiRecipeMachine} on EU, or magic alone, with a slot for its voltage core. */
 public class GuiSoloMachine extends GuiRecipeMachine {
 
+    private boolean routing() { return ((SoloMenu)c).routing(); }
+    private boolean sieve() { return ((SoloMenu)c).kind == SoloKind.RECIPE_FILTER; }
+
+    private net.minecraft.nbt.NBTTagCompound routeSnapshot;
+    private final ItemStack[] samples = new ItemStack[9];
+
+    private ItemStack sample(int n) {
+        if (routeSnapshot != c.s) {
+            routeSnapshot = c.s;
+            java.util.Arrays.fill(samples, null);
+            net.minecraft.nbt.NBTTagList keys = c.s.getTagList("RouteKeys", 10);
+            for (int i = 0; i < keys.tagCount(); i++) {
+                net.minecraft.nbt.NBTTagCompound key = keys.getCompoundTagAt(i);
+                int idx = key.getByte("Slot");
+                if (idx >= 0 && idx < 9) samples[idx] = ItemStack.loadItemStackFromNBT(key);
+            }
+        }
+        return samples[n];
+    }
+
+    @Override
+    int visibleFilters() { return routing() ? 0 : super.visibleFilters(); }
+
+    private List<String> routeHelp(int n) {
+        ItemStack key = sample(n);
+        if (sieve()) return lines(key == null ? "Recipe map sample" : key.getDisplayName(),
+            "Left-click with a GT recipe machine.", "Right-click to clear. The sample stays yours.",
+            "Allow or deny its inputs. + admits NBT.");
+        int[] t = c.s.getIntArray("RouteTargets");
+        int target = t.length == 9 ? t[n] : n;
+        return lines(key == null ? "Input " + (n + 1) : key.stackSize + " " + key.getDisplayName(),
+            "Input " + (n + 1) + " to rear slot " + (target + 1) + " (row-major)",
+            "Left-click with a stack. Right-click clears.", "Wheel adjusts stock. Shift-click cycles target.",
+            "Same owner and chunk. Single machines only.");
+    }
+
+    @Override
+    public void initGui() {
+        super.initGui();
+        if (!routing()) return;
+        for (int j = 0; j < (sieve() ? 1 : 9); j++) {
+            final int n = j;
+            Widget cell = add(62 + n * 19, 106, 18, 18, b -> {
+                if (b != 0 && b != 1) return;
+                if (!sieve() && shift()) send(SoloMenu.ROUTE_TARGET, n, b == 0 ? 1 : -1);
+                else send(SoloMenu.ROUTE_KEY, n, b);
+            });
+            cell.visible = this::main;
+            cell.item = () -> sample(n);
+            cell.tip = () -> routeHelp(n);
+            if (!sieve()) {
+                cell.wheel = d -> send(SoloMenu.ROUTE_COUNT, n, d);
+                cell.overlay = () -> sample(n) == null ? "" : String.valueOf(sample(n).stackSize);
+            }
+        }
+    }
+
+
     static final String[] STATUS = { "Not finished", "Working", "Nothing to do", "Needs EU or magic", "Output full", "Off (redstone)", "Needs a cleanroom",
         "Needs low gravity", "Voltage too high", "Needs the cell setting", "Choose what to make", "Needs essentia",
         "Not researched yet", "Needs a better core", "Needs magic: radiation", "Out of water", "Looking for ore", "Nothing left below", "Needs drilling fluid", "Needs more for a batch", "Check the coil stack", "Needs more heat", "Fit one turbine rotor", "Needs an air filter", "Pollution disabled" };
@@ -31,6 +89,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         super(c, c.kind.title(), tags(c.kind), tips(c.kind), c.kind instanceof GrandKind ? ((GrandKind) c.kind).shape : LongShape.SHAPE, TileSoloMachine.SLOTS,
             c.kind.modes(), c.kind.colour());
         if (large()) tanks(TileGrandMachine.TANKS_IN, TileGrandMachine.TANKS_OUT);
+        if (routing()) tanks(0, 0);
     }
 
     @Override
@@ -81,6 +140,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     String filterName() {
+        if (routing()) return sieve() ? "GT map" : "Stock";
         return ((SoloMenu) c).kind.makes() ? "Make" : super.filterName();
     }
 
@@ -125,6 +185,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     double power() {
+        if (routing()) return i("Status") == TileSoloMachine.RUNNING ? 1 : 0;
         if (rain()) return i("Status") == TileSoloMachine.RUNNING ? 1 : 0;
         if (kiln()) return i("Status") == TileSoloMachine.RUNNING ? 1 : 0;
         double cap = c.s.getDouble("Cap");
@@ -143,6 +204,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     List<String> powerTip() {
+        if (routing()) return lines("No EU. One transfer per tick.", "Magic pays only for extra transfers.");
         String g = EnumChatFormatting.GRAY.toString();
         if (energyWork()) {
             MachineKind k = ((SoloMenu) c).kind;
@@ -172,6 +234,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     String using() {
+        if (routing()) return c.s.getString("Note");
         if (energyWork()) {
             MachineKind k = ((SoloMenu) c).kind;
             if (k == SoloKind.POLLUTION_DETECTOR) return c.s.getString("Note");
@@ -198,6 +261,9 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     List<String> levelTip(int k) {
+        if (routing()) return lines("Up to " + (k + 1) + " transfers per tick.",
+            k == 0 ? "Base transfer is free." : "Up to " + times(TileSoloMachine.DRAIN[k]) + " charge per productive tick.",
+            "Only successful extra transfers cost magic.");
         String w = EnumChatFormatting.WHITE.toString(), p = EnumChatFormatting.LIGHT_PURPLE.toString(), g = EnumChatFormatting.GRAY.toString();
         String head = w + LEVEL[k] + ": " + TileSoloMachine.MULT[k] + "x speed";
         if (energyWork()) {
@@ -230,11 +296,17 @@ public class GuiSoloMachine extends GuiRecipeMachine {
     @Override
     void drawMainText() {
         super.drawMainText();
+        if (routing()) {
+            fontRendererObj.drawString("No core", 191, 133, TEXT);
+            return;
+        }
         fontRendererObj.drawString("Core " + tierName(), 233 - fontRendererObj.getStringWidth("Core " + tierName()), 133, TEXT);
     }
 
     @Override
     List<String> mainTip(int gx, int gy) {
+        if (routing() && gx >= 236 && gx < 254 && gy >= 127 && gy < 145)
+            return lines("No core needed. No EU input.");
         ItemStack core = ((net.minecraft.inventory.Slot) inventorySlots.inventorySlots.get(TileSoloMachine.CORE)).getStack();
         if (core == null && gx >= 236 && gx < 254 && gy >= 127 && gy < 145) return lines(EnumChatFormatting.WHITE + "Voltage Core", "None: it is LV.",
             EnumChatFormatting.GRAY + "One in here makes it MV to UMV.");

@@ -62,6 +62,10 @@ final class SoloCrafting {
                 return new Object[] { "wireGt02Copper", bartworks.common.loaders.ItemRegistry.diode2A[0] };
             case WET_TRANSFORMER:
                 return new Object[] { ItemList.Electric_Pump_LV, ItemList.WetTransformer_LV_ULV };
+            case ITEM_ROUTER:
+                return new Object[] { ItemList.Electric_Motor_LV, ItemList.Automation_Regulator_ULV };
+            case RECIPE_FILTER:
+                return new Object[] { ItemList.Electric_Motor_LV, ItemList.Automation_RecipeFilter_ULV };
             case AMPLIFAB:
                 return new Object[] { ItemList.Electric_Pump_LV, ItemList.Machine_LV_Amplifab };
             case MASSFAB:

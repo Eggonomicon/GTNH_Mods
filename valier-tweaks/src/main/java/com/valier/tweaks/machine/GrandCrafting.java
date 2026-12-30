@@ -31,6 +31,10 @@ final class GrandCrafting {
                 return new Object[] { 3, ItemList.SteamTurbine, ItemList.Electric_Motor_HV };
             case STARFIRE:
                 return new Object[] { 3, ItemList.GasTurbine, ItemList.Electric_Motor_HV };
+            case COOLING:
+                return new Object[] { 8, ItemList.PCBCoolingTower, ItemList.Electric_Pump_UV };
+            case EXTREME:
+                return new Object[] { 8, goodgenerator.loader.Loaders.XHE, ItemList.Electric_Pump_UV };
             case HARMONY:
                 return new Object[] { 8, tectech.thing.CustomItemList.TimeAccelerationFieldGeneratorTier0.get(1), ItemList.Electric_Pump_UV };
             case STAR_FORGE:

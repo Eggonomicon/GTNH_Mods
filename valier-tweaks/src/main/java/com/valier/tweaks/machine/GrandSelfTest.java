@@ -73,6 +73,7 @@ public class GrandSelfTest {
             .unregister(this);
         step("crafting", this::crafting);
         step("expansion", this::expansion);
+        step("thermal24", this::thermal24);
         step("harmony18", this::harmony18);
         step("starforge17", this::starforge17);
         step("fusion16", this::fusion16);
@@ -231,6 +232,16 @@ public class GrandSelfTest {
             }
             check(ok, k.title + " facing " + f + " keeps the old core and steps through both additions");
             clear();
+        }
+    }
+
+    private void thermal24() {
+        for (GrandKind k : new GrandKind[]{GrandKind.COOLING, GrandKind.EXTREME}) {
+            TileGrandMachine m = machine(k, 3);
+            SoloSelfTest.tier(m, 8);
+            check(GrandWork.of(k) != null && GrandWork.of(k).ticks() && m.parallel()==1, k.title + " thermal worker");
+            check(!m.pulls() && m.room()==0 && m.fluidCap()>= (k==GrandKind.EXTREME ? 32768000 : 1000),
+                k.title + " thermal only");
         }
     }
 
