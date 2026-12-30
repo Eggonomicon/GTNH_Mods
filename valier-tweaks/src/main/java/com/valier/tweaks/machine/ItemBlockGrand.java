@@ -207,6 +207,12 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "Clear the central column. Feed gas and salt, drain all seven fluids.");
             return;
         }
+        if (k == GrandKind.HTGR) {
+            tip.add(g + "IV pump. Two trays for parts. Use slot 18 for a packed LV+ barrel of 100 to 10,000 finished TRISO fuel.");
+            tip.add(l + "Fill 512,000 mB helium. Separate IC2 coolant and distilled water lines speed the cycle.");
+            tip.add(l + "Reserve hot coolant, steam and a burned fuel output. Drain before moving.");
+            return;
+        }
         if (k == GrandKind.THORIUM) {
             tip.add(g + "IV. 500 radiation-proof casings, packed MV+ pellet barrel in slot 9.");
             tip.add(l + "Keep 730,000 mB helium. Pump IC2 coolant and drain hot coolant.");

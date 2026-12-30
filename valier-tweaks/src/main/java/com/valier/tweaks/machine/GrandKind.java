@@ -90,7 +90,9 @@ public enum GrandKind implements MachineKind {
     NUCLEAR_SALT("prismatic_salt_works", "Prismatic Salt Works", 0x8BD9F2, 0, true, 2, .2, .8),
     FUEL_PROCESSING("aether_fuel_refinery", "Aether Fuel Refinery", 0xB2E88E, 0, true, 1, .4, .8),
     LFTR("aether_salt_reactor", "Aether Salt Reactor", 0x7FEBD5, 0, true, 1, .4, .8),
-    THORIUM("aether_thorium_reactor", "Aether Thorium Reactor", 0xED9D4E, 0, true, 1, .95, .95, "Heat", "Drain");
+    THORIUM("aether_thorium_reactor", "Aether Thorium Reactor", 0xED9D4E, 0, true, 1, .95, .95, "Heat", "Drain"),
+    HTGR("aether_gas_reactor", "Aether Gas Reactor", 0x71DEF0, 0, true, 1, .95, .95, "Heat", "Drain"),
+    XL_EXCHANGER("aether_cascade", "Aether Cascade", 0xF6B85E, 0, true, 1, 1, 1);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -239,6 +241,10 @@ public enum GrandKind implements MachineKind {
                 return "Heat liquid fuel and dispatch EU out the front. Leave all four flues clear.";
             case THORIUM:
                 return "Transfer heat into coolant and recover spent pellets. Use Drain to empty the reservoir.";
+            case HTGR:
+                return "Hold fuel and helium in a gas reactor. Keep coolant and water lines separate.";
+            case XL_EXCHANGER:
+                return "Recover coolant and choose steam automatically with the circuit threshold.";
             case OXIDE:
                 return "Fit an electrolyte and maintenance hatch. Feed oxygen and fuel gas for EU, then steam.";
             case THERMAL_WELL:

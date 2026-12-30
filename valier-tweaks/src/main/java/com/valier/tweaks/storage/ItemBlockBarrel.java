@@ -50,6 +50,7 @@ public class ItemBlockBarrel extends ItemBlock {
     public boolean placeBlockAt(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side, float hx, float hy,
         float hz, int meta) {
         if (stack.hasTagCompound() && stack.getTagCompound().hasKey("ValierHeat73")) return false;
+        if (stack.hasTagCompound() && stack.getTagCompound().hasKey("ValierGas74")) return false;
         if (!super.placeBlockAt(stack, player, world, x, y, z, side, hx, hy, hz, meta)) return false;
         TileEntity te = world.getTileEntity(x, y, z);
         if (!(te instanceof TileBarrel)) return true;
@@ -97,6 +98,10 @@ public class ItemBlockBarrel extends ItemBlock {
     public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean advanced) {
         if (stack.hasTagCompound() && stack.getTagCompound().hasKey("ValierHeat73"))
             list.add(EnumChatFormatting.GOLD + "Sealed cycle. Resume in slot 9 of the Aether Thorium Reactor.");
+        if (stack.hasTagCompound() && stack.getTagCompound().hasKey("ValierGas74"))
+            list.add(EnumChatFormatting.GOLD + "Sealed cycle. Resume in slot 18 of the Aether Gas Reactor.");
+        else if (stack.hasTagCompound() && stack.getTagCompound().hasKey("ValierGasCredit74"))
+            list.add(EnumChatFormatting.GOLD + "Partial fuel credit. Keep packed to carry it into the next cycle.");
         int t = BarrelTier.clamp(stack.getItemDamage());
         boolean creative = t == BarrelTier.CREATIVE;
         if (creative) {

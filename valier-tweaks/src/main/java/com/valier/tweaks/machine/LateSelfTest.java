@@ -50,7 +50,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing }) {
+        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade }) {
             l.nanos = l.steps = 0;
             try {
                 q.go();
@@ -1156,6 +1156,134 @@ final class LateSelfTest {
             if (hot != 3_110_400_000D || balls != 52 || loose != 47 || left != 671_625 || n > (level == 0 ? 324_100 : 81_100) || paid > 1.25e9) s += "x" + (level + 1) + " " + hot + " mB in " + n + ", " + paid + " EU, " + balls + "/" + loose + "/" + left + ", status " + g.status + " " + GrandWork.of(GrandKind.THORIUM).note(g) + "; ";
         }
         check(s.isEmpty(), "Aether Thorium Reactor: the same heat from the same pellets as GregTech's in half the time for half the EU, an eighth on magic; the barrel comes back, through a reload (" + s + ")");
+    }
+
+    /** A packed barrel with this many of them. */
+    private static ItemStack packed(ItemStack one, long n, int tier) {
+        ItemStack b = new ItemStack(com.valier.tweaks.ModBlocks.barrel, 1, tier);
+        NBTTagCompound root = new NBTTagCompound(), tag = new NBTTagCompound(), store = new NBTTagCompound();
+        one.stackSize = 1;
+        store.setTag("Item", one.writeToNBT(new NBTTagCompound()));
+        store.setLong("Amount", n);
+        tag.setTag("Store", store);
+        root.setTag(com.valier.tweaks.storage.BarrelClicks.ITEM_TAG, tag);
+        b.setTagCompound(root);
+        return b;
+    }
+
+    private void gas() {
+        TileGrandMachine g = stand(GrandKind.HTGR);
+        for (int d = 1; d < 8; d++) for (int a = -6; a < 7; a++) for (int h = 1; h < 9; h++) air(g, d, a, h);
+        net.minecraftforge.fluids.Fluid cold = gregtech.api.util.GTModHandler.getIC2Coolant(1).getFluid(), water = gregtech.api.util.GTModHandler.getDistilledWater(1).getFluid();
+        int[] n = { 273, 272, 164, 162, 45, 41, 30, 24, 23, 20, 17, 3, 2, 1, 1, 1, 1 };
+        int fuel = ComponentSlots.FIRST + 8;
+        String s = "";
+        for (int level = 0; level < 4; level += 3) {
+            fresh(5);
+            for (int i = 0; i < 17; i++) {
+                ItemStack p = GasCooledWork.stock(i);
+                if (i < 4) p = packed(p, n[i], com.valier.tweaks.storage.BarrelTier.HV);
+                else p.stackSize = n[i];
+                g.slots[ComponentSlots.index(i)] = p;
+                if (!g.valid(ComponentSlots.index(i), p)) s += "refuses part " + i + "; ";
+            }
+            g.slots[fuel] = packed(kubatech.loaders.item.htgritem.HTGRItem.createTRISOFuel(gregtech.api.enums.Materials.Glowstone), 10_000, com.valier.tweaks.storage.BarrelTier.HV);
+            g.fluidIn[0] = gregtech.api.enums.Materials.Helium.getGas(512_000);
+            g.changed = true;
+            nanos = steps = 0;
+            int ticks = 0;
+            long hot = 0, steam = 0;
+            double paid = 0;
+            do {
+                g.fluidIn[1] = new net.minecraftforge.fluids.FluidStack(cold, 1_000_000);
+                g.fluidIn[2] = new net.minecraftforge.fluids.FluidStack(water, 1_000_000);
+                g.overclock = level;
+                g.charge = level > 0 ? 10_000 : 0;
+                g.eu = g.euCap();
+                if (ticks == 10) reload();
+                time();
+                paid += g.euCap() - g.eu;
+                for (int i = 0; i < g.fluidOut.length; i++) if (g.fluidOut[i] != null) {
+                    if (g.fluidOut[i].getFluid().getName().equals("ic2hotcoolant")) hot += g.fluidOut[i].amount;
+                    else steam += g.fluidOut[i].amount;
+                    g.fluidOut[i] = null;
+                }
+            } while (++ticks < 3000 && g.finished == 0);
+            double cold1 = nanos / 1000.0 / steps;
+            int spent = 0;
+            for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + g.outs(); i++) if (g.slots[i] != null) spent += g.slots[i].stackSize;
+            long left = g.slots[fuel] == null ? 0 : g.slots[fuel].getTagCompound().getCompoundTag(com.valier.tweaks.storage.BarrelClicks.ITEM_TAG).getCompoundTag("Store").getLong("Amount");
+            nanos = steps = 0;
+            for (int i = 0; i < 4000 && g.finished < 31; i++) {
+                g.fluidIn[1] = new net.minecraftforge.fluids.FluidStack(cold, 1_000_000);
+                g.fluidIn[2] = new net.minecraftforge.fluids.FluidStack(water, 1_000_000);
+                g.overclock = level;
+                g.charge = level > 0 ? 10_000 : 0;
+                g.eu = g.euCap();
+                time();
+                java.util.Arrays.fill(g.fluidOut, null);
+                for (int j = TileRecipeMachine.IN; j < TileRecipeMachine.IN + g.outs(); j++) g.slots[j] = null;
+            }
+            double after = nanos / 1000.0 / steps;
+            if (g.finished < 31) s += "only " + g.finished + " runs, status " + g.status + "; ";
+            // Something in the chamber stops it within three seconds.
+            ForgeDirection f = ForgeDirection.getOrientation(g.facing);
+            int bx = g.xCoord - 4 * f.offsetX, bz = g.zCoord - 4 * f.offsetZ, late = 0;
+            t.world.setBlock(bx, g.yCoord + 5, bz, Blocks.stone, 0, 2);
+            while (late < 100 && g.status != TileSoloMachine.LACKS) {
+                g.fluidIn[1] = new net.minecraftforge.fluids.FluidStack(cold, 1_000_000);
+                g.fluidIn[2] = new net.minecraftforge.fluids.FluidStack(water, 1_000_000);
+                g.eu = g.euCap();
+                time();
+                java.util.Arrays.fill(g.fluidOut, null);
+                for (int j = TileRecipeMachine.IN; j < TileRecipeMachine.IN + g.outs(); j++) g.slots[j] = null;
+                late++;
+            }
+            t.world.setBlockToAir(bx, g.yCoord + 5, bz);
+            if (late > 57) s += "runs on for " + late + " ticks with a block in its chamber; ";
+            SelfTest.log(String.format("RIVAL Aether Gas Reactor x%d, 10000 glowstone: %d mB of hot coolant and %d of steam in %d ticks (GregTech's 202), %.0f EU (310272), %d spent, %d left, %.2f us a tick in the first run, %.2f in the 30 after it", level + 1, hot, steam, ticks, paid, spent, left, cold1, after));
+            if (hot != 801_132 || steam != 25_629_760 || spent != 14 || left != 9985 || ticks > (level == 0 ? 81 : 21) || paid > 117_000) s += "x" + (level + 1) + " " + hot + "/" + steam + " in " + ticks + ", " + spent + "/" + left + ", " + paid + " EU, status " + g.status + " " + GrandWork.of(GrandKind.HTGR).note(g) + "; ";
+        }
+        check(s.isEmpty(), "Aether Gas Reactor: the same from the same fuel as GregTech's in less than half the time for less than half the EU, ten times as fast on magic, through a reload (" + s + ")");
+    }
+
+    private void cascade() {
+        TileGrandMachine g = stand(GrandKind.XL_EXCHANGER);
+        net.minecraftforge.fluids.Fluid hot = net.minecraftforge.fluids.FluidRegistry.getFluid("ic2hotcoolant"), water = gregtech.api.util.GTModHandler.getDistilledWater(1).getFluid();
+        String s = "";
+        for (int level = 0; level < 4; level += 3) {
+            fresh(6);
+            for (int i = 0; i < 4; i++) g.slots[i] = CascadeWork.stock(i);
+            g.circuit = 1;
+            nanos = steps = 0;
+            long[] sum = new long[4]; // hot in, cold out, water in, steam out
+            long first = 0, last = 0, began = 0;
+            int pulses = 0, ticks = 0;
+            double magic = 0;
+            while (pulses < 140 && ticks++ < 9000) {
+                g.fluidIn[0] = new net.minecraftforge.fluids.FluidStack(hot, 200_000);
+                g.fluidIn[1] = new net.minecraftforge.fluids.FluidStack(water, 1_000_000);
+                g.overclock = level;
+                g.charge = level > 0 ? 10_000 : 0;
+                long was = g.finished;
+                if (ticks == 55) reload();
+                time();
+                magic += level > 0 ? 10_000 - g.charge : 0;
+                if (g.finished != was && ++pulses == 130) {
+                    java.util.Arrays.fill(sum, 0);
+                    began = ticks;
+                } else {
+                    sum[0] += 200_000 - g.fluidIn[0].amount;
+                    sum[2] += 1_000_000 - g.fluidIn[1].amount;
+                    for (net.minecraftforge.fluids.FluidStack q : g.fluidOut) if (q != null) sum[q.getFluid().getName().contains("steam") ? 3 : 1] += q.amount;
+                }
+                java.util.Arrays.fill(g.fluidOut, null);
+            }
+            double per = (double) sum[3] / sum[0], theirs = 400 * gregtech.api.registries.LHECoolantRegistry.getCoolant("ic2hotcoolant").steamMultiplier;
+            SelfTest.log(String.format("RIVAL Aether Cascade x%d, hot: %.1f mB of superheated steam from 1 mB of coolant (GregTech's %.1f), a pulse of %d mB in %.1f ticks (20), %.1f steam from 1 water, %.0f magic in all, %.2f us a tick", level + 1, per, theirs, sum[0] / 10, (ticks - began) / 10.0, (double) sum[3] / sum[2], magic, nanos / 1000.0 / steps));
+            if (sum[0] != 512_000 || sum[1] != sum[0] || Math.abs(per / theirs - 1.1) > .002 || Math.abs((double) sum[3] / sum[2] - 160) > .1 || ticks - began > (level == 0 ? 100 : 31)) s += "x" + (level + 1) + " " + java.util.Arrays.toString(sum) + " in " + (ticks - began) + ", " + pulses + " pulses, status " + g.status + " " + GrandWork.of(GrandKind.XL_EXCHANGER).note(g) + "; ";
+        }
+        check(s.isEmpty(), "Aether Cascade: a tenth more steam than GregTech's from the same coolant in half the time, a sixth on magic, all the coolant back, through a reload (" + s + ")");
     }
 
     /** What works in pulses pays for a whole pulse of magic or for none. */

@@ -473,6 +473,31 @@ final class GrandCrafting {
                     'C', ValierRecipes.circuit(5), 'K', core, 'R', ThoriumWork.outputBus());
                 continue;
             }
+            if (k == GrandKind.HTGR) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!GasCooledWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "IXO", "LEM", "CKR",
+                    'I', GasCooledWork.input(), 'X', GasCooledWork.donor(), 'O', GasCooledWork.output(),
+                    'L', GasCooledWork.inputBus(), 'E', GasCooledWork.energy(), 'M', GasCooledWork.maintenance(),
+                    'C', ValierRecipes.circuit(5), 'K', core, 'R', GasCooledWork.outputBus());
+                continue;
+            }
+            if (k == GrandKind.XL_EXCHANGER) {
+                if (!MachineProfile.gregTech()) continue;
+                if (!late) {
+                    SoloCrafting.LATER.add(k);
+                    continue;
+                }
+                if (!CascadeWork.available()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "IXI", "OCO", "BKM",
+                    'I', ItemList.Hatch_Input_LuV, 'X', CascadeWork.donor(), 'O', ItemList.Hatch_Output_LuV,
+                    'C', ValierRecipes.circuit(6), 'B', brass, 'K', core, 'M', ItemList.Hatch_Maintenance);
+                continue;
+            }
             Object[] o = of(k);
             int t = (Integer) o[0];
             SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THT", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'H', SoloCrafting.HULL[t], 'B',

@@ -11502,6 +11502,62 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "key": "machines.grand_aether_gas_reactor",
+      "name": "§b§lAether Gas Reactor",
+      "desc": "§eWhy§r\nA gas reactor can supply hot coolant and steam at the same time, here 2.4 times as fast as in the one it replaces for less than half the EU. Each cooling line speeds the reaction, so give both products enough room.\n\n§eTry it§r\nUpgrade the High Temperature Gas-cooled Reactor. Project 15 wide, 9 deep and 10 high. Hold G for the two tray layouts. Fit the IV core and select Heat. The dial has no effect. Put 10,000 matching finished Glowstone TRISO in a packed LV barrel in slot 18.\n\n§eCheck the result§r\nMeter 512,000 mB helium without auto-refill. Supply IC2 coolant and distilled water to separate lines. Drain hot coolant and steam continuously. On the first full run look for 801,132 mB hot coolant, 25,629,760 mB steam and 14 burned fuel. The barrel carries unused fuel credit.\n\n§eIf it stalls§r\nIf Heat stalls, check helium, the two receiving lines and spare electricity for the pump. Stop the feeds before using Drain. With both lines supplied the first trial takes 80 ticks at normal speed or 20 at x4. Violet rings mean magic paid for faster work. Use the original controller for mixed fuels.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_6",
+        "damage": 2
+      },
+      "x": 768,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_6",
+              "damage": 2
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_aether_cascade",
+      "name": "§b§lAether Cascade",
+      "desc": "§eWhy§r\nTurn a steady source of heat into turbine steam. The Cascade chooses the steam grade from the size of each pulse, and returns cold coolant for reuse. It works twice as fast as the exchanger it replaces and gets a tenth more steam from the same heat.\n\n§eTry it§r\nUpgrade the XL Heat Exchanger. Project 5 wide, 5 deep and 9 high. Fit a LuV core and put 64 and 26 reinforced XL casings, 45 tungstensteel pipe casings and 16 Talonite frames in slots 1 to 4. Set circuit 1.\n\n§eCheck the result§r\nFeed IC2 hot coolant and distilled water. Drain cold coolant and both steam grades separately. The first cold pulse returns coolant only. Keep feeding for 125 pulses. At full heat, 51,200 mB hot coolant and 70,400 mB water return 51,200 mB cold coolant and 11,264,000 mB superheated steam.\n\n§eIf it stalls§r\nAt circuit 1 a pulse below 25,600 mB hot coolant makes ordinary steam. Clear both outlets and check the dial. A stop costs heat. Violet rings mark paid speed, from 10 ticks to 3 at x4. The pulse keeps its progress if you turn the dial. Read Hold G before lowering the threshold.",
+      "icon": {
+        "id": "valiertweaks:grand_machine_6",
+        "damage": 3
+      },
+      "x": 816,
+      "y": 1488,
+      "requires": [
+        "machines.grand_blocks",
+        "machines.core_luv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_6",
+              "damage": 3
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
     }
   ]
 }

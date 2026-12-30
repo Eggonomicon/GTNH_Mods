@@ -1133,3 +1133,5 @@ tile.valiertweaks.prismatic_salt_works.name=Prismatic Salt Works
 tile.valiertweaks.aether_fuel_refinery.name=Aether Fuel Refinery
 tile.valiertweaks.aether_salt_reactor.name=Aether Salt Reactor
 tile.valiertweaks.aether_thorium_reactor.name=Aether Thorium Reactor
+tile.valiertweaks.aether_gas_reactor.name=Aether Gas Reactor
+tile.valiertweaks.aether_cascade.name=Aether Cascade
