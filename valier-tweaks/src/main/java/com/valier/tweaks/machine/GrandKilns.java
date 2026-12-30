@@ -37,6 +37,9 @@ final class GrandKilns {
         if ("emberfall_exchanger".equals(id)) return "BBCBB/BBBBB/BBBBB/HBBBH/BHHHB|FBGBF/GFKFG/BKKKB/GFKFG/FBGBF|FGBGF/BFKFB/GKKKG/BFKFB/FGBGF|FBBBF/BFGFB/BGKGB/BFGFB/FBBBF|FGGGF/GKKKG/GKKKG/GKKKG/FGGGF|FGBGF/BFKFB/GKKKG/BFKFB/FGBGF|FBBBF/BFGFB/BGKGB/BFGFB/FBBBF";
         if ("brimstone_boiler".equals(id)) return "BBCBB/HBBBH/BBBBB/HBBBH/BHHHB|FBBBF/BFGFB/BGKGB/BFGFB/FBBBF|FGGGF/GKKKG/GKKKG/GKKKG/FGGGF|FGGGF/GKKKG/GKKKG/GKKKG/FGGGF|BBFBB/BGGGB/FGKGF/BGGGB/BBFBB";
         if ("zephyr_sanctum".equals(id)) return "BCB/BBB/HBH|FGF/G.G/FGF|FGF/G.G/FGF|BBB/BKB/BBB";
+        if ("gale_turbine".equals(id)) return "BCB/.F./.F./BHB/BHB/F.F|BKB/FKF/FKF/HKH/HKH/FKF|BBB/.F./.F./BGB/BGB/F.F";
+        if ("sunspire_turbine".equals(id)) return "BCB/.F./.F./BHB/BHB/F.F|BKB/FKF/FKF/HKH/HKH/FKF|BBB/.F./.F./BGB/BGB/F.F";
+        if ("astral_turbine".equals(id)) return "BCB/.F./.F./BHB/BHB/F.F|BKB/FKF/FKF/HKH/HKH/FKF|BBB/.F./.F./BGB/BGB/F.F";
         return GrandLayouts.of(id);
     }
 

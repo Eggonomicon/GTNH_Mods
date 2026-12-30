@@ -10253,6 +10253,88 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "key": "machines.grand_gale_turbine",
+      "name": "§b§lGale Turbine",
+      "desc": "§eWhy§r\nSuperheated steam is too good for a plain turbine. The Gale takes the first share of its EU and hands you the same amount of ordinary steam, ready for a Tempest.\n\n§eTry it§r\nFit an IV core and a turbine rotor. Pipe superheated steam in and ordinary steam out. Put a cable at the front of the controller, and leave the eight blocks around that cable empty.\n\n§eCheck the result§r\nIt gains speed for about half a minute. Then it makes twice the EU of GregTech's turbine on the same rotor, and the steam that comes out drives your Tempest.\n\n§eIf it stalls§r\nIt stops when the steam has nowhere to go or something stands before its front. Tight and Loose change how much steam it takes: try both. Magic multiplies the EU, not the steam.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_4",
+        "damage": 8
+      },
+      "x": 672,
+      "y": 1248,
+      "requires": [
+        "machines.grand_tempest_steam_turbine",
+        "machines.core_iv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_4",
+              "damage": 8
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_sunspire_turbine",
+      "name": "§b§lSunspire Turbine",
+      "desc": "§eWhy§r\nSupercritical steam can pay three times: here, in a Gale and in a Tempest. This is the first of the three.\n\n§eTry it§r\nFit an IV core and a turbine rotor. Pipe supercritical steam in, and the superheated steam out to a Gale. Put a cable at the front of the controller.\n\n§eCheck the result§r\nEvery mB that goes in comes out as superheated steam. When all three turbines spin, you get EU three times from the same steam, and distilled water at the end.\n\n§eIf it stalls§r\nNever mix the grades: each turbine takes only its own steam. If the Gale is too slow, this one waits. Give each a rotor to match.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_4",
+        "damage": 9
+      },
+      "x": 576,
+      "y": 1296,
+      "requires": [
+        "machines.grand_gale_turbine"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_4",
+              "damage": 9
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.grand_astral_turbine",
+      "name": "§b§lAstral Turbine",
+      "desc": "§eWhy§r\nA mB of helium plasma holds more EU than thousands of buckets of steam. This turbine gets a tenth more out of it than GregTech's, with twice the power.\n\n§eTry it§r\nFit a UV core and a good turbine rotor. Pipe plasma in and the cooled fluid out. Put a thick cable at the front of the controller.\n\n§eCheck the result§r\nThe violet rotor turns, and the plasma comes back as the same amount of cooled fluid. Helium plasma, for one, gives helium.\n\n§eIf it stalls§r\nUp to 16 A of UV can leave it, or 64 A at x4: the cable has to bear that. No room for the cooled fluid, no EU. A better rotor makes more of every mB.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_4",
+        "damage": 10
+      },
+      "x": 624,
+      "y": 1296,
+      "requires": [
+        "machines.grand_gale_turbine"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_4",
+              "damage": 10
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
     }
   ]
 }

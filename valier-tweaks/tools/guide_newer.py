@@ -107,11 +107,21 @@ PAGES = {
     'zephyr_sanctum': ('air', None, 'Takes the pollution out of the chunks around it: 9 of them, and up to 49.',
         [CORE % 'LV', 'Put a turbine rotor and up to eight muffler hatches in its slots. Better ones clean more.', 'Put in a few Adsorption Filters: each doubles its work for five minutes.', 'Leave the two blocks in the middle of the tower empty.'],
         ['Less than 10,000 pollution in all its chunks: it rests, and costs nothing.', 'The used filter has nowhere to go.', 'Something stands in the shaft.'], None),
+    'gale_turbine': ('turbines', None, 'EU from superheated steam, and ordinary steam for the next turbine.',
+        [CORE % 'IV', 'Put a turbine rotor in, and spare ones beside it.', 'Pipe superheated steam in, and the ordinary steam out to a Tempest.', 'Put the cable at the **front** of the controller. The eight blocks around the cable stay empty.'],
+        ['The steam or the EU has nowhere to go.', 'Something stands before its front.', 'It takes about half a minute to reach full speed.'], None),
+    'sunspire_turbine': ('turbines', None, 'EU from supercritical steam, and superheated steam for a Gale.',
+        [CORE % 'IV', 'Put a turbine rotor in, and spare ones beside it.', 'Pipe supercritical steam in, and the superheated steam out to a Gale.', 'Put the cable at the **front** of the controller. The eight blocks around the cable stay empty.'],
+        ['The steam or the EU has nowhere to go.', 'Something stands before its front.', 'It takes about half a minute to reach full speed.'], None),
+    'astral_turbine': ('turbines', None, 'EU from plasma, and the cooled fluid back.',
+        [CORE % 'UV', 'Put a turbine rotor in, and spare ones beside it.', 'Pipe plasma in, and the cooled fluid out.', 'Put the cable at the **front** of the controller. The eight blocks around the cable stay empty.'],
+        ['The cooled fluid or the EU has nowhere to go.', 'Something stands before its front.', 'It takes about half a minute to reach full speed.'], None),
 }
 OC = '| x2, x3, x4 | Not possible | That many times the speed, for no more EU, steam or fuel |\n'
 MORE = {'astral_research_station': 'Each unit of computation counts that many times', 'aether_elevator_relay': 'Sends that many times as much. The extra EU is made of magic: one charge for every 32 EU',
         'stellar_fuel_chalice': 'Brings that many burns at a time', 'aether_harmony_feeder': 'Sends that many times as much',
         'rime_condenser': 'That many times the help', 'emberfall_exchanger': 'That many times the speed, and 10% more steam for each level',
+        **{i: 'That many times the EU, from the same fuel' for i in ('gale_turbine', 'sunspire_turbine', 'astral_turbine')},
         'zephyr_sanctum': 'Cleans that many times as much, for no more EU',
         'brimstone_boiler': 'That many times the steam, with as much more water, from the same hot fluid'}
 

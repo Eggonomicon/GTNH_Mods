@@ -75,6 +75,7 @@ public class GrandSelfTest {
         step("expansion", this::expansion);
         step("geothermal25", this::geothermal25);
         step("air30", this::air30);
+        step("turbines32", this::turbines32);
         step("thermal24", this::thermal24);
         step("harmony18", this::harmony18);
         step("starforge17", this::starforge17);
@@ -250,6 +251,17 @@ public class GrandSelfTest {
         check(GrandWork.of(k) instanceof AirWork && m.parallel()==1 && !k.wet(), "dry air filter");
         check(m.length==3 && k.shape.width()==3 && k.shape.top()==4, "sanctum shell");
         check(AirWork.donor(1)!=null && AirWork.donor(2)!=null && AirWork.donor(3)!=null, "three filter grades");
+    }
+
+    private void turbines32() {
+        for (GrandKind k : new GrandKind[]{GrandKind.HP_TURBINE,GrandKind.SC_TURBINE,GrandKind.PLASMA_TURBINE}) {
+            TileGrandMachine b = machine(k,2);
+            check(TurbineWork.donor(k)!=null && GrandWork.of(k) instanceof TurbineWork, "turbine dispatch");
+            check(b.length==6 && b.parallel()==1 && k.shape.width()==3, "3 x 3 x 6");
+            check(PowerRules.output(k,0,2,2) && PowerRules.packets(k,0,false)==16 && !PowerRules.input(k,0,2,3), "front EU only");
+            check(ArcaneDrive.minimum(k)==TurbineWork.tier(k) && k.modes().length==2, "gate and fit");
+            clear();
+        }
     }
 
     private void thermal24() {

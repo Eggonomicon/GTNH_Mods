@@ -64,7 +64,10 @@ public enum GrandKind implements MachineKind {
     COOLING("rime_condenser", "Rime Condenser", 0x86EDFF, 0, true, 1, 1, 1),
     EXTREME("emberfall_exchanger", "Emberfall Exchanger", 0xFF8345, 0, true, 1, 1, 1),
     THERMAL_BOILER("brimstone_boiler", "Brimstone Boiler", 0xFFC156, 1, true, 1, 1, 1),
-    AIR_FILTER("zephyr_sanctum", "Zephyr Sanctum", 0x74E9D4, 1, false, 0, 1, 1);
+    AIR_FILTER("zephyr_sanctum", "Zephyr Sanctum", 0x74E9D4, 1, false, 0, 1, 1),
+    HP_TURBINE("gale_turbine", "Gale Turbine", 0x6BE8EF, 1, true, 0, 1, 0, "Tight", "Loose"),
+    SC_TURBINE("sunspire_turbine", "Sunspire Turbine", 0xFF934C, 1, true, 0, 1, 0, "Tight", "Loose"),
+    PLASMA_TURBINE("astral_turbine", "Astral Turbine", 0xC5ABFF, 1, true, 0, 1, 0, "Tight", "Loose");
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -152,6 +155,12 @@ public enum GrandKind implements MachineKind {
                 return "UV. Face a same-owner PCB controller eight blocks ahead. Cool with distilled water or Super Coolant.";
             case EXTREME:
                 return "UV. Pipe in a supported hot fluid and distilled water. Separate the products and leave steam space.";
+            case HP_TURBINE:
+                return "EU from superheated steam, which leaves it as ordinary steam for a Tempest.";
+            case SC_TURBINE:
+                return "EU from supercritical steam, which leaves it as superheated steam for a Gale.";
+            case PLASMA_TURBINE:
+                return "EU from plasma, which leaves it as the cooled fluid.";
             case THERMAL_BOILER:
                 return "EV+. Hot fluid and water to steam. A lava filter can recover metals. Keep all products clear.";
             case AIR_FILTER:

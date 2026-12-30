@@ -47,7 +47,7 @@ final class PowerSelfTest {
 
     static void run(SoloWorkSelfTest t) {
         PowerSelfTest p = new PowerSelfTest(t);
-        for (Part q : new Part[] { p::generators, p::fuelled, p::isotopes, p::turbines, p::rotors, p::kept, p::water, p::cables, p::transformer, p::cells, p::air, p::cost }) {
+        for (Part q : new Part[] { p::generators, p::fuelled, p::isotopes, p::turbines, p::trains, p::rotors, p::kept, p::water, p::cables, p::transformer, p::cells, p::air, p::cost }) {
             try {
                 q.go();
             } catch (Throwable e) {
@@ -250,6 +250,86 @@ final class PowerSelfTest {
             t.clear();
         }
         check(s.isEmpty(), "both large turbines make twice what GregTech's make on the same rotor, and more of each mB (" + s + ")");
+    }
+
+    /** The Gale, the Sunspire and the Astral beside GregTech's on the same rotor: EU, fuel and what comes back. */
+    private void trains() {
+        String s = "";
+        for (GrandKind k : new GrandKind[] { GrandKind.HP_TURBINE, GrandKind.SC_TURBINE, GrandKind.PLASMA_TURBINE }) for (Materials m : new Materials[] { Materials.Steel, Materials.Osmiridium }) for (int loose = 0; loose < 2; loose++) {
+            boolean plasma = k == GrandKind.PLASMA_TURBINE;
+            Fluid f = net.minecraftforge.fluids.FluidRegistry.getFluid(plasma ? "plasma.helium" : k == GrandKind.HP_TURBINE ? "ic2superheatedsteam" : "supercriticalsteam");
+            Fluid back = plasma ? net.minecraftforge.fluids.FluidRegistry.getFluid("helium") : k == GrandKind.HP_TURBINE ? TileArcaneBoiler.steam() : net.minecraftforge.fluids.FluidRegistry.getFluid("ic2superheatedsteam");
+            int tier = TurbineWork.tier(k);
+            String name = k.title + ", " + m.mDefaultLocalName + (loose == 1 ? ", loose" : "");
+            double[] rate = new double[2], each = new double[2];
+            double out = 0, per = 0, wear = 0;
+            long nanos = 0;
+            for (int i = 0; i < 2; i++) {
+                TileSoloMachine b = large(k, tier), sink = ready(t.machine(SoloKind.ACCUMULATOR, x, z - 1), tier);
+                sink.mode = 1;
+                ItemStack r = rotor(m);
+                b.slots[0] = r;
+                b.mode = loose;
+                b.overclock = i * 3;
+                TurbineStatCalculator c = new TurbineStatCalculator((MetaGeneratedTool) r.getItem(), r);
+                double value = plasma ? gregtech.api.recipe.RecipeMaps.plasmaFuels.getBackend().findFuel(new FluidStack(f, 1)).mSpecialValue : 1;
+                double eff = plasma ? loose == 1 ? c.getLoosePlasmaEfficiency() : c.getPlasmaEfficiency() : loose == 1 ? c.getLooseSteamEfficiency() : c.getSteamEfficiency();
+                out = eff * (plasma ? loose == 1 ? c.getOptimalLoosePlasmaFlow() : c.getOptimalPlasmaFlow() : loose == 1 ? c.getOptimalLooseSteamFlow() : c.getOptimalSteamFlow());
+                per = value * eff;
+                int fed = b.fluidCap();
+                b.fluidIn[0] = new FluidStack(f, fed);
+                long now = w.getTotalWorldTime(), sent = 0, all = 0;
+                int n = 0;
+                for (; n < 1700; n++) {
+                    sink.eu = 0;
+                    sink.ampTick = b.ampTick = -1;
+                    b.changed = true;
+                    b.charge = i > 0 ? 10_000 : 0;
+                    ((TileGrandMachine) b).own.setLong("TurbineLast", now - 1);
+                    if (b.fluidIn[0] == null) break;
+                    long from = System.nanoTime();
+                    GrandWork.of(k).tick(b);
+                    nanos += n < 700 ? 0 : System.nanoTime() - from;
+                    all += b.ledger().sent;
+                    if (n >= 1200) sent += b.ledger().sent;
+                }
+                rate[i] = sent / 500.0;
+                int used = fed - (b.fluidIn[0] == null ? 0 : b.fluidIn[0].amount), returned = 0;
+                for (FluidStack o : b.fluidOut) if (o != null && o.getFluid() == back) returned += o.amount;
+                each[i] = (all / (1.0 + 3 * i) + b.ledger().milli / 1000.0) / Math.max(1, used);
+                if (used == 0 || returned != used || n < 1700) s += name + " gave back " + returned + " of " + used + " (" + n + " ticks, " + b.status + "); ";
+                if (i == 0) wear = b.slots[0] == null ? -1 : MetaGeneratedTool.getToolDamage(b.slots[0]);
+            }
+            SelfTest.log(String.format("RIVAL %s on %s: %,.0f EU a tick, %,.0f at x4, GregTech's %,.0f; %,.2f EU a mB, theirs %,.2f; wear %.0f in 1,700 ticks; %.2f us a tick", name, f.getName(), rate[0], rate[1], out, each[0], per, wear, nanos / 2e3 / 1000));
+            if (rate[0] < Math.min(out * 1.9, 15 * b16(tier)) || Math.abs(rate[1] / rate[0] - 4) > .1 || each[0] < per * 1.05 || each[1] < per * 1.05) s += name + " " + (long) rate[0] + " " + (long) rate[1] + " for " + (long) out + ", " + each[0] + " " + each[1] + " for " + per + "; ";
+            t.clear();
+        }
+        check(s.isEmpty(), "Gale, Sunspire and Astral: twice the power of GregTech's on the same rotor, a tenth more from each mB, four times that at x4 from the same fuel, and every mB comes back (" + s + ")");
+        TileSoloMachine b = large(GrandKind.HP_TURBINE, 5), sink = ready(t.machine(SoloKind.ACCUMULATOR, x, z - 1), 5);
+        sink.mode = 1;
+        b.slots[0] = rotor(Materials.Steel);
+        Fluid hot = net.minecraftforge.fluids.FluidRegistry.getFluid("ic2superheatedsteam");
+        b.fluidIn[0] = new FluidStack(hot, 100_000);
+        w.setBlock(x + 1, y + 1, z - 1, net.minecraft.init.Blocks.stone);
+        b.changed = true;
+        b.ampTick = -1;
+        GrandWork.of(b.kind()).tick(b);
+        boolean blocked = b.status == TileRecipeMachine.UNFINISHED && b.fluidIn[0].amount == 100_000;
+        w.setBlockToAir(x + 1, y + 1, z - 1);
+        for (int i = 0; i < b.fluidOut.length; i++) b.fluidOut[i] = new FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER, b.fluidCap());
+        b.changed = true;
+        b.ampTick = -1;
+        ((TileGrandMachine) b).live = null;
+        GrandWork.of(b.kind()).tick(b);
+        boolean full = b.status == TileRecipeMachine.FULL && b.fluidIn[0].amount == 100_000;
+        boolean front = b.outputsEnergyTo(ForgeDirection.NORTH) && !b.outputsEnergyTo(ForgeDirection.SOUTH) && !b.inputEnergyFrom(ForgeDirection.SOUTH);
+        boolean wrong = GrandWork.of(b.kind()).takes(TileArcaneBoiler.steam()) || GrandWork.of(GrandKind.SC_TURBINE).takes(hot);
+        check(blocked && full && front && !wrong, "Gale: a block before its rotor or a full steam tank stops it before it takes any; EU at the front only, and no steam of another grade (" + blocked + full + front + wrong + ")");
+        w.setBlockToAir(x, y, z - 1);
+    }
+
+    private static double b16(int tier) {
+        return 8L << 2 * tier;
     }
 
     private void rotors() {

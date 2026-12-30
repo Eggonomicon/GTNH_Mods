@@ -37,6 +37,11 @@ final class GrandCrafting {
                 return new Object[] { 8, goodgenerator.loader.Loaders.XHE, ItemList.Electric_Pump_UV };
             case THERMAL_BOILER:
                 return new Object[] { 4, ItemList.ThermalBoiler, ItemList.Electric_Pump_EV };
+            case HP_TURBINE:
+            case SC_TURBINE:
+                return new Object[] { 5, TurbineWork.donor(k), ItemList.Electric_Motor_IV };
+            case PLASMA_TURBINE:
+                return new Object[] { 8, TurbineWork.donor(k), ItemList.Electric_Motor_UV };
             case HARMONY:
                 return new Object[] { 8, tectech.thing.CustomItemList.TimeAccelerationFieldGeneratorTier0.get(1), ItemList.Electric_Pump_UV };
             case STAR_FORGE:
@@ -204,6 +209,7 @@ final class GrandCrafting {
                 continue;
             }
             if (k == GrandKind.HARMONY && !HarmonyWork.available()) continue;
+            if (PowerRules.rotating(k) && TurbineWork.donor(k)==null) continue;
             Object[] o = of(k);
             int t = (Integer) o[0];
             SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THT", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'H', SoloCrafting.HULL[t], 'B',

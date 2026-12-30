@@ -56,6 +56,10 @@ abstract class GrandWork extends SoloWork {
                 return new ThermalBoilerWork();
             case AIR_FILTER:
                 return new AirWork();
+            case HP_TURBINE:
+            case SC_TURBINE:
+            case PLASMA_TURBINE:
+                return new TurbineWork(k);
             case HARMONY:
                 return HarmonyWork.available() ? new HarmonyWork() : null;
             case STAR_FORGE:

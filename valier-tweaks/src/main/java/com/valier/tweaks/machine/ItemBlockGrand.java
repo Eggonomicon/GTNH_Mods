@@ -60,6 +60,11 @@ public class ItemBlockGrand extends ItemBlock {
             return;
         }
         tip.add(EnumChatFormatting.WHITE + k.tip());
+        if (PowerRules.rotating(k)) {
+            tip.add(g + k.tip());
+            tip.add(l + "Put a turbine rotor in. Only the cable may stand before its front.");
+            return;
+        }
         if (PowerRules.managed(k)) {
             if (PowerRules.source(k)) tip.add(g + "EU leaves the front. Other sides accept fuel or equipment.");
             else if (PowerRules.link(k)) tip.add(g + "Front out. Other sides in. A core sets the rated voltage.");

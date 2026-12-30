@@ -27,8 +27,13 @@ public final class PowerRules {
         return k == SoloKind.ACID_GENERATOR ? 2 : fuelled(k) ? 4 : k instanceof GrandKind ? 3 : 1;
     }
 
+    /** 2.24.0: the large turbines that also give back what they were fed. */
+    public static boolean rotating(MachineKind k) {
+        return k == GrandKind.HP_TURBINE || k == GrandKind.SC_TURBINE || k == GrandKind.PLASMA_TURBINE;
+    }
+
     public static boolean source(MachineKind k) {
-        return fuelled(k) || isotope(k) || k == SoloKind.SOLAR_PANEL || k == SoloKind.STEAM_TURBINE || k == SoloKind.COMBUSTION || k == SoloKind.GAS_TURBINE
+        return rotating(k) || fuelled(k) || isotope(k) || k == SoloKind.SOLAR_PANEL || k == SoloKind.STEAM_TURBINE || k == SoloKind.COMBUSTION || k == SoloKind.GAS_TURBINE
             || k == SoloKind.SEMIFLUID || k == GrandKind.TEMPEST || k == GrandKind.STARFIRE;
     }
 
