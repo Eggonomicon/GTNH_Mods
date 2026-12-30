@@ -99,7 +99,9 @@ public enum SoloKind implements MachineKind {
     AUTO_CHISEL("glyph_carver", "Glyph Carver", 0xDDB06B, 0, false),
     DRAWER_FRAMER("inlay_bench", "Inlay Bench", 0x88DEBD, 0, false),
     RTG("afterglow_cell", "Afterglow Cell", 0x84EECC, 0, false),
-    NAQUADAH_REACTOR("resonance_reactor", "Resonance Reactor", 0xBC86FF, 0, false);
+    NAQUADAH_REACTOR("resonance_reactor", "Resonance Reactor", 0xBC86FF, 0, false),
+    NAME_REMOVER("name_eraser", "Name Eraser", 0xB29FED, 0, false),
+    MODIFICATION_TABLE("aegis_bench", "Aegis Bench", 0xDDA452, 0, false);
 
     public static boolean genetics(MachineKind k) {
         return k == SEED_GENERATOR || k == CROP_BREEDER || k == GENE_EXTRACTOR || k == CROP_SYNTH;
@@ -203,6 +205,10 @@ public enum SoloKind implements MachineKind {
                 return "Lets power through one way, out of its front. The circuit sets the amps, 1 to 16.";
             case WET_TRANSFORMER:
                 return "The higher voltage is at its front, a quarter of it on the other sides: 16 amps to 64, or back.";
+            case NAME_REMOVER:
+                return "Takes the name, the dye or the paint off what you hold.";
+            case MODIFICATION_TABLE:
+                return "Puts frames, cores and augments into mechanical armour, and takes them out again.";
             case AUTO_CHISEL:
                 return "Carves blocks into another look: show it the one you want in a ghost slot.";
             case DRAWER_FRAMER:
@@ -280,7 +286,7 @@ public enum SoloKind implements MachineKind {
 
     /** It does its work a few at a time, more with each core; the rest work in their own way. */
     public boolean batches() {
-        return this != AUTO_CHISEL && this != DRAWER_FRAMER && this != ITEM_ROUTER && this != RECIPE_FILTER && !genetics(this) && this != RAY_OVEN && this != FROST_PARLOUR && this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
+        return this != NAME_REMOVER && this != MODIFICATION_TABLE && this != AUTO_CHISEL && this != DRAWER_FRAMER && this != ITEM_ROUTER && this != RECIPE_FILTER && !genetics(this) && this != RAY_OVEN && this != FROST_PARLOUR && this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
     }
 
     /** Null when there is none of that number. */

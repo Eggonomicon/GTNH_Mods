@@ -27,7 +27,7 @@ public final class GrandShape extends Shape {
     }
 
     GrandShape(String layout, String id) {
-        flue = "ember_cokery".equals(id) ? 1 : "firebrick_bloomery".equals(id) ? 3 : 0;
+        flue = "zephyr_sanctum".equals(id) ? 2 : "ember_cokery".equals(id) ? 1 : "firebrick_bloomery".equals(id) ? 3 : 0;
         tower = "prismatic_fractionator".equals(id);
         basin = "arcane_neutralization_basin".equals(id);
         String[] layers = layout.split("\\|");

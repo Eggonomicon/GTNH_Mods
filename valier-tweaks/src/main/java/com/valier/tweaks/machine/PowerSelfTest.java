@@ -110,7 +110,9 @@ final class PowerSelfTest {
         for (int k = 0; k < kinds.length; k++) for (int tier = 1; tier <= 3; tier++) {
             TileSoloMachine b = solo(kinds[k], tier);
             Fluid f = ((PowerWork) SoloWork.of(kinds[k])).sample();
-            double[] a = run(b, f, 200, 0), four = run(b, f, 200, 3);
+            double[] a = run(b, f, 2000, 0);
+            b.ledger = null;
+            double[] four = run(b, f, 2000, 3);
             boolean ok = Math.abs(four[0] / a[0] - 4) < .1 && Math.abs(four[1] / a[1] - 4) < .1 && a[0] >= b.volts() * 3.9;
             String g = "";
             if (k < 3) {

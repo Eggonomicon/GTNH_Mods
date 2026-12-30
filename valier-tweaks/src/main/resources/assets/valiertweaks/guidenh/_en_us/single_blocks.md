@@ -91,6 +91,8 @@ See [Growing crops and trees](farms.md) for the LV Crop Manager.
 
 [Solid generators](isotopes.md) explains pellet voltage, bolt recovery and load tests.
 
+[Personal workbenches](engraving.md) explains holding, installing and extracting parts.
+
 ## Overclocking with magic
 
 | Level | Without magic | With magical charge |

@@ -195,6 +195,14 @@ final class GrandCrafting {
             if (k == GrandKind.ELEVATOR && !ElevatorWork.available()) continue;
             if (k == GrandKind.FUSION && !ItemList.FusionComputer_LuV.hasBeenSet()) continue;
             if (k == GrandKind.STAR_FORGE && !StarForgeWork.available()) continue;
+            if (k == GrandKind.AIR_FILTER) {
+                ItemStack filter = AirWork.donor(1);
+                if (!AirWork.available() || filter == null || !ItemList.Hatch_Maintenance.hasBeenSet()) continue;
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "MHM", "BTK", 'C', ValierRecipes.circuit(1),
+                    'X', filter, 'M', ItemList.Electric_Motor_LV, 'H', ItemList.Hull_LV, 'B', brass,
+                    'T', ItemList.Hatch_Maintenance.get(1L), 'K', core);
+                continue;
+            }
             if (k == GrandKind.HARMONY && !HarmonyWork.available()) continue;
             Object[] o = of(k);
             int t = (Integer) o[0];

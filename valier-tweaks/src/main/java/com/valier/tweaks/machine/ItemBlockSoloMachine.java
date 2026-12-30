@@ -65,6 +65,11 @@ public class ItemBlockSoloMachine extends ItemBlock {
             tip.add(l + "Insert hot dust or pipe lava. Match the front load to the voltage core.");
             return;
         }
+        if (TileEngraving.handles(k)) {
+            tip.add(g + k.tip());
+            tip.add(l + "Click with an empty hand to choose what it does, then with the item. It needs no power.");
+            return;
+        }
         if (k == SoloKind.AUTO_CHISEL || k == SoloKind.DRAWER_FRAMER) {
             tip.add(g + k.tip());
             tip.add(l + "Two at once at LV, one more with each better core. 20% less EU than GregTech's.");

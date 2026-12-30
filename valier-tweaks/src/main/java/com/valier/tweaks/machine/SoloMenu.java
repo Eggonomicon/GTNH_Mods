@@ -139,6 +139,7 @@ public class SoloMenu extends RecipeMenu {
     public static Object server(EntityPlayer p, World w, int x, int y, int z) {
         if (!w.blockExists(x, y, z)) return null;
         TileEntity te = w.getTileEntity(x, y, z);
+        if (te instanceof TileEngraving) return null; // they have no menu
         if (te instanceof TileSoloMachine && RoutingWork.handles(((TileSoloMachine) te).kind()) && !RoutingWork.mayEdit((TileSoloMachine) te, p)) return null;
         return te instanceof TileSoloMachine ? new SoloMenu(p, (TileSoloMachine) te, w, x, y, z) : null;
     }

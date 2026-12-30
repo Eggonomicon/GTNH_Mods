@@ -376,7 +376,7 @@ public class TileSoloMachine extends TileRecipeMachine
             if (!allowed()) {
                 status = STOPPED;
                 if (kind() == GrandKind.FUSION && this instanceof TileGrandMachine) FusionWork.quench((TileGrandMachine) this);
-                if (PowerRules.managed(kind()) || kind() == GrandKind.RESEARCH || kind() == GrandKind.MOLECULAR || kind() == GrandKind.ELEVATOR || kind() == GrandKind.STAR_FORGE || kind() == GrandKind.HARMONY || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.THERMAL_BOILER) {
+                if (PowerRules.managed(kind()) || kind() == GrandKind.RESEARCH || kind() == GrandKind.MOLECULAR || kind() == GrandKind.ELEVATOR || kind() == GrandKind.STAR_FORGE || kind() == GrandKind.HARMONY || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.AIR_FILTER) {
                     level = 0;
                     used = 0;
                     if (ledger != null) {

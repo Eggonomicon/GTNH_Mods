@@ -39,7 +39,7 @@ final class SliceSelfTest {
 
     static void run(SoloWorkSelfTest t) {
         SliceSelfTest p = new SliceSelfTest(t);
-        List<Part> all = new ArrayList<>(java.util.Arrays.asList(p::rays, p::parlour, p::buck, p::seal, p::tide, p::stock, p::sieve, p::rime, p::ember, p::brimstone, p::carver, p::inlay));
+        List<Part> all = new ArrayList<>(java.util.Arrays.asList(p::rays, p::parlour, p::buck, p::seal, p::tide, p::stock, p::sieve, p::rime, p::ember, p::brimstone, p::carver, p::inlay, p::zephyr, p::eraser, p::aegis));
         if (FarmWork.available()) all.addAll(java.util.Arrays.asList(p::press, p::basin, p::stylusAndLoom));
         for (Part q : all) {
             try {
@@ -578,6 +578,114 @@ final class SliceSelfTest {
         SelfTest.log(String.format("RIVAL Inlay Bench at LV: 8 drawers in %d ticks for %.0f EU, %d for %.0f at x4; GregTech's in 160 for 4800", n[0], paid[0], n[1], paid[1]));
         check(s.isEmpty() && n[0] > 0 && n[0] <= 66 && Math.abs(paid[0] - 3840) < 70 && n[1] > 0 && n[1] <= n[0] / 3 && paid[1] <= paid[0] * 1.01 && slots && waits && plain && refused,
             "Inlay Bench: 8 drawers with side, trim and front, over twice GregTech's speed for 20% less EU, faster still on magic for no more; a side alone is enough, each slot takes only its own part, framed ones stay out (" + s + slots + waits + plain + refused + ")");
+    }
+
+    private void zephyr() {
+        TileGrandMachine m = grand(GrandKind.AIR_FILTER, t.bx + 16, t.bz + 16, 3, 1);
+        ItemStack rotor = gregtech.common.items.MetaGeneratedTool01.INSTANCE.getToolWithStats(174, 1, gregtech.api.enums.Materials.Steel, gregtech.api.enums.Materials.Steel, null);
+        ItemStack clean = gregtech.api.util.GTModHandler.getModItem("dreamcraft", "AdsorptionFilter", 1);
+        int cx = m.xCoord >> 4, cz = m.zCoord >> 4;
+        float eff = new gregtech.api.util.TurbineStatCalculator((gregtech.api.items.MetaGeneratedTool) rotor.getItem(), rotor).getBaseEfficiency();
+        int theirs = (int) (8 * (int) gregtech.api.util.GTUtility.powInt(gregtech.common.tileentities.machines.multi.MTEAirFilterBase.SCALING_FACTOR, 1) * eff
+            * gregtech.common.tileentities.machines.multi.MTEAirFilterBase.GLOBAL_MULTIPLIER);
+        // plain, filter, x4 and filter, too little pollution, no mufflers, a better controller without its core
+        int[] cut = new int[6], state = new int[6];
+        double[] eu = new double[6];
+        for (int i = 0; i < 6; i++) {
+            SoloSelfTest.fresh(m);
+            SoloSelfTest.tier(m, 1);
+            m.own = new NBTTagCompound();
+            m.live = null;
+            m.slots[0] = rotor.copy();
+            if (i != 4) m.slots[1] = ItemList.Hatch_Muffler_LV.get(8);
+            if (i == 1 || i == 2) m.slots[2] = clean == null ? null : clean.copy();
+            if (i == 5) m.slots[3] = AirWork.donor(2);
+            m.eu = 1000;
+            m.overclock = i == 2 ? 3 : 0;
+            m.charge = i == 2 ? 10_000 : 0;
+            int all = i == 3 ? 9000 : 1_000_000;
+            for (int a = -1; a <= 1; a++) for (int c = -1; c <= 1; c++) gregtech.common.pollution.Pollution.addPollution(t.world, cx + a, cz + c, -gregtech.common.pollution.Pollution.getPollution(t.world, cx + a, cz + c));
+            gregtech.common.pollution.Pollution.addPollution(t.world, cx, cz, all);
+            GrandWork.of(m.kind()).tick(m);
+            cut[i] = all - gregtech.common.pollution.Pollution.getPollution(t.world, cx, cz);
+            eu[i] = 1000 - m.eu;
+            state[i] = m.status;
+        }
+        String all = java.util.Arrays.toString(cut) + " cleaned, " + java.util.Arrays.toString(eu) + " EU, " + java.util.Arrays.toString(state);
+        SelfTest.log("RIVAL Zephyr Sanctum at LV, a steel rotor and 8 mufflers: " + cut[0] + " a second, " + cut[1] + " with a filter, " + cut[2] + " at x4, for 600 EU; GregTech's " + theirs + " and " + 2 * theirs + " (" + all + ")");
+        check(clean != null && cut[0] >= theirs * 2.4 && Math.abs(cut[1] - 2 * cut[0]) < 5 && Math.abs(cut[2] - 4 * cut[1]) < 9 && eu[0] == 600 && eu[1] == 600 && eu[2] == 600, "Zephyr Sanctum: 2.5 times GregTech's air for the same EU, twice that with a filter, four times that at x4 for no more EU");
+        check(cut[3] == 0 && eu[3] == 0 && cut[4] == 0 && state[4] == TileSoloMachine.LACKS && cut[5] == 0 && state[5] == TileSoloMachine.BETTER_CORE, "Zephyr Sanctum: rests below 10,000, says what it lacks, and a better controller needs its core (" + all + ")");
+        // a filter's whole life, then a blocked shaft
+        SoloSelfTest.fresh(m);
+        SoloSelfTest.tier(m, 1);
+        m.own = new NBTTagCompound();
+        m.slots[0] = rotor.copy();
+        m.slots[1] = ItemList.Hatch_Muffler_LV.get(8);
+        m.slots[2] = clean == null ? null : clean.copy();
+        int passes = 0;
+        long nanos = 0;
+        while (passes < 400 && count(m, null) == 0) {
+            gregtech.common.pollution.Pollution.addPollution(t.world, cx, cz, 100_000);
+            m.live = null;
+            m.own.removeTag("AirReady");
+            m.eu = 1000;
+            long from = System.nanoTime();
+            GrandWork.of(m.kind()).tick(m);
+            nanos += System.nanoTime() - from;
+            passes++;
+        }
+        check(passes == 300 && m.slots[2] == null && count(m, null) == 1 && m.slots[0] != null, "Zephyr Sanctum: a filter lasts 300 seconds and comes back once, used (" + passes + ")");
+        SelfTest.log(String.format("TPS Zephyr Sanctum: %.2f us a second at work", nanos / 1000.0 / Math.max(1, passes)));
+        gregtech.common.pollution.Pollution.addPollution(t.world, cx, cz, -gregtech.common.pollution.Pollution.getPollution(t.world, cx, cz));
+    }
+
+    private void eraser() {
+        ItemStack sword = new ItemStack(Items.diamond_sword);
+        sword.addEnchantment(net.minecraft.enchantment.Enchantment.sharpness, 3);
+        ItemStack named = sword.copy();
+        named.setStackDisplayName("Mine");
+        ItemStack boots = new ItemStack(Items.leather_boots);
+        ((net.minecraft.item.ItemArmor) Items.leather_boots).func_82813_b(boots, 0x123456);
+        boots.setStackDisplayName("Mine");
+        ItemStack undyed = TileEngraving.clean(boots, 5);
+        boolean name = ItemStack.areItemStacksEqual(TileEngraving.clean(named, 0), sword), dye = undyed != null && "Mine".equals(undyed.getDisplayName()) && !((net.minecraft.item.ItemArmor) Items.leather_boots).hasColor(undyed);
+        boolean nothing = TileEngraving.clean(sword, 0) == null && TileEngraving.clean(sword, 5) == null && TileEngraving.clean(new ItemStack(Items.stick), 0) == null;
+        check(name && dye && nothing && named.hasDisplayName(), "Name Eraser: takes off just the name, or just the dye; the rest stays, and there may be nothing to do (" + name + dye + nothing + ")");
+    }
+
+    private void aegis() {
+        ItemStack bare = ItemList.Mechanical_Chestplate.get(1), frame = null, core = null;
+        gregtech.api.items.armor.MechArmorAugmentRegistries.Frames[] frames = gregtech.api.items.armor.MechArmorAugmentRegistries.Frames.values();
+        gregtech.api.items.armor.MechArmorAugmentRegistries.Cores[] cores = gregtech.api.items.armor.MechArmorAugmentRegistries.Cores.values();
+        String s = "";
+        int fitted = 0;
+        for (gregtech.api.items.armor.MechArmorAugmentRegistries.Frames f : frames) {
+            frame = f.getItem(1);
+            ItemStack[] one = MechInlay.plan(bare.copy(), frame.copy(), 0);
+            if (one == null) {
+                s += f + " doesn't fit; ";
+                continue;
+            }
+            core = cores[cores.length - 1].getItem(1);
+            ItemStack[] two = MechInlay.plan(one[0].copy(), core.copy(), 0);
+            if (two == null || MechInlay.plan(two[0].copy(), null, 1) != null) {
+                s += f + ": no core, or the frame came out under it; ";
+                continue;
+            }
+            for (gregtech.api.items.armor.MechArmorAugmentRegistries.Augments a : gregtech.api.items.armor.MechArmorAugmentRegistries.Augments.values()) {
+                ItemStack part = a.getItem(1);
+                ItemStack[] three = part == null ? null : MechInlay.plan(two[0].copy(), part.copy(), 0);
+                if (three == null) continue;
+                fitted++;
+                ItemStack[] back = null;
+                for (int slot = 3; slot <= 22 && back == null; slot++) back = MechInlay.plan(three[0].copy(), null, slot);
+                if (back == null || back[1] == null || !back[1].isItemEqual(part) || gregtech.api.items.armor.ArmorState.load(back[0].copy()).augments.size() != 0) s += a + " doesn't come out of " + f + "; ";
+            }
+            ItemStack[] four = MechInlay.plan(two[0].copy(), null, 2), five = four == null ? null : MechInlay.plan(four[0].copy(), null, 1);
+            if (five == null || !four[1].isItemEqual(core) || !five[1].isItemEqual(frame)) s += f + " or its core doesn't come out; ";
+        }
+        check(s.isEmpty() && fitted > 10 && MechInlay.plan(bare.copy(), core.copy(), 0) == null && MechInlay.plan(new ItemStack(Items.iron_chestplate), frame.copy(), 0) == null,
+            "Aegis Bench: " + frames.length + " frames, their cores and " + fitted + " augments go in and come out again; no core without a frame, and only mechanical armour (" + cut(s) + ")");
     }
 
     private void brimstone() {

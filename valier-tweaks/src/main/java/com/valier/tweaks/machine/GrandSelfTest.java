@@ -74,6 +74,7 @@ public class GrandSelfTest {
         step("crafting", this::crafting);
         step("expansion", this::expansion);
         step("geothermal25", this::geothermal25);
+        step("air30", this::air30);
         step("thermal24", this::thermal24);
         step("harmony18", this::harmony18);
         step("starforge17", this::starforge17);
@@ -241,6 +242,14 @@ public class GrandSelfTest {
         SoloSelfTest.tier(m,4);
         check(GrandWork.of(m.kind()) instanceof ThermalBoilerWork && m.parallel()==1, "brimstone worker");
         check(m.pulls() && m.room()==0 && m.fluidCap()>=400000, "brimstone filter and fluid service");
+    }
+
+    private void air30() {
+        GrandKind k=GrandKind.AIR_FILTER;
+        TileGrandMachine m=machine(k,3);
+        check(GrandWork.of(k) instanceof AirWork && m.parallel()==1 && !k.wet(), "dry air filter");
+        check(m.length==3 && k.shape.width()==3 && k.shape.top()==4, "sanctum shell");
+        check(AirWork.donor(1)!=null && AirWork.donor(2)!=null && AirWork.donor(3)!=null, "three filter grades");
     }
 
     private void thermal24() {

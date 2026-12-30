@@ -82,7 +82,7 @@ public class TileGrandMachine extends TileSoloMachine {
     void check() {
         find();
         // Removing an obstruction in the centre need not notify the controller.
-        if (kind().kiln() && length == 0 && checkIn == 0 && !kind().shape.clearFlue(worldObj, xCoord, yCoord, zCoord, facing)) checkIn = 40;
+        if ((kind().kiln() || kind() == GrandKind.AIR_FILTER) && length == 0 && checkIn == 0 && !kind().shape.clearFlue(worldObj, xCoord, yCoord, zCoord, facing)) checkIn = 40;
     }
 
     @Override
@@ -107,7 +107,7 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     public int parallel() {
         GrandKind k = kind();
-        if (k == GrandKind.RESEARCH || k == GrandKind.SIPHON || k == GrandKind.ELEVATOR || k == GrandKind.FUSION || k == GrandKind.STAR_FORGE || k == GrandKind.HARMONY || k == GrandKind.THERMAL_BOILER || k == GrandKind.COOLING || k == GrandKind.EXTREME) return 1;
+        if (k == GrandKind.RESEARCH || k == GrandKind.SIPHON || k == GrandKind.ELEVATOR || k == GrandKind.FUSION || k == GrandKind.STAR_FORGE || k == GrandKind.HARMONY || k == GrandKind.AIR_FILTER || k == GrandKind.THERMAL_BOILER || k == GrandKind.COOLING || k == GrandKind.EXTREME) return 1;
         if (k == GrandKind.MOLECULAR) return MachineProfile.patterns() ? MolecularBridge.parallel(tier()) : 1;
         int base = Math.max(1, k.each * (1 + tier()));
         return base + base / 4 * k.shape.sections(length);
@@ -270,6 +270,14 @@ public class TileGrandMachine extends TileSoloMachine {
                 updateAlarm();
                 return;
             }
+        }
+        if (kind() == GrandKind.AIR_FILTER && clock % 20 == 0
+            && !kind().shape.clearFlue(worldObj, xCoord, yCoord, zCoord, facing)) {
+            check();
+            level = 0;
+            used = 0;
+            status = UNFINISHED;
+            return;
         }
         if (kind().kiln()) {
             // No free electric fallback on a fuel-fired machine. Preserve the requested setting across ticks.

@@ -200,6 +200,7 @@ public class SoloSelfTest {
                 check(FinishWork.available(k) && SoloWork.of(k) instanceof FinishWork && k.makes() == (k == SoloKind.AUTO_CHISEL), k.title + " has its mod");
                 if (k == SoloKind.DRAWER_FRAMER) check(!b.pulls() && !b.valid(4, new ItemStack(net.minecraft.init.Blocks.planks)), "Inlay Bench: nothing in a fifth slot");
             }
+            if (TileEngraving.handles(k)) check(b instanceof TileEngraving && TileEngraving.available(k) && !b.pulls() && b.getSizeInventory() == 0 && b.room() == 0, k.title + " is a bench without slots");
             if (PowerRules.isotope(k)) check(IsotopeWork.donor(k) != null && SoloWork.of(k) instanceof IsotopeWork && b.pulls() && b.volts() == (k == SoloKind.RTG ? 512 : 131072), k.title + " has its own voltage");
             if (GridWork.managed(k)) {
                 check(SoloWork.of(k) instanceof GridWork && !b.pulls(), "grid dispatch");

@@ -104,11 +104,15 @@ PAGES = {
     'brimstone_boiler': ('geothermal', None, 'Turns lava, hot coolant or hot solar salt into steam. It needs no EU.',
         [CORE % 'EV', 'Pipe in the hot fluid, and water or distilled water.', 'Give the steam and the cooled fluid a hatch each.', 'Put a Lava Filter in if you want the metals in the lava.'],
         ['**Full**: the steam, the cooled fluid or the stones have nowhere to go. It takes nothing until all fit.', 'Too little water: a load of lava needs 100 mB.'], None),
+    'zephyr_sanctum': ('air', None, 'Takes the pollution out of the chunks around it: 9 of them, and up to 49.',
+        [CORE % 'LV', 'Put a turbine rotor and up to eight muffler hatches in its slots. Better ones clean more.', 'Put in a few Adsorption Filters: each doubles its work for five minutes.', 'Leave the two blocks in the middle of the tower empty.'],
+        ['Less than 10,000 pollution in all its chunks: it rests, and costs nothing.', 'The used filter has nowhere to go.', 'Something stands in the shaft.'], None),
 }
 OC = '| x2, x3, x4 | Not possible | That many times the speed, for no more EU, steam or fuel |\n'
 MORE = {'astral_research_station': 'Each unit of computation counts that many times', 'aether_elevator_relay': 'Sends that many times as much. The extra EU is made of magic: one charge for every 32 EU',
         'stellar_fuel_chalice': 'Brings that many burns at a time', 'aether_harmony_feeder': 'Sends that many times as much',
         'rime_condenser': 'That many times the help', 'emberfall_exchanger': 'That many times the speed, and 10% more steam for each level',
+        'zephyr_sanctum': 'Cleans that many times as much, for no more EU',
         'brimstone_boiler': 'That many times the steam, with as much more water, from the same hot fluid'}
 
 

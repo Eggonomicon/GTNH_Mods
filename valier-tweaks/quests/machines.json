@@ -10172,6 +10172,87 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "key": "machines.grand_zephyr_sanctum",
+      "name": "§b§lZephyr Sanctum",
+      "desc": "§eWhy§r\nSmog makes you ill and kills the trees. This tower takes it out of nine chunks at once, with 2.5 times the air of an Electric Air Filter for the same EU.\n\n§eTry it§r\nFit an LV core and give it power. Put a turbine rotor and eight LV muffler hatches in its slots. Leave the two blocks inside the tower empty.\n\n§eCheck the result§r\nAs soon as there are 10,000 pollution around it, the green columns rise and a Pollution Detector shows less every second. An Adsorption Filter doubles that for five minutes.\n\n§eIf it stalls§r\nBelow 10,000 it rests and costs nothing. It needs room for the used filter. For 25 or 49 chunks, put a better air filter controller in a slot; those need an HV or an IV core.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_4",
+        "damage": 7
+      },
+      "x": 624,
+      "y": 1248,
+      "requires": [
+        "machines.grand_blocks"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_4",
+              "damage": 7
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_name_eraser",
+      "name": "§b§lArcane Name Eraser",
+      "desc": "§eWhy§r\nA renamed item doesn't stack with the others, and most machines refuse it. The Eraser takes the name off and leaves everything else alone.\n\n§eTry it§r\nClick it with an empty hand until it says: Setting 0 - Remove custom name. Then click it with the renamed item.\n\n§eCheck the result§r\nIt flashes, and the item has its old name again, with its enchantments. The next settings take the paint off Railcraft tracks, the dye off leather and the colour off GregTech machines.\n\n§eIf it stalls§r\nIt works on the whole stack in your hand, and there is no way back. Sneak and click with an empty hand to go one setting back. It needs no power.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_6",
+        "damage": 11
+      },
+      "x": 696,
+      "y": 536,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_6",
+              "damage": 11
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "key": "machines.solo_aegis_bench",
+      "name": "§b§lArcane Aegis Bench",
+      "desc": "§eWhy§r\nMechanical armour is only as good as what is in it. Fit it out and refit it on one small bench, without power and without losing a part.\n\n§eTry it§r\nClick with an empty hand until it says: Setting 0. Hold a mechanical chestplate, with a frame in the hotbar slot to its right. Click the bench.\n\n§eCheck the result§r\nThe frame is in. Do the same with a core, then with the augments you want. To take one out, choose its place, empty the slot on the right and click with the armour.\n\n§eIf it stalls§r\nFirst the frame, then the core, then augments; out in the opposite order. Switch the armour's powers off before you begin. Beside slot 9 comes slot 1.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_6",
+        "damage": 12
+      },
+      "x": 736,
+      "y": 536,
+      "requires": [
+        "machines.solo"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_6",
+              "damage": 12
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
     }
   ]
 }

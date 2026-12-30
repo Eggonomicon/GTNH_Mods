@@ -70,6 +70,10 @@ final class SoloCrafting {
                 return new Object[] { ItemList.Electric_Piston_LV, gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.GT_Chisel_LV };
             case DRAWER_FRAMER:
                 return new Object[] { ItemList.Electric_Motor_LV, ItemList.Machine_LV_DrawerFramer };
+            case NAME_REMOVER:
+                return new Object[] { "stickBrass", ItemList.NameRemover };
+            case MODIFICATION_TABLE:
+                return new Object[] { ItemList.Electric_Piston_LV, ItemList.ModificationTable };
             case AMPLIFAB:
                 return new Object[] { ItemList.Electric_Pump_LV, ItemList.Machine_LV_Amplifab };
             case MASSFAB:
@@ -272,6 +276,7 @@ final class SoloCrafting {
                     'T', donor, 'C', ValierRecipes.circuit(v), 'H', HULL[v], 'B', "plateBrass", 'K', core);
                 continue;
             }
+            if (TileEngraving.handles(k) && !TileEngraving.available(k)) continue;
             if (k == SoloKind.BUCK) {
                 craft(BlockSoloMachine.item(k, 1), "XTX", "CHC", "BKB", 'X', MOTOR[5],
                     'T', tectech.thing.CustomItemList.Machine_BuckConverter_IV.get(1L),
