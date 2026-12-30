@@ -23,6 +23,7 @@ abstract class SoloWork {
 
     /** Null: it runs a recipe map, or the mod it is for isn't there. */
     static SoloWork of(MachineKind any) {
+        if (!MachineProfile.gregTech()) return null;
         if (any instanceof GrandKind) return GrandWork.of((GrandKind) any);
         SoloKind k = (SoloKind) any;
         int i = k.ordinal();

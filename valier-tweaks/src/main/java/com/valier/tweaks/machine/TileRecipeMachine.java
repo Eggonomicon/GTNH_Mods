@@ -125,7 +125,7 @@ public abstract class TileRecipeMachine extends TileMachine {
     boolean valid(int slot, ItemStack s) {
         if (s == null || slot >= IN && slot < IN + OUT) return false;
         if (slot >= IN + OUT) return MagicFuels.of(s) != null;
-        return SteamRecipes.ON && passes(s) && SteamRecipes.takes(this, s) && (slots[slot] != null || holds(s) < most(s));
+        return MachineProfile.canRun(this) && passes(s) && MachineProfile.accepts(this, s) && (slots[slot] != null || holds(s) < most(s));
     }
 
     /** Slots one item may fill, so it can't shut the others out. */
@@ -223,7 +223,7 @@ public abstract class TileRecipeMachine extends TileMachine {
     /** Items and fluids from its tags; returns the team's scope when it had to be looked up. */
     String pullGoods() {
         String sc = null;
-        if (!tags[TAG_IN].isEmpty() && SteamRecipes.ON) {
+        if (!tags[TAG_IN].isEmpty() && MachineProfile.canRun(this)) {
             sc = scope();
             for (String n : names(tags[TAG_IN])) pullItem(sc, n);
         }
@@ -251,7 +251,7 @@ public abstract class TileRecipeMachine extends TileMachine {
     private void pullItem(String sc, String name) {
         if (!pulls()) return;
         ItemStack p = ChannelAccess.peekItem(sc, name);
-        if (p == null || !passes(p) || !SteamRecipes.takes(this, p)) return;
+        if (p == null || !passes(p) || !MachineProfile.accepts(this, p)) return;
         int max = Math.min(64, p.getMaxStackSize()), may = Math.min(4, most(p)), seen = 0;
         for (int i = 0; i < IN && seen < may; i++) if (slots[i] != null && same(slots[i], p)) {
             seen++;
@@ -316,7 +316,7 @@ public abstract class TileRecipeMachine extends TileMachine {
         used = 0;
         level = 0;
         if (clock % 5 == 0) giveOut();
-        boolean on = allowed();
+        boolean on = MachineProfile.canRun(this) && allowed();
         if (job == null && on) next();
         if (job == null || !on) {
             status = !on ? STOPPED : why != 0 ? why : IDLE;
@@ -356,9 +356,9 @@ public abstract class TileRecipeMachine extends TileMachine {
     void done(Job j) {}
 
     private void next() {
-        if (!changed && clock % 100 != 0 || !SteamRecipes.ON) return;
+        if (!changed && clock % 100 != 0) return;
         changed = false;
-        job = SteamRecipes.start(this);
+        job = MachineProfile.gregTech() ? SteamRecipes.start(this) : MachineProfile.smelt(this);
     }
 
     private void finish() {

@@ -80,8 +80,8 @@ public class BlockMagicSource extends BlockContainer {
     @Override
     @SideOnly(Side.CLIENT)
     public void getSubBlocks(Item item, CreativeTabs tab, List list) {
-        list.add(new ItemStack(item, 1, 0));
-        list.add(new ItemStack(item, 1, 1));
+        if (MachineProfile.gregTech() || MagicFuels.emberShard() != null) list.add(new ItemStack(item, 1, 0));
+        if (MachineProfile.gregTech() || cpw.mods.fml.common.Loader.isModLoaded("Thaumcraft")) list.add(new ItemStack(item, 1, 1));
     }
 
     @Override

@@ -30,7 +30,7 @@ abstract class GrandWork extends SoloWork {
     /** Null: it runs a recipe map as it is. */
     static SoloWork of(GrandKind k) {
         int i = k.ordinal();
-        if (!ASKED[i] && SteamRecipes.ON) {
+        if (!ASKED[i] && MachineProfile.gregTech()) {
             ASKED[i] = true;
             try {
                 OF[i] = make(k);

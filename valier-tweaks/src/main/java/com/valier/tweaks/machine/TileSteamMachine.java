@@ -73,7 +73,7 @@ public class TileSteamMachine extends TileRecipeMachine {
 
     @Override
     int modes() {
-        return kind().modes.length;
+        return MachineProfile.gregTech() ? kind().modes.length : 0;
     }
 
     @Override
@@ -101,7 +101,8 @@ public class TileSteamMachine extends TileRecipeMachine {
 
     @Override
     boolean pours(Fluid f) {
-        return f != null && (f == TileArcaneBoiler.steam() || SteamRecipes.ON && SteamRecipes.takes(this, f));
+        return f != null && MachineProfile.enabled(this)
+            && (f == TileArcaneBoiler.steam() || MachineProfile.gregTech() && SteamRecipes.takes(this, f));
     }
 
     @Override
@@ -126,6 +127,7 @@ public class TileSteamMachine extends TileRecipeMachine {
 
     @Override
     void pullTags() {
+        if (!MachineProfile.canRun(this)) return;
         String sc = pullGoods();
         if (!tags[TAG_STEAM].isEmpty() && steam < STEAM_CAP * 3 / 4) {
             if (sc == null) sc = scope();

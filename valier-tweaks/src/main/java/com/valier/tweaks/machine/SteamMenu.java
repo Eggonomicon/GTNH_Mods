@@ -26,7 +26,8 @@ public class SteamMenu extends RecipeMenu {
 
     @Override
     boolean takes(int mode, ItemStack st) {
-        return SteamRecipes.takes(kind, mode, st);
+        return MachineProfile.gregTech() ? SteamRecipes.takes(kind, mode, st)
+            : MachineProfile.supported(kind) && MachineProfile.result(st) != null;
     }
 
     @Override

@@ -164,8 +164,9 @@ public final class QuestInstaller {
     }
 
     static Bundle readBundle() throws Exception {
-        try (InputStream in = QuestInstaller.class.getResourceAsStream(BUNDLE)) {
-            if (in == null) throw new IllegalStateException("no " + BUNDLE + " in the jar");
+        String selected = com.valier.tweaks.machine.MachineProfile.gregTech() ? BUNDLE : "/assets/valiertweaks/quests/standalone.json";
+        try (InputStream in = QuestInstaller.class.getResourceAsStream(selected)) {
+            if (in == null) throw new IllegalStateException("no " + selected + " in the jar");
             JsonObject root = new JsonParser().parse(new InputStreamReader(in, StandardCharsets.UTF_8))
                 .getAsJsonObject();
             if (!"valiertweaks-quests-1".equals(

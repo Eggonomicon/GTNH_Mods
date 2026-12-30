@@ -68,6 +68,7 @@ public final class MagicFuels {
 
     /** At postInit: the other mods' items are there. */
     public static void register() {
+        MachineProfile.finishLoading();
         add(new ItemStack(Items.blaze_powder), -1, 200, 0.05);
         ember("dust_ember", 100, 0.10);
         ember("shard_ember", 400, 0.20);

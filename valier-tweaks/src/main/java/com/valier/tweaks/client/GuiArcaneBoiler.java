@@ -77,7 +77,7 @@ public class GuiArcaneBoiler extends GuiMachine {
     @Override
     void drawMain(int mx, int my) {
         gauge(8, i("Water") / (double) TileArcaneBoiler.WATER_CAP, FluidRegistry.WATER, 0xFF3A6AE0);
-        gauge(27, i("Steam") / (double) Math.max(1, i("SteamCap")), FluidRegistry.getFluid("steam"), 0xFFD8D8E4);
+        gauge(27, i("Steam") / (double) Math.max(1, i("SteamCap")), com.valier.tweaks.machine.MachineProfile.steam(), 0xFFD8D8E4);
         gauge(46, i("Heat") / TileArcaneBoiler.MAX_HEAT, null, 0xFFFF8A20);
         gauge(65, i("Charge") / (double) TileArcaneBoiler.CHARGE_CAP, null, 0xFFC860FF);
         gauge(84, i("Liquid") / (double) TileArcaneBoiler.LIQUID_CAP, FluidRegistry.getFluid(c.s.getString("LiquidName")), 0xFF6A4A20);

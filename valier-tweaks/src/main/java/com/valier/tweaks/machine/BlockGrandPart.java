@@ -81,6 +81,7 @@ public class BlockGrandPart extends BlockMachinePart {
     @Override
     @SideOnly(Side.CLIENT)
     public void getSubBlocks(Item item, CreativeTabs tab, List list) {
+        if (!MachineProfile.gregTech()) return;
         for (int i = 0; i < names().length; i++) list.add(new ItemStack(item, 1, i));
     }
 

@@ -120,7 +120,7 @@ public class TileArcaneBoiler extends TileMachine {
     // ---- the fluids it knows ------------------------------------------------------------------------------------------
 
     static Fluid steam() {
-        return FluidRegistry.getFluid("steam");
+        return MachineProfile.steam();
     }
 
     static boolean isWater(Fluid f) {

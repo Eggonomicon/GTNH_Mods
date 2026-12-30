@@ -91,6 +91,7 @@ public class BlockGrandMachine extends BlockArcaneBoiler {
     @Override
     @SideOnly(Side.CLIENT)
     public void getSubBlocks(Item item, CreativeTabs tab, List list) {
+        if (!MachineProfile.gregTech()) return;
         for (int i = 0; i < GrandKind.PAGE; i++) if (GrandKind.at(page, i) != null) list.add(new ItemStack(item, 1, i));
     }
 }

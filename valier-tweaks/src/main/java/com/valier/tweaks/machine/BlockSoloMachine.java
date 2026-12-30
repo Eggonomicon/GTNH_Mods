@@ -104,6 +104,7 @@ public class BlockSoloMachine extends BlockArcaneBoiler {
     @Override
     @SideOnly(Side.CLIENT)
     public void getSubBlocks(Item item, CreativeTabs tab, List list) {
+        if (!MachineProfile.gregTech()) return;
         for (int i = 0; i < SoloKind.PAGE; i++) if (SoloKind.at(page, i) != null) list.add(new ItemStack(item, 1, i));
     }
 

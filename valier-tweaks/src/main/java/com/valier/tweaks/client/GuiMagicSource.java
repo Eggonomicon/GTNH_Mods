@@ -6,7 +6,6 @@ import net.minecraft.client.gui.GuiTextField;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 
 import org.lwjgl.input.Keyboard;
@@ -93,7 +92,7 @@ public class GuiMagicSource extends ValierScreen {
         drawRect(x0 - 1, y0 - 1, x0 + 15, y1 + 1, 0xFF373737);
         drawRect(x0, y0, x0 + 14, y1, 0xFF1E1A26);
         int h = 40 * c.s.getInteger("Steam") / TileMagicSource.STEAM_CAP;
-        Fluid f = FluidRegistry.getFluid("steam");
+        Fluid f = com.valier.tweaks.machine.MachineProfile.steam();
         if (h > 0 && f != null && f.getStillIcon() != null) TankArt.fluid(new FluidStack(f, 1000), x0, y1 - h, x0 + 14, y1, 16, false, zLevel);
         else if (h > 0) drawRect(x0, y1 - h, x0 + 14, y1, 0xFFD8D8E4);
         GL11.glColor4f(1, 1, 1, 1);

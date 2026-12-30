@@ -44,7 +44,7 @@ public final class MachineRecipes {
     }
 
     public static void register() {
-        boolean gt = Loader.isModLoaded("gregtech");
+        boolean gt = MachineProfile.gregTech();
         String steel = gt ? "plateSteel" : "ingotIron", brass = gt ? "plateBrass" : "ingotGold", bronze = gt ? "plateBronze" : "ingotIron",
             iron = gt ? "plateIron" : "ingotIron";
         ItemStack brick = new ItemStack(Blocks.brick_block), casing = part(BlockMachinePart.CASING, 1), hopper = new ItemStack(Blocks.hopper);
@@ -60,7 +60,7 @@ public final class MachineRecipes {
         else craft(part(BlockMachinePart.CORE, 1), "PTP", "T T", "PTP", 'P', brass, 'T', "ingotIron");
         Object[] tool = { new ItemStack(Blocks.piston), "gemDiamond", new ItemStack(net.minecraft.init.Items.cauldron), gt ? "gearGtBronze" : "ingotGold",
             new ItemStack(Blocks.anvil), new ItemStack(Blocks.nether_brick), new ItemStack(Blocks.furnace), gt ? "rotorTin" : "stickWood" };
-        for (SteamKind k : SteamKind.ALL) craft(new ItemStack(ModBlocks.steamMachine, 1, k.ordinal()), "SXS", "CKC", "BLB", 'S', bronze, 'X',
+        for (SteamKind k : SteamKind.ALL) if (MachineProfile.supported(k)) craft(new ItemStack(ModBlocks.steamMachine, 1, k.ordinal()), "SXS", "CKC", "BLB", 'S', bronze, 'X',
             tool[k.ordinal()], 'C', casing, 'K', part(BlockMachinePart.CORE, 1), 'B', brass, 'L', "blockLapis");
         ItemStack ember = MagicFuels.emberShard();
         if (ember != null) craft(new ItemStack(ModBlocks.magicSource, 1, 0), "SDS", "PEP", "CHC", 'S', steel, 'D', "gemDiamond", 'P',

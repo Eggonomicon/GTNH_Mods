@@ -61,6 +61,6 @@ public class BlockSteamMachine extends BlockArcaneBoiler {
     @Override
     @SideOnly(Side.CLIENT)
     public void getSubBlocks(Item item, CreativeTabs tab, List list) {
-        for (SteamKind k : SteamKind.ALL) list.add(new ItemStack(item, 1, k.ordinal()));
+        for (SteamKind k : SteamKind.ALL) if (MachineProfile.supported(k)) list.add(new ItemStack(item, 1, k.ordinal()));
     }
 }

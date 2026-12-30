@@ -43,7 +43,7 @@ public abstract class RecipeMenu extends MachineMenu {
     @Override
     boolean mayGo(int slot, ItemStack st) {
         if (slot >= TileRecipeMachine.IN + TileRecipeMachine.OUT) return MagicFuels.of(st) != null;
-        return slot < TileRecipeMachine.IN && SteamRecipes.ON && takes(s.getInteger("Mode"), st);
+        return slot < TileRecipeMachine.IN && (MachineProfile.gregTech() || this instanceof SteamMenu) && takes(s.getInteger("Mode"), st);
     }
 
     @Override
@@ -96,7 +96,7 @@ public abstract class RecipeMenu extends MachineMenu {
         else if (action == MODE) b.setMode(b.mode + 1);
         else {
             b.changed = true;
-            return common(b, p, action, a, button, stack, text, st -> SteamRecipes.ON && filters(st));
+            return common(b, p, action, a, button, stack, text, st -> (MachineProfile.gregTech() || this instanceof SteamMenu) && filters(st));
         }
         return true;
     }

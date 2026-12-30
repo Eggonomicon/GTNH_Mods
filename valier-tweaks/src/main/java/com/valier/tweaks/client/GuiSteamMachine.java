@@ -4,7 +4,6 @@ import java.util.List;
 
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.fluids.FluidRegistry;
 
 import com.valier.tweaks.machine.LongShape;
 import com.valier.tweaks.machine.SteamMenu;
@@ -21,7 +20,7 @@ public class GuiSteamMachine extends GuiRecipeMachine {
         { "Fluid barrels, and Wireless fluid pipe", "faces on Push with this tag." }, { "Fluid barrels holding steam: the Arcane", "Boiler can fill them by tag." },
         { "Item barrels with ember, shards or wisp", "essence, or essentia barrels." } };
     public GuiSteamMachine(SteamMenu c) {
-        super(c, c.kind.title, TAG, TAG_TIP, LongShape.SHAPE, TileSteamMachine.SLOTS, c.kind.modes, c.kind.colour);
+        super(c, c.kind.title, TAG, TAG_TIP, LongShape.SHAPE, TileSteamMachine.SLOTS, com.valier.tweaks.machine.MachineProfile.gregTech() ? c.kind.modes : new String[0], c.kind.colour);
     }
 
     @Override
@@ -36,7 +35,7 @@ public class GuiSteamMachine extends GuiRecipeMachine {
 
     @Override
     Fluid powerFluid() {
-        return FluidRegistry.getFluid("steam");
+        return com.valier.tweaks.machine.MachineProfile.steam();
     }
 
     @Override

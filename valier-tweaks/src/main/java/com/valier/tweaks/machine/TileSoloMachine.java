@@ -258,7 +258,7 @@ public class TileSoloMachine extends TileRecipeMachine
     void work() {
         if (tooHigh > 0) tooHigh--;
         SoloWork w = SoloWork.of(kind());
-        if (w != null && w.ticks() && SteamRecipes.ON) {
+        if (w != null && w.ticks() && MachineProfile.gregTech()) {
             if (clock % 5 == 0) {
                 level = 0;
                 used = 0;
@@ -394,7 +394,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     boolean pours(Fluid f) {
-        return f != null && SteamRecipes.ON && SteamRecipes.takes(this, f);
+        return f != null && MachineProfile.gregTech() && SteamRecipes.takes(this, f);
     }
 
     @Override
@@ -411,6 +411,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     void pullTags() {
+        if (!MachineProfile.gregTech()) return;
         pullMagic(TAG_MAGIC, pullGoods());
     }
 
