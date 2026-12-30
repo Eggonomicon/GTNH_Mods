@@ -45,7 +45,7 @@ public class RenderGrandMachine extends TileEntitySpecialRenderer implements ISi
             int d = tower ? 2 : k.shape.min() + i;
             int dx = -d * f.offsetX, dz = -d * f.offsetZ, dy = tower ? k.shape.baseHeight() + i : 0;
             extra.live(b.getWorldObj(), b.xCoord + dx, b.yCoord + dy, b.zCoord + dz, x + dx, y + dy - (tower ? 4.08 / 16 : 0), z + dz, partial,
-                ArtModel.facing(b.facing()), true, b.shownFire, b.shownFire ? b.shownLevel & 7 : 0);
+                ArtModel.facing(b.facing()), true, b.shownFire, b.shownFire ? b.shownLevel & 7 : 0, b.xCoord, b.yCoord, b.zCoord);
         }
     }
 

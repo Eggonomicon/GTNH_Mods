@@ -16,7 +16,9 @@ final class SteamWaterPump {
     private SteamWaterPump() {}
 
     private static boolean source(World w, int x, int y, int z) {
-        return w.blockExists(x, y, z) && w.getBlock(x, y, z) == Blocks.water && w.getBlockMetadata(x, y, z) == 0;
+        if (!w.blockExists(x, y, z) || w.getBlockMetadata(x, y, z) != 0) return false;
+        net.minecraft.block.Block b = w.getBlock(x, y, z);
+        return b == Blocks.water || b == Blocks.flowing_water; // a source is "flowing" for a moment when a block beside it changes
     }
 
     static boolean spring(TileSteamMachine b) {

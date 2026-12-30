@@ -562,13 +562,18 @@ public final class ArtModel {
      * @param boost how much it is overclocked, 0 not
      */
     public void live(World w, int x, int y, int z, double dx, double dy, double dz, float partial, Pose pose, boolean body, boolean on, int boost) {
+        live(w, x, y, z, dx, dy, dz, partial, pose, body, on, boost, x, y, z);
+    }
+
+    /** As a part of a larger machine, in the light of its controller at lx, ly, lz. */
+    public void live(World w, int x, int y, int z, double dx, double dy, double dz, float partial, Pose pose, boolean body, boolean on, int boost, int lx, int ly, int lz) {
         double cx = dx + .5, cy = dy + .5, cz = dz + .5, d2 = cx * cx + cy * cy + cz * cz;
         boolean parts = d2 < (on ? FAR * FAR : FAR_IDLE * FAR_IDLE);
         if (w == null || !body && !(parts && (has(MOVER) || has(MOVER2) || on && (has(HOT) || boost > 0 && has(BOOST))))) return;
         sweep();
         Baked b = baked(id);
         // The mean of the light at its own block and over its top: a finished one's inner blocks are dark
-        int light = w.getLightBrightnessForSkyBlocks(x, y + size[1] - at[1], z, 0), own = w.getLightBrightnessForSkyBlocks(x, y, z, 0);
+        int light = w.getLightBrightnessForSkyBlocks(x, y + size[1] - at[1], z, 0), own = w.getLightBrightnessForSkyBlocks(lx, ly, lz, 0);
         int sky = Math.max(light >> 16, own >> 16), block = Math.max(light & 0xFFFF, own & 0xFFFF);
         double t = on ? (w.getTotalWorldTime() % 24_000 + partial + (x * 7 + z * 13 & 63)) * (1 + .4 * boost) : 0;
         GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_LIGHTING_BIT | GL11.GL_CURRENT_BIT);
