@@ -414,8 +414,8 @@ public final class TweaksConfig {
             + "BetterQuesting's quest database by itself at server start and after /bq_admin default load (a pack update), "
             + "when it is missing or out of date. It only adds or updates its own quests, keeps everyone's progress, and "
             + "backs up the quest database first (world/betterquesting/backup/valiertweaks-*).");
-        questsPackLessons = c.getBoolean("questsPackLessons", cat, false, "Also put a few steps of ours under the text of two "
-            + "of GTNH's own quests, on the Vending Machine and its uplink. Their own text and everyone's progress stay. "
+        questsPackLessons = c.getBoolean("questsPackLessons", cat, false, "Also put a few steps of ours under the text of "
+            + "three of GTNH's own quests, on the Vending Machine, its uplink and the Drone Centre. Their own text and everyone's progress stay. "
             + "Switched off again, the steps already there stay until the pack's quests are loaded afresh.");
         cat = "satchels";
         c.setCategoryComment(cat, "Valier Satchels (items) and Flasks (fluids). Seven tiers each: LV, MV, HV, EV, IV, LuV, "

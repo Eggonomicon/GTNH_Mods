@@ -2513,6 +2513,22 @@
       "sizeY:3": 24,
       "x:3": 2304,
       "y:3": 1488
+     },
+     "272:10": {
+      "questIDHigh:4": -2274521554240972815,
+      "questIDLow:4": -9133345460628002537,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 2352,
+      "y:3": 1488
+     },
+     "273:10": {
+      "questIDHigh:4": -7657265285935901890,
+      "questIDLow:4": -4873184187640941957,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 2400,
+      "y:3": 1488
      }
     }
    }
@@ -35825,7 +35841,183 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": -6026066687932738805,
+     "questIDLow:4": -7106250899783070877
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nA research note you would rather not solve by hand can be finished with the vis of an aura node. The Research Completer drains nodes standing in the world. This one takes them from jars, so you carry spare nodes home and use them up here. It needs a tenth less vis and is more than twice as fast.\n\n§eTry it§r\nUpgrade a Research Completer in an assembler: NEI shows the parts. Hold the projector to see the shell, three wide, five deep and four high. Fit an MV core or better: each better core is faster.\n\n§eUse it§r\n1. Put unfinished research notes in the first four places.\n2. Jar a spare node: glass around it, wooden slabs on top, then a wand. Put the jar in one of the last five places.\n3. A note takes nine tenths of its research's aspects in vis, from the first jar on. Take out the finished note and right-click it to learn it.\n\n§eCheck the result§r\nThe menu says how much vis the note took. A jar that is used up comes out empty. On magic x4 the next notes cost two thirds less.\n\n§eIf it stalls§r\nToo little vis: add another jar, they work together. Break the machine and an unfinished note drops as it was.\n\n§cThe nodes are gone for good.§r Never put in one you want to keep.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 3,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_8"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lSable Scriptorium",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -2274521554240972815,
+   "questIDLow:4": -9133345460628002537,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 3,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_8"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -4454846524148459798,
+     "questIDLow:4": -5030713867066281018
+    },
+    "1:10": {
+     "questIDHigh:4": 6875415669092668156,
+     "questIDLow:4": -8457518170086124654
+    },
+    "2:10": {
+     "questIDHigh:4": 458904368769292567,
+     "questIDLow:4": -5589635580721687012
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nThe Astral Research Station turns computation into recipes, and more computation means less waiting. A Quantum Computer makes it from circuits in racks, with vents against the heat, and burns them up when you get that wrong. This engine takes the same circuits, stays cool and gives twice as much from each.\n\n§eTry it§r\nUpgrade a Quantum Computer in a crafting grid: NEI shows the parts. Hold the projector to see the shell, three wide, five deep and four high. Fit a ZPM core or better.\n\n§eUse it§r\n1. Look up the Quantum Computer in NEI: it lists every circuit it takes and its computation.\n2. Put stacks of those circuits in. They stay there and never wear.\n3. It feeds your team's wireless computation network by itself. Your research stations use it wherever they are.\n\n§eCheck the result§r\nThe menu shows the computation a tick and how many circuits are at work. Four Crystalmainframes give 1,920. A ZPM core runs 35 circuits, a UV core 96.\n\n§eOverclock it§r\nOn magic x4 the same circuits give four times the computation for the same EU.\n\n§eIf it stalls§r\nEach circuit takes 58,982 EU a tick. Take some out, or add an energy hatch. When nobody does research, switch it off with redstone to save the power.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 4,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_8"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lAstral Mnemonic Engine",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -7657265285935901890,
+   "questIDLow:4": -4873184187640941957,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 4,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_8"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
   }
  ],
- "version": "b8df1518cbd63f7a"
+ "version": "6955a5a113efaa4c"
 }

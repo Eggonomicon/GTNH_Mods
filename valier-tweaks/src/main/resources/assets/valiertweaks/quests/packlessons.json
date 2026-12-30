@@ -10,5 +10,11 @@
   "damage": 2742,
   "mark": "§eTry the uplink with a small order§r",
   "text": "1. Make the hatch from an ME Interface and a dispenser in an MV assembler.\n2. Put it in place of one casing of your counter. The controller and the other four stay.\n3. Connect it to your ME network, powered and with a free channel.\n4. Pick a trade you have unlocked and buy once. Your wallet pays first. The network gives only what is missing.\n\n§eIf the total looks wrong§r\nThe number shown counts both. Take the uplink out to see what the wallet holds alone. If the network gives nothing, check its power, its channels and whether you may take from it."
+ },
+ {
+  "quest": "a6b28fc1-5360-4a03-84d4-d18f884105fa",
+  "damage": 15568,
+  "mark": "§eLink one machine first§r",
+  "text": "1. Make the centre in an IV assembler and the downlink in an EV one: NEI shows the parts. Hold both together, so that this quest counts them.\n2. Build the centre, eleven by eleven and four high, with an input bus. Put one drone in the bus.\n3. Pick a machine of yours within 16 blocks. Swap its maintenance hatch for the downlink and let the machine form again. Leave both keys empty.\n4. Wait ten seconds. Look at the centre: it shows the drone's level and how many machines are linked. The downlink shows whether it is connected.\n\n§eWhy§r\nA linked machine gets its maintenance from the drone. One centre looks after a whole base, and you never carry a toolbox round again.\n\n§eIf it doesn't connect§r\nBoth must be formed and in loaded chunks. The first drone reaches 128 blocks, the second 512. The first two wear out in the end: keep a spare in the bus. With several centres near each other, give a centre and its downlinks the same key."
  }
 ]

@@ -91,6 +91,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.MEGA_ALLOY) return false;
         if (kind() == GrandKind.PROCESSION) return false;
         if (kind() == GrandKind.SOLAR_FACTORY) return false;
+        if (kind() == GrandKind.SCRIPTORIUM || kind() == GrandKind.QUANTUM) return false;
         if (kind() == GrandKind.LFTR) return false;
         if (kind() == GrandKind.SPARGE) return false;
         if (PowerRules.xl(kind()) > 0) return false;
@@ -167,6 +168,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (!MachineProfile.gregTech()) return 0;
         GrandKind k = kind();
         if (k == GrandKind.DEEP_RIG) return 0;
+        if (k == GrandKind.SCRIPTORIUM) return ScriptoriumWork.wants(this, s);
         if (k == GrandKind.MASS_ARRAY) return MachineProfile.gregTech() ? MatterArrayWork.wants(this,s) : 0;
         if (k == GrandKind.ZYNGEN) return MachineProfile.gregTech() ? ZyngenWork.wants(this,s) : 0;
         if (k == GrandKind.IMPLOSION || k == GrandKind.ELECTRIC_IMPLOSION || k == GrandKind.QUENCH) return ImplosionWork.wants(this,s);
@@ -224,6 +226,10 @@ public class TileGrandMachine extends TileSoloMachine {
                 && s != null && (slot == TileSoloMachine.SLOTS || passes(s)) && ProcessionWork.slot(slot, s);
         if (kind() == GrandKind.SOLAR_FACTORY && (slot >= 0 && slot < IN || ComponentSlots.extra(slot)))
             return MachineProfile.gregTech() && MachineProfile.canRun(this) && slot < slots.length && s != null && (ComponentSlots.extra(slot) || passes(s)) && SolarFactoryWork.slot(slot, s);
+        if (kind() == GrandKind.QUANTUM && slot >= 0 && slot < IN) return MachineProfile.canRun(this) && passes(s) && QuantumWork.slot(s);
+        if (kind() == GrandKind.SCRIPTORIUM && slot >= 0 && slot < IN)
+            return MachineProfile.gregTech() && MachineProfile.canRun(this)
+                && s != null && passes(s) && ScriptoriumWork.slot(slot, s);
         if (slot >= ComponentSlots.FIRST)
             return kind() == GrandKind.COMPONENT && ComponentSlots.extra(slot) && slot < slots.length
                 && MachineProfile.gregTech() && s != null && s.getItem() != null && s.stackSize > 0
@@ -348,6 +354,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind()==GrandKind.MEGA_ALLOY) return 256;
         if (kind()==GrandKind.PROCESSION) return 16;
         if (kind()==GrandKind.SOLAR_FACTORY) return MachineProfile.gregTech() ? Math.max(1, SolarFactoryWork.parallel(this)) : 1;
+        if (kind()==GrandKind.SCRIPTORIUM || kind()==GrandKind.QUANTUM) return 1;
         if (kind()==GrandKind.LFTR) return 1;
         if (kind()==GrandKind.SPARGE) return 1;
         if (PowerRules.xl(kind()) > 0) return 1;
@@ -616,6 +623,11 @@ public class TileGrandMachine extends TileSoloMachine {
         if (job != null && job.extra != null && job.extra.hasKey("ValierHeat73", 10) && MachineProfile.gregTech())
             ThoriumWork.broken(this);
         if (job != null && job.extra != null && job.extra.hasKey("ValierGas74", 10) && MachineProfile.gregTech()) GasCooledWork.broken(this);
+        if (kind() == GrandKind.SCRIPTORIUM && MachineProfile.gregTech()) {
+            net.minecraft.item.ItemStack note = ScriptoriumWork.broken(this);
+            if (note != null) worldObj.spawnEntityInWorld(new net.minecraft.entity.item.EntityItem(worldObj, xCoord + .5, yCoord + .5, zCoord + .5, note));
+            job = null;
+        }
         if (own.hasKey("Reserve49") && MachineProfile.gregTech()) CondenserWork.broken(this);
         super.dropAll();
     }

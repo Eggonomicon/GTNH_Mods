@@ -243,6 +243,9 @@ public class SoloMenu extends RecipeMenu {
             return MachineProfile.gregTech() && (m instanceof TileGrandMachine ? m.valid(slot, st) : ProcessionWork.slot(slot, st));
         if (kind == GrandKind.SOLAR_FACTORY && (slot >= 0 && slot < TileRecipeMachine.IN || ComponentSlots.extra(slot)))
             return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : SolarFactoryWork.slot(slot, st));
+        if (kind == GrandKind.QUANTUM && slot >= 0 && slot < TileRecipeMachine.IN) return QuantumWork.slot(st);
+        if (kind == GrandKind.SCRIPTORIUM && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && (m instanceof TileGrandMachine ? m.valid(slot, st) : ScriptoriumWork.slot(slot, st));
         if (kind == GrandKind.LFTR && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : LFTRWork.slot(slot, st));
         if (kind == GrandKind.SPARGE && slot >= 0 && slot < TileRecipeMachine.IN)
@@ -351,6 +354,9 @@ public class SoloMenu extends RecipeMenu {
             return MachineProfile.gregTech() && (m instanceof TileGrandMachine ? m.valid(slot, st) : ProcessionWork.slot(slot, st));
         if (kind == GrandKind.SOLAR_FACTORY && (slot >= 0 && slot < TileRecipeMachine.IN || ComponentSlots.extra(slot)))
             return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : SolarFactoryWork.slot(slot, st));
+        if (kind == GrandKind.QUANTUM && slot >= 0 && slot < TileRecipeMachine.IN) return QuantumWork.slot(st);
+        if (kind == GrandKind.SCRIPTORIUM && slot >= 0 && slot < TileRecipeMachine.IN)
+            return MachineProfile.gregTech() && (m instanceof TileGrandMachine ? m.valid(slot, st) : ScriptoriumWork.slot(slot, st));
         if (kind == GrandKind.LFTR && slot >= 0 && slot < TileRecipeMachine.IN)
             return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : LFTRWork.slot(slot, st));
         if (kind == GrandKind.SPARGE && slot >= 0 && slot < TileRecipeMachine.IN)

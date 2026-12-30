@@ -166,6 +166,9 @@ public final class QuestSelfTest {
                     && full.indexOf(mark) == full.lastIndexOf(mark) && QuestInstaller.lessons(true) == 0
                     && done.equals(coins.writeProgressToNBT(new NBTTagCompound(), null)),
                     "quests: the pack's Vending Machine quest is left alone unless switched on; then it keeps its text and progress, with our steps under it once (" + alone + ", " + left + ")");
+                IQuest drone = qdb.get(java.util.UUID.fromString("a6b28fc1-5360-4a03-84d4-d18f884105fa"));
+                String link = "\n\n§eLink one machine first§r", says = drone == null ? "" : drone.getProperty(NativeProps.DESC);
+                SelfTest.check(says.indexOf(link) > 0 && says.indexOf(link) == says.lastIndexOf(link), "quests: the pack's Drone Centre quest has our steps under its own text, once");
                 coins.setProperty(NativeProps.DESC, own);
                 qdb.remove(first);
             }

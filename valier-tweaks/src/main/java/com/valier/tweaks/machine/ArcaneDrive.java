@@ -40,6 +40,8 @@ final class ArcaneDrive {
         if (k == GrandKind.MEGA_ALLOY) return 8;
         if (k == GrandKind.PROCESSION) return 6;
         if (k == GrandKind.SOLAR_FACTORY) return 3;
+        if (k == GrandKind.SCRIPTORIUM) return 2;
+        if (k == GrandKind.QUANTUM) return QuantumWork.MIN_TIER;
         if (k == GrandKind.LFTR) return 4;
         if (k == GrandKind.SPARGE) return 5;
         if (k == GrandKind.HTGR) return 5;

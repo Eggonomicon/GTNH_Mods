@@ -51,7 +51,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm }) {
+        for (Part q : new Part[] { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic }) {
             l.nanos = l.steps = 0;
             try {
                 q.go();
@@ -2418,6 +2418,142 @@ final class LateSelfTest {
             }
         }
         check(n > 2 && s.isEmpty(), "Aether Wyrm Spire: twice GregTech's speed for less EU, four times that on magic (" + n + " recipes; " + s + ")");
+    }
+
+    private static ItemStack sealed(int vis) {
+        ItemStack s = new ItemStack(thaumcraft.common.config.ConfigItems.itemJarNode);
+        thaumcraft.common.blocks.ItemJarNode jar = (thaumcraft.common.blocks.ItemJarNode) s.getItem();
+        jar.setAspects(s, new thaumcraft.api.aspects.AspectList().add(thaumcraft.api.aspects.Aspect.AIR, vis / 2).add(thaumcraft.api.aspects.Aspect.FIRE, vis - vis / 2));
+        jar.setNodeAttributes(s, thaumcraft.api.nodes.NodeType.PURE, null, "test");
+        return s;
+    }
+
+    private static int vis(ItemStack s) {
+        return s == null || !(s.getItem() instanceof thaumcraft.common.blocks.ItemJarNode) ? 0 : ((thaumcraft.common.blocks.ItemJarNode) s.getItem()).getAspects(s).visSize();
+    }
+
+    /** Beside GregTech's Research Completer on every core: its time, EU and vis. */
+    private void scribe() {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.SCRIPTORIUM);
+        ItemStack blank = null;
+        int cost = 0;
+        for (thaumcraft.api.research.ResearchCategoryList c : thaumcraft.api.research.ResearchCategories.researchCategories.values()) for (thaumcraft.api.research.ResearchItem r : c.research.values()) {
+            if (r.tags == null || r.tags.visSize() < 20 || r.tags.visSize() <= cost || r.tags.visSize() > 60) continue;
+            ItemStack n = thaumcraft.common.lib.research.ResearchManager.createNote(new ItemStack(thaumcraft.common.config.ConfigItems.itemResearchNotes), r.key, t.world);
+            if (n == null || thaumcraft.common.lib.research.ResearchManager.getData(n) == null) continue;
+            blank = n;
+            cost = r.tags.visSize();
+        }
+        check(blank != null, "a real unfinished research note");
+        if (blank == null) return;
+        String s = "";
+        for (int tier = 2; tier <= 8; tier++) {
+            gregtech.api.util.OverclockCalculator oc = new gregtech.api.util.OverclockCalculator().setRecipeEUt(120).setDuration(1200).setEUt(ItemVoltageCore.volts(tier)).calculate();
+            double time = Math.max(1, oc.getDuration()), theirs = oc.getConsumption() * time;
+            for (int level = 0; level < 4; level += 3) {
+                fresh(tier);
+                g.slots[0] = blank.copy();
+                g.slots[1] = blank.copy();
+                g.slots[4] = sealed(cost / 2);
+                g.slots[5] = sealed(cost * 2);
+                if (tier == 2 && level == 0 && !(g.valid(0, g.slots[0]) && g.valid(4, g.slots[4]) && !g.valid(4, g.slots[0]) && !g.valid(0, g.slots[4]))) s += "slots; ";
+                int had = vis(g.slots[4]) + vis(g.slots[5]);
+                ItemStack read = blank.copy();
+                read.getTagCompound().setBoolean("complete", true);
+                read.setItemDamage(64);
+                int made = run(read, level, 5000), first = ticks;
+                double used = had - vis(g.slots[4]) - vis(g.slots[5]) - g.own.getDouble("VisSaved"), may = 2 * cost * (level == 0 ? .9 : .3);
+                if (made != 2 || ticks > 2 * time / (level == 0 ? 2 : 7.5) + 3 || eu > 2 * theirs * (level == 0 ? 1 : .3) || Math.abs(used - may) > .01)
+                    s += "core " + tier + " x" + (level + 1) + ": " + made + " in " + first + " for " + eu + " and " + used + " vis against " + time + ", " + theirs + ", " + cost + ", status " + g.status + "/" + g.why + "; ";
+                if (tier % 3 == 2) SelfTest.log(String.format("RIVAL Sable Scriptorium x%d, core %d: %d ticks, %.0f EU and %.1f vis a note, %.0f magic (GregTech's %.0f, %.0f and %d), %.2f us a tick", level + 1, tier, ticks / 2, eu / 2, used / 2, magic / 2, time, theirs, cost, nanos / 1000.0 / steps));
+            }
+        }
+        check(s.isEmpty(), "Sable Scriptorium: twice GregTech's speed for less EU and vis on every core, more on magic (" + s + ")");
+        fresh(2);
+        g.slots[0] = blank.copy();
+        g.slots[4] = sealed(cost / 2);
+        step(0);
+        check(g.job == null && g.slots[0] != null && vis(g.slots[4]) == cost / 2, "a node too weak stays as it is");
+        g.slots[4] = sealed((int) Math.ceil(cost * .9));
+        g.changed = true;
+        for (int i = 0; i < 50; i++) step(0);
+        reload();
+        ItemStack back = ScriptoriumWork.broken(g);
+        check(g.job != null && g.slots[4] == null && TileMachine.same(back, blank), "after a reload it goes on, and broken now it would give its note back");
+        items = 0;
+        run(null, 0, 1000);
+        check(items == 2, "the finished note and an empty jar (" + items + ")");
+        fresh(1);
+        g.slots[0] = blank.copy();
+        g.slots[4] = sealed(200);
+        step(0);
+        check(g.job == null && g.why == TileSoloMachine.BETTER_CORE, "an LV core is too weak for it");
+        check(g.wants(blank) == 2 && g.wants(sealed(5)) == 32 && g.wants(ScriptoriumWork.stock(0)) == 0, "tags fill the next free place");
+    }
+
+    /** Every circuit GregTech's racks take, beside a real rack of four and a Quantum Computer full of them. */
+    private void mnemonic() {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.QUANTUM);
+        gregtech.common.WirelessComputationPacket net = gregtech.common.WirelessComputationPacket.getPacketByUserId(g.owner);
+        boolean was = net.wirelessEnabled;
+        ResearchWork.testClock = 1_200_000_000L;
+        String s = "";
+        int n = 0;
+        try {
+            for (ItemStack c : tectech.thing.metaTileEntity.hatch.MTEHatchRack.validRackItems) {
+                if (c == null || QuantumWork.value(c) == 0) continue;
+                tectech.thing.metaTileEntity.hatch.MTEHatchRack rack = (tectech.thing.metaTileEntity.hatch.MTEHatchRack) gregtech.common.blocks.ItemMachines.getMetaTileEntity(tectech.thing.CustomItemList.rack_Hatch.get(1)).newMetaEntity(null);
+                for (int i = 0; i < 4; i++) rack.mInventory[i] = many(c.copy(), 1);
+                int four = rack.tickComponents(1, 1);
+                n++;
+                for (int tier = 7; tier <= 9; tier++) for (int level = 0; level < 4; level += 3) {
+                    fresh(tier);
+                    int holds = QuantumWork.holds(g), put = Math.min(holds, 9 * Math.min(c.getMaxStackSize(), 64));
+                    for (int i = 0, left = put; left > 0; i++) {
+                        g.slots[i] = many(c.copy(), Math.min(left, Math.min(c.getMaxStackSize(), 64)));
+                        left -= g.slots[i].stackSize;
+                    }
+                    if (!g.valid(0, g.slots[0])) s += "no place for " + c.getDisplayName() + "; ";
+                    g.changed = true;
+                    eu = magic = ticks = 0;
+                    long got = 0;
+                    for (int i = 0; i < 20; i++) {
+                        step(level);
+                        g.updateEntity(); // hurried in the same tick: nothing more
+                        ResearchWork.testClock++;
+                        got += gregtech.common.WirelessComputationPacket.downloadData(g.owner, Long.MAX_VALUE, ResearchWork.testClock);
+                    }
+                    double theirs = put / 4.0 * four, bill = (1 + Math.ceil(put / 4.0)) * 131072, each = eu / 20 / (got / 20.0);
+                    if (holds != Math.min(48 * (tier - 6), (int) (16 * ItemVoltageCore.volts(tier) / QuantumWork.EACH)) || got / 20.0 < theirs * (level == 0 ? 1.99 : 7.9) || each > bill / theirs * (level == 0 ? .95 : .25))
+                        s += put + " " + c.getDisplayName() + ", core " + tier + " x" + (level + 1) + ": " + got / 20 + " for " + eu / 20 + " against " + theirs + " for " + bill + ", status " + g.status + "; ";
+                    if (n == 4 && tier < 9) SelfTest.log(String.format("RIVAL Astral Mnemonic Engine x%d, core %d, %d %s: %.0f computation for %.0f EU and %.0f magic a tick (GregTech's %.0f for %.0f), %.2f us a tick", level + 1, tier, put, c.getDisplayName(), got / 20.0, eu / 20, magic / 20, theirs, bill, nanos / 1000.0 / steps));
+                }
+            }
+            check(n > 15 && s.isEmpty(), "Astral Mnemonic Engine: twice the computation of a rack for less EU each, four times that on magic (" + n + " circuits; " + s + ")");
+            ItemStack weak = gregtech.api.enums.ItemList.Circuit_Crystalprocessor.get(1L), strong = gregtech.api.enums.ItemList.Circuit_Crystalmainframe.get(1L);
+            fresh(8);
+            g.slots[0] = many(weak, 64);
+            g.slots[1] = many(strong, 40);
+            step(0);
+            check(GrandWork.of(GrandKind.QUANTUM).note(g).equals(String.format("%,d computation from 96 of 96 circuits", 4 * (40 * 120 + 56 * 60))), "the best circuits work first (" + GrandWork.of(GrandKind.QUANTUM).note(g) + ")");
+            check(!g.valid(0, new ItemStack(Items.redstone)) && g.wants(weak) == 0 && !g.valid(TileRecipeMachine.IN, weak), "it takes only circuits, and tags leave yours alone");
+            net.wirelessEnabled = false;
+            ResearchWork.testClock += 5;
+            g.slots[0] = g.slots[1] = null;
+            g.changed = true;
+            step(0);
+            check(!net.wirelessEnabled && g.status == TileRecipeMachine.IDLE && eu >= 0, "empty, it opens no network");
+            fresh(6);
+            g.slots[0] = many(strong, 4);
+            ResearchWork.testClock++;
+            step(0);
+            check(g.status == TileSoloMachine.BETTER_CORE && !net.wirelessEnabled, "a LuV core is too weak");
+        } finally {
+            net.wirelessEnabled = was;
+            ResearchWork.testClock = 0;
+        }
     }
 
     private void billing() {

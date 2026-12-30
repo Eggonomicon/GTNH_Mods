@@ -123,7 +123,9 @@ public enum GrandKind implements MachineKind {
     PROCESSION("astral_procession", "Astral Procession", 0x4CEDD6, 0, true, 16, .4, .8),
     PRISM("astral_prism", "Astral Prism", 0xAA8DFF, 0, true, 1, .5, .9, "Matter", "Liquefy"),
     SOLAR_FACTORY("aurora_atelier", "Aurora Atelier", 0xFFC971, 0, true, 1, .4, .8, "Pooled", "Banks", "Batch", "Bank batch"),
-    WYRM("aether_wyrm_spire", "Aether Wyrm Spire", 0xDA98FF, 0, true, 1, .5, .9);
+    WYRM("aether_wyrm_spire", "Aether Wyrm Spire", 0xDA98FF, 0, true, 1, .5, .9),
+    SCRIPTORIUM("sable_scriptorium", "Sable Scriptorium", 0x5EEAD1, 0, false, 1, .4, .8),
+    QUANTUM("astral_mnemonic_engine", "Astral Mnemonic Engine", 0x57EEE2, 0, false, 1, 1, .9);
 
     public static final GrandKind[] ALL = values();
     public static final int PAGE = 16, PAGES = (ALL.length + PAGE - 1) / PAGE;
@@ -338,6 +340,10 @@ public enum GrandKind implements MachineKind {
                 return "HV+. Match three stock barrels to the factory mark. Fit two energy hatches. No daylight required.";
             case WYRM:
                 return "UV+. Retain the recipe schematic and the two tiers of fusion hardware. Keep liquids separate.";
+            case QUANTUM:
+                return "ZPM+. The circuits of a computer rack, in stacks. Its computation goes to your team.";
+            case SCRIPTORIUM:
+                return "MV+. Unfinished research notes, and nodes in jars. The nodes are used up.";
             case OXIDE:
                 return "Fit an electrolyte and maintenance hatch. Feed oxygen and fuel gas for EU, then steam.";
             case THERMAL_WELL:

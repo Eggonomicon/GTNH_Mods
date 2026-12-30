@@ -338,6 +338,18 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "One wafer grade per bank. First five / last four, or pool all nine.");
             return;
         }
+        if (k == GrandKind.QUANTUM) {
+            tip.add(g + "ZPM+ | Computation for your team's wireless network, from the circuits of a computer rack.");
+            tip.add(l + "Twice what each gives in a Quantum Computer. No vents, no heat, nothing wears.");
+            tip.add(l + "On magic 2, 3 or 4 times the computation for the same EU.");
+            return;
+        }
+        if (k == GrandKind.SCRIPTORIUM) {
+            tip.add(g + "MV+ | Finishes research notes with the vis of nodes in jars.");
+            tip.add(l + "Takes a tenth less vis than a Research Completer. Magic saves up to two thirds more.");
+            tip.add(l + "The nodes are used up: put in spare ones. Read the finished note yourself.");
+            return;
+        }
         if (k == GrandKind.XL_PLASMA) {
             tip.add(g + "ZPM+. Fit twelve matched GT rotors. Leave room for cooled fluid.");
             tip.add(l + "Three barrels. 352 reinforced plasma turbine casings, 72 tungstensteel pipe casings and 100 Naquadah coils.");

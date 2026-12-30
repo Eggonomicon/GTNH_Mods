@@ -67,6 +67,8 @@ final class GrandCrafting {
                 return new Object[] { 9, goodgenerator.loader.Loaders.CompAssline.copy(), ItemList.Robot_Arm_UHV };
             case MOLECULAR:
                 return new Object[] { 5, ItemList.LargeMolecularAssembler, ItemList.Emitter_IV };
+            case QUANTUM:
+                return new Object[] { 7, QuantumWork.donor(), tectech.thing.CustomItemList.eM_Computer_Bus.get(1) };
             case RESEARCH:
                 return new Object[] { 8, tectech.thing.CustomItemList.Machine_Multi_Research.get(1), ItemList.Sensor_UV };
             case ASSEMBLY:
@@ -951,6 +953,15 @@ final class GrandCrafting {
                 ValierRecipes.assembler(BlockGrandMachine.item(k,1),60,gregtech.api.enums.TierEU.RECIPE_UEV,(Object[])stock107);
                 continue;
             }
+            if (k == GrandKind.SCRIPTORIUM) {
+                if (!ScriptoriumWork.available()) continue;
+                Object[] parts = { ScriptoriumWork.donor(), ScriptoriumWork.stock(0), ScriptoriumWork.stock(1), ScriptoriumWork.stock(2), ScriptoriumWork.stock(3), ScriptoriumWork.stock(4), ScriptoriumWork.stock(5), core };
+                ((ItemStack) parts[1]).stackSize = 20;
+                ((ItemStack) parts[2]).stackSize = 11;
+                ValierRecipes.assembler(BlockGrandMachine.item(k, 1), 60, gregtech.api.enums.TierEU.RECIPE_MV, parts);
+                continue;
+            }
+            if (k == GrandKind.QUANTUM && !QuantumWork.available()) continue;
             Object[] o = of(k);
             int t = (Integer) o[0];
             SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THT", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'H', SoloCrafting.HULL[t], 'B',

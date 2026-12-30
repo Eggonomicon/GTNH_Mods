@@ -175,7 +175,7 @@ public final class SelfTest {
         }
         if (!"trees".equals(step) && !"peaceful".equals(step) && !"boilers".equals(step) && !"lootspawner".equals(step)
             && !"xpcrafter".equals(step) && !"railboiler".equals(step) && !"mod".equals(step) && !"pipes".equals(step) && !"pipeperf".equals(step)
-            && !"barrels".equals(step) && !"barrelperf".equals(step) && !"barrelcontroller".equals(step) && !"barrelskins".equals(step) && !"tankbarrels".equals(step) && !"tankcontroller".equals(step) && !"aestorage".equals(step) && !"conduits".equals(step) && !"conduitperf".equals(step) && !"machines".equals(step) && !"steammachines".equals(step) && !"solomachines".equals(step) && !"soloworks".equals(step) && !"grandmachines".equals(step) && !"recipedump".equals(step) && !"satchels".equals(step)
+            && !"barrels".equals(step) && !"barrelperf".equals(step) && !"barrelcontroller".equals(step) && !"barrelskins".equals(step) && !"tankbarrels".equals(step) && !"tankcontroller".equals(step) && !"aestorage".equals(step) && !"conduits".equals(step) && !"conduitperf".equals(step) && !"machines".equals(step) && !"steammachines".equals(step) && !"solomachines".equals(step) && !"soloworks".equals(step) && !"grandmachines".equals(step) && !"recipedump".equals(step) && !"allrecipes".equals(step) && !"satchels".equals(step)
             && !"grid".equals(step) && !"gridperf".equals(step) && !"gridbalance".equals(step) && !"gtpipes".equals(step) && !"cost".equals(step) && !"pipebench".equals(step)
             && !"oplock".equals(step) && !"quests".equals(step) && !"wand".equals(step) && !"pdimreset".equals(step) && !"pdimterrain".equals(step) && !"spectate".equals(step)
             && !"filterpages".equals(step) && !"filterperf".equals(step) && !"moon".equals(step) && !"space".equals(step)
@@ -210,6 +210,7 @@ public final class SelfTest {
             else if ("solomachines".equals(step)) new com.valier.tweaks.machine.SoloSelfTest().start(); // 2.20.0
             else if ("soloworks".equals(step)) new com.valier.tweaks.machine.SoloWorkSelfTest().start(); // 2.21.0
             else if ("grandmachines".equals(step)) new com.valier.tweaks.machine.GrandSelfTest().start(); // 2.22.0
+            else if ("allrecipes".equals(step)) new com.valier.tweaks.machine.AllRecipesTest().start(); // 2.25.0
             else if ("recipedump".equals(step)) com.valier.tweaks.machine.RecipeDump.run(); // 2.22.0
             else if ("machines".equals(step)) new com.valier.tweaks.machine.MachineSelfTest().start(); // 2.18.0
             else if ("satchels".equals(step)) new com.valier.tweaks.storage.SatchelSelfTest().start();

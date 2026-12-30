@@ -125,6 +125,7 @@ public class GrandSelfTest {
         step("skyfire103", this::skyfire103);
         step("procession104", this::procession104);
         step("aurora106", this::aurora106);
+        step("scribe108", this::scribe108);
         step("neutral86", this::neutral86);
         step("ember87", this::ember87);
         step("press90", this::press90);
@@ -536,6 +537,27 @@ public class GrandSelfTest {
             if(matches==1 && made.add(built.getUnlocalizedName()))machines++;
             if(built.getDisplayName().contains("tile."))names+=built.getDisplayName()+"; ";
         }
+        if (ScriptoriumWork.available()) {
+            ItemStack built=BlockGrandMachine.item(GrandKind.SCRIPTORIUM,1);
+            int matches=0;
+            for (GTRecipe r:RecipeMaps.assemblerRecipes.getAllRecipes()) {
+                if(!r.mEnabled || r.mFakeRecipe || r.mOutputs.length==0 || !built.isItemEqual(r.mOutputs[0]))continue;
+                matches++;
+                check(r.mOutputs.length==1 && r.mOutputs[0].stackSize==1 && r.mDuration==1200
+                    && r.mEUt==gregtech.api.enums.TierEU.RECIPE_MV && r.mInputs.length==8 && r.mFluidInputs.length==0,
+                    "Sable Scriptorium assembly");
+                ItemStack[] stock={ ScriptoriumWork.donor(), ScriptoriumWork.stock(0), ScriptoriumWork.stock(1), ScriptoriumWork.stock(2), ScriptoriumWork.stock(3), ScriptoriumWork.stock(4), ScriptoriumWork.stock(5), new ItemStack(com.valier.tweaks.ModBlocks.machinePart,1,BlockMachinePart.CORE) };
+                int[] quantities={ 1,20,11,1,1,1,1,1 };
+                for(int i=0;i<stock.length;i++){
+                    int total=0;
+                    for(ItemStack x:r.mInputs)if(x!=null && stock[i].isItemEqual(x))total+=x.stackSize;
+                    check(total==quantities[i],"Sable Scriptorium hardware "+i);
+                }
+            }
+            check(matches==1,"Unique Sable Scriptorium assembly");
+            if(matches==1 && made.add(built.getUnlocalizedName()))machines++;
+            if(built.getDisplayName().contains("tile."))names+=built.getDisplayName()+"; ";
+        }
         ItemStack crucible = BlockGrandMachine.item(GrandKind.ALLOY_CRUCIBLE, 1);
         for (GTRecipe r : RecipeMaps.assemblerRecipes.getAllRecipes()) {
             if (!r.mEnabled || r.mFakeRecipe || r.mOutputs.length == 0 || !crucible.isItemEqual(r.mOutputs[0])) continue;
@@ -546,7 +568,7 @@ public class GrandSelfTest {
             if (crucible.getDisplayName().contains("tile.")) names += crucible.getDisplayName() + "; ";
         }
         check(com.valier.tweaks.ValierRecipes.failed.isEmpty(), "every assembler recipe of ours could be added (left out " + com.valier.tweaks.ValierRecipes.failed + ")");
-        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length - (MachineProfile.patterns() ? 0 : 1) - (OrbitalWork.available() ? 0 : 1) - (ElevatorWork.available() ? 0 : 1) - (StarForgeWork.available() ? 0 : 1) - (HarmonyWork.available() ? 0 : 1) - (ManualWork.available() ? 0 : 1) - (OxideWork.available() ? 0 : 1) - (SolarTowerWork.available() ? 0 : 1) - (SpargeWork.available() ? 0 : 1) - (NuclearSaltWork.available() ? 0 : 1) - (FuelProcessingWork.available() ? 0 : 1) - (LFTRWork.available() ? 0 : 1) - (ThoriumWork.available() ? 0 : 1) - (GasCooledWork.available() ? 0 : 1) - (CascadeWork.available() ? 0 : 1) - (XLTurbineWork.available() ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_HP) ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_SC) ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_GAS) ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_PLASMA) ? 0 : 1) - (LapotronicWork.available() ? 0 : 1) - (ActiveWork.available() ? 0 : 1) - (UniversalWork.available() ? 0 : 1) - (RocketWork.available() ? 0 : 1) - (NeutralWork.available() ? 0 : 1) - (EmberWork.available() ? 0 : 1) - (RayVaultWork.available() ? 0 : 1) - (ImplosionWork.available() ? 0 : 1) - (ElectricImplosionWork.available() ? 0 : 1) - (PondWork.available() ? 0 : 1) - (VatWork.available() ? 0 : 1) - (QuenchWork.available() ? 0 : 1) - (PackWork.available() ? 0 : 1) - (ZyngenWork.available() ? 0 : 1) - (VoidWork.available() ? 0 : 1) - (DeepRigWork.available() ? 0 : 1) - (VacuumWork.available() ? 0 : 1) - (MatterArrayWork.available() ? 0 : 1) - (OrreryWork.available() ? 0 : 1) - (NanoWork.available() ? 0 : 1) - (MegaCrackerWork.available() ? 0 : 1) - (MegaAlloyWork.available() ? 0 : 1) - (ProcessionWork.available() ? 0 : 1) - (PrismWork.available() ? 0 : 1) - (SolarFactoryWork.available() ? 0 : 1) - (WyrmWork.available() ? 0 : 1) && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
+        check(SoloCrafting.MISSING.isEmpty() && machines == GrandKind.ALL.length - (MachineProfile.patterns() ? 0 : 1) - (OrbitalWork.available() ? 0 : 1) - (ElevatorWork.available() ? 0 : 1) - (StarForgeWork.available() ? 0 : 1) - (HarmonyWork.available() ? 0 : 1) - (ManualWork.available() ? 0 : 1) - (OxideWork.available() ? 0 : 1) - (SolarTowerWork.available() ? 0 : 1) - (SpargeWork.available() ? 0 : 1) - (NuclearSaltWork.available() ? 0 : 1) - (FuelProcessingWork.available() ? 0 : 1) - (LFTRWork.available() ? 0 : 1) - (ThoriumWork.available() ? 0 : 1) - (GasCooledWork.available() ? 0 : 1) - (CascadeWork.available() ? 0 : 1) - (XLTurbineWork.available() ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_HP) ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_SC) ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_GAS) ? 0 : 1) - (XLTurbineWork.available(GrandKind.XL_PLASMA) ? 0 : 1) - (LapotronicWork.available() ? 0 : 1) - (ActiveWork.available() ? 0 : 1) - (UniversalWork.available() ? 0 : 1) - (RocketWork.available() ? 0 : 1) - (NeutralWork.available() ? 0 : 1) - (EmberWork.available() ? 0 : 1) - (RayVaultWork.available() ? 0 : 1) - (ImplosionWork.available() ? 0 : 1) - (ElectricImplosionWork.available() ? 0 : 1) - (PondWork.available() ? 0 : 1) - (VatWork.available() ? 0 : 1) - (QuenchWork.available() ? 0 : 1) - (PackWork.available() ? 0 : 1) - (ZyngenWork.available() ? 0 : 1) - (VoidWork.available() ? 0 : 1) - (DeepRigWork.available() ? 0 : 1) - (VacuumWork.available() ? 0 : 1) - (MatterArrayWork.available() ? 0 : 1) - (OrreryWork.available() ? 0 : 1) - (NanoWork.available() ? 0 : 1) - (MegaCrackerWork.available() ? 0 : 1) - (MegaAlloyWork.available() ? 0 : 1) - (ProcessionWork.available() ? 0 : 1) - (PrismWork.available() ? 0 : 1) - (SolarFactoryWork.available() ? 0 : 1) - (WyrmWork.available() ? 0 : 1) - (ScriptoriumWork.available() ? 0 : 1) && parts == GrandShape.KINDS && hatches == BlockGrandPart.HATCHES.length && names.isEmpty() && none.isEmpty(),
             "every controller, block and hatch can be crafted (" + machines + ", " + parts + ", " + hatches + "; missing " + SoloCrafting.MISSING + "; no name " + names + "; with a part nothing is " + none + ")");
     }
 
@@ -1185,6 +1207,17 @@ public class GrandSelfTest {
         check(b.ampsWanted(512)==4 && b.ampsWanted(513)==0,"two HV energy hatches");
         check(SolarFactoryWork.yieldCount(5,1,2)==5 && SolarFactoryWork.yieldCount(5,2,2)==7
             && SolarFactoryWork.yieldCount(5,3,2)==10 && SolarFactoryWork.yieldCount(5,3,6)==10,"wafer slope and ceiling");
+    }
+
+    private void scribe108() {
+        GrandKind k = GrandKind.SCRIPTORIUM;
+        TileGrandMachine b = machine(k, 2);
+        SoloSelfTest.tier(b, 2);
+        b.checkIn = 0;
+        check(GrandWork.of(k) instanceof ScriptoriumWork && ScriptoriumWork.available() && ScriptoriumWork.donor().getItemDamage()==13001,
+            "Research Completer and stock");
+        check(b.length==5 && k.shape.width()==3 && k.shape.top()==4 && !b.pulls() && b.outs()==9 && b.lanes()==1, "the Sable Scriptorium stands");
+        check(!b.valid(0,ScriptoriumWork.stock(1)) && !b.valid(4,ScriptoriumWork.stock(0)), "no loose blocks in the study");
     }
 
     private void neutral86() {
