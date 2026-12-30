@@ -82,7 +82,7 @@ Seen from above, bottom layer first, back row on top. **C** controller, **A** Ar
 
 | Level | Without magic | With magical charge |
 | --- | --- | --- |
-| x2, x3, x4 | Not possible | Sends that many times as much |
+| x2, x3, x4 | Not possible | Sends that many times as much. The extra EU is made of magic: one charge for every 32 EU |
 
 Put blaze powder, Ember, shards or wisp essence in the machine, name a barrel of them in **Magic from**, or bring Ember or essentia by its own pipes. See [Magical fuel](magic.md).
 

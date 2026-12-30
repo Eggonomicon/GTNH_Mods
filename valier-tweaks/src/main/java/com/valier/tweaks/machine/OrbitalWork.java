@@ -130,7 +130,8 @@ final class OrbitalWork extends SoloWork {
             if (planet == null || planet.isEmpty() || orbit.getCelestialBody() == null) return null;
             GasSiphonRecipes.GasSiphonRecipe entry = GasSiphonRecipes.RECIPES.get(planet);
             int sky = orbit.getCelestialBody().getTierRequirement();
-            if (entry == null || !planet.equals(entry.planet) || entry.tier != sky || sky < 0 || sky > 12) return null;
+            // the station's own tier sets the power, as in GregTech's; the table's is what NEI shows
+            if (entry == null || !planet.equals(entry.planet) || sky < 0 || sky > 12) return null;
 
             int depth = m.circuit;
             m.why = TileSoloMachine.PICK;

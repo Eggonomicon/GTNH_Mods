@@ -31,6 +31,7 @@ The whole story, step by step: [Components and patterns](components.md).
 
 - **Better casings** are needed for a higher tier. Each tier above the recipe's halves the time.
 - It checks the inside every two seconds.
+- A few recipes from UHV up need more than nine stacks or six fluids, and can't be made here.
 
 ## Blocks
 

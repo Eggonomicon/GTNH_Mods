@@ -73,7 +73,7 @@ PAGES = {
         ['**Lacks**: a part in the wrong place, or too few of it.', 'A stick from an old version must be written again.', 'Recipes above UMV are out of its reach.'], None),
     'lumen_component_line': ('components', None, 'Motors, pumps, robot arms and the rest, 64 in one go.',
         ['Fill the inside before you close the roof. See below.', 'Fit the [Voltage Core](voltage_cores.md) the recipe asks for.', 'Give it the parts NEI lists. From IV on a circuit picks the kind: 1 motor, 2 piston, 3 pump, 4 robot arm, 5 conveyor, 6 emitter, 7 sensor, 8 field generator.', 'With more parts it makes several batches at once.'],
-        ['**Better casings** are needed for a higher tier. Each tier above the recipe\'s halves the time.', 'It checks the inside every two seconds.'],
+        ['**Better casings** are needed for a higher tier. Each tier above the recipe\'s halves the time.', 'It checks the inside every two seconds.', 'A few recipes from UHV up need more than nine stacks or six fluids, and can\'t be made here.'],
         'The **-** places are three layers of 5x5. Left and right column: UV or better glass, 30 in all, one kind. The rest: **component assembly line casings** of one tier, 43 in all. On the top one of the three, the two beside the middle of the back row are **iridium casings**.'),
     'astral_pattern_loom': ('components', None, 'Does your AE2 network\'s crafting patterns, up to 64 at a time.',
         [CORE % 'MV', 'Put a full-block **ME Interface** against the controller, facing it. It must be yours, as the Loom is.', 'Put crafting patterns in the interface. Processing patterns are not for it.', 'Order from a terminal as always.'],
@@ -97,7 +97,7 @@ PAGES = {
         ['It waits while the Eye runs, and stops when the Eye has enough.', 'ME hatches and hatches for several fluids don\'t work with it.'], None),
 }
 OC = '| x2, x3, x4 | Not possible | That many times the speed, for no more EU, steam or fuel |\n'
-MORE = {'astral_research_station': 'Each unit of computation counts that many times', 'aether_elevator_relay': 'Sends that many times as much',
+MORE = {'astral_research_station': 'Each unit of computation counts that many times', 'aether_elevator_relay': 'Sends that many times as much. The extra EU is made of magic: one charge for every 32 EU',
         'stellar_fuel_chalice': 'Brings that many burns at a time', 'aether_harmony_feeder': 'Sends that many times as much'}
 
 

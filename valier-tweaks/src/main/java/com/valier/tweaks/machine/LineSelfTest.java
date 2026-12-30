@@ -233,17 +233,19 @@ final class LineSelfTest {
             for (int i = 0; i < 30; i++) step();
             if (m.job != null) s += "it runs on the ground; ";
             for (gtnhintergalactic.recipe.GasSiphonRecipes.GasSiphonRecipe r : gtnhintergalactic.recipe.GasSiphonRecipes.RECIPES.values()) {
-                Orbit o = new Orbit(r.planet);
-                if (o.getCelestialBody() == null) {
-                    s += r.planet + " is not there; ";
+                micdoodle8.mods.galacticraft.core.dimension.WorldProviderOrbit o = station(r.planet);
+                if (o == null || o.getCelestialBody() == null || !r.planet.equals(o.getPlanetToOrbit())) {
+                    s += r.planet + " has no station: " + (o == null ? null : o.getPlanetToOrbit() + " " + o.getCelestialBody()) + "; ";
                     continue;
                 }
+                int sky = o.getCelestialBody().getTierRequirement();
+                said += "(" + r.planet + " tier " + sky + ", in NEI " + r.tier + ") ";
                 o.dimensionId = was.dimensionId;
                 o.worldObj = t.world;
                 cpw.mods.fml.relauncher.ReflectionHelper.setPrivateValue(net.minecraft.world.World.class, t.world, o, "provider", "field_73011_w");
                 for (int depth : r.depths.keySet()) {
                     FluidStack gas = r.depths.get(depth);
-                    long raw = (16L << (2 * r.tier)) * depth;
+                    long raw = (16L << (2 * sky)) * depth;
                     int tier = 4;
                     while (tier < ItemVoltageCore.MAX && ItemVoltageCore.volts(tier) < raw) tier++;
                     fresh(tier);
@@ -280,21 +282,14 @@ final class LineSelfTest {
         }
     }
 
-    private static final class Orbit extends micdoodle8.mods.galacticraft.core.dimension.WorldProviderOrbit {
-        private final String planet;
-
-        Orbit(String planet) {
-            this.planet = planet;
-        }
-
-        @Override
-        public String getPlanetToOrbit() {
-            return planet;
-        }
-
-        @Override
-        public micdoodle8.mods.galacticraft.api.galaxies.CelestialBody getCelestialBody() {
-            return micdoodle8.mods.galacticraft.api.galaxies.GalaxyRegistry.getCelestialBodyFromUnlocalizedName(planet);
+    /** GalaxySpace's own station over that planet. */
+    private static micdoodle8.mods.galacticraft.core.dimension.WorldProviderOrbit station(String planet) {
+        String p = planet.substring(planet.lastIndexOf('.') + 1);
+        try {
+            return (micdoodle8.mods.galacticraft.core.dimension.WorldProviderOrbit) Class.forName("galaxyspace.SolarSystem.satellites." + p + ".dimension.WorldProvider" + Character.toUpperCase(p.charAt(0)) + p.substring(1) + "SS")
+                .newInstance();
+        } catch (ReflectiveOperationException e) {
+            return null;
         }
     }
 
