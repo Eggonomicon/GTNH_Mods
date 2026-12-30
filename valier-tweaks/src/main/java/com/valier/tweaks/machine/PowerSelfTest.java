@@ -309,6 +309,7 @@ final class PowerSelfTest {
             }
             SelfTest.log(String.format("RIVAL %s on %s: %,.0f EU a tick, %,.0f at x4, GregTech's %,.0f; %,.2f EU a mB, theirs %,.2f; wear %.0f in 1,700 ticks; %.2f us a tick", name, f.getName(), rate[0], rate[1], out, each[0], per, wear, nanos / 2e3 / 1000));
             if (rate[0] < Math.min(out * 1.9, 15 * b16(tier)) || Math.abs(rate[1] / rate[0] - 4) > .1 || each[0] < per * 1.05 || each[1] < per * 1.05) s += name + " " + (long) rate[0] + " " + (long) rate[1] + " for " + (long) out + ", " + each[0] + " " + each[1] + " for " + per + "; ";
+            w.setBlockToAir(x, y, z - 1);
             t.clear();
         }
         check(s.isEmpty(), "Gale, Sunspire and Astral: twice the power of GregTech's on the same rotor, a tenth more from each mB, four times that at x4 from the same fuel, and every mB comes back (" + s + ")");
@@ -395,7 +396,7 @@ final class PowerSelfTest {
             SelfTest.log(String.format("RIVAL %s on %s: %,.0f EU a tick, %,.0f at x4, GregTech's %,.0f; %,.0f EU a mB, theirs %,.0f; oxygen %d mB, lubricant %d mB in 720 ticks; %.2f us a tick", name, fuel.getFluid().getName(), rate[0], rate[1], out, each[0], per, air[0], oil[0], nanos / 1440e3));
             if (Math.abs(rate[0] / out - 2) > .05 || Math.abs(rate[1] / rate[0] - 4) > .1 || Math.abs(each[0] / per - 1.1) > .02 || Math.abs(each[1] / per - 4.4) > .08 || air[0] != air[1] || oil[0] != oil[1])
                 s += name + " " + (long) rate[0] + " " + (long) rate[1] + " for " + (long) out + ", " + each[0] + " " + each[1] + " for " + per + ", " + air[0] + "/" + air[1] + ", " + oil[0] + "/" + oil[1] + "; ";
-            t.clear();
+            hall();
         }
         check(s.isEmpty(), "the three engines: twice the power of GregTech's, a tenth more from each mB, and four times that at x4 on the same fuel, oxygen and lubricant (" + s + ")");
         TileSoloMachine b = large(GrandKind.LARGE_ENGINE, 4);
@@ -422,6 +423,13 @@ final class PowerSelfTest {
             GrandWork.of(b.kind()).tick(b);
         }
         check(dry && smoke && b.eu > b.euCap() * .9 && b.eu <= b.euCap() && b.fluidIn[0].amount == left, "Cinderheart: without lubricant or with its chimney blocked it burns nothing, and neither when nobody takes the EU (" + dry + smoke + ", " + (long) b.eu + " of " + (long) b.euCap() + ")");
+        hall();
+    }
+
+    /** They are larger than the tests' own ground. */
+    private void hall() {
+        for (int a = -3; a <= 3; a++) for (int h = 0; h < 7; h++) for (int c = -1; c < 11; c++) w.setBlockToAir(x + a, y + h, z + c);
+        t.clear();
     }
 
     private void rotors() {
@@ -617,10 +625,13 @@ final class PowerSelfTest {
         b.slots[0] = new ItemStack(filter(), 1, 0);
         ItemAirFilter.setFilterDamage(b.slots[0], 49);
         for (int i = 0; i < 21; i++) b.work();
+        String left = String.valueOf(b.slots[0]);
+        int gone = Pollution.getPollution(w, cx, cz);
         boolean last = b.slots[0] == null && Pollution.getPollution(w, cx, cz) == 95_500;
         Pollution.addPollution(w, cx, cz, 300 - Pollution.getPollution(w, cx, cz));
         b.slots[0] = new ItemStack(filter(), 1, 0);
         for (int i = 0; i < 100; i++) b.work();
+        SelfTest.log("Scrubber's last filter use left " + left + ", " + gone + " of 95,500");
         check(none && last && ItemAirFilter.getFilterDamage(b.slots[0]) == 0, "no filter, no washing; a filter's last use counts; air this clean wears none (" + none + ", " + last + ")");
         t.clear();
         b = solo(SoloKind.POLLUTION_DETECTOR, 1);

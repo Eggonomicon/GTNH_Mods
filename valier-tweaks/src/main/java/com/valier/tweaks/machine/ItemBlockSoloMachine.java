@@ -80,6 +80,11 @@ public class ItemBlockSoloMachine extends ItemBlock {
             tip.add(l + "4 A out of the front, up to 16 A on magic. Use wire that carries it.");
             return;
         }
+        if (k == SoloKind.SEISMIC) {
+            tip.add(g + k.tip());
+            tip.add(l + "Click with one blank data stick, with the TNT in the hotbar slot to its right. It needs no EU.");
+            return;
+        }
         if (PowerRules.solar(k)) {
             tip.add(g + (k == SoloKind.SOLAR_PANEL ? "Daylight to EU. Front emits at 8V."
                 : k == SoloKind.SOLAR_ADVANCED ? "Daylight + water. Clean rate 396 mB/s steam." : "Daylight + water. Clean rate 132 mB/s steam."));

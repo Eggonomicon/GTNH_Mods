@@ -53,6 +53,7 @@ public class BlockSoloMachine extends BlockArcaneBoiler {
     @Override
     public TileEntity createNewTileEntity(World w, int meta) {
         if (TileEngraving.handles(SoloKind.at(page,meta))) return new TileEngraving();
+        if (SoloKind.at(page,meta) == SoloKind.SEISMIC) return new TileSurvey();
         return new TileSoloMachine();
     }
 

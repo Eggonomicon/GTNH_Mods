@@ -39,7 +39,7 @@ final class SliceSelfTest {
 
     static void run(SoloWorkSelfTest t) {
         SliceSelfTest p = new SliceSelfTest(t);
-        List<Part> all = new ArrayList<>(java.util.Arrays.asList(p::rays, p::parlour, p::buck, p::seal, p::tide, p::stock, p::sieve, p::rime, p::ember, p::brimstone, p::carver, p::inlay, p::zephyr, p::eraser, p::aegis));
+        List<Part> all = new ArrayList<>(java.util.Arrays.asList(p::rays, p::parlour, p::buck, p::seal, p::tide, p::stock, p::sieve, p::rime, p::ember, p::brimstone, p::carver, p::inlay, p::zephyr, p::eraser, p::aegis, p::sounder));
         if (FarmWork.available()) all.addAll(java.util.Arrays.asList(p::press, p::basin, p::stylusAndLoom));
         for (Part q : all) {
             try {
@@ -647,6 +647,51 @@ final class SliceSelfTest {
         check(passes == 300 && m.slots[2] == null && count(m, null) == 1 && m.slots[0] != null, "Zephyr Sanctum: a filter lasts 300 seconds and comes back once, used (" + passes + ")");
         SelfTest.log(String.format("TPS Zephyr Sanctum: %.2f us a second at work", nanos / 1000.0 / Math.max(1, passes)));
         gregtech.common.pollution.Pollution.addPollution(t.world, cx, cz, -gregtech.common.pollution.Pollution.getPollution(t.world, cx, cz));
+    }
+
+    private void sounder() {
+        int x = t.bx + 16, z = t.bz + 16, y = 60;
+        MachineShots.solo(t.world, x, y, z, SoloKind.SEISMIC, 2);
+        TileSurvey b = (TileSurvey) t.world.getTileEntity(x, y, z);
+        b.owner = java.util.UUID.nameUUIDFromBytes("sounder".getBytes());
+        net.minecraft.entity.player.EntityPlayer p = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(t.world);
+        // a vein of ours where it has to look: every third chunk, every second column
+        int cx = (x >> 4) - 1;
+        while (Math.abs(cx % 3) != 1) cx++;
+        int cz = (z >> 4) - 1;
+        while (Math.abs(cz % 3) != 1) cz++;
+        int ox = (cx << 4) + 4 + (x & 1), oz = (cz << 4) + 4 + (z & 1);
+        t.world.getChunkFromChunkCoords(cx, cz);
+        net.minecraft.block.Block was = t.world.getBlock(ox, 3, oz);
+        int meta = t.world.getBlockMetadata(ox, 3, oz);
+        ItemStack kind = null;
+        for (ItemStack i : net.minecraftforge.oredict.OreDictionary.getOres("oreUranium")) if (kind == null && net.minecraft.block.Block.getBlockFromItem(i.getItem()) != net.minecraft.init.Blocks.air) {
+            gregtech.common.ores.OreInfo<?> o = gregtech.common.ores.OreManager.getOreInfo(net.minecraft.block.Block.getBlockFromItem(i.getItem()), i.getItemDamage());
+            if (o != null && o.isNatural) kind = i;
+            if (o != null) o.close();
+        }
+        boolean set = kind != null && t.world.setBlock(ox, 3, oz, net.minecraft.block.Block.getBlockFromItem(kind.getItem()), kind.getItemDamage(), 2);
+        SurveyWork s = new SurveyWork(b);
+        int steps = 0;
+        long nanos = 0, worst = 0;
+        while (!s.ready() && steps < 1000) {
+            if (steps == 300) s = SurveyWork.read(b, s.write()); // a restart on the way
+            long from = System.nanoTime();
+            s.advance(t.world, p, 1);
+            from = System.nanoTime() - from;
+            nanos += from;
+            worst = Math.max(worst, from);
+            steps++;
+        }
+        ItemStack stick = ItemList.Tool_DataStick.get(1), out = s.report(t.world, p, stick);
+        String ores = out == null ? "" : out.getTagCompound().getString("prospection_ores");
+        NBTTagCompound n = new NBTTagCompound();
+        SelfTest.log(String.format("TPS Echo Sounder: a survey in %d steps, two a tick, eight at x4; %.2f us a step, the slowest %.0f us; GregTech's takes 800 ticks (%s)", steps, nanos / 1000.0 / steps, worst / 1000.0, ores.length() > 200 ? ores.substring(0, 200) : ores));
+        check(set && steps == SurveyWork.TICKS && ores.contains("Uranium") && !stick.hasTagCompound(), "Echo Sounder: finds a vein, also over a restart, and writes GregTech's own report on a blank stick (" + set + ", " + steps + ", " + ores.contains("Uranium") + ")");
+        t.world.setBlock(ox, 3, oz, was, meta, 2);
+        b.writeToNBT(n);
+        check(!n.hasKey("EVSurvey") && out != null && !SurveyWork.blank(out), "Echo Sounder: a used stick is no blank one");
+        t.world.setBlockToAir(x, y, z);
     }
 
     private void eraser() {

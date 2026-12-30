@@ -42,7 +42,7 @@ Pipe the fluid in at any side but the front. They only send what the cable in fr
 
 An **Arcane Pollution Detector** needs no EU. The gauge scans this chunk once per second. Use a comparator. The four ranges assign 1,000, 10,000, 100,000 or 1,000,000 pollution units per signal level, rounded up to a maximum of 15. Boosts shorten the scan interval to 10, 7 or 5 ticks.
 
-An **Arcane Pollution Scrubber** needs one serviceable air filter in an input slot and EU or magic. Once a second it uses its filter once and removes up to 1,500 pollution at LV, 6,000 at MV, 13,500 at HV, 24,000 at EV and 37,500 at IV. That costs 0.4 EU for each, always less than one amp. It rests while the chunk holds less than half of that, so no filter is wasted. A boost uses up to two, three or four filter uses per pass. If pollution is disabled both machines report that state.
+An **Arcane Pollution Scrubber** needs one serviceable air filter in an input slot and EU or magic. Once a second it uses its filter once and removes up to 4,500 pollution at LV, 18,000 at MV, 40,500 at HV, 72,000 at EV and 112,500 at IV. That costs 2 EU for every 15, always less than one amp. It rests while the chunk holds less than half of that, so no filter is wasted. A boost uses up to two, three or four filter uses per pass. If pollution is disabled both machines report that state.
 
 ## Large turbines
 

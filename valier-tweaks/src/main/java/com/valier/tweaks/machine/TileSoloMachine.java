@@ -215,6 +215,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     public int parallel() {
+        if (kind()==SoloKind.SEISMIC) return 1;
         return 1 + tier();
     }
 

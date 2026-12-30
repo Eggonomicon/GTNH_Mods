@@ -200,6 +200,8 @@ public class SoloSelfTest {
                 check(FinishWork.available(k) && SoloWork.of(k) instanceof FinishWork && k.makes() == (k == SoloKind.AUTO_CHISEL), k.title + " has its mod");
                 if (k == SoloKind.DRAWER_FRAMER) check(!b.pulls() && !b.valid(4, new ItemStack(net.minecraft.init.Blocks.planks)), "Inlay Bench: nothing in a fifth slot");
             }
+            if (k == SoloKind.SEISMIC)
+                check(b instanceof TileSurvey && TileSurvey.available() && !b.pulls() && b.machine()==null && b.room()==0 && b.getSizeInventory()==0, "owner survey");
             if (TileEngraving.handles(k)) check(b instanceof TileEngraving && TileEngraving.available(k) && !b.pulls() && b.getSizeInventory() == 0 && b.room() == 0, k.title + " is a bench without slots");
             if (PowerRules.isotope(k)) check(IsotopeWork.donor(k) != null && SoloWork.of(k) instanceof IsotopeWork && b.pulls() && b.volts() == ItemVoltageCore.volts(IsotopeWork.tier(k)), k.title + " has its own voltage");
             if (GridWork.managed(k)) {
@@ -218,7 +220,7 @@ public class SoloSelfTest {
             ItemStack s = BlockSoloMachine.item(k, 1);
             List<ItemStack> drops = world.getBlock(b.xCoord, y, b.zCoord)
                 .getDrops(world, b.xCoord, y, b.zCoord, world.getBlockMetadata(b.xCoord, y, b.zCoord), 0);
-            if (b.kind() != k || b.tier() != (PowerRules.isotope(k) ? IsotopeWork.tier(k) : 1) || b.parallel() != 1 + b.tier() || b.length != 1 || drops.size() != 1 || !TileMachine.same(drops.get(0), s) || s.getDisplayName()
+            if (b.kind() != k || b.tier() != (k==SoloKind.SEISMIC ? 4 : PowerRules.isotope(k) ? IsotopeWork.tier(k) : 1) || b.parallel() != (k==SoloKind.SEISMIC ? 1 : 1 + b.tier()) || b.length != 1 || drops.size() != 1 || !TileMachine.same(drops.get(0), s) || s.getDisplayName()
                 .contains("tile.") || !s.getDisplayName()
                     .equals(k.title)) bad += k + " (" + s.getDisplayName() + "); ";
         }

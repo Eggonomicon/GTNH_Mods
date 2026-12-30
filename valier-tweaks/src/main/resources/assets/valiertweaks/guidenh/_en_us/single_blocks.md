@@ -95,6 +95,8 @@ See [Growing crops and trees](farms.md) for the LV Crop Manager.
 
 [Reactor grades](reactor_grades.md) lists the fuel shapes and return lanes.
 
+[Echo Sounder](survey.md) explains loaded survey coverage and stick recovery.
+
 ## Overclocking with magic
 
 | Level | Without magic | With magical charge |

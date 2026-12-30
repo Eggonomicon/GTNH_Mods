@@ -10531,6 +10531,34 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "key": "machines.solo_echo_sounder",
+      "name": "§b§lArcane Echo Sounder",
+      "desc": "§eWhy§r\nBefore you dig, know what is down there. The Echo Sounder lists the ore veins and oil fields around it, in less than half the time of GregTech's prospector.\n\n§eTry it§r\nHold one blank data stick, with 16 TNT in the hotbar slot to its right. Click the Echo Sounder. It needs no EU and no core.\n\n§eCheck the result§r\nAfter 16 seconds the chat says it is ready. Click it with a blank data stick and put that in a scanner: now it lists the ores with their coordinates.\n\n§eIf it stalls§r\nStay within 64 blocks while it listens. It reads only loaded chunks in which you may mine, so walk around the area first. The TNT is used up at the start.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:arcane_machine_7",
+        "damage": 1
+      },
+      "x": 696,
+      "y": 576,
+      "requires": [
+        "machines.solo",
+        "machines.core_ev"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_machine_7",
+              "damage": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": []
     }
   ]
 }

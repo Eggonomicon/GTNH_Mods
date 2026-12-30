@@ -1969,6 +1969,14 @@
       "sizeY:3": 24,
       "x:3": 656,
       "y:3": 576
+     },
+     "204:10": {
+      "questIDHigh:4": -7019115316357998916,
+      "questIDLow:4": -5337351196342214325,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 696,
+      "y:3": 576
      }
     }
    }
@@ -29469,7 +29477,93 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -2257794278980758285,
+     "questIDLow:4": -6413797704935828524
+    },
+    "1:10": {
+     "questIDHigh:4": 6206588324264632302,
+     "questIDLow:4": -7235763486233491840
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nBefore you dig, know what is down there. The Echo Sounder lists the ore veins and oil fields around it, in less than half the time of GregTech's prospector.\n\n§eTry it§r\nHold one blank data stick, with 16 TNT in the hotbar slot to its right. Click the Echo Sounder. It needs no EU and no core.\n\n§eCheck the result§r\nAfter 16 seconds the chat says it is ready. Click it with a blank data stick and put that in a scanner: now it lists the ores with their coordinates.\n\n§eIf it stalls§r\nStay within 64 blocks while it listens. It reads only loaded chunks in which you may mine, so walk around the area first. The TNT is used up at the start.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 1,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_machine_7"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lArcane Echo Sounder",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -7019115316357998916,
+   "questIDLow:4": -5337351196342214325,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_machine_7"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
   }
  ],
- "version": "805d2cbb48c281cd"
+ "version": "4e2afba91e0383c2"
 }

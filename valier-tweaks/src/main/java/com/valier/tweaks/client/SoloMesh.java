@@ -1654,6 +1654,42 @@ final class SoloMesh {
                 solid();
                 break;
             }
+            case SEISMIC: {
+                powerFrame(0x48DCD1);
+                tube("hull_dark",Y,8,0,7,4.86,5.68,3.57,3.43,16);
+                for(int i=0;i<3;i++){
+                    double r=1.38+.91*i;
+                    ring("gold",Y,8,0,7,5.67,5.94,r-.36,r-.36,r,r,16);
+                    in(HOT);
+                    lit(0x4ADFC6);
+                    ring("glow",Y,8,0,7,5.96,6.11,r-.31,r-.31,r-.06,r-.06,16);
+                    solid();
+                    in(BODY);
+                }
+                for(int i=-1;i<=1;i+=2){
+                    double x=8+3.56*i;
+                    tube("copper",Y,x,0,7,5.18,12.54,.38,.38,8);
+                    for(int j=0;j<4;j++){
+                        double y=6.55+j*1.23;
+                        tube("stud",Y,x,0,7,y,y+.31,.63,.58,8);
+                    }
+                }
+                tube("steel",Y,8,0,7,11.61,12.68,1.32,2.71,12);
+                in(MOVER);
+                tube("gold",Y,8,0,7,8.3,11.38,.43,.48,8);
+                tube("hull_dark",Y,8,0,7,8.04,9.33,1.69,1.37,10);
+                tube("copper",Y,8,0,7,7.68,8.12,1.82,1.91,10);
+                crystal(8,6.63,7.82,7,.81);
+                in(BOOST);
+                lit(0xD394FF);
+                for(int i=-1;i<=1;i+=2){
+                    double x=8+3.56*i;
+                    tube("glow",Y,x,0,7,6.44,11.65,.47,.47,8);
+                    crystal(x,9.51,11.21,7,.78);
+                }
+                solid();
+                break;
+            }
             case RTG: {
                 powerFrame(0x84EECC);
                 tube("steel",Y,8,0,7,4.84,5.72,2.13,1.6,12);

@@ -60,6 +60,7 @@ For EU and magic. [How they all work](grand.md).
 - [Ore and byproducts](ore.md)
 - [Growing crops and trees](farms.md)
 - [Making your first copy](mass.md)
+- [Echo Sounder](survey.md)
 - [Reactor grades](reactor_grades.md)
 - [Solid generators](isotopes.md)
 - [Liquid generators](fuels.md)

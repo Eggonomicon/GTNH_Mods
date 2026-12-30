@@ -277,6 +277,13 @@ final class SoloCrafting {
                 continue;
             }
             if (TileEngraving.handles(k) && !TileEngraving.available(k)) continue;
+            if (k == SoloKind.SEISMIC) {
+                if (!TileSurvey.available()) continue;
+                craft(BlockSoloMachine.item(k, 1), "XTX", "CHC", "BKB", 'X', ItemList.Sensor_EV,
+                    'T', ItemList.Seismic_Prospector_Adv_EV, 'C', ValierRecipes.circuit(4),
+                    'H', HULL[4], 'B', "plateBrass", 'K', core);
+                continue;
+            }
             if (k == SoloKind.BUCK) {
                 craft(BlockSoloMachine.item(k, 1), "XTX", "CHC", "BKB", 'X', MOTOR[5],
                     'T', tectech.thing.CustomItemList.Machine_BuckConverter_IV.get(1L),
