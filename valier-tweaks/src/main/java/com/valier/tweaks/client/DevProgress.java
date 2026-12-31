@@ -43,8 +43,11 @@ public final class DevProgress {
     private static final boolean PICTURES = System.getenv("VALIER_PICTURES") != null;
     /** 2.25.0, env VALIER_PICTURES=tiers: the barrels, pipes, conduits and Grid blocks of every tier instead. */
     private static final boolean TIERS = "tiers".equals(System.getenv("VALIER_PICTURES"));
+    /** 2.25.0, env VALIER_PICTURES=adn: the Arcane Dimensional Network. */
+    private static final boolean ADN = "adn".equals(System.getenv("VALIER_PICTURES"));
+    private static boolean adnLaid;
     private static final SoloKind[] FEW = PICTURES ? new SoloKind[0] : java.util.Arrays.copyOfRange(SoloKind.values(), SoloKind.STEAM_TURBINE.ordinal(), SoloKind.values().length);
-    private static final GrandKind[] MANY = TIERS ? new GrandKind[0] : PICTURES ? java.util.Arrays.copyOfRange(GrandKind.values(), Integer.parseInt(System.getenv("VALIER_PICTURES")), GrandKind.values().length) : java.util.Arrays.copyOfRange(GrandKind.values(), GrandKind.TEMPEST.ordinal(), GrandKind.values().length);
+    private static final GrandKind[] MANY = TIERS || ADN ? new GrandKind[0] : PICTURES ? java.util.Arrays.copyOfRange(GrandKind.values(), Integer.parseInt(System.getenv("VALIER_PICTURES")), GrandKind.values().length) : java.util.Arrays.copyOfRange(GrandKind.values(), GrandKind.TEMPEST.ordinal(), GrandKind.values().length);
     private static final int WIDE = 20, BACK = 24;
 
     private static final SoloKind[] SMALL_MENU = { SoloKind.GEOTHERMAL, SoloKind.AUTO_CHISEL, SoloKind.DRAWER_FRAMER, SoloKind.NAQUADAH_REACTOR };
@@ -86,7 +89,56 @@ public final class DevProgress {
         }
     }
 
+    /** A network at work (z 0) and one without a Loom (z 8), and the same blocks turned (x 14 on). */
+    private static void network(WorldServer w, EntityPlayerMP p) {
+        int[] kind = { 1, 1, 0, 2, 1 };
+        for (int row = 0; row < 2; row++) for (int i = 0; i < 5; i++) if (row == 0 || i != 2) adn(w, p, i * 2, row * 8, kind[i], 2, row);
+        for (int f = 3; f < 6; f++) for (int i = 0; i < 3; i++) if (i != 0) adn(w, p, 14 + f * 4 + i, 0, i, f, 0);
+        com.valier.tweaks.adn.TileVault full = (com.valier.tweaks.adn.TileVault) w.getTileEntity(0, y0, 0);
+        for (int i = 0; i < 8; i++) full.inventory.setInventorySlotContents(i, new ItemStack(ModBlocks.folio, 1, i + 1));
+        com.valier.tweaks.adn.TileVault some = (com.valier.tweaks.adn.TileVault) w.getTileEntity(2, y0, 0);
+        for (int i = 0; i < 3; i++) some.inventory.setInventorySlotContents(i * 2, new ItemStack(ModBlocks.folio, 1, i));
+        for (int f = 3; f < 6; f++) ((com.valier.tweaks.adn.TileVault) w.getTileEntity(15 + f * 4, y0, 0)).inventory.setInventorySlotContents(f, new ItemStack(ModBlocks.folio, 1, f));
+        com.valier.tweaks.adn.TileLoom loom = (com.valier.tweaks.adn.TileLoom) w.getTileEntity(4, y0, 0);
+        int n = 0;
+        for (Object o : net.minecraft.item.Item.itemRegistry) {
+            net.minecraft.item.Item item = (net.minecraft.item.Item) o;
+            if (item == null || item == ModBlocks.folio || item.getHasSubtypes() && n % 3 != 0) continue;
+            int many = (int) Math.min(2_000_000_000, 3 + Math.pow(1.13, n++ % 180));
+            loom.manyInsert(new ItemStack(item, many), many);
+            if (n > 600) break;
+        }
+        for (int i = 0; i < 9; i++) p.inventory.setInventorySlotContents(i, new ItemStack(ModBlocks.folio, 1, i));
+        for (int i = 0; i < 3; i++) p.inventory.setInventorySlotContents(9 + i, new ItemStack(ModBlocks.adn, 1, i));
+        ((com.valier.tweaks.adn.TileGlass) w.getTileEntity(6, y0, 0)).matrix[4] = new ItemStack(Blocks.log, 7);
+    }
+
+    private static void adn(WorldServer w, EntityPlayerMP p, int x, int z, int kind, int facing, int row) {
+        w.setBlock(x, y0, z, ModBlocks.adn, kind, 3);
+        com.valier.tweaks.adn.TileAdn t = (com.valier.tweaks.adn.TileAdn) w.getTileEntity(x, y0, z);
+        t.facing = facing;
+        t.setOwner(p.getUniqueID());
+        if (row == 1) t.rename("Dark");
+        t.shown();
+        w.markBlockForUpdate(x, y0, z);
+    }
+
     private static void late() {
+        if (ADN) {
+            view("adn-1-all", 4, 2.6, -6, 0, 14, 5000, 0);
+            view("adn-2-loom", 4.6, 2.1, -2.1, 0, 22, 5000, 0);
+            view("adn-3-vaults", 1, 2.1, -2.6, 0, 20, 5000, 0);
+            view("adn-4-glass", 6.6, 2.1, -2.1, 0, 22, 5000, 0);
+            view("adn-5-night", 4, 2.6, -6, 0, 14, 13400, 0);
+            view("adn-6-dark", 4, 2.6, 2, 0, 14, 5000, 0);
+            view("adn-7-turned", 30, 3.6, -5, 0, 24, 5000, 0);
+            view("adn-8-back", 4, 2.6, 6, 180, 18, 5000, 0);
+            view("adn-menu-glass", 6, 3, -4, 0, 10, 5000, 1);
+            view("adn-menu-vault", 0, 3, -4, 0, 10, 5000, 2);
+            view("adn-menu-loom", 4, 3, -4, 0, 10, 5000, 3);
+            view("adn-menu-dark", 6, 3, 4, 0, 10, 5000, 4);
+            return;
+        }
         if (TIERS) {
             view("tiers-barrels", 6.5, 2.4, -8.5, 0, 6, 5000, 0);
             view("tiers-barrels-new", 10, 2.2, -4.6, 0, 6, 5000, 0);
@@ -127,6 +179,14 @@ public final class DevProgress {
     }
 
     private static void keepLate(WorldServer w, EntityPlayerMP p) {
+        if (ADN) {
+            if (!adnLaid) network(w, p);
+            adnLaid = true;
+            int a = ask, x = a == 2 ? 0 : a == 3 ? 4 : 6;
+            if (a != done && a >= 1 && a <= 4) p.openGui(ValierTweaks.instance, ValierGui.ADN, w, x, y0, a == 4 ? 8 : 0);
+            done = a;
+            return;
+        }
         if (PICTURES) {
             for (int k = 0; k < MANY.length; k++) MachineShots.keepSolo(w, px(k), y0, pz(k), 8, 3);
             int a = ask;

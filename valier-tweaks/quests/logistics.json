@@ -48,8 +48,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 0
       },
-      "x": 198,
-      "y": 72,
+      "x": 282,
+      "y": 156,
       "main": true,
       "requires": [
         "logistics.intro",
@@ -97,8 +97,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 0
       },
-      "x": 198,
-      "y": 114,
+      "x": 282,
+      "y": 198,
       "requires": [
         "logistics.pipes"
       ],
@@ -137,8 +137,8 @@
         "id": "valiertweaks:fluid_pipe",
         "damage": 0
       },
-      "x": 198,
-      "y": 30,
+      "x": 282,
+      "y": 114,
       "requires": [
         "logistics.pipes"
       ],
@@ -183,8 +183,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 1
       },
-      "x": 156,
-      "y": 114,
+      "x": 324,
+      "y": 198,
       "requires": [
         "logistics.pipes.faces"
       ],
@@ -223,8 +223,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 2
       },
-      "x": 198,
-      "y": 156,
+      "x": 282,
+      "y": 240,
       "requires": [
         "logistics.pipes.faces"
       ],
@@ -263,8 +263,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 2
       },
-      "x": 156,
-      "y": 156,
+      "x": 324,
+      "y": 240,
       "requires": [
         "logistics.pipes.filters"
       ],
@@ -303,8 +303,8 @@
         "id": "valiertweaks:pipe_configurator",
         "damage": 0
       },
-      "x": 156,
-      "y": 30,
+      "x": 324,
+      "y": 114,
       "requires": [
         "logistics.pipes.fluid"
       ],
@@ -349,8 +349,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 1
       },
-      "x": 156,
-      "y": 72,
+      "x": 324,
+      "y": 156,
       "requires": [
         "logistics.pipes.request",
         "gtnh:88"
@@ -402,8 +402,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 2
       },
-      "x": 114,
-      "y": 72,
+      "x": 366,
+      "y": 156,
       "requires": [
         "logistics.pipes.advanced",
         "gtnh:1148"
@@ -455,8 +455,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 3
       },
-      "x": 72,
-      "y": 72,
+      "x": 408,
+      "y": 156,
       "requires": [
         "logistics.pipes.elite"
       ],
@@ -507,8 +507,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 4
       },
-      "x": 114,
-      "y": 114,
+      "x": 366,
+      "y": 198,
       "requires": [
         "logistics.pipes.elite",
         "gtnh:160"
@@ -560,8 +560,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 5
       },
-      "x": 72,
-      "y": 114,
+      "x": 408,
+      "y": 198,
       "requires": [
         "logistics.pipes.superior",
         "gtnh:176"
@@ -613,8 +613,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 7
       },
-      "x": 72,
-      "y": 156,
+      "x": 408,
+      "y": 240,
       "requires": [
         "logistics.pipes.ultimate",
         "gtnh:1493"
@@ -674,8 +674,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 8
       },
-      "x": 30,
-      "y": 114,
+      "x": 450,
+      "y": 198,
       "requires": [
         "logistics.pipes.astral",
         "gtnh:2613"
@@ -735,8 +735,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 9
       },
-      "x": -12,
-      "y": 114,
+      "x": 492,
+      "y": 198,
       "requires": [
         "logistics.pipes.celestial"
       ],
@@ -795,8 +795,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 10
       },
-      "x": -12,
-      "y": 156,
+      "x": 492,
+      "y": 240,
       "requires": [
         "logistics.pipes.cosmic",
         "gtnh:3242"
@@ -856,8 +856,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 11
       },
-      "x": 30,
-      "y": 156,
+      "x": 450,
+      "y": 240,
       "requires": [
         "logistics.pipes.astral",
         {
@@ -1794,7 +1794,7 @@
         "id": "valiertweaks:grid_plug",
         "damage": 0
       },
-      "x": 282,
+      "x": 156,
       "y": 114,
       "main": true,
       "requires": [
@@ -1846,8 +1846,8 @@
         "id": "valiertweaks:grid_point",
         "damage": 0
       },
-      "x": 324,
-      "y": 114,
+      "x": 156,
+      "y": 156,
       "requires": [
         "logistics.grid"
       ],
@@ -1886,8 +1886,8 @@
         "id": "valiertweaks:grid_point",
         "damage": 0
       },
-      "x": 240,
-      "y": 114,
+      "x": 156,
+      "y": 72,
       "requires": [
         "logistics.grid"
       ],
@@ -1926,8 +1926,8 @@
         "id": "valiertweaks:grid_cell",
         "damage": 0
       },
-      "x": 240,
-      "y": 156,
+      "x": 114,
+      "y": 72,
       "requires": [
         "logistics.grid"
       ],
@@ -1972,8 +1972,8 @@
         "id": "valiertweaks:grid_controller",
         "damage": 0
       },
-      "x": 366,
-      "y": 114,
+      "x": 156,
+      "y": 198,
       "requires": [
         "logistics.grid.networks",
         "gtnh:1148"
@@ -2019,8 +2019,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 1
       },
-      "x": 282,
-      "y": 156,
+      "x": 114,
+      "y": 114,
       "requires": [
         "logistics.grid",
         "gtnh:1148"
@@ -2072,8 +2072,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 2
       },
-      "x": 282,
-      "y": 198,
+      "x": 72,
+      "y": 114,
       "requires": [
         "logistics.grid.mv",
         "gtnh:160"
@@ -2125,8 +2125,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 3
       },
-      "x": 282,
-      "y": 240,
+      "x": 30,
+      "y": 114,
       "requires": [
         "logistics.grid.hv",
         "gtnh:176"
@@ -2178,8 +2178,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 4
       },
-      "x": 282,
-      "y": 282,
+      "x": -12,
+      "y": 114,
       "requires": [
         "logistics.grid.ev",
         "gtnh:213"
@@ -2231,8 +2231,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 5
       },
-      "x": 324,
-      "y": 282,
+      "x": -12,
+      "y": 156,
       "requires": [
         "logistics.grid.iv",
         "gtnh:1493"
@@ -2284,8 +2284,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 6
       },
-      "x": 366,
-      "y": 282,
+      "x": -12,
+      "y": 198,
       "requires": [
         "logistics.grid.luv",
         "gtnh:2610"
@@ -2337,8 +2337,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 7
       },
-      "x": 366,
-      "y": 240,
+      "x": 30,
+      "y": 198,
       "requires": [
         "logistics.grid.zpm",
         "gtnh:2613"
@@ -2390,8 +2390,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 8
       },
-      "x": 324,
-      "y": 240,
+      "x": 30,
+      "y": 156,
       "requires": [
         "logistics.grid.uv",
         "gtnh:2616"
@@ -2443,8 +2443,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 9
       },
-      "x": 324,
-      "y": 198,
+      "x": 72,
+      "y": 156,
       "requires": [
         "logistics.grid.uhv"
       ],
@@ -2495,7 +2495,7 @@
         "id": "valiertweaks:grid_plug",
         "damage": 10
       },
-      "x": 366,
+      "x": 72,
       "y": 198,
       "requires": [
         "logistics.grid.uev"
@@ -2547,8 +2547,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 11
       },
-      "x": 366,
-      "y": 156,
+      "x": 114,
+      "y": 198,
       "requires": [
         "logistics.grid.uiv",
         "gtnh:3242"
@@ -2600,7 +2600,7 @@
         "id": "valiertweaks:grid_plug",
         "damage": 12
       },
-      "x": 324,
+      "x": 114,
       "y": 156,
       "requires": [
         "logistics.grid.umv",
@@ -2654,13 +2654,336 @@
         "damage": 0
       },
       "x": 240,
-      "y": 30,
+      "y": 114,
       "requires": [
         "logistics.intro"
       ],
       "tasks": [
         {
           "type": "checkbox"
+        }
+      ]
+    },
+    {
+      "key": "logistics.adn",
+      "name": "§5§lThe Arcane Dimensional Network",
+      "desc": "§eGoal:§r Craft an §6Astral Loom§r and set it down.\n\n§eWhy:§r One place for all your items, with no cables, no channels and no power. It is also far lighter on the server: a stack in or out takes about a hundredth of the time an ME network needs, and nothing happens at all while nothing moves.\n\n1. By hand: HV hull, 2 HV emitters, an HV field generator, 2 HV circuits and 3 brass plates. The assembler needs fewer.\n2. Set it down. It holds together the network called §6Main§r, which is your whole team's.\n3. The Loom stores nothing itself. Next come a §6Folio Vault§r with a §6Folio§r, and a §6Scrying Glass§r to look inside.\n4. A network has one Loom. A second one stands idle until you give it another name.",
+      "icon": {
+        "id": "valiertweaks:adn",
+        "damage": 0
+      },
+      "x": 240,
+      "y": 30,
+      "main": true,
+      "requires": [
+        "logistics.intro",
+        "gtnh:160"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:adn",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.adn.vault",
+      "name": "§5§lFolio Vault",
+      "desc": "§eGoal:§r Craft a §6Folio Vault§r and a §6Linen Folio§r.\n\n§eWhy:§r Folios are what your items are kept in. A Linen Folio holds 1,048,576 items of up to 512 kinds: as many kinds as 8 ME cells and a bit more.\n\n1. Vault: HV hull, HV sensor, 2 HV circuits, 2 chests and 3 brass plates.\n2. Folio: a book, an HV emitter, an HV sensor, 2 HV circuits and 4 stainless steel plates.\n3. Set the Vault anywhere: next to the Loom, across the base or in another dimension. Nothing has to touch.\n4. Right-click it and put the folio in one of its 8 places. You see the folio on the Vault's front.\n5. Any mix of kinds goes in: a kind takes one place in the folio, no matter how many items of it there are.\n\n[note]Vaults keep working while their chunk is not loaded.[/note]",
+      "icon": {
+        "id": "valiertweaks:adn",
+        "damage": 1
+      },
+      "x": 198,
+      "y": 30,
+      "main": true,
+      "requires": [
+        "logistics.adn"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:adn",
+              "damage": 1
+            },
+            {
+              "id": "valiertweaks:folio",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.adn.glass",
+      "name": "§5§lScrying Glass",
+      "desc": "§eGoal:§r Craft a §6Scrying Glass§r and find something in it.\n\n§eWhy:§r It shows everything in the network, with a crafting grid that fills itself again from what is stored.\n\n1. Glass: HV hull, HV sensor, 2 glass, 2 HV circuits and 3 brass plates.\n2. §6Click§r an item for a stack, §6right-click§r for half, §6shift-click§r to send a stack to your inventory. Click the list with something in hand to store it.\n3. Type to search, or §6@§r and a mod's name. The two buttons change the order.\n4. §6Shift and the wheel§r down takes one item at a time. Up puts one back.\n5. In NEI, press §6+§r on a crafting recipe: the parts come from the network and from your inventory.\n6. Shift-click the result to craft a whole stack. The button left of the grid puts the parts back.",
+      "icon": {
+        "id": "valiertweaks:adn",
+        "damage": 2
+      },
+      "x": 156,
+      "y": 30,
+      "main": true,
+      "requires": [
+        "logistics.adn.vault"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:adn",
+              "damage": 2
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.adn.automation",
+      "name": "§5§lPipes, Hoppers and AE2",
+      "desc": "§eGoal:§r Connect the Loom to your machines.\n\n§eWhy:§r Every part of the network is reached through the Loom, so one pipe or one ME bus on it reaches all of it.\n\n1. §6Valier pipes§r on the Loom: §9Push§r stores, §6Pull§r takes what is on its Allow list, §5Request§r on a machine keeps it stocked from the network. Wireless pipes do the same from anywhere.\n2. §6Hoppers§r and other mods' pipes put items into the Loom. They can't take out: use a Valier pipe or AE2 for that.\n3. §6AE2§r: put an ME Storage Bus on the Loom. Your ME network then sees, fills and takes everything here, and can craft with it.\n4. Moving over: set that storage bus to a higher priority than your drives, so new items go here first. Then move the old ones when you like.\n\n[note]Don't put a Valier network behind two storage buses of one ME network: AE2 would count it twice.[/note]",
+      "icon": {
+        "id": "valiertweaks:item_pipe",
+        "damage": 2
+      },
+      "x": 198,
+      "y": -12,
+      "requires": [
+        "logistics.adn.vault",
+        {
+          "key": "logistics.pipes.faces",
+          "type": "implicit"
+        }
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.adn.names",
+      "name": "§5§lOne Team, Many Networks",
+      "desc": "§eGoal:§r Learn how networks are named.\n\n§eWhy:§r A second name is a second store: one for mob drops, say, so they don't fill up the main one.\n\n1. Each Loom, Vault and Glass shows its network's name in its menu. Type another and press §6Join§r, or Enter on a Glass.\n2. Blocks of your team with the same name are one network, in every dimension.\n3. Only your team can open them.\n4. Take the Loom away and the network goes dark: nothing goes in or out, and nothing is lost. Put it back and all is there.",
+      "icon": {
+        "id": "valiertweaks:adn",
+        "damage": 0
+      },
+      "x": 114,
+      "y": 30,
+      "requires": [
+        "logistics.adn.glass"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.adn.folios",
+      "name": "§5§lLarger Folios",
+      "desc": "§eGoal:§r Craft a §6Silverleaf§r or a §6Runed Folio§r.\n\n§eWhy:§r Each tier holds at least 16 times the items and twice the kinds, for about the same work. One Eternal Folio holds as many kinds as 4,161 ME cells.\n\nLinen (HV): 1,048,576 items, 512 kinds\nSilverleaf (EV): 16.8 million, 1,024\nRuned (IV): 268 million, 2,048\nAstral (LuV): 4.3 billion, 4,096\nCelestial (ZPM): 68.7 billion, 8,192\nCosmic (UV): 1.1 trillion, 16,384\nInfinite (UHV): 17.6 trillion, 32,768\nTranscendent (UEV): 1,126 trillion, 65,536\nEternal (UMV): 288,230 trillion, 262,144\n\n1. Each is a book with its tier's emitter, sensor, circuits and plates.\n2. To change over, put the new folio in the same Vault and §6shift-click§r the old one's number: it empties into the others.",
+      "icon": {
+        "id": "valiertweaks:folio",
+        "damage": 2
+      },
+      "x": 156,
+      "y": -12,
+      "requires": [
+        "logistics.adn.glass",
+        "gtnh:213"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:folio",
+              "damage": 1
+            },
+            {
+              "id": "valiertweaks:folio",
+              "damage": 2
+            }
+          ],
+          "consume": false,
+          "anyOne": true
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 8
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardII",
+              "damage": 0,
+              "count": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.adn.safe",
+      "name": "§5§lKeeping It Safe",
+      "desc": "§eGoal:§r Learn what happens to a folio you carry.\n\n§eWhy:§r What is stored stays with its folio, so know where your folios are.\n\n1. A folio keeps everything when you take it out, and you can carry it to another Vault or give it away. Its tooltip says how much is in it.\n2. The items themselves are in the world's own files, not in the folio item. A full folio is as small as an empty one.\n3. A broken Vault drops its folios with everything in them.\n4. A folio burned or lost? What was in it is still in the world's files. An admin can make its item again: §6/valiertweaks folios§r lists them all, §6/valiertweaks folios give§r and the first letters of its number brings one back.",
+      "icon": {
+        "id": "valiertweaks:folio",
+        "damage": 0
+      },
+      "x": 198,
+      "y": 72,
+      "requires": [
+        "logistics.adn.vault"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
         }
       ]
     }

@@ -73,6 +73,11 @@ public class CommonProxy {
 
     public void sourceTick(com.valier.tweaks.machine.TileMagicSource source) {}
 
+    /** 2.25.0: the menus of an Arcane Dimensional Network. */
+    public Object adnGui(net.minecraft.inventory.Container container) {
+        return null;
+    }
+
     /** A Barrel Controller's menu screen (players' computers only). */
     public Object barrelControllerGui(com.valier.tweaks.storage.BarrelControllerMenu container) {
         return null;

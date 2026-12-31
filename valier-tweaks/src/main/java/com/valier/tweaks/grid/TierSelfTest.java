@@ -144,7 +144,7 @@ public final class TierSelfTest { // public: Forge calls its tick handler from a
     // ---- recipes -----------------------------------------------------------------------------------------------------
 
     /** Hand and assembler recipes for an item, those with a missing ingredient not counted. */
-    private static int[] made(Item item, int damage) {
+    public static int[] made(Item item, int damage) {
         int[] n = new int[2];
         for (Object r : CraftingManager.getInstance()
             .getRecipeList()) {

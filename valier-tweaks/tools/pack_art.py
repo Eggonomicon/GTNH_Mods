@@ -2,6 +2,7 @@
 
 python -I tools/pack_art.py tweaks <resources folder>
 python -I tools/pack_art.py magic  <resources folder>
+python -I tools/pack_art.py network <resources folder>   (2.25.0: only adds the Arcane Dimensional Network)
 
 A model becomes assets/<mod>/art/<id>.json: {"n": skins, "p": [body, mover, mover2, hot, boost], "m": [their motions], size...}. A shape is one flat
 list: [type, skin, light or -1, numbers..., turn...]. Skins go to textures/blocks/art, each drawn in a light of its own also as
@@ -56,8 +57,10 @@ def motion(text):
     return [["spin", "slide"].index(kind), AXES.index(axis), r(x), r(y), r(z), r(k)]
 
 
-def pack(path, name, to, used, glyphs):
+def pack(path, name, to, used, glyphs, change=None):
     m = json.loads(path.read_text(encoding="utf-8"))
+    if change:
+        m = change(m, name)
     skins, parts = [], []
     oc = m.get("overclock") or {}
     for g in ("body", "mover", "mover2", "hot"):
@@ -76,6 +79,53 @@ def pack(path, name, to, used, glyphs):
     return sum(map(len, parts))
 
 
+def network(to, used, glyphs):
+    """2.25.0: the Arcane Dimensional Network. A Vault's eight folios are models of their own, with their light on them, so
+    that a Vault shows the ones it holds."""
+    names, n = [], 0
+    src = OUT / "arcane-dimensional-art"
+
+    def coloured(m, name):
+        for part in list(m["parts"].values()) + [(m.get("overclock") or {}).get("shapes", [])]:
+            for s in part:
+                if s.get("skin") == "glyph" and "light" not in s:
+                    s["skin"] = "plate_" + name
+        return m
+
+    for name in ("astral_loom", "folio_vault", "scrying_glass"):
+        path = src / name / "model.json"
+        if name != "folio_vault":
+            n += pack(path, name, to, used, glyphs, coloured)
+            names.append(name)
+            continue
+        m = coloured(json.loads(path.read_text(encoding="utf-8")), name)
+        body, hot, gone, lights = m["parts"]["body"], m["parts"]["hot"], set(), set()
+        glyph = path.parent / "glyph.png"
+        for s in json.loads((src / name / "states.json").read_text(encoding="utf-8"))["slots"]:
+            a, b = s["body"]
+            gone.update(range(a, b))
+            lights.add(s["activity"])
+            skins = []
+            shapes = [shape(q, skins, used) for q in body[a:b] + [hot[s["activity"]]]]
+            each = f"folio_socket_{s['slot']}"
+            (to / "art" / f"{each}.json").write_text(json.dumps({"n": skins, "m": [[]] * 5, "p": [shapes, [], [], [], []]}, separators=(",", ":")),
+                                                     encoding="utf-8", newline="\n")
+            glyphs[each] = glyph
+            names.append(each)
+            n += len(shapes)
+        m["parts"]["body"] = [q for i, q in enumerate(body) if i not in gone]
+        m["parts"]["hot"] = [q for i, q in enumerate(hot) if i not in lights]
+        skins, oc, mo = [], m.get("overclock") or {}, m.get("motion") or {}
+        parts = [[shape(q, skins, used) for q in m["parts"].get(g, [])] for g in ("body", "mover", "mover2", "hot")]
+        parts.append([shape(q, skins, used) for q in oc.get("shapes", [])])
+        out = {"n": skins, "m": [motion(mo.get(g)) for g in ("body", "mover", "mover2", "hot")] + [motion(oc.get("motion"))], "p": parts}
+        (to / "art" / f"{name}.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8", newline="\n")
+        glyphs[name] = glyph
+        names.append(name)
+        n += sum(map(len, parts))
+    return names, n
+
+
 def textures(to, used, glyphs):
     d = to / "textures/blocks/art"
     (d / "glyph").mkdir(parents=True, exist_ok=True)
@@ -90,6 +140,8 @@ def textures(to, used, glyphs):
         if name == "glyph":
             continue
         src = OUT / "skins" / f"{name}.png"
+        if name.startswith("plate_"):  # a picture in its own colours: that model's glyph
+            src = OUT / "arcane-dimensional-art" / name[6:] / "glyph.png"
         if not src.is_file():
             src = SOLO / f"{name}.png"
         img = Image.open(src).convert("RGBA")
@@ -107,6 +159,16 @@ def main():
     mod, res = sys.argv[1], Path(sys.argv[2])
     to = res / ("assets/valiertweaks" if mod == "tweaks" else "assets/valiermagic")
     used, glyphs, shapes = set(), {}, 0
+    if mod == "network":  # only adds to what is there
+        to = res / "assets/valiertweaks"
+        more, shapes = network(to, used, glyphs)
+        path = to / "art" / "index.json"
+        index = json.loads(path.read_text(encoding="utf-8"))
+        for key, now in (("skins", textures(to, used, glyphs)), ("models", more)):
+            index[key] += [n for n in now if n not in index[key]]
+        path.write_text(json.dumps(index, separators=(",", ":")), encoding="utf-8", newline="\n")
+        print(len(more), "models,", shapes, "shapes")
+        return
     if mod == "tweaks":
         folders = ["multiblocks", "components"]
         models = [(p, p.parent.name) for f in folders for p in sorted((OUT / f).glob("*/model.json"))]

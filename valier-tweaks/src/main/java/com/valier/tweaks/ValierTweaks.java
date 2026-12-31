@@ -168,6 +168,13 @@ public class ValierTweaks {
         FMLCommonHandler.instance()
             .bus()
             .register(spectators); // every tick, joining, leaving
+        NET.registerMessage(com.valier.tweaks.adn.AdnMessage.Handler.class, com.valier.tweaks.adn.AdnMessage.class, 6, Side.CLIENT); // 2.25.0
+        NET.registerMessage(com.valier.tweaks.adn.AdnMessage.Recipe.Handler.class, com.valier.tweaks.adn.AdnMessage.Recipe.class, 7, Side.SERVER);
+        com.valier.tweaks.adn.AdnNets networks = new com.valier.tweaks.adn.AdnNets();
+        MinecraftForge.EVENT_BUS.register(networks); // the world saving
+        FMLCommonHandler.instance()
+            .bus()
+            .register(networks); // changes to those who look, on server ticks
         com.valier.tweaks.storage.BarrelSync barrels = new com.valier.tweaks.storage.BarrelSync();
         MinecraftForge.EVENT_BUS.register(barrels); // the overworld unloading
         FMLCommonHandler.instance()
@@ -200,6 +207,7 @@ public class ValierTweaks {
         com.valier.tweaks.pipe.PipeRecipes.register();
         com.valier.tweaks.storage.StorageRecipes.register();
         com.valier.tweaks.grid.GridRecipes.register();
+        com.valier.tweaks.adn.AdnRecipes.register(); // 2.25.0
         com.valier.tweaks.machine.MachineRecipes.register(); // 2.18.0
         if (Loader.isModLoaded("structurelib")) com.valier.tweaks.machine.StructurePreview.register(); // 2.20.0: the hologram projector, the guide, NEI
         // 2.6.0: a Silverwood log makes two planks by hand, as GTNH's own logs do (saws give more)
@@ -263,6 +271,12 @@ public class ValierTweaks {
     @Mod.EventHandler
     public void serverStarted(FMLServerStartedEvent event) {
         if (Loader.isModLoaded("gregtech")) XpCrafters.recipes();
+        com.valier.tweaks.adn.AdnNets.started();
+    }
+
+    @Mod.EventHandler
+    public void serverStopped(cpw.mods.fml.common.event.FMLServerStoppedEvent event) {
+        com.valier.tweaks.adn.AdnNets.stopped(); // the folios' last changes
     }
 
     @Mod.EventHandler

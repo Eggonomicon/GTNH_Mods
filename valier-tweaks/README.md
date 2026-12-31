@@ -1239,6 +1239,46 @@ ever, and animals already there stay. Setting: `pdimNoAnimals` (default true).
 
 Personal Space is optional: without it, `/pdim peaceful` simply finds no personal dimensions.
 
+## Arcane Dimensional Network (2.25.0)
+
+![The network](docs/screenshots-2250/arcane-dimensional-network.png)
+
+One store for a whole team's items, without cables, channels or power. Three blocks and nine folios, from HV on.
+
+- **Astral Loom**: holds a network together. One for each network name. Valier pipes, hoppers and an ME Storage Bus work on it and reach everything.
+- **Folio Vault**: holds 8 folios. Anywhere, in any dimension, also while its chunk is not loaded.
+- **Scrying Glass**: shows everything, searches by name and `@mod`, sorts by amount, name or mod. Its crafting grid fills itself again from the network, and NEI's `+` lays recipes in it.
+- Blocks of one team with the same network name belong together. The name is `Main` until changed in a block's menu. A Loom taken away leaves the network dark; nothing is lost.
+
+| Folio | Items | Kinds |
+|---|---|---|
+| Linen (HV) | 1,048,576 | 512 |
+| Silverleaf (EV) | 16,777,216 | 1,024 |
+| Runed (IV) | 268,435,456 | 2,048 |
+| Astral (LuV) | 4.29 billion | 4,096 |
+| Celestial (ZPM) | 68.7 billion | 8,192 |
+| Cosmic (UV) | 1.1 trillion | 16,384 |
+| Infinite (UHV) | 17.6 trillion | 32,768 |
+| Transcendent (UEV) | 1,126 trillion | 65,536 |
+| Eternal (UMV) | 288,230 trillion | 262,144 |
+
+**Server time.** Nothing ticks. `selftest adnperf` holds the same 5,040 kinds in an ME network of 8 drives and 80 cells and in one Vault, on the same server:
+
+| | ME network | Arcane Dimensional Network |
+|---|---|---|
+| Standing idle, a tick | 1.1 to 1.8 µs | 0.02 to 0.04 µs |
+| One stack in or out | 10 to 13 µs | 0.07 to 0.1 µs |
+| 64 stacks a tick, one player looking | 745 to 970 µs | 14 to 25 µs |
+| Saving, held up in the tick | 4.7 to 5.9 ms | 0.4 to 0.7 ms |
+
+With 100,000 kinds, which would take 1,588 ME cells: 0.3 to 0.5 µs a stack, and 17 to 18 ms in the tick to save all of them. This ME network is drives only: no buses, no terminals, no autocrafting.
+
+**Where things are kept.** In `<world>/valier_folios/<number>.dat`, with the version before it as `.old`. The folio item only carries its number, so a full one is as small as an empty one. Changed folios are copied when the world saves and written on another thread. If a file can't be read, the one before it is used; if neither can, the folio stays shut and its files are left alone. Kinds from a mod that is missing are kept in the file.
+
+**Commands** (operators): `/valiertweaks folios` lists every folio, `/valiertweaks folios give <start of its number>` makes a lost one's item again.
+
+Not in it yet: fluids and essentia, crafting on demand, a wireless Glass, and Valier barrels as part of a network. Hoppers and other mods' pipes can only put in. Existing ME networks are not changed.
+
 ## Stillpoint Forge (2.25.0)
 
 - **Stillpoint Forge** (9 x 9 x 7): GregTech's five Bose-Einstein machines in one. Every recipe straight from molten fluids and parts, for half the EU and twice as fast with the same nanites.

@@ -17,6 +17,9 @@ public final class ModBlocks {
     public static com.valier.tweaks.storage.BlockBarrel barrel;
     public static com.valier.tweaks.storage.ItemBarrelUpgrade barrelUpgrade;
     public static com.valier.tweaks.storage.BlockBarrelController barrelController;
+    /** 2.25.0: the Arcane Dimensional Network. */
+    public static com.valier.tweaks.adn.BlockAdn adn;
+    public static com.valier.tweaks.adn.ItemFolio folio;
     /** 2.14.0; the essentia barrel only with Thaumcraft (else null). */
     public static com.valier.tweaks.storage.BlockTankBarrel fluidBarrel, essentiaBarrel;
     /** 2.15.0; the essentia controller only with Thaumcraft (else null). */
@@ -117,6 +120,15 @@ public final class ModBlocks {
             GameRegistry.registerTileEntity(com.valier.tweaks.storage.TileEssentiaController.class,
                 ValierTweaks.MODID + ".EssentiaController");
         }
+        adn = new com.valier.tweaks.adn.BlockAdn(); // 2.25.0
+        adn.setCreativeTab(tab);
+        GameRegistry.registerBlock(adn, com.valier.tweaks.adn.BlockAdn.Items.class, "adn");
+        GameRegistry.registerTileEntity(com.valier.tweaks.adn.TileLoom.class, ValierTweaks.MODID + ".AstralLoom");
+        GameRegistry.registerTileEntity(com.valier.tweaks.adn.TileVault.class, ValierTweaks.MODID + ".FolioVault");
+        GameRegistry.registerTileEntity(com.valier.tweaks.adn.TileGlass.class, ValierTweaks.MODID + ".ScryingGlass");
+        folio = new com.valier.tweaks.adn.ItemFolio();
+        folio.setCreativeTab(tab);
+        GameRegistry.registerItem(folio, "folio");
         arcaneBoiler = new com.valier.tweaks.machine.BlockArcaneBoiler(); // 2.18.0
         arcaneBoiler.setCreativeTab(tab);
         GameRegistry.registerBlock(arcaneBoiler, com.valier.tweaks.machine.ItemBlockMagic.class, "arcane_boiler");

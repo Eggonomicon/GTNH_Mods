@@ -37,136 +37,136 @@
       "questIDLow:4": -4812991852333077975,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 198,
-      "y:3": 72
+      "x:3": 282,
+      "y:3": 156
      },
      "2:10": {
       "questIDHigh:4": 7781736080738505394,
       "questIDLow:4": -6337171296094792848,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 198,
-      "y:3": 114
+      "x:3": 282,
+      "y:3": 198
      },
      "3:10": {
       "questIDHigh:4": -1372197166805461176,
       "questIDLow:4": -4855991855434346510,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 198,
-      "y:3": 30
+      "x:3": 282,
+      "y:3": 114
      },
      "4:10": {
       "questIDHigh:4": -2281014007207732625,
       "questIDLow:4": -6527162387812218125,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 156,
-      "y:3": 114
+      "x:3": 324,
+      "y:3": 198
      },
      "5:10": {
       "questIDHigh:4": -3209261867202554496,
       "questIDLow:4": -5372907332120775064,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 198,
-      "y:3": 156
+      "x:3": 282,
+      "y:3": 240
      },
      "6:10": {
       "questIDHigh:4": -6489837328143593052,
       "questIDLow:4": -7523118580242874424,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 156,
-      "y:3": 156
+      "x:3": 324,
+      "y:3": 240
      },
      "7:10": {
       "questIDHigh:4": -7361805311760837893,
       "questIDLow:4": -7340149844350025433,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 156,
-      "y:3": 30
+      "x:3": 324,
+      "y:3": 114
      },
      "8:10": {
       "questIDHigh:4": -6436647643621204823,
       "questIDLow:4": -4702504065762278837,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 156,
-      "y:3": 72
+      "x:3": 324,
+      "y:3": 156
      },
      "9:10": {
       "questIDHigh:4": 11301123837876201,
       "questIDLow:4": -6123257232574396140,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 114,
-      "y:3": 72
+      "x:3": 366,
+      "y:3": 156
      },
      "10:10": {
       "questIDHigh:4": -5920388102667150873,
       "questIDLow:4": -7734949870558962083,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 72,
-      "y:3": 72
+      "x:3": 408,
+      "y:3": 156
      },
      "11:10": {
       "questIDHigh:4": -7605759710302675836,
       "questIDLow:4": -7862643874550322822,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 114,
-      "y:3": 114
+      "x:3": 366,
+      "y:3": 198
      },
      "12:10": {
       "questIDHigh:4": 798651350976909848,
       "questIDLow:4": -7813839681245281407,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 72,
-      "y:3": 114
+      "x:3": 408,
+      "y:3": 198
      },
      "13:10": {
       "questIDHigh:4": 826965026822053073,
       "questIDLow:4": -8204764767260862924,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 72,
-      "y:3": 156
+      "x:3": 408,
+      "y:3": 240
      },
      "14:10": {
       "questIDHigh:4": -6643482430497464938,
       "questIDLow:4": -8333615419647352723,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 30,
-      "y:3": 114
+      "x:3": 450,
+      "y:3": 198
      },
      "15:10": {
       "questIDHigh:4": 2164676259272153117,
       "questIDLow:4": -5802200629418634686,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": -12,
-      "y:3": 114
+      "x:3": 492,
+      "y:3": 198
      },
      "16:10": {
       "questIDHigh:4": 2666294762560312360,
       "questIDLow:4": -8246050796136136264,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": -12,
-      "y:3": 156
+      "x:3": 492,
+      "y:3": 240
      },
      "17:10": {
       "questIDHigh:4": 393851174003760068,
       "questIDLow:4": -5544203488116811320,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 30,
-      "y:3": 156
+      "x:3": 450,
+      "y:3": 240
      },
      "18:10": {
       "questIDHigh:4": -5978369779621079358,
@@ -317,7 +317,7 @@
       "questIDLow:4": -7622596665476005290,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 282,
+      "x:3": 156,
       "y:3": 114
      },
      "37:10": {
@@ -325,111 +325,111 @@
       "questIDLow:4": -4807765114968097814,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 324,
-      "y:3": 114
+      "x:3": 156,
+      "y:3": 156
      },
      "38:10": {
       "questIDHigh:4": 1159489190491281471,
       "questIDLow:4": -7243004166483593807,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 240,
-      "y:3": 114
+      "x:3": 156,
+      "y:3": 72
      },
      "39:10": {
       "questIDHigh:4": -8257854611789095949,
       "questIDLow:4": -6532711302633228955,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 240,
-      "y:3": 156
+      "x:3": 114,
+      "y:3": 72
      },
      "40:10": {
       "questIDHigh:4": 7161016602925552647,
       "questIDLow:4": -6792083622450973981,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 366,
-      "y:3": 114
+      "x:3": 156,
+      "y:3": 198
      },
      "41:10": {
       "questIDHigh:4": -1720709735949706314,
       "questIDLow:4": -8725678964387590237,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 282,
-      "y:3": 156
+      "x:3": 114,
+      "y:3": 114
      },
      "42:10": {
       "questIDHigh:4": -7522571069625510284,
       "questIDLow:4": -9209600871258672033,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 282,
-      "y:3": 198
+      "x:3": 72,
+      "y:3": 114
      },
      "43:10": {
       "questIDHigh:4": 3849809573006430780,
       "questIDLow:4": -4914984202707567511,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 282,
-      "y:3": 240
+      "x:3": 30,
+      "y:3": 114
      },
      "44:10": {
       "questIDHigh:4": 2815187167267279068,
       "questIDLow:4": -7419507162858567770,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 282,
-      "y:3": 282
+      "x:3": -12,
+      "y:3": 114
      },
      "45:10": {
       "questIDHigh:4": -8532652080729793803,
       "questIDLow:4": -7784369720802282673,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 324,
-      "y:3": 282
+      "x:3": -12,
+      "y:3": 156
      },
      "46:10": {
       "questIDHigh:4": 7379010807682915936,
       "questIDLow:4": -7896586073013493347,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 366,
-      "y:3": 282
+      "x:3": -12,
+      "y:3": 198
      },
      "47:10": {
       "questIDHigh:4": 8409023948998269414,
       "questIDLow:4": -8274593778688077826,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 366,
-      "y:3": 240
+      "x:3": 30,
+      "y:3": 198
      },
      "48:10": {
       "questIDHigh:4": -6938402742436012520,
       "questIDLow:4": -8664810712839033559,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 324,
-      "y:3": 240
+      "x:3": 30,
+      "y:3": 156
      },
      "49:10": {
       "questIDHigh:4": -9029941542224961677,
       "questIDLow:4": -6303476121453531760,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 324,
-      "y:3": 198
+      "x:3": 72,
+      "y:3": 156
      },
      "50:10": {
       "questIDHigh:4": 1644434347782199445,
       "questIDLow:4": -4873537756767881810,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 366,
+      "x:3": 72,
       "y:3": 198
      },
      "51:10": {
@@ -437,15 +437,15 @@
       "questIDLow:4": -6821006578081399765,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 366,
-      "y:3": 156
+      "x:3": 114,
+      "y:3": 198
      },
      "52:10": {
       "questIDHigh:4": -1634206773912249941,
       "questIDLow:4": -5636753557195169858,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 324,
+      "x:3": 114,
       "y:3": 156
      },
      "53:10": {
@@ -454,7 +454,63 @@
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 240,
+      "y:3": 114
+     },
+     "54:10": {
+      "questIDHigh:4": -3426352762786262101,
+      "questIDLow:4": -8756837173904897395,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 240,
       "y:3": 30
+     },
+     "55:10": {
+      "questIDHigh:4": 3110302544030882492,
+      "questIDLow:4": -8824687297726419099,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 198,
+      "y:3": 30
+     },
+     "56:10": {
+      "questIDHigh:4": 217309346415530131,
+      "questIDLow:4": -6607833292644366603,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 156,
+      "y:3": 30
+     },
+     "57:10": {
+      "questIDHigh:4": -2331354096044253761,
+      "questIDLow:4": -5992909964453395076,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 198,
+      "y:3": -12
+     },
+     "58:10": {
+      "questIDHigh:4": -1916335126927288327,
+      "questIDLow:4": -7817491114835051769,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 114,
+      "y:3": 30
+     },
+     "59:10": {
+      "questIDHigh:4": -54711773971983487,
+      "questIDLow:4": -8404644249965054236,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 156,
+      "y:3": -12
+     },
+     "60:10": {
+      "questIDHigh:4": -3973891007869856634,
+      "questIDLow:4": -6916585344015661202,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 198,
+      "y:3": 72
      }
     }
    }
@@ -8956,6 +9012,752 @@
    "questIDHigh:4": -2669064972737750946,
    "questIDLow:4": -4713872964488369432,
    "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -6116582967261242733,
+     "questIDLow:4": -7353412893166052931
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 160
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Craft an §6Astral Loom§r and set it down.\n\n§eWhy:§r One place for all your items, with no cables, no channels and no power. It is also far lighter on the server: a stack in or out takes about a hundredth of the time an ME network needs, and nothing happens at all while nothing moves.\n\n1. By hand: HV hull, 2 HV emitters, an HV field generator, 2 HV circuits and 3 brass plates. The assembler needs fewer.\n2. Set it down. It holds together the network called §6Main§r, which is your whole team's.\n3. The Loom stores nothing itself. Next come a §6Folio Vault§r with a §6Folio§r, and a §6Scrying Glass§r to look inside.\n4. A network has one Loom. A second one stands idle until you give it another name.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:adn"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 1,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lThe Arcane Dimensional Network",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -3426352762786262101,
+   "questIDLow:4": -8756837173904897395,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:adn"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -3426352762786262101,
+     "questIDLow:4": -8756837173904897395
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Craft a §6Folio Vault§r and a §6Linen Folio§r.\n\n§eWhy:§r Folios are what your items are kept in. A Linen Folio holds 1,048,576 items of up to 512 kinds: as many kinds as 8 ME cells and a bit more.\n\n1. Vault: HV hull, HV sensor, 2 HV circuits, 2 chests and 3 brass plates.\n2. Folio: a book, an HV emitter, an HV sensor, 2 HV circuits and 4 stainless steel plates.\n3. Set the Vault anywhere: next to the Loom, across the base or in another dimension. Nothing has to touch.\n4. Right-click it and put the folio in one of its 8 places. You see the folio on the Vault's front.\n5. Any mix of kinds goes in: a kind takes one place in the folio, no matter how many items of it there are.\n\n[note]Vaults keep working while their chunk is not loaded.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 1,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:adn"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 1,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lFolio Vault",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 3110302544030882492,
+   "questIDLow:4": -8824687297726419099,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:adn"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:folio"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 3110302544030882492,
+     "questIDLow:4": -8824687297726419099
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Craft a §6Scrying Glass§r and find something in it.\n\n§eWhy:§r It shows everything in the network, with a crafting grid that fills itself again from what is stored.\n\n1. Glass: HV hull, HV sensor, 2 glass, 2 HV circuits and 3 brass plates.\n2. §6Click§r an item for a stack, §6right-click§r for half, §6shift-click§r to send a stack to your inventory. Click the list with something in hand to store it.\n3. Type to search, or §6@§r and a mod's name. The two buttons change the order.\n4. §6Shift and the wheel§r down takes one item at a time. Up puts one back.\n5. In NEI, press §6+§r on a crafting recipe: the parts come from the network and from your inventory.\n6. Shift-click the result to craft a whole stack. The button left of the grid puts the parts back.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 2,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:adn"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 1,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lScrying Glass",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 217309346415530131,
+   "questIDLow:4": -6607833292644366603,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:adn"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 3110302544030882492,
+     "questIDLow:4": -8824687297726419099
+    },
+    "1:10": {
+     "questIDHigh:4": 7781736080738505394,
+     "questIDLow:4": -6337171296094792848,
+     "type:1": 1
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Connect the Loom to your machines.\n\n§eWhy:§r Every part of the network is reached through the Loom, so one pipe or one ME bus on it reaches all of it.\n\n1. §6Valier pipes§r on the Loom: §9Push§r stores, §6Pull§r takes what is on its Allow list, §5Request§r on a machine keeps it stocked from the network. Wireless pipes do the same from anywhere.\n2. §6Hoppers§r and other mods' pipes put items into the Loom. They can't take out: use a Valier pipe or AE2 for that.\n3. §6AE2§r: put an ME Storage Bus on the Loom. Your ME network then sees, fills and takes everything here, and can craft with it.\n4. Moving over: set that storage bus to a higher priority than your drives, so new items go here first. Then move the old ones when you like.\n\n[note]Don't put a Valier network behind two storage buses of one ME network: AE2 would count it twice.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 2,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:item_pipe"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lPipes, Hoppers and AE2",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -2331354096044253761,
+   "questIDLow:4": -5992909964453395076,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 217309346415530131,
+     "questIDLow:4": -6607833292644366603
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Learn how networks are named.\n\n§eWhy:§r A second name is a second store: one for mob drops, say, so they don't fill up the main one.\n\n1. Each Loom, Vault and Glass shows its network's name in its menu. Type another and press §6Join§r, or Enter on a Glass.\n2. Blocks of your team with the same name are one network, in every dimension.\n3. Only your team can open them.\n4. Take the Loom away and the network goes dark: nothing goes in or out, and nothing is lost. Put it back and all is there.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:adn"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lOne Team, Many Networks",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -1916335126927288327,
+   "questIDLow:4": -7817491114835051769,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardI"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "index:3": 0,
+     "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 217309346415530131,
+     "questIDLow:4": -6607833292644366603
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 213
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Craft a §6Silverleaf§r or a §6Runed Folio§r.\n\n§eWhy:§r Each tier holds at least 16 times the items and twice the kinds, for about the same work. One Eternal Folio holds as many kinds as 4,161 ME cells.\n\nLinen (HV): 1,048,576 items, 512 kinds\nSilverleaf (EV): 16.8 million, 1,024\nRuned (IV): 268 million, 2,048\nAstral (LuV): 4.3 billion, 4,096\nCelestial (ZPM): 68.7 billion, 8,192\nCosmic (UV): 1.1 trillion, 16,384\nInfinite (UHV): 17.6 trillion, 32,768\nTranscendent (UEV): 1,126 trillion, 65,536\nEternal (UMV): 288,230 trillion, 262,144\n\n1. Each is a book with its tier's emitter, sensor, circuits and plates.\n2. To change over, put the new folio in the same Vault and §6shift-click§r the old one's number: it empties into the others.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 2,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:folio"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lLarger Folios",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -54711773971983487,
+   "questIDLow:4": -8404644249965054236,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 8,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardII"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:folio"
+      },
+      "1:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:folio"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 3110302544030882492,
+     "questIDLow:4": -8824687297726419099
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eGoal:§r Learn what happens to a folio you carry.\n\n§eWhy:§r What is stored stays with its folio, so know where your folios are.\n\n1. A folio keeps everything when you take it out, and you can carry it to another Vault or give it away. Its tooltip says how much is in it.\n2. The items themselves are in the world's own files, not in the folio item. A full folio is as small as an empty one.\n3. A broken Vault drops its folios with everything in them.\n4. A folio burned or lost? What was in it is still in the world's files. An admin can make its item again: §6/valiertweaks folios§r lists them all, §6/valiertweaks folios give§r and the first letters of its number brings one back.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:folio"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lKeeping It Safe",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": -3973891007869856634,
+   "questIDLow:4": -6916585344015661202,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 6,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 5,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizardI"
+      }
+     }
+    }
+   },
    "tasks:9": {
     "0:10": {
      "index:3": 0,
@@ -39929,5 +40731,5 @@
    }
   }
  ],
- "version": "9961d72d26c26c03"
+ "version": "35cde7ac05d4bbd4"
 }

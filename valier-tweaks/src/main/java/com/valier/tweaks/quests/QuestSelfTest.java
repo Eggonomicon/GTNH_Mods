@@ -236,6 +236,10 @@ public final class QuestSelfTest {
         if (name.startsWith("arcane_machine")) return Math.min(com.valier.tweaks.machine.SoloKind.PAGE, com.valier.tweaks.machine.SoloKind.ALL.length - page * com.valier.tweaks.machine.SoloKind.PAGE) - 1;
         if (name.startsWith("grand_machine")) return Math.min(com.valier.tweaks.machine.GrandKind.PAGE, com.valier.tweaks.machine.GrandKind.ALL.length - page * com.valier.tweaks.machine.GrandKind.PAGE) - 1;
         switch (name) {
+            case "adn": // 2.25.0
+                return com.valier.tweaks.adn.BlockAdn.KINDS - 1;
+            case "folio":
+                return com.valier.tweaks.adn.FolioTier.COUNT - 1;
             case "item_pipe":
             case "fluid_pipe":
             case "essentia_pipe":

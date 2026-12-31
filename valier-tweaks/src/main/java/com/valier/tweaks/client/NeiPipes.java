@@ -14,6 +14,7 @@ public final class NeiPipes implements INEIGuiHandler {
 
     public static void register() {
         API.registerNEIGuiHandler(new NeiPipes());
+        NeiGlass.register(); // 2.25.0
     }
 
     @Override

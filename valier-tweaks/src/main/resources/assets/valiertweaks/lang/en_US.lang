@@ -1256,3 +1256,18 @@ tile.valiertweaks.astral_mnemonic_engine.name=Astral Mnemonic Engine
 tile.valiertweaks.runic_metalworks.name=Runic Metalworks
 tile.valiertweaks.astral_separatorium.name=Astral Separatorium
 tile.valiertweaks.cinder_manufactory.name=Cinder Manufactory
+
+# 2.25.0: the Arcane Dimensional Network
+tile.valiertweaks.astral_loom.name=Astral Loom
+tile.valiertweaks.folio_vault.name=Folio Vault
+tile.valiertweaks.scrying_glass.name=Scrying Glass
+tile.valiertweaks.adn.name=Arcane Dimensional Network
+item.valiertweaks.folio.linen.name=Linen Folio (HV)
+item.valiertweaks.folio.silverleaf.name=Silverleaf Folio (EV)
+item.valiertweaks.folio.runed.name=Runed Folio (IV)
+item.valiertweaks.folio.astral.name=Astral Folio (LuV)
+item.valiertweaks.folio.celestial.name=Celestial Folio (ZPM)
+item.valiertweaks.folio.cosmic.name=Cosmic Folio (UV)
+item.valiertweaks.folio.infinite.name=Infinite Folio (UHV)
+item.valiertweaks.folio.transcendent.name=Transcendent Folio (UEV)
+item.valiertweaks.folio.eternal.name=Eternal Folio (UMV)

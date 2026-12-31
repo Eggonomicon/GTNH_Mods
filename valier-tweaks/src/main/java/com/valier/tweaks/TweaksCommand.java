@@ -67,6 +67,10 @@ public class TweaksCommand extends CommandBase {
             for (String line : RevertBlocks.run()) sender.addChatMessage(new net.minecraft.util.ChatComponentText(line));
             return;
         }
+        if (args.length >= 1 && "folios".equals(args[0])) { // 2.25.0: the ADN's folios, and a lost one's item back
+            for (String line : com.valier.tweaks.adn.AdnNets.command(sender, args)) sender.addChatMessage(new net.minecraft.util.ChatComponentText(line));
+            return;
+        }
         if (args.length >= 1 && "cost".equals(args[0])) {
             java.util.List<String> lines = ValierCost.report();
             for (int i = 0; i < lines.size(); i++) {

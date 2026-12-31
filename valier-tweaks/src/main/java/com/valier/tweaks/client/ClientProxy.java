@@ -34,6 +34,10 @@ public class ClientProxy extends CommonProxy {
         com.valier.tweaks.machine.BlockGrandPart.renderId = RenderingRegistry.getNextAvailableRenderId();
         RenderingRegistry.registerBlockHandler(grand);
         cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.machine.TileGrandMachine.class, grand);
+        com.valier.tweaks.adn.BlockAdn.renderId = RenderingRegistry.getNextAvailableRenderId(); // 2.25.0
+        RenderAdn networks = new RenderAdn();
+        RenderingRegistry.registerBlockHandler(networks);
+        cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.adn.TileAdn.class, networks);
         com.valier.tweaks.grid.BlockGrid.renderId = RenderingRegistry.getNextAvailableRenderId();
         RenderingRegistry.registerBlockHandler(new RenderGrid(com.valier.tweaks.grid.BlockGrid.renderId)); // network colours
         cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.storage.TileBarrel.class,
@@ -155,6 +159,11 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void sourceTick(com.valier.tweaks.machine.TileMagicSource source) {
         RenderMagicSource.tick(source);
+    }
+
+    @Override
+    public Object adnGui(net.minecraft.inventory.Container c) {
+        return c instanceof com.valier.tweaks.adn.GlassMenu ? new GuiGlass((com.valier.tweaks.adn.GlassMenu) c) : new GuiAdn((com.valier.tweaks.adn.AdnMenu) c);
     }
 
     @Override

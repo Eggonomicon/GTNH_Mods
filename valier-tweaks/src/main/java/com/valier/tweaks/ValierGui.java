@@ -11,7 +11,7 @@ import cpw.mods.fml.common.network.IGuiHandler;
 public final class ValierGui implements IGuiHandler {
 
     public static final int LOOT = 20, BARREL = 21, SATCHEL = 22, GRID = 23, BARREL_CONTROLLER = 24, TANK_BARREL = 25,
-        TANK_CONTROLLER = 26, BOILER = 27, MAGIC_SOURCE = 28, STEAM_MACHINE = 29, SOLO_MACHINE = 30;
+        TANK_CONTROLLER = 26, BOILER = 27, MAGIC_SOURCE = 28, STEAM_MACHINE = 29, SOLO_MACHINE = 30, ADN = 31;
 
     private final PipeGui pipes = new PipeGui();
 
@@ -32,6 +32,7 @@ public final class ValierGui implements IGuiHandler {
         if (id == SOLO_MACHINE) return com.valier.tweaks.machine.SoloMenu.server(player, world, x, y, z);
         if (id == MAGIC_SOURCE) return com.valier.tweaks.machine.SourceMenu.server(player, world, x, y, z);
         if (id == GRID) return com.valier.tweaks.grid.GridMenu.server(player, world, x, y, z);
+        if (id == ADN) return com.valier.tweaks.adn.AdnMenu.server(player, world, x, y, z);
         if (id == SATCHEL) return satchel(player, x) ? new com.valier.tweaks.storage.SatchelMenu(player, x) : null;
         return pipes.getServerGuiElement(id, player, world, x, y, z);
     }
@@ -50,6 +51,7 @@ public final class ValierGui implements IGuiHandler {
         if (id == SOLO_MACHINE) return ValierTweaks.proxy.soloGui(com.valier.tweaks.machine.SoloMenu.client(player, world, x, y, z));
         if (id == MAGIC_SOURCE) return ValierTweaks.proxy.sourceGui(com.valier.tweaks.machine.SourceMenu.client(player, world, x, y, z));
         if (id == GRID) return ValierTweaks.proxy.gridGui(com.valier.tweaks.grid.GridMenu.client(player, world, x, y, z));
+        if (id == ADN) return ValierTweaks.proxy.adnGui(com.valier.tweaks.adn.AdnMenu.client(player, world, x, y, z));
         if (id == SATCHEL) return satchel(player, x) ? ValierTweaks.proxy.satchelGui(new com.valier.tweaks.storage.SatchelMenu(player, x)) : null;
         return pipes.getClientGuiElement(id, player, world, x, y, z);
     }
