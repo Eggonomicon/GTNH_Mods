@@ -69,6 +69,17 @@ public final class OuterStore implements BarrelStore.Watcher {
         return tank.voidOverflow ? n : fits;
     }
 
+    /** It destroys what doesn't fit. */
+    public boolean voids() {
+        return item != null ? item.voidOverflow : tank.voidOverflow;
+    }
+
+    /** How much more there really is room for. */
+    public long space() {
+        if (raw() == null) return 0;
+        return item == null ? tank.room() : item.creative ? 0 : Math.max(0, item.capacity() - item.count);
+    }
+
     /** Takes up to n out; returns how much. */
     public long take(long n, boolean simulate) {
         long k = Math.min(n, amount());

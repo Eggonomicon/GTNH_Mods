@@ -22,13 +22,20 @@ final class Plan {
     Map<Rite, Long> crafts = new LinkedHashMap<>();
     /** Made beyond what was asked for. */
     private Map<AdnKey, Long> spare = new LinkedHashMap<>();
+    /** For what is kept in stock: it leaves alone what other kept amounts need, or two of them made of each other never end. */
+    private final boolean stock;
     private final Set<Rite> open = new HashSet<>();
     /** It gave up: more than 20,000 recipes looked at. */
     boolean tooLong;
     int steps;
 
     Plan(AdnNet net, AdnKey what, long count) {
+        this(net, what, count, false);
+    }
+
+    Plan(AdnNet net, AdnKey what, long count, boolean stock) {
         this.net = net;
+        this.stock = stock;
         this.what = what;
         this.count = Math.max(1, Math.min(MOST, count));
         make(what, this.count);
@@ -42,8 +49,16 @@ final class Plan {
         return a > 0 && b > MOST / a ? MOST : a * b;
     }
 
-    /** n of k from what is over, then from the network, then made. */
-    private boolean need(AdnKey k, long n) {
+    /** How many of k it may take. None of what it is to make: ingots pressed into blocks to get ingots are a round trip. */
+    private long there(AdnKey k, boolean back) {
+        if (back) return net.amount(k);
+        if (k.equals(what)) return 0;
+        Level l = stock ? net.levels.get(k) : null;
+        return l == null ? net.amount(k) : Math.max(0, net.amount(k) - l.keep);
+    }
+
+    /** n of k from what is over, then from the network, then made; back: it gets it back. */
+    private boolean need(AdnKey k, long n, boolean back) {
         Long over = spare.get(k);
         if (over != null) {
             long s = Math.min(over, n);
@@ -52,7 +67,7 @@ final class Plan {
             else spare.put(k, over - s);
             if (n == 0) return true;
         }
-        long had = used.getOrDefault(k, 0L), stock = Math.min(n, net.amount(k) - had);
+        long had = used.getOrDefault(k, 0L), stock = Math.min(n, there(k, back) - had);
         if (stock > 0) {
             used.put(k, had + stock);
             n -= stock;
@@ -60,12 +75,19 @@ final class Plan {
         return n <= 0 || make(k, n);
     }
 
+    /** In use further up, or it uses up the very thing that is to be made. */
+    private boolean shut(Rite r) {
+        if (open.contains(r)) return true;
+        for (AdnKey i : r.in) if (i.equals(what) && r.back(i) == 0) return true;
+        return false;
+    }
+
     private boolean make(AdnKey k, long n) {
         if (++steps > STEPS || open.size() > DEPTH) tooLong = true;
         List<Rite> how = tooLong ? null : net.makers.get(k);
         Rite only = null;
         int able = 0;
-        if (how != null) for (Rite r : how) if (!open.contains(r)) {
+        if (how != null) for (Rite r : how) if (!shut(r)) {
             if (only == null) only = r;
             able++;
         }
@@ -78,7 +100,7 @@ final class Plan {
         Map<AdnKey, Long> u = used, m = missing, s = spare;
         Map<Rite, Long> c = crafts;
         for (Rite r : how) {
-            if (open.contains(r)) continue;
+            if (shut(r)) continue;
             used = new LinkedHashMap<>(u);
             missing = new LinkedHashMap<>(m);
             spare = new LinkedHashMap<>(s);
@@ -105,7 +127,7 @@ final class Plan {
             long back = r.back(r.in[i]), all = times(r.need[i], times);
             // What comes back (a mould, a catalyst) is only needed once
             if (back > 0) all = Math.min(MOST, r.need[i] + times(Math.max(0, r.need[i] - back), times - 1));
-            ok &= need(r.in[i], all);
+            ok &= need(r.in[i], all, back > 0);
         }
         open.remove(r);
         for (int i = 0; i < r.out.length; i++) {

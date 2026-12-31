@@ -76,6 +76,8 @@ public final class AdnNet implements ManyStorage {
         long total;
         /** An Envoy knows how to make it. */
         boolean made;
+        /** So many are kept in stock, or null. */
+        Level level;
         private int at;
         private boolean marked;
         /** What AE2 was last told, and its own stack for it. */
@@ -95,7 +97,7 @@ public final class AdnNet implements ManyStorage {
         }
 
         private boolean gone() {
-            return cells.isEmpty() && links == null && !made;
+            return cells.isEmpty() && links == null && !made && level == null;
         }
 
         private void recount() {
@@ -198,6 +200,10 @@ public final class AdnNet implements ManyStorage {
     final List<Job> jobs = new ArrayList<>();
     final Map<AdnKey, List<Job>> due = new HashMap<>();
     int lastJob;
+    /** Kinds of which so many are kept (saved); the number moves with every one set or taken away. */
+    final Map<AdnKey, Level> levels = new LinkedHashMap<>();
+    int levelsVersion;
+    private long recipes;
 
     final Set<Viewer> viewers = new LinkedHashSet<>();
     private final ArrayList<Entry> changed = new ArrayList<>();
@@ -223,6 +229,7 @@ public final class AdnNet implements ManyStorage {
     public int kinds() {
         int n = listed();
         for (AdnKey k : makers.keySet()) if (index.get(k).total <= 0) n--;
+        for (AdnKey k : levels.keySet()) if (index.get(k).total <= 0 && !index.get(k).made) n--;
         return n;
     }
 
@@ -300,6 +307,7 @@ public final class AdnNet implements ManyStorage {
         if (at.contains(e)) return;
         at.add(e);
         if (at.size() > 1) return;
+        recipes++;
         for (AdnKey k : r.out) {
             makers.computeIfAbsent(k, q -> new ArrayList<>(1))
                 .add(r);
@@ -315,6 +323,7 @@ public final class AdnNet implements ManyStorage {
         List<TileEnvoy> at = known.get(r);
         if (at == null || !at.remove(e) || !at.isEmpty()) return;
         known.remove(r);
+        recipes++;
         for (AdnKey k : r.out) {
             List<Rite> l = makers.get(k);
             if (l == null || !l.remove(r) || !l.isEmpty()) continue;
@@ -325,6 +334,61 @@ public final class AdnNet implements ManyStorage {
             mark(x);
             if (x.gone()) remove(x);
         }
+    }
+
+    // ---- kept in stock -----------------------------------------------------------------------------------------------------
+
+    /** So many of k are kept from now on; 0: no longer. False when there are too many such kinds. */
+    boolean keep(AdnKey k, long n) {
+        Level l = levels.get(k);
+        if (n <= 0) {
+            if (l == null) return true;
+            levels.remove(k);
+            levelsVersion++;
+            l.gone();
+            if (l.job != null) l.job.cancel();
+            Entry e = index.get(k);
+            e.level = null;
+            mark(e);
+            if (e.gone()) remove(e);
+        } else {
+            if (l == null) {
+                if (levels.size() >= Level.MOST) return false;
+                l = new Level(this, k.kept(), n);
+                hang(l);
+            }
+            l.keep = n;
+            l.paused = false;
+            levelsVersion++;
+            l.check();
+        }
+        AdnNets.changed();
+        return true;
+    }
+
+    void hang(Level l) {
+        levels.put(l.key, l);
+        Entry e = index.get(l.key);
+        if (e == null) e = add(l.key);
+        e.level = l;
+    }
+
+    /** For how many more of k there is room, not counting what a barrel would destroy. */
+    long space(AdnKey k, long n) {
+        Entry e = now(k);
+        long left = n;
+        if (e != null && e.links != null) for (Link l : e.links) {
+            left -= Math.min(left, l.store.space());
+            if (l.store.voids()) return n - left; // nothing gets past it
+        }
+        return insert(k, n, true);
+    }
+
+    /** Another number whenever anything in it changed, or what can be made. */
+    long version() {
+        long n = recipes;
+        for (long v : versions) n += v;
+        return n;
     }
 
     List<TileEnvoy> envoys(Rite r) {
@@ -573,6 +637,11 @@ public final class AdnNet implements ManyStorage {
         return loom == null || s == null || s.getItem() == null ? null : now(AdnKey.of(s));
     }
 
+    /** The entry of k, there or not, on or off. */
+    Entry entry(AdnKey k) {
+        return index.get(k);
+    }
+
     /** Every kind of that item and damage, whatever its NBT. */
     List<Entry> anyNbt(ItemStack s) {
         List<Entry> l = loom == null || s == null || s.getItem() == null ? null : byAnyNbt.get(new AdnKey(s.getItem(), s.getItemDamage(), null));
@@ -583,6 +652,7 @@ public final class AdnNet implements ManyStorage {
 
     private void mark(Entry e) {
         versions[e.key.kind]++;
+        if (e.level != null && e.total < e.level.keep) e.level.low();
         if (e.marked || viewers.isEmpty()) return;
         e.marked = true;
         changed.add(e);
@@ -609,6 +679,7 @@ public final class AdnNet implements ManyStorage {
         changed.clear();
         for (int i = 0; i < versions.length; i++) versions[i]++;
         for (Viewer v : viewers.toArray(new Viewer[0])) v.reset();
+        for (Level l : levels.values()) l.check();
     }
 
     // ---- for Valier pipes -------------------------------------------------------------------------------------------------

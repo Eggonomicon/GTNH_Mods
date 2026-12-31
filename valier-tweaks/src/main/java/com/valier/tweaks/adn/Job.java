@@ -71,6 +71,13 @@ final class Job {
         return j;
     }
 
+    /** One that fills up what is kept in stock. */
+    static boolean start(Level l, Plan p) {
+        Job j = start(l.net, p, null);
+        l.job = j;
+        return j != null;
+    }
+
     void join(AdnNet n) {
         net = n;
         n.jobs.add(this);
@@ -279,6 +286,14 @@ final class Job {
         net.jobs.remove(this);
         if (net.jobs.isEmpty()) AdnNets.CRAFTING.remove(net);
         AdnNets.changed();
+        Level l = level();
+        if (l != null) l.over();
+    }
+
+    /** What is kept in stock by it, or null: a player asked for it. */
+    Level level() {
+        Level l = net.levels.get(what);
+        return l != null && l.job == this ? l : null;
     }
 
     /** What it waits for, in a few words. */

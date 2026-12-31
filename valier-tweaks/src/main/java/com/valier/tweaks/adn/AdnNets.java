@@ -67,6 +67,7 @@ public final class AdnNets {
         public void readFromNBT(NBTTagCompound t) {
             NETS.clear();
             CRAFTING.clear();
+            Level.clear();
             NBTTagList nets = t.getTagList("Nets", 10);
             for (int i = 0; i < nets.tagCount(); i++) {
                 NBTTagCompound n = nets.getCompoundTagAt(i);
@@ -90,6 +91,16 @@ public final class AdnNets {
                 NBTTagList js = n.getTagList("Jobs", 10);
                 for (int k = 0; k < js.tagCount(); k++) Job.read(js.getCompoundTagAt(k))
                     .join(net);
+                NBTTagList ls = n.getTagList("Levels", 10);
+                for (int k = 0; k < ls.tagCount(); k++) {
+                    NBTTagCompound l = ls.getCompoundTagAt(k);
+                    AdnKey what = AdnKey.read(l);
+                    if (what == null) continue; // its mod is gone
+                    Level v = new Level(net, what, l.getLong("N"));
+                    v.paused = l.getBoolean("Paused");
+                    for (Job j : net.jobs) if (l.hasKey("Job") && j.id == l.getInteger("Job")) v.job = j;
+                    net.levels.put(what, v);
+                }
             }
         }
 
@@ -97,7 +108,7 @@ public final class AdnNets {
         public void writeToNBT(NBTTagCompound t) {
             NBTTagList nets = new NBTTagList();
             for (AdnNet net : NETS.values()) {
-                if (net.loom == null && net.vaults.isEmpty() && net.channels.isEmpty() && net.jobs.isEmpty()) continue;
+                if (net.loom == null && net.vaults.isEmpty() && net.channels.isEmpty() && net.jobs.isEmpty() && net.levels.isEmpty()) continue;
                 NBTTagCompound n = new NBTTagCompound();
                 n.setString("Scope", net.scope);
                 n.setString("Name", net.name);
@@ -123,6 +134,16 @@ public final class AdnNets {
                     NBTTagList js = new NBTTagList();
                     for (Job j : net.jobs) js.appendTag(j.write());
                     n.setTag("Jobs", js);
+                }
+                if (!net.levels.isEmpty()) {
+                    NBTTagList ls = new NBTTagList();
+                    for (Level v : net.levels.values()) {
+                        NBTTagCompound l = v.key.write(v.keep);
+                        if (v.paused) l.setBoolean("Paused", true);
+                        if (v.job != null) l.setInteger("Job", v.job.id);
+                        ls.appendTag(l);
+                    }
+                    n.setTag("Levels", ls);
                 }
                 nets.appendTag(n);
             }
@@ -154,6 +175,11 @@ public final class AdnNets {
         }
         for (AdnNet net : NETS.values()) for (List<UUID> ids : net.vaults.values()) for (UUID id : ids) net.mount(Folios.open(id, 0));
         barrels();
+        for (AdnNet net : NETS.values()) for (Level l : net.levels.values()
+            .toArray(new Level[0])) {
+            net.hang(l);
+            l.check();
+        }
         return true;
     }
 
@@ -402,7 +428,7 @@ public final class AdnNets {
         if (e.phase != TickEvent.Phase.END) return;
         tick++;
         boolean moved = !NETS.isEmpty() && barrelsMoved();
-        if (!moved && LOADED.isEmpty() && ACTIVE.isEmpty() && LATER.isEmpty() && CRAFTING.isEmpty() && FETCHING.isEmpty()) return;
+        if (!moved && LOADED.isEmpty() && ACTIVE.isEmpty() && LATER.isEmpty() && CRAFTING.isEmpty() && FETCHING.isEmpty() && tick < Level.due) return;
         long t0 = System.nanoTime();
         for (Runnable r; (r = LATER.poll()) != null;) r.run();
         if (!LOADED.isEmpty()) {
@@ -412,6 +438,7 @@ public final class AdnNets {
         }
         if (moved) barrels();
         if (!FETCHING.isEmpty() || !CRAFTING.isEmpty()) crafts();
+        if (tick >= Level.due) Level.run(tick);
         if (tick % 4 == 0 && !ACTIVE.isEmpty()) {
             AdnNet[] now = ACTIVE.toArray(new AdnNet[0]);
             ACTIVE.clear();
@@ -484,6 +511,7 @@ public final class AdnNets {
         HERE.clear();
         CRAFTING.clear();
         FETCHING.clear();
+        Level.clear();
         topology = channels = -1;
         data = null;
     }

@@ -49,8 +49,9 @@ public class GuiGlass extends ValierScreen {
     private long sortedAt;
     private boolean sortAgain = true, dragging;
     /** What lies over the list: nothing, how many to make, the plan for it, the jobs under way. */
-    private static final int LIST = 0, ASK = 1, PLAN = 2, JOBS = 3;
+    private static final int LIST = 0, ASK = 1, PLAN = 2, JOBS = 3, STOCK = 4;
     private int mode, line;
+    private boolean watched;
     private GlassMenu.Shown asked;
     private GuiTextField many;
 
@@ -103,15 +104,16 @@ public class GuiGlass extends ValierScreen {
             int to = k;
             Widget tab = add(-TAB, 4 + k * 23, TAB, 22, b -> show(to));
             tab.visible = () -> to != ESSENTIA || com.valier.tweaks.ModBlocks.essentiaBarrel != null; // there with Thaumcraft
-            tab.on = () -> view == to && mode != JOBS;
+            tab.on = () -> view == to && mode < JOBS;
             tab.item = () -> tabIcon(to);
             tab.tip = () -> lines(EnumChatFormatting.WHITE + VIEWS[to], TIPS[to]);
         }
-        Widget list = add(-TAB, 4 + VIEWS.length * 23, TAB, 22, b -> {
-            c.plan = null;
-            mode = JOBS;
-            line = 0;
-        });
+        Widget stock = add(-TAB, 4 + VIEWS.length * 23, TAB, 22, b -> over(STOCK));
+        stock.on = () -> mode == STOCK;
+        stock.item = () -> new ItemStack(Blocks.hopper);
+        stock.overlay = () -> c.levels.tagCount() > 0 ? String.valueOf(c.levels.tagCount()) : "";
+        stock.tip = () -> lines(EnumChatFormatting.WHITE + "Stock", "What is kept in stock: when there is less, it is made by itself.");
+        Widget list = add(-TAB, 4 + (VIEWS.length + 1) * 23, TAB, 22, b -> over(JOBS));
         list.on = () -> mode == JOBS;
         list.item = () -> new ItemStack(net.minecraft.init.Items.clock);
         list.overlay = () -> s().getInteger("Jobs") > 0 ? String.valueOf(s().getInteger("Jobs")) : "";
@@ -123,10 +125,25 @@ public class GuiGlass extends ValierScreen {
         go.text = () -> mode == ASK ? "Plan" : "Start";
         go.colour = () -> 0x90FFB0;
         go.tip = () -> mode == ASK ? lines(EnumChatFormatting.WHITE + "Work out what it takes", "Nothing is made or taken yet.") : lines(EnumChatFormatting.WHITE + "Make it");
+        Widget keep = add(138, top + 35, 48, 16, b -> {
+            if (asked == null || many.getText().trim().isEmpty()) return;
+            send(GlassMenu.KEEP, asked.id, amount());
+            over(STOCK);
+        });
+        keep.visible = () -> mode == ASK;
+        keep.text = () -> "Keep";
+        keep.colour = () -> 0xFFE090;
+        keep.tip = () -> lines(EnumChatFormatting.WHITE + "Keep this many in stock", "When there are fewer, the missing ones are made by themselves.", "0: no longer.");
         Widget back = add(138, top + 17, 48, 16, b -> show(view));
         back.visible = () -> mode != LIST;
         back.text = () -> "Back";
         back.tip = () -> lines(EnumChatFormatting.WHITE + "Back to what the network holds");
+    }
+
+    private void over(int what) {
+        c.plan = null;
+        mode = what;
+        line = 0;
     }
 
     /** One tab: what the list shows. The one shown last is shown again next time. */
@@ -156,12 +173,13 @@ public class GuiGlass extends ValierScreen {
     /** NEI keeps clear of the tabs. */
     @Override
     public boolean overTabs(int x, int y, int w, int h) {
-        return x + w > guiLeft - TAB && x < guiLeft && y + h > guiTop && y < guiTop + 4 + (VIEWS.length + 1) * 23;
+        return x + w > guiLeft - TAB && x < guiLeft && y + h > guiTop && y < guiTop + 4 + (VIEWS.length + 2) * 23;
     }
 
     /** For the dev client's pictures: one of the tabs. */
     void pictureTab(int to) {
-        show(to);
+        if (to == VIEWS.length) over(STOCK);
+        else show(to);
     }
 
     /** For the dev client's pictures: 1 asks for that thing, 2 goes on from what is shown. */
@@ -180,12 +198,19 @@ public class GuiGlass extends ValierScreen {
         asked = e;
         mode = ASK;
         c.plan = null;
-        many.setText(e.fluid != null ? "1000" : "1");
+        NBTTagCompound kept = kept(e);
+        many.setText(kept != null ? String.valueOf(kept.getLong("N")) : e.fluid != null ? "1000" : "1");
         many.setFocused(true);
         many.setCursorPositionEnd();
         many.setSelectionPos(0);
         search.setFocused(false);
         name.setFocused(false);
+    }
+
+    /** How it is kept in stock, or null. */
+    private NBTTagCompound kept(GlassMenu.Shown e) {
+        for (int i = 0; i < c.levels.tagCount(); i++) if (c.levels.getCompoundTagAt(i).getInteger("Id") == e.id) return c.levels.getCompoundTagAt(i);
+        return null;
     }
 
     private void go() {
@@ -214,7 +239,7 @@ public class GuiGlass extends ValierScreen {
     }
 
     private net.minecraft.nbt.NBTTagList cells() {
-        return mode == PLAN ? c.plan == null ? new net.minecraft.nbt.NBTTagList() : c.plan.getTagList("Lines", 10) : s().getTagList("JobList", 10);
+        return mode == PLAN ? c.plan == null ? new net.minecraft.nbt.NBTTagList() : c.plan.getTagList("Lines", 10) : mode == STOCK ? c.levels : s().getTagList("JobList", 10);
     }
 
     private int columns() {
@@ -260,18 +285,20 @@ public class GuiGlass extends ValierScreen {
                 fontRendererObj.drawStringWithShadow(number(t.getLong("N")) + unit(t), x + 20, y + 4, PART_COLOURS[t.getByte("Part")]);
                 continue;
             }
-            fontRendererObj.drawStringWithShadow(fontRendererObj.trimStringToWidth(number(t.getLong("Done")) + "/" + number(t.getLong("N")) + unit(t) + " " + com.valier.tweaks.adn.EnvoyMenu.title(t), 126), x + 20, y, 0xFFFFFF);
+            long have = t.getLong(mode == STOCK ? "Have" : "Done");
+            fontRendererObj.drawStringWithShadow(fontRendererObj.trimStringToWidth(number(have) + "/" + number(t.getLong("N")) + unit(t) + " " + com.valier.tweaks.adn.EnvoyMenu.title(t), 126), x + 20, y, mode == STOCK && have < t.getLong("N") ? 0xFFE090 : 0xFFFFFF);
             GL11.glPushMatrix();
             GL11.glScalef(.5F, .5F, 1);
             fontRendererObj.drawString(fontRendererObj.trimStringToWidth(t.getString("Why"), 250), (x + 20) * 2, (y + 10) * 2, 0xC0C0C0);
             GL11.glPopMatrix();
             fontRendererObj.drawStringWithShadow("x", x + 151, y + 3, mx >= x + 146 && cellAt(mx, my) != null && my >= y && my < y + 17 ? 0xFF6060 : 0xC06060);
         }
-        if (l.tagCount() == 0) fontRendererObj.drawStringWithShadow(mode == JOBS ? "Nothing is being made." : "", x0 + 4, y0 + 5, 0xC0C0C0);
+        if (l.tagCount() == 0) fontRendererObj.drawStringWithShadow(mode == JOBS ? "Nothing is being made." : mode == STOCK ? "Nothing is kept in stock." : "", x0 + 4, y0 + 5, 0xC0C0C0);
     }
 
     private String said() {
         if (mode == ASK) return "Enter: work out the plan";
+        if (mode == STOCK) return c.levels.tagCount() == 0 ? "Crafting tab: click one, then Keep." : "Click: change it. x: no longer";
         if (mode == JOBS) return s().getInteger("Jobs") + " under way. x: stop one";
         String t = c.plan == null ? "" : c.plan.getString("Said");
         if (!t.isEmpty() || c.plan == null) return t;
@@ -421,7 +448,11 @@ public class GuiGlass extends ValierScreen {
         if (k != null) {
             List<String> tip = lines(com.valier.tweaks.adn.EnvoyMenu.title(k));
             if (mode == PLAN) tip.add(EnumChatFormatting.GRAY + String.format("%s: %,d%s", PARTS[k.getByte("Part")], k.getLong("N"), unit(k)));
-            else {
+            else if (mode == STOCK) {
+                tip.add(EnumChatFormatting.GRAY + String.format("%,d of %,d%s in stock", k.getLong("Have"), k.getLong("N"), unit(k)));
+                tip.add(EnumChatFormatting.GRAY + k.getString("Why"));
+                tip.add(EnumChatFormatting.DARK_GRAY + "Click: another amount. The x: no longer keep it.");
+            } else {
                 tip.add(EnumChatFormatting.GRAY + String.format("%,d of %,d%s made, %,d crafts to hand out", k.getLong("Done"), k.getLong("N"), unit(k), k.getLong("Left")));
                 if (!k.getString("Why")
                     .isEmpty()) tip.add(EnumChatFormatting.GRAY + k.getString("Why"));
@@ -437,6 +468,8 @@ public class GuiGlass extends ValierScreen {
             if (e.item == null) tip.add(e.title());
             tip.add(EnumChatFormatting.GRAY + String.format(e.item != null ? "%,d in the network" : e.fluid != null ? "%,d mB in the network" : "%,d essentia in the network", e.count));
             if (e.item == null) tip.add(EnumChatFormatting.GRAY + (e.fluid != null ? "Click with a bucket, cell or tank to fill it." : "Click with a phial to fill it."));
+            NBTTagCompound kept = kept(e);
+            if (kept != null) tip.add(EnumChatFormatting.GOLD + String.format("%,d%s are kept in stock", kept.getLong("N"), unit(kept)));
             if (e.made) tip.add(EnumChatFormatting.GRAY + (e.count == 0 || view == MAKE ? "Click" : "Middle-click") + ": have some made.");
             drawHoveringText(tip, mx, my, fontRendererObj);
         } else if (mx >= guiLeft + 126 && mx < guiLeft + 184 && my >= guiTop + 5 && my < guiTop + 19)
@@ -457,7 +490,13 @@ public class GuiGlass extends ValierScreen {
         if (at >= 0 && mode != LIST) {
             if (mode == ASK) many.mouseClicked(mx, my, button);
             NBTTagCompound k = cellAt(mx, my);
-            if (mode == JOBS && k != null && mx >= guiLeft + 154) send(GlassMenu.STOP, k.getInteger("Id"), 0);
+            boolean x = mx >= guiLeft + 154;
+            if (mode == JOBS && k != null && x) send(GlassMenu.STOP, k.getInteger("Id"), 0);
+            if (mode == STOCK && k != null) {
+                GlassMenu.Shown e = c.shown.get(k.getInteger("Id"));
+                if (x) send(GlassMenu.KEEP, k.getInteger("Id"), 0);
+                else if (e != null || (e = GlassMenu.Shown.of(k)) != null) ask(e);
+            }
             return;
         }
         if (at >= 0 && at(at) != null && at(at).made && (button == 2 || (at(at).count == 0 || view == MAKE) && mc.thePlayer.inventory.getItemStack() == null)) {
@@ -539,6 +578,7 @@ public class GuiGlass extends ValierScreen {
             mode = PLAN;
             line = 0;
         }
+        if (watched != (mode == STOCK)) send(GlassMenu.WATCH, (watched = !watched) ? 1 : 0, 0);
         String net = s().getString("Net");
         if (!net.equals(shownNet) && !name.isFocused()) name.setText(shownNet = net);
     }

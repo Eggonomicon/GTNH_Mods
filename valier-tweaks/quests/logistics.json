@@ -2938,6 +2938,46 @@
       ]
     },
     {
+      "key": "logistics.adn.stock",
+      "name": "§5§lKept in Stock",
+      "desc": "§eGoal:§r Have the network keep an amount of something ready.\n\n§eWhy:§r Plates, circuits, fuels: what you always need is made before you run out, without anyone asking for it. An amount that is there costs the server nothing.\n\n1. In the §6Scrying Glass§r, open the §6Crafting§r tab and click what you want.\n2. Type how many should be there (5k and 2m work) and press §6Keep§r.\n3. When there are fewer, the network makes the missing ones, and no more. What you take within a second is made in one job.\n4. The §6Stock§r tab (the hopper) lists all you keep. Point at a line to see what it is doing or what is missing. Click it for another amount. The §6x§r ends it.\n5. Too few ingredients? It makes what it can, and goes on within ten seconds after more come in.\n6. Stop its job in the §6Jobs§r tab and it rests until you press §6Keep§r again.\n\n[note]Up to 256 kinds in one network, fluids too. It uses up ingredients without asking, so don't keep 1 million of something made from your last diamonds.[/note]",
+      "icon": {
+        "id": "valiertweaks:adn",
+        "damage": 2
+      },
+      "x": 72,
+      "y": 198,
+      "requires": [
+        "logistics.adn.envoy"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
       "key": "logistics.adn.machines",
       "name": "§5§lMachines at Work",
       "desc": "§eGoal:§r Have a machine make things for the network.\n\n§eWhy:§r An Envoy works with GregTech's machines, with ours and with a plain furnace, and looks after circuits by itself.\n\n1. Set the Envoy against the machine: all six sides work, so one Envoy serves up to six machines and shares the work between them.\n2. A §6multiblock§r: set it against the controller. It finds the input buses and hatches by itself. Ours: any block of the machine will do.\n3. The recipe's §6circuit§r is set in the machine for you. Moulds, lenses and the like are shown in gold: put those in yourself, they stay there.\n4. What the machine makes is fetched. You can also let the machine or a pipe put it into the Envoy, or into the Loom.\n5. Two recipes in one machine never mix: the second waits until the first one's things are used up.\n\n[note]Leave an ME hatch or bus out of it: those feed themselves. Something not coming back? The Jobs list says what it waits for.[/note]",
@@ -2945,8 +2985,8 @@
         "id": "valiertweaks:adn",
         "damage": 3
       },
-      "x": 72,
-      "y": 198,
+      "x": 114,
+      "y": 156,
       "requires": [
         "logistics.adn.envoy"
       ],
@@ -2985,7 +3025,7 @@
         "id": "valiertweaks:astral_thread",
         "damage": 0
       },
-      "x": 114,
+      "x": 72,
       "y": 156,
       "requires": [
         "logistics.adn.envoy"

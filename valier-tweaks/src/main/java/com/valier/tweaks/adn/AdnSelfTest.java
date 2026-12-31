@@ -130,6 +130,12 @@ public final class AdnSelfTest {
         run(5);
         turned(40);
         run(30);
+        // Kept in stock: one at work, one that can't be made yet, one a player stopped
+        AdnNet n = l.net();
+        n.keep(AdnKey.of(nbt(-3)), 64);
+        n.keep(AdnKey.of(nbt(-4)), 10);
+        n.levels.get(AdnKey.of(nbt(-4))).paused = true;
+        AdnNets.changed();
         SelfTest.check(j != null && j.done == 40 && l.net().jobs.size() == 1, "a job of 200 is left in the middle, 40 of it done");
         SelfTest.summary();
     }
@@ -137,6 +143,8 @@ public final class AdnSelfTest {
     /** {@code adnload}: it is all there after a real restart, before and after its chunks load. */
     public void load() {
         AdnNet n = AdnNets.of("p:" + OWNER, "Kept");
+        Level a = n.levels.get(AdnKey.of(nbt(-3))), b = n.levels.get(AdnKey.of(nbt(-4)));
+        SelfTest.check(n.levels.size() == 2 && a != null && a.keep == 64 && !a.paused && b != null && b.keep == 10 && b.paused, "what is kept in stock is known after a real restart, and what was stopped is still stopped");
         SelfTest.check(n.on() && n.vaults.size() == 1 && right(n) && n.jobs.size() == 1 && n.jobs.get(0).done == 40, "after a real restart the network is there to the item before its chunks load (" + n.kinds() + " kinds, a job at 40 of 200)");
         at();
         TileAdn l = (TileAdn) world.getTileEntity(bx + 2, y, bz + 68), v = (TileAdn) world.getTileEntity(bx + 4, y, bz + 68), g = (TileAdn) world.getTileEntity(bx + 6, y, bz + 68);
@@ -150,6 +158,19 @@ public final class AdnSelfTest {
             run(30);
         }
         SelfTest.check(n.jobs.isEmpty() && n.amount(nbt(-2)) == 200 && n.amount(nbt(-1)) == 0, "the job goes on where it was: 200 of 200 made (" + n.amount(nbt(-2)) + ")");
+        java.util.Map<AdnKey, Long> in = new java.util.HashMap<>(), out = new java.util.HashMap<>();
+        in.put(AdnKey.of(nbt(-1)), 1L);
+        out.put(AdnKey.of(nbt(-3)), 1L);
+        ((TileEnvoy) e4).add(Rite.machine(in, out, 0, new ArrayList<>()));
+        n.insert(nbt(-1), 100, false);
+        for (int i = 0; i < 30 && n.amount(nbt(-3)) < 64; i++) {
+            run(30);
+            turned(200, -3);
+        }
+        run(30);
+        SelfTest.check(n.amount(nbt(-3)) == 64 && n.amount(nbt(-1)) == 36 && n.jobs.isEmpty(), "and it is filled up when there is something to make it of (" + n.amount(nbt(-3)) + " of 64)");
+        n.keep(AdnKey.of(nbt(-3)), 0);
+        n.keep(AdnKey.of(nbt(-4)), 0);
         for (AdnNet.Entry e : n.entries.toArray(new AdnNet.Entry[0])) n.take(e, Long.MAX_VALUE, false);
         world.setBlockToAir(bx + 9, y, bz + 68);
         for (TileAdn t : new TileAdn[] { l, v, g, e4 }) world.setBlockToAir(t.xCoord, t.yCoord, t.zCoord);
@@ -164,6 +185,10 @@ public final class AdnSelfTest {
 
     /** The chest stands for a machine: that many of what lies in it are done. */
     private void turned(int n) {
+        turned(n, -2);
+    }
+
+    private void turned(int n, int to) {
         net.minecraft.inventory.IInventory c = (net.minecraft.inventory.IInventory) world.getTileEntity(bx + 9, y, bz + 68);
         for (int i = 0; i < c.getSizeInventory() && n > 0; i++) {
             ItemStack s = c.getStackInSlot(i);
@@ -171,7 +196,7 @@ public final class AdnSelfTest {
                 .getInteger("n") != -1) continue;
             int k = Math.min(n, s.stackSize);
             n -= k;
-            ItemStack made = nbt(-2);
+            ItemStack made = nbt(to);
             made.stackSize = k;
             c.decrStackSize(i, k);
             for (int q = c.getSizeInventory() - 1; q >= 0; q--) if (c.getStackInSlot(q) == null) {

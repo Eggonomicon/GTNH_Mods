@@ -1287,6 +1287,16 @@ A folio also holds as many buckets of fluid as items, and eight times as much es
 - A job takes all it needs at the start and is saved with the world. Stopped, it gives back what it still holds.
 - Only products that are certain are planned with. Chance products are stored when they come.
 
+**Kept in stock**
+
+![What is kept in stock](docs/screenshots-2250/scrying-glass-stock.png)
+
+- In the Glass, choose something that can be made, give an amount and press Keep. When there are fewer, the missing ones are made by themselves, and no more.
+- The Stock tab lists them all, with what each is doing or what is missing. Up to 256 kinds in one network, fluids too.
+- With too few ingredients it makes what it can, then waits for more. It is looked at again only after something in the network changed, ten seconds apart or more.
+- A stock job stopped by hand stays stopped until Keep is pressed again.
+- Nothing is made that a barrel with void overflow would destroy.
+
 **Server time.** No block ticks, so more devices don't make it slower. `selftest adnperf` holds the same 5,040 kinds in an ME network of 8 drives and 80 cells and in one Vault, on the same server:
 
 | | ME network | Arcane Dimensional Network |
@@ -1298,13 +1308,15 @@ A folio also holds as many buckets of fluid as items, and eight times as much es
 | 196 interfaces, or Envoys, idle, a tick | 5.6 µs | 0.05 µs (0.045 with none) |
 | One craft on demand | 8.2 µs | 0.5 µs |
 
-With 100,000 kinds, which would take 1,588 ME cells: 0.3 to 0.5 µs a stack, and 17 to 18 ms in the tick to save all of them. The first four lines are of an ME network with drives only. The last two (`selftest adncraftperf`) time each network's own update: the middle of seven rounds of 1,024 crafts.
+256 amounts kept in stock add nothing measurable to an idle tick (`selftest adnstock`). 256 that can't be made for lack of something cost 2 to 4 µs a tick in a network that changes every tick.
+
+With 100,000 kinds, which would take 1,588 ME cells: 0.3 to 0.5 µs a stack, and 17 to 18 ms in the tick to save all of them. The first four lines are of an ME network with drives only. The last two lines (`selftest adncraftperf`) time each network's own update: the middle of seven rounds of 1,024 crafts.
 
 **Where things are kept.** In `<world>/valier_folios/<number>.dat`, with the version before it as `.old`. The folio item only carries its number, so a full one is as small as an empty one. Changed folios are copied when the world saves and written on another thread. If a file can't be read, the one before it is used; if neither can, the folio stays shut and its files are left alone. Kinds from a mod that is missing are kept in the file.
 
 **Commands** (operators): `/valiertweaks folios` lists every folio, `/valiertweaks folios give <start of its number>` makes a lost one's item again.
 
-Not in it yet: keeping a set amount in stock, an ME network as a source, a wireless Glass, and essentia in recipes. Hoppers and other mods' pipes can only put in. Existing ME networks are not changed.
+Not in it yet: an ME network as a source, a wireless Glass, and essentia in recipes. Hoppers and other mods' pipes can only put in. Existing ME networks are not changed.
 
 ## More water, bigger tanks (2.25.0)
 

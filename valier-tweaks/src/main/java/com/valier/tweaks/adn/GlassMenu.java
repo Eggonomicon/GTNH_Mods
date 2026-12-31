@@ -53,6 +53,10 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
     public static final int START = 59;
     /** The job of number a is stopped. */
     public static final int STOP = 60;
+    /** b of kind a are kept in stock (0: no longer). */
+    public static final int KEEP = 61;
+    /** a = 1: the list of what is kept in stock is on the screen. */
+    public static final int WATCH = 62;
     static final int RESULT = 0, MATRIX = 1, INV = 10, END = 46, A_TICK = 2000;
 
     /** A kind as the player's computer knows it. */
@@ -67,6 +71,12 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
         /** An Envoy can make it. */
         public boolean made;
         private String name, mod;
+
+        /** Something in a list of its own. */
+        public static Shown of(NBTTagCompound t) {
+            Object what = EnvoyMenu.thing(t);
+            return what == null ? null : new Shown(t.getInteger("Id"), what);
+        }
 
         Shown(int id, Object what) {
             this.id = id;
@@ -193,7 +203,8 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
         fresh = true;
         sendAt = 0;
         sent.clear();
-        lastState = null;
+        lastState = lastLevels = null;
+        levelsSeen = -1;
     }
 
     @Override
@@ -239,6 +250,7 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
             ValierTweaks.NET.sendTo(m, client());
         }
         if (ticks++ % 10 != 0) return;
+        levels();
         NBTTagCompound t = AdnMenu.describe(tile, net);
         if (net != null && !net.jobs.isEmpty()) t.setTag("JobList", jobs());
         String s = t.toString();
@@ -266,8 +278,15 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
 
     @Override
     public void receive(NBTTagCompound t) {
-        if (t.hasKey("Plan")) plan = t.getCompoundTag("Plan");
+        if (t.hasKey("Levels")) levels = t.getTagList("Levels", 10);
+        else if (t.hasKey("Plan")) plan = t.getCompoundTag("Plan");
         else state = t;
+    }
+
+    /** For the dev client's pictures: so many are kept in stock in that block's network. */
+    public static void keep(TileEntity block, ItemStack s, long n) {
+        AdnNets.of((TileAdn) block)
+            .keep(AdnKey.of(s), n);
     }
 
     // ---- crafting by the network ---------------------------------------------------------------------------------------------
@@ -286,10 +305,39 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
             long left = 0;
             for (Job.Task q : j.tasks) left += q.left;
             k.setLong("Left", left);
-            k.setString("Why", j.why());
+            k.setString("Why", (j.level() != null ? "For the stock. " : "") + j.why());
             l.appendTag(k);
         }
         return l;
+    }
+
+    /** Player's computer: what is kept in stock. */
+    public NBTTagList levels = new NBTTagList();
+    // Server
+    private String lastLevels;
+    private int levelsSeen = -1;
+    private boolean watching;
+
+    /** What is kept in stock goes out when it was changed, and twice a second while someone looks at the list. */
+    private void levels() {
+        int now = net == null ? 0 : net.levelsVersion;
+        if (levelsSeen == now && !watching) return;
+        levelsSeen = now;
+        NBTTagCompound t = new NBTTagCompound();
+        NBTTagList l = new NBTTagList();
+        if (net != null) for (Level v : net.levels.values()) {
+            NBTTagCompound k = v.key.write(v.keep);
+            AdnNet.Entry e = net.entry(v.key);
+            k.setInteger("Id", e.id);
+            k.setLong("Have", e.total);
+            k.setString("Why", v.state());
+            l.appendTag(k);
+        }
+        t.setTag("Levels", l);
+        String s = t.toString();
+        if (s.equals(lastLevels)) return;
+        lastLevels = s;
+        ValierTweaks.NET.sendTo(new PipeFaceMessage(windowId, t), client());
     }
 
     private void plan(AdnNet.Entry e, int n) {
@@ -355,7 +403,19 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
             if (e != null && e.made && b > 0) plan(e, b);
         } else if (net != null && net.on() && action == START) start(p);
         else if (net != null && action == STOP) {
-            for (Job j : net.jobs.toArray(new Job[0])) if (j.id == a) j.cancel();
+            for (Job j : net.jobs.toArray(new Job[0])) if (j.id == a) {
+                if (j.level() != null) j.level().paused = true; // or it would begin again
+                j.cancel();
+            }
+            ticks = 0;
+        }
+        else if (net != null && action == KEEP) {
+            AdnNet.Entry e = byId(a);
+            if (e != null && (b <= 0 || e.made || e.level != null) && !net.keep(e.key, b))
+                BlockAdn.tell(p, EnumChatFormatting.RED, Level.MOST + " kinds are kept in stock: that is the most.");
+            ticks = 0;
+        } else if (action == WATCH) {
+            watching = a == 1;
             ticks = 0;
         }
         else if (net != null && action == PUT) put(p, b == 1);

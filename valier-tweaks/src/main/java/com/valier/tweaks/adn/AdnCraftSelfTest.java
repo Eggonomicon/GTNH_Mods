@@ -121,6 +121,7 @@ public final class AdnCraftSelfTest {
             far();
             stopped();
             saved();
+            stock();
             }
         } catch (Throwable t) {
             fail(t);
@@ -541,7 +542,7 @@ public final class AdnCraftSelfTest {
             }
             if (out == null) throw new IllegalStateException("no metal to melt at LV");
             TileEnvoy a = envoy(bx + 8, y, bz + 2), b = envoy(bx + 10, y, bz + 2);
-            Rite melt = learn(a, out), cast = learn(b, in);
+            Rite melt = melted = learn(a, out), cast = learn(b, in);
             check(cast.tools.length == 1, "the mould is known as a thing that stays in the machine: " + (cast.tools.length > 0 ? cast.tools[0].title() : "none"));
             ((IInventory) solid).setInventorySlotContents(((gregtech.api.metatileentity.implementations.MTEBasicMachine) solid.getMetaTileEntity()).getInputSlot(), ItemList.Shape_Mold_Ingot.get(1));
             molten = melt.makes();
@@ -745,6 +746,34 @@ public final class AdnCraftSelfTest {
             }
             return since > 100 && net.jobs.isEmpty();
         }, () -> check(has(plates.makes()) == before + 90 * plates.make[0], "and it goes on to the end"));
+    }
+
+    private Rite melted;
+
+    /** With GregTech's machines at work: an item by the hundred and a fluid. */
+    private void stock() {
+        stage("plates and a molten metal kept in stock", 4000, () -> {
+            net.insert(iron, 1000, false);
+            net.insert(melted.in[0], 20, false);
+            before = has(plates.makes()) + 100 * plates.make[0];
+            other = has(molten) + 5 * melted.make[0];
+            calm = 0;
+            net.keep(plates.makes(), before);
+            net.keep(molten, other);
+        }, () -> {
+            if (!net.jobs.isEmpty() || has(plates.makes()) < before || has(molten) < other) return false;
+            if (calm++ == 0) {
+                net.take(plates.makes(), 30 * plates.make[0], false);
+                net.take(molten, melted.make[0], false);
+                return false;
+            }
+            return calm > 60;
+        }, () -> {
+            check(has(plates.makes()) == before && has(molten) == other, String.format("GregTech's machines keep %,d %s and %,d mB of %s in stock, and make again what was taken", has(plates.makes()), plates.makes()
+                .title(), has(molten), molten.title()));
+            net.keep(plates.makes(), 0);
+            net.keep(molten, 0);
+        });
     }
 
     // ---- the same in an ME network ---------------------------------------------------------------------------------------------------

@@ -140,6 +140,10 @@ public final class DevProgress {
         if (ModBlocks.essentiaBarrel != null) for (Object a : thaumcraft.api.aspects.Aspect.aspects.values()) loom.addToContainer((thaumcraft.api.aspects.Aspect) a, (part = part * 31 % 9973) * 900);
         loom.manyInsert(new ItemStack(Blocks.hardened_clay, 5000), 5000);
         for (int d = 0; d < 16; d++) loom.manyInsert(new ItemStack(Blocks.wool, 5000, d), 5000);
+        com.valier.tweaks.adn.GlassMenu.keep(loom, new ItemStack(Blocks.ladder), 640);
+        com.valier.tweaks.adn.GlassMenu.keep(loom, new ItemStack(Blocks.planks), 2000);
+        com.valier.tweaks.adn.GlassMenu.keep(loom, new ItemStack(Blocks.stained_hardened_clay, 1, 15), 3000);
+        com.valier.tweaks.adn.GlassMenu.keep(loom, new ItemStack(Blocks.coal_block), 1000);
     }
 
     /** A table's recipe from its slots, or a machine's: the first is made of the others. */
@@ -179,6 +183,7 @@ public final class DevProgress {
             view("adn-menu-tab-essentia", 6, 3, -4, 0, 10, 5000, 23);
             view("adn-menu-tab-crafting", 6, 3, -4, 0, 10, 5000, 24);
             view("adn-menu-tab-all", 6, 3, -4, 0, 10, 5000, 20);
+            view("adn-menu-tab-stock", 6, 3, -4, 0, 10, 5000, 25);
             view("adn-menu-vault", 0, 3, -4, 0, 10, 5000, 2);
             view("adn-menu-loom", 4, 3, -4, 0, 10, 5000, 3);
             view("adn-menu-dark", 6, 3, 4, 0, 10, 5000, 4);
