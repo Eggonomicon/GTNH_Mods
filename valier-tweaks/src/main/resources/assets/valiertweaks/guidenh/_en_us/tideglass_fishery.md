@@ -10,6 +10,10 @@ navigation:
 
 # Tideglass Fishery
 
+<FloatingImage src="/pictures/tideglass_fishery.png" displayWidth="300" wrap="inline" alt="Finished" />
+
+Finished. Below are the blocks it is built from: place the last one and it turns into this.
+
 <GameScene width="380" height="160" interactive={true}>
   <ImportStructureLib controller="valiertweaks:grand_machine_5:5" />
 </GameScene>

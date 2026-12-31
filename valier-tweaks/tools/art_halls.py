@@ -1203,7 +1203,7 @@ def empyrean():
     # the dais
     for y0, y1, r0, r1, s, n in ((9, 14, 50, 48, 'hull_dark', 7), (14, 20, 38, 36, 'hull', 28), (20, 25, 24, 21, 'hull_dark', 28)):
         m.tube(s, Y, c, 0, c, y0, y1, r0, r1, sides=max(n, 28))
-        m.tube('gold', Y, c, 0, c, y1 - .6, y1 + 1, r1 + .8, sides=max(n, 28))
+        m.tube('gold', Y, c, 0, c, y1 - .6, y1 + 1, r1 + .8, inner=r1 - 1.6, sides=28)
     m.tube('steel', Y, c, 0, c, 25, 34, 9, 12, sides=16)
     m.tube('gold', Y, c, 0, c, 33, 36, 12.6, 14, inner=9, sides=16)
     m.tube('lens', Y, c, 0, c, 33, 38, 8, 3, sides=14)
@@ -1233,19 +1233,23 @@ def empyrean():
             m.tube('gold', Y, x, 0, z, 73, 78, 6.4, 8.6, sides=12)
             m.box('hull_dark', x - 8, 78, z - 8, x + 8, 84, z + 8)
             m.box('gold', x - 8.4, 82.8, z - 8.4, x + 8.4, 84.6, z + 8.4)
-            for k in range(5):
-                o = 6 + 4.6 * k
-                m.box('steel' if k % 2 else 'hull_dark', x + dx * o - 3.4 + .3 * k, 78.6 - .4 * k, z + dz * o - 3.4 + .3 * k, x + dx * o + 3.4 - .3 * k, 83.6 + .2 * k, z + dz * o + 3.4 - .3 * k)
+            for k in range(9): # one arm of close steps, with a gold rail on it
+                o, q = 6 + 2.4 * k, 3.6 - .22 * k
+                m.box('hull_dark', x + dx * o - q, 78.4 + .3 * k, z + dz * o - q, x + dx * o + q, 83.6, z + dz * o + q)
+                m.box('gold', x + dx * o - q * .45, 83.4, z + dz * o - q * .45, x + dx * o + q * .45, 84.4, z + dz * o + q * .45)
             m.crystal('lens', x + dx * 29, 76, 88, z + dz * 29, 2.4)
             m.tube('hull_dark', Y, x, 0, z, 84.6, 98, 4.4, 1.4, sides=8)
             m.tube('gold', Y, x, 0, z, 96.8, 98.6, 2.2, sides=8)
     # the sun
     ball(m, 'chamber_amber', c, h, c, 12, n=12, sides=28)
     m.part = 3
-    m.tube('glow', Y, c, 0, c, h - .5, h + .5, 15.6, inner=12.4, sides=28, light=0xFFC040)
-    m.tube('glow', Z, c, h, 0, c - .5, c + .5, 15.6, inner=12.4, sides=28, light=0xFFC040)
-    m.tube('glow', X, 0, h, c, c - .5, c + .5, 15.6, inner=12.4, sides=28, light=0xFFC040)
-    m.tube('glow', Y, c, 0, c, 37, h - 11.6, 1.2, sides=8, light=0xFFC040)
+    for k in range(12): # it burns while the hall works
+        a, b = math.pi * (k / 12 - .5), math.pi * ((k + 1) / 12 - .5)
+        m.tube('glow', Y, c, 0, c, h + 12.3 * math.sin(a), h + 12.3 * math.sin(b), max(.4, 12.3 * math.cos(a)), max(.4, 12.3 * math.cos(b)), sides=28, light=0xFF9A2E)
+    m.tube('glow', Y, c, 0, c, h - .5, h + .5, 15.6, inner=12.4, sides=28, light=0xFFE9A0)
+    m.tube('glow', Z, c, h, 0, c - .5, c + .5, 15.6, inner=12.4, sides=28, light=0xFFE9A0)
+    m.tube('glow', X, 0, h, c, c - .5, c + .5, 15.6, inner=12.4, sides=28, light=0xFFE9A0)
+    m.tube('glow', Y, c, 0, c, 37, h - 11.6, 1.2, sides=8, light=0xFFE9A0)
     m.tube('glow', Y, c, 0, c, h + 11.6, 84, .9, sides=8, light=0xFFE9A0)
     m.part = 0
     # the crown over it, which turns slowly
