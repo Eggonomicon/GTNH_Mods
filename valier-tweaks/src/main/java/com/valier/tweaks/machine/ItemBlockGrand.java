@@ -388,8 +388,8 @@ public class ItemBlockGrand extends ItemBlock {
             return;
         }
         if (k == GrandKind.MOONSHADE) {
-            tip.add(g + "MV+ | Thaumcraft's crucible and Witchery's kettle, cauldron, distillery, oven and spinning wheel in one.");
-            tip.add(l + "Three quarters of the essentia, from tubes, jars or barrels. No altar, no hat, no waiting.");
+            tip.add(g + "MV+ | All the alchemy in one: crucible, Witchery's brews, Blood Magic's chemistry set, Botania's brewery and petals, potions.");
+            tip.add(l + "Three quarters of the essentia, life essence and mana. No altar, no hat, no waiting. Mana comes from a pool beside it.");
             tip.add(l + "It warms while it keeps making the same thing: up to 15% more, and 30% under a full moon.");
             return;
         }

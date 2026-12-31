@@ -75,6 +75,7 @@ RES = {
     "Mob Drops": ("#a86a6a", [], "What mobs leave behind."),
     "Algae": ("#4a9a5a", ["algae"], "Green growth for biomass and chemistry."),
     "Life Essence": ("#b01e2e", ["life essence"], "Blood Magic's blood."),
+    "Mana": ("#4cc8ff", ["mana"], "Botania's power. Flowers make it, a Mana Pool holds it."),
     "Drilling Fluid": ("#8a7f6a", ["drilling fluid"], "Mud that keeps the drill cool."),
     "Concrete": ("#9c9c9c", ["molten concrete"], "Liquid stone."),
     "Antimatter": ("#c0b0ff", ["Semi-Stable Antimatter", "antimatter"], "It grows by itself when it is held well, and turns into EU."),
@@ -224,7 +225,7 @@ WORK = {
     "thaumic_essentia_smeltery": ([], ["Essentia", "Magical Fuel"], "From whole loads of items and fluids."),
     "starfall_altar": (["Life Essence"], ["Ore"], "It calls the meteors of Blood Magic's ritual."),
     "everbloom_conservatory": (["Water"], [], "Any fertilizer makes it quicker."),
-    "moonshade_distillery": (["Essentia", "Water"], [], "Crucible recipes and witches' brews."),
+    "moonshade_distillery": (["Essentia", "Water", "Life Essence", "Mana"], [], "All the alchemy in the pack: crucible recipes, witches' brews, blood alchemy, petals and potions."),
     "waning_vault": ([], ["Radon", "Helium"], "From decaying dusts."),
     "astral_worldheart": (["Plasma"], ["Plasma"], ""), "empyrean_crown": ([], ["Plasma"], "And metals, ingots and molten metals."),
 }

@@ -166,7 +166,8 @@ final class StillWork extends DrawerWork {
 
     @Override
     int room(TileGrandMachine m, ItemStack s) {
-        String k = name(s);
+        String k = label(s);
+        if (k == null) return 0;
         return room(m, k) + joins(m, k);
     }
 

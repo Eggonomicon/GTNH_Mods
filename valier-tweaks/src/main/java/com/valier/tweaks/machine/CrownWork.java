@@ -302,7 +302,8 @@ final class CrownWork extends DrawerWork {
 
     @Override
     int room(TileGrandMachine m, ItemStack s) {
-        String k = name(s);
+        String k = label(s);
+        if (k == null) return 0;
         return (int) Math.min(1 << 30, (long) room(m, k) + asks(m, k));
     }
 

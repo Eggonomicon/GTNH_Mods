@@ -23,7 +23,7 @@ HOWTOS
 Not on the server yet. The machines below come with the next update.
 
 - [Everbloom Conservatory](everbloom_conservatory.md): six beds of CropsNH crops under glass.
-- [Moonshade Distillery](moonshade_distillery.md): the crucible, the Thaumatorium and Witchery's brewing in one great cauldron.
+- [Moonshade Distillery](moonshade_distillery.md): all the alchemy in the pack in one great cauldron: Thaumcraft's, Witchery's, Blood Magic's, Botania's, and every potion.
 - [Forester's Bench](foresters_bench.md), [Splice Bench](splice_bench.md), [Soul Vessel](soul_vessel.md) and [Veil Painter](veil_painter.md): Forestry's and EnderIO's machines on half the energy.
 
 ## Multiblocks

@@ -392,7 +392,7 @@ public enum GrandKind implements MachineKind {
             case EVERBLOOM:
                 return "MV+. Six beds. A stack of 64 analyzed seeds fills them; up to six strains share them. Water, and any fertilizer.";
             case MOONSHADE:
-                return "MV+. Put the brew under Make. It warms while it keeps making the same thing, and a full moon doubles that.";
+                return "MV+. All the pack's alchemy: put the brew under Make. It warms while it keeps making the same thing, and a full moon doubles that.";
             case STARFALL:
                 return "IV+. Put in the focus of a meteor. It takes half the ritual's life essence and gives all of it as ore.";
             case ECLIPSE:

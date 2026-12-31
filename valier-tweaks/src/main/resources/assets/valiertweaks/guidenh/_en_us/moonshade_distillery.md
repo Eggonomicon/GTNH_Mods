@@ -22,11 +22,15 @@ A great cauldron under a hanging moon, with four stills around it. It brews what
 
 - Thaumcraft: the **crucible** and the **Thaumatorium**
 - Witchery: the **kettle**, the **cauldron**, the **distillery**, the **witches' oven** and the **spinning wheel**
+- Blood Magic: the **Alchemic Chemistry Set**
+- Botania: the **Botanical Brewery**, the **Petal Apothecary** and the **Alchemy Catalyst**
+- Minecraft: every **potion**, straight from glass bottles and water
+- Valier Magic: the **Exchange Tablet**
 
 ## Why build it
 
-- **One place for 1,500 recipes.** Say what you want and it finds the way.
-- **A quarter less essentia** for everything from the crucible.
+- **One place for all the alchemy in the pack**, over 1,100 recipes. Say what you want and it finds the way.
+- **A quarter less essentia, life essence and mana.**
 - **No altar, no witch's hat, no heat to watch, no flux.**
 - **Up to 64 at once.** The Thaumatorium makes one at a time.
 
@@ -37,8 +41,20 @@ A great cauldron under a hanging moon, with four stills around it. It brews what
 3. Put in the parts, or name their barrels in **Items from**.
 4. Give it **essentia**: by tube, from jars beside it, or from essentia barrels named in **Fluid from**.
 5. Pipe in **water** for brews that want it.
+6. For Botania's, put a **Mana Pool** right beside the main block and keep it full.
+7. For the chemistry set's, pipe in **life essence**. Without any it takes it from your own soul network.
 
-Recipes from the crucible still ask for **your research**. Whoever placed the hall must know them. A few of Witchery's brews work only in the Spirit World, as they do in the kettle.
+## What it asks of you
+
+- **Crucible recipes**: your research. Whoever placed the hall must know them.
+- **Chemistry set recipes**: whoever placed the hall must have used a blood orb of that level once. The orb itself stays with you.
+- **A few of Witchery's brews** work only in the Spirit World, as they do in the kettle.
+- **Petal Apothecary recipes** take petals for all their colours, or mushrooms for all of them. They need no seeds.
+- **Exchange Tablet recipes** need an EV core. Put in ember crystals and shards for the ember.
+
+## Potions in one go
+
+Put a potion under Make, and put in glass bottles and all its ingredients at once. Three bottles use one of each. Splash and lingering potions work the same way. NEI shows the steps; the hall does them all.
 
 ## A warm pot gives more
 
@@ -46,6 +62,7 @@ Each batch of the **same** thing warms the pot by one step. Every step adds **1%
 
 - Under a **full moon** that counts double: up to **30%**.
 - Another brew starts cold. So does a pot left alone for two minutes.
+- Exchanges, from the Alchemy Catalyst and the Exchange Tablet, give no more than they say, warm or on magic.
 
 The pot has the colour of the brew, and the moon above it shows the real phase.
 
@@ -58,6 +75,9 @@ Set **x2**, **x3** or **x4**. It brews that many times as fast for no more EU, a
 - **Put the brew under Make**: it has no order.
 - **Its owner has not researched …**: do that research in the Thaumonomicon.
 - **Lacks … essentia**: it says how much of which aspect.
+- **Lacks mana**: fill the pool beside it. The pool must touch the main block.
+- **Lacks … life essence**: pipe some in, or fill your soul network.
+- **Its owner has never used a level … blood orb**: right-click such an orb once.
 - **Brews only in the Spirit World**: build one there.
 
 ## Structure

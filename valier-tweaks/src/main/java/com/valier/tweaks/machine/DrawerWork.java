@@ -48,10 +48,36 @@ abstract class DrawerWork extends GrandWork {
         return Item.itemRegistry.getNameForObject(s.getItem()) + "@" + s.getItemDamage();
     }
 
+    /** The few parts that only their tag tells apart, such as a flower or a GregTech arrowhead: by name, then by tag. */
+    private static final Map<String, Map<NBTTagCompound, String>> TAGS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** What a drawer calls it, or null for one with a tag no recipe asks for. */
+    static String label(ItemStack s) {
+        if (!s.hasTagCompound()) return name(s);
+        Map<NBTTagCompound, String> kinds = TAGS.get(name(s));
+        return kinds == null ? null : kinds.get(s.getTagCompound());
+    }
+
+    /** The same for a recipe's part: from now on its tag is known. */
+    static String learn(ItemStack s) {
+        return !s.hasTagCompound() ? name(s) : TAGS.computeIfAbsent(name(s), k -> new java.util.concurrent.ConcurrentHashMap<>()).computeIfAbsent(s.getTagCompound(), t -> name(s) + "#" + t);
+    }
+
     static ItemStack stack(String name, int n) {
-        int at = name.lastIndexOf('@');
+        int tag = name.indexOf('#'), end = tag < 0 ? name.length() : tag, at = name.lastIndexOf('@', end - 1);
         Item i = at < 1 ? null : (Item) Item.itemRegistry.getObject(name.substring(0, at));
-        return i == null ? null : new ItemStack(i, n, Integer.parseInt(name.substring(at + 1)));
+        if (i == null) return null;
+        ItemStack s = new ItemStack(i, n, Integer.parseInt(name.substring(at + 1, end)));
+        if (tag < 0) return s;
+        Map<NBTTagCompound, String> kinds = TAGS.get(name(s));
+        if (kinds != null) for (Map.Entry<NBTTagCompound, String> e : kinds.entrySet()) if (e.getValue().equals(name)) {
+            s.setTagCompound((NBTTagCompound) e.getKey().copy());
+            return s;
+        }
+        try {
+            s.setTagCompound((NBTTagCompound) net.minecraft.nbt.JsonToNBT.func_150315_a(name.substring(tag + 1)));
+        } catch (net.minecraft.nbt.NBTException | ClassCastException odd) {}
+        return s;
     }
 
     /** What an item counts as in a recipe. */
@@ -81,7 +107,8 @@ abstract class DrawerWork extends GrandWork {
 
     @Override
     boolean takes(ItemStack[] make, int mode, ItemStack s) {
-        return s != null && s.getItem() != null && !s.hasTagCompound() && keeps(make, part(name(s))) > 0;
+        String k = s == null || s.getItem() == null ? null : label(s);
+        return k != null && keeps(make, part(k)) > 0;
     }
 
     @Override
@@ -106,7 +133,8 @@ abstract class DrawerWork extends GrandWork {
 
     /** How many more of this it takes. */
     int room(TileGrandMachine m, ItemStack s) {
-        return room(m, name(s));
+        String k = label(s);
+        return k == null ? 0 : room(m, k);
     }
 
     final int room(TileGrandMachine m, String name) {
@@ -119,7 +147,7 @@ abstract class DrawerWork extends GrandWork {
     }
 
     static boolean lets(TileGrandMachine m, ItemStack s) {
-        DrawerWork w = s == null || s.getItem() == null || s.hasTagCompound() ? null : at(m);
+        DrawerWork w = s == null || s.getItem() == null || label(s) == null ? null : at(m);
         return w != null && w.room(m, s) > 0;
     }
 
@@ -150,7 +178,7 @@ abstract class DrawerWork extends GrandWork {
         ItemStack p = ChannelAccess.peekItem(scope, barrel);
         if (!lets(m, p)) return true;
         ItemStack got = ChannelAccess.takeItem(scope, barrel, w.room(m, p));
-        if (got != null && got.stackSize > 0) w.put(m, name(got), got.stackSize);
+        if (got != null && got.stackSize > 0) w.put(m, label(got), got.stackSize);
         return true;
     }
 
@@ -160,10 +188,10 @@ abstract class DrawerWork extends GrandWork {
         if (w == null) return;
         for (int i = 0; i < m.slots.length; i++) {
             ItemStack s = m.slots[i];
-            if (!slot(m, i) || s == null || s.hasTagCompound()) continue;
+            if (!slot(m, i) || s == null || label(s) == null) continue;
             int n = Math.min(s.stackSize, w.room(m, s));
             if (n <= 0) continue;
-            w.put(m, name(s), n);
+            w.put(m, label(s), n);
             if ((s.stackSize -= n) <= 0) m.slots[i] = null;
         }
         w.swept(m);

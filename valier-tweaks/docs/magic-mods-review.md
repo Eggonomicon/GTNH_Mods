@@ -6,9 +6,9 @@
 
 | Rank | Hall | Replaces | Recipes | Why it is worth it |
 |---|---|---|---:|---|
-| 1 | **Moonshade Distillery** | Thaumcraft crucible and Thaumatorium; Witchery kettle, cauldron, distillery, spinning wheel | 843 | You asked for it. Most hand work of all, and the best looking |
-| 2 | **Crimson Chalice** | Blood Magic altar, chemistry set, binding ritual | 143 | Feeds the Starfall Altar with life essence, so two halls make one loop |
-| 3 | **Manaspring Grove** | Botania mana pool, runic altar, petal apothecary, elven portal, Pure Daisy, brewery | 304 | Mana has no automation of ours at all today |
+| 1 | **Moonshade Distillery** | All the alchemy in the pack: Thaumcraft crucible and Thaumatorium; Witchery kettle, cauldron, distillery, spinning wheel; Blood Magic chemistry set; Botania brewery, petals and catalyst; potions | 1,175 | You asked for it. Most hand work of all, and the best looking |
+| 2 | **Crimson Chalice** | Blood Magic altar, binding ritual | 83 | Feeds the Starfall Altar with life essence, so two halls make one loop |
+| 3 | **Manaspring Grove** | Botania mana pool, runic altar, elven portal, Pure Daisy | 138 | Mana has no automation of ours at all today |
 | 4 | **Auric Observatory** | Node hunting, node jars, wand recharging | none: it is a system | The only one here that is a game of its own |
 | 5 | **Warded Atelier** | Arcane worktable, Thaumic Energistics' Arcane Assembler | 622 | Very useful, least spectacular |
 
@@ -31,12 +31,12 @@
 - **Looks:** a great open cauldron under a ring of copper alembics and glass coils. The brew takes the colour of what is being made and climbs through the glass; steam curls into runes; a moon hangs over the pot in the phase of the real one.
 - **What it does:** you put the wanted thing under Make. It takes the parts and essentia from barrels by tag. No altar, no hat, no throwing order. Thaumcraft research is still needed.
 - **The loop:** *moon and momentum.* Every batch of the same family without a break warms the pot, up to a clear bonus; a full moon doubles that bonus. Changing the brew cools it. So it pays to plan a night's brewing, but nothing is ever lost.
-- **Limit:** Witchery's free potions, where players mix any ingredients they like, have no recipe list. The cauldron stays for those.
+- **Limit:** what has no recipe list stays where it is: Witchery's free potions, Blood Magic's potion flasks and Hardcore Ender Expansion's strengthened potions, where players mix what they like. Our own Athanor and Conjoining Vessel keep the elixirs, which are fluids.
 
 ## 2. Crimson Chalice
 
 - **Looks:** a floating chalice of blood in a crown of dark spires. Life essence streams up in ribbons, and falls back as drops when something is finished.
-- **What it does:** every altar tier by core, whole stacks at once, plus the chemistry set and binding. Life essence from its tank or your own network at half the price.
+- **What it does:** every altar tier by core, whole stacks at once, plus binding. Life essence from its tank or your own network at half the price.
 - **The loop:** *hunt, brew, call.* The Duskbell Arena's kills already fill a Blood Altar beside it; they would fill the Chalice too. That feeds the Starfall Altar, whose ore builds the next tier.
 
 ## 3. Manaspring Grove

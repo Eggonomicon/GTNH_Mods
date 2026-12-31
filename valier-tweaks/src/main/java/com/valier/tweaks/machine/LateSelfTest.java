@@ -4390,18 +4390,40 @@ final class LateSelfTest {
         for (Map.Entry<String, ItemStack> e : b.in.entrySet()) DrawerWork.add(g, DrawerWork.PARTS, e.getKey(), e.getValue().stackSize * n);
         for (Map.Entry<String, Integer> e : b.essentia.entrySet()) g.essentia.merge(e.getKey(), e.getValue() * n, Integer::sum);
         if (!b.fluid.isEmpty()) g.fluidIn[0] = new FluidStack(b.fluid.get(0), 1000 * n);
+        WayofTime.alchemicalWizardry.api.soulNetwork.SoulNetworkHandler.setCurrentEssence("ValierBrewer", b.life * n);
+        if (pool != null) pool.recieveMana(b.mana * n - pool.getCurrentMana());
         g.changed = true;
+    }
+
+    /** A mana pool beside the Moonshade Distillery. */
+    private vazkii.botania.api.mana.IManaPool pool;
+
+    private void pool(TileGrandMachine g) {
+        for (net.minecraftforge.common.util.ForgeDirection d : net.minecraftforge.common.util.ForgeDirection.VALID_DIRECTIONS) {
+            int x = g.xCoord + d.offsetX, y = g.yCoord + d.offsetY, z = g.zCoord + d.offsetZ;
+            if (pool != null || !t.world.isAirBlock(x, y, z)) continue;
+            t.world.setBlock(x, y, z, net.minecraft.block.Block.getBlockFromName("Botania:pool"), 0, 2);
+            t.world.getTileEntity(x, y, z).updateEntity(); // it learns how much it holds
+            pool = (vazkii.botania.api.mana.IManaPool) t.world.getTileEntity(x, y, z);
+        }
+    }
+
+    private static int life() {
+        return WayofTime.alchemicalWizardry.api.soulNetwork.SoulNetworkHandler.getCurrentEssence("ValierBrewer");
     }
 
     private void moonshade() throws Exception {
         TileGrandMachine g = stand(GrandKind.MOONSHADE);
         MoonshadeWork w = (MoonshadeWork) DrawerWork.at(g);
         check(g.length > 0 && w != null, "Moonshade Distillery: stands whole");
+        pool(g);
+        check(pool != null, "Moonshade Distillery: room for a mana pool beside it");
         String who = "ValierBrewer";
         SoloThaum.Infuser.tester = who;
         Map<String, ArrayList<String>> done = thaumcraft.common.Thaumcraft.proxy.getCompletedResearch();
         ArrayList<String> knows = new ArrayList<>();
         done.put(who, knows);
+        WayofTime.alchemicalWizardry.api.soulNetwork.SoulNetworkHandler.setMaxOrbToMax(who, 9);
         long night = t.world.getWorldTime();
         t.world.setWorldTime(4 * 24000L); // no moon
         try {
@@ -4419,7 +4441,7 @@ final class LateSelfTest {
             String missing = "";
             for (Object o : thaumcraft.api.ThaumcraftApi.getCraftingRecipes()) if (o instanceof thaumcraft.api.crafting.CrucibleRecipe) {
                 thaumcraft.api.crafting.CrucibleRecipe r = (thaumcraft.api.crafting.CrucibleRecipe) o;
-                boolean dead = r.catalyst instanceof List && ((List<?>) r.catalyst).isEmpty() || r.catalyst instanceof ItemStack && ((ItemStack) r.catalyst).hasTagCompound() || r.getRecipeOutput() == null || r.getRecipeOutput().getItem() == null;
+                boolean dead = r.catalyst instanceof List && ((List<?>) r.catalyst).isEmpty() || r.getRecipeOutput() == null || r.getRecipeOutput().getItem() == null;
                 if (dead || MoonshadeWork.lost(r)) continue;
                 old++;
                 if (!gives.contains("crucible " + DrawerWork.name(r.getRecipeOutput()))) missing += r.key + " " + r.catalyst + "; ";
@@ -4430,8 +4452,53 @@ final class LateSelfTest {
                 Object out = MoonshadeWork.read(r, q[2]);
                 for (Object s : out instanceof Object[] ? (Object[]) out : new Object[] { out }) if (s != null && !gives.contains(q[0] + " " + DrawerWork.name((ItemStack) s))) missing += q[0] + " " + s + "; ";
             }
-            SelfTest.log("Moonshade Distillery: " + w.all().size() + " ways: " + said + "from " + old + " recipes of theirs; missing: " + missing);
-            check(missing.isEmpty() && old > 800 && count.size() == 6, "Moonshade Distillery: every one of " + old + " crucible, kettle, distillery and spinning recipes is in it, and the cauldron's and oven's (" + said + missing + ")");
+            int alchemy = 0;
+            for (Object o : WayofTime.alchemicalWizardry.api.alchemy.AlchemyRecipeRegistry.recipes) {
+                WayofTime.alchemicalWizardry.api.alchemy.AlchemyRecipe r = (WayofTime.alchemicalWizardry.api.alchemy.AlchemyRecipe) o;
+                boolean dead = r.getResult() == null || r.getResult().getItem() == null;
+                String parts = "";
+                for (ItemStack s : r.getRecipe()) {
+                    dead |= s != null && s.getItem() == null;
+                    if (s != null && s.getItem() != null) parts += DrawerWork.name(s) + (s.hasTagCompound() ? "+tag " : " ") + (s.getItem().hasContainerItem(s) ? "(gives back) " : "");
+                }
+                if (dead) continue;
+                old++;
+                alchemy++;
+                boolean here = false;
+                for (MoonshadeWork.Brew b : w.all()) here |= b.from.equals("alchemy") && TileMachine.same(b.out[0], r.getResult()) && b.out[0].stackSize == r.getResult().stackSize && b.orb == r.getOrbLevel() && b.life == (int) Math.ceil(75.0 * r.getAmountNeeded());
+                if (!here) missing += "alchemy " + r.getResult() + " " + parts + "; ";
+            }
+            java.util.function.BiPredicate<String, ItemStack> made1 = (from, out) -> w.all().stream().anyMatch(b -> b.from.equals(from) && TileMachine.same(b.out[0], out) && ItemStack.areItemStackTagsEqual(b.out[0], out) && b.out[0].stackSize == out.stackSize);
+            int brews = 0, petals = 0, turned = 0;
+            for (Object o : vazkii.botania.api.BotaniaAPI.brewRecipes) for (String into : new String[] { "vial@0", "vial@1", "incenseStick@0", "bloodPendant@0" }) {
+                ItemStack out = ((vazkii.botania.api.recipe.RecipeBrew) o).getOutput(DrawerWork.stack("Botania:" + into, 1));
+                if (out == null) continue;
+                brews++;
+                if (!made1.test("brewery", out)) missing += "brew " + out + out.getTagCompound() + "; ";
+            }
+            for (Object o : vazkii.botania.api.BotaniaAPI.petalRecipes) {
+                petals++;
+                ItemStack out = ((vazkii.botania.api.recipe.RecipePetals) o).getOutput();
+                if (!made1.test("petals", out)) missing += "petals " + out + out.getTagCompound() + "; ";
+            }
+            for (Object o : vazkii.botania.api.BotaniaAPI.manaInfusionRecipes) if (((vazkii.botania.api.recipe.RecipeManaInfusion) o).isAlchemy()) {
+                turned++;
+                ItemStack out = ((vazkii.botania.api.recipe.RecipeManaInfusion) o).getOutput();
+                if (!made1.test("catalyst", out)) missing += "catalyst " + out + out.getTagCompound() + " from " + ((vazkii.botania.api.recipe.RecipeManaInfusion) o).getInput() + "; ";
+            }
+            Map<Integer, List<ItemStack>> how = AlchemyLists.Potions.paths();
+            StringBuilder potions = new StringBuilder();
+            for (Map.Entry<Integer, List<ItemStack>> e : how.entrySet()) {
+                int is = 0;
+                for (ItemStack s : e.getValue()) is = net.minecraft.potion.PotionHelper.applyIngredient(is, s.getItem().getPotionEffect(s));
+                if (is != e.getKey() || !made1.test("potion", new ItemStack(net.minecraft.init.Items.potionitem, 3, is))) missing += "potion " + e.getKey() + "; ";
+                if (potions.length() < 1500) potions.append(new ItemStack(net.minecraft.init.Items.potionitem, 1, e.getKey()).getDisplayName()).append(' ').append(e.getKey()).append(' ').append(e.getValue().size()).append(", ");
+            }
+            for (int must : new int[] { 16, 8193, 8194, 8195, 8196, 8197, 8198, 8200, 8201, 8202, 8204, 8206, 8257, 8225, 16385 }) if (!how.containsKey(must)) missing += "no potion " + must + "; ";
+            SelfTest.log("POTIONS " + how.size() + ": " + potions);
+            old += brews + petals + turned + how.size() + com.valier.magic.embers.ev.ExchangeRecipes.all().size();
+            SelfTest.log("Moonshade Distillery: " + brews + " brewery, " + petals + " petal, " + turned + " catalyst and " + how.size() + " potion recipes; " + w.all().size() + " ways: " + said + "from " + old + " recipes of theirs; missing: " + missing);
+            check(missing.isEmpty() && old > 800 && alchemy > 10 && count.size() == 12 && brews > 60 && petals > 40 && turned > 90 && how.size() > 60 && count.get("exchange")[0] >= com.valier.magic.embers.ev.ExchangeRecipes.all().size(), "Moonshade Distillery: every one of " + old + " crucible, kettle, distillery, spinning, chemistry set, brewery, petal, catalyst, potion and exchange recipes is in it, and the cauldron's and oven's (" + said + missing + ")");
 
             // Each of them made, twice over, from just its parts
             String bad = "";
@@ -4464,12 +4531,87 @@ final class LateSelfTest {
                         g.changed = true;
                     }
                 }
-                boolean ok = other == 0 && DrawerWork.parts(g).hasNoTags() && g.essentia.values().stream().allMatch(n -> n == 0);
+                boolean ok = other == 0 && DrawerWork.parts(g).hasNoTags() && g.essentia.values().stream().allMatch(n -> n == 0) && life() == 0 && pool.getCurrentMana() == 0;
                 for (int j = 0; j < got.length; j++) ok &= got[j] >= 2L * b.out[j].stackSize && got[j] <= 3L * b.out[j].stackSize;
                 if (ok) right++;
                 else if (bad.length() < 1500) bad += b.from + " " + b.out[0].getDisplayName() + " " + Arrays.toString(got) + " of 2 x " + b.out[0].stackSize + ", left " + DrawerWork.parts(g) + g.essentia + " " + w.note(g) + "; ";
             }
             check(right == tried, "Moonshade Distillery: " + right + " of " + tried + " brews made from just their parts (" + bad + ")");
+
+            // Blood Magic's: its owner's orb, and life essence from the tank before the network
+            MoonshadeWork.Brew blood = null;
+            for (MoonshadeWork.Brew q : w.all()) if (q.life > 0 && q.orb > 1 && (blood == null || q.life > blood.life)) blood = q;
+            WayofTime.alchemicalWizardry.api.soulNetwork.LifeEssenceNetwork soul = (WayofTime.alchemicalWizardry.api.soulNetwork.LifeEssenceNetwork) net.minecraft.server.MinecraftServer.getServer().worldServers[0].loadItemData(WayofTime.alchemicalWizardry.api.soulNetwork.LifeEssenceNetwork.class, who);
+            fresh(4);
+            g.essentia.clear();
+            g.filter[0] = blood.out[0].copy();
+            soul.maxOrb = blood.orb - 1;
+            stock(g, blood, 2);
+            for (int i = 0; i < 20; i++) step(0);
+            boolean weak = g.job == null && w.note(g).contains("level " + blood.orb + " blood orb");
+            soul.maxOrb = 9;
+            WayofTime.alchemicalWizardry.api.soulNetwork.SoulNetworkHandler.setCurrentEssence(who, blood.life - 1);
+            g.changed = true;
+            for (int i = 0; i < 20; i++) step(0);
+            boolean dry = g.job == null && w.note(g).contains("life essence");
+            net.minecraftforge.fluids.Fluid red = MoonshadeWork.Blood.fluid();
+            boolean pipes = w.takes(red);
+            g.fluidIn[1] = new FluidStack(red, blood.life + 1);
+            g.changed = true;
+            int bled = 0;
+            for (int i = 0; i < 4000 && (g.job != null || !DrawerWork.parts(g).hasNoTags()); i++) {
+                step(0);
+                bled += emptied();
+            }
+            check(weak && dry && pipes && bled >= 2 * blood.out[0].stackSize && life() == 0 && (g.fluidIn[1] == null || g.fluidIn[1].amount == 0), "Moonshade Distillery: alchemy asks for the orb and life essence, the tank's first, then its owner's (" + weak + dry + pipes + bled + " " + life() + " " + w.note(g) + ")");
+
+            // Parts that only their tag tells apart: the right ones only, back out as they went in, and by their saved name
+            MoonshadeWork.Brew shrink = null;
+            for (MoonshadeWork.Brew q : w.all()) if (q.from.equals("catalyst") && q.in.keySet().iterator().next().contains("#") && shrink == null) shrink = q;
+            String part = shrink.in.keySet().iterator().next();
+            ItemStack flower = DrawerWork.stack(part, 5), wrong = flower.copy();
+            wrong.getTagCompound().setString("type", "other");
+            fresh(4);
+            g.filter[0] = shrink.out[0].copy();
+            boolean picks = ItemStack.areItemStackTagsEqual(flower, shrink.in.get(part)) && DrawerWork.lets(g, flower) && !DrawerWork.lets(g, wrong) && !DrawerWork.lets(g, new ItemStack(flower.getItem()));
+            pool.recieveMana(-pool.getCurrentMana());
+            g.slots[0] = flower.copy();
+            g.changed = true;
+            for (int i = 0; i < 20; i++) step(0);
+            picks &= g.slots[0] == null && DrawerWork.parts(g).getInteger(part) == 5;
+            g.filter[0] = null;
+            g.changed = true;
+            int back = 0;
+            for (int i = 0; i < 40; i++) {
+                step(0);
+                for (int q = TileRecipeMachine.IN; q < TileRecipeMachine.IN + g.outs(); q++) if (g.slots[q] != null) {
+                    if (TileMachine.same(g.slots[q], flower) && ItemStack.areItemStackTagsEqual(g.slots[q], flower)) back += g.slots[q].stackSize;
+                    g.slots[q] = null;
+                    g.changed = true;
+                }
+            }
+            check(picks && back == 5, "Moonshade Distillery: flowers told apart by their tag go in and come back as they were (" + picks + " " + back + " " + part + ")");
+
+            // Botania's: mana from the pool beside it, and no more of what goes round in rings
+            MoonshadeWork.Brew turn = null;
+            for (MoonshadeWork.Brew q : w.all()) if (q.from.equals("catalyst") && w.of(q.out[0]).size() == 1 && q.fluid.isEmpty() && turn == null) turn = q;
+            fresh(4);
+            g.filter[0] = turn.out[0].copy();
+            stock(g, turn, 64);
+            pool.recieveMana(turn.mana - 1 - pool.getCurrentMana());
+            for (int i = 0; i < 20; i++) step(3);
+            boolean empty = g.job == null && w.note(g).contains("mana");
+            int turns = 0;
+            for (int round = 0; round < 20; round++) {
+                stock(g, turn, round == 0 ? 0 : 64);
+                pool.recieveMana(turn.mana * 64 - pool.getCurrentMana());
+                g.changed = true;
+                do {
+                    step(3);
+                    turns += emptied();
+                } while (g.job != null || !DrawerWork.parts(g).hasNoTags());
+            }
+            check(empty && turns == 20 * 64 * turn.out[0].stackSize && pool.getCurrentMana() == 0, "Moonshade Distillery: mana from the pool beside it, and at x4 a catalyst's exchange gives not one more (" + empty + " " + turns + " " + pool.getCurrentMana() + " " + turn.out[0] + ")");
 
             // Research, essentia from a barrel and out of tubes, and its share
             MoonshadeWork.Brew b = null;

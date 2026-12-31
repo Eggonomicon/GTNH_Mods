@@ -67,7 +67,7 @@ Each recipe is run in our machine and must give GregTech's goods and chances, in
 | Theirs | Ours | Shown by |
 |---|---|---|
 | CropsNH Industrial Farm and its units | Everbloom Conservatory (2.27.0) | `soloworks`: all 185 crops; each of six beds at least twice the best fitted farm |
-| Thaumcraft crucible and Thaumatorium; Witchery kettle, cauldron, distillery, oven, spinning wheel | Moonshade Distillery (2.27.0) | `soloworks`: all 1,578 ways from just their parts |
+| Thaumcraft crucible and Thaumatorium; Witchery kettle, cauldron, distillery, oven, spinning wheel; Blood Magic chemistry set; Botania brewery, petal apothecary, alchemy catalyst; brewing stand; our Exchange Tablet | Moonshade Distillery (2.27.0) | `soloworks`: all 2,321 ways of 1,175 recipes from just their parts |
 | Forestry Carpenter, Thermionic Fabricator, Squeezer, Still, Fermenter, Moistener | Arcane Forester's Bench (2.27.0) | `soloworks`: every recipe of the six lists |
 | EnderIO Slice'N'Splice, Alloy Smelter, SAG Mill, Vat | Arcane Splice Bench (2.27.0) | `soloworks`: every recipe of the four lists |
 | EnderIO Soul Binder | Arcane Soul Vessel (2.27.0) | `soloworks`: every binding, up to 12 mobs each |

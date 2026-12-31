@@ -32,14 +32,15 @@ import thaumcraft.common.lib.research.ResearchManager;
 
 /**
  * 2.27.0, the Moonshade Distillery: Thaumcraft's crucible and Thaumatorium, and Witchery's kettle, cauldron, distillery,
- * oven and spinning wheel, by their own recipe lists. It takes three quarters of the essentia, no altar and no hat; crucible
- * recipes still ask for its owner's research. The pot warms while it keeps making one thing, and a full moon doubles that.
+ * oven and spinning wheel, Blood Magic's chemistry set, and what {@link AlchemyLists} adds, by their own recipe lists. It
+ * takes three quarters of the essentia, life essence and mana, no altar and no hat; crucible recipes still ask for its owner's research, and alchemy for a
+ * blood orb its owner has used. The pot warms while it keeps making one thing, and a full moon doubles that.
  */
 final class MoonshadeWork extends DrawerWork {
 
     static final int MIN_TIER = 2, HOLD = 4096, WARM = 15, COLD = 2400;
     static final double SHARE = .75;
-    private static final String HEAT = "Heat", LAST = "Last", WHEN = "When";
+    private static final String HEAT = "Heat", LAST = "Last", WHEN = "When", PLAIN = "Plain";
 
     static final class Brew extends Row {
 
@@ -49,20 +50,121 @@ final class MoonshadeWork extends DrawerWork {
         String research, from;
         /** The one dimension it works in, or 0. */
         int world;
+        /** Life essence for one, after our share, and the blood orb its owner must have used. */
+        int life, orb;
+        /** Mana for one, after our share. */
+        int mana;
+        /** Neither warmth nor magic makes more of it: that would be something for nothing. */
+        boolean plain;
+        /** How many of what it gives back at the end are only empty buckets and the like. */
+        int empties;
 
         @Override
         double eu() {
             return eu;
+        }
+
+        /** The same with another kind of this item. */
+        Brew with(String item, ItemStack was, int meta) {
+            Brew c = brew(from, tier, eu, out);
+            c.essentia.putAll(essentia);
+            c.research = research;
+            c.fluid.addAll(fluid);
+            c.in.putAll(in);
+            c.world = world;
+            c.life = life;
+            c.orb = orb;
+            c.mana = mana;
+            c.plain = plain;
+            c.empties = empties;
+            c.in.put(item + "@" + meta, new ItemStack(was.getItem(), was.stackSize, meta));
+            return c;
         }
     }
 
     private List<Brew> rows = new ArrayList<>();
     private Map<String, List<Brew>> byOut = new HashMap<>();
     private final Set<String> wild = new HashSet<>();
+    private Map<String, Map<net.minecraft.nbt.NBTTagCompound, List<Brew>>> byTag = new HashMap<>();
+    private Set<net.minecraftforge.fluids.Fluid> fluids = new HashSet<>();
     private int size = -1;
 
     static boolean available() {
         return MachineProfile.gregTech() && Loader.isModLoaded("Thaumcraft") && Loader.isModLoaded("witchery") && donor() != null;
+    }
+
+    /** Blood Magic's side of it, in a class of its own so that the rest works without that mod. */
+    static final class Blood {
+
+        static boolean here() {
+            return Loader.isModLoaded("AWWayofTime");
+        }
+
+        static net.minecraftforge.fluids.Fluid fluid() {
+            return WayofTime.alchemicalWizardry.AlchemicalWizardry.lifeEssenceFluid;
+        }
+
+        static List<Brew> read() {
+            List<Brew> l = new ArrayList<>();
+            for (Object o : WayofTime.alchemicalWizardry.api.alchemy.AlchemyRecipeRegistry.recipes) {
+                WayofTime.alchemicalWizardry.api.alchemy.AlchemyRecipe r = (WayofTime.alchemicalWizardry.api.alchemy.AlchemyRecipe) o;
+                List<ItemStack> in = new ArrayList<>(), out = new ArrayList<>();
+                out.add(r.getResult());
+                boolean whole = ok(out.get(0));
+                for (ItemStack s : r.getRecipe()) if (s != null) {
+                    if (s.getItem() == null) {
+                        whole = false;
+                        continue;
+                    }
+                    ItemStack one = s.copy();
+                    one.stackSize = 1; // the chemistry set takes one from each slot
+                    in.add(one);
+                    ItemStack left = one.getItem().hasContainerItem(one) ? one.getItem().getContainerItem(one) : null;
+                    if (ok(left)) out.add(left);
+                }
+                if (!whole) continue;
+                Brew b = brew("alchemy", MIN_TIER, 4000, out.toArray(new ItemStack[0]));
+                b.empties = b.out.length - 1;
+                b.life = (int) Math.ceil(100 * r.getAmountNeeded() * SHARE); // the set takes it for each of its 100 ticks
+                b.orb = r.getOrbLevel();
+                if (need(b, in.toArray(new ItemStack[0]))) l.add(b);
+            }
+            return l;
+        }
+
+        static int size() {
+            return WayofTime.alchemicalWizardry.api.alchemy.AlchemyRecipeRegistry.recipes.size();
+        }
+
+        static int orb(TileSoloMachine m) {
+            String who = SoloThaum.Infuser.owner(m);
+            return who == null ? 0 : WayofTime.alchemicalWizardry.api.soulNetwork.SoulNetworkHandler.getCurrentMaxOrb(who);
+        }
+
+        private static long tank(TileSoloMachine m) {
+            long n = 0;
+            for (FluidStack f : m.fluidIn) if (f != null && f.getFluid() == fluid()) n += f.amount;
+            return n;
+        }
+
+        private static long network(TileSoloMachine m) {
+            String who = SoloThaum.Infuser.owner(m);
+            return who == null ? 0 : Math.max(0, WayofTime.alchemicalWizardry.api.soulNetwork.SoulNetworkHandler.getCurrentEssence(who));
+        }
+
+        static long has(TileSoloMachine m) {
+            return tank(m) + network(m);
+        }
+
+        /** From its tank first, then from its owner's network. */
+        static void pay(TileSoloMachine m, long lp) {
+            for (FluidStack f : m.fluidIn) if (f != null && f.getFluid() == fluid() && lp > 0) {
+                int n = (int) Math.min(lp, f.amount);
+                f.amount -= n;
+                lp -= n;
+            }
+            if (lp > 0) WayofTime.alchemicalWizardry.api.soulNetwork.SoulNetworkHandler.syphonFromNetwork(SoloThaum.Infuser.owner(m), (int) lp);
+        }
     }
 
     private static ItemStack find(String mod, String name, int meta) {
@@ -146,21 +248,25 @@ final class MoonshadeWork extends DrawerWork {
         }
     }
 
-    private static boolean ok(ItemStack s) {
+    static boolean ok(ItemStack s) {
         return s != null && s.getItem() != null && s.stackSize > 0;
     }
 
-    private static boolean need(Brew b, ItemStack... in) {
+    static boolean need(Brew b, ItemStack... in) {
         for (ItemStack s : in) if (s != null) {
-            if (!ok(s) || s.hasTagCompound()) return false;
-            ItemStack has = b.in.get(name(s));
-            if (has == null) b.in.put(name(s), has = new ItemStack(s.getItem(), 0, s.getItemDamage()));
+            if (!ok(s)) return false;
+            String k = learn(s);
+            ItemStack has = b.in.get(k);
+            if (has == null) {
+                b.in.put(k, has = new ItemStack(s.getItem(), 0, s.getItemDamage()));
+                has.setTagCompound(s.getTagCompound());
+            }
             has.stackSize += s.stackSize;
         }
         return !b.in.isEmpty();
     }
 
-    private static Brew brew(String from, int tier, double eu, ItemStack... out) {
+    static Brew brew(String from, int tier, double eu, ItemStack... out) {
         Brew b = new Brew();
         List<ItemStack> l = new ArrayList<>();
         for (ItemStack s : out) if (ok(s)) SoloWork.merge(l, s);
@@ -175,9 +281,18 @@ final class MoonshadeWork extends DrawerWork {
         if (b.out.length > 0 && !b.in.isEmpty()) l.add(b);
     }
 
+    private void theirs(List<Brew> l, String what, java.util.function.Supplier<List<Brew>> read) {
+        try {
+            for (Brew b : read.get()) add(l, b);
+        } catch (LinkageError | RuntimeException e) {
+            ValierTweaks.LOG.error("The Moonshade Distillery can't read " + what, e);
+        }
+    }
+
     private void build() {
         List<?> crafts = ThaumcraftApi.getCraftingRecipes();
-        if (crafts.size() == size) return;
+        int now = crafts.size() + (Blood.here() ? Blood.size() : 0) + (AlchemyLists.Flora.here() ? AlchemyLists.Flora.size() : 0) + (AlchemyLists.Tablet.here() ? AlchemyLists.Tablet.size() : 0);
+        if (now == size) return;
         List<Brew> l = new ArrayList<>();
         Set<String> exact = new HashSet<>();
         wild.clear();
@@ -187,7 +302,7 @@ final class MoonshadeWork extends DrawerWork {
             List<?> with = r.catalyst instanceof List ? (List<?>) r.catalyst : Collections.singletonList(r.catalyst);
             Set<String> seen = new HashSet<>();
             for (Object c : with) {
-                if (!(c instanceof ItemStack) || ((ItemStack) c).getItem() == null || !seen.add(name((ItemStack) c)) || seen.size() > 64) continue;
+                if (!(c instanceof ItemStack) || ((ItemStack) c).getItem() == null || !seen.add(learn((ItemStack) c)) || seen.size() > 64) continue;
                 ItemStack one = ((ItemStack) c).copy();
                 one.stackSize = 1;
                 int sum = 0;
@@ -235,35 +350,38 @@ final class MoonshadeWork extends DrawerWork {
                 if (need(b, one) && need(b, jar(Math.max(1, (Integer) read(r, "jars"))))) add(l, b);
             }
         });
-        for (Brew b : l) for (String k : b.in.keySet()) if (!k.endsWith("@" + OreDictionary.WILDCARD_VALUE)) exact.add(k.substring(0, k.lastIndexOf('@')));
-        List<Brew> more = new ArrayList<>();
-        for (Brew b : l) for (String k : new ArrayList<>(b.in.keySet())) if (k.endsWith("@" + OreDictionary.WILDCARD_VALUE)) {
-            String item = k.substring(0, k.lastIndexOf('@'));
-            ItemStack was = b.in.get(k);
-            if (!exact.contains(item)) { // any of them counts as the first
-                b.in.remove(k);
+        if (Blood.here()) theirs(l, "Blood Magic's alchemy", () -> Blood.read());
+        if (AlchemyLists.Flora.here()) theirs(l, "Botania's brews and petals", () -> AlchemyLists.Flora.read());
+        theirs(l, "the potions", () -> AlchemyLists.Potions.read());
+        if (AlchemyLists.Tablet.here()) theirs(l, "Valier Magic's exchanges", () -> AlchemyLists.Tablet.read());
+        for (Brew b : l) for (String k : b.in.keySet()) if (!k.endsWith("@" + OreDictionary.WILDCARD_VALUE)) exact.add(k.substring(0, k.indexOf('@')));
+        for (int at = 0; at < l.size(); at++) { // what it adds is looked at too
+            Brew b = l.get(at);
+            for (String k : new ArrayList<>(b.in.keySet())) if (k.endsWith("@" + OreDictionary.WILDCARD_VALUE)) {
+                String item = k.substring(0, k.lastIndexOf('@'));
+                ItemStack was = b.in.remove(k);
+                if (exact.contains(item)) for (int i = 1; i < 16; i++) l.add(b.with(item, was, i)); // some of them have recipes of their own: one for each
+                else wild.add(item); // any of them counts as the first
                 b.in.put(item + "@0", new ItemStack(was.getItem(), was.stackSize, 0));
-                wild.add(item);
-            } else if (b.in.size() == 1) { // some of them have recipes of their own: one for each
-                b.in.remove(k);
-                b.in.put(item + "@0", new ItemStack(was.getItem(), was.stackSize, 0));
-                for (int i = 1; i < 16; i++) {
-                    Brew c = brew(b.from, b.tier, b.eu, b.out);
-                    c.essentia.putAll(b.essentia);
-                    c.research = b.research;
-                    c.fluid.addAll(b.fluid);
-                    c.in.put(item + "@" + i, new ItemStack(was.getItem(), was.stackSize, i));
-                    more.add(c);
-                }
             }
         }
-        l.addAll(more);
+        Set<net.minecraftforge.fluids.Fluid> pours = new HashSet<>();
+        for (Brew b : l) for (FluidStack f : b.fluid) pours.add(f.getFluid());
+        if (Blood.here()) pours.add(Blood.fluid());
+        Map<String, Map<net.minecraft.nbt.NBTTagCompound, List<Brew>>> tags = new HashMap<>();
+        for (Brew b : l) for (int i = 0; i < b.out.length - b.empties; i++) if (b.out[i].hasTagCompound()) tags.computeIfAbsent(name(b.out[i]), k -> new HashMap<>());
+        for (Brew b : l) for (int i = 0; i < b.out.length - b.empties; i++) {
+            Map<net.minecraft.nbt.NBTTagCompound, List<Brew>> kinds = tags.get(name(b.out[i])); // things of one kind that only their tag tells apart
+            if (kinds != null) kinds.computeIfAbsent(b.out[i].getTagCompound(), k -> new ArrayList<>()).add(b);
+        }
         Map<String, List<Brew>> by = new HashMap<>();
-        for (Brew b : l) for (ItemStack s : b.out) by.computeIfAbsent(name(s), k -> new ArrayList<>()).add(b);
+        for (Brew b : l) for (int i = 0; i < b.out.length - b.empties; i++) by.computeIfAbsent(name(b.out[i]), k -> new ArrayList<>()).add(b);
         for (Map.Entry<String, List<Brew>> e : by.entrySet()) e.getValue().sort((a, b) -> Integer.compare(gives(b, e.getKey()), gives(a, e.getKey()))); // the one that makes most first
         rows = l;
         byOut = by;
-        if (MachineProfile.loaded()) size = crafts.size();
+        byTag = tags;
+        fluids = pours;
+        if (MachineProfile.loaded()) size = now;
     }
 
     private static int gives(Brew b, String out) {
@@ -276,16 +394,8 @@ final class MoonshadeWork extends DrawerWork {
     List<Brew> of(ItemStack out) {
         if (out == null || out.getItem() == null) return Collections.emptyList();
         build();
-        List<Brew> l = byOut.getOrDefault(name(out), Collections.emptyList());
-        boolean tagged = false;
-        for (Brew b : l) for (ItemStack s : b.out) tagged |= s.hasTagCompound();
-        if (!tagged) return l;
-        List<Brew> same = new ArrayList<>(); // things of one kind that only their tag tells apart
-        for (Brew b : l) for (ItemStack s : b.out) if (name(s).equals(name(out)) && ItemStack.areItemStackTagsEqual(s, out)) {
-            same.add(b);
-            break;
-        }
-        return same;
+        Map<net.minecraft.nbt.NBTTagCompound, List<Brew>> kinds = byTag.get(name(out));
+        return kinds == null ? byOut.getOrDefault(name(out), Collections.emptyList()) : kinds.getOrDefault(out.getTagCompound(), Collections.emptyList());
     }
 
     @Override
@@ -296,8 +406,14 @@ final class MoonshadeWork extends DrawerWork {
 
     @Override
     String part(String name) {
-        int at = name.lastIndexOf('@');
-        return at > 0 && wild.contains(name.substring(0, at)) ? name.substring(0, at) + "@0" : name;
+        int at = name.indexOf('@');
+        return at > 0 && name.indexOf('#') < 0 && wild.contains(name.substring(0, at)) ? name.substring(0, at) + "@0" : name;
+    }
+
+    @Override
+    boolean takes(net.minecraftforge.fluids.Fluid f) {
+        build();
+        return f != null && fluids.contains(f);
     }
 
     // ---- essentia ----------------------------------------------------------------------------------------------------------------
@@ -354,6 +470,12 @@ final class MoonshadeWork extends DrawerWork {
         Brew b = (Brew) r;
         if (b.world != 0 && m.getWorldObj().provider.dimensionId != b.world) return "Brews only in " + (b.world == spirits() ? "the Spirit World" : "dimension " + b.world);
         if (!knows(m, b.research)) return "Its owner has not researched " + title(b.research);
+        if (b.orb > 0 && Blood.orb(m) < b.orb) return "Its owner has never used a level " + b.orb + " blood orb";
+        if (b.life > 0 && Blood.has(m) < b.life) return "Lacks " + (b.life - Blood.has(m)) + " life essence";
+        if (b.mana > 0) {
+            long mana = AlchemyLists.Flora.mana(m);
+            if (mana < b.mana) return "Lacks mana: " + b.mana + " wanted, " + mana + " in the pool";
+        }
         for (Map.Entry<String, Integer> e : b.essentia.entrySet()) {
             long left = e.getValue() - has(m, e.getKey());
             if (left > 0) return "Lacks " + left + " " + Aspect.getAspect(e.getKey()).getName() + " essentia";
@@ -364,11 +486,16 @@ final class MoonshadeWork extends DrawerWork {
     @Override
     int most(TileGrandMachine m, Row r, int have) {
         for (Map.Entry<String, Integer> e : ((Brew) r).essentia.entrySet()) if (e.getValue() > 0) have = (int) Math.min(have, has(m, e.getKey()) / e.getValue());
-        return have;
+        int life = ((Brew) r).life, mana = ((Brew) r).mana;
+        if (mana > 0) have = (int) Math.min(have, AlchemyLists.Flora.mana(m) / mana);
+        return life > 0 ? (int) Math.min(have, Blood.has(m) / life) : have;
     }
 
     @Override
     void begun(TileGrandMachine m, Row r, TileRecipeMachine.Job j) {
+        if (((Brew) r).life > 0) Blood.pay(m, (long) ((Brew) r).life * j.parallel);
+        if (((Brew) r).mana > 0) AlchemyLists.Flora.pay(m, (long) ((Brew) r).mana * j.parallel);
+        m.own.setBoolean(PLAIN, ((Brew) r).plain);
         for (Map.Entry<String, Integer> e : ((Brew) r).essentia.entrySet()) take(m, e.getKey(), e.getValue() * j.parallel);
         String now = name(r.out[0]);
         long time = m.getWorldObj().getTotalWorldTime();
@@ -376,7 +503,7 @@ final class MoonshadeWork extends DrawerWork {
         m.own.setInteger(HEAT, kept ? Math.min(WARM, m.own.getInteger(HEAT) + 1) : 0);
         m.own.setString(LAST, now);
         m.own.setLong(WHEN, time);
-        int colour = 0;
+        int colour = ((Brew) r).life > 0 ? 0xFF3040 : ((Brew) r).mana > 0 ? 0x4CD8FF : 0;
         for (Map.Entry<String, Integer> e : ((Brew) r).essentia.entrySet()) if (colour == 0) colour = Aspect.getAspect(e.getKey()).getColor();
         colour = LeyWork.bright(colour == 0 ? COLOURS[Math.floorMod(now.hashCode(), COLOURS.length)] : colour);
         int heat = m.own.getInteger(HEAT);
@@ -402,13 +529,15 @@ final class MoonshadeWork extends DrawerWork {
         super.done(o, j);
         TileGrandMachine m = (TileGrandMachine) o;
         double b = j.done <= 0 ? 1 : Math.max(1, j.bonus / j.done);
-        j.chance[j.chance.length - 1] += (int) Math.round(100 * warmth(m) / b); // given with b again
+        if (m.own.getBoolean(PLAIN)) j.chance[j.chance.length - 1] = 0;
+        else j.chance[j.chance.length - 1] += (int) Math.round(100 * warmth(m) / b); // given with b again
         m.own.setLong(WHEN, m.getWorldObj().getTotalWorldTime());
     }
 
     @Override
     String busy(TileGrandMachine m) {
         int w = warmth(m);
+        if (m.own.getBoolean(PLAIN)) return "A plain exchange: warmth adds nothing";
         return w == 0 ? "The pot is warming" : "Warm pot: " + w + "% more" + (w > m.own.getInteger(HEAT) ? ", by the full moon" : "");
     }
 
@@ -419,6 +548,6 @@ final class MoonshadeWork extends DrawerWork {
 
     @Override
     String[] pages() {
-        return new String[] { "thaumcraft.alchemy", "witchery_brewing", "witchery_brewing_plus", "witchery_distilling", "witchery_spinning", "witchery_cooking" };
+        return new String[] { "thaumcraft.alchemy", "witchery_brewing", "witchery_brewing_plus", "witchery_distilling", "witchery_spinning", "witchery_cooking", "alchemicalwizardry.alchemy", "botania.brewery", "botania.petalApothecary", "brewing", "valiermagic.exchange_tablet" };
     }
 }
