@@ -710,8 +710,9 @@ class Site:
         side = "".join(f'<h4>{h}</h4><ul>' + "".join(f'<li><a href="{u}.html"{" class=on" if u == url else ""}>{t}</a></li>' for u, t in ls) + "</ul>" for h, ls in self.side)
         first = re.search(r"<p>(.*?)</p>", body, re.S)
         desc = re.sub(r"\s+", " ", re.sub("<[^>]+>", "", first[1]))[:150] if first else title
-        f = DOCS / "soon.txt"  # pages of machines the server doesn't have yet; delete it at go-live
-        soon = f'<div class="note">Comes with version {self.version}. It is not on the server yet.</div>' if f.exists() and url in f.read_text(encoding="utf-8").split() else ""
+        f = DOCS / "soon.txt"  # pages of what the server doesn't have yet: "<page> <version>" a line; take them out at go-live
+        late = dict(l.split() for l in f.read_text(encoding="utf-8").splitlines() if l.strip()) if f.exists() else {}
+        soon = f'<div class="note">Comes with version {late[url]}. It is not on the server yet.</div>' if url in late else ""
         page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} · Valier Wiki</title><meta name="description" content="{E(html.unescape(desc))}"><link rel="icon" href="icons/valiertweaks-machine_part-4.png"><script>try{{var t=localStorage.getItem("valier-theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script><link rel="stylesheet" href="style.css"></head><body>
 <header><a class="brand" href="index.html"><img src="icons/valiertweaks-machine_part-4.png" width="30" height="30" alt="">Valier Wiki</a>

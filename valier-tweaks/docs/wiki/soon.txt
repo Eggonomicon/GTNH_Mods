@@ -1,9 +1,9 @@
-everbloom_conservatory
-moonshade_distillery
-foresters_bench
-splice_bench
-soul_vessel
-veil_painter
-howto-brew
-arcane_chest
-compressed-chest
+everbloom_conservatory 2.27.0
+moonshade_distillery 2.27.0
+foresters_bench 2.27.0
+splice_bench 2.27.0
+soul_vessel 2.27.0
+veil_painter 2.27.0
+howto-brew 2.27.0
+arcane_chest 2.28.0
+compressed-chest 2.28.0
