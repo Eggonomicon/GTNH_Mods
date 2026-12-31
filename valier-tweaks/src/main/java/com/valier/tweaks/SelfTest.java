@@ -178,7 +178,7 @@ public final class SelfTest {
         }
         if (!"trees".equals(step) && !"peaceful".equals(step) && !"boilers".equals(step) && !"lootspawner".equals(step)
             && !"xpcrafter".equals(step) && !"railboiler".equals(step) && !"mod".equals(step) && !"pipes".equals(step) && !"pipeperf".equals(step)
-            && !"barrels".equals(step) && !"barrelperf".equals(step) && !"barrelcontroller".equals(step) && !"barrelskins".equals(step) && !"tankbarrels".equals(step) && !"tankcontroller".equals(step) && !"aestorage".equals(step) && !step.startsWith("adn") && !"conduits".equals(step) && !"conduitperf".equals(step) && !"machines".equals(step) && !"steammachines".equals(step) && !"solomachines".equals(step) && !"soloworks".equals(step) && !"grandmachines".equals(step) && !"recipedump".equals(step) && !"allrecipes".equals(step) && !"satchels".equals(step)
+            && !"barrels".equals(step) && !"barrelperf".equals(step) && !"barrelcontroller".equals(step) && !"barrelskins".equals(step) && !"tankbarrels".equals(step) && !"tankcontroller".equals(step) && !"aestorage".equals(step) && !step.startsWith("adn") && !"conduits".equals(step) && !"conduitperf".equals(step) && !"machines".equals(step) && !"steammachines".equals(step) && !"solomachines".equals(step) && !"soloworks".equals(step) && !"grandmachines".equals(step) && !"recipedump".equals(step) && !"allrecipes".equals(step) && !"wikiexport".equals(step) && !"pipeline".equals(step) && !"satchels".equals(step)
             && !"grid".equals(step) && !"gridperf".equals(step) && !"gridbalance".equals(step) && !"gtpipes".equals(step) && !"cost".equals(step) && !"pipebench".equals(step)
             && !"oplock".equals(step) && !"quests".equals(step) && !"wand".equals(step) && !"pdimreset".equals(step) && !"pdimterrain".equals(step) && !"spectate".equals(step) && !"chunkstream".equals(step)
             && !"tiers".equals(step) && !"filterpages".equals(step) && !"filterperf".equals(step) && !"moon".equals(step) && !"space".equals(step)
@@ -292,6 +292,11 @@ public final class SelfTest {
             }
             else if ("wand".equals(step)) {
                 EndlessWandSelfTest.run();
+                summary();
+            }
+            else if ("pipeline".equals(step)) new com.valier.tweaks.machine.PipeLineTest().start();
+            else if ("wikiexport".equals(step)) { // 2.26.0
+                com.valier.tweaks.wiki.WikiExport.run();
                 summary();
             }
             else if ("mod".equals(step)) {

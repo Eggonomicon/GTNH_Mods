@@ -184,7 +184,7 @@ final class LateSaveTest {
         double most = 0, sum = 0;
         int n = 0;
         List<TileSoloMachine> built = build();
-        for (TileSoloMachine b : built.subList(0, 12)) for (int i = 0; i < 20_000; i++) b.updateEntity(); // Java warms up
+        for (TileSoloMachine b : built) for (int i = 0; i < 20_000; i++) b.updateEntity(); // Java warms up, on small machines too: else the first of them pays for all
         for (TileSoloMachine b : built) {
             SoloSelfTest.fresh(b);
             b.owner = OWNER;

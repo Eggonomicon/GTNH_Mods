@@ -13,7 +13,7 @@ navigation:
 
 # Compact fluid and ore processing
 
-Start with LV power or a supply of [magical fuel](magic.md). Set your output pipe or barrel tag first. Magic can boost these machines to 2x, 3x or 4x. With an empty charge buffer the boosted setting falls back to 2x on extra EU. With neither source of power the current job waits.
+Start with LV power or a supply of [magical fuel](magic.md). Set your output pipe or barrel tag first. Magic can boost these machines to 2x, 3x or 4x. With an empty charge buffer the machine goes on at its ordinary speed. With neither source of power the current job waits.
 
 ## <ItemImage id="valiertweaks:arcane_machine_4:4"/> Arcane Siphon
 

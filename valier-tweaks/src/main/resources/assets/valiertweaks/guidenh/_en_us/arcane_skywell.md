@@ -22,4 +22,4 @@ Fit a Distillery, two Compressors and an Electrolyzer into one block. Feed water
 
 The water modes distil internally. The liquid modes include compression and cooling. Use fluid pipes and filtered tanks. Empty the two output buffers before changing products. A full hydrogen or nitrogen outlet stops the next batch. Nothing is vented. The oxygen is a fluid for further processing.
 
-Like the other Arcane single blocks, a batch uses 80% of normal time and 80% of EU per tick before overclocking. Feed magical fuel into the magic slots or supply essentia. With charge, choose ×2, ×3 or ×4. With no charge, a boosted machine falls back to ×2 for 2.5 times the normal EU per tick. If power also fails the job waits. Magic can pay for power but the HV core is still required for liquefaction.
+Like the other Arcane single blocks, a batch uses 80% of normal time and 80% of EU per tick before overclocking. Feed magical fuel into the magic slots or supply essentia. With charge, choose ×2, ×3 or ×4. With no charge, a boosted machine goes on at its ordinary speed. If power also fails the job waits. Magic can pay for power but the HV core is still required for liquefaction.

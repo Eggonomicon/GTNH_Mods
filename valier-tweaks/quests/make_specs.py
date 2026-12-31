@@ -477,7 +477,7 @@ m("magic", "Not Quite Coal", 192, 48,
   "ordinary fuel.\n\n"
   "Blaze powder is the easiest to begin with. Ember, Thaumcraft shards and the Ethereal Essence of wisps are all better. §6Order "
   "shards§r save the most: 40%.\n\n"
-  "When the charge runs out, x3 and x4 fall back to x2, so nothing stops while you are away.\n\n"
+  "When the charge runs out, the machine goes on at its ordinary speed, so nothing stops while you are away.\n\n"
   "[note]Hover over the charge gauge to see how much is left and what it saves.[/note]",
   {"id": "minecraft:blaze_powder", "damage": 0},
   have_any({"id": "minecraft:blaze_powder", "damage": 0}, it("shard_ember", 0, mod="valiermagic"),

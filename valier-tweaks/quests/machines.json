@@ -484,7 +484,7 @@
     {
       "key": "machines.magic",
       "name": "§c§lNot Quite Coal",
-      "desc": "Any boiler burns coal. This one also has a slot for §5magic§r.\n\nThe §6Overclock§r buttons run a machine at 2, 3 or 4 times its speed. Without magic you can only reach x2, and a boiler pays for it with 2.5 times the fuel. With magical charge, all three cost nothing extra, and good magic even saves some of the ordinary fuel.\n\nBlaze powder is the easiest to begin with. Ember, Thaumcraft shards and the Ethereal Essence of wisps are all better. §6Order shards§r save the most: 40%.\n\nWhen the charge runs out, x3 and x4 fall back to x2, so nothing stops while you are away.\n\n[note]Hover over the charge gauge to see how much is left and what it saves.[/note]",
+      "desc": "Any boiler burns coal. This one also has a slot for §5magic§r.\n\nThe §6Overclock§r buttons run a machine at 2, 3 or 4 times its speed. They need magical charge. With it, all three cost no more fuel, steam or EU, and good magic even saves some of the ordinary fuel.\n\nBlaze powder is the easiest to begin with. Ember, Thaumcraft shards and the Ethereal Essence of wisps are all better. §6Order shards§r save the most: 40%.\n\nWhen the charge runs out, the machine goes on at its ordinary speed, so nothing stops while you are away.\n\n[note]Hover over the charge gauge to see how much is left and what it saves.[/note]",
       "icon": {
         "id": "minecraft:blaze_powder",
         "damage": 0
@@ -1713,7 +1713,7 @@
     {
       "key": "machines.byproducts",
       "name": "§c§lThe More the Merrier",
-      "desc": "Magic does more for a steam machine than speed.\n\nOn magical charge, the §6second, third and every further output§r of a recipe becomes more likely:\n\n- x2: 1.5 times as likely\n- x3: 2 times\n- x4: §63 times§r\n\nA 10% byproduct at x4 comes out 30% of the time, and anything over 33% becomes certain. A recipe never gives more than it lists, and its first output stays as it is.\n\nHover over the arrow in a working machine's menu to see every chance as it is now.\n\n[note]x2 without magic is only faster. It costs a quarter more steam and gives no bonus.[/note]",
+      "desc": "Magic does more for a steam machine than speed.\n\nOn magical charge, the §6second, third and every further output§r of a recipe becomes more likely:\n\n- x2: 1.5 times as likely\n- x3: 2 times\n- x4: §63 times§r\n\nA 10% byproduct at x4 comes out 30% of the time, and anything over 33% becomes certain. A recipe never gives more than it lists, and its first output stays as it is.\n\nHover over the arrow in a working machine's menu to see every chance as it is now.\n\n[note]Without magical charge a machine runs at its ordinary speed and gives no bonus.[/note]",
       "icon": {
         "id": "valiertweaks:steam_machine",
         "damage": 3
@@ -2208,7 +2208,7 @@
     {
       "key": "machines.solo_power",
       "name": "§2§lPlugged In, or Not",
-      "desc": "Power a standard compact processor from a rated EU cable, the Valier Grid or a stock of magical charge. Test one normal batch first. Compare the input, time and output after adding magic. A requested speed and an active paid boost can differ.\n\nSome older processors can fall back to a costlier electrical 2x cycle. New power, oil, ore and farming machinery returns to normal speed when its magic runs out. Check its page. Charge cannot substitute for a required core, ingredient or output destination.",
+      "desc": "Power a standard compact processor from a rated EU cable, the Valier Grid or a stock of magical charge. Test one normal batch first. Compare the input, time and output after adding magic. A requested speed and an active paid boost can differ.\n\nEvery machine returns to its normal speed when its magic runs out. It never takes more EU instead. Charge cannot substitute for a required core, ingredient or output destination.",
       "icon": {
         "id": "minecraft:blaze_powder",
         "damage": 0
@@ -8864,7 +8864,7 @@
     {
       "key": "machines.water_pump",
       "name": "§b§lA Spring Under Brass",
-      "desc": "§eWhy§r\nWater without end for boilers, washers and everything after them: 100 buckets a second from the shortest pump, 1,200 from the longest on x4 magic, for the same trickle of steam.\n\n§eTry it§r\nForm the short steam frame over four still water sources in a square below its rear floor. Use the centre column and either side. Prime your boiler by hand and connect steam to the pump.\n\n§eCheck the result§r\nSend ordinary water back into the boiler, then branch to the washer. Its own tank keeps 32,768 buckets; only when that is full does it wait.\n\n§eIf it stalls§r\nIf the pistons stay still, check every source block and the steam supply. Keep the steam and water routes separate.",
+      "desc": "§eWhy§r\nWater without end for boilers, washers and everything after them: 10 buckets a second from the shortest pump, 120 from the longest on x4 magic, for a trickle of steam.\n\n§eTry it§r\nForm the short steam frame over four still water sources in a square below its rear floor. Use the centre column and either side. Prime your boiler by hand and connect steam to the pump.\n\n§eCheck the result§r\nSend ordinary water back into the boiler, then branch to the washer. Its own tank keeps 32,768 buckets; only when that is full does it wait.\n\n§eIf it stalls§r\nIf the pistons stay still, check every source block and the steam supply. Keep the steam and water routes separate.",
       "icon": {
         "id": "valiertweaks:steam_machine",
         "damage": 8
