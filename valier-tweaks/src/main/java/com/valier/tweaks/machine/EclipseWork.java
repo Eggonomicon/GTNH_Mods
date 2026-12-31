@@ -174,8 +174,6 @@ final class EclipseWork extends GrandWork {
         m.used = 0;
         m.level = 0;
         m.onMagic = false;
-        PowerLedger l = m.ledger();
-        l.sent = 0;
         if (m.tier() < MIN_TIER) {
             m.status = TileSoloMachine.BETTER_CORE;
             return;
