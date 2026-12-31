@@ -43,12 +43,12 @@ final class ComponentSlots {
 
     /** Those that keep their parts in drawers: {@link DrawerWork}. */
     public static boolean drawers(MachineKind k) {
-        return k == GrandKind.CHIPWORKS || k == GrandKind.STILLPOINT || k == GrandKind.STARDOCK;
+        return k == GrandKind.CHIPWORKS || k == GrandKind.STILLPOINT || k == GrandKind.STARDOCK || k == GrandKind.CROWN;
     }
 
     /** Those with twenty tanks for what comes in, and two places in the middle. */
     public static boolean wide(MachineKind k) {
-        return k == GrandKind.PLASMA || k == GrandKind.CHIPWORKS;
+        return k == GrandKind.PLASMA || k == GrandKind.CHIPWORKS || k == GrandKind.CROWN;
     }
 
     /** The Worldheart: a second tray and twenty tanks for what comes in. */

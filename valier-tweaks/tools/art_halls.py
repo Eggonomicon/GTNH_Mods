@@ -1192,3 +1192,93 @@ def eclipse():
 
 
 eclipse()
+
+
+def empyrean():
+    """2.26.0: a gold crown of seven horns floating over a small sun, on a stepped dais with a bowl for each ascension."""
+    m = Model('empyrean_crown', 9, 7, 9, 0xFFD36B)
+    c, h = 72, 62
+    m.plate(144, 144)
+    m.panel(c)
+    # the dais
+    for y0, y1, r0, r1, s, n in ((9, 14, 50, 48, 'hull_dark', 7), (14, 20, 38, 36, 'hull', 28), (20, 25, 24, 21, 'hull_dark', 28)):
+        m.tube(s, Y, c, 0, c, y0, y1, r0, r1, sides=max(n, 28))
+        m.tube('gold', Y, c, 0, c, y1 - .6, y1 + 1, r1 + .8, sides=max(n, 28))
+    m.tube('steel', Y, c, 0, c, 25, 34, 9, 12, sides=16)
+    m.tube('gold', Y, c, 0, c, 33, 36, 12.6, 14, inner=9, sides=16)
+    m.tube('lens', Y, c, 0, c, 33, 38, 8, 3, sides=14)
+    # an offering bowl for each ascension, the first beside the door
+    bowls = (0xFF6C9C, 0xFF9A3C, 0xFFD36B, 0x6CF08C, 0x5CE0FF, 0x7C8CFF, 0xC58CFF)
+    for k in range(7):
+        a = -math.pi / 2 + (k + .5) * 2 * math.pi / 7
+        x, z = c + 43 * math.cos(a), c + 43 * math.sin(a)
+        m.tube('hull_dark', Y, x, 0, z, 14, 17, 5.6, 4, sides=10)
+        m.tube('steel', Y, x, 0, z, 17, 22, 2.2, 3, sides=10)
+        m.tube('gold', Y, x, 0, z, 22, 26, 3.4, 6.4, inner=0, sides=12)
+        m.part = 3
+        m.tube('glow', Y, x, 0, z, 26, 26.8, 5.4, sides=12, light=bowls[k])
+        m.crystal('glow', x, 27, 34, z, 1.8, bowls[k])
+        m.part = 0
+    # four columns, each with an arm that ends short of the crown
+    for x in (12, 132):
+        for z in (12, 132):
+            dx, dz = (1 if x < c else -1), (1 if z < c else -1)
+            m.box('hull_dark', x - 9, 9, z - 9, x + 9, 18, z + 9)
+            m.box('gold', x - 9.5, 16.6, z - 9.5, x + 9.5, 18.4, z + 9.5)
+            m.tube('hull', Y, x, 0, z, 18, 74, 6.4, 5.4, sides=12)
+            for y in (26, 44, 62):
+                m.tube('gold', Y, x, 0, z, y, y + 2.2, 7, sides=12)
+            m.box('rune', x + dx * 6, 31, z - 1.2, x + dx * 6.7, 41, z + 1.2)
+            m.box('rune', x - 1.2, 31, z + dz * 6, x + 1.2, 41, z + dz * 6.7)
+            m.tube('gold', Y, x, 0, z, 73, 78, 6.4, 8.6, sides=12)
+            m.box('hull_dark', x - 8, 78, z - 8, x + 8, 84, z + 8)
+            m.box('gold', x - 8.4, 82.8, z - 8.4, x + 8.4, 84.6, z + 8.4)
+            for k in range(5):
+                o = 6 + 4.6 * k
+                m.box('steel' if k % 2 else 'hull_dark', x + dx * o - 3.4 + .3 * k, 78.6 - .4 * k, z + dz * o - 3.4 + .3 * k, x + dx * o + 3.4 - .3 * k, 83.6 + .2 * k, z + dz * o + 3.4 - .3 * k)
+            m.crystal('lens', x + dx * 29, 76, 88, z + dz * 29, 2.4)
+            m.tube('hull_dark', Y, x, 0, z, 84.6, 98, 4.4, 1.4, sides=8)
+            m.tube('gold', Y, x, 0, z, 96.8, 98.6, 2.2, sides=8)
+    # the sun
+    ball(m, 'chamber_amber', c, h, c, 12, n=12, sides=28)
+    m.part = 3
+    m.tube('glow', Y, c, 0, c, h - .5, h + .5, 15.6, inner=12.4, sides=28, light=0xFFC040)
+    m.tube('glow', Z, c, h, 0, c - .5, c + .5, 15.6, inner=12.4, sides=28, light=0xFFC040)
+    m.tube('glow', X, 0, h, c, c - .5, c + .5, 15.6, inner=12.4, sides=28, light=0xFFC040)
+    m.tube('glow', Y, c, 0, c, 37, h - 11.6, 1.2, sides=8, light=0xFFC040)
+    m.tube('glow', Y, c, 0, c, h + 11.6, 84, .9, sides=8, light=0xFFE9A0)
+    m.part = 0
+    # the crown over it, which turns slowly
+    m.part = 1
+    m.m[1] = [0, Y, c, 0, c, 1.2]
+    m.tube('gold', Y, c, 0, c, 78, 87, 29, 30.5, inner=27, sides=28)
+    m.tube('hull_dark', Y, c, 0, c, 80.6, 84.4, 30.6, 31.2, inner=27.4, sides=28)
+    m.tube('gold', Y, c, 0, c, 76.8, 78.6, 30.2, inner=26.6, sides=28)
+    m.tube('gold', Y, c, 0, c, 86.4, 88.2, 32, inner=27.6, sides=28)
+    for k in range(7):
+        a = k * 2 * math.pi / 7
+        x, z = c + 30.6 * math.cos(a), c + 30.6 * math.sin(a)
+        m.crystal('glow', x, 78.6, 86.4, z, 2.6, bowls[k])
+        for i in range(7): # a horn that leans out and then up
+            o, y0, r = 29.4 + 5.2 * math.sin(i / 6 * math.pi * .6), 87 + 2.7 * i, 3.8 - .46 * i
+            m.tube('gold', Y, c + o * math.cos(a), 0, c + o * math.sin(a), y0, y0 + 3.1, r, r - .4, sides=8)
+        o = 29.4 + 5.2 * math.sin(math.pi * .6)
+        m.crystal('glow', c + o * math.cos(a), 104.6, 111.5, c + o * math.sin(a), 1.5, bowls[k])
+        b = a + math.pi / 7
+        m.tube('gold', Y, c + 29.4 * math.cos(b), 0, c + 29.4 * math.sin(b), 87.4, 93, 2.2, .6, sides=8)
+        m.crystal('lens', c + 29.4 * math.cos(b), 92, 96, c + 29.4 * math.sin(b), 1)
+    # a ring about the sun
+    m.part = 2
+    m.m[2] = [0, Y, c, 0, c, -2.4]
+    m.tube('gold', X, 0, h, c, c - 1.4, c + 1.4, 21.6, inner=19.4, sides=32)
+    m.tube('steel', X, 0, h, c, c - 2.2, c + 2.2, 20.9, inner=20.1, sides=32)
+    for k in range(7):
+        a = k * 2 * math.pi / 7
+        m.tube('steel', X, 0, h + 20.5 * math.cos(a), c + 20.5 * math.sin(a), c - 2.8, c + 2.8, 1.9, sides=8)
+    m.crown([(x, 98.6, z, 1.5) for x in (12, 132) for z in (12, 132)])
+    m.save()
+    glyph(m.name, ['................', '#......##......#', '##.....##.....##', '#.#...#..#...#.#', '#..#..#..#..#..#', '#...##....##...#', '#..............#', '.#............#.',
+                   '.##############.', '................', '.....######.....', '....########....', '....########....', '.....######.....', '.......##.......', '................'])
+
+
+empyrean()

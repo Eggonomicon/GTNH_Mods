@@ -248,7 +248,7 @@ public class SoloMenu extends RecipeMenu {
         if (kind == GrandKind.SOLAR_FACTORY && (slot >= 0 && slot < TileRecipeMachine.IN || ComponentSlots.extra(slot)))
             return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : SolarFactoryWork.slot(slot, st));
         if (kind == GrandKind.COLLIDER && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && CollideWork.slot(st);
-        if (kind == GrandKind.CHIPWORKS && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && DrawerWork.slot(kind, slot) && takes(0, st);
+        if ((kind == GrandKind.CHIPWORKS || kind == GrandKind.CROWN) && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && DrawerWork.slot(kind, slot) && takes(0, st);
         if (kind == GrandKind.PLASMA && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && PlasmaWork.slot(slot, st);
         if (kind == GrandKind.QUANTUM && slot >= 0 && slot < TileRecipeMachine.IN) return QuantumWork.slot(st);
         if (kind == GrandKind.ARENA && slot >= 0 && slot < TileRecipeMachine.IN) return MachineProfile.gregTech() && ArenaWork.slot(slot, st);
@@ -363,7 +363,7 @@ public class SoloMenu extends RecipeMenu {
         if (kind == GrandKind.SOLAR_FACTORY && (slot >= 0 && slot < TileRecipeMachine.IN || ComponentSlots.extra(slot)))
             return MachineProfile.gregTech() && st != null && (m instanceof TileGrandMachine ? m.valid(slot, st) : SolarFactoryWork.slot(slot, st));
         if (kind == GrandKind.COLLIDER && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && CollideWork.slot(st);
-        if (kind == GrandKind.CHIPWORKS && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && DrawerWork.slot(kind, slot) && takes(0, st);
+        if ((kind == GrandKind.CHIPWORKS || kind == GrandKind.CROWN) && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && DrawerWork.slot(kind, slot) && takes(0, st);
         if (kind == GrandKind.PLASMA && ComponentSlots.extra(slot)) return MachineProfile.gregTech() && PlasmaWork.slot(slot, st);
         if (kind == GrandKind.QUANTUM && slot >= 0 && slot < TileRecipeMachine.IN) return QuantumWork.slot(st);
         if (kind == GrandKind.ARENA && slot >= 0 && slot < TileRecipeMachine.IN) return MachineProfile.gregTech() && ArenaWork.slot(slot, st);

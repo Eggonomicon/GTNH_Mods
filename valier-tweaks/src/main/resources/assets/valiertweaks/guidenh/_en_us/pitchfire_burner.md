@@ -10,10 +10,6 @@ navigation:
 
 # Pitchfire Burner
 
-<FloatingImage src="/pictures/pitchfire_burner.png" displayWidth="300" wrap="inline" alt="Finished" />
-
-Finished. Below are the blocks it is built from: place the last one and it turns into this.
-
 <GameScene width="380" height="160" interactive={true}>
   <ImportStructureLib controller="valiertweaks:grand_machine_4:13" />
 </GameScene>

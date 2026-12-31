@@ -2579,8 +2579,8 @@
       "questIDLow:4": -5560443709012034059,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 1080,
-      "y:3": 114
+      "x:3": 996,
+      "y:3": 30
      },
      "81:10": {
       "questIDHigh:4": -8521733992794925301,
@@ -2595,8 +2595,8 @@
       "questIDLow:4": -6967938255067587982,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 1038,
-      "y:3": 114
+      "x:3": 996,
+      "y:3": 72
      },
      "83:10": {
       "questIDHigh:4": -4580421951601355525,
@@ -2627,8 +2627,8 @@
       "questIDLow:4": -8064732624289309196,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 1080,
-      "y:3": 72
+      "x:3": 1038,
+      "y:3": 30
      },
      "87:10": {
       "questIDHigh:4": 4783886751652797501,
@@ -2651,7 +2651,7 @@
       "questIDLow:4": -4624693243612302418,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 954,
+      "x:3": 870,
       "y:3": 72
      },
      "90:10": {
@@ -2667,7 +2667,7 @@
       "questIDLow:4": -8703628971966219620,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 954,
+      "x:3": 870,
       "y:3": 30
      },
      "92:10": {
@@ -2683,7 +2683,7 @@
       "questIDLow:4": -6283923448349554695,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 870,
+      "x:3": 954,
       "y:3": 30
      },
      "94:10": {
@@ -2803,8 +2803,8 @@
       "questIDLow:4": -5426186224592011628,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 996,
-      "y:3": 72
+      "x:3": 1038,
+      "y:3": 114
      },
      "109:10": {
       "questIDHigh:4": 1219862348569924513,
@@ -2835,8 +2835,8 @@
       "questIDLow:4": -7381015951602853990,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 1038,
-      "y:3": 156
+      "x:3": 954,
+      "y:3": 72
      },
      "113:10": {
       "questIDHigh:4": -3331581383767927263,
@@ -2951,46 +2951,54 @@
       "y:3": 282
      },
      "127:10": {
-      "questIDHigh:4": 2136444967927371687,
-      "questIDLow:4": -6889967657790053842,
+      "questIDHigh:4": 2172714271261024111,
+      "questIDLow:4": -4790547025154606836,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 954,
       "y:3": 282
      },
      "128:10": {
-      "questIDHigh:4": 3346061461756795844,
-      "questIDLow:4": -5265082547571673919,
+      "questIDHigh:4": 2136444967927371687,
+      "questIDLow:4": -6889967657790053842,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 1080,
       "y:3": 198
      },
      "129:10": {
-      "questIDHigh:4": -4650899628399371492,
-      "questIDLow:4": -5402663958454279625,
+      "questIDHigh:4": 3346061461756795844,
+      "questIDLow:4": -5265082547571673919,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 1080,
       "y:3": 282
      },
      "130:10": {
-      "questIDHigh:4": 6023665502480717183,
-      "questIDLow:4": -7180316523988422407,
+      "questIDHigh:4": -4650899628399371492,
+      "questIDLow:4": -5402663958454279625,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 912,
       "y:3": 282
      },
      "131:10": {
-      "questIDHigh:4": 2853141444246327787,
-      "questIDLow:4": -7792177897245570790,
+      "questIDHigh:4": 6023665502480717183,
+      "questIDLow:4": -7180316523988422407,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 912,
       "y:3": 198
      },
      "132:10": {
+      "questIDHigh:4": 2853141444246327787,
+      "questIDLow:4": -7792177897245570790,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 1038,
+      "y:3": 156
+     },
+     "133:10": {
       "questIDHigh:4": 8068170767399935831,
       "questIDLow:4": -4645118649726540563,
       "sizeX:3": 24,
@@ -2998,7 +3006,7 @@
       "x:3": 534,
       "y:3": 72
      },
-     "133:10": {
+     "134:10": {
       "questIDHigh:4": -6026066687932738805,
       "questIDLow:4": -7106250899783070877,
       "sizeX:3": 36,
@@ -3006,7 +3014,7 @@
       "x:3": 66,
       "y:3": 150
      },
-     "134:10": {
+     "135:10": {
       "questIDHigh:4": -6620809385830362782,
       "questIDLow:4": -6041867688182322278,
       "sizeX:3": 36,
@@ -3014,7 +3022,7 @@
       "x:3": 276,
       "y:3": 150
      },
-     "135:10": {
+     "136:10": {
       "questIDHigh:4": 6206588324264632302,
       "questIDLow:4": -7235763486233491840,
       "sizeX:3": 36,
@@ -3022,7 +3030,7 @@
       "x:3": 486,
       "y:3": 150
      },
-     "136:10": {
+     "137:10": {
       "questIDHigh:4": 8890548198443143926,
       "questIDLow:4": -5783336493201444722,
       "sizeX:3": 36,
@@ -3030,7 +3038,7 @@
       "x:3": 696,
       "y:3": 150
      },
-     "137:10": {
+     "138:10": {
       "questIDHigh:4": 6875415669092668156,
       "questIDLow:4": -8457518170086124654,
       "sizeX:3": 36,
@@ -40879,7 +40887,8 @@
    "preRequisites:9": {
     "0:10": {
      "questIDHigh:4": 6875415669092668156,
-     "questIDLow:4": -8457518170086124654
+     "questIDLow:4": -8457518170086124654,
+     "type:1": 1
     },
     "1:10": {
      "questIDHigh:4": -3331581383767927263,
@@ -41950,6 +41959,93 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nThe Forge of the Gods is the last great machine: a hall over a hundred blocks long, four kinds of module, a star that must be fed without end, and an upgrade tree that swallows what you give it. The Empyrean Crown does all four jobs in one place, twice as fast for three quarters of the EU, and it holds your offerings instead of using them up.\n\n§eTry it§r\nPut a Forge of the Gods and a Helioflare Power Forge on a crafting table with a UMV field generator, a UMV hull, UMV circuits, Runic Brass and a Runic Brass Core. It is nine wide, nine deep and seven high. Hold G on it for the floors. Fit a UMV core.\n\n§eUse it§r\n1. Read the menu: Offer names the first thing it wants. Pipe the offerings in until it ascends.\n2. Put what you want under Make. An ingot is smelted. A cell of a molten metal, a plasma, Quark Gluon Plasma or Magmatter is made as a fluid.\n3. Pipe in what that is made of, or name its barrels in Items from and Fluids from.\n4. Keep EU in your team's wireless network. It pays for a whole batch at once.\n\n§eCheck the result§r\nThe menu shows its ascension, and what the last batch cost. Smelting comes first, melting with the second ascension, plasma with the third, Quark Gluon Plasma with the fourth and Magmatter with the sixth.\n\n§eOverclock it§r\nOn magic it works up to four times as fast for the same EU, and gives a tenth more at x4.\n\n§eIf it stalls§r\nLacks names what is missing. Ascension and a number means that what you asked for needs that ascension first. Break it and every offering drops.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 2,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_9"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§d§lEmpyrean Crown",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "OR",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 2172714271261024111,
+   "questIDLow:4": -4790547025154606836,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_9"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 6875415669092668156,
+     "questIDLow:4": -8457518170086124654,
+     "type:1": 1
+    },
+    "1:10": {
+     "questIDHigh:4": -3331581383767927263,
+     "questIDLow:4": -6477994821459040811
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
      "desc:8": "§eWhy§r\nAntimatter holds more EU than any fuel, but GregTech's way there is cruel. Sixteen hatches win and lose by the throw of a die, all of them must be kept level, and one empty pipe voids a tenth of everything. The Eclipse Matrix grows its reserve every second, never loses any, and burns what it gains in the same place.\n\n§eTry it§r\nPut a Semi-Stable Antimatter Stabilization Sequencer and a Shielded Lagrangian Annihilation Matrix on a crafting table with a UIV field generator, a UIV hull, UIV circuits, Runic Brass and a Runic Brass Core. It is nine wide, nine deep and seven high. Hold G on it for the floors. Fit a UIV core.\n\n§eUse it§r\n1. Set Grow and pipe in Protomatter. The first antimatter makes itself.\n2. Pipe in stabilizers if you have them. They cut the EU and speed it up.\n3. When the reserve is big enough, set Power and pipe in Molten Copper, or a better matter.\n\n§eCheck the result§r\nThe menu shows the reserve, what a second adds, and the EU it takes or makes a tick. In Power the EU goes to your team's wireless network.\n\n§eOverclock it§r\nOn magic it goes up to 4.4 times the antimatter from the same fluids and EU.\n\n§eIf it stalls§r\nLacks names the fluid that ran out. Needs shows the EU it wants. Nothing is lost while it waits. If Power shows a minus, the reserve is too big for your stabilizers.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
      "globalShare:1": 1,
      "icon:10": {
@@ -42191,8 +42287,7 @@
    "preRequisites:9": {
     "0:10": {
      "questIDHigh:4": 6875415669092668156,
-     "questIDLow:4": -8457518170086124654,
-     "type:1": 1
+     "questIDLow:4": -8457518170086124654
     },
     "1:10": {
      "questIDHigh:4": -3331581383767927263,
@@ -42278,7 +42373,8 @@
    "preRequisites:9": {
     "0:10": {
      "questIDHigh:4": 6875415669092668156,
-     "questIDLow:4": -8457518170086124654
+     "questIDLow:4": -8457518170086124654,
+     "type:1": 1
     },
     "1:10": {
      "questIDHigh:4": -3331581383767927263,
@@ -42448,5 +42544,5 @@
    }
   }
  ],
- "version": "d3ace417cd552f76"
+ "version": "e148336757a6939c"
 }

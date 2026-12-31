@@ -357,6 +357,12 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "To essentia barrels by the Essentia to tag, or by tube from a hatch. No aura node, no flux.");
             return;
         }
+        if (k == GrandKind.CROWN) {
+            tip.add(g + "UMV+ | The Forge of the Gods and its four modules in one: smelts, melts, makes plasma, quark gluon plasma and magmatter.");
+            tip.add(l + "It ascends seven times by what the forge's upgrades ask for. The offerings stay in it and come back when it is broken.");
+            tip.add(l + "No fuel, no shards, no milestones. Half the time, and overclocks cost no more EU.");
+            return;
+        }
         if (k == GrandKind.ECLIPSE) {
             tip.add(g + "UIV+ | Both antimatter machines in one: twice the growth, half the EU and fluids, and a reserve that never shrinks.");
             tip.add(l + "Grow makes antimatter from protomatter. Power turns the growth into EU as it comes and keeps the reserve.");

@@ -1391,6 +1391,16 @@ What AE2 and its add-ons have and this hasn't: [the whole list](docs/adn-parity.
 
 By tag a machine still brings only what it can use soon, so it doesn't empty your barrels into itself. Pipes fill a tank to the top.
 
+## Empyrean Crown (2.26.0)
+
+![The Empyrean Crown](docs/screenshots-2260/empyrean-crown.png)
+
+- **Empyrean Crown** (9 x 9 x 7): instead of the Forge of the Gods and its four modules. What lies under Make decides: a metal is smelted, a cell of a molten metal, a plasma, Quark Gluon Plasma or Magmatter is made as a fluid. Up to six take turns.
+- It ascends seven times on what GregTech's upgrades ask for. The offerings stay in it, and drop when it is broken. No star to feed, no shards, no milestones.
+- At each ascension it does as many at once as a GregTech module with every upgrade it can have by then, in half the time, for at most three quarters of the EU. The self test compares them with GregTech's own sums.
+- It pays for a whole batch from the team's wireless network, or from its cables. On magic up to x4 for no more EU, and a tenth more of everything at x4.
+- One sum a batch: 5 to 21 µs a tick measured with 100,000 sets in work.
+
 ## Eclipse Matrix (2.25.0)
 
 ![The Eclipse Matrix](docs/screenshots-2250/eclipse-matrix.png)

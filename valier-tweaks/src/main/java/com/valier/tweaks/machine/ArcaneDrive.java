@@ -45,6 +45,7 @@ final class ArcaneDrive {
         if (k == GrandKind.DECAY) return DecayWork.MIN_TIER;
         if (k == GrandKind.PLASMA) return PlasmaWork.MIN_TIER;
         if (k == GrandKind.STILLPOINT) return StillWork.MIN_TIER;
+        if (k == GrandKind.CROWN) return CrownWork.MIN_TIER;
         if (k == GrandKind.ECLIPSE) return EclipseWork.MIN_TIER;
         if (k == GrandKind.DAYSTAR) return DaystarWork.MIN_TIER;
         if (k == GrandKind.STARDOCK) return DockWork.MIN_TIER;

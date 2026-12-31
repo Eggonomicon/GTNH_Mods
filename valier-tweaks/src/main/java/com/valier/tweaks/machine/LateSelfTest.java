@@ -61,7 +61,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar, l::eclipse };
+        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar, l::eclipse, l::crown };
         for (Part q : LAST > 0 ? java.util.Arrays.copyOfRange(all, all.length - LAST, all.length) : all) {
             l.nanos = l.steps = 0;
             try {
@@ -3757,6 +3757,206 @@ final class LateSelfTest {
         } catch (ReflectiveOperationException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    /** GregTech's forge with every upgrade it can have before the one after this: its lanes, kelvin and voltage. */
+    private static double[] godforge(int rank, int kind, CrownWork.Row r) {
+        tectech.thing.metaTileEntity.multi.godforge.upgrade.ForgeOfGodsUpgrade[] u = tectech.thing.metaTileEntity.multi.godforge.upgrade.ForgeOfGodsUpgrade.VALUES;
+        tectech.thing.metaTileEntity.multi.godforge.util.ForgeOfGodsData d = new tectech.thing.metaTileEntity.multi.godforge.util.ForgeOfGodsData();
+        for (tectech.thing.metaTileEntity.multi.godforge.upgrade.ForgeOfGodsUpgrade q : u) if (CrownWork.upgrades(rank).contains(q)) d.getUpgrades().unlockUpgrade(q);
+        d.setSelectedFuelType(1); // stellar plasma
+        d.setRingAmount(rank < 5 ? 1 : rank < 7 ? 2 : 3);
+        int fuel = tectech.thing.metaTileEntity.multi.godforge.util.GodforgeMath.calculateMaxFuelFactor(d);
+        d.setFuelConsumptionFactor(fuel);
+        d.setMaxBatteryCharge(100);
+        d.setInternalBattery(50);
+        tectech.thing.metaTileEntity.multi.godforge.MTEBaseModule m = kind == CrownWork.SMELT ? new tectech.thing.metaTileEntity.multi.godforge.MTESmeltingModule("vt")
+            : kind == CrownWork.MELT ? new tectech.thing.metaTileEntity.multi.godforge.MTEMoltenModule("vt") : kind == CrownWork.PLASMA ? new tectech.thing.metaTileEntity.multi.godforge.MTEPlasmaModule("vt")
+                : new tectech.thing.metaTileEntity.multi.godforge.MTEExoticModule("vt");
+        tectech.thing.metaTileEntity.multi.godforge.util.GodforgeMath.calculateMaxHeatForModules(m, d, fuel);
+        tectech.thing.metaTileEntity.multi.godforge.util.GodforgeMath.calculateMaxParallelForModules(m, d, fuel);
+        tectech.thing.metaTileEntity.multi.godforge.util.GodforgeMath.calculateSpeedBonusForModules(m, d);
+        tectech.thing.metaTileEntity.multi.godforge.util.GodforgeMath.calculateEnergyDiscountForModules(m, d);
+        tectech.thing.metaTileEntity.multi.godforge.util.GodforgeMath.calculateProcessingVoltageForModules(m, d, fuel);
+        tectech.thing.metaTileEntity.multi.godforge.util.GodforgeMath.setMiscModuleParameters(m, d);
+        boolean hot = kind == CrownWork.SMELT || kind == CrownWork.MELT;
+        gregtech.api.util.OverclockCalculator c = new gregtech.api.util.OverclockCalculator().setRecipeEUt(r.eut).setDuration(r.ticks).setParallel(m.getCalculatedMaxParallel()).setEUt(m.getProcessingVoltage()).setAmperage(Integer.MAX_VALUE).setAmperageOC(false)
+            .setDurationModifier(m.getSpeedBonus()).setEUtDiscount(m.getEnergyDiscount()).setDurationDecreasePerOC(m.getOverclockTimeFactor());
+        if (hot) c.setRecipeHeat(r.heat).setHeatOC(true).setHeatDiscount(true).setMachineHeat(Math.max(r.heat, m.getHeatForOC())).setHeatDiscountMultiplier(m.getHeatEnergyDiscount());
+        double n = Math.min(Integer.MAX_VALUE, m.getCalculatedMaxParallel() * c.calculateMultiplierUnderOneTick()); // as its ParallelHelper does
+        c.calculate();
+        double ticks = c.getDuration() * m.getCalculatedMaxParallel() / n;
+        return new double[] { m.getCalculatedMaxParallel(), m.getHeat(), m.getProcessingVoltage(), ticks, c.getConsumption() * (double) c.getDuration() / n, d.getUpgrades().getTotalActiveUpgrades(), fuel };
+    }
+
+    private static void offer(TileGrandMachine g, int rank) {
+        g.own.removeTag(CrownWork.OFFER);
+        if (rank > 0) for (Map.Entry<String, Integer> e : CrownWork.offers().get(rank - 1).entrySet()) DrawerWork.add(g, CrownWork.OFFER, e.getKey(), e.getValue());
+    }
+
+    private static ItemStack cell(Fluid f) {
+        return gregtech.api.util.GTUtility.getFluidDisplayStack(f);
+    }
+
+    private void crown() {
+        TileGrandMachine g = stand(GrandKind.CROWN);
+        CrownWork w = (CrownWork) DrawerWork.at(g);
+        List<CrownWork.Row> rows = CrownWork.rows();
+        java.util.UUID team = new java.util.UUID(0x5645L, 130), owner = g.owner;
+        java.math.BigInteger rich = java.math.BigInteger.TEN.pow(40);
+        gregtech.common.misc.WirelessNetworkManager.strongCheckOrAddUser(team);
+        gregtech.common.misc.WirelessNetworkManager.setUserEU(team, rich);
+
+        // All there is to make
+        int[] n = new int[4], theirs = new int[3];
+        for (CrownWork.Row r : rows) n[r.kind]++;
+        for (GTRecipe r : gregtech.api.recipe.RecipeMaps.blastFurnaceRecipes.getAllRecipes()) if (r.mEnabled && !r.mFakeRecipe) theirs[0]++;
+        for (GTRecipe r : tectech.recipe.TecTechRecipeMaps.godforgeMoltenRecipes.getAllRecipes()) if (r.mEnabled && !r.mFakeRecipe) theirs[1]++;
+        for (GTRecipe r : tectech.recipe.TecTechRecipeMaps.godforgePlasmaRecipes.getAllRecipes()) if (r.mEnabled && !r.mFakeRecipe) theirs[2]++;
+        SelfTest.log("Empyrean Crown: " + CrownWork.donor().getDisplayName() + ", " + CrownWork.second().getDisplayName() + "; " + java.util.Arrays.toString(n) + " ways, GregTech's " + java.util.Arrays.toString(theirs) + "; plasmas "
+            + CrownWork.plasmas(false).size() + " of " + (tectech.loader.recipe.Godforge.exoticModulePlasmaItemMap.size() + tectech.loader.recipe.Godforge.exoticModulePlasmaFluidMap.size()) + ", heavy " + CrownWork.plasmas(true).size() + " of "
+            + tectech.loader.recipe.Godforge.exoticModuleMagmatterItemMap.size());
+        for (int i = 0; i < CrownWork.STEPS; i++) {
+            StringBuilder l = new StringBuilder();
+            for (Map.Entry<String, Integer> e : CrownWork.offers().get(i).entrySet()) l.append(e.getValue()).append(" ").append(name(DrawerWork.stack(e.getKey(), 1))).append(", ");
+            SelfTest.log("Empyrean Crown offerings to " + (i + 1) + ": " + l);
+        }
+        check(n[0] > theirs[0] && n[1] == theirs[1] && n[2] == theirs[2] && theirs[2] > 50 && CrownWork.offers().size() == 7, "Empyrean Crown: every recipe of the smelting, molten and plasma modules, and the furnace's (" + java.util.Arrays.toString(n) + ", " + java.util.Arrays.toString(theirs) + ")");
+
+        // Beside GregTech's module at each ascension
+        String bad = "";
+        for (int rank = 1; rank <= CrownWork.STEPS; rank++) for (int kind = 0; kind < 4; kind++) {
+            if (rank < new int[] { 1, 2, 3, 4 }[kind]) continue;
+            double slow = 1e99, dear = 0;
+            double[] of = null;
+            int seen = 0;
+            for (CrownWork.Row r : rows) {
+                if (kind == 3 || r.kind != kind || r.rank > rank || r.heat > CrownWork.heat(rank, kind) || r.eut <= 4) continue;
+                if (seen++ % 7 != 0 && kind < 2) continue;
+                of = godforge(rank, kind, r);
+                slow = Math.min(slow, CrownWork.lanes(rank, kind) / CrownWork.ticks(rank, r) / (of[0] / of[3]));
+                dear = Math.max(dear, CrownWork.eu(rank, r) / of[4]);
+            }
+            if (kind == 3) {
+                CrownWork.Row r = new CrownWork.Row();
+                r.kind = 3;
+                r.eut = Integer.MAX_VALUE;
+                r.ticks = 200;
+                of = godforge(rank, kind, r);
+                slow = CrownWork.lanes(rank, kind) / CrownWork.ticks(rank, r) / (of[0] / of[3]);
+                dear = CrownWork.eu(rank, r) / of[4];
+            }
+            String l = String.format("%d %s: %,d lanes (GregTech's %,.0f), %,d K (%,.0f), %.3g V (%.3g), %.0f upgrades, fuel %.0f: at least %.2f times as fast, at most %.3f of the EU", rank, new String[] { "smelt", "melt", "plasma", "exotic" }[kind],
+                CrownWork.lanes(rank, kind), of[0], CrownWork.heat(rank, kind), of[1], CrownWork.volt(rank), of[2], of[5], of[6], slow, dear);
+            SelfTest.log("RIVAL Empyrean Crown " + l);
+            if (slow < 1.99 || dear > .76 || CrownWork.lanes(rank, kind) < of[0] * .97 || CrownWork.heat(rank, kind) < of[1] * .97) bad += l + "; ";
+        }
+        check(bad.isEmpty(), "Empyrean Crown: at each ascension twice as fast as a GregTech module with all the upgrades it can have by then, for less EU (" + bad + ")");
+
+        // It takes only what its next ascension asks for, and only once
+        fresh(12);
+        g.owner = team;
+        int asked = 0, took = 0;
+        String odd = "";
+        for (int rank = 1; rank <= CrownWork.STEPS; rank++) for (Map.Entry<String, Integer> e : new HashMap<>(CrownWork.offers().get(rank - 1)).entrySet()) {
+            ItemStack s = DrawerWork.stack(e.getKey(), 1);
+            int has = g.own.getCompoundTag(CrownWork.OFFER).getInteger(e.getKey()), room = w.room(g, s);
+            if (CrownWork.rank(g) != rank - 1 && has < e.getValue()) odd += "rank " + CrownWork.rank(g) + " at " + rank + "; ";
+            if (room != e.getValue() - has) odd += name(s) + ": takes " + room + " of " + (e.getValue() - has) + "; ";
+            asked += e.getValue() - has;
+            w.put(g, DrawerWork.name(s), room);
+            took += room;
+        }
+        check(odd.isEmpty() && asked == took && CrownWork.rank(g) == 7 && w.room(g, DrawerWork.stack(CrownWork.offers().get(6).keySet().iterator().next(), 1)) == 0, "Empyrean Crown: ascends seven times on " + took + " offerings, each taken when its turn comes (" + odd + ")");
+        String rest = g.own.getCompoundTag(CrownWork.OFFER).toString();
+        for (int i = 0; i < 30; i++) step(0);
+        reload();
+        check(CrownWork.rank(g) == 7 && g.own.getCompoundTag(CrownWork.OFFER).func_150296_c().size() == CrownWork.offers().get(6).size() && !rest.isEmpty(), "Empyrean Crown: its offerings stay with it over a reload, none is used up");
+
+        // One real batch of each kind, all of it accounted for, plain and on magic
+        bad = "";
+        for (int kind = -1; kind < 5; kind++) for (int level = 0; level < 4; level += 3) { // the first only warms up
+            CrownWork.Row r = null;
+            for (CrownWork.Row q : rows) if (q.kind == Math.max(0, kind) && r == null && q.rank <= 7 && q.heat <= CrownWork.heat(7, Math.max(0, kind)) && (kind < 1 ? q.heat > 1800 && q.item.length > 0 && q.fluid.size() == 1 && q.pours.length == 0
+                : q.pours.length == 1 && q.item.length == 0) && q.in.size() > 0) r = q;
+            fresh(12);
+            g.owner = team;
+            offer(g, 7);
+            gregtech.common.misc.WirelessNetworkManager.setUserEU(team, rich);
+            int sets = 100_000;
+            if (kind < 3) {
+                for (int i = 0; i < 6; i++) g.filter[i] = null;
+                g.filter[0] = r.item.length > 0 ? DrawerWork.stack(DrawerWork.name(r.item[0]), 1) : cell(r.pours[0].getFluid());
+                for (Map.Entry<String, ItemStack> e : r.in.entrySet()) DrawerWork.add(g, DrawerWork.PARTS, e.getKey(), e.getValue().stackSize * sets);
+                for (int i = 0; i < r.fluid.size(); i++) g.fluidIn[i] = new FluidStack(r.fluid.get(i), r.fluid.get(i).amount * sets);
+            } else {
+                Fluid f = kind == 3 ? gregtech.api.enums.Materials.QuarkGluonPlasma.getFluid(1).getFluid() : gregtech.api.enums.Materials.MagMatter.getMolten(1).getFluid();
+                for (int i = 0; i < 6; i++) g.filter[i] = null;
+                g.filter[0] = cell(f);
+                int i = 0;
+                for (Map.Entry<Fluid, Integer> e : CrownWork.plasmas(kind == 4).entrySet()) if (i < (kind == 3 ? 7 : 1)) g.fluidIn[i++] = new FluidStack(e.getKey(), e.getValue() / 2);
+                if (kind == 4) {
+                    g.fluidIn[1] = gregtech.api.enums.Materials.Time.getMolten(13);
+                    g.fluidIn[2] = gregtech.api.enums.Materials.Space.getMolten(38);
+                }
+                r = CrownWork.exotic(g, kind == 4);
+                sets = CrownWork.lanes(7, 3);
+            }
+            if (r == null || !w.makes(g.filter[0])) {
+                bad += kind + " is not made; ";
+                continue;
+            }
+            ticks = 0;
+            nanos = steps = 0;
+            while (ticks < 4000 && (ticks < 30 || g.job != null)) step(level);
+            double paid = rich.subtract(gregtech.common.misc.WirelessNetworkManager.getUserEU(team)).doubleValue();
+            double got = 0, want = sets * (double) (r.item.length > 0 ? r.item[0].stackSize : r.pours[0].amount), bill = CrownWork.eu(7, r) * sets;
+            if (r.item.length > 0) {
+                String k = DrawerWork.name(r.item[0]);
+                got = g.own.getCompoundTag(CrownWork.HAUL).getInteger(k);
+                for (int i = 0; i < 9; i++) got += g.slots[9 + i] == null ? 0 : g.slots[9 + i].stackSize;
+            } else for (FluidStack f : g.fluidOut) if (f != null && f.isFluidEqual(r.pours[0])) got += f.amount;
+            String left = DrawerWork.parts(g).hasNoTags() ? "" : DrawerWork.parts(g).toString();
+            for (FluidStack f : g.fluidIn) if (f != null) left += " " + f.amount + " " + f.getLocalizedName();
+            String l = String.format("%s x%d: %,.0f of %,.0f from %,d sets in %d ticks for %.3g EU, %.2f us a tick, left '%s'", r.item.length > 0 ? name(r.item[0]) : r.pours[0].getLocalizedName(), level + 1, got, want, sets, ticks, paid,
+                nanos / 1000.0 / steps, left);
+            SelfTest.log("Empyrean Crown " + l + ", " + w.note(g));
+            if (Math.abs(got / want / (level == 0 ? 1 : 1.1) - 1) > .02 || Math.abs(paid / bill - 1) > .001 || !left.isEmpty() || kind >= 0 && nanos / 1000.0 / steps > 60) bad += l + ", " + g.status + "/" + g.why + ", bill " + bill + "; ";
+        }
+        check(bad.isEmpty(), "Empyrean Crown: smelts, melts, makes plasma, quark gluon plasma and magmatter, all of it from what it was given, a tenth more at x4 (" + bad + ")");
+
+        // What it says when it can't
+        fresh(11);
+        g.owner = team;
+        step(0);
+        String low = w.note(g);
+        fresh(12);
+        step(0);
+        String none = w.note(g);
+        offer(g, 1);
+        step(0);
+        String make = w.note(g);
+        g.filter[0] = cell(gregtech.api.enums.Materials.MagMatter.getMolten(1).getFluid());
+        step(0);
+        String high = w.note(g);
+        check(low.contains("UMV") && none.startsWith("Offer ") && make.contains("under Make") && high.startsWith("Ascension 6"), "Empyrean Crown: says what it needs (" + low + "; " + none + "; " + make + "; " + high + ")");
+
+        // Broken, all of its offerings are there again
+        offer(g, 7);
+        net.minecraft.util.AxisAlignedBB box = net.minecraft.util.AxisAlignedBB.getBoundingBox(g.xCoord - 3, g.yCoord - 3, g.zCoord - 3, g.xCoord + 4, g.yCoord + 4, g.zCoord + 4);
+        for (Object o : t.world.getEntitiesWithinAABB(net.minecraft.entity.item.EntityItem.class, box)) ((net.minecraft.entity.item.EntityItem) o).setDead();
+        t.world.updateEntities();
+        DrawerWork.broken(g, CrownWork.OFFER);
+        int back = 0, all = 0;
+        for (int v : CrownWork.offers().get(6).values()) all += v;
+        for (Object o : t.world.getEntitiesWithinAABB(net.minecraft.entity.item.EntityItem.class, box)) {
+            back += ((net.minecraft.entity.item.EntityItem) o).getEntityItem().stackSize;
+            ((net.minecraft.entity.item.EntityItem) o).setDead();
+        }
+        check(back == all && CrownWork.rank(g) == 0, "Empyrean Crown: broken, all " + all + " offerings drop (" + back + ")");
+        gregtech.common.misc.WirelessNetworkManager.setUserEU(team, java.math.BigInteger.ZERO);
+        g.owner = owner;
+        fresh(9);
     }
 
     private void eclipse() {
