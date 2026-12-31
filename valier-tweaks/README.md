@@ -1406,6 +1406,21 @@ By tag a machine still brings only what it can use soon, so it doesn't empty you
 
 **Boiler and pump (2.26.0).** By tag the Arcane Boiler fills its whole water tank, a quarter of the barrel at a time so that several share it. Its water gauge says what it uses. A 5 long boiler at x4 uses 54 mB of water a tick for 8,640 mB of steam, so one 7 long pump at x4 (6,000 mB a tick) waters over a hundred of them. A boiler whose steam has nowhere to go stops and takes no water.
 
+## Two halls for farmers and witches, and four benches (2.27.0)
+
+![The Everbloom Conservatory and the Moonshade Distillery](docs/screenshots-2270/halls.png)
+
+- **Everbloom Conservatory** (9 x 9 x 7, MV+): CropsNH's Industrial Farm with every unit, six times over, under one glass roof. Each bed gives 2.2 to 2.4 times what the best fitted farm of its tier gives, for 58 to 75% of the EU an item. Up to six strains at once, each in the climate it likes best. All 185 crops grow in it. Your own crops stand in the beds, drawn by each player's own game: nothing stands in the world. 1.6 µs a tick at rest, 8 to 13 µs at full output.
+- **Moonshade Distillery** (7 x 7 x 6, MV+): Thaumcraft's crucible and Thaumatorium, and Witchery's kettle, cauldron, distillery, oven and spinning wheel. Say what you want under Make; 811 of their recipes, all tested. Three quarters of the crucible's essentia, no altar, no hat, no flux, up to 64 at once. Crucible recipes still ask for its owner's research. The pot warms while it keeps making one thing: up to 15% more, 30% under a full moon. 2.6 µs a tick.
+
+![The four benches](docs/screenshots-2270/benches.png)
+
+- **Arcane Forester's Bench**: Forestry's Carpenter, Thermionic Fabricator, Squeezer, Still, Fermenter and Moistener. Sand melts in it by itself, the Fermenter needs no fertilizer, the Moistener no darkness.
+- **Arcane Splice Bench**: EnderIO's Slice'N'Splice, Alloy Smelter, SAG Mill and Vat. No axe, no shears and no grinding balls. The mill gives 1.8 times the main product and twice the chance of the others (EnderIO's best ball: 1.75 times).
+- **Arcane Soul Vessel**: the Soul Binder on half the liquid experience. The empty vials come back.
+- **Arcane Veil Painter**: the Painter, a stack at a time. The look in its last slot is never used up.
+- All four do every recipe of what they replace for half the energy or less, up to 64 at once, and as fast as their core allows. 2 to 5 µs a tick measured.
+
 ## The halls of light (2.26.0)
 
 ![The five halls](docs/screenshots-2260/halls-of-light.png)

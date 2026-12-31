@@ -147,7 +147,10 @@ public enum GrandKind implements MachineKind {
     STARWELL("starwell", "Starwell", 0x8FC4FF, 1, false, 0, 1, 0, "Front", "Wireless"),
     MAELSTROM("ember_maelstrom", "Ember Maelstrom", 0xFF7A28, 1, false, 0, 1, 0, "Front", "Wireless"),
     PILLAR("ascendant_pillar", "Ascendant Pillar", 0x7CF0E0, 1, false, 0, 1, 1),
-    STARFALL("starfall_altar", "Starfall Altar", 0xFF9A3C, 1, true, 1, 1, 1);
+    STARFALL("starfall_altar", "Starfall Altar", 0xFF9A3C, 1, true, 1, 1, 1),
+    // 2.27.0
+    EVERBLOOM("everbloom_conservatory", "Everbloom Conservatory", 0xFF8FC8, 1, true, 1, 1, 1),
+    MOONSHADE("moonshade_distillery", "Moonshade Distillery", 0x9CF0B4, 1, true, 1, 1, 1);
 
     /** The Cinder Manufactory's furnace. */
     static final int SMELT = 3;
@@ -211,7 +214,7 @@ public enum GrandKind implements MachineKind {
 
     @Override
     public boolean makes() {
-        return this == CRAFTER || this == COPIER || this == CHIPWORKS || this == STILLPOINT || this == STARDOCK || this == CROWN;
+        return this == CRAFTER || this == COPIER || this == CHIPWORKS || this == STILLPOINT || this == STARDOCK || this == CROWN || this == MOONSHADE;
     }
 
     @Override
@@ -386,6 +389,10 @@ public enum GrandKind implements MachineKind {
                 return "HV+. Burns embers, shards, wisp essence and magic fuels. After five minutes it gets twice the EU from each.";
             case PILLAR:
                 return "UV+. Step into the light: it carries you up and opens the map of worlds.";
+            case EVERBLOOM:
+                return "MV+. Six beds. A stack of 64 analyzed seeds fills them; up to six strains share them. Water, and any fertilizer.";
+            case MOONSHADE:
+                return "MV+. Put the brew under Make. It warms while it keeps making the same thing, and a full moon doubles that.";
             case STARFALL:
                 return "IV+. Put in the focus of a meteor. It takes half the ritual's life essence and gives all of it as ore.";
             case ECLIPSE:

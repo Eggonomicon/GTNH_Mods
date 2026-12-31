@@ -24,6 +24,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.valier.tweaks.SelfTest;
+import com.valier.tweaks.storage.ChannelRig;
 
 import gregtech.api.GregTechAPI;
 import gregtech.api.casing.Casings;
@@ -61,7 +62,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar, l::eclipse, l::crown, l::leyheart, l::starwell, l::maelstrom, l::pillar, l::starfall };
+        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar, l::eclipse, l::crown, l::leyheart, l::starwell, l::maelstrom, l::pillar, l::starfall, l::everbloom, l::moonshade, l::benches, l::souls };
         for (Part q : LAST > 0 ? java.util.Arrays.copyOfRange(all, all.length - LAST, all.length) : all) {
             l.nanos = l.steps = 0;
             try {
@@ -4179,6 +4180,410 @@ final class LateSelfTest {
         fresh(5);
     }
 
+    // ---- 2.27.0 -------------------------------------------------------------------------------------------------------------------
+
+    /** The Industrial Farm with the units that give it the most, always at its best climate: { times a bare one's harvest, its EU a tick }. */
+    private static double[] fitted(int tier) {
+        double[] best = new double[2];
+        double base = com.gtnewhorizon.cropsnh.blocks.BlockSeedBed.getBaseEUt(tier), bonus = com.gtnewhorizon.cropsnh.blocks.BlockSeedBed.getHarvestRoundBonus(tier);
+        int units = tier - 1;
+        for (int fu = 0; fu <= 1; fu++) for (int ahu = 0; ahu <= 2; ahu++) for (int env = 0; env <= 2; env++) for (int over = 0; over <= (tier >= 7 ? 1 : 0); over++) {
+            int gau = units - fu - ahu - env - over;
+            if (gau < 0) continue;
+            if (over > 0) gau = 0;
+            double power = base * (1 + .5 * env + 1.25 * gau + .5 * fu + .5 * ahu), more = (1 + gau) * (1 + .5 * fu);
+            for (double in = 64.0 * ItemVoltageCore.volts(tier); over > 0 && power * 4 <= in;) {
+                power *= 4;
+                more *= 2;
+            }
+            more *= (1 + bonus + .5 * fu) * (1 + .2 * ahu) / (1 + bonus);
+            if (more > best[0]) best = new double[] { more, power };
+        }
+        return best;
+    }
+
+    private static com.gtnewhorizon.cropsnh.farming.SeedData sown(com.gtnewhorizon.cropsnh.api.ICropCard c) {
+        return new com.gtnewhorizon.cropsnh.farming.SeedData(c, new com.gtnewhorizon.cropsnh.farming.SeedStats((byte) 10, (byte) 10, (byte) 10, true));
+    }
+
+    private static double sum(NBTTagCompound t) {
+        double n = 0;
+        for (Object k : t.func_150296_c()) n += t.getDouble((String) k);
+        return n;
+    }
+
+    private long emptied() {
+        long n = 0;
+        for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + m.outs(); i++) if (m.slots[i] != null) {
+            n += m.slots[i].stackSize;
+            m.slots[i] = null;
+            m.changed = true;
+        }
+        return n;
+    }
+
+    private void water(boolean fed) {
+        m.fluidIn[0] = new FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER, m.fluidCap());
+        m.fluidIn[1] = null;
+        if (fed) for (Fluid f : net.minecraftforge.fluids.FluidRegistry.getRegisteredFluids().values()) if (com.gtnewhorizon.cropsnh.farming.registries.FertilizerRegistry.instance.getPotency(f) != null) {
+            m.fluidIn[1] = new FluidStack(f, m.fluidCap());
+            break;
+        }
+    }
+
+    private void everbloom() {
+        TileGrandMachine g = stand(GrandKind.EVERBLOOM);
+        check(g.length > 0, "Everbloom Conservatory: stands whole");
+        List<com.gtnewhorizon.cropsnh.api.ICropCard> plain = new ArrayList<>(), all = new ArrayList<>();
+        for (com.gtnewhorizon.cropsnh.api.ICropCard c : com.gtnewhorizon.cropsnh.farming.registries.CropRegistry.instance.getAllInRegistrationOrder()) {
+            if (c.getDropTable() == null || c.getDropTable().isEmpty()) continue;
+            all.add(c);
+            if (c.getGrowthRequirements() == null || c.getGrowthRequirements().isEmpty()) plain.add(c);
+        }
+        com.gtnewhorizon.cropsnh.api.ICropCard c = plain.get(0);
+        for (com.gtnewhorizon.cropsnh.api.ICropCard q : plain) if (q.getMinSeedBedTier() <= 2 && q.getDropTable().size() == 1 && q.getTier() < c.getTier()) c = q;
+
+        // Beside a farm with the best units at every tier, both with all the fertilizer they take
+        String bad = "";
+        for (int tier = 2; tier <= 13; tier++) {
+            fresh(tier);
+            g.slots[0] = sown(c).getCropSeeds(64);
+            water(true);
+            g.changed = true;
+            for (int i = 0; i < 30 && g.job == null; i++) step(0);
+            if (g.job == null) {
+                bad += tier + ": does not start, " + g.status + "; ";
+                continue;
+            }
+            double ours = sum(g.job.extra.getCompoundTag(EverbloomWork.GROWN)) / g.job.total, use = g.job.power, gain = com.gtnewhorizon.cropsnh.tileentity.TileEntityCropSticks.getAvgDropCountIncrease(10);
+            double[] fit = fitted(tier);
+            double bare = 0;
+            for (Map.Entry<ItemStack, Integer> d : c.getDropTable().entrySet()) bare += (d.getKey().stackSize + gain) * d.getValue() / 10_000;
+            bare *= com.gtnewhorizon.cropsnh.tileentity.TileEntityCropSticks.getAvgDropRounds(c, 10) * com.gtnewhorizon.cropsnh.blocks.BlockSeedBed.getCapacity(tier)
+                * (1 + com.gtnewhorizon.cropsnh.blocks.BlockSeedBed.getHarvestRoundBonus(tier)) * EverbloomWork.harvests(sown(c), true) / 100;
+            double theirs = bare * fit[0], each = fit[1] / theirs, a = ours / 6 / theirs, b = use / ours / each;
+            SelfTest.log(String.format("RIVAL Everbloom Conservatory %s: %.1f %s a second for %.1f EU each; the best fitted Industrial Farm %.1f for %.1f: a bed %.2f times it, the hall %.1f times, %.2f of the EU", ItemVoltageCore.NAME[tier], ours * 20, c.getId(), use / ours, theirs * 20, each, a, a * 6, b));
+            if (a < 2 || b > .95 || use > g.amps() * (double) g.volts()) bad += tier + "; ";
+        }
+        check(bad.isEmpty(), "Everbloom Conservatory: with every core each of its six beds grows at least twice what the best fitted Industrial Farm does, for less EU an item (" + bad + ")");
+
+        // What it says it grows is what comes out, plain and on magic
+        bad = "";
+        double plainRate = 0;
+        for (int level : new int[] { 0, 1, 3 }) {
+            fresh(4);
+            g.slots[0] = sown(c).getCropSeeds(64);
+            long got = 0;
+            double said = 0;
+            int jobs = 0;
+            eu = magic = ticks = 0;
+            nanos = steps = 0;
+            NBTTagCompound was = null;
+            while (ticks < 4000) {
+                water(false);
+                step(level);
+                if (g.job != null && g.job.extra != was) {
+                    was = g.job.extra;
+                    if (jobs++ < 9) said += sum(was.getCompoundTag(EverbloomWork.GROWN));
+                    else break;
+                }
+                got += emptied();
+                if (ticks == 60) {
+                    reload();
+                    was = g.job == null ? null : g.job.extra;
+                }
+            }
+            for (int i = 0; i < 400 && g.own.hasKey(EverbloomWork.HAUL); i++) {
+                ((DrawerWork) GrandWork.of(g.kind())).swept(g);
+                got += emptied();
+            }
+            double rate = got / (double) ticks, want = said * (level == 1 ? 1.125 : 1 + level / 6.0);
+            if (level == 0) plainRate = rate;
+            SelfTest.log(String.format("Everbloom Conservatory EV x%d: %d harvests in %d ticks, %,d items of %,.0f, %.1f a tick, %,.0f EU, %.0f magic, %.2f us a tick", level + 1, jobs - 1, ticks, got, want, rate, eu, magic, nanos / 1000.0 / steps));
+            if (Math.abs(got / want - 1) > .03 || rate < plainRate * (level + 1) * (level == 1 ? 1.125 : 1 + level / 6.0) * .9 || g.slots[0] == null || g.slots[0].stackSize != 64) bad += "x" + (level + 1) + ": " + got + " of " + want + "; ";
+        }
+        check(bad.isEmpty(), "Everbloom Conservatory: gives just what it grows, through a reload, four times as fast and half as much again on x4, and keeps the seeds (" + bad + ")");
+
+        // Six strains share it, a seventh waits, half a stack plants half
+        fresh(4);
+        int put = 0;
+        for (com.gtnewhorizon.cropsnh.api.ICropCard q : plain) if (put < 7 && q.getMinSeedBedTier() <= 4) g.slots[put++] = sown(q).getCropSeeds(put == 1 ? 32 : 64);
+        List<EverbloomWork.Strain> l = EverbloomWork.strains(g);
+        boolean shared = l.size() == 6 && l.get(0).beds == .5 && l.get(5).beds == 1;
+        water(false);
+        g.changed = true;
+        for (int i = 0; i < 30; i++) step(0);
+        boolean seen = g.rows.split(";").length == 6;
+        fresh(4);
+        g.slots[0] = sown(plain.get(0)).getCropSeeds(64);
+        g.slots[1] = sown(plain.get(1)).getCropSeeds(64);
+        l = EverbloomWork.strains(g);
+        check(shared && seen && l.size() == 2 && l.get(0).beds == 3 && l.get(1).beds == 3, "Everbloom Conservatory: six strains have a bed each, two have three each, half a stack plants half (" + put + ", " + g.rows + ")");
+
+        // No water; an output that is full; what it makes goes to a barrel by tag
+        for (int i = 0; i < 30; i++) step(0);
+        boolean dry = g.job == null && g.status == TileSoloMachine.NO_WATER;
+        fresh(4);
+        g.slots[0] = sown(c).getCropSeeds(64);
+        for (int i = 0; i < 9; i++) g.slots[TileRecipeMachine.IN + i] = new ItemStack(Blocks.bedrock, 64);
+        long made = 0;
+        for (int i = 0; i < 1500; i++) {
+            water(false);
+            step(0);
+        }
+        NBTTagCompound haul = g.own.getCompoundTag(EverbloomWork.HAUL);
+        for (Object k : haul.func_150296_c()) made += haul.getInteger((String) k);
+        boolean waits = g.job == null && made > 0 && g.status == TileRecipeMachine.FULL;
+        for (int i = 0; i < 9; i++) g.slots[TileRecipeMachine.IN + i] = null;
+        for (int i = 0; i < 3; i++) DrawerWork.sweep(g);
+        ((DrawerWork) GrandWork.of(g.kind())).swept(g);
+        long back = emptied();
+        check(dry && waits && back > 0 && back <= made, "Everbloom Conservatory: waits for water, and with a full output keeps what it cut and grows no more (" + dry + ", " + made + ", " + g.status + ", " + back + ")");
+
+        // Every crop there is, over a block it likes
+        List<ItemStack> blocks = new ArrayList<>();
+        for (Object o : Item.itemRegistry) if (o instanceof net.minecraft.item.ItemBlock) for (int k = 0; k < 16; k++) blocks.add(new ItemStack((Item) o, 1, k));
+        int run = 0, over = 0;
+        String not = "";
+        for (com.gtnewhorizon.cropsnh.api.ICropCard q : all) {
+            ItemStack soil = null;
+            boolean wants = false;
+            if (q.getGrowthRequirements() != null) for (com.gtnewhorizon.cropsnh.api.IGrowthRequirement r : q.getGrowthRequirements()) if (r instanceof com.gtnewhorizon.cropsnh.farming.requirements.SubSoilRequirement) {
+                wants = true;
+                com.gtnewhorizon.cropsnh.farming.requirements.SubSoilRequirement u = (com.gtnewhorizon.cropsnh.farming.requirements.SubSoilRequirement) r;
+                for (ItemStack k : blocks) try {
+                    if (soil == null && u.isValidSubSoil(k)) soil = k.copy();
+                } catch (RuntimeException odd) {}
+                if (soil == null) for (String n : net.minecraftforge.oredict.OreDictionary.getOreNames()) if (n.startsWith("block")) for (ItemStack k : net.minecraftforge.oredict.OreDictionary.getOres(n)) if (soil == null && k.getItem() != null && u.isValidSubSoil(k)) soil = k.copy();
+            }
+            fresh(Math.max(2, Math.min(13, q.getMinSeedBedTier())));
+            g.slots[0] = sown(q).getCropSeeds(64);
+            water(true);
+            boolean early = false;
+            if (wants) {
+                g.changed = true;
+                for (int i = 0; i < 21; i++) step(0);
+                early = g.job != null;
+                over++;
+                if (soil != null) soil.stackSize = 1;
+                g.slots[1] = soil;
+                g.changed = true;
+            }
+            for (int i = 0; i < 21 && g.job == null; i++) step(0);
+            if (g.job != null && !early) run++;
+            else not += q.getId() + (early ? " (without its soil)" : soil == null && wants ? " (no soil found)" : " (" + GrandWork.of(g.kind()).note(g) + ")") + "; ";
+        }
+        SelfTest.log("Everbloom Conservatory: " + run + " of " + all.size() + " crops grow, " + over + " of them over a block; not: " + not);
+        check(run >= all.size() * .97, "Everbloom Conservatory: " + run + " of CropsNH's " + all.size() + " crops grow in it (" + (not.length() > 400 ? not.substring(0, 400) : not) + ")");
+        nanos = steps = 0;
+        fresh(4);
+        for (int i = 0; i < 6; i++) g.slots[i] = sown(plain.get(i)).getCropSeeds(64);
+        for (int i = 0; i < 2000; i++) {
+            water(false);
+            step(0);
+            emptied();
+        }
+    }
+
+    /** All it asks for, that many times. */
+    private void stock(TileGrandMachine g, MoonshadeWork.Brew b, int n) {
+        for (Map.Entry<String, ItemStack> e : b.in.entrySet()) DrawerWork.add(g, DrawerWork.PARTS, e.getKey(), e.getValue().stackSize * n);
+        for (Map.Entry<String, Integer> e : b.essentia.entrySet()) g.essentia.merge(e.getKey(), e.getValue() * n, Integer::sum);
+        if (!b.fluid.isEmpty()) g.fluidIn[0] = new FluidStack(b.fluid.get(0), 1000 * n);
+        g.changed = true;
+    }
+
+    private void moonshade() throws Exception {
+        TileGrandMachine g = stand(GrandKind.MOONSHADE);
+        MoonshadeWork w = (MoonshadeWork) DrawerWork.at(g);
+        check(g.length > 0 && w != null, "Moonshade Distillery: stands whole");
+        String who = "ValierBrewer";
+        SoloThaum.Infuser.tester = who;
+        Map<String, ArrayList<String>> done = thaumcraft.common.Thaumcraft.proxy.getCompletedResearch();
+        ArrayList<String> knows = new ArrayList<>();
+        done.put(who, knows);
+        long night = t.world.getWorldTime();
+        t.world.setWorldTime(4 * 24000L); // no moon
+        try {
+            // Nothing of the old lists is missing
+            Map<String, int[]> count = new java.util.TreeMap<>();
+            java.util.Set<String> gives = new java.util.HashSet<>();
+            for (MoonshadeWork.Brew b : w.all()) {
+                count.computeIfAbsent(b.from, k -> new int[1])[0]++;
+                for (ItemStack s : b.out) gives.add(b.from + " " + DrawerWork.name(s));
+                if (b.research != null) knows.add(b.research);
+            }
+            StringBuilder said = new StringBuilder();
+            for (Map.Entry<String, int[]> e : count.entrySet()) said.append(e.getKey()).append(' ').append(e.getValue()[0]).append(", ");
+            int old = 0;
+            String missing = "";
+            for (Object o : thaumcraft.api.ThaumcraftApi.getCraftingRecipes()) if (o instanceof thaumcraft.api.crafting.CrucibleRecipe) {
+                thaumcraft.api.crafting.CrucibleRecipe r = (thaumcraft.api.crafting.CrucibleRecipe) o;
+                boolean dead = r.catalyst instanceof List && ((List<?>) r.catalyst).isEmpty() || r.catalyst instanceof ItemStack && ((ItemStack) r.catalyst).hasTagCompound() || r.getRecipeOutput() == null || r.getRecipeOutput().getItem() == null;
+                if (dead || MoonshadeWork.lost(r)) continue;
+                old++;
+                if (!gives.contains("crucible " + DrawerWork.name(r.getRecipeOutput()))) missing += r.key + " " + r.catalyst + "; ";
+            }
+            String[][] lists = { { "kettle", "com.emoniph.witchery.crafting.KettleRecipes", "output" }, { "distillery", "com.emoniph.witchery.crafting.DistilleryRecipes", "outputs" }, { "wheel", "com.emoniph.witchery.crafting.SpinningRecipes", "result" } };
+            for (String[] q : lists) for (Object r : (java.util.Collection<?>) MoonshadeWork.read(MoonshadeWork.call(Class.forName(q[1]), "instance"), "recipes")) {
+                old++;
+                Object out = MoonshadeWork.read(r, q[2]);
+                for (Object s : out instanceof Object[] ? (Object[]) out : new Object[] { out }) if (s != null && !gives.contains(q[0] + " " + DrawerWork.name((ItemStack) s))) missing += q[0] + " " + s + "; ";
+            }
+            SelfTest.log("Moonshade Distillery: " + w.all().size() + " ways: " + said + "from " + old + " recipes of theirs; missing: " + missing);
+            check(missing.isEmpty() && old > 800 && count.size() == 6, "Moonshade Distillery: every one of " + old + " crucible, kettle, distillery and spinning recipes is in it, and the cauldron's and oven's (" + said + missing + ")");
+
+            // Each of them made, twice over, from just its parts
+            String bad = "";
+            int right = 0, tried = 0;
+            for (MoonshadeWork.Brew b : w.all()) {
+                fresh(12);
+                g.essentia.clear();
+                g.filter[0] = b.out[0].copy();
+                stock(g, b, 2);
+                if (b.world != 0) {
+                    for (int i = 0; i < 10; i++) step(0);
+                    if (g.job == null && w.note(g).contains("Spirit World")) right++;
+                    else bad += b.from + " " + b.out[0] + " elsewhere: " + w.note(g) + "; ";
+                    tried++;
+                    continue;
+                }
+                tried++;
+                long[] got = new long[b.out.length];
+                long other = 0;
+                for (int i = 0; i < 80 && (i < 8 || g.job != null || !DrawerWork.parts(g).hasNoTags()); i++) {
+                    step(0);
+                    for (int k = TileRecipeMachine.IN; k < TileRecipeMachine.IN + g.outs(); k++) if (g.slots[k] != null) {
+                        boolean mine = false;
+                        for (int j = 0; j < b.out.length && !mine; j++) if (TileMachine.same(g.slots[k], b.out[j])) {
+                            got[j] += g.slots[k].stackSize;
+                            mine = true;
+                        }
+                        if (!mine) other++;
+                        g.slots[k] = null;
+                        g.changed = true;
+                    }
+                }
+                boolean ok = other == 0 && DrawerWork.parts(g).hasNoTags() && g.essentia.values().stream().allMatch(n -> n == 0);
+                for (int j = 0; j < got.length; j++) ok &= got[j] >= 2L * b.out[j].stackSize && got[j] <= 3L * b.out[j].stackSize;
+                if (ok) right++;
+                else if (bad.length() < 1500) bad += b.from + " " + b.out[0].getDisplayName() + " " + Arrays.toString(got) + " of 2 x " + b.out[0].stackSize + ", left " + DrawerWork.parts(g) + g.essentia + " " + w.note(g) + "; ";
+            }
+            check(right == tried, "Moonshade Distillery: " + right + " of " + tried + " brews made from just their parts (" + bad + ")");
+
+            // Research, essentia from a barrel and out of tubes, and its share
+            MoonshadeWork.Brew b = null;
+            for (MoonshadeWork.Brew q : w.all()) if (q.research != null && !q.research.isEmpty() && q.essentia.size() == 2 && w.of(q.out[0]).size() == 1 && thaumcraft.api.research.ResearchCategories.getResearch(q.research) != null && (b == null || q.eu > b.eu)) b = q;
+            fresh(4);
+            g.essentia.clear();
+            g.filter[0] = b.out[0].copy();
+            knows.clear();
+            stock(g, b, 1);
+            for (int i = 0; i < 30; i++) step(0);
+            boolean asked = g.job == null && w.note(g).contains("researched");
+            knows.add(b.research);
+            g.essentia.clear();
+            g.changed = true;
+            for (int i = 0; i < 30; i++) step(0);
+            boolean thirsty = g.job == null && w.note(g).contains("essentia");
+            String first = b.essentia.keySet().iterator().next();
+            int took = g.addEssentia(first, 500), no = g.addEssentia("vinculum".equals(first) || b.essentia.containsKey("vinculum") ? "permutatio" : "vinculum", 50);
+            check(asked && thirsty && took == 500 && no == 0 && g.thirst(first) == MoonshadeWork.HOLD - 500, "Moonshade Distillery: wants its owner's research and essentia, and tubes bring only what it needs (" + asked + thirsty + took + " " + no + " " + w.note(g) + ")");
+            String names = "";
+            ChannelRig.clear("msd");
+            int x = 0;
+            g.essentia.clear();
+            for (Map.Entry<String, Integer> e : b.essentia.entrySet()) {
+                ChannelRig.essentia(t.world, t.bx + 26 + x++, t.y, t.bz + 2, SoloSelfTest.OWNER, "msd" + e.getKey(), e.getKey(), e.getValue() * 3);
+                names += (names.isEmpty() ? "" : ",") + "msd" + e.getKey();
+            }
+            g.setTag(TileSoloMachine.TAG_FLUID_IN, names);
+            for (Map.Entry<String, ItemStack> e : b.in.entrySet()) DrawerWork.add(g, DrawerWork.PARTS, e.getKey(), e.getValue().stackSize); // one lies there
+            g.changed = true;
+            int made = run(b.out[0], 0, 4000);
+            for (int i = 0; i < 40; i++) {
+                step(0);
+                made += emptied();
+            }
+            long left = 0;
+            for (String n : TileMachine.names(names)) left += ChannelRig.tank(com.valier.tweaks.storage.BlockTankBarrel.ESSENTIA, g.scope(), n);
+            for (int n : g.essentia.values()) left += n;
+            int one = b.essentia.values().stream().mapToInt(Integer::intValue).sum(), theirs = 0;
+            g.setTag(TileSoloMachine.TAG_FLUID_IN, "");
+            ChannelRig.clear("msd");
+            for (Object o : thaumcraft.api.ThaumcraftApi.getCraftingRecipes()) if (o instanceof thaumcraft.api.crafting.CrucibleRecipe && b.research.equals(((thaumcraft.api.crafting.CrucibleRecipe) o).key) && DrawerWork.name(((thaumcraft.api.crafting.CrucibleRecipe) o).getRecipeOutput()).equals(DrawerWork.name(b.out[0]))) theirs = ((thaumcraft.api.crafting.CrucibleRecipe) o).aspects.visSize();
+            check(made == 2 * b.out[0].stackSize && left == one && one <= Math.ceil(theirs * .75) + 1, "Moonshade Distillery: by tag from essentia barrels, " + one + " for the crucible's " + theirs + " (" + made + " made, " + left + " left)");
+
+            // Warmth: more with every batch, twice that by a full moon, and gone with another brew
+            knows.clear();
+            MoonshadeWork.Brew k = null, other = null;
+            for (MoonshadeWork.Brew q : w.all()) if (q.from.equals("kettle") && q.world == 0) {
+                if (k == null) k = q;
+                else if (!DrawerWork.name(q.out[0]).equals(DrawerWork.name(k.out[0])) && other == null) other = q;
+            }
+            double[] more = new double[2];
+            int cold = 0, warm = 0;
+            for (int moon = 0; moon < 2; moon++) {
+                t.world.setWorldTime(moon == 0 ? 4 * 24000L : 0);
+                fresh(4);
+                g.filter[0] = k.out[0].copy();
+                stock(g, k, 1);
+                while (g.job != null || !DrawerWork.parts(g).hasNoTags()) step(0);
+                emptied();
+                for (int i = 0; i < 40; i++) {
+                    stock(g, k, 1);
+                    do step(0); while (g.job != null || !DrawerWork.parts(g).hasNoTags());
+                    if (i < 15) emptied();
+                }
+                warm = MoonshadeWork.warmth(g);
+                emptied();
+                long got = 0, runs = 0;
+                eu = magic = ticks = 0;
+                nanos = steps = 0;
+                for (int i = 0; i < 60; i++) {
+                    stock(g, k, 64);
+                    do {
+                        step(0);
+                        got += emptied();
+                    } while (g.job != null || !DrawerWork.parts(g).hasNoTags());
+                    runs += 64;
+                }
+                more[moon] = got / (double) (runs * k.out[0].stackSize);
+                SelfTest.log(String.format("RIVAL Moonshade Distillery HV-EV %s, %s moon: %d brews in %d ticks for %.0f EU each, %.3f of the plain yield, %d%% warm, %.2f us a tick; a kettle makes 1 and wants a water bucket, an altar and you for each", k.out[0].getDisplayName(), moon == 0 ? "new" : "full", runs, ticks, eu / runs, more[moon], warm, nanos / 1000.0 / steps));
+                g.filter[0] = other.out[0].copy();
+                stock(g, other, 1);
+                for (int i = 0; i < 40; i++) step(0);
+                cold += MoonshadeWork.warmth(g);
+                emptied();
+            }
+            check(Math.abs(more[0] - 1.15) < .02 && Math.abs(more[1] - 1.3) < .02 && cold == 0, "Moonshade Distillery: 15% more when warm, 30% under a full moon, cold with another brew (" + more[0] + ", " + more[1] + ", " + cold + ")");
+
+            // On magic, faster and more
+            knows.add(b.research);
+            t.world.setWorldTime(4 * 24000L);
+            String speeds = "";
+            for (int level = 0; level < 4; level += 3) {
+                fresh(2);
+                g.essentia.clear();
+                g.filter[0] = b.out[0].copy();
+                eu = magic = ticks = 0;
+                nanos = steps = 0;
+                stock(g, b, 64);
+                long got = 0;
+                do {
+                    step(level);
+                    got += emptied();
+                } while (g.job != null || !DrawerWork.parts(g).hasNoTags());
+                speeds += String.format("x%d: %d %s in %d ticks, %.0f EU each; ", level + 1, got, b.out[0].getDisplayName(), ticks, eu / 64);
+            }
+            SelfTest.log("RIVAL Moonshade Distillery at MV " + speeds + "a Thaumatorium takes 5 ticks for each essentia, " + theirs * 5 + " for one of these");
+        } finally {
+            t.world.setWorldTime(night);
+            SoloThaum.Infuser.tester = null;
+            done.remove(who);
+        }
+    }
+
     private static List<Object> focuses() {
         List<Object> l = new ArrayList<>();
         for (Object o : WayofTime.alchemicalWizardry.common.summoning.meteor.MeteorRegistry.meteorList) {
@@ -4679,6 +5084,228 @@ final class LateSelfTest {
         long until = w.getTotalWorldTime();
         w.getWorldInfo().incrementTotalWorldTime(until + 60);
         check(spawns(w, zombie, x + 5, y, z), "Nightward: broken, it is forgotten within two seconds");
+    }
+
+    // ---- the Forester's Bench and the Splice Bench ---------------------------------------------------------------------------------
+
+    /** The parts for n of a recipe, in the slots; false when they don't fit. */
+    private boolean lay(TileSoloMachine b, BookWork.Row r, int n) {
+        int slot = 0;
+        for (int i = 0; i < r.any.size(); i++) {
+            ItemStack one = null;
+            for (ItemStack s : r.any.get(i)) if (one == null && s != null && s.getItem() != null) one = s.copy();
+            if (one.getItemDamage() == net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE) one.setItemDamage(0);
+            for (int left = r.many.get(i) * n; left > 0; left -= one.getMaxStackSize()) {
+                if (slot >= TileRecipeMachine.IN) return false;
+                b.slots[slot++] = many(one.copy(), Math.min(left, Math.min(64, one.getMaxStackSize())));
+            }
+        }
+        if (r.in != null) b.fluidIn[0] = new FluidStack(r.in, r.in.amount * n);
+        return true;
+    }
+
+    private void benches() {
+        String[] theirs = { "a Carpenter", "a Thermionic Fabricator", "a Squeezer", "a Still", "a Fermenter", "a Moistener", "a Slice'N'Splice", "an Alloy Smelter", "a SAG Mill with its best ball", "a Vat" };
+        int[] lists = { forestry.api.recipes.RecipeManagers.carpenterManager.recipes().size(), forestry.api.recipes.RecipeManagers.fabricatorManager.recipes().size(), forestry.api.recipes.RecipeManagers.squeezerManager.recipes().size(),
+            forestry.api.recipes.RecipeManagers.stillManager.recipes().size(), forestry.api.recipes.RecipeManagers.fermenterManager.recipes().size(), forestry.api.recipes.RecipeManagers.moistenerManager.recipes().size(),
+            crazypants.enderio.machine.slicensplice.SliceAndSpliceRecipeManager.getInstance().getRecipes().size(), crazypants.enderio.machine.alloy.AlloyRecipeManager.getInstance().getRecipes().size(),
+            crazypants.enderio.machine.crusher.CrusherRecipeManager.getInstance().getRecipes().size(), crazypants.enderio.machine.vat.VatRecipeManager.getInstance().getRecipes().size() };
+        for (int bench = 0; bench < 2; bench++) {
+            TileSoloMachine b = solo(bench == 0 ? SoloKind.FORESTER : SoloKind.SPLICER);
+            m = b;
+            BookWork w = (BookWork) SoloWork.of(b.kind());
+            for (int mode = 0; mode < b.kind().modes().length; mode++) {
+                String name = b.kind().modes()[mode], bad = "";
+                int right = 0, wide = 0, other = 0;
+                BookWork.Row dear = null;
+                for (BookWork.Row r : w.rows(mode)) {
+                    fresh(13);
+                    b.mode = mode;
+                    if (w.picks(mode)) b.filter[0] = r.out.get(0).copy();
+                    int n = r.keeps ? 1 : 2;
+                    if (!lay(b, r, n)) {
+                        for (int i = 0; i < TileRecipeMachine.IN; i++) b.slots[i] = null;
+                        n = 0;
+                    }
+                    if (n == 0 && !lay(b, r, n = 1)) {
+                        wide++;
+                        continue;
+                    }
+                    if (dear == null || r.eu > dear.eu) dear = r;
+                    b.changed = true;
+                    b.finished = 0;
+                    for (int i = 0; i < 60 && (i < 12 || b.job != null); i++) step(0);
+                    String s = "";
+                    for (int i = 0; i < r.out.size(); i++) {
+                        ItemStack o = r.out.get(i);
+                        int sure = 0, most = 0, got = 0;
+                        for (int k = 0; k < r.out.size(); k++) if (TileMachine.same(r.out.get(k), o)) {
+                            most += n * r.out.get(k).stackSize;
+                            if (r.chance.get(k) >= 10_000) sure += n * r.out.get(k).stackSize;
+                        }
+                        for (int k = TileRecipeMachine.IN; k < TileRecipeMachine.IN + TileRecipeMachine.OUT; k++) if (b.slots[k] != null && b.slots[k].getItem() == o.getItem() && b.slots[k].getItemDamage() == o.getItemDamage()) got += b.slots[k].stackSize;
+                        if (got < sure || got > most) s += got + " of " + sure + " " + o.getDisplayName() + ", ";
+                    }
+                    if (r.to != null) {
+                        int got = 0;
+                        for (FluidStack f : b.fluidOut) if (f != null && f.isFluidEqual(r.to)) got += f.amount;
+                        if (got != r.to.amount * n) s += got + " of " + r.to.amount * n + " mB " + r.to.getLocalizedName() + ", ";
+                    }
+                    boolean left = false;
+                    for (int i = 0; i < TileRecipeMachine.IN; i++) left |= b.slots[i] != null;
+                    if (s.isEmpty() && !left) right++;
+                    else {
+                        // another recipe of theirs takes the very same things
+                        int same = 0;
+                        for (BookWork.Row q : w.rows(mode)) if (q != r && !q.any.isEmpty() && !r.any.isEmpty()) {
+                            boolean all = true;
+                            for (ItemStack[] any : r.any) {
+                                boolean in = false;
+                                for (ItemStack[] x : q.any) in |= BookWork.is(x, any[0]);
+                                all &= in;
+                            }
+                            if (all) same++;
+                        }
+                        if (same > 0 && b.finished > 0) other++;
+                        else if (bad.length() < 900) bad += (r.out.isEmpty() ? r.to.getLocalizedName() : r.out.get(0).getDisplayName()) + ": " + s + (left ? "parts left, " : "") + b.status + "; ";
+                    }
+                }
+                int all = w.rows(mode).size();
+                check(bad.isEmpty() && right > 0 && right + other + wide == all && wide <= all / 50 && other <= all / 8, "Arcane " + b.kind().title().replace("Arcane ", "") + ", " + name + ": makes " + right + " of " + all + " just as " + theirs[bench * 6 + mode] + " does (its list has " + lists[bench * 6 + mode]
+                    + "; " + other + " share their parts with another, " + wide + " need more than nine slots; " + bad + ")");
+                if (dear == null) continue;
+                String line = "";
+                for (int tier = 1; tier < 6; tier += 2) for (int level = 0; level < 4; level += 3) {
+                    fresh(tier);
+                    b.mode = mode;
+                    if (w.picks(mode)) b.filter[0] = dear.out.get(0).copy();
+                    lay(b, dear, 1);
+                    b.changed = true;
+                    b.finished = 0;
+                    eu = magic = ticks = 0;
+                    for (int i = 0; i < 40_000 && b.finished < 1; i++) step(level);
+                    line += String.format(" %s x%d %d ticks %.0f EU;", ItemVoltageCore.NAME[tier], level + 1, ticks, eu);
+                }
+                SelfTest.log(String.format("RIVAL %s, %s: its dearest, %s:%s %s %.0f EU", b.kind().title(), name, dear.out.isEmpty() ? dear.to.getLocalizedName() : dear.out.get(0).getDisplayName(), line, theirs[bench * 6 + mode], dear.eu / (bench == 1 && mode == 2 ? SpliceWork.GRIND / .35 : BookWork.CHEAP)));
+            }
+        }
+        // Sand melts by itself, and what is dropped in is only what it can use
+        TileSoloMachine b = solo(SoloKind.FORESTER);
+        m = b;
+        BookWork w = (BookWork) SoloWork.of(b.kind());
+        BookWork.Row tube = null;
+        for (BookWork.Row r : w.rows(ForesterWork.FABRICATOR)) if (tube == null && !r.keeps && r.any.size() < 5) tube = r;
+        fresh(2);
+        b.mode = ForesterWork.FABRICATOR;
+        b.filter[0] = tube.out.get(0).copy();
+        lay(b, tube, 4);
+        b.fluidIn[0] = null;
+        b.slots[8] = new ItemStack(Blocks.sand, 32);
+        b.changed = true;
+        int sand = 32;
+        for (int i = 0; i < 400 && (i < 20 || b.job != null); i++) step(0);
+        sand -= b.slots[8] == null ? 0 : b.slots[8].stackSize;
+        int made = 0;
+        for (int k = TileRecipeMachine.IN; k < TileRecipeMachine.IN + TileRecipeMachine.OUT; k++) if (b.slots[k] != null) made += b.slots[k].stackSize;
+        b.slots[8] = null;
+        boolean lets = b.isItemValidForSlot(0, new ItemStack(Blocks.sand)), rock = b.isItemValidForSlot(0, new ItemStack(Blocks.bedrock));
+        check(made == 4 * tube.out.get(0).stackSize && sand * 1000 >= 4 * tube.in.amount && lets && !rock,
+            "Arcane Forester's Bench: melts its own glass from sand (" + made + " " + tube.out.get(0).getDisplayName() + " from " + sand + " sand and " + tube.in.amount + " mB each; takes sand " + lets + ", bedrock " + rock + ")");
+        fresh(2);
+        b.mode = ForesterWork.CARPENTER;
+        for (int i = 0; i < 20; i++) step(0);
+        check(b.job == null && String.valueOf(w.note(b)).contains("Make"), "Arcane Forester's Bench: a Carpenter asks what to make");
+    }
+
+    private void souls() {
+        ItemStack[] ours = { BlockGrandMachine.item(GrandKind.EVERBLOOM, 1), BlockGrandMachine.item(GrandKind.MOONSHADE, 1), BlockSoloMachine.item(SoloKind.FORESTER, 1), BlockSoloMachine.item(SoloKind.SPLICER, 1), BlockSoloMachine.item(SoloKind.SOUL_VESSEL, 1), BlockSoloMachine.item(SoloKind.PAINTER, 1) };
+        String none = "";
+        for (ItemStack q : ours) {
+            boolean made = false;
+            for (Object o : net.minecraft.item.crafting.CraftingManager.getInstance().getRecipeList()) {
+                ItemStack r = ((net.minecraft.item.crafting.IRecipe) o).getRecipeOutput();
+                made |= r != null && r.getItem() != null && TileMachine.same(r, q);
+            }
+            for (gregtech.api.util.GTRecipe r : gregtech.api.recipe.RecipeMaps.assemblerRecipes.getAllRecipes()) for (ItemStack o : r.mOutputs) made |= o != null && TileMachine.same(o, q);
+            if (!made) none += q.getDisplayName() + ", ";
+        }
+        check(none.isEmpty(), "all six machines of 2.27.0 can be made (" + none + ")");
+        TileSoloMachine b = solo(SoloKind.SOUL_VESSEL);
+        m = b;
+        String bad = "";
+        int right = 0, tried = 0;
+        for (Object o : crazypants.enderio.machine.MachineRecipeRegistry.instance.getRecipesForMachine(crazypants.enderio.ModObject.blockSoulBinder.unlocalisedName).values()) {
+            crazypants.enderio.machine.soul.ISoulBinderRecipe r = (crazypants.enderio.machine.soul.ISoulBinderRecipe) o;
+            int nth = 0;
+            for (Object mob : r.getSupportedSouls()) {
+                if (nth++ >= 12) break;
+                tried++;
+                fresh(6);
+                ItemStack vial = crazypants.enderio.EnderIO.itemSoulVessel.createVesselWithEntityStub((String) mob), base = r.getInputStack().copy();
+                base.stackSize = 2;
+                b.slots[0] = vial.copy();
+                b.slots[1] = vial.copy();
+                b.slots[2] = base;
+                int xp = SoulWork.experience(r), full = crazypants.enderio.xp.XpUtil.experienceToLiquid(r.getExperienceRequired());
+                b.fluidIn[0] = new FluidStack(crazypants.enderio.EnderIO.fluidXpJuice, 2 * xp);
+                b.changed = true;
+                b.finished = 0;
+                eu = ticks = 0;
+                for (int i = 0; i < 4000 && b.finished < 2; i++) step(0);
+                crazypants.enderio.machine.MachineRecipeInput one = crazypants.enderio.machine.MachineRecipeInput.create(1, many(base.copy(), 1)), soul = crazypants.enderio.machine.MachineRecipeInput.create(0, vial);
+                int want = 0, got = 0;
+                for (crazypants.enderio.machine.IMachineRecipe.ResultStack q : ((crazypants.enderio.machine.IMachineRecipe) o).getCompletedResult(1, soul, one)) {
+                    want += 2 * q.item.stackSize;
+                    for (int k = TileRecipeMachine.IN; k < TileRecipeMachine.IN + TileRecipeMachine.OUT; k++) if (b.slots[k] != null && TileMachine.same(b.slots[k], q.item)) got += b.slots[k].stackSize;
+                }
+                boolean left = b.slots[0] != null || b.slots[1] != null || b.slots[2] != null || b.fluidIn[0] != null;
+                if (got == want && !left && want > 0) right++;
+                else if (bad.length() < 700) bad += r.getOutputStack() + " " + mob + ": " + got + " of " + want + (left ? ", left" : "") + " " + b.status + "; ";
+                if (nth == 1) SelfTest.log(String.format("RIVAL Arcane Soul Vessel LuV %s: 2 in %d ticks, %.0f EU and %d mB of experience each; a Soul Binder %.0f EU and %d mB, %.0f ticks each with its best capacitor", r.getOutputStack().getDisplayName(), ticks, eu / 2, xp, r.getEnergyRequired() / 4.0, full, r.getEnergyRequired() / 32000.0));
+            }
+        }
+        check(bad.isEmpty() && right == tried && tried > 5, "Arcane Soul Vessel: " + right + " of " + tried + " bindings as a Soul Binder makes them, the vials come back (" + bad + ")");
+        fresh(3);
+        b.slots[0] = crazypants.enderio.EnderIO.itemSoulVessel.createVesselWithEntityStub("Zombie");
+        boolean vialIn = b.isItemValidForSlot(0, b.slots[0]), rock = b.isItemValidForSlot(1, new ItemStack(Blocks.bedrock));
+        for (int i = 0; i < 20; i++) step(0);
+        check(vialIn && !rock && b.job == null && b.status == TileSoloMachine.LACKS, "Arcane Soul Vessel: takes a filled vial and waits for the rest (" + vialIn + rock + b.status + ")");
+
+        b = solo(SoloKind.PAINTER);
+        m = b;
+        bad = "";
+        right = tried = 0;
+        ItemStack look = new ItemStack(Blocks.brick_block, 5);
+        crazypants.enderio.machine.MachineRecipeInput src = crazypants.enderio.machine.MachineRecipeInput.create(1, many(look.copy(), 1));
+        for (Object o : crazypants.enderio.machine.MachineRecipeRegistry.instance.getRecipesForMachine(crazypants.enderio.ModObject.blockPainter.unlocalisedName).values()) {
+            crazypants.enderio.machine.IMachineRecipe r = (crazypants.enderio.machine.IMachineRecipe) o;
+            int nth = 0;
+            for (Object i : net.minecraft.item.Item.itemRegistry) {
+                if (nth >= 3) break;
+                ItemStack s = new ItemStack((net.minecraft.item.Item) i, 1, 0);
+                crazypants.enderio.machine.MachineRecipeInput in = crazypants.enderio.machine.MachineRecipeInput.create(0, s);
+                if (!r.isValidInput(in) || !r.isRecipe(in, src)) continue;
+                crazypants.enderio.machine.IMachineRecipe.ResultStack[] out = r.getCompletedResult(1, in, src);
+                if (out == null || out.length == 0 || out[0].item == null) continue;
+                nth++;
+                tried++;
+                fresh(2);
+                int n = Math.min(16, s.getMaxStackSize());
+                boolean lets = b.isItemValidForSlot(0, s) && b.isItemValidForSlot(8, look);
+                b.slots[0] = many(s.copy(), n);
+                b.slots[8] = look.copy();
+                b.changed = true;
+                b.finished = 0;
+                eu = ticks = 0;
+                for (int k = 0; k < 4000 && (k < 20 || b.job != null); k++) step(0);
+                int got = 0;
+                for (int k = TileRecipeMachine.IN; k < TileRecipeMachine.IN + TileRecipeMachine.OUT; k++) if (b.slots[k] != null && b.slots[k].getItem() == out[0].item.getItem() && b.slots[k].hasTagCompound()) got += b.slots[k].stackSize;
+                if (lets && got == n * out[0].item.stackSize && b.slots[0] == null && b.slots[8] != null && b.slots[8].stackSize == 5) right++;
+                else if (bad.length() < 700) bad += s.getDisplayName() + ": " + got + " of " + n + " " + lets + " " + b.status + "; ";
+                if (tried == 1) SelfTest.log(String.format("RIVAL Arcane Veil Painter MV: %d %s in %d ticks, %.0f EU each; a Painter %.0f EU", got, out[0].item.getDisplayName(), ticks, eu / n, r.getEnergyRequired(in, src) / 4.0));
+            }
+        }
+        check(bad.isEmpty() && right == tried && tried > 10, "Arcane Veil Painter: " + right + " of " + tried + " things painted as a Painter does, and the look stays (" + bad + ")");
     }
 
     private ItemStack coil(int kelvin) {

@@ -191,7 +191,7 @@ final class SoloThaum {
         /** Its self-test's player, who never logged in. */
         static String tester;
 
-        private static String owner(TileSoloMachine m) {
+        static String owner(TileSoloMachine m) {
             if (tester != null) return tester;
             if (m.owner == null) return null;
             String n = UsernameCache.getLastKnownUsername(m.owner);

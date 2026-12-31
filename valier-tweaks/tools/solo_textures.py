@@ -358,6 +358,37 @@ BLUE = [(6, 40, 90), (16, 90, 180), (50, 160, 250), (140, 220, 255), (230, 250, 
 GREEN = [(10, 50, 8), (40, 120, 16), (100, 210, 40), (170, 250, 90), (235, 255, 200)]
 FIRE = [(90, 20, 6), (180, 60, 10), (250, 130, 30), (255, 200, 90), (255, 245, 210)]
 ROSE = [(80, 10, 60), (170, 40, 130), (240, 110, 210), (255, 180, 240), (255, 235, 252)]
+def g_forester(d, n):
+    """A leaf over a saw blade's teeth."""
+    poly(d, n, [(.50, .08), (.70, .24), (.72, .44), (.50, .62), (.28, .44), (.30, .24)])
+    d.line([(.50 * n, .20 * n), (.50 * n, .60 * n)], fill=0, width=max(1, int(.05 * n)))
+    poly(d, n, [(.12, .88)] + [p for k in range(6) for p in ((.12 + .127 * k, .70), (.2 + .127 * k, .80))] + [(.88, .70), (.88, .88)])
+
+
+def g_splice(d, n):
+    """Two blades that cross over a seam."""
+    poly(d, n, [(.14, .10), (.26, .10), (.62, .62), (.52, .68)])
+    poly(d, n, [(.86, .10), (.74, .10), (.38, .62), (.48, .68)])
+    for x in (.34, .66):
+        d.ellipse([(x - .12) * n, .66 * n, (x + .12) * n, .90 * n], fill=255)
+        d.ellipse([(x - .05) * n, .73 * n, (x + .05) * n, .83 * n], fill=0)
+
+
+def g_soul(d, n):
+    """A wisp with two eyes."""
+    d.ellipse([.24 * n, .14 * n, .76 * n, .66 * n], fill=255)
+    poly(d, n, [(.24, .40), (.76, .40), (.76, .88), (.66, .76), (.58, .90), (.50, .76), (.42, .90), (.34, .76), (.24, .88)])
+    for x in (.40, .60):
+        d.ellipse([(x - .06) * n, .34 * n, (x + .06) * n, .50 * n], fill=0)
+
+
+def g_painter(d, n):
+    """A brush across a frame."""
+    d.rectangle([.12 * n, .12 * n, .70 * n, .70 * n], outline=255, width=max(1, int(.07 * n)))
+    poly(d, n, [(.90, .30), (.96, .38), (.62, .72), (.52, .62)])
+    poly(d, n, [(.50, .64), (.62, .74), (.48, .90), (.30, .92), (.40, .82), (.40, .72)])
+
+
 GLYPH = [('bender', g_bender), ('extruder', g_extruder), ('lathe', g_lathe), ('wiremill', g_wiremill), ('cutter', g_cutter), ('press', g_press),
          ('thermal_centrifuge', g_thermal, FIRE), ('electromagnetic_separator', g_magnet), ('polarizer', g_polarizer), ('chemical_reactor', flask),
          ('arc_furnace', g_arc), ('recycler', recycle, GREEN), ('assembler', gear), ('circuit_assembler', g_circuit), ('laser_engraver', g_engraver),
@@ -369,7 +400,8 @@ GLYPH = [('bender', g_bender), ('extruder', g_extruder), ('lathe', g_lathe), ('w
          ('rolling_machine', g_roller), ('plating_machine', g_plater, ROSE), ('material_press', g_molder), ('worktable', g_worktable),
          ('bacterial_vat', g_vat, GREEN), ('algae_reactor', g_algae, GREEN), ('apiary', g_apiary, FIRE), ('temperature_regulator', g_regulator, FIRE),
          ('essentia_transposer', g_transposer), ('infuser', g_infuser), ('analyzer', g_analyzer, ROSE), ('replicator', g_replicator),
-         ('charger', bolt), ('maintenance_station', g_station, ROSE)]
+         ('charger', bolt), ('maintenance_station', g_station, ROSE), ('foresters_bench', g_forester, GREEN), ('splice_bench', g_splice, ROSE),
+         ('soul_vessel', g_soul, BLUE), ('veil_painter', g_painter)]
 
 
 def bevel(cols, seed, base=.5, stud=False, lines=0):

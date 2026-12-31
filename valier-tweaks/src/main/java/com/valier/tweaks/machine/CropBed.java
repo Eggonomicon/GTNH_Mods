@@ -178,6 +178,11 @@ final class CropBed {
         return job;
     }
 
+    /** Valier Magic's own that only asks for the sky. */
+    static boolean sky(IGrowthRequirement q) {
+        return SKY.equals(q.getClass().getName());
+    }
+
     private static TileRecipeMachine.Job lacks(TileSoloMachine m) {
         m.why = TileSoloMachine.LACKS;
         return null;
@@ -188,7 +193,7 @@ final class CropBed {
         return null;
     }
 
-    private static boolean supply(FluidStack[] inputs, int[] spend, int needed, boolean fertilizer) {
+    static boolean supply(FluidStack[] inputs, int[] spend, int needed, boolean fertilizer) {
         if (needed <= 0) return false;
         for (int i = 0; i < inputs.length; i++) {
             FluidStack tank = inputs[i];

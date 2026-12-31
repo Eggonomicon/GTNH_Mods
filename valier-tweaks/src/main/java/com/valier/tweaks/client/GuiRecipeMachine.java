@@ -108,8 +108,13 @@ abstract class GuiRecipeMachine extends GuiMachine {
         if (modes.length == 0) return;
         Widget mode = add(178, 106, 36, 18, b -> send(MachineMenu.MODE, 0, 0));
         mode.visible = this::main;
-        mode.text = () -> modeName().split(" ")[0];
+        mode.text = () -> brief(modeName().split(" ")[0], 32);
         mode.tip = () -> lines(EnumChatFormatting.WHITE + modeName(), visibleFilters() == 0 ? "Allow or deny recipe inputs. + admits NBT." : EnumChatFormatting.GRAY + "Click for the next set of recipes.");
+    }
+
+    /** A word cut to what the button holds; its tip has all of it. */
+    private String brief(String s, int wide) {
+        return fontRendererObj.getStringWidth(s) <= wide ? s : fontRendererObj.trimStringToWidth(s, wide - fontRendererObj.getCharWidth('.')) + ".";
     }
 
     private String modeName() {

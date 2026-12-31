@@ -407,6 +407,11 @@ public abstract class TileMachine extends TileMachineIO {
         return 0;
     }
 
+    /** 2.27.0: how much more of this one. */
+    int thirst(String aspect) {
+        return thirst();
+    }
+
     int addEssentia(String tag, int n) {
         MagicFuels.Fuel f = MagicFuels.ofAspect(tag);
         if (f == null) return 0;
@@ -432,7 +437,7 @@ public abstract class TileMachine extends TileMachineIO {
         if (!tags[tag].isEmpty() && thirst() > 0) for (String n : names(tags[tag])) {
             if (sc == null) sc = scope();
             String a = ChannelAccess.peekEssentia(sc, n);
-            if (a != null && thirst() > 0) addEssentia(a, ChannelAccess.takeEssentia(sc, n, thirst()));
+            if (a != null && thirst(a) > 0) addEssentia(a, ChannelAccess.takeEssentia(sc, n, thirst(a)));
         }
         if (!tags[tag].isEmpty() && charge < chargeCap() * 3 / 4) {
             if (sc == null) sc = scope();
@@ -541,8 +546,8 @@ public abstract class TileMachine extends TileMachineIO {
                 if (!t.canOutputTo(s) || t.getEssentiaAmount(s) <= 0 || t.getSuctionAmount(s) >= 64 || t.getMinimumSuction() > 64) continue;
                 thaumcraft.api.aspects.Aspect a = t.getEssentiaType(s);
                 MagicFuels.Fuel f = a == null ? null : MagicFuels.ofAspect(a.getTag());
-                if (a == null || b.thirst() <= 0 && (f == null || !b.wantsCharge(f.charge))) continue;
-                int got = t.takeEssentia(a, b.thirst() > 0 ? Math.min(b.thirst(), Math.max(1, t.getEssentiaAmount(s))) : 1, s);
+                if (a == null || b.thirst(a.getTag()) <= 0 && (f == null || !b.wantsCharge(f.charge))) continue;
+                int got = t.takeEssentia(a, b.thirst(a.getTag()) > 0 ? Math.min(b.thirst(a.getTag()), Math.max(1, t.getEssentiaAmount(s))) : 1, s);
                 if (got > 0) b.addEssentia(a.getTag(), got);
             }
         }

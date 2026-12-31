@@ -239,6 +239,11 @@ abstract class DrawerWork extends GrandWork {
         return null;
     }
 
+    /** How many of those it has what else it needs for. */
+    int most(TileGrandMachine m, Row r, int have) {
+        return have;
+    }
+
     /** Ticks for one at no overclock, all of its power at hand. */
     double ticks(TileGrandMachine m, Row r) {
         return r.eu() * m.power() / (m.amps() * (double) m.volts());
@@ -308,7 +313,7 @@ abstract class DrawerWork extends GrandWork {
                 continue;
             }
             if (stock == null) stock = stock(m);
-            int have = enough(m, r, stock);
+            int have = most(m, r, enough(m, r, stock));
             if (have < 1 || lacks(m, r) != null) {
                 if (!stock.isEmpty()) why = TileSoloMachine.LACKS;
                 continue;

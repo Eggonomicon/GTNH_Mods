@@ -2790,6 +2790,135 @@ final class SoloMesh {
                 lit(0xF0C8FF);
                 crystal(8, 6.6, 11, 7.4, 1.1);
                 break;
+            case FORESTER: {
+                frame(false);
+                // a saw over a bench, with a pot of glass and a jar of sap beside it
+                box("timber", 3.1, 5, 2.2, 12.9, 6, 11.8);
+                for (int i = 0; i < 4; i++) box("hull_dark", 3.1 + 2.5 * i, 6, 2.2, 3.25 + 2.5 * i, 6.05, 11.8);
+                lit(0x2E5A1C);
+                box("glow", 3.2, 6, 11.4, 12.8, 12.5, 11.8);
+                lit(0x9FD66B);
+                for (int i = 0; i < 3; i++) box("glow", 4.6 + 2.9 * i, 8.4 + (i == 1 ? 1.4 : 0), 11.2, 5.4 + 2.9 * i, 11.6, 11.4);
+                solid();
+                box("hull_dark", 5.6, 6, 7, 10.4, 7, 11);
+                for (int i = 0; i < 3; i++) tube("timber", X, 0, 6.7 + (i == 1 ? 1.1 : 0), 4.2 + .75 * i, 5.4, 10.6, .55, .55, 8);
+                tube("copper", Y, 4.4, 0, 8.8, 6, 8.6, 1.1, 1.25, 10);
+                lit(ORANGE);
+                tube("glow", Y, 4.4, 0, 8.8, 8.6, 8.7, 1, 1, 10);
+                solid();
+                flask(11.6, 8.8, 1.1, 3.4, 0x9FD66B);
+                in(MOVER);
+                gear("steel", Z, 8, 8.6, 0, 7.4, 7.8, 2.5, 14, .45);
+                tube("gold", Z, 8, 8.6, 0, 7.2, 8, .7, .7, 8);
+                in(MOVER2);
+                box("timber", 3.6, 11.4, 5, 5.6, 12.6, 7);
+                box("timber", 10.4, 11.2, 5, 12.4, 12.6, 7);
+                in(HOT);
+                lit(0xC8F090);
+                ring("glow", Z, 8, 8.6, 0, 7.9, 8.1, 1, 1, 1.35, 1.35, 12);
+                in(BOOST);
+                lit(0xB66BFF);
+                ring("glow", Z, 8, 8.6, 0, 8.1, 8.3, 2.8, 2.8, 3.1, 3.1, 16);
+                solid();
+                break;
+            }
+            case SPLICER: {
+                frame(false);
+                // two blades that cross over a bed, with a seam of light
+                lit(0x5A1C28);
+                box("glow", 4.4, 6.8, 11.4, 11.6, 11.4, 11.8);
+                solid();
+                box("steel", 4, 5, 3, 12, 6.2, 11);
+                box("gold", 4.4, 6.2, 3.4, 11.6, 6.6, 10.6);
+                lit(0xFF7A8C);
+                box("glow", 7.7, 6.6, 3.6, 8.3, 6.75, 10.4);
+                solid();
+                for (int s = 0; s < 2; s++) box("hull_dark", s == 0 ? 3.1 : 11.7, 5, 6, s == 0 ? 4.3 : 12.9, 12.6, 8);
+                tube("gold", X, 0, 12, 7, 3.1, 12.9, .6, .6, 8);
+                in(MOVER);
+                gear("steel", Z, 8, 9, 0, 8.4, 8.7, 2.3, 10, .7);
+                in(MOVER2);
+                tube("steel", Y, 5.6, 0, 7, 9, 12, .5, .5, 8);
+                tube("steel", Y, 10.4, 0, 7, 9, 12, .5, .5, 8);
+                tube("gold", Y, 5.6, 0, 7, 8, 9, .1, .9, 8);
+                tube("gold", Y, 10.4, 0, 7, 8, 9, .1, .9, 8);
+                in(HOT);
+                lit(0xFFC0C8);
+                crystal(8, 6.8, 9.6, 6.2, .8);
+                in(BOOST);
+                lit(0xB66BFF);
+                ring("glow", Z, 8, 9, 0, 8.8, 9, 1.2, 1.2, 1.6, 1.6, 12);
+                solid();
+                break;
+            }
+            case SOUL_VESSEL: {
+                frame(true);
+                // a wisp held in a cage of bone and brass
+                tube("hull_dark", Y, 8, 0, 6.4, 4.9, 5.8, 3.4, 2.8, 12);
+                tube("gold", Y, 8, 0, 6.4, 5.8, 6.2, 2.9, 2.5, 12);
+                tube("gold", Y, 8, 0, 6.4, 11.8, 12.2, 1.6, 2, 12);
+                tube("hull_dark", Y, 8, 0, 6.4, 12.2, 12.7, 1.4, .5, 12);
+                in(MOVER);
+                for (int i = 0; i < 6; i++) {
+                    double a = i * Math.PI / 3;
+                    for (int k = 0; k < 5; k++) {
+                        double h = 6.2 + 1.12 * k, r0 = 2.4 + .7 * Math.sin((k + .5) * Math.PI / 5.4);
+                        tube("steel", Y, 8 + r0 * Math.cos(a), 0, 6.4 + r0 * Math.sin(a), h, h + 1.2, .22, .22, 6);
+                    }
+                }
+                in(MOVER2);
+                lit(0x74E0E8);
+                crystal(8, 7.2, 10.6, 6.4, 1.05);
+                box("glow", 7.3, 9.2, 5.35, 7.7, 9.6, 5.6);
+                box("glow", 8.3, 9.2, 5.35, 8.7, 9.6, 5.6);
+                in(HOT);
+                lit(0xD0FFFF);
+                ring("glow", Y, 8, 0, 6.4, 6.2, 6.4, 1.5, 1.5, 2, 2, 12);
+                in(BOOST);
+                lit(0xB66BFF);
+                ring("glow", Y, 8, 0, 6.4, 8.8, 9, 3.3, 3.3, 3.6, 3.6, 16);
+                solid();
+                break;
+            }
+            case PAINTER: {
+                frame(false);
+                // a framed picture, half drawn, and the brush that draws it
+                box("timber", 4.2, 5.6, 8.4, 11.8, 12.4, 9);
+                both("gold", 3.8, 5.2, 8, 4.4, 12.6, 9.2);
+                box("gold", 3.8, 5.2, 8, 12.2, 5.8, 9.2);
+                box("gold", 3.8, 12, 8, 12.2, 12.6, 9.2);
+                lit(0x3A2450);
+                box("glow", 3.2, 5.2, 11.4, 12.8, 12.5, 11.8);
+                lit(0xE79CFF);
+                box("glow", 4.6, 9.6, 8.25, 7.4, 11.8, 8.4);
+                lit(0x7FD8FF);
+                box("glow", 7.4, 9.6, 8.25, 11.4, 11.8, 8.4);
+                lit(0xFFC860);
+                box("glow", 4.6, 7.6, 8.25, 9, 9.6, 8.4);
+                solid();
+                int[] pots = { 0xE79CFF, 0x7FD8FF, 0xFFC860, 0x9CF05A };
+                for (int i = 0; i < 4; i++) {
+                    tube("hull_dark", Y, 4.6 + 2.27 * i, 0, 3.6, 5, 6.2, .8, .9, 8);
+                    lit(pots[i]);
+                    tube("glow", Y, 4.6 + 2.27 * i, 0, 3.6, 6.2, 6.3, .7, .7, 8);
+                    solid();
+                }
+                in(MOVER);
+                turn(X, 0, 8.4, 7, -32);
+                tube("timber", Z, 8, 8.4, 0, 3.4, 6.4, .28, .28, 6);
+                tube("gold", Z, 8, 8.4, 0, 6.4, 7, .38, .38, 6);
+                lit(0xE79CFF);
+                tube("glow", Z, 8, 8.4, 0, 7, 8, .42, .08, 6);
+                still();
+                in(HOT);
+                lit(0xFFE8FF);
+                box("glow", 4.4, 5.8, 8.2, 11.6, 6, 8.35);
+                in(BOOST);
+                lit(0xB66BFF);
+                box("glow", 4.4, 11.8, 8.2, 11.6, 12, 8.35);
+                solid();
+                break;
+            }
             case WARD: {
                 frame(true);
                 tube("steel", Y, 8, 0, 7, 4.9, 5.7, 3.3, 2.7, 12);

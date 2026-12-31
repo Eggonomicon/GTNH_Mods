@@ -1,6 +1,7 @@
-"""2.26.0: the sheet of light client.HallFx draws the halls' effects from: 4 x 4 cells of 64, white on black (it is added to
+"""2.26.0: the sheet of light client.HallFx draws the halls' effects from: 4 x 8 cells of 64, white on black (it is added to
 what lies behind it, in the effect's colour). Our own drawing. Run from the repository's folder: python -I tools/hall_fx.py
 Row 0: soft glow, star, beam (across), streak. Row 1: rune ring, thin ring, shockwave, flame. Rows 2 and 3: eight runes.
+Row 4 (2.27.0): petal, leaf, bubble, moon. Row 5: a wisp of steam.
 """
 import math
 from pathlib import Path
@@ -8,7 +9,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
 C, BIG = 64, 4
-sheet = Image.new('L', (C * 4, C * 4), 0)
+sheet = Image.new('L', (C * 4, C * 8), 0)
 
 
 def put(i, im):
@@ -68,6 +69,46 @@ put(6, field(lambda x, y: edge(abs(math.hypot(x, y) - .82) * 6) ** 1.5 + .35 * e
 put(7, field(lambda x, y: edge(math.hypot(x * (1.15 + .9 * -min(0, y)), (y - .35) * (.75 if y < .35 else 1.6))) ** 1.4 * (1 + .25 * math.sin(9 * x + 5 * y))))
 for n in range(8):
     put(8 + n, drawn(lambda d, s, n=n: glyph(d, n, s / 2, s / 2, s * .36, 0, int(s * .07)), 1.6))
+
+
+def petal(x, y):
+    w = .52 * math.sin(math.pi * min(1, max(0, (y + .9) / 1.8)) ** 1.5) + .001 # wide at the top, a notch in it
+    if y > .72: w -= max(0, .16 - abs(x)) * 0
+    d = abs(x) / w
+    return 0 if abs(y) > .9 or d > 1 or (y > .62 and abs(x) < (y - .62) * .7) else (.55 + .45 * d ** 2) * min(1, (1 - d) * 5) * (.7 + .3 * math.cos(5 * x))
+
+
+def leaf(x, y):
+    w = .42 * math.sin(math.pi * min(1, max(0, (y + .92) / 1.84))) + .001
+    d = abs(x) / w
+    if abs(y) > .92 or d > 1: return 0
+    vein = .45 if abs(x) < .035 or abs((y * 5 + abs(x) * 6) % 1 - .5) < .1 else 0
+    return min(1, (1 - d) * 4) * (.5 + vein)
+
+
+def bubble(x, y):
+    r = math.hypot(x, y)
+    return 0 if r > .92 else .16 + .84 * max(0, 1 - abs(r - .82) * 9) + 1.1 * max(0, 1 - math.hypot(x + .34, y - .36) * 6) + .4 * max(0, 1 - math.hypot(x - .4, y + .42) * 7)
+
+
+SEAS = ((-.28, .3, .34), (.22, .38, .24), (.42, .02, .2), (-.42, -.18, .24), (.05, -.05, .16), (-.1, -.56, .15), (.4, -.42, .12))
+
+
+def moon(x, y):
+    r = math.hypot(x, y)
+    if r > .96: return 0
+    dark = max(max(0, 1 - math.hypot(x - a, y - b) / s) ** .6 for a, b, s in SEAS)
+    pits = max(max(0, 1 - abs(math.hypot(x - a, y - b) - s) * 22) for a, b, s in ((.1, -.72, .1), (-.62, .42, .08), (.66, .3, .09), (-.22, -.3, .07), (.2, .12, .06)))
+    return min(1, (.96 - r) * 22) * (.92 - .42 * dark + .12 * pits - .12 * r * r)
+
+
+def wisp(x, y):
+    q = x + .28 * math.sin(3.1 * y + .6)
+    return edge(math.hypot(q * 1.9, y)) ** 1.5 * (.75 + .25 * math.sin(7 * q + 4 * y))
+
+
+for n, f in enumerate((petal, leaf, bubble, moon, wisp)):
+    put(16 + n, field(f))
 Path('src/main/resources/assets/valiertweaks/textures/entity').mkdir(exist_ok=True)
 Image.merge('RGBA', (Image.new('L', sheet.size, 255),) * 3 + (sheet,)).save('src/main/resources/assets/valiertweaks/textures/entity/hall_fx.png', optimize=True)
-sheet.resize((768, 768)).save('build/hall_fx_look.png')
+sheet.resize((768, 1536)).save('build/hall_fx_look.png')

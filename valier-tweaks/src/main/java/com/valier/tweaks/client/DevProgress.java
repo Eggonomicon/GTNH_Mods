@@ -47,12 +47,17 @@ public final class DevProgress {
     private static final boolean ADN = "adn".equals(System.getenv("VALIER_PICTURES"));
     /** 2.26.0, env VALIER_PICTURES=halls: the five halls of light: idle, working, on magic, and their light at chosen moments. */
     private static final boolean HALLS = "halls".equals(System.getenv("VALIER_PICTURES"));
+    /** 2.27.0, env VALIER_PICTURES=small: the four newest single blocks, idle and at x1 to x4, and their menus. */
+    private static final boolean SMALLS = "small".equals(System.getenv("VALIER_PICTURES"));
+    /** 2.27.0, env VALIER_FROM: the first hall of them, by its number; five at most. */
+    private static final int FROM = System.getenv("VALIER_FROM") == null ? GrandKind.LEYHEART.ordinal() : Integer.parseInt(System.getenv("VALIER_FROM"));
+    private static final int COUNT = HALLS ? Math.min(5, GrandKind.values().length - FROM) : 5;
     private static final int HALL = 44, WORKS = 60;
     /** Of the view being taken: the overclock level, and how long ago the star was called (-1: none). */
     private static volatile int hallLevel, hallSince = -1;
     private static boolean adnLaid;
-    private static final SoloKind[] FEW = PICTURES ? new SoloKind[0] : java.util.Arrays.copyOfRange(SoloKind.values(), SoloKind.STEAM_TURBINE.ordinal(), SoloKind.values().length);
-    private static final GrandKind[] MANY = TIERS || ADN || HALLS ? new GrandKind[0] : PICTURES ? java.util.Arrays.copyOfRange(GrandKind.values(), Integer.parseInt(System.getenv("VALIER_PICTURES")), GrandKind.values().length) : java.util.Arrays.copyOfRange(GrandKind.values(), GrandKind.TEMPEST.ordinal(), GrandKind.values().length);
+    private static final SoloKind[] FEW = SMALLS ? java.util.Arrays.copyOfRange(SoloKind.values(), SoloKind.values().length - 4, SoloKind.values().length) : PICTURES ? new SoloKind[0] : java.util.Arrays.copyOfRange(SoloKind.values(), SoloKind.STEAM_TURBINE.ordinal(), SoloKind.values().length);
+    private static final GrandKind[] MANY = TIERS || ADN || HALLS || SMALLS ? new GrandKind[0] : PICTURES ? java.util.Arrays.copyOfRange(GrandKind.values(), Integer.parseInt(System.getenv("VALIER_PICTURES")), GrandKind.values().length) : java.util.Arrays.copyOfRange(GrandKind.values(), GrandKind.TEMPEST.ordinal(), GrandKind.values().length);
     private static final int WIDE = 20, BACK = 24;
 
     private static final SoloKind[] SMALL_MENU = { SoloKind.GEOTHERMAL, SoloKind.AUTO_CHISEL, SoloKind.DRAWER_FRAMER, SoloKind.NAQUADAH_REACTOR };
@@ -294,20 +299,34 @@ public final class DevProgress {
             return;
         }
         if (HALLS) {
-            for (int k = 0; k < 5; k++) {
-                GrandKind g = GrandKind.values()[GrandKind.LEYHEART.ordinal() + k];
-                double x = k * HALL, back = g == GrandKind.STARFALL ? 8.6 : 7;
+            for (int k = 0; k < COUNT; k++) {
+                GrandKind g = GrandKind.values()[FROM + k];
+                double x = k * HALL, back = g.shape.min() > 8 ? 8.6 : 7;
                 hall(g.id() + "-0-idle", x - back, 6.2, -back, -42, 20, 5000, 0, -1);
                 hall(g.id() + "-1-day", x - back, 6.2, WORKS - back, -42, 14, 5000, 0, -1);
                 hall(g.id() + "-2-night", x - back, 6.2, WORKS - back, -42, 14, 17000, 3, -1);
                 hall(g.id() + "-3-above", x - back, 13, WORKS - back + 1, -42, 42, 13400, 3, -1);
+                if (FROM > GrandKind.LEYHEART.ordinal()) { // our own two of 2.27.0: from near by, and by another moon
+                    hall(g.id() + "-5-near", x - .5, 4.2, WORKS - 4.4, 0, 16, 5000, 3, -1);
+                    hall(g.id() + "-6-near-night", x - 4.4, 5.2, WORKS - 3.4, -45, 22, 17000 + 24000, 3, -1);
+                }
                 hall(g.id() + "-4-far", x - 20, 9, WORKS - 20, -42, -8, 17000, 3, g == GrandKind.PILLAR ? 8 : g == GrandKind.STARFALL ? 38 : -1);
             }
+            for (int k = 0; k < COUNT; k++) view("menu-" + GrandKind.values()[FROM + k].id(), k * HALL, 4, WORKS - 6, 0, 10, 5000, 1 + k);
+            if (FROM != GrandKind.LEYHEART.ordinal()) return;
             double x = 4 * HALL;
             for (int since : new int[] { 14, 30, 50, 57, 64, 72, 82 }) hall("starfall_altar-5-" + since, x - 26, 10, WORKS - 26, -42, -14, since == 30 ? 5000 : 17000, 3, since);
             hall("starfall_altar-6-near", x - 12, 6, WORKS - 12, -42, 6, 17000, 3, 66);
             hall("ascendant_pillar-5-inside", 3 * HALL - 5, 4, WORKS - 5, -45, -10, 13400, 3, 12);
-            for (int k = 0; k < 5; k++) view("menu-" + GrandKind.values()[GrandKind.LEYHEART.ordinal() + k].id(), k * HALL, 4, WORKS - 6, 0, 10, 5000, 1 + k);
+            return;
+        }
+        if (SMALLS) {
+            for (int k = 0; k < FEW.length; k++) {
+                view(FEW[k].id() + "-day", fx(k) + 6, 3.4, fz(k) - 5.4, 0, 14, 5000, 0);
+                view(FEW[k].id() + "-near", fx(k) + 6, 2, fz(k) - 1.5, 0, 14, 5000, 0);
+                view(FEW[k].id() + "-near-night", fx(k) + 12, 2, fz(k) - 1.5, 0, 14, 13400, 0);
+                view("menu-" + FEW[k].id(), fx(k) + 6, 3, fz(k) - 5, 0, 10, 5000, 1 + k);
+            }
             return;
         }
         if (PICTURES) {
@@ -352,9 +371,16 @@ public final class DevProgress {
             return;
         }
         if (HALLS) {
-            for (int k = 0; k < 5; k++) MachineShots.hall(w, k * HALL, y0, WORKS, hallLevel, hallSince);
+            for (int k = 0; k < COUNT; k++) MachineShots.hall(w, k * HALL, y0, WORKS, hallLevel, hallSince);
             int a = ask;
             if (a != done && a >= 1 && a <= 5) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, (a - 1) * HALL, y0, WORKS);
+            done = a;
+            return;
+        }
+        if (SMALLS) {
+            for (int k = 0; k < FEW.length; k++) for (int n = 1; n < 5; n++) MachineShots.keepSolo(w, fx(k) + n * 3, y0 + 1, fz(k), 4, n - 1);
+            int a = ask;
+            if (a != done && a >= 1 && a <= FEW.length) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, fx(a - 1) + 6, y0 + 1, fz(a - 1));
             done = a;
             return;
         }
@@ -407,7 +433,7 @@ public final class DevProgress {
         if (laid == 0) {
             y0 = w.getHeightValue(0, 0);
             if (TIERS) tiers(w);
-            if (HALLS) for (int k = 0; k < 5; k++) for (int n = 0; n < 2; n++) MachineShots.grand(w, k * HALL, y0, n * WORKS, GrandKind.values()[GrandKind.LEYHEART.ordinal() + k], 2, true);
+            if (HALLS) for (int k = 0; k < COUNT; k++) for (int n = 0; n < 2; n++) MachineShots.grand(w, k * HALL, y0, n * WORKS, GrandKind.values()[FROM + k], 2, true);
             w.getGameRules().setOrCreateGameRule("doDaylightCycle", "false");
             w.getGameRules().setOrCreateGameRule("doMobSpawning", "false");
             for (int k = 0; k < FEW.length; k++) for (int n = 0; n < 5; n++) {
@@ -534,6 +560,7 @@ public final class DevProgress {
         FMLCommonHandler.instance()
             .bus()
             .register(new DevProgress());
+        if (HALLS) net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new CropFx.Pictured()); // 2.27.0
     }
 
     // ---- the scene ----------------------------------------------------------------------------------------------------------

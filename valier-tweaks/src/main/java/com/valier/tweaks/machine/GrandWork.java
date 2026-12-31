@@ -144,6 +144,10 @@ abstract class GrandWork extends SoloWork {
                 return MachineProfile.gregTech() && LeyWork.available() ? new LeyWork(k) : null;
             case PILLAR:
                 return MachineProfile.gregTech() && PillarWork.available() ? new PillarWork() : null;
+            case EVERBLOOM:
+                return MachineProfile.gregTech() && EverbloomWork.available() ? new EverbloomWork() : null;
+            case MOONSHADE:
+                return MachineProfile.gregTech() && MoonshadeWork.available() ? new MoonshadeWork() : null;
             case STARFALL:
                 return MachineProfile.gregTech() && StarfallWork.available() ? new StarfallWork() : null;
             case CROWN:

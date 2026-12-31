@@ -223,6 +223,8 @@ WORK = {
     # large: magic and the end
     "thaumic_essentia_smeltery": ([], ["Essentia", "Magical Fuel"], "From whole loads of items and fluids."),
     "starfall_altar": (["Life Essence"], ["Ore"], "It calls the meteors of Blood Magic's ritual."),
+    "everbloom_conservatory": (["Water"], [], "Any fertilizer makes it quicker."),
+    "moonshade_distillery": (["Essentia", "Water"], [], "Crucible recipes and witches' brews."),
     "waning_vault": ([], ["Radon", "Helium"], "From decaying dusts."),
     "astral_worldheart": (["Plasma"], ["Plasma"], ""), "empyrean_crown": ([], ["Plasma"], "And metals, ingots and molten metals."),
 }
@@ -288,9 +290,9 @@ GROUPS = {
     "Smelting and metal": "infernal_furnace aether_ember_hearth aether_ray_vault arcane_coke_retort crucible_of_alloys aether_alloy_spire skyfire_foundry runic_cryogenic_condenser aether_retort aether_implosion_press aether_containment_press void_matter_condenser runic_metalworks cinder_manufactory magical_fluid_shaper thaumic_solidification_chamber runic_polarizer",
     "Chemistry and fluids": "prismatic_fractionator duskwood_pyrolyser aether_oil_cracker aether_cracking_cathedral arcane_neutralization_basin alembic_court alchemical_dissolution_tank solstice_digester enchanted_brewery lumen_cistern bloom_basin enchanted_gas_collector astral_gas_siphon arcane_fluid_drilling_station aether_eternal_well magical_purification_array alchemical_dissection_apparatus astral_separatorium",
     "Ore": "thaumic_ore_drilling_rig astral_vein_loom arcane_vacuum_sifter lapidary_works moonfall_mill foamglass_cell quench_foundry",
-    "Growing and mobs": "arcane_farm arcane_greenhouse verdant_arboretum tideglass_fishery duskbell_arena",
+    "Growing and mobs": "arcane_farm arcane_greenhouse verdant_arboretum everbloom_conservatory tideglass_fishery duskbell_arena",
     "Circuits and assembly": "runic_laser_engraver runic_pcb_factory bloom_chamber rime_condenser arcane_circuit_line runelight_chipworks lumen_component_line prismatic_assembler arcane_molecular_assembler astral_pattern_loom parcel_loom aurora_atelier celestial_beam_line aether_wyrm_spire",
     "Research and matter": "astral_material_scanner crystal_data_bank astral_mnemonic_engine astral_research_station arcane_assembly_line astral_procession sable_scriptorium arcane_copier aether_matter_array aether_orrery astral_nanoforge arcane_particle_cyclotron prism_inverter",
     "Space and the last ages": "ascendant_pillar aether_elevator_relay starward_dock starfall_altar astral_prism astral_worldheart celestial_collider stillpoint_forge aether_harmony_feeder stellar_fuel_chalice empyrean_crown",
-    "Around the base": "arcane_cleanroom zephyr_sanctum grout_spire thaumic_essentia_smeltery",
+    "Around the base": "arcane_cleanroom zephyr_sanctum grout_spire thaumic_essentia_smeltery moonshade_distillery",
 }

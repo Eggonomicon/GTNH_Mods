@@ -62,6 +62,22 @@ Each recipe is run in our machine and must give GregTech's goods and chances, in
 | Space Assembler, Mining and Pumping modules Mk-I to Mk-III (14001 to 14009) | Starward Dock (2.25.0): all recipes, fluids and asteroids compared |
 | Extreme Entity Crusher (14201) | Duskbell Arena (2.25.0): every mob of its table compared, no mob in the world |
 
+## Other mods' machines
+
+| Theirs | Ours | Shown by |
+|---|---|---|
+| CropsNH Industrial Farm and its units | Everbloom Conservatory (2.27.0) | `soloworks`: all 185 crops; each of six beds at least twice the best fitted farm |
+| Thaumcraft crucible and Thaumatorium; Witchery kettle, cauldron, distillery, oven, spinning wheel | Moonshade Distillery (2.27.0) | `soloworks`: all 1,578 ways from just their parts |
+| Forestry Carpenter, Thermionic Fabricator, Squeezer, Still, Fermenter, Moistener | Arcane Forester's Bench (2.27.0) | `soloworks`: every recipe of the six lists |
+| EnderIO Slice'N'Splice, Alloy Smelter, SAG Mill, Vat | Arcane Splice Bench (2.27.0) | `soloworks`: every recipe of the four lists |
+| EnderIO Soul Binder | Arcane Soul Vessel (2.27.0) | `soloworks`: every binding, up to 12 mobs each |
+| EnderIO Painter | Arcane Veil Painter (2.27.0) | `soloworks`: every kind of painted block |
+| EnderIO Farming Station | Arcane Greenhouse (Garden) and Verdant Arboretum (2.24.0) | by its code it looks at one block every second tick, so it gives half a harvest a tick at most; a full Garden gives four at EV |
+| Forestry Centrifuge | Arcane Centrifuge | `modrecipes` against `arcane_centrifuge`: all 154 inputs run; five combs (tin, copper, silver, radioactive, D-O-B) give GregTech's by-products instead |
+| Forestry multifarms | none | not wanted (user, 31 Dec): the Conservatory instead |
+
+Still open: EnderIO's Enchanter. [magic-mods-review.md](magic-mods-review.md) ranks what could come next from the magic mods.
+
 ## Open: proposed not to build (for the user to decide)
 
 | GregTech's | Reason |

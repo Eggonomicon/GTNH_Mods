@@ -122,7 +122,12 @@ public enum SoloKind implements MachineKind {
     SALT_PROCESSOR("salt_processor", "Runic Salt Processor", 0x78DD96, 2, true),
     COLD_TRAP("cold_trap", "Crystal Cold Trap", 0x88DAFF, 2, true),
     // 2.25.0
-    WARD("nightward", "Nightward", 0xA8B4FF, 0, false, "Full reach", "Half reach", "Quarter reach", "Eighth reach");
+    WARD("nightward", "Nightward", 0xA8B4FF, 0, false, "Full reach", "Half reach", "Quarter reach", "Eighth reach"),
+    // 2.27.0
+    FORESTER("foresters_bench", "Forester's Bench", 0x9FD66B, 1, true, "Carpenter", "Fabricator", "Squeezer", "Still", "Fermenter", "Moistener"),
+    SPLICER("splice_bench", "Splice Bench", 0xFF7A8C, 1, true, "Slice'N'Splice", "Alloy Smelter", "SAG Mill", "Vat"),
+    SOUL_VESSEL("soul_vessel", "Soul Vessel", 0x74E0E8, 0, true),
+    PAINTER("veil_painter", "Veil Painter", 0xE79CFF, 0, false);
 
     public static boolean salt(MachineKind k) {
         return k == SALT_PROCESSOR || k == COLD_TRAP;
@@ -192,7 +197,7 @@ public enum SoloKind implements MachineKind {
     /** It is told what to make: its filter holds that instead. */
     @Override
     public boolean makes() {
-        return this == AUTO_CHISEL || this == WORKTABLE || this == ROLLER || this == MOLDER || this == INFUSER;
+        return this == AUTO_CHISEL || this == WORKTABLE || this == ROLLER || this == MOLDER || this == INFUSER || this == FORESTER || this == SPLICER;
     }
 
     /** What it does, for its tooltip and the guide. */
@@ -214,6 +219,14 @@ public enum SoloKind implements MachineKind {
                 return "Keeps Forestry's bees, whatever the weather, light or flowers.";
             case REGULATOR:
                 return "Valier machines touching it work 20% faster, up to 50% on magic.";
+            case FORESTER:
+                return "Six Forestry machines in one. Set what to make for Carpenter and Fabricator recipes.";
+            case SPLICER:
+                return "EnderIO's Slice'N'Splice, Alloy Smelter, SAG Mill and Vat. No tools or balls wear out.";
+            case SOUL_VESSEL:
+                return "EnderIO's Soul Binder on half the liquid experience.";
+            case PAINTER:
+                return "EnderIO's Painter. What it shall look like goes in the last slot, and stays there.";
             case WARD:
                 return "Keeps monsters and bats from spawning around it.";
             case TRANSPOSER:
@@ -356,7 +369,7 @@ public enum SoloKind implements MachineKind {
 
     /** It does its work a few at a time, more with each core; the rest work in their own way. */
     public boolean batches() {
-        return this != WARD && this != TESSERACT_GENERATOR && this != TESSERACT_TERMINAL && this != BEAM && this != LOCKER && this != OWNER_DETECTOR && this != SIGNAL_LAMP && this != BIO_LAB && this != SEISMIC && this != NAME_REMOVER && this != MODIFICATION_TABLE && this != AUTO_CHISEL && this != DRAWER_FRAMER && this != ITEM_ROUTER && this != RECIPE_FILTER && !genetics(this) && this != RAY_OVEN && this != FROST_PARLOUR && this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
+        return this != FORESTER && this != SPLICER && this != SOUL_VESSEL && this != PAINTER && this != WARD && this != TESSERACT_GENERATOR && this != TESSERACT_TERMINAL && this != BEAM && this != LOCKER && this != OWNER_DETECTOR && this != SIGNAL_LAMP && this != BIO_LAB && this != SEISMIC && this != NAME_REMOVER && this != MODIFICATION_TABLE && this != AUTO_CHISEL && this != DRAWER_FRAMER && this != ITEM_ROUTER && this != RECIPE_FILTER && !genetics(this) && this != RAY_OVEN && this != FROST_PARLOUR && this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
     }
 
     /** Null when there is none of that number. */

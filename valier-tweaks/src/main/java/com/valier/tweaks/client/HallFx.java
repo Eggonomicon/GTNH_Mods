@@ -20,7 +20,7 @@ import com.valier.tweaks.machine.TileGrandMachine;
 public final class HallFx {
 
     private static final ResourceLocation SHEET = new ResourceLocation("valiertweaks", "textures/entity/hall_fx.png");
-    private static final int GLOW = 0, STAR = 1, BEAM = 2, STREAK = 3, RUNES = 4, RING = 5, SHOCK = 6, FLAME = 7, RUNE = 8;
+    private static final int GLOW = 0, STAR = 1, BEAM = 2, STREAK = 3, RUNES = 4, RING = 5, SHOCK = 6, FLAME = 7, RUNE = 8, PETAL = 16, LEAF = 17, BUBBLE = 18, MOON = 19, WISP = 20;
     /** Ticks from the call to the star's landing, and of the shockwave after it. */
     public static final int FALL = 60, WAVE = 30;
     private static final double SKY = 96;
@@ -33,6 +33,10 @@ public final class HallFx {
             case LEYHEART:
             case MAELSTROM:
                 return 14;
+            case EVERBLOOM:
+                return 9;
+            case MOONSHADE:
+                return 12;
             case STARWELL:
             case PILLAR:
             case STARFALL:
@@ -55,6 +59,7 @@ public final class HallFx {
         GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_LIGHTING_BIT | GL11.GL_DEPTH_BUFFER_BIT | GL11.GL_CURRENT_BIT);
         GL11.glPushMatrix();
         GL11.glTranslated(x + .5 - f.offsetX * back, y, z + .5 - f.offsetZ * back);
+        if (k == GrandKind.EVERBLOOM && far < 72) CropFx.draw(b, f, time);
         GL11.glDisable(GL11.GL_LIGHTING);
         GL11.glDisable(GL11.GL_CULL_FACE);
         GL11.glDisable(GL11.GL_ALPHA_TEST);
@@ -90,6 +95,12 @@ public final class HallFx {
                     break;
                 case PILLAR:
                     ascendant(t, time, detail, b.shownFire, b.shownStar == 0 ? -1 : since(b, time, partial));
+                    break;
+                case EVERBLOOM:
+                    everbloom(t, time, boost, detail, f);
+                    break;
+                case MOONSHADE:
+                    moonshade(t, time, boost, detail, b, f);
                     break;
                 default:
                     starfall(t, time, boost, detail, b.shownFire, b.shownStar == 0 ? -1 : since(b, time, partial), b.shownTint, b.shownMany);
@@ -265,6 +276,152 @@ public final class HallFx {
         }
     }
 
+    /** A place in a hall by how far right and how far back of its middle it is; x or z of it. */
+    static double at(ForgeDirection f, double right, double back, boolean x) {
+        return x ? -f.offsetZ * right - f.offsetX * back : f.offsetX * right - f.offsetZ * back;
+    }
+
+    static final double[][] BEDS = { { -2.19, -2.62 }, { 2.19, -2.62 }, { -2.19, 0 }, { 2.19, 0 }, { -2.19, 2.62 }, { 2.19, 2.62 } };
+
+    /** Afternoon light through the glass, petals that drift from the tree, and life that goes out from it to every bed. */
+    private static void everbloom(Tessellator t, double time, int boost, int detail, ForgeDirection f) {
+        int rose = 0xFFA8D4, green = 0xA8F07A, gold = 0xFFE0A0;
+        double breath = .5 + .5 * Math.sin(time * .07);
+        board(t, GLOW, 0, 4.5, 0, 2.5 + .3 * breath, rose, .3 + .1 * breath);
+        flat(t, RUNES, 0, 1.12, 0, 1.25, time * .8, rose, .8);
+        flat(t, SHOCK, 0, .72, 0, 4.6 * (time * .008 % 1), 0, green, .7 * (1 - time * .008 % 1));
+        for (int i = 0; i < BEDS.length; i++) {
+            double x = at(f, BEDS[i][0], BEDS[i][1], true), z = at(f, BEDS[i][0], BEDS[i][1], false), p = .5 + .5 * Math.sin(time * .09 + i);
+            flat(t, GLOW, x, 1.32, z, 1.7, 0, green, .22 + .12 * p);
+            if (detail == 0) continue;
+            for (int s = 0; s < 3; s++) { // shafts of light that lean in through the roof
+                double q = BEDS[i][0] + (s - 1) * .7, a = .16 + .07 * Math.sin(time * .03 + i * 1.9 + s * 2.3);
+                line(t, new double[] { at(f, q * 1.35 + .7, BEDS[i][1] + .8, true), 5.9, at(f, q * 1.35 + .7, BEDS[i][1] + .8, false) }, new double[] { at(f, q, BEDS[i][1], true), 1.3, at(f, q, BEDS[i][1], false) }, .34, gold, a);
+            }
+            if (detail < 2) continue;
+            for (int s = 0; s < 5 + 3 * boost; s++) { // from the tree's heart in an arc to the bed
+                double u = (time * (.011 + .004 * boost) + s / (5.0 + 3 * boost) + i * .17) % 1, h = 4.4 * (1 - u) + 1.5 * u + 1.1 * Math.sin(u * Math.PI);
+                board(t, STAR, x * u, h, z * u, .13 + .07 * Math.sin(u * Math.PI), s % 2 == 0 ? green : rose, Math.sin(u * Math.PI));
+            }
+        }
+        glass(t, time, f, detail);
+        if (detail == 0) return;
+        for (int i = 0; i < (detail == 2 ? 46 : 16) + 14 * boost; i++) { // petals and leaves, down on the air and round
+            double p = (time * (.0032 + .002 * noise(i)) + noise(i * 7 + 3)) % 1, a = i * 2.4 + p * (3 + 2 * noise(i * 5)), r = .9 + 3 * noise(i * 11) * (.35 + .65 * p);
+            boolean leaf = i % 5 == 4;
+            tumble(t, leaf ? LEAF : PETAL, r * Math.cos(a), 5.6 - 4.4 * p + .16 * Math.sin(time * .06 + i), r * Math.sin(a), .11 + .05 * noise(i * 3), time * (.05 + .05 * noise(i * 13)) + i,
+                leaf ? green : i % 3 == 0 ? 0xFFE6F2 : rose, Math.min(1, 6 * Math.sin(p * Math.PI)) * .95);
+        }
+        if (detail < 2) return;
+        for (int i = 0; i < 22; i++) { // fireflies
+            double w = time * (.012 + .01 * noise(i * 17)) + i * 5.1, blink = Math.pow(.5 + .5 * Math.sin(time * .11 + i * 2.7), 3);
+            board(t, STAR, 3.4 * Math.sin(w) * Math.cos(i), 1.9 + 1.8 * noise(i * 19) + .4 * Math.sin(w * 2.3), 3.4 * Math.cos(w * .8 + i), .15, 0xF4FF9A, blink);
+        }
+    }
+
+    /** Panes that only catch the light: a sheen that wanders over the roof and the walls. */
+    private static void glass(Tessellator t, double time, ForgeDirection f, int detail) {
+        int n = detail == 0 ? 6 : 12;
+        double r = 3.95;
+        for (int z = 0; z < 4; z++) for (int k = -1; k <= n; k++) {
+            double a0 = Math.PI * Math.max(0, k) / n, a1 = Math.PI * Math.min(n, k + 1) / n, x0 = -r * Math.cos(a0), x1 = -r * Math.cos(a1), y0 = 3.62 + 2.84 * Math.sin(a0), y1 = 3.62 + 2.84 * Math.sin(a1);
+            if (k < 0) {
+                x0 = x1 = -r;
+                y0 = 1.2;
+                y1 = 3.62;
+            } else if (k == n) {
+                x0 = x1 = r;
+                y0 = 3.62;
+                y1 = 1.2;
+            }
+            double shine = Math.pow(.5 + .5 * Math.sin(time * .02 - k * .55 + z * .9), 6);
+            colour(t, 0xBFE6FF, .035 + .11 * shine);
+            double z0 = -3.95 + 1.98 * z, z1 = z0 + 1.94;
+            t.addVertexWithUV(at(f, x0, z0, true), y0, at(f, x0, z0, false), u(BEAM, .3), v(BEAM, 0));
+            t.addVertexWithUV(at(f, x1, z0, true), y1, at(f, x1, z0, false), u(BEAM, .3), v(BEAM, 1));
+            t.addVertexWithUV(at(f, x1, z1, true), y1, at(f, x1, z1, false), u(BEAM, .7), v(BEAM, 1));
+            t.addVertexWithUV(at(f, x0, z1, true), y0, at(f, x0, z1, false), u(BEAM, .7), v(BEAM, 0));
+        }
+    }
+
+    /** The brew boils in its own colour, the alembics drip, and the world's own moon hangs in the ring. When it is full its light falls into the pot. */
+    private static void moonshade(Tessellator t, double time, int boost, int detail, TileGrandMachine b, ForgeDirection f) {
+        int c = b.shownTint == 0 ? 0x7CF05A : b.shownTint, silver = 0xDCE8FF, phase = b.getWorldObj().provider.getMoonPhase(b.getWorldObj().getWorldTime());
+        double warm = Math.min(1, b.shownMany / 15.0), simmer = .5 + .5 * Math.sin(time * .13);
+        flat(t, GLOW, 0, 2.79, 0, 1.75 + .1 * simmer, 0, c, .95);
+        flat(t, SHOCK, 0, 2.8, 0, 1.05 * (time * .025 % 1), 0, 0xFFFFFF, .6 * (1 - time * .025 % 1));
+        flat(t, RUNES, 0, .94, 0, 2.05, time * (.6 + warm), c, .5 + .45 * warm);
+        board(t, GLOW, 0, 3.2, 0, 1.7 + .5 * warm + .12 * simmer, c, .35 + .25 * warm);
+        for (int i = 0; i < 6; i++) board(t, FLAME, .42 * Math.cos(i * 1.05), 1.15 + .05 * Math.sin(time * .4 + i * 2), .42 * Math.sin(i * 1.05), .3 + .05 * Math.sin(time * .5 + i), i % 2 == 0 ? 0xB46CFF : 0x8FC4FF, .8);
+        moon(t, time, phase, silver, f);
+        if (phase == 0) { // full
+            beam(t, 0, 2.7, 0, 1.3, .8, silver, .22, time * .02);
+            flat(t, RING, 0, 2.95, 0, 1.5 + .05 * simmer, time, silver, .9);
+        }
+        if (detail == 0) return;
+        for (int i = 0; i < 4; i++) { // drops from the four necks
+            double s = i % 2 == 0 ? 1 : -1, d = i < 2 ? 1 : -1, p = (time * (.03 + .012 * boost) + i * .27) % 1;
+            board(t, STAR, 1.06 * s, 3.06 - .3 * p * p, 1.06 * d, .13, c, 1);
+            if (p > .8) flat(t, SHOCK, 1.06 * s * .8, 2.8, 1.06 * d * .8, 1.6 * (p - .8), 0, 0xFFFFFF, 5 * (1 - p));
+            board(t, GLOW, 2.62 * s, 2.37, 2.62 * d, .75 + .06 * Math.sin(time * .2 + i * 1.3), i == 0 ? 0x7CF05A : i == 1 ? 0xB46CFF : i == 2 ? 0xFFB43C : 0x5AE0F0, .4);
+            if (detail == 2) for (int q = 0; q < 4; q++) { // what boils in the glass
+                double u = (time * (.012 + .004 * q) + q * .31 + i * .13) % 1;
+                board(t, BUBBLE, 2.62 * s + .3 * Math.sin(q * 2.1 + time * .03), 2 + .95 * u, 2.62 * d + .3 * Math.cos(q * 2.9), .07 + .05 * u, 0xFFFFFF, .85 * Math.sin(u * Math.PI));
+            }
+        }
+        int bubbles = detail == 2 ? 18 + (int) (14 * warm) + 8 * boost : 8;
+        for (int i = 0; i < bubbles; i++) { // it boils: they swell, burst, or float away
+            double p = (time * (.012 + .012 * noise(i)) + noise(i * 13)) % 1, a = i * 2.4, r = .95 * Math.sqrt(noise(i * 7));
+            boolean away = i % 3 == 0;
+            if (!away && p > .5) continue;
+            double y = away ? 2.85 + 2.6 * p : 2.84, sway = away ? .25 * Math.sin(time * .07 + i) * p : 0;
+            board(t, BUBBLE, r * Math.cos(a) + sway, y, r * Math.sin(a) + sway, away ? .1 + .05 * noise(i * 3) : .05 + .26 * p, away ? 0xFFFFFF : c, away ? .9 * (1 - p) : .95);
+        }
+        if (detail < 2) return;
+        for (int i = 0; i < 7 + (int) (7 * warm); i++) { // steam that coils up through the ring
+            double p = (time * (.0055 + .002 * noise(i * 5)) + noise(i * 3)) % 1, a = i * 2.1 + p * 3.4;
+            board(t, WISP, (.35 + .5 * p) * Math.cos(a), 3.1 + 4.6 * p, (.35 + .5 * p) * Math.sin(a), .55 + .75 * p, i % 3 == 0 ? silver : c, .5 * Math.sin(p * Math.PI));
+        }
+        for (int i = 0; i < 14; i++) { // sparks of moonlight that the pot draws down
+            double p = (time * (.008 + .004 * noise(i * 9)) + noise(i * 21)) % 1, a = i * 2.4 + p * 5, r = 1.2 * (1 - p);
+            board(t, STAR, r * Math.cos(a), 5 - 2.1 * p, r * Math.sin(a), .12, silver, .9 * Math.sin(p * Math.PI));
+        }
+    }
+
+    /** The moon as it stands in the sky tonight, facing the hall's front and its back. */
+    private static void moon(Tessellator t, double time, int phase, int c, ForgeDirection f) {
+        double h = 4.75, r = .98, lit = Math.cos(phase * Math.PI / 4); // 1 full, -1 new
+        board(t, GLOW, 0, h, 0, 1.5 + .5 * Math.max(0, lit), c, .1 + .12 * (lit + 1) / 2);
+        int rows = 24;
+        for (int side = -1; side < 2; side += 2) for (int i = 0; i < rows; i++) {
+            double y0 = -1 + 2.0 * i / rows, y1 = -1 + 2.0 * (i + 1) / rows, w0 = Math.sqrt(Math.max(0, 1 - y0 * y0)), w1 = Math.sqrt(Math.max(0, 1 - y1 * y1));
+            // Its light comes from one side: it wanes from the right and waxes from the right
+            double s = phase <= 4 ? -1 : 1;
+            strip(t, f, side, h, r, y0, y1, -w0, w0, -w1, w1, 0x8FA4D8, .05);
+            strip(t, f, side, h, r, y0, y1, s > 0 ? -lit * w0 : -w0, s > 0 ? w0 : lit * w0, s > 0 ? -lit * w1 : -w1, s > 0 ? w1 : lit * w1, 0xC8D4F4, .3);
+        }
+    }
+
+    private static void strip(Tessellator t, ForgeDirection f, int side, double h, double r, double y0, double y1, double a0, double b0, double a1, double b1, int c, double a) {
+        if (b0 <= a0 && b1 <= a1) return;
+        colour(t, c, a);
+        double back = side * .03;
+        double[][] v = { { a0, y0 }, { b0, y0 }, { b1, y1 }, { a1, y1 } };
+        for (double[] q : v) t.addVertexWithUV(at(f, q[0] * r, back, true), h + q[1] * r, at(f, q[0] * r, back, false), u(MOON, .5 + q[0] / 2), v(MOON, .5 - q[1] / 2));
+    }
+
+    /** A petal or a leaf that turns over as it falls. */
+    private static void tumble(Tessellator t, int cell, double x, double y, double z, double r, double w, int c, double a) {
+        if (a <= .01) return;
+        colour(t, c, a);
+        double cw = Math.cos(w), sw = Math.sin(w), cv = Math.cos(w * 1.7 + 1), sv = Math.sin(w * 1.7 + 1);
+        double ax = cw * r, ay = .5 * sw * sv * r, az = sw * cv * r, bx = -sw * cv * r, by = cv * r * .8 + .2 * r, bz = cw * sv * r;
+        t.addVertexWithUV(x - ax - bx, y - ay - by, z - az - bz, u(cell, 0), v(cell, 1));
+        t.addVertexWithUV(x + ax - bx, y + ay - by, z + az - bz, u(cell, 1), v(cell, 1));
+        t.addVertexWithUV(x + ax + bx, y + ay + by, z + az + bz, u(cell, 1), v(cell, 0));
+        t.addVertexWithUV(x - ax + bx, y - ay + by, z - az + bz, u(cell, 0), v(cell, 0));
+    }
+
     // ---- shapes of light ---------------------------------------------------------------------------------------------------------
 
     /** 0 to 1, always the same for the same number. */
@@ -284,7 +441,7 @@ public final class HallFx {
     }
 
     private static double v(int cell, double at) {
-        return (cell / 4 + .01 + .98 * at) / 4;
+        return (cell / 4 + .01 + .98 * at) / 8;
     }
 
     /** Lies on the ground at that height, turned by so many degrees. */

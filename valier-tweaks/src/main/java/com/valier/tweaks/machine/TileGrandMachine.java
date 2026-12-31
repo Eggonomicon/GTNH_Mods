@@ -45,6 +45,9 @@ public class TileGrandMachine extends TileSoloMachine {
     /** 2.26.0, for its light: when a star was called or a rider went up, its colour, and how many. */
     long star;
     int tint, many;
+    /** 2.27.0: the crops in its beds, by their own ids. */
+    String rows = "";
+    public String shownRows = "";
     public long shownStar;
     public int shownTint, shownMany;
 
@@ -370,6 +373,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind()==GrandKind.SMELTERY) return MachineProfile.gregTech() ? SmelteryWork.LOAD : 1;
         if (kind()==GrandKind.DECAY) return MachineProfile.gregTech() ? DecayWork.LANES : 1;
         if (ComponentSlots.drawers(kind())) return MachineProfile.gregTech() ? DrawerWork.LANES : 1;
+        if (kind() == GrandKind.EVERBLOOM) return 1;
         if (kind()==GrandKind.COLLIDER) return MachineProfile.gregTech() ? CollideWork.LANES : 1;
         if (kind()==GrandKind.PLASMA) return MachineProfile.gregTech() ? PlasmaWork.lanes(mode) : 1;
         if (kind()==GrandKind.ARENA) return MachineProfile.gregTech() ? ArenaWork.kills(this) : 1;
@@ -537,7 +541,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.THORIUM) return 2 * (1 + energyHatches);
         if (kind() == GrandKind.FUEL_PROCESSING) return 2;
         if (kind() == GrandKind.MANUAL) return 2;
-        if (kind() == GrandKind.STILLPOINT || kind() == GrandKind.CROWN) return 16 * AMPS * (1 + energyHatches); // GregTech's take lasers
+        if (kind() == GrandKind.STILLPOINT || kind() == GrandKind.CROWN || kind() == GrandKind.EVERBLOOM) return 16 * AMPS * (1 + energyHatches); // GregTech's take lasers
         if (kind() == GrandKind.STARDOCK) return MachineProfile.gregTech() ? DockWork.amps(tier()) * (1 + energyHatches) : 0;
         return AMPS * (1 + energyHatches);
     }
@@ -557,7 +561,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (PowerRules.engine(kind())) return volts() * 130.0; // two ticks at x4
         if (PowerRules.source(kind())) return volts() * 256.0;
         if (kind()==GrandKind.PILE || kind()==GrandKind.WINDMILL || kind().kiln() || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN) return 0;
-        if (kind() == GrandKind.STILLPOINT || kind() == GrandKind.STARDOCK || kind() == GrandKind.CROWN) return volts() * 32.0 * amps(); // eight ticks at x4
+        if (kind() == GrandKind.STILLPOINT || kind() == GrandKind.STARDOCK || kind() == GrandKind.CROWN || kind() == GrandKind.EVERBLOOM) return volts() * 32.0 * amps(); // eight ticks at x4
         return volts() * (double) STORE * AMPS / 2;
     }
 
@@ -680,7 +684,7 @@ public class TileGrandMachine extends TileSoloMachine {
             if (note != null) worldObj.spawnEntityInWorld(new net.minecraft.entity.item.EntityItem(worldObj, xCoord + .5, yCoord + .5, zCoord + .5, note));
             job = null;
         }
-        if (ComponentSlots.drawers(kind()) && MachineProfile.gregTech()) DrawerWork.broken(this, DrawerWork.PARTS, "Nanites", "Haul", CrownWork.OFFER);
+        if ((ComponentSlots.drawers(kind()) || kind() == GrandKind.EVERBLOOM) && MachineProfile.gregTech()) DrawerWork.broken(this, DrawerWork.PARTS, "Nanites", "Haul", CrownWork.OFFER);
         if (own.hasKey("Reserve49") && MachineProfile.gregTech()) CondenserWork.broken(this);
         if (kind() == GrandKind.DAYSTAR && MachineProfile.gregTech()) DaystarWork.broken(this);
         if (kind() == GrandKind.ECLIPSE && MachineProfile.gregTech()) EclipseWork.broken(this);
@@ -692,6 +696,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (posed()) return;
         spill();
         if (clock % 5 == 0 && ComponentSlots.drawers(kind()) && MachineProfile.gregTech()) DrawerWork.sweep(this);
+        if (kind() == GrandKind.EVERBLOOM && own.hasKey(EverbloomWork.HAUL) && GrandWork.of(kind()) instanceof DrawerWork) ((DrawerWork) GrandWork.of(kind())).swept(this);
         if (kind() == GrandKind.XL_EXCHANGER || kind() == GrandKind.DEEP_RIG) {
             SoloWork w = MachineProfile.gregTech() && MachineProfile.canRun(this) ? GrandWork.of(kind()) : null;
             if (w == null) {
@@ -1255,6 +1260,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (star != 0) t.setLong("Star", star);
         if (tint != 0) t.setInteger("Tint", tint);
         if (many > 1) t.setShort("Many", (short) Math.min(many, 1000));
+        if (!rows.isEmpty()) t.setString("Rows", rows);
         super.show(t);
         if (status != RUNNING) t.setByte("O", (byte) 0);
         else if (PowerRules.xl(kind()) > 0) t.setByte("O", PowerRules.shown(true, level));
@@ -1293,6 +1299,7 @@ public class TileGrandMachine extends TileSoloMachine {
         shownStar = n.getLong("Star");
         shownTint = n.getInteger("Tint");
         shownMany = n.getShort("Many");
+        shownRows = n.getString("Rows");
         if (shownStar != fell && shownStar != 0 && worldObj != null) com.valier.tweaks.ValierTweaks.proxy.starCalled(this);
         if (was != length && worldObj != null) {
             worldObj.func_147479_m(xCoord, yCoord, zCoord);

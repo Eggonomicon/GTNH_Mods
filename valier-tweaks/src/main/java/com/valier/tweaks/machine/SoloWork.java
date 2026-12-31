@@ -72,6 +72,13 @@ abstract class SoloWork {
                 return Loader.isModLoaded("Thaumcraft") ? new SoloThaum.Infuser() : null;
             case REGULATOR:
                 return new SoloAid.Regulator();
+            case FORESTER:
+                return Loader.isModLoaded("Forestry") ? new ForesterWork() : null;
+            case SPLICER:
+                return Loader.isModLoaded("EnderIO") ? new SpliceWork() : null;
+            case SOUL_VESSEL:
+            case PAINTER:
+                return Loader.isModLoaded("EnderIO") ? new SoulWork(k == SoloKind.SOUL_VESSEL) : null;
             case WARD:
                 return new WardWork();
             case CHARGER:

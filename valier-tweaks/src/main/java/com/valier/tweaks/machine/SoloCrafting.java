@@ -200,6 +200,14 @@ final class SoloCrafting {
                 return new Object[] { emitter, ItemList.Sensor_LV };
             case REPLICATOR:
                 return new Object[] { emitter, ItemList.Field_Generator_LV };
+            case FORESTER:
+                return new Object[] { found("Forestry", "factory", 1), found("Forestry", "factory2", 0) };
+            case SPLICER:
+                return new Object[] { found("EnderIO", "blockSliceAndSplice", 0), found("EnderIO", "blockSagMill", 0) };
+            case SOUL_VESSEL:
+                return new Object[] { emitter, found("EnderIO", "blockSoulBinder", 0) };
+            case PAINTER:
+                return new Object[] { motor, found("EnderIO", "blockPainter", 0) };
             case WARD:
                 return new Object[] { emitter, ItemList.MobRep_LV };
             case CHARGER:

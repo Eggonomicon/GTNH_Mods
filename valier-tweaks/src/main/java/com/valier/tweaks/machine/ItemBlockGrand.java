@@ -381,6 +381,18 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "It takes EU only for a trip. On magic it is faster and cheaper. Sneak in it to come down.");
             return;
         }
+        if (k == GrandKind.EVERBLOOM) {
+            tip.add(g + "MV+ | CropsNH's Industrial Farm with every unit, in one hall. Six beds, each at least twice its best, for less EU.");
+            tip.add(l + "A stack of 64 seeds of one strain fills all six beds. Up to six strains share them. The seeds are kept.");
+            tip.add(l + "Every strain gets the climate it likes best. Water it, and give it any fertilizer for more.");
+            return;
+        }
+        if (k == GrandKind.MOONSHADE) {
+            tip.add(g + "MV+ | Thaumcraft's crucible and Witchery's kettle, cauldron, distillery, oven and spinning wheel in one.");
+            tip.add(l + "Three quarters of the essentia, from tubes, jars or barrels. No altar, no hat, no waiting.");
+            tip.add(l + "It warms while it keeps making the same thing: up to 15% more, and 30% under a full moon.");
+            return;
+        }
         if (k == GrandKind.STARFALL) {
             tip.add(g + "IV+ | Calls Blood Magic's meteors by the same focus, for half the life essence. Nothing lands in the world.");
             tip.add(l + "Two and a half times the ore of the ritual's best meteor, and no stone. Each core above IV doubles how many fall at once.");

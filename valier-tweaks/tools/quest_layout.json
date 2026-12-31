@@ -116,6 +116,7 @@
           "machines.solo_skywell"
         ],
         "machines.solo_crop_manager": [
+          "machines.solo_foresters_bench",
           "machines.solo_glyph_carver",
           "machines.solo_apiary",
           "machines.solo_analyzer",
@@ -131,6 +132,11 @@
           "machines.solo_rune_siphon",
           "machines.solo_signal_lantern",
           "machines.solo_vesper_font"
+        ],
+        "machines.solo_foresters_bench": [
+          "machines.solo_splice_bench",
+          "machines.solo_soul_vessel",
+          "machines.solo_veil_painter"
         ],
         "machines.solo_transposer": [
           "machines.solo_regulator"

@@ -237,6 +237,7 @@ public class TileSoloMachine extends TileRecipeMachine
         if (kind() == SoloKind.LOCKER) return false;
         if (slot < IN && RoutingWork.handles(kind())) return RoutingWork.slot(this, slot, s);
         if (slot == CORE || !super.valid(slot, s)) return false; // pipes leave its core alone
+        if (slot < IN && kind() == SoloKind.PAINTER) return SoulWork.slot(this, slot, s);
         if (slot < IN && kind() == SoloKind.DRAWER_FRAMER) return MachineProfile.gregTech() && FinishWork.slot(slot, s);
         if (slot < IN && SoloKind.genetics(kind()))
             return MachineProfile.gregTech() && FarmWork.available() && GeneticsWork.slot(this, slot, s);
@@ -574,7 +575,7 @@ public class TileSoloMachine extends TileRecipeMachine
         if (kind() == SoloKind.LOCKER) return;
         if (RoutingWork.handles(kind()) && (!RoutingWork.here(this) || !allowed())) return;
         super.giveOut();
-        if (!essentia.isEmpty() && kind() != SoloKind.INFUSER && kind() != GrandKind.LEYHEART && SoloWork.of(SoloKind.TRANSPOSER) != null) SoloThaum.Transposer.push(this);
+        if (!essentia.isEmpty() && !brews() && SoloWork.of(SoloKind.TRANSPOSER) != null) SoloThaum.Transposer.push(this);
     }
 
     int essentiaHeld() {
@@ -585,13 +586,26 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     int thirst() {
+        if (kind() == GrandKind.MOONSHADE) return thirst(null);
         return kind() == GrandKind.LEYHEART ? Math.max(0, LeyWork.HOLD - essentiaHeld()) : 0;
     }
 
     @Override
+    int thirst(String aspect) {
+        if (kind() != GrandKind.MOONSHADE) return thirst();
+        SoloWork w = SoloWork.of(kind());
+        return w instanceof MoonshadeWork ? ((MoonshadeWork) w).thirst(this, aspect) : 0;
+    }
+
+    /** Its essentia is for its own work. */
+    private boolean brews() {
+        return kind() == SoloKind.INFUSER || kind() == GrandKind.LEYHEART || kind() == GrandKind.MOONSHADE;
+    }
+
+    @Override
     int addEssentia(String tag, int n) {
-        if (kind() != GrandKind.LEYHEART) return super.addEssentia(tag, n);
-        n = Math.min(n, thirst());
+        if (kind() == GrandKind.MOONSHADE ? thirst(tag) <= 0 : kind() != GrandKind.LEYHEART) return super.addEssentia(tag, n);
+        n = Math.min(n, thirst(tag));
         if (n > 0) essentia.merge(tag, n, Integer::sum);
         return Math.max(0, n);
     }
@@ -606,7 +620,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     String givesEssentia() {
-        return essentia.isEmpty() || kind() == SoloKind.INFUSER || kind() == GrandKind.LEYHEART ? null // an Infuser's is for its own work
+        return essentia.isEmpty() || brews() ? null // an Infuser's is for its own work
             : essentia.keySet()
                 .iterator()
                 .next();

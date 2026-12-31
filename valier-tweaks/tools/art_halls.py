@@ -1592,5 +1592,245 @@ def starfall():
                    '...#####........', '....###.........', '................', '.##..........##.', '..##........##..', '...##########...', '....########....', '......####......'])
 
 
-for hall in (leyheart, starwell, maelstrom, pillar, starfall):
+def bar(m, skin, x0, y0, x1, y1, z0, z1, thick):
+    """A straight bar in the plane across the hall, from one place to another: a piece of an arch."""
+    cx, cy, half = (x0 + x1) / 2, (y0 + y1) / 2, math.hypot(x1 - x0, y1 - y0) / 2 + thick * .35
+    m.box(skin, cx - half, cy - thick / 2, z0, cx + half, cy + thick / 2, z1, turn=[Z, cx, cy, 0, math.degrees(math.atan2(y1 - y0, x1 - x0))])
+
+
+def everbloom():
+    """2.27.0: a glasshouse of brass ribs over six beds, with a heart tree in blossom; the crops, the petals and the light in it are the client's own."""
+    m = Model('everbloom_conservatory', 9, 7, 9, 0xFF8FC8)
+    c, green, gold = 72, 0x9CF05A, 0xFFD98A
+    m.plate(144, 144)
+    m.panel(c)
+    m.box('timber', 62, 9, 8, 82, 10, 136) # the path down the middle
+    for z in range(14, 136, 12):
+        m.box('gold', 62, 9.8, z - .5, 82, 10.4, z + .5)
+    for x0, x1, inner in ((16, 58, 58), (86, 128, 86)): # six beds
+        for z0 in (14, 56, 98):
+            z1 = z0 + 32
+            m.box('hull_dark', x0, 9, z0, x1, 20, z1)
+            m.box('timber', x0 - .6, 12, z0 - .6, x1 + .6, 18, z1 + .6)
+            for q in (x0 - 1, x1 - 3):
+                for w in (z0 - 1, z1 - 3):
+                    m.box('gold', q, 9, w, q + 4, 23, w + 4)
+                    m.tube('gold', Y, q + 2, 0, w + 2, 23, 25, 1.8, .6, sides=8)
+            m.box('gold', x0 - .8, 19, z0 - .8, x1 + .8, 21, z0 + 1.2)
+            m.box('gold', x0 - .8, 19, z1 - 1.2, x1 + .8, 21, z1 + .8)
+            m.box('gold', x0 - .8, 19, z0, x0 + 1.2, 21, z1)
+            m.box('gold', x1 - 1.2, 19, z0, x1 + .8, 21, z1)
+            m.box('bloom_soil', x0 + 1, 18, z0 + 1, x1 - 1, 20.2, z1 - 1)
+            m.box('rune', inner - .9, 13.4, z0 + 13, inner + .9, 16.6, z0 + 19, light=green)
+    # the wall about it: a low sill, posts, panes with leaded bars
+    for z in (8, 136):
+        m.box('hull', 8, 9, z - 3, 60 if z == 8 else 136, 18, z + 3)
+        if z == 8: m.box('hull', 84, 9, 5, 136, 18, 11)
+    for x in (8, 136):
+        m.box('hull', x - 3, 9, 8, x + 3, 18, 136)
+        m.box('gold', x - 3.4, 17.4, 8, x + 3.4, 19, 136)
+    ribs, rise, spring = (8, 40, 72, 104, 136), 46, 58
+    arch = [(c - 64 * math.cos(math.pi * k / 16), spring + rise * math.sin(math.pi * k / 16)) for k in range(17)]
+    for z in ribs:
+        for x in (8, 136):
+            m.tube('hull_dark', Y, x, 0, z, 9, 22, 5.4, 4.2, sides=8)
+            m.tube('gold', Y, x, 0, z, 22, 24, 4.8, sides=8)
+            m.tube('steel', Y, x, 0, z, 24, 56, 2.6, sides=8)
+            m.tube('gold', Y, x, 0, z, 39, 41, 3.4, sides=8)
+            m.tube('gold', Y, x, 0, z, 55, 59, 3, 4.6, sides=8)
+        for a, b in zip(arch, arch[1:]):
+            bar(m, 'gold', a[0], a[1], b[0], b[1], z - 1.7, z + 1.7, 3.6)
+            bar(m, 'steel', a[0], a[1], b[0], b[1], z - 2.3, z + 2.3, 1.6)
+        # a leaf of brass where it meets
+        m.tube('gold', Z, c, spring + rise, 0, z - 2.6, z + 2.6, 4.2, sides=8)
+        m.tube('lens', Z, c, spring + rise, 0, z - 3, z + 3, 2.4, sides=8)
+    for k in (0, 4, 8, 12, 16): # purlins from end to end
+        x, y = arch[k]
+        m.tube('gold' if k % 8 == 0 else 'steel', Z, x, y, 0, 8, 136, 1.4 if k % 8 == 0 else .9, sides=6)
+    for x in (8, 136):
+        for z in range(16, 136, 8):
+            if z % 32 == 24: m.box('steel', x - .4, 19, z - .4, x + .4, 58, z + .4)
+        m.box('steel', x - .6, 38, 8, x + .6, 39.2, 136)
+    for z in (8, 136): # the end walls: a fan of bars, and a door in front
+        for k in (3, 5, 11, 13):
+            x, y = arch[k]
+            if z == 8 and 58 < x < 86: m.box('steel', x - .5, 50, z - .5, x + .5, y, z + .5)
+            else: m.box('steel', x - .4, 18, z - .4, x + .4, y, z + .4)
+        for y in (38, spring):
+            for a, b in ((8, 60), (84, 136)) if z == 8 and y < 50 else ((8, 136),):
+                m.box('gold' if y == spring else 'steel', a, y - .8, z - .8, b, y + .8, z + .8)
+        m.tube('gold', Z, c, spring + 18, 0, z - 1.6, z + 1.6, 13, inner=11.2, sides=24) # a rose window
+        for k in range(6):
+            a = k * math.pi / 3
+            m.tube('chamber_rose' if k % 2 else 'chamber_amber', Z, c + 6.6 * math.cos(a), spring + 18 + 6.6 * math.sin(a), 0, z - .8, z + .8, 3.6, sides=10)
+        m.part = 3
+        m.tube('glow', Z, c, spring + 18, 0, z - 1.2, z + 1.2, 2.6, sides=10)
+        m.part = 0
+    for x in (60, 84):
+        m.box('gold', x - 1.6, 9, 5.5, x + 1.6, 51, 10.5)
+    m.box('gold', 58.4, 49.4, 5.5, 85.6, 52, 10.5)
+    # vines along the ribs
+    for z, turns in ((40, 0), (72, 2), (104, 1)):
+        for k in range(1, 16):
+            if (k + turns) % 3 == 0: continue
+            x, y = arch[k]
+            r = 2.6 + 1.6 * ((k * 7 + turns) % 3) / 2
+            m.box('verdant_bough', x - r, y - 5 - r, z - r, x + r, y - 3 + r * .4, z + r)
+            if k % 3 == turns: m.crystal('glow', x, y - 13, y - 8, z, 1.5, 0xFF8FC8 if k % 2 else gold)
+    # the heart tree
+    m.tube('hull_dark', Y, c, 0, c, 9, 15, 15, 14, sides=20)
+    m.tube('gold', Y, c, 0, c, 14, 16.4, 14.6, inner=11.6, sides=20)
+    m.tube('bloom_soil', Y, c, 0, c, 13, 15.6, 12, sides=20)
+    for k in range(7): # roots
+        a = k * 2 * math.pi / 7 + .3
+        m.tube('timber', Y, c + 6 * math.cos(a), 0, c + 6 * math.sin(a), 14, 19.5, 3.2, 1.2, sides=8)
+    for k in range(9): # the trunk leans one way and then the other
+        o, w = 2.4 * math.sin(k * .8), 1.6 * math.cos(k * .7)
+        m.tube('timber', Y, c + o, 0, c + w, 15 + 4.6 * k, 20.4 + 4.6 * k, 5.6 - .32 * k, 5.2 - .34 * k, sides=10)
+    crowns = [(0, 72, 0, 18)] + [(20 * math.cos(k * math.pi / 3 + .5), 62 + 5 * (k % 2), 20 * math.sin(k * math.pi / 3 + .5), 13) for k in range(6)] + [(8, 85, -5, 12), (-9, 82, 6, 11)]
+    for k, (x, y, z, r) in enumerate(crowns):
+        if 0 < k < 7:
+            for q in range(4): # its branch
+                u = (q + 1) / 5
+                m.tube('timber', Y, c + x * u, 0, c + z * u, 44 + 4.2 * q, 50 + 4.2 * q, 2.6 - .3 * q, 2.2 - .3 * q, sides=8)
+        ball(m, 'bloom_petal' if k % 3 != 1 else 'verdant_bough', c + x, y, c + z, r, n=6, sides=12)
+        for q in range(5):
+            a, u = q * 2.4 + k, .35 + .3 * (q % 3)
+            m.crystal('glow', c + x + r * .96 * math.cos(a) * math.cos(u), y + r * math.sin(u) - 1.6, y + r * math.sin(u) + 1.8, c + z + r * .96 * math.sin(a) * math.cos(u), 1.1, gold if q % 2 else 0xFFB8E0)
+    # lamps that go round under the glass, and a ring that waters the beds
+    m.part = 1
+    m.m[1] = [0, Y, c, 0, c, 1.1]
+    for k in range(6):
+        a = k * math.pi / 3
+        x, z = c + 33 * math.cos(a), c + 33 * math.sin(a)
+        m.tube('gold', Y, x, 0, z, 66, 67.4, 2.8, 1.4, sides=8)
+        m.crystal('glow', x, 58, 66, z, 2.3, gold)
+        m.tube('gold', Y, x, 0, z, 57, 58.2, 1.2, 2, sides=8)
+    m.part = 2
+    m.m[2] = [0, Y, c, 0, c, -2.2]
+    m.tube('copper', Y, c, 0, c, 47, 49.4, 44, inner=41.6, sides=36)
+    for k in range(4):
+        a = k * math.pi / 2
+        m.tube('chamber_blue', Y, c + 42.8 * math.cos(a), 0, c + 42.8 * math.sin(a), 43.4, 51, 3.6, sides=10)
+        m.tube('gold', Y, c + 42.8 * math.cos(a), 0, c + 42.8 * math.sin(a), 41.6, 43.4, 1.2, 3.8, sides=10)
+    m.part = 0
+    m.crown([(x, 60, z, 1.2) for x in (8, 136) for z in (8, 136)])
+    m.save()
+    glyph(m.name, ['......####......', '....##+##+##....', '...#++####++#...', '..##+######+##..', '..#+##+##+##+#..', '..############..', '...##+####+##...', '.....######.....',
+                   '.......##.......', '.......##..###..', '..###..##.####..', '..####.#####....', '....######......', '.......##.......', '......####......', '..############..'])
+
+
+def moonshade():
+    """2.27.0: a witch's great pot on claws, four glass alembics that drip into it, a spinning wheel, and a ring that holds the moon; the brew and the moon are client.HallFx's."""
+    m = Model('moonshade_distillery', 7, 6, 7, 0x9CF0B4)
+    c, violet = 56, 0xB46CFF
+    m.plate(112, 112)
+    m.panel(c)
+    dais(m, c, ((9, 12, 34, 'hull'), (12, 14.6, 26, 'hull_dark')))
+    # the fire under it, of moonlight
+    for k in range(9):
+        a = k * 2 * math.pi / 9
+        m.box('timber', c + 9 * math.cos(a) - 2, 14.6, c + 9 * math.sin(a) - 2, c + 9 * math.cos(a) + 2, 17.4, c + 9 * math.sin(a) + 2, turn=[Y, c + 9 * math.cos(a), 0, c + 9 * math.sin(a), 40 * k])
+    m.part = 3
+    for k in range(8):
+        a = k * math.pi / 4 + .3
+        m.crystal('glow', c + 6.5 * math.cos(a), 15, 22 + 2.5 * (k % 3), c + 6.5 * math.sin(a), 1.8, violet if k % 2 else 0x8FC4FF)
+    m.part = 0
+    # the pot
+    for k in range(4): # on claws
+        a = (k + .5) * math.pi / 2
+        for q in range(4):
+            o = 19 + 3.2 * math.sin(q * 1.2)
+            m.tube('hull_dark', Y, c + o * math.cos(a), 0, c + o * math.sin(a), 13 + 3.6 * q, 17.4 + 3.6 * q, 2 + .5 * q, 2.4 + .5 * q, sides=8)
+        m.tube('gold', Y, c + 19 * math.cos(a), 0, c + 19 * math.sin(a), 12.6, 14.4, 3, 2, sides=8)
+    prof = [(23, 12), (25, 17), (28, 21), (32, 23.6), (37, 24), (41, 22.6), (44, 20.4)]
+    for (y0, r0), (y1, r1) in zip(prof, prof[1:]):
+        m.tube('hull_dark', Y, c, 0, c, y0, y1, r0, r1, inner=0 if y1 < 30 else 17, sides=24)
+    m.tube('gold', Y, c, 0, c, 33.4, 35.6, 24.6, inner=20, sides=24)
+    m.tube('hull_dark', Y, c, 0, c, 44, 47, 20.4, 23, inner=17, sides=24)
+    m.tube('gold', Y, c, 0, c, 46.4, 48.4, 23.4, inner=18, sides=24)
+    m.tube('chamber_void', Y, c, 0, c, 41, 43.4, 17.4, sides=24)
+    m.part = 3
+    m.tube('glow', Y, c, 0, c, 43.4, 44, 17, sides=24)
+    m.part = 0
+    for k in range(8): # signs about its belly
+        a = (k + .5) * math.pi / 4
+        x, z = c + 24.2 * math.cos(a), c + 24.2 * math.sin(a)
+        m.box('rune', x - 1.4, 37.4, z - 1.4, x + 1.4, 40.6, z + 1.4)
+    for x in (c - 24, c + 24): # its rings
+        m.tube('steel', Z, x, 40, 0, c - 1.2, c + 1.2, 4.6, inner=3.2, sides=14)
+    # four alembics, their necks bent down over the pot
+    for i, (x, z, glass) in enumerate(((14, 16, 'chamber_green'), (98, 16, 'chamber_violet'), (14, 98, 'chamber_amber'), (98, 98, 'chamber_cyan'))):
+        dx, dz = (1 if x < c else -1), (1 if z < c else -1)
+        m.box('hull_dark', x - 9, 9, z - 9, x + 9, 14, z + 9)
+        m.box('gold', x - 9.4, 13.2, z - 9.4, x + 9.4, 14.6, z + 9.4)
+        for a in (.8, 2.4, 3.9, 5.5): # its stand
+            m.tube('steel', Y, x + 7 * math.cos(a), 0, z + 7 * math.sin(a), 14, 31, 1, sides=6)
+        m.tube('gold', Y, x, 0, z, 29.6, 31.4, 8.6, inner=6, sides=16)
+        m.tube('copper', Y, x, 0, z, 14.6, 18, 4.4, 3.2, sides=12)
+        m.part = 3
+        m.crystal('glow', x, 18, 25, z, 2.2, violet)
+        m.part = 0
+        ball(m, glass, x, 38, z, 10.6, n=8, sides=16)
+        m.tube(glass, Y, x, 0, z, 46.5, 55, 4.6, 3, sides=12)
+        m.tube('gold', Y, x, 0, z, 46, 47.6, 5.4, sides=12)
+        m.tube('copper', Y, x, 0, z, 54.4, 58, 3.6, 3, sides=12)
+        n = 11
+        for k in range(n): # the swan's neck
+            u = k / (n - 1)
+            o, y = 25 * u, 58 + 9 * math.sin(u * math.pi * .78) - 5.4 * u * u
+            m.tube('gold' if k % 5 == 2 else 'copper', Y, x + dx * o, 0, z + dz * o, y - 2.2, y + 2.2, 2.7 - .9 * u + (.4 if k % 5 == 2 else 0), sides=8)
+        m.tube('copper', Y, x + dx * 25, 0, z + dz * 25, 50, 57, 1.1, 1.8, sides=8)
+        m.part = 3
+        m.crystal('glow', x + dx * 25, 45.6, 50.4, z + dz * 25, 1.1)
+        m.part = 0
+    # jars and a wheel along the sides
+    for k, skin in enumerate(('chamber_rose', 'chamber_blue', 'chamber_green')):
+        z = 40 + 16 * k
+        m.tube('hull_dark', Y, 9, 0, z, 9, 11.4, 4.6, 4.2, sides=10)
+        m.tube(skin, Y, 9, 0, z, 11.4, 19, 3.8, sides=10)
+        m.tube('gold', Y, 9, 0, z, 19, 20.6, 4.2, 2.6, sides=10)
+        m.tube('timber', Y, 9, 0, z, 20.6, 22, 1.8, sides=8)
+    m.box('timber', 98, 9, 38, 108, 13, 74)
+    for z in (52, 60):
+        m.box('timber', 101, 13, z - 1.4 if z < 56 else z - 1.4, 105, 32, z + 1.4)
+    m.tube('gold', X, 0, 27, 56, 97, 109, 1.8, sides=8)
+    m.tube('steel', Y, 103, 0, 42, 13, 27, 1, sides=6)
+    m.tube('drape_violet', Y, 103, 0, 42, 17, 25, 2.8, 1.6, sides=10)
+    m.part = 1
+    m.m[1] = [0, X, 0, 27, 56, 4]
+    m.tube('timber', X, 0, 27, 56, 97.6, 99.8, 13.4, inner=11, sides=24)
+    m.tube('gold', X, 0, 27, 56, 98, 99.4, 14, inner=13.2, sides=24)
+    for k in range(4):
+        m.box('timber', 98, 26.2, 44, 99.4, 27.8, 68, turn=[X, 0, 27, 56, 45 * k])
+    m.part = 0
+    # two horns that rise from the back and front corners and carry the moon's ring
+    for x in (14, 98):
+        d = 1 if x < c else -1
+        horn = [(x - d * 7 + d * 29.6 * (k / 14) ** 1.7, 12 + 62 * k / 14, 4 - 2 * k / 14) for k in range(15)]
+        for k in range(14):
+            (ax, ay, r), (bx, by, _) = horn[k], horn[k + 1]
+            g = .5 if k % 5 == 4 else 0
+            bar(m, 'gold' if g else 'hull_dark', ax, ay, bx, by, c - r - g, c + r + g, 2 * r + 2 * g)
+        m.box('hull_dark', x - d * 7 - 6, 9, c - 6, x - d * 7 + 6, 14, c + 6)
+    m.tube('gold', Z, c, 76, 0, c - 2, c + 2, 19, inner=16.4, sides=32)
+    m.tube('steel', Z, c, 76, 0, c - 1.3, c + 1.3, 19.8, inner=15.8, sides=32)
+    for k in range(8):
+        a = k * math.pi / 4 + math.pi / 8
+        m.tube('lens', Z, c + 17.7 * math.cos(a), 76 + 17.7 * math.sin(a), 0, c - 2.6, c + 2.6, 1.9, sides=8)
+    m.crystal('gold', c, 95, 101, c, 2)
+    # drops that go round over the pot
+    m.part = 2
+    m.m[2] = [0, Y, c, 0, c, -2.6]
+    for k in range(5):
+        a = k * 2 * math.pi / 5
+        m.crystal('glow', c + 14 * math.cos(a), 51 + 2 * (k % 2), 56 + 2 * (k % 2), c + 14 * math.sin(a), 1.2, violet if k % 2 else None)
+    m.part = 0
+    m.crown([(x, 63, z, 1.1) for x in (14, 98) for z in (16, 98)])
+    m.save()
+    glyph(m.name, ['.....####.......', '...###..........', '..###...........', '..###...........', '..###........#..', '...####....###..', '.....#######....', '................',
+                   '.##############.', '..############..', '..##+######+##..', '..#+########+#..', '..##+######+##..', '...##########...', '....########....', '...##......##...'])
+
+
+for hall in (everbloom, moonshade):
     hall()

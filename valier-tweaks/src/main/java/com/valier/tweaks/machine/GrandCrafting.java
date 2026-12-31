@@ -3,6 +3,7 @@ package com.valier.tweaks.machine;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 
+import com.gtnewhorizon.cropsnh.api.CropsNHItemList;
 import com.valier.tweaks.ModBlocks;
 import com.valier.tweaks.ValierRecipes;
 
@@ -79,6 +80,10 @@ final class GrandCrafting {
                 return new Object[] { 3, ItemList.MagicEnergyConverter_HV, ItemList.Conveyor_Module_HV };
             case PILLAR:
                 return new Object[] { 8, PillarWork.donor(), ItemList.Field_Generator_UV };
+            case EVERBLOOM:
+                return new Object[] { 2, EverbloomWork.donor(), ItemList.Electric_Pump_MV };
+            case MOONSHADE:
+                return new Object[] { 2, MoonshadeWork.donor(), MoonshadeWork.crucible() };
             case STARFALL:
                 return new Object[] { 5, StarfallWork.donor(), ItemList.Emitter_IV };
             case CROWN:
@@ -1004,11 +1009,22 @@ final class GrandCrafting {
                 ValierRecipes.assembler(BlockGrandMachine.item(k, 1), 60, gregtech.api.enums.TierEU.RECIPE_HV, parts);
                 continue;
             }
-            if (k.ley() && !LeyWork.available() || k == GrandKind.PILLAR && !PillarWork.available() || k == GrandKind.STARFALL && !StarfallWork.available()) continue;
+            if (k.ley() && !LeyWork.available() || k == GrandKind.PILLAR && !PillarWork.available() || k == GrandKind.STARFALL && !StarfallWork.available()
+                || k == GrandKind.EVERBLOOM && !EverbloomWork.available() || k == GrandKind.MOONSHADE && !MoonshadeWork.available()) continue;
             if (k == GrandKind.QUANTUM && !QuantumWork.available() || k == GrandKind.ARENA && !ArenaWork.available() || k == GrandKind.DECAY && !DecayWork.available() || k == GrandKind.SMELTERY && !SmelteryWork.available()
                 || k == GrandKind.PLASMA && !PlasmaWork.available() || k == GrandKind.COLLIDER && !CollideWork.available() || k == GrandKind.CHIPWORKS && !ChipWork.available() || k == GrandKind.STILLPOINT && !StillWork.available() || k == GrandKind.STARDOCK && !DockWork.available() || k == GrandKind.DAYSTAR && !DaystarWork.available() || k == GrandKind.ECLIPSE && !EclipseWork.available() || k == GrandKind.CROWN && !CrownWork.available()) continue;
             Object[] o = of(k);
             int t = (Integer) o[0];
+            if (k == GrandKind.EVERBLOOM) { // the farm and one of each unit it fits
+                ValierRecipes.assembler(BlockGrandMachine.item(k, 1), 60, gregtech.api.enums.TierEU.RECIPE_MV, o[1], CropsNHItemList.GrowthAccelerationUnit_MV.get(1L), CropsNHItemList.FertilizerUnit_MV.get(1L),
+                    CropsNHItemList.AdvancedHarvestingUnit_MV.get(1L), CropsNHItemList.EnvironmentalEnhancementUnit_MV.get(1L), ItemList.Hull_MV.get(1), core);
+                continue;
+            }
+            if (k == GrandKind.MOONSHADE) { // the witch's distillery and kettle, and the crucible
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THM", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'M', MoonshadeWork.kettle(), 'H', SoloCrafting.HULL[t], 'B', brass,
+                    'K', core);
+                continue;
+            }
             if (k == GrandKind.STARFALL) { // the ritual's stone and its crystal
                 SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THM", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'M', StarfallWork.crystal(), 'H', SoloCrafting.HULL[t], 'B', brass,
                     'K', core);

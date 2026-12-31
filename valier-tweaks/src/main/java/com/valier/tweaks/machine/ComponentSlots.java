@@ -43,7 +43,7 @@ final class ComponentSlots {
 
     /** Those that keep their parts in drawers: {@link DrawerWork}. */
     public static boolean drawers(MachineKind k) {
-        return k == GrandKind.CHIPWORKS || k == GrandKind.STILLPOINT || k == GrandKind.STARDOCK || k == GrandKind.CROWN || k == GrandKind.STARFALL;
+        return k == GrandKind.CHIPWORKS || k == GrandKind.STILLPOINT || k == GrandKind.STARDOCK || k == GrandKind.CROWN || k == GrandKind.STARFALL || k == GrandKind.MOONSHADE;
     }
 
     /** Those with twenty tanks for what comes in, and two places in the middle. */

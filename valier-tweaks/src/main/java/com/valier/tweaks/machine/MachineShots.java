@@ -197,9 +197,10 @@ public final class MachineShots {
         if (!(te instanceof TileGrandMachine)) return;
         TileGrandMachine m = (TileGrandMachine) te;
         m.star = since < 0 ? 0 : w.getTotalWorldTime() - since;
-        m.tint = m.kind() == GrandKind.STARFALL ? 0x6FA8FF : m.kind() == GrandKind.LEYHEART ? 0xC58CFF : 0;
-        m.many = m.kind() == GrandKind.STARFALL ? 8 : 0;
-        if (since >= 0) m.sync();
+        m.tint = m.kind() == GrandKind.STARFALL ? 0x6FA8FF : m.kind() == GrandKind.LEYHEART ? 0xC58CFF : m.kind() == GrandKind.MOONSHADE ? 0x7CF05A : 0;
+        m.many = m.kind() == GrandKind.STARFALL ? 8 : m.kind() == GrandKind.MOONSHADE ? 15 : 0;
+        if (m.kind() == GrandKind.EVERBLOOM) m.rows = System.getenv("VALIER_ROWS") == null ? "" : System.getenv("VALIER_ROWS");
+        if (since >= 0 || m.tint != 0 || !m.rows.isEmpty()) m.sync();
     }
 
     /** At work on made-up things, on EU or with magic at an overclock level, again and again. */
