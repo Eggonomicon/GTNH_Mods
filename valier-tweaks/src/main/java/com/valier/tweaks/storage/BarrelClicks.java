@@ -183,6 +183,20 @@ public final class BarrelClicks {
         return b;
     }
 
+    /** The same of a fluid. */
+    public static ItemStack filled(net.minecraftforge.fluids.Fluid f, long n) {
+        int tier = 0;
+        while (tier < BarrelTier.UXV && BarrelTier.stacks(tier) * 1000 < n) tier = BarrelTier.next(tier);
+        TankStore own = new TankStore(BlockTankBarrel.FLUID);
+        own.what = new net.minecraftforge.fluids.FluidStack(f, 1000);
+        own.amount = n;
+        NBTTagCompound root = new NBTTagCompound();
+        root.setTag(TankBarrelClicks.ITEM_TAG, own.write(new NBTTagCompound()));
+        ItemStack b = new ItemStack(ModBlocks.fluidBarrel, 1, tier);
+        b.setTagCompound(root);
+        return b;
+    }
+
     static ItemStack toItem(TileBarrel t) {
         String scope = t.scope, channel = t.channel();
         if (!channel.isEmpty()) {

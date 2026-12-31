@@ -1110,3 +1110,85 @@ def daystar():
 
 dock()
 daystar()
+
+
+def eclipse():
+    """A black sun held still: a dark ball in a burning corona, three great rings about it, and four horns that keep it there."""
+    m = Model('eclipse_matrix', 9, 7, 9, 0xB06CFF)
+    c, h = 72, 64
+    m.plate(144, 144)
+    m.panel(c)
+    # the well below it
+    m.tube('hull_dark', Y, c, 0, c, 9, 15, 46, 43, sides=32)
+    m.tube('gold', Y, c, 0, c, 14.4, 16, 43.6, sides=32)
+    m.tube('hull', Y, c, 0, c, 16, 21, 32, 28, sides=32)
+    m.tube('gold', Y, c, 0, c, 20.4, 22, 28.6, sides=32)
+    m.tube('steel', Y, c, 0, c, 22, 29, 13, 8, sides=16)
+    m.tube('gold', Y, c, 0, c, 28.4, 30, 8.8, sides=16)
+    m.crystal('lens', c, 30, 40, c, 3.4)
+    m.part = 3
+    m.tube('glow', Y, c, 0, c, 15.6, 16.6, 39.4, inner=37, sides=32, light=0x9040F0)
+    m.tube('glow', Y, c, 0, c, 21.6, 22.6, 23, inner=20.6, sides=32, light=0x9040F0)
+    m.tube('glow', Y, c, 0, c, 38, h - 14, .9, sides=8, light=0x9040F0)
+    m.part = 0
+    # flasks for what steadies it, one by one round the well
+    for k, (s, light) in enumerate((('chamber_rose', 0xFF6C9C), ('chamber_ice', 0x9CE8FF), ('chamber_amber', 0xFFB040), ('chamber_green', 0x6CF08C)) * 2):
+        a = k * math.pi / 4
+        x, z = c + 36 * math.cos(a), c + 36 * math.sin(a)
+        m.tube('hull_dark', Y, x, 0, z, 16, 19, 5.4, sides=10)
+        m.tube(s, Y, x, 0, z, 19, 30, 4, sides=10)
+        m.tube('gold', Y, x, 0, z, 30, 32.6, 5, 2, sides=10)
+        m.part = 3
+        m.tube('glow', Y, x, 0, z, 18.4, 19.2, 5.8, inner=4.6, sides=10, light=light)
+        m.part = 0
+    # four horns
+    for x in (12, 132):
+        for z in (12, 132):
+            dx, dz = (1 if x < c else -1), (1 if z < c else -1)
+            m.box('hull_dark', x - 8.5, 9, z - 8.5, x + 8.5, 19, z + 8.5)
+            m.box('gold', x - 9, 17.6, z - 9, x + 9, 19.4, z + 9)
+            m.tube('hull_dark', Y, x, 0, z, 19, 58, 7, 5.6, sides=8)
+            for y in (28, 42, 55):
+                m.tube('gold', Y, x, 0, z, y, y + 1.8, 7.4, sides=8)
+            for k in range(12): # each leans a little further in than the one below
+                o, y0, r = 26 * (k / 11) ** 1.45, 56 + 44 * (k / 11) ** .8, 5.6 - .26 * k
+                m.tube('steel' if k % 3 == 2 else 'hull_dark', Y, x + dx * o, 0, z + dz * o, y0, y0 + 9 - .3 * k, r + .3, r - .3, sides=8)
+                if k % 3 == 2:
+                    m.tube('gold', Y, x + dx * o, 0, z + dz * o, y0 + 7.4 - .3 * k, y0 + 9.3 - .3 * k, r + .5, sides=8)
+            m.crystal('glow', x + dx * 26, 105, 111.5, z + dz * 26, 2, 0xA050FF)
+            m.box('rune', x + dx * 6.6, 32, z - 1.2, x + dx * 7.2, 40, z + 1.2)
+            m.box('rune', x - 1.2, 32, z + dz * 6.6, x + 1.2, 40, z + dz * 7.2)
+    # the black sun and its corona, seen from every side
+    ball(m, 'chamber_void', c, h, c, 14, n=12, sides=28)
+    m.part = 3
+    m.tube('glow', Y, c, 0, c, h - .4, h + .4, 17, inner=14.2, sides=28, light=0xC060FF)
+    m.tube('glow', Z, c, h, 0, c - .4, c + .4, 17, inner=14.2, sides=28, light=0xC060FF)
+    m.tube('glow', X, 0, h, c, c - .4, c + .4, 17, inner=14.2, sides=28, light=0xC060FF)
+    # the rings
+    for part, turn, axis, r, skin in ((1, 3, X, 24, 'gold'), (2, -2, Z, 31, 'steel')):
+        m.part = part
+        m.m[part] = [0, Y, c, 0, c, turn]
+        at = [c, h, c]
+        at[axis] = 0
+        m.tube(skin, axis, at[0], at[1], at[2], c - 1.8, c + 1.8, r + 1.2, inner=r - 1.2, sides=32)
+        m.tube('hull_dark', axis, at[0], at[1], at[2], c - 2.6, c + 2.6, r + .5, inner=r - .5, sides=32)
+        for k in range(8):
+            a = (k + .5) * math.pi / 4
+            u, v = r * math.cos(a), r * math.sin(a)
+            p = (0, h + u, c + v) if axis == X else (c + u, h + v, 0)
+            m.tube('gold', axis, p[0], p[1], p[2], c - 3.4, c + 3.4, 2.4, sides=8)
+    m.part = 1
+    m.tube('gold', Y, c, 0, c, h - 1, h + 1, 38.6, inner=36.8, sides=32)
+    for k in range(6):
+        a = k * math.pi / 3
+        x, z = c + 37.6 * math.cos(a), c + 37.6 * math.sin(a)
+        m.tube('hull_dark', Y, x, 0, z, h - 3.4, h + 3.4, 3, sides=8)
+        m.crystal('glow', x, h + 3, h + 9, z, 1.6, 0xA050FF)
+        m.crystal('glow', x, h - 9, h - 3, z, 1.6, 0xA050FF)
+    m.crown([(c, 40, c, 1.2)] + [(x, 106, z, 1.2) for x in (38, 106) for z in (38, 106)])
+    m.save()
+    glyph(m.name, ['.......##.......', '..#....##....#..', '...#..####..#...', '....########....', '...##......##...', '..##........##..', '.##..........##.', '###..........###',
+                   '###..........###', '.##..........##.', '..##........##..', '...##......##...', '....########....', '...#..####..#...', '..#....##....#..', '.......##.......'])
+
+
+eclipse()

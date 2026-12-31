@@ -5981,7 +5981,7 @@
       "size": 36,
       "also": {
         "valiermultiblocks": {
-          "x": 906,
+          "x": 948,
           "y": 150,
           "size": 36
         }
@@ -8528,7 +8528,7 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 5
       },
-      "x": 954,
+      "x": 996,
       "y": 156,
       "requires": [
         {
@@ -8620,7 +8620,7 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 6
       },
-      "x": 912,
+      "x": 954,
       "y": 114,
       "requires": [
         {
@@ -8703,7 +8703,7 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 7
       },
-      "x": 954,
+      "x": 996,
       "y": 114,
       "requires": [
         {
@@ -12597,10 +12597,13 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 13
       },
-      "x": 870,
-      "y": 198,
+      "x": 1080,
+      "y": 114,
       "requires": [
-        "machines.core_luv",
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
         {
           "key": "machines.grand_aether_fuel_refinery",
           "type": "beside"
@@ -12663,8 +12666,8 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 15
       },
-      "x": 870,
-      "y": 240,
+      "x": 1038,
+      "y": 114,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -12695,8 +12698,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 0
       },
-      "x": 828,
-      "y": 240,
+      "x": 1038,
+      "y": 72,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -12799,10 +12802,13 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 3
       },
-      "x": 828,
-      "y": 198,
+      "x": 1080,
+      "y": 72,
       "requires": [
-        "machines.core_luv",
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
         {
           "key": "machines.grand_aether_fuel_refinery",
           "type": "beside"
@@ -12904,8 +12910,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 6
       },
-      "x": 1038,
-      "y": 114,
+      "x": 954,
+      "y": 72,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -12940,8 +12946,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 7
       },
-      "x": 996,
-      "y": 72,
+      "x": 912,
+      "y": 30,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -12976,8 +12982,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 8
       },
-      "x": 1038,
-      "y": 72,
+      "x": 954,
+      "y": 30,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -13012,8 +13018,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 9
       },
-      "x": 996,
-      "y": 114,
+      "x": 912,
+      "y": 72,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -13044,10 +13050,13 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 10
       },
-      "x": 954,
-      "y": 72,
+      "x": 870,
+      "y": 30,
       "requires": [
-        "machines.core_luv",
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
         {
           "key": "machines.grand_aether_lapotronic_bank",
           "type": "beside"
@@ -13077,13 +13086,10 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 11
       },
-      "x": 996,
-      "y": 156,
+      "x": 912,
+      "y": 114,
       "requires": [
-        {
-          "key": "machines.core_luv",
-          "type": "implicit"
-        },
+        "machines.core_luv",
         {
           "key": "machines.grand_aether_lapotronic_bank",
           "type": "beside"
@@ -13185,7 +13191,7 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 14
       },
-      "x": 996,
+      "x": 1038,
       "y": 240,
       "requires": [
         {
@@ -13281,7 +13287,7 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 1
       },
-      "x": 954,
+      "x": 996,
       "y": 198,
       "requires": [
         "machines.core_luv",
@@ -13487,9 +13493,12 @@
         "damage": 7
       },
       "x": 828,
-      "y": 114,
+      "y": 198,
       "requires": [
-        "machines.core_luv",
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
         {
           "key": "machines.grand_aether_matter_array",
           "type": "beside"
@@ -13520,7 +13529,7 @@
         "damage": 8
       },
       "x": 870,
-      "y": 72,
+      "y": 240,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -13555,13 +13564,10 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 9
       },
-      "x": 828,
-      "y": 282,
+      "x": 996,
+      "y": 72,
       "requires": [
-        {
-          "key": "machines.core_luv",
-          "type": "implicit"
-        },
+        "machines.core_luv",
         {
           "key": "machines.grand_aether_fuel_refinery",
           "type": "beside"
@@ -13592,7 +13598,7 @@
         "damage": 10
       },
       "x": 870,
-      "y": 114,
+      "y": 198,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -13624,7 +13630,7 @@
         "damage": 11
       },
       "x": 828,
-      "y": 72,
+      "y": 240,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -13660,7 +13666,7 @@
         "damage": 12
       },
       "x": 912,
-      "y": 72,
+      "y": 240,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -13695,8 +13701,8 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 13
       },
-      "x": 912,
-      "y": 240,
+      "x": 1038,
+      "y": 156,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -13731,7 +13737,7 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 14
       },
-      "x": 954,
+      "x": 996,
       "y": 240,
       "requires": [
         {
@@ -13799,7 +13805,7 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 0
       },
-      "x": 996,
+      "x": 1038,
       "y": 198,
       "requires": [
         "machines.core_luv",
@@ -13864,7 +13870,7 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 2
       },
-      "x": 912,
+      "x": 954,
       "y": 198,
       "requires": [
         "machines.core_luv",
@@ -14119,7 +14125,7 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 10
       },
-      "x": 954,
+      "x": 996,
       "y": 282,
       "requires": [
         {
@@ -14155,7 +14161,7 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 12
       },
-      "x": 996,
+      "x": 1038,
       "y": 282,
       "requires": [
         {
@@ -14184,15 +14190,51 @@
       "line": "valiermultiblocks"
     },
     {
+      "key": "machines.grand_eclipse_matrix",
+      "name": "§d§lEclipse Matrix",
+      "desc": "§eWhy§r\nAntimatter holds more EU than any fuel, but GregTech's way there is cruel. Sixteen hatches win and lose by the throw of a die, all of them must be kept level, and one empty pipe voids a tenth of everything. The Eclipse Matrix grows its reserve every second, never loses any, and burns what it gains in the same place.\n\n§eTry it§r\nPut a Semi-Stable Antimatter Stabilization Sequencer and a Shielded Lagrangian Annihilation Matrix on a crafting table with a UIV field generator, a UIV hull, UIV circuits, Runic Brass and a Runic Brass Core. It is nine wide, nine deep and seven high. Hold G on it for the floors. Fit a UIV core.\n\n§eUse it§r\n1. Set Grow and pipe in Protomatter. The first antimatter makes itself.\n2. Pipe in stabilizers if you have them. They cut the EU and speed it up.\n3. When the reserve is big enough, set Power and pipe in Molten Copper, or a better matter.\n\n§eCheck the result§r\nThe menu shows the reserve, what a second adds, and the EU it takes or makes a tick. In Power the EU goes to your team's wireless network.\n\n§eOverclock it§r\nOn magic it goes up to 4.4 times the antimatter from the same fluids and EU.\n\n§eIf it stalls§r\nLacks names the fluid that ran out. Needs shows the EU it wants. Nothing is lost while it waits. If Power shows a minus, the reserve is too big for your stabilizers.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_9",
+        "damage": 1
+      },
+      "x": 954,
+      "y": 282,
+      "requires": [
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_skyfire_foundry",
+          "type": "beside"
+        }
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_9",
+              "damage": 1
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
+    },
+    {
       "key": "machines.grand_daystar_array",
       "name": "§d§lDaystar Array",
-      "desc": "§eWhy§r\nA Dyson Swarm is the last word in power without fuel, but GregTech's needs a tower of 16 by 16 blocks, a quantum computer that never rests, and a dimension with a strong sun. This one needs none of those. It makes twice the EU of each module and loses half as many.\n\n§eTry it§r\nPut a Dyson Swarm Command Center on a crafting table with two UEV emitters, a UEV hull, UEV circuits, Runic Brass and a Runic Brass Core. It is nine wide, nine deep and five high. Hold G on it for the floors. Fit a UEV core.\n\n§eUse it§r\n1. Put in Dyson Swarm Modules. They join the swarm, up to 10,000.\n2. Pipe in Gelid Cryotheum. A minute takes 30,000 mB.\n3. Join a cable to the front, or set Wireless and it goes to your team's wireless EU network.\n\n§eCheck the result§r\nThe menu shows how many modules fly, how many are lost in an hour, and the EU of a tick: 20 million for each module.\n\n§eOverclock it§r\nOn magic it goes up to four times the EU from the same modules and coolant.\n\n§eIf it stalls§r\nLacks means that the coolant ran out. If nothing takes its EU it waits, and nothing is used up. To move it, set Recall first and take the modules out.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "desc": "§eWhy§r\nA Dyson Swarm is the last word in power without fuel, but GregTech's needs a tower of 16 by 16 blocks, a quantum computer that never rests, and a dimension with a strong sun. This one needs none of those. It makes twice the EU of each module and loses half as many.\n\n§eTry it§r\nPut a Dyson Swarm Ground Unit on a crafting table with two UEV emitters, a UEV hull, UEV circuits, Runic Brass and a Runic Brass Core. It is nine wide, nine deep and five high. Hold G on it for the floors. Fit a UEV core.\n\n§eUse it§r\n1. Put in Dyson Swarm Modules. They join the swarm, up to 10,000.\n2. Pipe in Gelid Cryotheum. A minute takes 30,000 mB.\n3. Join a cable to the front, or set Wireless and it goes to your team's wireless EU network.\n\n§eCheck the result§r\nThe menu shows how many modules fly, how many are lost in an hour, and the EU of a tick: 20 million for each module.\n\n§eOverclock it§r\nOn magic it goes up to four times the EU from the same modules and coolant.\n\n§eIf it stalls§r\nLacks means that the coolant ran out. If nothing takes its EU it waits, and nothing is used up. To move it, set Recall first and take the modules out.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine_9",
         "damage": 0
       },
-      "x": 912,
-      "y": 282,
+      "x": 1080,
+      "y": 198,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -14227,8 +14269,8 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 15
       },
-      "x": 1038,
-      "y": 198,
+      "x": 1080,
+      "y": 282,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -14263,7 +14305,7 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 14
       },
-      "x": 1038,
+      "x": 912,
       "y": 282,
       "requires": [
         {
@@ -14299,13 +14341,10 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 13
       },
-      "x": 870,
-      "y": 282,
+      "x": 912,
+      "y": 198,
       "requires": [
-        {
-          "key": "machines.core_luv",
-          "type": "implicit"
-        },
+        "machines.core_luv",
         {
           "key": "machines.grand_skyfire_foundry",
           "type": "beside"

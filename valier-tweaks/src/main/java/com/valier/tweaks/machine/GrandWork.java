@@ -138,6 +138,8 @@ abstract class GrandWork extends SoloWork {
                 return MachineProfile.gregTech() && SmelteryWork.available() ? new SmelteryWork() : null;
             case DECAY:
                 return MachineProfile.gregTech() && DecayWork.available() ? new DecayWork() : null;
+            case ECLIPSE:
+                return MachineProfile.gregTech() && EclipseWork.available() ? new EclipseWork() : null;
             case DAYSTAR:
                 return MachineProfile.gregTech() && DaystarWork.available() ? new DaystarWork() : null;
             case STARDOCK:

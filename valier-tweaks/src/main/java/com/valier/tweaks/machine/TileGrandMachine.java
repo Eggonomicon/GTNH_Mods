@@ -678,6 +678,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (ComponentSlots.drawers(kind()) && MachineProfile.gregTech()) DrawerWork.broken(this, DrawerWork.PARTS, "Nanites", "Haul");
         if (own.hasKey("Reserve49") && MachineProfile.gregTech()) CondenserWork.broken(this);
         if (kind() == GrandKind.DAYSTAR && MachineProfile.gregTech()) DaystarWork.broken(this);
+        if (kind() == GrandKind.ECLIPSE && MachineProfile.gregTech()) EclipseWork.broken(this);
         super.dropAll();
     }
 
@@ -1002,7 +1003,7 @@ public class TileGrandMachine extends TileSoloMachine {
             updateAlarm();
             return;
         }
-        if (kind() == GrandKind.ROCKETDYNE || kind() == GrandKind.UNIVERSAL_ENGINE || kind() == GrandKind.LFTR || kind() == GrandKind.DAYSTAR || PowerRules.xl(kind()) > 0) {
+        if (kind() == GrandKind.ROCKETDYNE || kind() == GrandKind.UNIVERSAL_ENGINE || kind() == GrandKind.LFTR || kind() == GrandKind.DAYSTAR || kind() == GrandKind.ECLIPSE || PowerRules.xl(kind()) > 0) {
             SoloWork reactor = MachineProfile.gregTech() ? SoloWork.of(kind()) : null;
             if (reactor == null || job != null) {
                 status = STOPPED;

@@ -61,7 +61,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar };
+        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar, l::eclipse };
         for (Part q : LAST > 0 ? java.util.Arrays.copyOfRange(all, all.length - LAST, all.length) : all) {
             l.nanos = l.steps = 0;
             try {
@@ -3655,8 +3655,8 @@ final class LateSelfTest {
             least = Math.min(least, fast);
             dearest = Math.max(dearest, part);
             boolean drone = DrawerWork.parts(g).getInteger(r.kit[0]) == 1;
-            double due = to.stacks(gas) * 64;
-            if (flights != 64 || !drone || fast < 1.9 || part > .52 || Math.abs(stacks - due) > due * .02 + 1 || gas > 0 && g.fluidIn[0] != null)
+            double due = to.stacks(gas) * 64, luck = 2 * Math.sqrt(64 * to.ore.length) / to.ore[0].stackSize; // parts of an item come by chance: four deviations
+            if (flights != 64 || !drone || fast < 1.9 * (1 - luck / due) || part > .52 || Math.abs(stacks - due) > due * .02 + 1 + luck || gas > 0 && g.fluidIn[0] != null)
                 bad += String.format("%s, drone %d at %d, plasma %d: %d flights, %.1f of %.1f stacks, %.2f as fast, %.2f of the EU; ", to.name, r.drone, tier, gas, flights, stacks, due, fast, part);
             flown++;
         }
@@ -3732,6 +3732,183 @@ final class LateSelfTest {
         g.filter[0] = gregtech.api.enums.Materials.Helium3.getCells(1);
         step(0);
         check(says != null && says.startsWith("Lacks 1 ") && String.valueOf(w.note(g)).contains("UHV"), "Starward Dock: says what it lacks (" + says + "; " + w.note(g) + ")");
+    }
+
+    // ---- the Eclipse Matrix ----------------------------------------------------------------------------------------------------
+
+    /** GregTech's own: its EU a second to hold and to work with so much, and what it gains on average, from its own code. */
+    private static double[] forge(long held, int[] grade) {
+        try {
+            Class<?> k = goodgenerator.blocks.tileEntity.AntimatterForge.class;
+            Object f = new goodgenerator.blocks.tileEntity.AntimatterForge("test");
+            java.lang.reflect.Field q = k.getDeclaredField("modifiers");
+            q.setAccessible(true);
+            float[] by = { -.1F, -.05F, .05F, .05F }, mod = (float[]) q.get(f);
+            for (int i = 0; i < 4; i++) mod[i] = by[i] * grade[i];
+            java.lang.reflect.Method hold = k.getDeclaredMethod("calculateEnergyContainmentCost", long.class), work = k.getDeclaredMethod("calculateEnergyCost", long.class);
+            hold.setAccessible(true);
+            work.setAccessible(true);
+            double eu = 20.0 * (Long) hold.invoke(f, held) + (Long) work.invoke(f, held);
+            // sixteen hatches, each its own throw of the dice, over and over
+            java.util.Random r = new java.util.Random(7);
+            double coeff = Math.pow(held, .5 + mod[2]), sum = 0;
+            for (int n = 0; n < 200_000; n++) for (int i = 0; i < 16; i++) sum += Math.ceil((r.nextGaussian() + .2F + mod[3]) * (coeff / 16));
+            return new double[] { eu, sum / 200_000 };
+        } catch (ReflectiveOperationException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void eclipse() {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.ECLIPSE);
+        GrandWork w = (GrandWork) SoloWork.of(GrandKind.ECLIPSE);
+        net.minecraftforge.fluids.Fluid proto = EclipseWork.proto(), anti = EclipseWork.antimatter();
+        java.util.UUID team = new java.util.UUID(0x5645L, 129), owner = g.owner;
+        java.math.BigInteger rich = java.math.BigInteger.TEN.pow(30);
+        gregtech.common.misc.WirelessNetworkManager.strongCheckOrAddUser(team);
+        gregtech.common.misc.WirelessNetworkManager.setUserEU(team, rich);
+
+        fresh(10);
+        g.owner = team;
+        g.fluidIn[0] = new FluidStack(proto, 1_000_000);
+        for (int i = 0; i < 60; i++) time();
+        check(EclipseWork.held(g) == 0 && String.valueOf(w.note(g)).equals("UIV core or higher"), "Eclipse Matrix: needs a UIV core (" + w.note(g) + ")");
+
+        StringBuilder names = new StringBuilder(EclipseWork.donor().getDisplayName() + ", " + EclipseWork.second().getDisplayName() + ", " + new FluidStack(anti, 1).getLocalizedName());
+        for (net.minecraftforge.fluids.Fluid[] c : EclipseWork.calm()) for (net.minecraftforge.fluids.Fluid f : c) names.append(", ").append(new FluidStack(f, 1).getLocalizedName());
+        for (net.minecraftforge.fluids.Fluid f : EclipseWork.matter()) names.append(", ").append(new FluidStack(f, 1).getLocalizedName());
+        SelfTest.log("Eclipse Matrix: " + names);
+
+        // From nothing, on protomatter alone
+        fresh(11);
+        g.owner = team;
+        g.fluidIn[0] = new FluidStack(proto, 1_000_000);
+        long before = 0;
+        boolean shrinks = false;
+        for (int i = 0; i < 72_000; i++) {
+            time();
+            shrinks |= EclipseWork.held(g) < before;
+            before = EclipseWork.held(g);
+        }
+        int used = 1_000_000 - (g.fluidIn[0] == null ? 0 : g.fluidIn[0].amount);
+        check(before > 100_000 && !shrinks && Math.abs(used * 2.0 / before - 1) < .02, "Eclipse Matrix: an hour from nothing grows " + before + " mB of antimatter for " + used + " mB of protomatter, and it never shrinks (" + w.note(g) + ")");
+
+        // Beside GregTech's Sequencer and Matrix with as much in them: a minute of each, plain and with the best stabilizers
+        String bad = "";
+        double best = 0;
+        for (long held : new long[] { 10_000, 1_000_000, 30_000_000, 250_000_000 }) for (int good = 0; good < 2; good++) for (int level = 0; level < 4; level += 3) {
+            int[] grade = good == 0 ? new int[4] : new int[] { 3, 3, 2, 2 };
+            double[] theirs = forge(held, grade);
+            double[] made = new double[2], paid = new double[2];
+            int[] fed = new int[2];
+            double spent = 0;
+            for (int mode = 0; mode < 2; mode++) {
+                fresh(11);
+                g.owner = team;
+                g.setMode(mode);
+                g.own.setLong(EclipseWork.HELD, held);
+                g.fluidIn[0] = new FluidStack(proto, 60_000_000);
+                g.fluidIn[1] = new FluidStack(EclipseWork.matter()[2], 60_000_000);
+                if (good == 1) for (int i = 0; i < 4; i++) g.fluidIn[2 + i] = new FluidStack(EclipseWork.calm()[i][grade[i] - 1], 10_000_000);
+                gregtech.common.misc.WirelessNetworkManager.setUserEU(team, rich);
+                nanos = steps = 0;
+                for (int i = 0; i < 20; i++) {
+                    g.overclock = level;
+                    g.charge = level > 0 ? 10_000 : 0;
+                    time();
+                    spent += level > 0 ? 10_000 - g.charge : 0;
+                }
+                made[mode] = mode == 0 ? EclipseWork.held(g) - held : g.own.getDouble(EclipseWork.GAIN);
+                paid[mode] = gregtech.common.misc.WirelessNetworkManager.getUserEU(team).subtract(rich).doubleValue();
+                fed[mode] = 60_000_000 - g.fluidIn[0].amount;
+                int matter = 60_000_000 - g.fluidIn[1].amount;
+                if (matter != (mode == 0 ? 0 : fed[1]) || mode == 1 && EclipseWork.held(g) != held) bad += held + " mode " + mode + ": " + matter + " of matter for " + fed[mode] + ", holds " + EclipseWork.held(g) + "; ";
+                if (good == 1) for (int i = 0; i < 4; i++) {
+                    int dose = 10_000_000 - g.fluidIn[2 + i].amount;
+                    double need = Math.ceil(Math.pow(held, i < 2 ? .5 : i == 2 ? 2 / 7.0 : 1 / 3.0));
+                    if (dose < 1 || dose > need / 2 + 1) bad += held + ": stabilizer " + i + " " + dose + " of " + need + "; ";
+                }
+            }
+            double burnt = Math.pow(5 * theirs[1], 1.03F) * 1e12 / 5, net = burnt - theirs[0], ours = paid[1];
+            SelfTest.log(String.format("RIVAL Eclipse Matrix x%d, %,d mB held, %s: +%.0f mB a second (GregTech's %.0f), %.3g EU a second (%.3g), %d protomatter (%.0f); burning it %.4g GEU a tick (GregTech's two %.4g), %.0f magic, %.2f us a tick",
+                level + 1, held, good == 0 ? "plain" : "best stabilizers", made[0], theirs[1], -paid[0], theirs[0], fed[0], theirs[1], ours / 20e9, net / 20e9, spent / 2, nanos / 1000.0 / steps));
+            double more = made[0] / theirs[1] / (level == 0 ? 1 : 4.4);
+            best = Math.max(best, ours / 20e9);
+            if (more < 1.9 || more > 2.05 || -paid[0] > theirs[0] * .501 || fed[0] > theirs[1] * 1.03 + 1 || ours < Math.max(net, net * 2) || (spent > 0) != (level > 0) || nanos / 1000.0 / steps > 60)
+                bad += String.format("%d %d x%d: %.2f times the gain, %.3g of %.3g EU, %d of %.0f protomatter, net %.3g of %.3g; ", held, good, level + 1, more, -paid[0], theirs[0], fed[0], theirs[1], ours, net);
+        }
+        check(bad.isEmpty(), "Eclipse Matrix: beside GregTech's two, from 10,000 to 250 million mB: twice the growth for half the EU, no more protomatter, half the stabilizers, over twice the EU when it burns; 4.4 times on magic from the same (" + bad + ")");
+
+        // Nothing is lost for want of anything
+        String lost = "";
+        for (int k = 0; k < 3; k++) {
+            fresh(11);
+            g.owner = team;
+            g.setMode(k == 1 ? EclipseWork.POWER : EclipseWork.GROW);
+            g.own.setLong(EclipseWork.HELD, 5_000_000);
+            if (k > 0) g.fluidIn[0] = new FluidStack(proto, 1_000_000);
+            gregtech.common.misc.WirelessNetworkManager.setUserEU(team, k == 2 ? java.math.BigInteger.ZERO : rich);
+            for (int i = 0; i < 2000; i++) time();
+            int want = k < 2 ? TileSoloMachine.LACKS : TileRecipeMachine.NO_POWER;
+            if (EclipseWork.held(g) != 5_000_000 || g.status != want || k > 0 && g.fluidIn[0].amount != 1_000_000) lost += k + ": " + EclipseWork.held(g) + " " + w.note(g) + "; ";
+            SelfTest.log("Eclipse Matrix rests: " + w.note(g));
+        }
+        check(lost.isEmpty(), "Eclipse Matrix: without protomatter, matter or EU it rests and keeps all of its reserve (" + lost + ")");
+
+        // From its cables first
+        fresh(11);
+        g.owner = team;
+        gregtech.common.misc.WirelessNetworkManager.setUserEU(team, java.math.BigInteger.ZERO);
+        g.fluidIn[0] = new FluidStack(proto, 1000);
+        g.eu = g.euCap();
+        double full = g.eu;
+        for (int i = 0; i < 20; i++) time();
+        check(EclipseWork.held(g) > 0 && g.eu < full && gregtech.common.misc.WirelessNetworkManager.getUserEU(team).signum() == 0, "Eclipse Matrix: starts on its cables alone (" + (full - g.eu) + " EU, " + w.note(g) + ")");
+
+        // Saved, emptied and broken
+        fresh(11);
+        g.owner = team;
+        gregtech.common.misc.WirelessNetworkManager.setUserEU(team, rich);
+        g.fluidIn[0] = new FluidStack(anti, 3_000_000);
+        for (int i = 0; i < 40; i++) time();
+        long joined = EclipseWork.held(g);
+        reload();
+        long kept = EclipseWork.held(g), out = 0;
+        g.setMode(EclipseWork.EMPTY);
+        for (int i = 0; i < 100; i++) {
+            time();
+            for (int k = 0; k < g.fluidOut.length; k++) if (g.fluidOut[k] != null) {
+                out += g.fluidOut[k].getFluid() == anti ? g.fluidOut[k].amount : 0;
+                g.fluidOut[k] = null;
+            }
+        }
+        check(joined == 3_000_000 && kept == joined && out == joined && EclipseWork.held(g) == 0, "Eclipse Matrix: GregTech's antimatter joins it, a reload keeps it, Empty gives it all back (" + joined + ", " + kept + ", " + out + ")");
+        g.own.setLong(EclipseWork.HELD, 1_500_000_000);
+        net.minecraft.util.AxisAlignedBB box = net.minecraft.util.AxisAlignedBB.getBoundingBox(g.xCoord - 3, g.yCoord - 3, g.zCoord - 3, g.xCoord + 4, g.yCoord + 4, g.zCoord + 4);
+        for (Object o : t.world.getEntitiesWithinAABB(net.minecraft.entity.item.EntityItem.class, box)) ((net.minecraft.entity.item.EntityItem) o).setDead();
+        t.world.updateEntities();
+        EclipseWork.broken(g);
+        long in = 0, drops = 0;
+        for (Object o : t.world.getEntitiesWithinAABB(net.minecraft.entity.item.EntityItem.class, box)) {
+            ItemStack s = ((net.minecraft.entity.item.EntityItem) o).getEntityItem();
+            drops++;
+            if (s.getItem() == Item.getItemFromBlock(com.valier.tweaks.ModBlocks.fluidBarrel)) {
+                int x = t.bx + 2, z = t.bz + 2;
+                t.world.setBlock(x, t.y, z, com.valier.tweaks.ModBlocks.fluidBarrel, s.getItemDamage(), 2);
+                TileEntity te = t.world.getTileEntity(x, t.y, z);
+                s.getItem().onItemUse(s.copy(), net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(t.world), t.world, x, t.y, z, 1, .5F, 1, .5F);
+                TileEntity up = t.world.getTileEntity(x, t.y + 1, z);
+                if (up instanceof com.valier.tweaks.storage.TileFluidBarrel) in += ((com.valier.tweaks.storage.TileFluidBarrel) up).amount();
+                t.world.setBlockToAir(x, t.y + 1, z);
+                t.world.setBlockToAir(x, t.y, z);
+            }
+            ((net.minecraft.entity.item.EntityItem) o).setDead();
+        }
+        check(in == 1_500_000_000 && drops == 1 && EclipseWork.held(g) == 0, "Eclipse Matrix: broken, its reserve is in a fluid barrel that holds it again when placed (" + in + " in " + drops + ")");
+        gregtech.common.misc.WirelessNetworkManager.setUserEU(team, java.math.BigInteger.ZERO);
+        g.owner = owner;
+        fresh(9);
     }
 
     // ---- the Daystar Array ---------------------------------------------------------------------------------------------------------

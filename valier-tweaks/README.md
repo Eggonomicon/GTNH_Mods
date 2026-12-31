@@ -1391,6 +1391,15 @@ What AE2 and its add-ons have and this hasn't: [the whole list](docs/adn-parity.
 
 By tag a machine still brings only what it can use soon, so it doesn't empty your barrels into itself. Pipes fill a tank to the top.
 
+## Eclipse Matrix (2.25.0)
+
+![The Eclipse Matrix](docs/screenshots-2250/eclipse-matrix.png)
+
+- **Eclipse Matrix** (9 x 9 x 7): instead of the Semi-Stable Antimatter Stabilization Sequencer and the Shielded Lagrangian Annihilation Matrix. It grows antimatter from protomatter and burns what it grows.
+- Its reserve never shrinks, whatever runs out. With as much in it, twice the antimatter a second for the same protomatter, half the EU, stabilizers and matter, and a quarter more EU from what it burns.
+- On magic up to 4.4 times the antimatter from the same fluids and EU. The EU goes to the team's wireless network.
+- One sum a second: 0.5 to 8 µs a tick measured.
+
 ## Daystar Array (2.25.0)
 
 ![The Daystar Array](docs/screenshots-2250/daystar-array.png)

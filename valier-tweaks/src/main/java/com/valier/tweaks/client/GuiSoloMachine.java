@@ -290,6 +290,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
 
     @Override
     String using() {
+        if (((SoloMenu)c).kind == GrandKind.ECLIPSE) return c.s.getString("Note");
         if (((SoloMenu)c).kind == GrandKind.LAPOTRONIC) return c.s.getString("Note");
         if (((SoloMenu)c).kind == GrandKind.ACTIVE_TRANSFORMER) return c.s.getString("Note");
         if (((SoloMenu)c).kind == GrandKind.NEUTRAL_ENGINE) return c.s.getString("Note");

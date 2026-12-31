@@ -2139,7 +2139,7 @@
       "questIDLow:4": -5242846202198726487,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 954,
+      "x:3": 996,
       "y:3": 156
      },
      "26:10": {
@@ -2147,7 +2147,7 @@
       "questIDLow:4": -6814081462886173261,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 912,
+      "x:3": 954,
       "y:3": 114
      },
      "27:10": {
@@ -2155,7 +2155,7 @@
       "questIDLow:4": -5011556726649759156,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 954,
+      "x:3": 996,
       "y:3": 114
      },
      "28:10": {
@@ -2579,8 +2579,8 @@
       "questIDLow:4": -5560443709012034059,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 870,
-      "y:3": 198
+      "x:3": 1080,
+      "y:3": 114
      },
      "81:10": {
       "questIDHigh:4": -8521733992794925301,
@@ -2595,16 +2595,16 @@
       "questIDLow:4": -6967938255067587982,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 870,
-      "y:3": 240
+      "x:3": 1038,
+      "y:3": 114
      },
      "83:10": {
       "questIDHigh:4": -4580421951601355525,
       "questIDLow:4": -5210490532961326220,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 828,
-      "y:3": 240
+      "x:3": 1038,
+      "y:3": 72
      },
      "84:10": {
       "questIDHigh:4": 4495262109687697813,
@@ -2627,8 +2627,8 @@
       "questIDLow:4": -8064732624289309196,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 828,
-      "y:3": 198
+      "x:3": 1080,
+      "y:3": 72
      },
      "87:10": {
       "questIDHigh:4": 4783886751652797501,
@@ -2651,48 +2651,48 @@
       "questIDLow:4": -4624693243612302418,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 1038,
-      "y:3": 114
+      "x:3": 954,
+      "y:3": 72
      },
      "90:10": {
       "questIDHigh:4": 8660354404577599295,
       "questIDLow:4": -8964417394693700793,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 996,
-      "y:3": 72
+      "x:3": 912,
+      "y:3": 30
      },
      "91:10": {
       "questIDHigh:4": 1035418503778294509,
       "questIDLow:4": -8703628971966219620,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 1038,
-      "y:3": 72
+      "x:3": 954,
+      "y:3": 30
      },
      "92:10": {
       "questIDHigh:4": -1783019202910396710,
       "questIDLow:4": -5179043413291484406,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 996,
-      "y:3": 114
+      "x:3": 912,
+      "y:3": 72
      },
      "93:10": {
       "questIDHigh:4": -4916413628001200089,
       "questIDLow:4": -6283923448349554695,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 954,
-      "y:3": 72
+      "x:3": 870,
+      "y:3": 30
      },
      "94:10": {
       "questIDHigh:4": 657987835512639847,
       "questIDLow:4": -8522807231714275595,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 996,
-      "y:3": 156
+      "x:3": 912,
+      "y:3": 114
      },
      "95:10": {
       "questIDHigh:4": 6108086343094460108,
@@ -2715,7 +2715,7 @@
       "questIDLow:4": -6225647360474950342,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 996,
+      "x:3": 1038,
       "y:3": 240
      },
      "98:10": {
@@ -2739,7 +2739,7 @@
       "questIDLow:4": -7912615564283478938,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 954,
+      "x:3": 996,
       "y:3": 198
      },
      "101:10": {
@@ -2788,7 +2788,7 @@
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 828,
-      "y:3": 114
+      "y:3": 198
      },
      "107:10": {
       "questIDHigh:4": 7344632517993650061,
@@ -2796,15 +2796,15 @@
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 870,
-      "y:3": 72
+      "y:3": 240
      },
      "108:10": {
       "questIDHigh:4": -6869980995312329242,
       "questIDLow:4": -5426186224592011628,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 828,
-      "y:3": 282
+      "x:3": 996,
+      "y:3": 72
      },
      "109:10": {
       "questIDHigh:4": 1219862348569924513,
@@ -2812,7 +2812,7 @@
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 870,
-      "y:3": 114
+      "y:3": 198
      },
      "110:10": {
       "questIDHigh:4": 6210651780450570995,
@@ -2820,7 +2820,7 @@
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 828,
-      "y:3": 72
+      "y:3": 240
      },
      "111:10": {
       "questIDHigh:4": -7484615595845789045,
@@ -2828,22 +2828,22 @@
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 912,
-      "y:3": 72
+      "y:3": 240
      },
      "112:10": {
       "questIDHigh:4": -1891892942738401392,
       "questIDLow:4": -7381015951602853990,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 912,
-      "y:3": 240
+      "x:3": 1038,
+      "y:3": 156
      },
      "113:10": {
       "questIDHigh:4": -3331581383767927263,
       "questIDLow:4": -6477994821459040811,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 954,
+      "x:3": 996,
       "y:3": 240
      },
      "114:10": {
@@ -2859,7 +2859,7 @@
       "questIDLow:4": -4661354673976942314,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 996,
+      "x:3": 1038,
       "y:3": 198
      },
      "116:10": {
@@ -2875,7 +2875,7 @@
       "questIDLow:4": -6709042634560040826,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 912,
+      "x:3": 954,
       "y:3": 198
      },
      "118:10": {
@@ -2939,7 +2939,7 @@
       "questIDLow:4": -6334166627620749749,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 954,
+      "x:3": 996,
       "y:3": 282
      },
      "126:10": {
@@ -2947,42 +2947,50 @@
       "questIDLow:4": -8433306321068370149,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 996,
+      "x:3": 1038,
       "y:3": 282
      },
      "127:10": {
+      "questIDHigh:4": 2136444967927371687,
+      "questIDLow:4": -6889967657790053842,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 954,
+      "y:3": 282
+     },
+     "128:10": {
       "questIDHigh:4": 3346061461756795844,
       "questIDLow:4": -5265082547571673919,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 1080,
+      "y:3": 198
+     },
+     "129:10": {
+      "questIDHigh:4": -4650899628399371492,
+      "questIDLow:4": -5402663958454279625,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 1080,
+      "y:3": 282
+     },
+     "130:10": {
+      "questIDHigh:4": 6023665502480717183,
+      "questIDLow:4": -7180316523988422407,
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 912,
       "y:3": 282
      },
-     "128:10": {
-      "questIDHigh:4": -4650899628399371492,
-      "questIDLow:4": -5402663958454279625,
-      "sizeX:3": 24,
-      "sizeY:3": 24,
-      "x:3": 1038,
-      "y:3": 198
-     },
-     "129:10": {
-      "questIDHigh:4": 6023665502480717183,
-      "questIDLow:4": -7180316523988422407,
-      "sizeX:3": 24,
-      "sizeY:3": 24,
-      "x:3": 1038,
-      "y:3": 282
-     },
-     "130:10": {
+     "131:10": {
       "questIDHigh:4": 2853141444246327787,
       "questIDLow:4": -7792177897245570790,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 870,
-      "y:3": 282
+      "x:3": 912,
+      "y:3": 198
      },
-     "131:10": {
+     "132:10": {
       "questIDHigh:4": 8068170767399935831,
       "questIDLow:4": -4645118649726540563,
       "sizeX:3": 24,
@@ -2990,7 +2998,7 @@
       "x:3": 534,
       "y:3": 72
      },
-     "132:10": {
+     "133:10": {
       "questIDHigh:4": -6026066687932738805,
       "questIDLow:4": -7106250899783070877,
       "sizeX:3": 36,
@@ -2998,7 +3006,7 @@
       "x:3": 66,
       "y:3": 150
      },
-     "133:10": {
+     "134:10": {
       "questIDHigh:4": -6620809385830362782,
       "questIDLow:4": -6041867688182322278,
       "sizeX:3": 36,
@@ -3006,7 +3014,7 @@
       "x:3": 276,
       "y:3": 150
      },
-     "134:10": {
+     "135:10": {
       "questIDHigh:4": 6206588324264632302,
       "questIDLow:4": -7235763486233491840,
       "sizeX:3": 36,
@@ -3014,7 +3022,7 @@
       "x:3": 486,
       "y:3": 150
      },
-     "135:10": {
+     "136:10": {
       "questIDHigh:4": 8890548198443143926,
       "questIDLow:4": -5783336493201444722,
       "sizeX:3": 36,
@@ -3022,12 +3030,12 @@
       "x:3": 696,
       "y:3": 150
      },
-     "136:10": {
+     "137:10": {
       "questIDHigh:4": 6875415669092668156,
       "questIDLow:4": -8457518170086124654,
       "sizeX:3": 36,
       "sizeY:3": 36,
-      "x:3": 906,
+      "x:3": 948,
       "y:3": 150
      }
     }
@@ -37820,7 +37828,8 @@
    "preRequisites:9": {
     "0:10": {
      "questIDHigh:4": 6875415669092668156,
-     "questIDLow:4": -8457518170086124654
+     "questIDLow:4": -8457518170086124654,
+     "type:1": 1
     },
     "1:10": {
      "questIDHigh:4": -2959904918766789691,
@@ -38350,7 +38359,8 @@
    "preRequisites:9": {
     "0:10": {
      "questIDHigh:4": 6875415669092668156,
-     "questIDLow:4": -8457518170086124654
+     "questIDLow:4": -8457518170086124654,
+     "type:1": 1
     },
     "1:10": {
      "questIDHigh:4": -2959904918766789691,
@@ -38958,7 +38968,8 @@
    "preRequisites:9": {
     "0:10": {
      "questIDHigh:4": 6875415669092668156,
-     "questIDLow:4": -8457518170086124654
+     "questIDLow:4": -8457518170086124654,
+     "type:1": 1
     },
     "1:10": {
      "questIDHigh:4": -1783019202910396710,
@@ -39044,8 +39055,7 @@
    "preRequisites:9": {
     "0:10": {
      "questIDHigh:4": 6875415669092668156,
-     "questIDLow:4": -8457518170086124654,
-     "type:1": 1
+     "questIDLow:4": -8457518170086124654
     },
     "1:10": {
      "questIDHigh:4": -1783019202910396710,
@@ -40082,7 +40092,8 @@
    "preRequisites:9": {
     "0:10": {
      "questIDHigh:4": 6875415669092668156,
-     "questIDLow:4": -8457518170086124654
+     "questIDLow:4": -8457518170086124654,
+     "type:1": 1
     },
     "1:10": {
      "questIDHigh:4": 1219862348569924513,
@@ -40255,8 +40266,7 @@
    "preRequisites:9": {
     "0:10": {
      "questIDHigh:4": 6875415669092668156,
-     "questIDLow:4": -8457518170086124654,
-     "type:1": 1
+     "questIDLow:4": -8457518170086124654
     },
     "1:10": {
      "questIDHigh:4": -2959904918766789691,
@@ -41940,7 +41950,94 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eWhy§r\nA Dyson Swarm is the last word in power without fuel, but GregTech's needs a tower of 16 by 16 blocks, a quantum computer that never rests, and a dimension with a strong sun. This one needs none of those. It makes twice the EU of each module and loses half as many.\n\n§eTry it§r\nPut a Dyson Swarm Command Center on a crafting table with two UEV emitters, a UEV hull, UEV circuits, Runic Brass and a Runic Brass Core. It is nine wide, nine deep and five high. Hold G on it for the floors. Fit a UEV core.\n\n§eUse it§r\n1. Put in Dyson Swarm Modules. They join the swarm, up to 10,000.\n2. Pipe in Gelid Cryotheum. A minute takes 30,000 mB.\n3. Join a cable to the front, or set Wireless and it goes to your team's wireless EU network.\n\n§eCheck the result§r\nThe menu shows how many modules fly, how many are lost in an hour, and the EU of a tick: 20 million for each module.\n\n§eOverclock it§r\nOn magic it goes up to four times the EU from the same modules and coolant.\n\n§eIf it stalls§r\nLacks means that the coolant ran out. If nothing takes its EU it waits, and nothing is used up. To move it, set Recall first and take the modules out.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "desc:8": "§eWhy§r\nAntimatter holds more EU than any fuel, but GregTech's way there is cruel. Sixteen hatches win and lose by the throw of a die, all of them must be kept level, and one empty pipe voids a tenth of everything. The Eclipse Matrix grows its reserve every second, never loses any, and burns what it gains in the same place.\n\n§eTry it§r\nPut a Semi-Stable Antimatter Stabilization Sequencer and a Shielded Lagrangian Annihilation Matrix on a crafting table with a UIV field generator, a UIV hull, UIV circuits, Runic Brass and a Runic Brass Core. It is nine wide, nine deep and seven high. Hold G on it for the floors. Fit a UIV core.\n\n§eUse it§r\n1. Set Grow and pipe in Protomatter. The first antimatter makes itself.\n2. Pipe in stabilizers if you have them. They cut the EU and speed it up.\n3. When the reserve is big enough, set Power and pipe in Molten Copper, or a better matter.\n\n§eCheck the result§r\nThe menu shows the reserve, what a second adds, and the EU it takes or makes a tick. In Power the EU goes to your team's wireless network.\n\n§eOverclock it§r\nOn magic it goes up to 4.4 times the antimatter from the same fluids and EU.\n\n§eIf it stalls§r\nLacks names the fluid that ran out. Needs shows the EU it wants. Nothing is lost while it waits. If Power shows a minus, the reserve is too big for your stabilizers.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 1,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_9"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§d§lEclipse Matrix",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "OR",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 2136444967927371687,
+   "questIDLow:4": -6889967657790053842,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 1,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_9"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": 6875415669092668156,
+     "questIDLow:4": -8457518170086124654,
+     "type:1": 1
+    },
+    "1:10": {
+     "questIDHigh:4": -3331581383767927263,
+     "questIDLow:4": -6477994821459040811
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nA Dyson Swarm is the last word in power without fuel, but GregTech's needs a tower of 16 by 16 blocks, a quantum computer that never rests, and a dimension with a strong sun. This one needs none of those. It makes twice the EU of each module and loses half as many.\n\n§eTry it§r\nPut a Dyson Swarm Ground Unit on a crafting table with two UEV emitters, a UEV hull, UEV circuits, Runic Brass and a Runic Brass Core. It is nine wide, nine deep and five high. Hold G on it for the floors. Fit a UEV core.\n\n§eUse it§r\n1. Put in Dyson Swarm Modules. They join the swarm, up to 10,000.\n2. Pipe in Gelid Cryotheum. A minute takes 30,000 mB.\n3. Join a cable to the front, or set Wireless and it goes to your team's wireless EU network.\n\n§eCheck the result§r\nThe menu shows how many modules fly, how many are lost in an hour, and the EU of a tick: 20 million for each module.\n\n§eOverclock it§r\nOn magic it goes up to four times the EU from the same modules and coolant.\n\n§eIf it stalls§r\nLacks means that the coolant ran out. If nothing takes its EU it waits, and nothing is used up. To move it, set Recall first and take the modules out.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -42181,8 +42278,7 @@
    "preRequisites:9": {
     "0:10": {
      "questIDHigh:4": 6875415669092668156,
-     "questIDLow:4": -8457518170086124654,
-     "type:1": 1
+     "questIDLow:4": -8457518170086124654
     },
     "1:10": {
      "questIDHigh:4": -3331581383767927263,
@@ -42352,5 +42448,5 @@
    }
   }
  ],
- "version": "7d0ce61ec757ff70"
+ "version": "d3ace417cd552f76"
 }

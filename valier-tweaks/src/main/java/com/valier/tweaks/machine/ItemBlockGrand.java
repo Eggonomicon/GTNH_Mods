@@ -357,6 +357,12 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "To essentia barrels by the Essentia to tag, or by tube from a hatch. No aura node, no flux.");
             return;
         }
+        if (k == GrandKind.ECLIPSE) {
+            tip.add(g + "UIV+ | Both antimatter machines in one: twice the growth, half the EU and fluids, and a reserve that never shrinks.");
+            tip.add(l + "Grow makes antimatter from protomatter. Power turns the growth into EU as it comes and keeps the reserve.");
+            tip.add(l + "It pays from and to your team's wireless EU network.");
+            return;
+        }
         if (k == GrandKind.DAYSTAR) {
             tip.add(g + "UEV+ | The Dyson Swarm Ground Unit in 9 x 9 blocks, for twice the EU a module.");
             tip.add(l + "No computer, half the modules lost, half the coolant, and full sun in any dimension.");

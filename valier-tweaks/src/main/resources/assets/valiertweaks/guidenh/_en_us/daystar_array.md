@@ -88,6 +88,6 @@ Each line reads front to back. Separate rows at each slash. Dots are empty. H ma
 
 ## Recipe
 
-A Dyson Swarm Command Center goes into it.
+A Dyson Swarm Ground Unit goes into it.
 
 <RecipesFor id="valiertweaks:grand_machine_9:0" />
