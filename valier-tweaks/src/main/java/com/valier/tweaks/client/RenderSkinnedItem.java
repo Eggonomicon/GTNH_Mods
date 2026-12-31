@@ -43,6 +43,7 @@ public class RenderSkinnedItem implements IItemRenderer {
         BlockBarrelController.itemSkin = skin;
         try {
             rb.renderBlockAsItem(block, item.getItemDamage(), 1.0F);
+            if (skin == BarrelSkin.ARCANE) RenderBarrelBlock.item(block); // 2.28.0
         } finally {
             BlockBarrel.itemSkin = 0;
             BlockBarrelController.itemSkin = 0;

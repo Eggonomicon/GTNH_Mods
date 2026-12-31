@@ -85,7 +85,7 @@ public final class SelfTest {
      * before it, gridperf's points delivered nothing. pipebench is a benchmark and stays opt-in.
      */
     static final String[] ALL = { "grid", "lootspawner", "gtpipes", "pipes", "filterpages", "pipeperf", "filterperf", "mod", "barrels", "barrelperf",
-        "barrelcontroller", "barrelskins", "tankbarrels", "tankcontroller", "aestorage", "conduits", "conduitperf", "tiers", "adn", "adntanks", "adnmore", "adnlarder", "adncraft", "adnstock", "adnlink", "adnperf", "adncraftperf", "machines", "steammachines", "solomachines", "soloworks", "grandmachines", "satchels", "quests", "xpcrafter", "gridperf", "gridbalance", "cost", "railboiler", "boilers",
+        "barrelcontroller", "barrelskins", "arcanechest", "tankbarrels", "tankcontroller", "aestorage", "conduits", "conduitperf", "tiers", "adn", "adntanks", "adnmore", "adnlarder", "adncraft", "adnstock", "adnlink", "adnperf", "adncraftperf", "machines", "steammachines", "solomachines", "soloworks", "grandmachines", "satchels", "quests", "xpcrafter", "gridperf", "gridbalance", "cost", "railboiler", "boilers",
         "trees", "peaceful", "oplock", "wand", "pdimreset", "pdimterrain", "spectate", "space", "prism", "essentia", "essentiaperf", "trades", "planettrades" }; // the order of the 2.4.4 run (2.5.0: filter pages after pipes)
 
     /** {@code selftest all}: the steps still to run, the totals so far, and a watchdog per step. */
@@ -178,7 +178,7 @@ public final class SelfTest {
         }
         if (!"trees".equals(step) && !"peaceful".equals(step) && !"boilers".equals(step) && !"lootspawner".equals(step)
             && !"xpcrafter".equals(step) && !"railboiler".equals(step) && !"mod".equals(step) && !"pipes".equals(step) && !"pipeperf".equals(step)
-            && !"barrels".equals(step) && !"barrelperf".equals(step) && !"barrelcontroller".equals(step) && !"barrelskins".equals(step) && !"tankbarrels".equals(step) && !"tankcontroller".equals(step) && !"aestorage".equals(step) && !step.startsWith("adn") && !"conduits".equals(step) && !"conduitperf".equals(step) && !"machines".equals(step) && !"steammachines".equals(step) && !"solomachines".equals(step) && !"soloworks".equals(step) && !"grandmachines".equals(step) && !"recipedump".equals(step) && !"modrecipes".equals(step) && !"allrecipes".equals(step) && !"wikiexport".equals(step) && !"pipeline".equals(step) && !"satchels".equals(step)
+            && !"barrels".equals(step) && !"barrelperf".equals(step) && !"barrelcontroller".equals(step) && !"barrelskins".equals(step) && !"arcanechest".equals(step) && !"tankbarrels".equals(step) && !"tankcontroller".equals(step) && !"aestorage".equals(step) && !step.startsWith("adn") && !"conduits".equals(step) && !"conduitperf".equals(step) && !"machines".equals(step) && !"steammachines".equals(step) && !"solomachines".equals(step) && !"soloworks".equals(step) && !"grandmachines".equals(step) && !"recipedump".equals(step) && !"modrecipes".equals(step) && !"allrecipes".equals(step) && !"wikiexport".equals(step) && !"pipeline".equals(step) && !"satchels".equals(step)
             && !"grid".equals(step) && !"gridperf".equals(step) && !"gridbalance".equals(step) && !"gtpipes".equals(step) && !"cost".equals(step) && !"pipebench".equals(step)
             && !"oplock".equals(step) && !"quests".equals(step) && !"wand".equals(step) && !"pdimreset".equals(step) && !"pdimterrain".equals(step) && !"spectate".equals(step) && !"chunkstream".equals(step)
             && !"tiers".equals(step) && !"filterpages".equals(step) && !"filterperf".equals(step) && !"moon".equals(step) && !"space".equals(step)
@@ -204,6 +204,7 @@ public final class SelfTest {
             else if ("barrelperf".equals(step)) new com.valier.tweaks.storage.BarrelPerfTest().start();
             else if ("barrelcontroller".equals(step)) new com.valier.tweaks.storage.BarrelControllerSelfTest().start();
             else if ("barrelskins".equals(step)) new com.valier.tweaks.storage.BarrelSkinSelfTest().start();
+            else if ("arcanechest".equals(step)) new com.valier.tweaks.storage.ChestSelfTest().start(); // 2.28.0
             else if ("tankbarrels".equals(step)) new com.valier.tweaks.storage.TankBarrelSelfTest().start(); // 2.14.0
             else if ("tankcontroller".equals(step)) new com.valier.tweaks.storage.TankControllerSelfTest().start(); // 2.15.0
             else if ("aestorage".equals(step)) new com.valier.tweaks.storage.AeStorageSelfTest().start(); // 2.18.0

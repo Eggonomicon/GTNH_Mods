@@ -117,6 +117,46 @@ public final class HallFx {
         GL11.glColor4f(1, 1, 1, 1);
     }
 
+    /**
+     * 2.28.0: a small one, for one block: a circle of runes turning at that height, a glow over it and motes that rise
+     * through it.
+     */
+    static void soul(net.minecraft.tileentity.TileEntity te, double x, double y, double z, float partial, int c, double low, double r, double high) {
+        double d = (x + .5) * (x + .5) + (y + .5) * (y + .5) + (z + .5) * (z + .5);
+        if (d > 32 * 32 || te.getWorldObj() == null) return;
+        double time = te.getWorldObj()
+            .getTotalWorldTime() % 72_000 + partial + (te.xCoord * 7 + te.zCoord * 13 & 63);
+        GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_LIGHTING_BIT | GL11.GL_DEPTH_BUFFER_BIT | GL11.GL_CURRENT_BIT);
+        GL11.glPushMatrix();
+        GL11.glTranslated(x + .5, y, z + .5);
+        GL11.glDisable(GL11.GL_LIGHTING);
+        GL11.glDisable(GL11.GL_CULL_FACE);
+        GL11.glDisable(GL11.GL_ALPHA_TEST);
+        GL11.glEnable(GL11.GL_BLEND);
+        OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE, 1, 0);
+        GL11.glDepthMask(false);
+        float bx = OpenGlHelper.lastBrightnessX, by = OpenGlHelper.lastBrightnessY;
+        OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240, 240);
+        Minecraft.getMinecraft().renderEngine.bindTexture(SHEET);
+        GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_LINEAR);
+        Tessellator t = Tessellator.instance;
+        t.startDrawingQuads();
+        t.setNormal(0, 1, 0);
+        t.setBrightness(0xF000F0);
+        flat(t, RUNES, 0, low + .02, 0, r + .06, time * 1.3, c, .8);
+        flat(t, GLOW, 0, low + .01, 0, r + .12, 0, c, .55 + .15 * Math.sin(time * .1));
+        board(t, GLOW, 0, (low + high) / 2, 0, r + .14, c, .2 + .05 * Math.sin(time * .13));
+        if (d < 16 * 16) for (int i = 0; i < 7; i++) {
+            double p = (time * (.008 + .004 * noise(i * 5)) + noise(i * 3)) % 1, a = i * 2.4 + p * 3;
+            board(t, STAR, r * Math.cos(a), low + (high - low) * p, r * Math.sin(a), .035, i % 3 == 0 ? 0xFFFFFF : c, Math.sin(p * Math.PI));
+        }
+        t.draw();
+        OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, bx, by);
+        GL11.glPopMatrix();
+        GL11.glPopAttrib();
+        GL11.glColor4f(1, 1, 1, 1);
+    }
+
     /** Ticks since what the server told of; the clocks of both may differ a little. */
     private static double since(TileGrandMachine b, double time, float partial) {
         return Math.max(0, b.getWorldObj()

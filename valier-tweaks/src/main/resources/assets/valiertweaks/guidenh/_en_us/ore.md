@@ -1,6 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_5:1
 navigation:
   title: "Ore and byproducts"
   parent: index.md

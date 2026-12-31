@@ -255,6 +255,7 @@ public final class GridNet {
             for (TileGrid t : all()) {
                 t.movedLast = t.moved;
                 t.moved = 0;
+                if (t instanceof TileGridCell) ((TileGridCell) t).look();
                 if (t instanceof TileGridPlug || t instanceof TileGridPoint) t.looseCables = GridEnergy.looseCables(t);
             }
         }

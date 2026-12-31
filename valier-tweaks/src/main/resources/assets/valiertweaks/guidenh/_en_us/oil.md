@@ -1,6 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_5:0
 navigation:
   title: "Oil, wood gas and plastics"
   parent: index.md

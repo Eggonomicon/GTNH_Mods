@@ -58,9 +58,16 @@ public class BlockBarrelController extends BlockContainer {
 
     // ---- looks ------------------------------------------------------------------------------------------------------
 
+    /** 2.28.0: a plain cube, with the Arcane look's seals over it. */
+    @Override
+    public int getRenderType() {
+        return com.valier.tweaks.ModBlocks.barrelRender;
+    }
+
     @Override
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister r) {
+        com.valier.tweaks.client.RenderBarrelBlock.register(r);
         side = new IIcon[BarrelSkin.COUNT];
         top = new IIcon[BarrelSkin.COUNT];
         front = new IIcon[BarrelSkin.COUNT];

@@ -43,7 +43,7 @@
     {
       "key": "logistics.pipes",
       "name": "§c§lValier Pipes",
-      "desc": "§eGoal:§r Craft 8 §6Basic Item Pipes§r.\n\n1. Recipe: 6 bronze plates, 2 glass panes and a hopper make 8 (the assembler needs half the plates and panes).\n2. A pipe joins other Valier pipes of its kind (any tier) and every block beside it that has an inventory.\n3. Where a pipe touches a block, a coloured plate shows that §6face's§r mode. New faces are green: Provide.\n4. A wrench: sneak-right-click an arm to close that side, or the pipe's centre to pick the pipe up. Pickaxes break pipes too.\n\n[note]Pipes never join a block in someone else's claim.[/note]",
+      "desc": "§eGoal:§r Craft 8 §6Basic Item Pipes§r.\n\n1. Recipe: 6 bronze plates, 2 glass panes and a hopper make 8 (the assembler needs half the plates and panes).\n2. A pipe joins other Valier pipes of its kind (any tier) and every block beside it that has an inventory.\n3. Where a pipe touches a block, a coloured plate shows that §6face's§r mode. New faces are green: Provide.\n4. A wrench: sneak-right-click an arm to close that side, or the pipe's centre to pick the pipe up. Pickaxes break pipes too.\n\n[note]Pipes never join a block in someone else's claim.[/note]\n\nThe runes on a pipe glow in the colour of what it carries: teal for items, blue for fluids, violet for essentia.",
       "icon": {
         "id": "valiertweaks:item_pipe",
         "damage": 0
@@ -963,7 +963,7 @@
     {
       "key": "logistics.barrels",
       "name": "§c§lValier Barrels",
-      "desc": "§eGoal:§r Craft a §6Valier Barrel§r.\n\n1. Recipe: 4 wood slabs, 4 planks and a chest. It holds 64 stacks of one item and shows the item and its count on the front.\n2. Right-click puts the held stack in. A quick second right-click puts in every matching item you carry.\n3. Left-click takes a stack. Sneak + left-click takes one.\n4. Hoppers, pipes and conveyors put items in and take them out. Comparators read how full it is.\n5. A wrench (sneaking) picks it up with everything in it. Broken any other way, it still drops as an item holding it all.",
+      "desc": "§eGoal:§r Craft a §6Valier Barrel§r.\n\n1. Recipe: 4 wood slabs, 4 planks and a chest. It holds 64 stacks of one item and shows the item and its count on the front.\n2. Right-click puts the held stack in. A quick second right-click puts in every matching item you carry.\n3. Left-click takes a stack. Sneak + left-click takes one.\n4. Hoppers, pipes and conveyors put items in and take them out. Comparators read how full it is.\n5. A wrench (sneaking) picks it up with everything in it. Broken any other way, it still drops as an item holding it all.\n6. It has six looks, §6Arcane§r among them: sneak and turn the mouse wheel with it in your hand, or press §6Look§r in its menu.",
       "icon": {
         "id": "valiertweaks:barrel",
         "damage": 0
@@ -2648,7 +2648,7 @@
     {
       "key": "logistics.spawner",
       "name": "§a§lValier Loot Spawner",
-      "desc": "§eWhy§r\nA mob farm needs darkness, room and a way to kill, and its mobs slow the server down. A Loot Spawner makes the loot without the mob, and can throw away everything but the one item you came for.\n\n§eTry it§r\nFind a mob spawner. Sneak and right-click it with a §6Block of Diamond§r. Put a chest or a pipe against it.\n\n§eUse it§r\n1. Right-click it. On the §6Keep§r tab, click a slot with the item you want or drag it from NEI. All else is voided.\n2. The fewer items you name there, the faster it works: 2x for one, 1.5x for two.\n3. The + buttons add Looting (Blocks of Lapis) and Speed (Cursed Earth). XP bottles take a Block of Gold.\n4. A wrench picks it up with its mob and settings.\n\n§eCheck the result§r\nFor a wisp spawner, put one Ethereal Essence in Keep. Only essence arrives, of every aspect. The line under the slots says how fast it now is.\n\n§eIf it stalls§r\nThe top of the menu says why: nothing takes items beside it, or everything is full.",
+      "desc": "§eWhy§r\nA mob farm needs darkness, room and a way to kill, and its mobs slow the server down. A Loot Spawner makes the loot without the mob, and can throw away everything but the one item you came for.\n\n§eTry it§r\nFind a mob spawner. Sneak and right-click it with a §6Block of Diamond§r. Put a chest or a pipe against it.\n\n§eUse it§r\n1. Right-click it. On the §6Keep§r tab, click a slot with the item you want or drag it from NEI. All else is voided.\n2. The fewer items you name there, the faster it works: 2x for one, 1.5x for two.\n3. The + buttons add Looting (Blocks of Lapis) and Speed (Cursed Earth). XP bottles take a Block of Gold.\n4. A wrench picks it up with its mob and settings.\n5. Another mob? Catch it in a §6Soul Vial§r (EnderIO) and right-click the spawner with it, or press §6Soul§r in the menu. All its upgrades stay, and the empty vial comes back.\n\n§eCheck the result§r\nFor a wisp spawner, put one Ethereal Essence in Keep. Only essence arrives, of every aspect. The line under the slots says how fast it now is.\n\n§eIf it stalls§r\nThe top of the menu says why: nothing takes items beside it, or everything is full.",
       "icon": {
         "id": "valiertweaks:loot_spawner",
         "damage": 0
@@ -2661,6 +2661,53 @@
       "tasks": [
         {
           "type": "checkbox"
+        }
+      ]
+    },
+    {
+      "key": "logistics.arcane_chest",
+      "name": "§5§lArcane Compressed Chest",
+      "desc": "§eWhy§r\nParts, seeds, drops and tools: a few of each, and hundreds of kinds. A barrel for each would fill a hall. This one chest holds §6243 kinds§r, §616,384§r of each, and never ticks.\n\n§eMake it§r\nIn an assembler at HV, or by hand: an Obsidian Chest and a Dark Steel Chest from Iron Chests, an HV piston, thaumium plates and nichrome rods. NEI shows both ways.\n\n§eUse it§r\n1. Set it down and right-click it. Shift-click things in.\n2. §6Fill§r puts in everything you carry that it holds already. Your hotbar stays.\n3. Type in the search field, or @ and a mod's name. The two small buttons sort.\n4. Pipes and hoppers work on every side. With AE2, set a §6Storage Bus§r on it: the network sees every kind at its full number.\n\n§eCheck the result§r\nPut in two different things, break the chest and pick it up. Its text names what is in it. Set it down again: everything is still there.\n\n§eIf it stalls§r\nA new kind is refused when there are 243 already, and a kind it holds at 16,384. Give what you have most of a barrel of its own.",
+      "icon": {
+        "id": "valiertweaks:arcane_chest",
+        "damage": 0
+      },
+      "x": 324,
+      "y": 114,
+      "requires": [
+        "logistics.intro",
+        "gtnh:160"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:arcane_chest",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizard",
+              "damage": 0,
+              "count": 10
+            }
+          ]
         }
       ]
     },

@@ -30,7 +30,8 @@ public final class NeiPipes implements INEIGuiHandler {
 
             @Override
             public ItemStack getStackUnderMouse(GuiContainer gui, int x, int y) {
-                return gui instanceof GuiGlass ? ((GuiGlass) gui).under(x, y) : gui instanceof GuiEnvoy ? ((GuiEnvoy) gui).under(x, y) : null;
+                return gui instanceof GuiGlass ? ((GuiGlass) gui).under(x, y) : gui instanceof GuiEnvoy ? ((GuiEnvoy) gui).under(x, y)
+                    : gui instanceof GuiArcaneChest ? ((GuiArcaneChest) gui).under(x, y) : null;
             }
 
             @Override

@@ -42,7 +42,7 @@ public class LootMenu extends Container implements ValierMenu {
     /** The store view; the lists are {@link FaceConfig#ALLOW} and {@link FaceConfig#VOID}. */
     public static final int STORE = -1;
     /** The upgrade buttons (2.3.1): Looting and Speed take {@code a} +1 (put one in) or -1 (take one back). */
-    public static final int XP = 50, DAMAGED = 51, LOOTING = 52, SPEED = 53;
+    public static final int XP = 50, DAMAGED = 51, LOOTING = 52, SPEED = 53, SOUL = 54;
     public static final int GHOST_Y = 102, STORE_Y = 81, INV_Y = 153, HOTBAR_Y = 211;
     public static final int STORE_FROM = FaceConfig.FILTER, INV_FROM = STORE_FROM + LootSpawnerTile.SLOTS;
 
@@ -176,6 +176,11 @@ public class LootMenu extends Container implements ValierMenu {
     @Override
     public void apply(EntityPlayer player, int action, int a, int b, ItemStack stack, String text) {
         if (!server()) return;
+        if (action == SOUL) { // 2.28.0
+            if (may(player)) SoulVials.useAny(player, tile);
+            detectAndSendChanges();
+            return;
+        }
         if (action >= XP && action <= SPEED) { // the upgrades, paid from (and given back to) the inventory
             if (!may(player)) return;
             if (action == XP) LootSpawners.toggleXp(player, tile, null);
@@ -381,7 +386,7 @@ public class LootMenu extends Container implements ValierMenu {
 
     /** Three short lines: the mob and how much a batch is; what it is doing; its upgrades. */
     static String[] lines(LootSpawnerTile t) {
-        String mob = t.candidates.isEmpty() ? "Nothing" : t.candidates.size() == 1 ? LootSpawners.mobWords(t.candidates.get(0).type)
+        String mob = t.candidates.isEmpty() ? "Nothing" : t.candidates.size() == 1 ? SoulVials.words(t)
             : t.candidates.size() + " kinds of mob";
         int count = Math.max(1, t.spawnCount);
         String l1 = mob + ", " + count + (count == 1 ? " mob" : " mobs") + " a batch";

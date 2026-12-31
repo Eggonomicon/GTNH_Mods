@@ -21,14 +21,15 @@ import io.netty.buffer.ByteBuf;
  * of one skin still stack). It costs nothing while the game runs: the block's faces pick their textures from it when
  * the chunk is drawn, as they already do for the facing; nothing ticks and nothing more is drawn per frame.
  * Textures: {@code tools/gen_textures.py} ({@code BARREL_SKINS}, same order) and, for Sci-fi (32x32, drawn by Codex),
- * {@code tools/codex_skins.py}.
+ * {@code tools/codex_skins.py}; Arcane (2.28.0): {@code tools/arcane_look.py}, its seals of light drawn by {@code
+ * client.RenderBarrelBlock}.
  */
 public final class BarrelSkin {
 
-    public static final int CLASSIC = 0, DARK = 1, HULL = 2, GILDED = 3, SCIFI = 4, COUNT = 5;
-    public static final String[] NAMES = { "Classic", "Dark oak", "Machine hull", "Gilded", "Sci-fi" };
+    public static final int CLASSIC = 0, DARK = 1, HULL = 2, GILDED = 3, SCIFI = 4, ARCANE = 5, COUNT = 6;
+    public static final String[] NAMES = { "Classic", "Dark oak", "Machine hull", "Gilded", "Sci-fi", "Arcane" };
     /** Each skin's part of its texture names: Classic's textures keep their first names. */
-    public static final String[] KEYS = { "", "dark_", "hull_", "gilded_", "scifi_" };
+    public static final String[] KEYS = { "", "dark_", "hull_", "gilded_", "scifi_", "arcane_" };
     /** The tag holding the skin, in a tile and at the top of an item's tag. */
     public static final String TAG = "Skin";
 

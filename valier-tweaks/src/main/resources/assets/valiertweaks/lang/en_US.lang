@@ -167,6 +167,7 @@ item.valiertweaks.satchel_upgrade.flask.3.name=Flask Upgrade (EV)
 item.valiertweaks.satchel_upgrade.flask.4.name=Flask Upgrade (IV)
 item.valiertweaks.satchel_upgrade.flask.5.name=Flask Upgrade (LuV)
 tile.valiertweaks.satchel_dock.name=Valier Satchel Dock
+tile.valiertweaks.arcane_chest.name=Arcane Compressed Chest
 tile.valiertweaks.grid_plug.0.name=Valier Grid Plug (LV)
 tile.valiertweaks.grid_plug.1.name=Valier Grid Plug (MV)
 tile.valiertweaks.grid_plug.2.name=Valier Grid Plug (HV)

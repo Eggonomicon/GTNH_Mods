@@ -46,7 +46,7 @@ Valier's versions of GregTech's single block machines. They run GregTech's own r
 * **Beside GregTech's of the same tier**: 2 recipes at once at LV and one more each tier, 80% of the time, 80% of the EU a tick, never
   over 2 A. About 2.5 times the speed at LV on 64% of the EU a recipe (`selftest solomachines` runs three of GregTech's beside ours).
 * **Power**: GregTech cable on any side, the Valier Grid, or magical charge alone (32 EU each). Too high a voltage is refused.
-* **Overclock**: x2 for 2.5 times the EU, or x2 to x4 on magic for no more EU a tick; byproducts 1.5, 2 or 3 times as likely.
+* **Overclock**: x2 to x4 on magical charge, for no more EU a tick; without charge it runs at x1. Byproducts 1.5, 2 or 3 times as likely.
 * **In and out**: every side, for pipes, Conduits, hoppers and AE2 buses; tags for items, fluids and magic; six filter slots; redstone.
 * **Programmed circuit** by number in the menu. Mixer, Electrolyzer and Centrifuge take fluids by pipe or in cells; the Extractor
   switches to fluid extraction and the Packaging Unit to 2x2 or 3x3 crafting.
@@ -235,7 +235,7 @@ What the Valier Barrel Controller is for item barrels, for fluid and essentia ba
   unlabelled jar's (32). It is not an aspect source: the infusion matrix already draws from each barrel round an altar.
   Right-click with a phial: in, or 8 out of what it holds most of.
 - **Menu** (right-click with an empty hand): barrels reached, fluids or aspects held, how full they are in all (a bar
-  filled with the fluid held most of), the eight held most of, Fill empty barrels and Look (the five barrel skins;
+  filled with the fluid held most of), the eight held most of, Fill empty barrels and Look (the six barrel skins;
   sneak + mouse wheel in the hand too). Wrench (sneaking) picks it up in its skin.
 - **Cheap**: it never ticks. It finds its barrels once, and again only when a fluid or essentia barrel near it is
   placed, broken, loaded or unloaded; filling is one lookup. An essentia controller draws from a TC tube or alembic
@@ -255,7 +255,7 @@ What the Valier Barrel Controller is for item barrels, for fluid and essentia ba
   it (suction 32, or 64 when locked, as a labelled jar), the infusion matrix draws from it as from the jars round an
   altar, Valier Essentia Tubes join it, and Thaumic Energistics' essentia storage buses and interfaces use the whole
   barrel. Right-click with a phial to fill or empty it (8 at a time).
-- **The same skins and menu**: Classic, Dark oak, Machine hull, Gilded, Sci-fi, picked with the menu's Look button or
+- **The same skins and menu**: Classic, Dark oak, Machine hull, Gilded, Sci-fi, Arcane (2.28.0), picked with the menu's Look button or
   sneak + mouse wheel in the hand. The front's label panel is a window (blue glass for fluid, violet for essentia)
   filled from the bottom as far as the barrel is full, with the fluid's or aspect's name over it and the amount on
   it. The menu shows the fluid or aspect, the amount, a fill bar and a big gauge, and has Lock, Void overflow and Look.
@@ -1406,6 +1406,27 @@ By tag a machine still brings only what it can use soon, so it doesn't empty you
 
 **Boiler and pump (2.26.0).** By tag the Arcane Boiler fills its whole water tank, a quarter of the barrel at a time so that several share it. Its water gauge says what it uses. A 5 long boiler at x4 uses 54 mB of water a tick for 8,640 mB of steam, so one 7 long pump at x4 (6,000 mB a tick) waters over a hundred of them. A boiler whose steam has nowhere to go stops and takes no water.
 
+## The arcane look, soul vials and the Arcane Compressed Chest (2.28.0: every player needs it)
+
+![Pipes, conduits, the Grid and barrels](docs/screenshots-2280/look.png)
+
+- **A new look** for Item, Fluid and Essentia Pipes, Conduits, the Valier Grid, Loot Spawners and XP Crafters: dark brick, gold, and runes that glow in the colour of what they carry. Teal for items, blue for fluids, violet for essentia; a pipe with one fluid takes that fluid's colour. They glow with shaders too (tried with Complementary Unbound).
+- Only the look changed. Everything already built keeps its place, settings and contents. It is part of the chunk's mesh, so 4,096 conduits in view cost no measurable frame time, and the server knows nothing of it.
+- **The Arcane look for barrels**, the sixth, for item, fluid and essentia barrels and their controllers. Pick it with **Look** in the menu, or sneak + mouse wheel with one in the hand.
+
+![The Loot Spawner and the XP Crafter](docs/screenshots-2280/spawner.png)
+
+- **Soul vials reset a Loot Spawner.** Catch a mob in EnderIO's Soul Vial and right-click the spawner with it, or press **Soul** in its menu to use one from your inventory. It makes that mob's loot from now on. Upgrades, filters, settings and loot in store stay, and the empty vial comes back. A wither skeleton or a wisp of one aspect stays just that. Mobs in `lootSpawnerBlockedMobs` are refused, and claims apply.
+- **The Arcane Soul Vessel does it too**: a Loot Spawner as an item and a filled vial in, the spawner with the new mob and the empty vial out.
+
+![The Arcane Compressed Chest](docs/screenshots-2280/chest.png)
+
+- **Arcane Compressed Chest**: 243 kinds of item, 16,384 of each. Avaritiaddons' Compressed Chest holds 243 stacks. Search, sort, and **Fill** for all you carry of what is in it. Broken, it is one item with everything in it.
+- To AE2 it is a storage bus's dream: every kind at its full number. Valier pipes and hoppers work on every side.
+- It has no tick. An item in and out takes 0.48 µs, and players near by are sent 22 bytes. A Compressed Chest with 243 stacks ticks (0.61 µs each) and sends 13,462 bytes.
+- By hand: 2 nichrome rods, an HV piston, 2 thaumium plates, an Obsidian and a Dark Steel Chest, wrench and screwdriver. Assembler: one rod and one plate, 15 s at HV.
+- **The guide has a page for every single block** (hold G): recipes to begin with and their circuit numbers, a first run step by step, what its button does and why it stops. `tools/guide_singles.py` writes them from the lessons and looks every recipe up in the game's own lists. The tooltips say what each machine does.
+
 ## Two halls for farmers and witches, and four benches (2.27.0)
 
 ![The Everbloom Conservatory and the Moonshade Distillery](docs/screenshots-2270/halls.png)
@@ -1707,7 +1728,7 @@ hostile spawners do nothing at all. A loot spawner skips the mobs and makes just
   dresses them. The egg is used up (not in creative). Claims apply and blocked mobs are refused. What it was keeping,
   its timer and its emerald block stay. Plain spawners are left alone. (Botania's tooltip tip about spawn eggs is its
   own creative-only feature, and it doesn't change a loot spawner.)
-- **What players see (2.0.0):** the Valier Loot Spawner block (a gold-framed cage) with its mob spinning inside
+- **What players see (2.0.0):** the Valier Loot Spawner block (a gold-framed cage; from 2.28.0 an arcane one) with its mob spinning inside
   (faster as the next batch comes up), and WAILA's name "Valier Loot Spawner (Zombie, Looting II)". 1.5.0 to 1.14.0
   showed a vanilla spawner with an empty cage instead (`lootSpawnerHoverName`, gone in 2.0.0).
 - **Status:** sneak-right-click it with an empty hand to see its mob, its timing, whether it is working or waiting

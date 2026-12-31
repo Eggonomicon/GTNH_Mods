@@ -43,10 +43,6 @@ public class BlockPipe extends BlockContainer {
     public static final float PLATE_MIN = 3 / 16F, PLATE_MAX = 13 / 16F, PLATE = 1 / 16F;
 
     public final PipeKind kind;
-    @SideOnly(Side.CLIENT)
-    private IIcon[] icons;
-    @SideOnly(Side.CLIENT)
-    public IIcon plate;
 
     public BlockPipe(PipeKind kind) {
         super(Material.iron);
@@ -106,16 +102,14 @@ public class BlockPipe extends BlockContainer {
     @Override
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister reg) {
-        icons = new IIcon[PipeTier.COUNT];
-        for (int t = 0; t < PipeTier.COUNT; t++) icons[t] = reg.registerIcon(ValierTweaks.MODID + ":" + kind.word + "_pipe_" + t);
-        plate = reg.registerIcon(ValierTweaks.MODID + ":pipe_plate");
-        blockIcon = icons[0];
+        com.valier.tweaks.client.ArcaneMesh.register(reg); // 2.28.0
+        blockIcon = com.valier.tweaks.client.ArcaneMesh.panel(0);
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(int side, int meta) {
-        return icons[PipeTier.clamp(meta)];
+        return com.valier.tweaks.client.ArcaneMesh.panel(meta); // its chips as it breaks
     }
 
     // ---- placing, neighbours, breaking ------------------------------------------------------------------------------

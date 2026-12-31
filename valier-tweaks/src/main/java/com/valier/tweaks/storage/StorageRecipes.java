@@ -67,6 +67,24 @@ public final class StorageRecipes {
         }
         satchels(gt);
         tanks(gt);
+        chest(gt);
+    }
+
+    /**
+     * 2.28.0: the Arcane Compressed Chest, for what a Compressed Chest costs with thaumium for its dense obsidian: 2 nichrome
+     * rods, an HV piston, 2 thaumium plates, an obsidian and a dark steel chest (by hand with a wrench and a screwdriver).
+     */
+    static void chest(boolean gt) {
+        ItemStack out = new ItemStack(ModBlocks.arcaneChest);
+        net.minecraft.block.Block iron = GameRegistry.findBlock("IronChest", "BlockIronChest");
+        if (!gt || iron == null) {
+            GameRegistry.addRecipe(new ShapedOreRecipe(out, "IGI", "GCG", "IGI", 'I', "ingotIron", 'G', "ingotGold", 'C', new ItemStack(Blocks.chest)));
+            return;
+        }
+        ItemStack obsidian = new ItemStack(iron, 1, 6), dark = new ItemStack(iron, 1, 9), piston = Gt.piston();
+        GameRegistry.addRecipe(new ShapedOreRecipe(out, "RMR", "TOT", "wCd", 'R', "stickNichrome", 'M', piston, 'T', "plateThaumium", 'O', obsidian, 'C', dark, 'w',
+            "craftingToolWrench", 'd', "craftingToolScrewdriver"));
+        ValierRecipes.assembler(out, 15, ValierRecipes.HV, obsidian, dark, piston, ValierRecipes.ore("plateThaumium", 1), ValierRecipes.ore("stickNichrome", 1));
     }
 
     /** 2.14.0: the Basic fluid and essentia barrels (the Barrel Upgrades make the rest). */
@@ -161,6 +179,10 @@ public final class StorageRecipes {
 
     /** GregTech's parts (only touched with GregTech loaded). */
     private static final class Gt {
+
+        static ItemStack piston() {
+            return ItemList.Electric_Piston_HV.get(1);
+        }
 
         static ItemStack hull() {
             return ItemList.Hull_LV.get(1);

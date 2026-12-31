@@ -1,9 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_4:4
-  - valiertweaks:arcane_machine_4:5
-  - valiertweaks:arcane_machine_4:6
-  - valiertweaks:arcane_machine_4:7
 navigation:
   title: "Compact fluid and ore processing"
   parent: index.md

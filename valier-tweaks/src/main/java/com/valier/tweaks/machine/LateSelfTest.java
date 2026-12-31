@@ -5607,6 +5607,29 @@ final class LateSelfTest {
         for (int i = 0; i < 20; i++) step(0);
         check(vialIn && !rock && b.job == null && b.status == TileSoloMachine.LACKS, "Arcane Soul Vessel: takes a filled vial and waits for the rest (" + vialIn + rock + b.status + ")");
 
+        // 2.28.0: a loot spawner's mob
+        fresh(6);
+        ItemStack cage = new ItemStack(com.valier.tweaks.ModBlocks.lootSpawner);
+        cage.stackSize = 3;
+        b.slots[0] = crazypants.enderio.EnderIO.itemSoulVessel.createVesselWithEntityStub("Creeper");
+        b.slots[1] = crazypants.enderio.EnderIO.itemSoulVessel.createVesselWithEntityStub("Blaze");
+        b.slots[2] = cage;
+        boolean takes = b.isItemValidForSlot(2, cage);
+        b.changed = true;
+        b.finished = 0;
+        eu = ticks = 0;
+        for (int i = 0; i < 4000 && b.finished < 2; i++) step(3);
+        String made = "";
+        int cages = 0, empties = 0;
+        for (int k = TileRecipeMachine.IN; k < TileRecipeMachine.IN + TileRecipeMachine.OUT; k++) if (b.slots[k] != null) {
+            if (com.valier.tweaks.SoulVials.isSpawner(b.slots[k])) {
+                cages += b.slots[k].stackSize;
+                made += b.slots[k].getDisplayName() + " ";
+            } else if (com.valier.tweaks.SoulVials.mob(b.slots[k]) == null) empties += b.slots[k].stackSize;
+        }
+        check(takes && b.finished == 2 && cages == 2 && empties >= 2 && b.slots[0] == null && b.slots[1] == null && cage.stackSize == 1 && made.contains("Creeper") && made.contains("Blaze"),
+            "Arcane Soul Vessel: two loot spawners get the mobs of two vials, no experience, never a third even at 4x (" + made + empties + " vials, " + b.finished + " done, " + Math.round(eu) + " EU)");
+
         b = solo(SoloKind.PAINTER);
         m = b;
         bad = "";

@@ -28,7 +28,7 @@ public class BlockLootSpawner extends BlockContainer {
         setResistance(6000000.0F);
         setStepSound(soundTypeMetal);
         setBlockName(ValierTweaks.MODID + ".loot_spawner");
-        setBlockTextureName(ValierTweaks.MODID + ":loot_spawner");
+        setBlockTextureName(ValierTweaks.MODID + ":pipe_plate");
     }
 
     /** The server's working tile, or a plain spawner tile on a player's computer (vanilla draws its mob). */
@@ -40,6 +40,27 @@ public class BlockLootSpawner extends BlockContainer {
     @Override
     public boolean isOpaqueCube() {
         return false;
+    }
+
+    /** 2.28.0: a cage of its own on players' computers ({@code client.RenderArcaneBlock}). */
+    @Override
+    public boolean renderAsNormalBlock() {
+        return false;
+    }
+
+    @Override
+    public boolean isNormalCube(IBlockAccess w, int x, int y, int z) {
+        return true;
+    }
+
+    @Override
+    public boolean isSideSolid(IBlockAccess w, int x, int y, int z, net.minecraftforge.common.util.ForgeDirection side) {
+        return true;
+    }
+
+    @Override
+    public int getRenderType() {
+        return ModBlocks.arcaneRender;
     }
 
     /** Only creative players can break it; a wrench picks it up. */
@@ -82,7 +103,9 @@ public class BlockLootSpawner extends BlockContainer {
         if (world.isRemote) return true;
         if (player instanceof net.minecraftforge.common.util.FakePlayer) return false;
         TileEntity te = world.getTileEntity(x, y, z);
-        if (te instanceof LootSpawnerTile && TweaksConfig.lootSpawners) LootMenu.open(player, (LootSpawnerTile) te);
+        if (te instanceof LootSpawnerTile && TweaksConfig.lootSpawners && SoulVials.mob(player.getHeldItem()) != null) // 2.28.0
+            SoulVials.use(player, (LootSpawnerTile) te, player.inventory.currentItem);
+        else if (te instanceof LootSpawnerTile && TweaksConfig.lootSpawners) LootMenu.open(player, (LootSpawnerTile) te);
         return true;
     }
 
@@ -94,8 +117,7 @@ public class BlockLootSpawner extends BlockContainer {
         ItemStack stack = new ItemStack(this);
         if (te instanceof LootSpawnerClientTile) {
             LootSpawnerClientTile c = (LootSpawnerClientTile) te;
-            stack.setStackDisplayName(LootSpawners.displayName(c.func_145881_a()
-                .getEntityNameToSpawn(), c.looting, c.speed));
+            stack.setStackDisplayName(LootSpawners.displayName(c.mob(), c.looting, c.speed));
         }
         return stack;
     }

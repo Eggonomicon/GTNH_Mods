@@ -1,7 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_7:14
-  - valiertweaks:arcane_machine_7:15
 navigation:
   title: "Processing salt"
   parent: single_blocks.md

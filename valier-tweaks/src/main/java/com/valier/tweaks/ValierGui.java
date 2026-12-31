@@ -16,6 +16,8 @@ public final class ValierGui implements IGuiHandler {
     public static final int HAND = 32;
     /** 2.26.0: how the Far Glass in slot x of the inventory is set. */
     public static final int FAR = 33;
+    /** 2.28.0: an Arcane Compressed Chest. */
+    public static final int CHEST = 34;
 
     private final PipeGui pipes = new PipeGui();
 
@@ -35,6 +37,7 @@ public final class ValierGui implements IGuiHandler {
         if (id == STEAM_MACHINE) return com.valier.tweaks.machine.SteamMenu.server(player, world, x, y, z);
         if (id == SOLO_MACHINE) return com.valier.tweaks.machine.SoloMenu.server(player, world, x, y, z);
         if (id == MAGIC_SOURCE) return com.valier.tweaks.machine.SourceMenu.server(player, world, x, y, z);
+        if (id == CHEST) return com.valier.tweaks.storage.ChestMenu.server(player, world, x, y, z);
         if (id == GRID) return com.valier.tweaks.grid.GridMenu.server(player, world, x, y, z);
         if (id == ADN) return com.valier.tweaks.adn.AdnMenu.server(player, world, x, y, z);
         if (id == HAND) return com.valier.tweaks.adn.GlassMenu.open(player, x);
@@ -56,6 +59,7 @@ public final class ValierGui implements IGuiHandler {
         if (id == STEAM_MACHINE) return ValierTweaks.proxy.steamGui(com.valier.tweaks.machine.SteamMenu.client(player, world, x, y, z));
         if (id == SOLO_MACHINE) return ValierTweaks.proxy.soloGui(com.valier.tweaks.machine.SoloMenu.client(player, world, x, y, z));
         if (id == MAGIC_SOURCE) return ValierTweaks.proxy.sourceGui(com.valier.tweaks.machine.SourceMenu.client(player, world, x, y, z));
+        if (id == CHEST) return ValierTweaks.proxy.chestGui(com.valier.tweaks.storage.ChestMenu.client(player, world, x, y, z));
         if (id == GRID) return ValierTweaks.proxy.gridGui(com.valier.tweaks.grid.GridMenu.client(player, world, x, y, z));
         if (id == ADN) return ValierTweaks.proxy.adnGui(com.valier.tweaks.adn.AdnMenu.client(player, world, x, y, z));
         if (id == HAND) return ValierTweaks.proxy.adnGui(com.valier.tweaks.adn.GlassMenu.hand(player, x));

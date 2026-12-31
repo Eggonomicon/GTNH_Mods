@@ -27,7 +27,7 @@ Turns whole loads of items and fluids into the essentia in them. It stands in fo
 - **All of it, and no more.** No flux, no pollution, nothing lost. Nothing is doubled either, on magic too.
 - Nine kinds of item at once: it takes them as they come.
 
-The single block [Essentia Transposer](special_blocks.md) does the same for a handful of items. Build this when an infusion altar or a crop farm keeps you waiting.
+The single block [Essentia Transposer](arcane_essentia_transposer.md) does the same for a handful of items. Build this when an infusion altar or a crop farm keeps you waiting.
 
 ## Running it
 

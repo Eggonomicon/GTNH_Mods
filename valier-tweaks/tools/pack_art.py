@@ -21,7 +21,10 @@ FACES = ["north", "south", "west", "east", "up"]
 AXES = "xyz"
 
 
-OURS = ("arcane_envoy", "astral_bridge", "astral_sentinel", "astral_gate", "astral_larder")
+OURS = ("arcane_envoy", "astral_bridge", "astral_sentinel", "astral_gate", "astral_larder",
+        "grid_plug", "grid_point", "grid_cell", "grid_cell_lit_0", "grid_cell_lit_1", "grid_cell_lit_2", "grid_cell_lit_3", "grid_controller",  # 2.28.0, tools/arcane_blocks.py
+        "loot_spawner", "xp_crafter", "arcane_chest", "arcane_chest_lid")
+LIGHTS = {"tier": 1 << 25, "net": 1 << 26}  # ArtModel puts the block's own colour there
 
 
 def r(v):
@@ -35,7 +38,7 @@ def shape(s, skins, used):
     used.add((name, lit))
     if name not in skins:
         skins.append(name)
-    head = [None, skins.index(name), int(s["light"][1:], 16) if lit else -1]
+    head = [None, skins.index(name), (LIGHTS.get(s["light"]) or int(s["light"][1:], 16)) if lit else -1]
     if "box" in s:
         body = [0] + head[1:] + [r(v) for v in s["box"]]
     elif "crystal" in s:
@@ -95,7 +98,7 @@ def network(to, used, glyphs):
                     s["skin"] = "plate_" + name
         return m
 
-    for name in ("astral_loom", "folio_vault", "scrying_glass", "arcane_envoy", "astral_bridge", "astral_sentinel", "astral_gate", "astral_larder"):
+    for name in ("astral_loom", "folio_vault", "scrying_glass") + OURS:
         path = (Path(__file__).resolve().parent / "art" if name in OURS else src) / name / "model.json"  # ours: tools/envoy_model.py, bridge_model.py
         if name != "folio_vault":
             n += pack(path, name, to, used, glyphs, coloured)

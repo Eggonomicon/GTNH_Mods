@@ -112,9 +112,13 @@ For EU and magic. [How they all work](grand.md).
 - [Heat, coke and liquid alloys](high_heat.md)
 - [Fire and first steel](kilns.md)
 - [Compact fluid and ore processing](early_processing.md)
-- [Arcane single block machines](single_blocks.md)
-- [The ones with work of their own](special_blocks.md)
+- [Arcane single block machines](single_blocks.md), each with a page of its own
 - [Voltage Cores](voltage_cores.md)
+
+## Storage and loot
+
+- [Arcane Compressed Chest](arcane_chest.md)
+- [Valier Loot Spawner](loot_spawner.md)
 
 ## Magic
 

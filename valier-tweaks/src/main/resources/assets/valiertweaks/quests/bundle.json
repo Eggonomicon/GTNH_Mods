@@ -457,6 +457,14 @@
       "y:3": 156
      },
      "54:10": {
+      "questIDHigh:4": 1869748306861315447,
+      "questIDLow:4": -7384150740585489795,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 324,
+      "y:3": 114
+     },
+     "55:10": {
       "questIDHigh:4": -3426352762786262101,
       "questIDLow:4": -8756837173904897395,
       "sizeX:3": 24,
@@ -464,7 +472,7 @@
       "x:3": 240,
       "y:3": 198
      },
-     "55:10": {
+     "56:10": {
       "questIDHigh:4": 3110302544030882492,
       "questIDLow:4": -8824687297726419099,
       "sizeX:3": 24,
@@ -472,7 +480,7 @@
       "x:3": 198,
       "y:3": 198
      },
-     "56:10": {
+     "57:10": {
       "questIDHigh:4": 217309346415530131,
       "questIDLow:4": -6607833292644366603,
       "sizeX:3": 24,
@@ -480,7 +488,7 @@
       "x:3": 156,
       "y:3": 198
      },
-     "57:10": {
+     "58:10": {
       "questIDHigh:4": 8146877030732288683,
       "questIDLow:4": -6596460540320051299,
       "sizeX:3": 24,
@@ -488,7 +496,7 @@
       "x:3": 198,
       "y:3": 156
      },
-     "58:10": {
+     "59:10": {
       "questIDHigh:4": -7689693775674453994,
       "questIDLow:4": -8859270288706521666,
       "sizeX:3": 24,
@@ -496,7 +504,7 @@
       "x:3": 114,
       "y:3": 282
      },
-     "59:10": {
+     "60:10": {
       "questIDHigh:4": -912719480538901674,
       "questIDLow:4": -7107728612166522417,
       "sizeX:3": 24,
@@ -504,7 +512,7 @@
       "x:3": 72,
       "y:3": 240
      },
-     "60:10": {
+     "61:10": {
       "questIDHigh:4": 518586746227282453,
       "questIDLow:4": -8257497786781552385,
       "sizeX:3": 24,
@@ -512,7 +520,7 @@
       "x:3": 72,
       "y:3": 198
      },
-     "61:10": {
+     "62:10": {
       "questIDHigh:4": 1873106215871599674,
       "questIDLow:4": -4827926576556153661,
       "sizeX:3": 24,
@@ -520,7 +528,7 @@
       "x:3": 30,
       "y:3": 240
      },
-     "62:10": {
+     "63:10": {
       "questIDHigh:4": 7130142136091106806,
       "questIDLow:4": -6669157757160617878,
       "sizeX:3": 24,
@@ -528,7 +536,7 @@
       "x:3": 72,
       "y:3": 282
      },
-     "63:10": {
+     "64:10": {
       "questIDHigh:4": -2331354096044253761,
       "questIDLow:4": -5992909964453395076,
       "sizeX:3": 24,
@@ -536,7 +544,7 @@
       "x:3": 240,
       "y:3": 240
      },
-     "64:10": {
+     "65:10": {
       "questIDHigh:4": 7722388988831617026,
       "questIDLow:4": -6845342250464151412,
       "sizeX:3": 24,
@@ -544,7 +552,7 @@
       "x:3": 240,
       "y:3": 282
      },
-     "65:10": {
+     "66:10": {
       "questIDHigh:4": -1916335126927288327,
       "questIDLow:4": -7817491114835051769,
       "sizeX:3": 24,
@@ -552,7 +560,7 @@
       "x:3": 72,
       "y:3": 156
      },
-     "66:10": {
+     "67:10": {
       "questIDHigh:4": -54711773971983487,
       "questIDLow:4": -8404644249965054236,
       "sizeX:3": 24,
@@ -560,7 +568,7 @@
       "x:3": 198,
       "y:3": 240
      },
-     "67:10": {
+     "68:10": {
       "questIDHigh:4": -3973891007869856634,
       "questIDLow:4": -6916585344015661202,
       "sizeX:3": 24,
@@ -568,7 +576,7 @@
       "x:3": 240,
       "y:3": 156
      },
-     "68:10": {
+     "69:10": {
       "questIDHigh:4": 5616405895075287289,
       "questIDLow:4": -7722509097351000164,
       "sizeX:3": 24,
@@ -576,7 +584,7 @@
       "x:3": 114,
       "y:3": 240
      },
-     "69:10": {
+     "70:10": {
       "questIDHigh:4": 9099903377397403703,
       "questIDLow:4": -4672542878311387448,
       "sizeX:3": 24,
@@ -584,7 +592,7 @@
       "x:3": 156,
       "y:3": 240
      },
-     "70:10": {
+     "71:10": {
       "questIDHigh:4": 6853121386068466465,
       "questIDLow:4": -4961887007939551916,
       "sizeX:3": 24,
@@ -592,7 +600,7 @@
       "x:3": 156,
       "y:3": 156
      },
-     "71:10": {
+     "72:10": {
       "questIDHigh:4": 5662117250714983789,
       "questIDLow:4": -7558067562550673792,
       "sizeX:3": 24,
@@ -600,7 +608,7 @@
       "x:3": 114,
       "y:3": 156
      },
-     "72:10": {
+     "73:10": {
       "questIDHigh:4": 2983816753682798854,
       "questIDLow:4": -6075856654522353918,
       "sizeX:3": 24,
@@ -608,7 +616,7 @@
       "x:3": 114,
       "y:3": 198
      },
-     "73:10": {
+     "74:10": {
       "questIDHigh:4": 3152096097650039756,
       "questIDLow:4": -6349647150643602228,
       "sizeX:3": 24,
@@ -616,7 +624,7 @@
       "x:3": -12,
       "y:3": 240
      },
-     "74:10": {
+     "75:10": {
       "questIDHigh:4": 8350646696252627662,
       "questIDLow:4": -6507863920533114219,
       "sizeX:3": 24,
@@ -3260,7 +3268,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Craft 8 §6Basic Item Pipes§r.\n\n1. Recipe: 6 bronze plates, 2 glass panes and a hopper make 8 (the assembler needs half the plates and panes).\n2. A pipe joins other Valier pipes of its kind (any tier) and every block beside it that has an inventory.\n3. Where a pipe touches a block, a coloured plate shows that §6face's§r mode. New faces are green: Provide.\n4. A wrench: sneak-right-click an arm to close that side, or the pipe's centre to pick the pipe up. Pickaxes break pipes too.\n\n[note]Pipes never join a block in someone else's claim.[/note]",
+     "desc:8": "§eGoal:§r Craft 8 §6Basic Item Pipes§r.\n\n1. Recipe: 6 bronze plates, 2 glass panes and a hopper make 8 (the assembler needs half the plates and panes).\n2. A pipe joins other Valier pipes of its kind (any tier) and every block beside it that has an inventory.\n3. Where a pipe touches a block, a coloured plate shows that §6face's§r mode. New faces are green: Provide.\n4. A wrench: sneak-right-click an arm to close that side, or the pipe's centre to pick the pipe up. Pickaxes break pipes too.\n\n[note]Pipes never join a block in someone else's claim.[/note]\n\nThe runes on a pipe glow in the colour of what it carries: teal for items, blue for fluids, violet for essentia.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -5282,7 +5290,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Craft a §6Valier Barrel§r.\n\n1. Recipe: 4 wood slabs, 4 planks and a chest. It holds 64 stacks of one item and shows the item and its count on the front.\n2. Right-click puts the held stack in. A quick second right-click puts in every matching item you carry.\n3. Left-click takes a stack. Sneak + left-click takes one.\n4. Hoppers, pipes and conveyors put items in and take them out. Comparators read how full it is.\n5. A wrench (sneaking) picks it up with everything in it. Broken any other way, it still drops as an item holding it all.",
+     "desc:8": "§eGoal:§r Craft a §6Valier Barrel§r.\n\n1. Recipe: 4 wood slabs, 4 planks and a chest. It holds 64 stacks of one item and shows the item and its count on the front.\n2. Right-click puts the held stack in. A quick second right-click puts in every matching item you carry.\n3. Left-click takes a stack. Sneak + left-click takes one.\n4. Hoppers, pipes and conveyors put items in and take them out. Comparators read how full it is.\n5. A wrench (sneaking) picks it up with everything in it. Broken any other way, it still drops as an item holding it all.\n6. It has six looks, §6Arcane§r among them: sneak and turn the mouse wheel with it in your hand, or press §6Look§r in its menu.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -9202,7 +9210,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eWhy§r\nA mob farm needs darkness, room and a way to kill, and its mobs slow the server down. A Loot Spawner makes the loot without the mob, and can throw away everything but the one item you came for.\n\n§eTry it§r\nFind a mob spawner. Sneak and right-click it with a §6Block of Diamond§r. Put a chest or a pipe against it.\n\n§eUse it§r\n1. Right-click it. On the §6Keep§r tab, click a slot with the item you want or drag it from NEI. All else is voided.\n2. The fewer items you name there, the faster it works: 2x for one, 1.5x for two.\n3. The + buttons add Looting (Blocks of Lapis) and Speed (Cursed Earth). XP bottles take a Block of Gold.\n4. A wrench picks it up with its mob and settings.\n\n§eCheck the result§r\nFor a wisp spawner, put one Ethereal Essence in Keep. Only essence arrives, of every aspect. The line under the slots says how fast it now is.\n\n§eIf it stalls§r\nThe top of the menu says why: nothing takes items beside it, or everything is full.",
+     "desc:8": "§eWhy§r\nA mob farm needs darkness, room and a way to kill, and its mobs slow the server down. A Loot Spawner makes the loot without the mob, and can throw away everything but the one item you came for.\n\n§eTry it§r\nFind a mob spawner. Sneak and right-click it with a §6Block of Diamond§r. Put a chest or a pipe against it.\n\n§eUse it§r\n1. Right-click it. On the §6Keep§r tab, click a slot with the item you want or drag it from NEI. All else is voided.\n2. The fewer items you name there, the faster it works: 2x for one, 1.5x for two.\n3. The + buttons add Looting (Blocks of Lapis) and Speed (Cursed Earth). XP bottles take a Block of Gold.\n4. A wrench picks it up with its mob and settings.\n5. Another mob? Catch it in a §6Soul Vial§r (EnderIO) and right-click the spawner with it, or press §6Soul§r in the menu. All its upgrades stay, and the empty vial comes back.\n\n§eCheck the result§r\nFor a wisp spawner, put one Ethereal Essence in Keep. Only essence arrives, of every aspect. The line under the slots says how fast it now is.\n\n§eIf it stalls§r\nThe top of the menu says why: nothing takes items beside it, or everything is full.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -9248,6 +9256,119 @@
     "0:10": {
      "index:3": 0,
      "taskID:8": "bq_standard:checkbox"
+    }
+   }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -6116582967261242733,
+     "questIDLow:4": -7353412893166052931
+    },
+    "1:10": {
+     "questIDHigh:4": 0,
+     "questIDLow:4": 160
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nParts, seeds, drops and tools: a few of each, and hundreds of kinds. A barrel for each would fill a hall. This one chest holds §6243 kinds§r, §616,384§r of each, and never ticks.\n\n§eMake it§r\nIn an assembler at HV, or by hand: an Obsidian Chest and a Dark Steel Chest from Iron Chests, an HV piston, thaumium plates and nichrome rods. NEI shows both ways.\n\n§eUse it§r\n1. Set it down and right-click it. Shift-click things in.\n2. §6Fill§r puts in everything you carry that it holds already. Your hotbar stays.\n3. Type in the search field, or @ and a mod's name. The two small buttons sort.\n4. Pipes and hoppers work on every side. With AE2, set a §6Storage Bus§r on it: the network sees every kind at its full number.\n\n§eCheck the result§r\nPut in two different things, break the chest and pick it up. Its text names what is in it. Set it down again: everything is still there.\n\n§eIf it stalls§r\nA new kind is refused when there are 243 already, and a kind it holds at 16,384. Give what you have most of a barrel of its own.",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:arcane_chest"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§5§lArcane Compressed Chest",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 1869748306861315447,
+   "questIDLow:4": -7384150740585489795,
+   "rewards:9": {
+    "0:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 0,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 2,
+       "OreDict:8": "",
+       "id:8": "enhancedlootbags:lootbag"
+      }
+     }
+    },
+    "1:10": {
+     "ignoreDisabled:1": 0,
+     "index:3": 1,
+     "rewardID:8": "bq_standard:item",
+     "rewards:9": {
+      "0:10": {
+       "Count:3": 10,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "dreamcraft:CoinDarkWizard"
+      }
+     }
+    }
+   },
+   "tasks:9": {
+    "0:10": {
+     "allowAnvil:1": 0,
+     "allowCraft:1": 1,
+     "allowCraftedFromStatistics:1": 0,
+     "allowSmelt:1": 1,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 0,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:arcane_chest"
+      }
+     },
+     "taskID:8": "bq_standard:crafting"
     }
    }
   },
@@ -43690,5 +43811,5 @@
    }
   }
  ],
- "version": "f2703ea0351a62ce"
+ "version": "dfc6d9e43df4d9ec"
 }

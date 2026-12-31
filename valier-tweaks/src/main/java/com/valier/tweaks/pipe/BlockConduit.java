@@ -32,13 +32,7 @@ public class BlockConduit extends BlockPipe {
         PipeTier.ASTRAL, PipeTier.CELESTIAL, PipeTier.COSMIC, PipeTier.ETERNAL, PipeTier.WIRELESS, PipeTier.WIRELESS_ASTRAL, PipeTier.WIRELESS_CELESTIAL,
         PipeTier.WIRELESS_COSMIC, PipeTier.WIRELESS_ETERNAL };
 
-    @SideOnly(Side.CLIENT)
-    private IIcon[] icons;
-    /**
-     * Client: a lane's tube, its glow strip (pulsing: an animated texture; steady), and the plate's lane icons (items,
-     * fluid, gas, essentia).
-     */
-    public IIcon tube, glow, glowStill, ring;
+    /** Client: the plate's lane icons (items, fluid, gas, essentia). */
     public final IIcon[] laneIcons = new IIcon[4];
 
     public BlockConduit() {
@@ -88,21 +82,14 @@ public class BlockConduit extends BlockPipe {
     @Override
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister reg) {
-        icons = new IIcon[PipeTier.COUNT];
-        for (int t = 0; t < PipeTier.COUNT; t++) icons[t] = reg.registerIcon(ValierTweaks.MODID + ":conduit_" + tierOf(t));
-        plate = reg.registerIcon(ValierTweaks.MODID + ":conduit_plate");
-        tube = reg.registerIcon(ValierTweaks.MODID + ":conduit_tube");
-        glow = reg.registerIcon(ValierTweaks.MODID + ":conduit_glow");
-        glowStill = reg.registerIcon(ValierTweaks.MODID + ":conduit_glow_still");
-        ring = reg.registerIcon(ValierTweaks.MODID + ":conduit_ring");
+        super.registerBlockIcons(reg);
         for (int k = 0; k < laneIcons.length; k++) laneIcons[k] = reg.registerIcon(ValierTweaks.MODID + ":conduit_icon_" + k);
-        blockIcon = icons[0];
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(int side, int meta) {
-        return icons[PipeTier.clamp(meta)];
+        return super.getIcon(side, tierOf(meta));
     }
 
     // ---- placing, neighbours, breaking ------------------------------------------------------------------------------

@@ -120,6 +120,11 @@ public class GuiLootSpawner extends ValierScreen {
         widgets.clear();
         upgrade(8, 37, LootMenu.LOOTING);
         upgrade(92, 37, LootMenu.SPEED);
+        Widget soul = add(xSize - 35, 3, 28, 12, b -> send(LootMenu.SOUL, 0, 0)); // 2.28.0
+        soul.text = () -> "Soul";
+        soul.colour = () -> 0xE6A0FF;
+        soul.tip = () -> lines(EnumChatFormatting.WHITE + "Change its mob", "Click: puts a filled soul vial from your", "inventory into it. It makes that mob's loot",
+            "from then on; the empty vial comes back.", EnumChatFormatting.GRAY + "Upgrades, filters and stored loot stay.");
         Widget xp = add(62, 51, 25, 12, b -> send(LootMenu.XP, 0, 0));
         xp.text = () -> c.xpItem == null && !c.xp ? "-" : c.xp ? "Yes" : "No";
         xp.colour = () -> c.xp ? 0x7CFC7C : 0xFF7070;

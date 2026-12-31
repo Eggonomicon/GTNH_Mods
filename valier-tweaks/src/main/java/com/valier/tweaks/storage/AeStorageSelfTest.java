@@ -307,6 +307,7 @@ public final class AeStorageSelfTest { // public: Forge calls its tick handler f
     static final long HUGE = 6_000_000_000L;
     TileFluidBarrel huge, hugeA, hugeB;
     TileSatchelDock dock, flask;
+    TileArcaneChest chest; // 2.28.0
     com.valier.tweaks.machine.TileMagicSource well;
     int hx;
 
@@ -332,6 +333,12 @@ public final class AeStorageSelfTest { // public: Forge calls its tick handler f
             cable(hx + 1, bz + 9 + 4 * i, ForgeDirection.WEST, bus(i == 0 ? ITEM : FLUID, 0));
             power(hx + 1, bz + 9 + 4 * i);
         }
+        put(hx, y, bz + 21, ModBlocks.arcaneChest, 0);
+        chest = (TileArcaneChest) world.getTileEntity(hx, y, bz + 21);
+        chest.put(new ItemStack(Items.iron_ingot), 9000, false);
+        chest.put(new ItemStack(Items.apple), 70, false);
+        cable(hx + 1, bz + 21, ForgeDirection.WEST, bus(ITEM, 0));
+        power(hx + 1, bz + 21);
         // An import bus takes what an Ember Well has made into the network's barrel
         put(hx, y, bz + 17, ModBlocks.magicSource, 0);
         well = (com.valier.tweaks.machine.TileMagicSource) world.getTileEntity(hx, y, bz + 17);
@@ -621,6 +628,12 @@ public final class AeStorageSelfTest { // public: Forge calls its tick handler f
         IAEStack<?> got = m == null ? null : take(m, ITEM, 300);
         SelfTest.check(seen == 500 && left == null && got != null && got.getStackSize() == 300 && dock.inv().counts[0] == 400,
             "a storage bus on a Satchel Dock shows all 500 iron ingots (" + seen + "), puts 200 in and takes 300 out (" + dock.inv().counts[0] + " left)");
+        m = monitor(ITEM, hx + 1, bz + 21);
+        seen = m == null ? -1 : seen(m, ITEM);
+        left = m == null ? null : m.injectItems(stack(ITEM, 8000), Actionable.MODULATE, new BaseActionSource());
+        got = m == null ? null : take(m, ITEM, 5000);
+        SelfTest.check(seen == 9000 && left != null && left.getStackSize() == 616 && got != null && got.getStackSize() == 5000 && chest.items() == 16_384 - 5000 + 70,
+            "a storage bus on an Arcane Compressed Chest shows all 9,000 iron ingots (" + seen + "), fills it up to 16,384 and takes 5,000 out at once (" + chest.items() + " items left)");
         m = monitor(FLUID, hx + 1, bz + 13);
         seen = m == null ? -1 : seen(m, FLUID);
         left = m == null ? null : m.injectItems(stack(FLUID, 1000), Actionable.MODULATE, new BaseActionSource());

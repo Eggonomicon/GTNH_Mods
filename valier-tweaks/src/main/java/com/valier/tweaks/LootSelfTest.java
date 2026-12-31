@@ -761,6 +761,8 @@ public final class LootSelfTest {
             player.inventory.setInventorySlotContents(0, null);
         }
 
+        if (cpw.mods.fml.common.Loader.isModLoaded("EnderIO")) vials(l1, g1); // 2.28.0
+
         // Every side: the chest below is full, so the loot goes into the chest beside it.
         LootSpawnerTile lo = lootSpawner(o1, "Cow");
         world.setBlock(o1[0], y - 1, o1[2], Blocks.chest);
@@ -1590,5 +1592,83 @@ public final class LootSelfTest {
         for (Object o : world.getEntitiesWithinAABB(EntityItem.class,
             AxisAlignedBB.getBoundingBox(p[0] - 10, p[1] - 4, p[2] - 10, p[0] + 10, p[1] + 4, p[2] + 10)))
             ((EntityItem) o).setDead();
+    }
+
+    /** 2.28.0: a filled soul vial changes a loot spawner's mob: sneaking or not, from the menu, and as an item. */
+    private void vials(LootSpawnerTile l, int[] at) {
+        crazypants.enderio.item.ItemSoulVessel vessel = crazypants.enderio.EnderIO.itemSoulVessel;
+        net.minecraft.entity.player.InventoryPlayer inv = player.inventory;
+        ItemStack[] before = inv.mainInventory.clone();
+        String[] blocked = TweaksConfig.lootSpawnerBlockedMobs;
+        try {
+            java.util.Arrays.fill(inv.mainInventory, null);
+            l.looting.blocks = 3;
+            l.voids.set(0, new ItemStack(Items.arrow));
+            int kept = countHeld(l, Items.rotten_flesh);
+            inv.setInventorySlotContents(0, vessel.createVesselWithEntityStub("Creeper"));
+            said[0] = null;
+            player.setSneaking(true);
+            PlayerInteractEvent ev = click(at);
+            ItemStack left = inv.getStackInSlot(0);
+            SelfTest.check(ev.isCanceled() && te(at) == l && "Creeper".equals(l.logic()
+                .getEntityNameToSpawn()) && l.candidates.size() == 1 && l.candidates.get(0).egg && left != null && left.getItem() == vessel && !vessel.containsSoul(left) && left.stackSize == 1
+                && said[0].contains("Creeper"), "a creeper's soul vial makes a loot spawner a creeper one, the empty vial comes back (" + said[0] + ")");
+            SelfTest.check(l.looting.blocks == 3 && l.noDamaged && l.voids.entries() == 1 && countHeld(l, Items.rotten_flesh) == kept,
+                "its upgrades, filters and what it was keeping stay");
+            ItemStack wither = vessel.createVesselWithEntityStub("Skeleton");
+            wither.getTagCompound()
+                .setByte("SkeletonType", (byte) 1);
+            wither.getTagCompound()
+                .setString("CustomName", "Bob");
+            wither.stackSize = 2;
+            inv.setInventorySlotContents(0, wither);
+            player.setSneaking(false);
+            SoulVials.use(player, l, 0); // as the block does for a real player (it knows a test's from one)
+            boolean back = false;
+            for (int i = 1; i < 36; i++) back |= inv.getStackInSlot(i) != null && inv.getStackInSlot(i)
+                .getItem() == vessel && !vessel.containsSoul(inv.getStackInSlot(i));
+            net.minecraft.nbt.NBTTagCompound props = l.candidates.get(0).props;
+            SelfTest.check(inv.getStackInSlot(0).stackSize == 1 && back && props.getByte("SkeletonType") == 1 && props.func_150296_c()
+                .size() == 1, "without sneaking too: a wither skeleton stays one, nothing else of it counts (" + said[0] + ", " + props + ")");
+            boolean coal = false, bone = false;
+            for (int i = 0; i < 60; i++) for (ItemStack d : MobLoot.roll((net.minecraft.world.WorldServer) world, at[0], at[1], at[2], l.candidates.get(0))) {
+                coal |= d.getItem() == Items.coal;
+                bone |= d.getItem() == Items.bone;
+            }
+            SelfTest.check(coal && bone, "it makes a wither skeleton's loot (coal " + coal + ", bones " + bone + ")");
+            NBTTagCompound tag = new NBTTagCompound();
+            l.writeToNBT(tag);
+            LootSpawnerTile copy = new LootSpawnerTile();
+            copy.readFromNBT(tag);
+            SelfTest.check(copy.candidates.get(0).props.getByte("SkeletonType") == 1 && copy.looting.blocks == 3, "and is one after a save");
+            said[0] = null;
+            SoulVials.useAny(player, l);
+            SelfTest.check(inv.getStackInSlot(0).stackSize == 1 && said[0].contains("already"), "the menu's Soul button uses nothing on the same mob (" + said[0] + ")");
+            inv.setInventorySlotContents(7, vessel.createVesselWithEntityStub("Zombie"));
+            SoulVials.useAny(player, l);
+            SelfTest.check(inv.getStackInSlot(0).stackSize == 1 && "Zombie".equals(l.logic()
+                .getEntityNameToSpawn()) && l.candidates.get(0).egg, "it takes the next vial whose mob is another (" + said[0] + ")");
+            java.util.Arrays.fill(inv.mainInventory, null);
+            said[0] = null;
+            SoulVials.useAny(player, l);
+            SelfTest.check(said[0].contains("soul vial"), "with none it says how to get one (" + said[0] + ")");
+            TweaksConfig.lootSpawnerBlockedMobs = new String[] { "Creeper" };
+            inv.setInventorySlotContents(0, vessel.createVesselWithEntityStub("Creeper"));
+            SoulVials.use(player, l, 0); // a fake player's click is refused before that
+            SelfTest.check(vessel.containsSoul(inv.getStackInSlot(0)) && "Zombie".equals(l.logic()
+                .getEntityNameToSpawn()) && said[0].contains("isn't allowed"), "a blocked mob's vial is refused and stays full (" + said[0] + ")");
+            ItemStack item = LootSpawners.toItem(l), none = SoulVials.reset(item, inv.getStackInSlot(0)), spider = SoulVials.reset(item, vessel.createVesselWithEntityStub("Spider"));
+            LootSpawnerTile made = new LootSpawnerTile();
+            made.readFromNBT(LootSpawners.savedSpawner(spider));
+            SelfTest.check(none == null && SoulVials.reset(item, vessel.createVesselWithEntityStub("Zombie")) == null && "Spider".equals(made.logic()
+                .getEntityNameToSpawn()) && made.looting.blocks == 3 && made.noDamaged && made.voids.entries() == 1 && spider.getDisplayName()
+                    .contains("Spider"), "as an item too, for the Arcane Soul Vessel: all that is in it stays (" + spider.getDisplayName() + ")");
+        } finally {
+            TweaksConfig.lootSpawnerBlockedMobs = blocked;
+            System.arraycopy(before, 0, inv.mainInventory, 0, before.length);
+            player.setSneaking(true);
+            l.looting.blocks = 0;
+            l.voids.clear();
+        }
     }
 }

@@ -1,8 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_5:14
-  - valiertweaks:arcane_machine_5:15
-  - valiertweaks:arcane_machine_6:0
 navigation:
   title: "Taming the power line"
   parent: index.md

@@ -139,8 +139,8 @@ public final class BarrelSkinSelfTest {
         m.apply(player, BarrelMenu.SKIN, -1, 0, null, null);
         m.apply(player, BarrelMenu.SKIN, -1, 0, null, null);
         SelfTest.check(
-            one == BarrelSkin.DARK && two == BarrelSkin.HULL && t.skin == BarrelSkin.SCIFI,
-            "Look steps to Dark oak, then Machine hull; back three, round to Sci-fi (" + one
+            one == BarrelSkin.DARK && two == BarrelSkin.HULL && t.skin == BarrelSkin.ARCANE,
+            "Look steps to Dark oak, then Machine hull; back three, round to Arcane (" + one
                 + ", "
                 + two
                 + ", "
@@ -148,7 +148,7 @@ public final class BarrelSkinSelfTest {
                 + ")");
         BarrelMenu screen = BarrelMenu.client(player, world, t.xCoord, t.yCoord, t.zCoord);
         screen.receive(m.state(player));
-        SelfTest.check(screen.skin == BarrelSkin.SCIFI, "the barrel's screen gets its skin");
+        SelfTest.check(screen.skin == BarrelSkin.ARCANE, "the barrel's screen gets its skin");
         SelfTest.DenyBreaks guard = new SelfTest.DenyBreaks();
         MinecraftForge.EVENT_BUS.register(guard);
         Object refused;
@@ -159,7 +159,7 @@ public final class BarrelSkinSelfTest {
             MinecraftForge.EVENT_BUS.unregister(guard);
         }
         SelfTest.check(
-            refused == null && t.skin == BarrelSkin.SCIFI,
+            refused == null && t.skin == BarrelSkin.ARCANE,
             "where a claim protects a barrel, its menu doesn't open and Look does nothing");
 
         TileBarrelController c = controller(bx + 4, y, bz + 4);
@@ -175,8 +175,8 @@ public final class BarrelSkinSelfTest {
         BarrelControllerMenu cscreen = BarrelControllerMenu.client(player, world, c.xCoord, c.yCoord, c.zCoord);
         cscreen.receive(cm.state());
         SelfTest.check(
-            first == BarrelSkin.SCIFI && c.skin == BarrelSkin.DARK && cscreen.skin == BarrelSkin.DARK && fillAlone,
-            "the controller's Look goes back round to Sci-fi, then on to Dark oak; its screen gets it; Fill empty stays off");
+            first == BarrelSkin.ARCANE && c.skin == BarrelSkin.DARK && cscreen.skin == BarrelSkin.DARK && fillAlone,
+            "the controller's Look goes back round to Arcane, then on to Dark oak; its screen gets it; Fill empty stays off");
         guard = new SelfTest.DenyBreaks();
         MinecraftForge.EVENT_BUS.register(guard);
         try {
@@ -194,7 +194,7 @@ public final class BarrelSkinSelfTest {
     // ------------------------------------------------------------------------------
 
     void wheel() {
-        ItemStack stack = BarrelSkin.set(new ItemStack(ModBlocks.barrel, 5, BarrelTier.LV), BarrelSkin.GILDED);
+        ItemStack stack = BarrelSkin.set(new ItemStack(ModBlocks.barrel, 5, BarrelTier.LV), BarrelSkin.SCIFI);
         hold(stack);
         boolean a = BarrelSkin.scrollHeld(player, 1);
         int next = BarrelSkin.of(player.getHeldItem());
@@ -204,8 +204,8 @@ public final class BarrelSkinSelfTest {
         BarrelSkin.scrollHeld(player, -1);
         ItemStack after = player.getHeldItem();
         SelfTest.check(
-            a && next == BarrelSkin.SCIFI && bare && BarrelSkin.of(after) == BarrelSkin.SCIFI && after.stackSize == 5,
-            "sneak + wheel on 5 Gilded LV barrels in the hand: Sci-fi, round to Classic (no tag left), back to Sci-fi, all 5");
+            a && next == BarrelSkin.ARCANE && bare && BarrelSkin.of(after) == BarrelSkin.ARCANE && after.stackSize == 5,
+            "sneak + wheel on 5 Sci-fi LV barrels in the hand: Arcane, round to Classic (no tag left), back to Arcane, all 5");
         ItemStack holding = new ItemStack(ModBlocks.barrel, 1, BarrelTier.BASIC);
         NBTTagCompound root = new NBTTagCompound(), tag = new NBTTagCompound();
         tag.setString("Channel", "selftest-held");
@@ -220,7 +220,7 @@ public final class BarrelSkinSelfTest {
         hold(new ItemStack(Items.iron_ingot, 3));
         boolean other = BarrelSkin.scrollHeld(player, 1);
         SelfTest.check(
-            BarrelSkin.of(holding) == BarrelSkin.SCIFI && kept != null
+            BarrelSkin.of(holding) == BarrelSkin.ARCANE && kept != null
                 && "selftest-held".equals(kept.getString("Channel"))
                 && ctrl == BarrelSkin.DARK
                 && !other

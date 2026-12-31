@@ -1,7 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_5:8
-  - valiertweaks:arcane_machine_5:9
 navigation:
   title: "A hot plate and a cold counter"
   parent: index.md

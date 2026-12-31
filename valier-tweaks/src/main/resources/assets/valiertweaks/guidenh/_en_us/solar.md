@@ -1,8 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_5:5
-  - valiertweaks:arcane_machine_5:6
-  - valiertweaks:arcane_machine_5:7
 navigation:
   title: "Harnessing daylight"
   parent: index.md

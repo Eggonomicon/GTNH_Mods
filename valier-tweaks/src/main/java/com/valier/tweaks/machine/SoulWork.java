@@ -37,6 +37,7 @@ final class SoulWork extends SoloWork {
 
     private boolean fits(int place, ItemStack s) {
         if (s == null || s.getItem() == null) return false;
+        if (souls && place == 1 && com.valier.tweaks.SoulVials.isSpawner(s)) return true; // 2.28.0
         MachineRecipeInput in = MachineRecipeInput.create(place, one(s));
         for (IMachineRecipe r : recipes()) if (r.isValidInput(in)) return true;
         return false;
@@ -71,7 +72,7 @@ final class SoulWork extends SoloWork {
     @Override
     String note(TileSoloMachine m) {
         if (!souls) return m.slots[PAINT] == null ? "What it shall look like goes in the last slot" : "Up to 64 at once";
-        return m.why == TileSoloMachine.LACKS ? "A filled soul vial, what it goes into, and liquid experience" : "Half the experience";
+        return m.why == TileSoloMachine.LACKS ? "A filled soul vial, what it goes into (a loot spawner too), and liquid experience" : "Half the experience";
     }
 
     @Override
@@ -116,6 +117,18 @@ final class SoulWork extends SoloWork {
             if (!EnderIO.itemSoulVessel.containsSoul(vial)) continue;
             if (all == null) all = recipes();
             String mob = EnderIO.itemSoulVessel.getMobTypeFromStack(vial);
+            for (int k = 0; k < TileRecipeMachine.IN; k++) if (com.valier.tweaks.SoulVials.isSpawner(m.slots[k])) { // 2.28.0
+                ItemStack made = com.valier.tweaks.SoulVials.reset(m.slots[k], vial);
+                if (made == null) continue;
+                List<ItemStack> out = new ArrayList<>(java.util.Arrays.asList(made, com.valier.tweaks.SoulVials.empty(1)));
+                if (!m.fits(out.toArray(new ItemStack[0]), null, 1)) {
+                    m.why = TileRecipeMachine.FULL;
+                    return null;
+                }
+                m.slots[k].stackSize--;
+                m.slots[i].stackSize--;
+                return job(m, out, 1, RESET, false);
+            }
             for (int k = 0; k < TileRecipeMachine.IN; k++) if (m.slots[k] != null && !EnderIO.itemSoulVessel.containsSoul(m.slots[k])) {
                 MachineRecipeInput[] in = { MachineRecipeInput.create(0, one(vial)), MachineRecipeInput.create(1, one(m.slots[k])) };
                 for (IMachineRecipe r : all) if (r instanceof ISoulBinderRecipe && r.isRecipe(in)) {
@@ -165,8 +178,16 @@ final class SoulWork extends SoloWork {
     }
 
     private static TileRecipeMachine.Job job(TileSoloMachine m, List<ItemStack> out, int p, double eu) {
+        return job(m, out, p, eu, true);
+    }
+
+    /** What a loot spawner's new soul takes, in EU: a second on MV. No experience. */
+    static final double RESET = 2560;
+
+    private static TileRecipeMachine.Job job(TileSoloMachine m, List<ItemStack> out, int p, double eu, boolean more) {
         TileRecipeMachine.Job j = new TileRecipeMachine.Job();
-        out.add(out.get(0).copy()); // on magic, now and then once more
+        // On magic, now and then once more; never a second loot spawner, with all that was put into it: a vial
+        out.add(out.get(more ? 0 : out.size() - 1).copy());
         j.out = out.toArray(new ItemStack[0]);
         j.chance = new int[j.out.length];
         java.util.Arrays.fill(j.chance, 0, j.chance.length - 1, 10_000);

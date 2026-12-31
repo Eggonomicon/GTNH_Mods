@@ -51,67 +51,54 @@ public class ItemBlockSoloMachine extends ItemBlock {
             return;
         }
         if (k == SoloKind.ITEM_ROUTER || k == SoloKind.RECIPE_FILTER) {
-            tip.add(g + k.tip());
             tip.add(l + "Only a paid transfer shows the violet ring.");
             return;
         }
         if (k == SoloKind.BUCK || k == SoloKind.DIODE || k == SoloKind.WET_TRANSFORMER) {
-            tip.add(g + k.tip());
             tip.add(l + "Drain before changing voltage. Paid magic fills a shortfall within capacity.");
             return;
         }
         if (k == SoloKind.GEOTHERMAL) {
-            tip.add(g + k.tip());
             tip.add(l + "Insert hot dust or pipe lava. Match the front load to the voltage core.");
             return;
         }
         if (TileEngraving.handles(k)) {
-            tip.add(g + k.tip());
             tip.add(l + "Click with an empty hand to choose what it does, then with the item. It needs no power.");
             return;
         }
         if (k == SoloKind.AUTO_CHISEL || k == SoloKind.DRAWER_FRAMER) {
-            tip.add(g + k.tip());
             tip.add(l + "Two at once at LV, one more with each better core. 20% less EU than GregTech's.");
             return;
         }
         if (PowerRules.isotope(k)) {
-            tip.add(g + k.tip());
             tip.add(l + "4 A out of the front, up to 16 A on magic. Use wire that carries it.");
             return;
         }
         if (k == SoloKind.SEISMIC) {
-            tip.add(g + k.tip());
             tip.add(l + "Click with one blank data stick, with the TNT in the hotbar slot to its right. It needs no EU.");
             return;
         }
         if (TileSignal.handles(k)) {
-            tip.add(g + k.tip());
             tip.add(l + (k == SoloKind.OWNER_DETECTOR ? "Redstone 15 while its owner is there. Others can see it." : "Shines as strongly as the redstone beside it. No core."));
             return;
         }
         if (PowerRules.vesper(k) != 0) {
-            tip.add(g + k.tip());
             tip.add(l + "Fixed voltage. Front output up to 16 A with magic. Leave space for returns.");
             return;
         }
         if (k == SoloKind.LOCKER) {
-            tip.add(g + k.tip());
             tip.add(l + "A voltage core lets it charge better armour, 16 A at its back. Take the suit out before breaking it.");
             return;
         }
         if (k == SoloKind.TESSERACT_GENERATOR || k == SoloKind.TESSERACT_TERMINAL) {
-            tip.add(g + k.tip());
             tip.add(l + (k == SoloKind.TESSERACT_GENERATOR ? "Takes 164 EU/t for each mirror in use, four times that to another dimension." : "Needs no power itself. The anchor pays."));
             return;
         }
         if (k == SoloKind.BEAM) {
-            tip.add(g + k.tip());
             tip.add(l + "HV as crafted, a voltage core for more. Set the receiver's coordinates in Tags.");
             return;
         }
         if (PowerRules.storm(k)) {
-            tip.add(g + k.tip());
             tip.add(l + (k==SoloKind.LIGHTNING ? "Front output up to 512 A HV. Never feed a weak circuit." :
                 "Front output 2 A LV, up to 8 A on boost. Removes all enchants."));
             return;

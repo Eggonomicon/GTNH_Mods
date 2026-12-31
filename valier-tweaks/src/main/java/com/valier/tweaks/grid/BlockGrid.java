@@ -41,10 +41,7 @@ public class BlockGrid extends BlockContainer {
 
     public final int kind;
     @SideOnly(Side.CLIENT)
-    private IIcon[] icons, armIcons;
-    /** The ring of light drawn in a block's network colour ({@code client.RenderGrid}). */
-    @SideOnly(Side.CLIENT)
-    public static IIcon light;
+    private IIcon chips;
     /** Set by the client proxy (players' computers only). */
     public static int renderId = -1;
 
@@ -52,7 +49,7 @@ public class BlockGrid extends BlockContainer {
         super(Material.iron);
         this.kind = kind;
         // Block's constructor asked isOpaqueCube() before kind was set: plugs and points are small, the others full.
-        opaque = !node();
+        opaque = false;
         lightOpacity = node() ? 0 : 255;
         setHardness(4.0F);
         setResistance(20.0F);
@@ -69,13 +66,29 @@ public class BlockGrid extends BlockContainer {
     /** A node's core spans 4 to 12 pixels, its arms 6 to 10, the plates at their ends 5 to 11 (one pixel thick). */
     public static final float CORE = 4 / 16F, ARM = 6 / 16F, PLATE = 5 / 16F;
 
+    /** Its model's name ({@code client.RenderGrid}). */
+    public String model() {
+        return NAMES[kind];
+    }
+
+    /** 2.28.0: none hides what is beside it; the full ones still bear torches, covers and the like on every side. */
     @Override
     public boolean isOpaqueCube() {
-        return !node();
+        return false;
     }
 
     @Override
     public boolean renderAsNormalBlock() {
+        return false;
+    }
+
+    @Override
+    public boolean isNormalCube(IBlockAccess w, int x, int y, int z) {
+        return !node();
+    }
+
+    @Override
+    public boolean isSideSolid(IBlockAccess w, int x, int y, int z, ForgeDirection side) {
         return !node();
     }
 
@@ -184,20 +197,7 @@ public class BlockGrid extends BlockContainer {
     @Override
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister r) {
-        icons = new IIcon[tiers()];
-        for (int t = 0; t < tiers(); t++) icons[t] = r.registerIcon(ValierTweaks.MODID + ":" + NAMES[kind] + (tiers() > 1 ? "_" + t : ""));
-        blockIcon = icons[0];
-        light = r.registerIcon(ValierTweaks.MODID + ":grid_light");
-        if (node()) {
-            armIcons = new IIcon[tiers()];
-            for (int t = 0; t < tiers(); t++) armIcons[t] = r.registerIcon(ValierTweaks.MODID + ":grid_arm_" + t);
-        }
-    }
-
-    /** A node's arm (and plate) texture: the tier's colour down the middle. */
-    @SideOnly(Side.CLIENT)
-    public IIcon arm(int meta) {
-        return armIcons == null ? getIcon(0, meta) : armIcons[Math.max(0, Math.min(armIcons.length - 1, meta))];
+        chips = blockIcon = r.registerIcon(ValierTweaks.MODID + ":pipe_plate"); // as it breaks
     }
 
     @Override
@@ -208,7 +208,7 @@ public class BlockGrid extends BlockContainer {
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(int side, int meta) {
-        return icons[Math.max(0, Math.min(icons.length - 1, meta))];
+        return chips;
     }
 
     @Override

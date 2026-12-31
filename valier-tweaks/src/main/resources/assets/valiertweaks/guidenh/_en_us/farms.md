@@ -1,6 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_5:2
 navigation:
   title: "Growing crops and trees"
   parent: index.md

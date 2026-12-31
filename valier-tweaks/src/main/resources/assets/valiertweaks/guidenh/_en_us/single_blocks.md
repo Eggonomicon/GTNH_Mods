@@ -1,43 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine:0
-  - valiertweaks:arcane_machine:1
-  - valiertweaks:arcane_machine:2
-  - valiertweaks:arcane_machine:3
-  - valiertweaks:arcane_machine:4
-  - valiertweaks:arcane_machine:5
-  - valiertweaks:arcane_machine:6
-  - valiertweaks:arcane_machine:7
-  - valiertweaks:arcane_machine:8
-  - valiertweaks:arcane_machine:9
-  - valiertweaks:arcane_machine:10
-  - valiertweaks:arcane_machine:11
-  - valiertweaks:arcane_machine:12
-  - valiertweaks:arcane_machine:13
-  - valiertweaks:arcane_machine:14
-  - valiertweaks:arcane_machine:15
-  - valiertweaks:arcane_machine_2:0
-  - valiertweaks:arcane_machine_2:1
-  - valiertweaks:arcane_machine_2:2
-  - valiertweaks:arcane_machine_2:3
-  - valiertweaks:arcane_machine_2:4
-  - valiertweaks:arcane_machine_2:5
-  - valiertweaks:arcane_machine_2:6
-  - valiertweaks:arcane_machine_2:7
-  - valiertweaks:arcane_machine_2:8
-  - valiertweaks:arcane_machine_2:9
-  - valiertweaks:arcane_machine_2:10
-  - valiertweaks:arcane_machine_2:11
-  - valiertweaks:arcane_machine_2:12
-  - valiertweaks:arcane_machine_2:13
-  - valiertweaks:arcane_machine_2:14
-  - valiertweaks:arcane_machine_2:15
-  - valiertweaks:arcane_machine_3:0
-  - valiertweaks:arcane_machine_3:1
-  - valiertweaks:arcane_machine_3:2
-  - valiertweaks:arcane_machine_3:3
-  - valiertweaks:arcane_machine_3:4
-  - valiertweaks:arcane_machine_3:6
 navigation:
   title: "Arcane Single Block Machines"
   parent: index.md
@@ -47,7 +8,7 @@ navigation:
 
 # Arcane Single Block Machines
 
-Most of them run GregTech's own recipes, and you find those in the same NEI pages. [The rest](special_blocks.md) have work of their own.
+Most of them run GregTech's own recipes, and you find those in the same NEI pages. The rest have work of their own.
 
 | Beside GregTech's machine of the same tier | |
 | --- | --- |
@@ -62,54 +23,6 @@ Most of them run GregTech's own recipes, and you find those in the same NEI page
 - **Programmed circuit:** set the number in its menu, no item needed.
 - **Mixer, Electrolyzer and Centrifuge** take and give fluids by pipe, or in cells. A button in the menu chooses.
 - **Cleanroom and low gravity** recipes need the same things as in GregTech's machines.
-
-See [Power and clean air](power.md) for the generators, storage, transformer and pollution machines. They have separate rates and charge costs.
-
-See [Oil and wood gas](oil.md) for the MV Dehydrator. Its boost needs magical charge.
-
-See [Ore and byproducts](ore.md) for the LV Prospector.
-
-See [Growing crops and trees](farms.md) for the LV Crop Manager.
-
-[Making your first copy](mass.md) starts with scrap, amplifier and power.
-
-[Harnessing daylight](solar.md) covers both solar boilers and the Dawn Panel.
-
-[A hot plate and a cold counter](culinary.md) explains safe heating, service and daily orders.
-
-[Seed genetics](genetics.md) covers seed stock, parent costs and reusable data orbs.
-
-[Controlled power](grid.md) explains fixed-current and voltage routes.
-
-[Item routing](routing.md) explains sample controls, target counts and recipes.
-
-[Caldera](geothermal.md) sends electricity through the front.
-
-[Liquid generators](fuels.md) burn acid, rocket fuel or plasma.
-
-[Finishing blocks](finishing.md) covers carvings and drawer inlays.
-
-[Solid generators](isotopes.md) explains pellet voltage, bolt recovery and load tests.
-
-[Personal workbenches](engraving.md) explains holding, installing and extracting parts.
-
-[Reactor grades](reactor_grades.md) lists the fuel shapes and return lanes.
-
-[Echo Sounder](survey.md) explains loaded survey coverage and stick recovery.
-
-[Dewglass Lab](bio.md) explains the ordinary inventory and recipe limits.
-
-[Rune Siphon and Storm Spire](storm.md) covers fixed-voltage enchantment and storm power.
-
-[Beacon and Lantern](signals.md) shows how to pair a presence signal with a lamp.
-
-[Vesper generators](conversion.md) turn magical fuel into fixed-voltage EU.
-
-[Aegis Locker](locker.md) explains swapping a suit and charging at ULV.
-
-[Lumen Bridge](transfer.md) sends power to a far block without a cable.
-
-[A paired Fold link](tesseract.md) moves one stack or one fluid directly between machines.
 
 ## Overclocking with magic
 
@@ -127,60 +40,57 @@ Put blaze powder, Ember, shards or wisp essence in the machine, name a barrel of
 - **Tags:** write the name of a linked Valier Barrel or fluid barrel on the menu's **Tags** page. It takes from that barrel and gives to it, with no pipes. Several names go in one box with commas between them. Wireless pipe faces with the tag work too.
 - **Filter:** the six filter places limit what it takes. Empty means everything it can use.
 
-See [Processing salt](salt_processing.md) for the two reactor salt machines.
-
 ## All of them
 
-| Machine | Does what |
-| --- | --- |
-| <ItemImage id="valiertweaks:arcane_machine:0"/> <ItemLink id="valiertweaks:arcane_machine:0"/> | Bending Machine |
-| <ItemImage id="valiertweaks:arcane_machine:1"/> <ItemLink id="valiertweaks:arcane_machine:1"/> | Extruder |
-| <ItemImage id="valiertweaks:arcane_machine:2"/> <ItemLink id="valiertweaks:arcane_machine:2"/> | Lathe |
-| <ItemImage id="valiertweaks:arcane_machine:3"/> <ItemLink id="valiertweaks:arcane_machine:3"/> | Wiremill |
-| <ItemImage id="valiertweaks:arcane_machine:4"/> <ItemLink id="valiertweaks:arcane_machine:4"/> | Cutting Machine |
-| <ItemImage id="valiertweaks:arcane_machine:5"/> <ItemLink id="valiertweaks:arcane_machine:5"/> | Forming Press |
-| <ItemImage id="valiertweaks:arcane_machine:6"/> <ItemLink id="valiertweaks:arcane_machine:6"/> | Thermal Centrifuge |
-| <ItemImage id="valiertweaks:arcane_machine:7"/> <ItemLink id="valiertweaks:arcane_machine:7"/> | Electromagnetic Separator |
-| <ItemImage id="valiertweaks:arcane_machine:8"/> <ItemLink id="valiertweaks:arcane_machine:8"/> | Polarizer |
-| <ItemImage id="valiertweaks:arcane_machine:9"/> <ItemLink id="valiertweaks:arcane_machine:9"/> | Chemical Reactor |
-| <ItemImage id="valiertweaks:arcane_machine:10"/> <ItemLink id="valiertweaks:arcane_machine:10"/> | Arc Furnace |
-| <ItemImage id="valiertweaks:arcane_machine:11"/> <ItemLink id="valiertweaks:arcane_machine:11"/> | Recycler |
-| <ItemImage id="valiertweaks:arcane_machine:12"/> <ItemLink id="valiertweaks:arcane_machine:12"/> | Assembler |
-| <ItemImage id="valiertweaks:arcane_machine:13"/> <ItemLink id="valiertweaks:arcane_machine:13"/> | Circuit Assembler |
-| <ItemImage id="valiertweaks:arcane_machine:14"/> <ItemLink id="valiertweaks:arcane_machine:14"/> | Laser Engraver |
-| <ItemImage id="valiertweaks:arcane_machine:15"/> <ItemLink id="valiertweaks:arcane_machine:15"/> | Canner · [fluid handling](early_processing.md) |
-| <ItemImage id="valiertweaks:arcane_machine_2:0"/> <ItemLink id="valiertweaks:arcane_machine_2:0"/> | Packaging Unit |
-| <ItemImage id="valiertweaks:arcane_machine_2:1"/> <ItemLink id="valiertweaks:arcane_machine_2:1"/> | Autoclave |
-| <ItemImage id="valiertweaks:arcane_machine_2:2"/> <ItemLink id="valiertweaks:arcane_machine_2:2"/> | Unpackager |
-| <ItemImage id="valiertweaks:arcane_machine_2:3"/> <ItemLink id="valiertweaks:arcane_machine_2:3"/> | Furnace |
-| <ItemImage id="valiertweaks:arcane_machine_2:4"/> <ItemLink id="valiertweaks:arcane_machine_2:4"/> | Macerator |
-| <ItemImage id="valiertweaks:arcane_machine_2:5"/> <ItemLink id="valiertweaks:arcane_machine_2:5"/> | Compressor |
-| <ItemImage id="valiertweaks:arcane_machine_2:6"/> <ItemLink id="valiertweaks:arcane_machine_2:6"/> | Extractor |
-| <ItemImage id="valiertweaks:arcane_machine_2:7"/> <ItemLink id="valiertweaks:arcane_machine_2:7"/> | Mixer |
-| <ItemImage id="valiertweaks:arcane_machine_2:8"/> <ItemLink id="valiertweaks:arcane_machine_2:8"/> | Alloy Smelter |
-| <ItemImage id="valiertweaks:arcane_machine_2:9"/> <ItemLink id="valiertweaks:arcane_machine_2:9"/> | Chemical Bath |
-| <ItemImage id="valiertweaks:arcane_machine_2:10"/> <ItemLink id="valiertweaks:arcane_machine_2:10"/> | Distillery |
-| <ItemImage id="valiertweaks:arcane_machine_2:11"/> <ItemLink id="valiertweaks:arcane_machine_2:11"/> | Electrolyzer |
-| <ItemImage id="valiertweaks:arcane_machine_2:12"/> <ItemLink id="valiertweaks:arcane_machine_2:12"/> | Centrifuge |
-| <ItemImage id="valiertweaks:arcane_machine_2:13"/> <ItemLink id="valiertweaks:arcane_machine_2:13"/> | Fluid Heater |
-| <ItemImage id="valiertweaks:arcane_machine_2:14"/> <ItemLink id="valiertweaks:arcane_machine_2:14"/> | Fluid Cooler |
-| <ItemImage id="valiertweaks:arcane_machine_2:15"/> <ItemLink id="valiertweaks:arcane_machine_2:15"/> | Sledgehammer |
-| <ItemImage id="valiertweaks:arcane_machine_3:0"/> <ItemLink id="valiertweaks:arcane_machine_3:0"/> | 3D Printer |
-| <ItemImage id="valiertweaks:arcane_machine_3:1"/> <ItemLink id="valiertweaks:arcane_machine_3:1"/> | Fermenter |
-| <ItemImage id="valiertweaks:arcane_machine_3:2"/> <ItemLink id="valiertweaks:arcane_machine_3:2"/> | Brewer |
-| <ItemImage id="valiertweaks:arcane_machine_3:3"/> <ItemLink id="valiertweaks:arcane_machine_3:3"/> | Void Freezer |
-| <ItemImage id="valiertweaks:arcane_machine_3:4"/> <ItemLink id="valiertweaks:arcane_machine_3:4"/> | Void Compressor |
-| <ItemImage id="valiertweaks:arcane_machine_3:5"/> <ItemLink id="valiertweaks:arcane_machine_3:5"/> | Rolling Machine |
-| <ItemImage id="valiertweaks:arcane_machine_3:6"/> <ItemLink id="valiertweaks:arcane_machine_3:6"/> | Plating Machine |
-| <ItemImage id="valiertweaks:arcane_machine_3:7"/> <ItemLink id="valiertweaks:arcane_machine_3:7"/> | Material Press |
-| <ItemImage id="valiertweaks:arcane_machine_3:8"/> <ItemLink id="valiertweaks:arcane_machine_3:8"/> | Worktable |
-| <ItemImage id="valiertweaks:arcane_machine_3:9"/> <ItemLink id="valiertweaks:arcane_machine_3:9"/> | Bacterial Vat |
-| <ItemImage id="valiertweaks:arcane_machine_3:10"/> <ItemLink id="valiertweaks:arcane_machine_3:10"/> | Algae Reactor |
-| <ItemImage id="valiertweaks:arcane_machine_3:11"/> <ItemLink id="valiertweaks:arcane_machine_3:11"/> | Apiary |
-| <ItemImage id="valiertweaks:arcane_machine_3:12"/> <ItemLink id="valiertweaks:arcane_machine_3:12"/> | Temperature Regulator |
-| <ItemImage id="valiertweaks:arcane_machine_3:13"/> <ItemLink id="valiertweaks:arcane_machine_3:13"/> | Essentia Transposer |
-| <ItemImage id="valiertweaks:arcane_machine_3:14"/> <ItemLink id="valiertweaks:arcane_machine_3:14"/> | Infuser |
-| <ItemImage id="valiertweaks:arcane_machine_3:15"/> <ItemLink id="valiertweaks:arcane_machine_3:15"/> | Analyzer |
-| <ItemImage id="valiertweaks:arcane_machine_4:0"/> <ItemLink id="valiertweaks:arcane_machine_4:0"/> | Replicator |
-| <ItemImage id="valiertweaks:arcane_machine_4:1"/> <ItemLink id="valiertweaks:arcane_machine_4:1"/> | Charger |
-| <ItemImage id="valiertweaks:arcane_machine_4:2"/> <ItemLink id="valiertweaks:arcane_machine_4:2"/> | Maintenance Station |
+Hold G on any of them for its own page: what to make in it, how to set it up and why it stops.
+
+### Metal and parts
+
+[Bending Machine](arcane_bender.md) · [Lathe](arcane_lathe.md) · [Wiremill](arcane_wiremill.md) · [Extruder](arcane_extruder.md) · [Material Press](arcane_material_press.md) · [Forming Press](arcane_press.md) · [Cutting Machine](arcane_cutter.md) · [Rolling Machine](arcane_rolling_machine.md) · [Plating Machine](arcane_plating_machine.md) · [Unpackager](arcane_unpackager.md) · [Packaging Unit](arcane_packaging_unit.md) · [Sledgehammer](arcane_sledgehammer.md)
+
+### Ore and heat
+
+[Macerator](arcane_grinder.md) · [Ore Washer](arcane_ore_washer.md) · [Thermal Centrifuge](arcane_thermal_centrifuge.md) · [Electromagnetic Separator](arcane_electromagnetic_separator.md) · [Sifter](arcane_sifter.md) · [Furnace](arcane_electric_furnace.md) · [Alloy Smelter](arcane_alloy_smelter.md) · [Arc Furnace](arcane_arc_furnace.md) · [Mixer](arcane_blender.md) · [Compressor](arcane_compressor.md) · [Polarizer](arcane_polarizer.md) · [Recycler](arcane_recycler.md) · [Ray Oven](arcane_ray_oven.md) · [Void Freezer](arcane_void_freezer.md) · [Void Compressor](arcane_void_compressor.md)
+
+### Fluids and chemistry
+
+[Chemical Reactor](arcane_chemical_reactor.md) · [Electrolyzer](arcane_electrolyzer.md) · [Centrifuge](arcane_centrifuge.md) · [Distillery](arcane_distillery.md) · [Extractor](arcane_extractor.md) · [Chemical Bath](arcane_chemical_bath.md) · [Autoclave](arcane_autoclave.md) · [Brewer](arcane_brewer.md) · [Fermenter](arcane_fermenter.md) · [Fluid Heater](arcane_fluid_heater.md) · [Fluid Cooler](arcane_fluid_cooler.md) · [Canner](arcane_canner.md) · [Dehydrator](arcane_dehydrator.md) · [Skywell](arcane_skywell.md) · [Siphon](arcane_siphon.md) · [Runic Salt Processor](arcane_salt_processor.md) · [Crystal Cold Trap](arcane_cold_trap.md)
+
+### Making things
+
+[Assembler](arcane_assembler.md) · [Circuit Assembler](arcane_circuit_assembler.md) · [Laser Engraver](arcane_laser_engraver.md) · [Worktable](arcane_worktable.md) · [3D Printer](arcane_printer.md) · [Forester's Bench](foresters_bench.md) · [Splice Bench](splice_bench.md) · [Soul Vessel](soul_vessel.md) · [Veil Painter](veil_painter.md) · [Glyph Carver](arcane_glyph_carver.md) · [Inlay Bench](arcane_inlay_bench.md) · [Frost Parlour](arcane_frost_parlour.md)
+
+### Magic
+
+[Essentia Transposer](arcane_essentia_transposer.md) · [Infuser](arcane_infuser.md) · [Rune Siphon](arcane_rune_siphon.md)
+
+### Bees, crops and algae
+
+[Apiary](arcane_apiary.md) · [Crop Manager](arcane_crop_manager.md) · [Seed Press](arcane_seed_press.md) · [Crossing Basin](arcane_crossing_basin.md) · [Gene Stylus](arcane_gene_stylus.md) · [Seed Loom](arcane_seed_loom.md) · [Bacterial Vat](arcane_bacterial_vat.md) · [Dewglass Lab](bio.md) · [Algae Reactor](arcane_algae_reactor.md)
+
+### Scanning and matter
+
+[Analyzer](arcane_analyzer.md) · [Replicator](arcane_replicator.md) · [Amplifabricator](arcane_amplifabricator.md) · [Mass Fabricator](arcane_mass_fabricator.md) · [Prospector](arcane_prospector.md) · [Echo Sounder](survey.md) · [Rock Breaker](arcane_rock_breaker.md)
+
+### Making power
+
+[Steam Turbine](arcane_steam_turbine.md) · [Combustion Generator](arcane_combustion_generator.md) · [Gas Turbine](arcane_gas_turbine.md) · [Semifluid Generator](arcane_semifluid_generator.md) · [Sun Boiler](arcane_sun_boiler.md) · [High Sun Boiler](arcane_high_sun_boiler.md) · [Dawn Panel](arcane_dawn_panel.md) · [Caldera](geothermal.md) · [Vitriol Cell](arcane_vitriol_cell.md) · [Comet Engine](arcane_comet_engine.md) · [Plasma Orb](arcane_plasma_orb.md) · [Afterglow Cell](arcane_afterglow_cell.md) · [Resonance Reactor I](arcane_resonance_reactor_i.md) · [Resonance Reactor II](arcane_resonance_reactor_ii.md) · [Resonance Reactor III](arcane_resonance_reactor_iii.md) · [Resonance Reactor IV](arcane_resonance_reactor.md) · [Resonance Reactor V](arcane_resonance_reactor_v.md) · [Storm Spire](arcane_storm_spire.md) · [Vesper Font](arcane_vesper_font.md) · [Vesper Prism](arcane_vesper_prism.md) · [Vesper Crown](arcane_vesper_crown.md)
+
+### Moving power
+
+[Transformer](arcane_transformer.md) · [Tide Transformer](arcane_tide_transformer.md) · [Prism Buck](arcane_prism_buck.md) · [Current Seal](arcane_current_seal.md) · [Battery Buffer](arcane_battery_buffer.md) · [Lumen Bridge](transfer.md)
+
+### Helpers
+
+[Temperature Regulator](arcane_temperature_regulator.md) · [Charger](arcane_charger.md) · [Maintenance Station](arcane_maintenance_station.md) · [Aegis Locker](locker.md) · [Aegis Bench](arcane_aegis_bench.md) · [Name Eraser](arcane_name_eraser.md) · [Stock Regulator](arcane_stock_regulator.md) · [Recipe Sieve](arcane_recipe_sieve.md) · [Fold Anchor](arcane_fold_anchor.md) · [Fold Mirror](arcane_fold_mirror.md) · [Nightward](nightward.md) · [Oath Beacon](arcane_oath_beacon.md) · [Signal Lantern](arcane_signal_lantern.md) · [Pollution Detector](arcane_pollution_detector.md) · [Pollution Scrubber](arcane_pollution_scrubber.md)
+
+## Lessons about several of them
+
+- [Power and clean air](power.md)
+- [Ore and byproducts](ore.md), [oil and wood gas](oil.md), [compact fluid and ore processing](early_processing.md)
+- [Growing crops and trees](farms.md) and [seed genetics](genetics.md)
+- [Making your first copy](mass.md): scrap, amplifier and UU-Matter
+- [Harnessing daylight](solar.md), [liquid fuels](fuels.md), [pellets](isotopes.md), [reactor fuels](reactor_grades.md), [storms and enchantments](storm.md), [magic to EU](conversion.md)
+- [Controlled power](grid.md), [item routing](routing.md), [signals](signals.md) and [work far away](tesseract.md)
+- [A hot plate and a cold counter](culinary.md), [finishing blocks](finishing.md), [personal workbenches](engraving.md)
+- [Salt processing](salt_processing.md)

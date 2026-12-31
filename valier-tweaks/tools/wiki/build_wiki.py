@@ -111,6 +111,8 @@ class Site:
             g = lambda k: (re.search(rf"^\s*{k}: \"?(.*?)\"?$", fm, re.M) or [None, ""])[1]
             self.guide[p.stem] = dict(name=p.stem, title=g("title"), parent=g("parent")[:-3], icon=g("icon"), body=body.strip(),
                                       items=re.findall(r"^\s*- (\S+:\S+:\d+)\s*$", fm, re.M))
+        # pages tools/guide_singles.py wrote from the lessons: those say what the lesson says
+        self.told = {n for n, g in self.guide.items() if n.startswith("arcane_") and g["parent"] == "single_blocks" and "## When it stops" in g["body"]}
 
     def name_pages(self):
         """Decides every page's file name before anything is written, so that every link can be made."""
@@ -778,7 +780,7 @@ class Site:
             box, kind, crumb = "", "Guide", '<a href="index.html">Home</a>'
             pic = self.guide_picture(g["body"])
             if m:
-                box, kind, crumb = self.infobox(m, g), KIND[m["kind"]], '<a href="machines.html">Multiblocks</a>' if m["kind"] != "solo" else '<a href="singles.html">Single blocks</a>'
+                box, kind, crumb = self.infobox(m, dict(body="") if g["name"] in self.told else g), KIND[m["kind"]], '<a href="machines.html">Multiblocks</a>' if m["kind"] != "solo" else '<a href="singles.html">Single blocks</a>'
             elif pic:
                 body = f'<img class="lead" src="{pic}" alt="">' + body
             else:  # a page about several machines
@@ -790,7 +792,8 @@ class Site:
                 h = h if h > 0 else body.find('<h2 id="structure')
                 links = self.linked(m)
                 body = body + links if h < 0 else body[:h] + links + body[h:]
-            body += self.lesson_block(g["name"])
+            les = self.lesson_block(g["name"])
+            body += f"<details><summary>The same as a lesson in the quest book</summary>{les}</details>" if les and g["name"] in self.told else les
             self.write(g["name"], m["label"] if m else g["title"], body, kind, self.words_for(m) if m else "", box, crumb)
         for m in self.single:
             self.single_page(m)
@@ -819,9 +822,9 @@ class Site:
         return ('<h2 id="lessons">Step by step</h2><p class="dim">From the quest book.</p>' + "".join(self.lesson(k) for k in ks)) if ks else ""
 
     def single_page(self, m):
-        group = next((g for g in self.guide.values() if m["item"] in g["items"] and g["name"] not in ("single_blocks", "special_blocks", "grand", "index")), None)
+        group = next((g for g in self.guide.values() if m["item"] in g["items"] and g["name"] not in ("single_blocks", "grand", "index")), None)
         body = ""
-        for g in ([group] if group else []) + [self.guide["special_blocks"]]:  # its own chapter in a page about several
+        for g in [group] if group else []:  # its own chapter in a page about several
             short = re.escape(m["title"].replace("Arcane ", ""))
             c = re.search(rf"^#+ [^\n]*{short}\W*\n(.*?)(?=^#+ |\Z)", g["body"], re.M | re.S)
             if c:

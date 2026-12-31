@@ -218,21 +218,32 @@ public final class ArtModel {
     }
 
     private static final int GLOW = 1 << 24;
+    /** 2.28.0: lights the block gives the colour of: its tier's, its network's ({@code tools/pack_art.py LIGHTS}). */
+    private static final int TIER = 1 << 25, NET = 1 << 26;
+    private final Map<Long, Baked> tinted = new HashMap<>(2);
 
     private Baked baked(String glyph) {
-        synchronized (baked) {
-            Baked b = baked.get(glyph);
+        return baked(baked, glyph, glyph, 0xFFFFFF, 0xFFFFFF);
+    }
+
+    private Baked baked(int tier, int net) {
+        return baked(tinted, (long) tier << 32 | net & 0xFFFFFFFFL, id, tier, net);
+    }
+
+    private <K> Baked baked(Map<K, Baked> of, K key, String glyph, int tier, int net) {
+        synchronized (of) {
+            Baked b = of.get(key);
             if (b != null && b.made == stitched) return b;
             if (b != null) old.add(b);
             b = new Baked();
             b.made = stitched;
             for (int k = 0; k < PARTS; k++) {
-                Maker m = new Maker(glyph);
+                Maker m = new Maker(glyph, tier, net);
                 for (float[] s : shapes[k]) m.shape(s);
                 b.q[k] = m.q == null ? new float[0] : java.util.Arrays.copyOf(m.q, m.n * NUMBERS);
                 b.c[k] = java.util.Arrays.copyOf(m.c, m.n);
             }
-            baked.put(glyph, b);
+            of.put(key, b);
             return b;
         }
     }
@@ -256,6 +267,7 @@ public final class ArtModel {
     private final class Maker {
 
         final String glyph;
+        final int tier, net;
         float[] q = new float[64 * NUMBERS];
         int[] c = new int[64];
         int n;
@@ -264,8 +276,10 @@ public final class ArtModel {
         private float[] turn;
         private double cos, sin;
 
-        Maker(String glyph) {
+        Maker(String glyph, int tier, int net) {
             this.glyph = glyph;
+            this.tier = tier;
+            this.net = net;
         }
 
         void shape(float[] s) {
@@ -273,7 +287,7 @@ public final class ArtModel {
             boolean lit = s[2] >= 0;
             icon = skin.equals("glyph") ? ICONS.get("glyph/" + glyph) : ICONS.get(lit ? skin + "_lit" : skin);
             if (icon == null) return;
-            colour = lit ? GLOW | (int) s[2] : 0xFFFFFF;
+            colour = lit ? GLOW | (s[2] == TIER ? tier : s[2] == NET ? net : (int) s[2]) : 0xFFFFFF;
             int type = (int) s[0], end = type == 0 ? 9 : type == 1 ? 8 : type == 2 ? 9 : 14;
             turn = s.length > end ? java.util.Arrays.copyOfRange(s, end, end + 5) : null;
             if (turn != null) {
@@ -491,6 +505,11 @@ public final class ArtModel {
         draw(baked(glyph), BODY, pose, x, y, z, 2, brightness);
     }
 
+    /** The same in a tier's and a network's colours. */
+    public void inChunk(int tier, int net, Pose pose, int x, int y, int z, int brightness) {
+        draw(baked(tier, net), BODY, pose, x, y, z, 2, brightness);
+    }
+
     /** What moves, at rest, into the chunk's mesh too: for blocks no tile renderer draws. */
     public void resting(Pose pose, int x, int y, int z, int brightness) {
         Baked b = baked(id);
@@ -500,8 +519,15 @@ public final class ArtModel {
 
     /** As an item: the whole thing resting, its low corner at the origin of what is drawn now. */
     public void item(String glyph) {
+        item(baked(glyph));
+    }
+
+    public void item(int tier, int net) {
+        item(baked(tier, net));
+    }
+
+    private void item(Baked b) {
         sweep();
-        Baked b = baked(glyph);
         if (b.item == 0) {
             b.item = GLAllocation.generateDisplayLists(1);
             GL11.glNewList(b.item, GL11.GL_COMPILE);
@@ -565,13 +591,22 @@ public final class ArtModel {
         live(w, x, y, z, dx, dy, dz, partial, pose, body, on, boost, x, y, z);
     }
 
+    /** What moves of a block with a tier's and a network's colours. */
+    public void live(int tier, int net, World w, int x, int y, int z, double dx, double dy, double dz, float partial, boolean on) {
+        live(baked(tier, net), w, x, y, z, dx, dy, dz, partial, pose(0, 0), false, on, 0, x, y, z);
+    }
+
     /** As a part of a larger machine, in the light of its controller at lx, ly, lz. */
     public void live(World w, int x, int y, int z, double dx, double dy, double dz, float partial, Pose pose, boolean body, boolean on, int boost, int lx, int ly, int lz) {
+        live(null, w, x, y, z, dx, dy, dz, partial, pose, body, on, boost, lx, ly, lz);
+    }
+
+    private void live(Baked b, World w, int x, int y, int z, double dx, double dy, double dz, float partial, Pose pose, boolean body, boolean on, int boost, int lx, int ly, int lz) {
         double cx = dx + .5, cy = dy + .5, cz = dz + .5, d2 = cx * cx + cy * cy + cz * cz;
         boolean parts = d2 < (on ? FAR * FAR : FAR_IDLE * FAR_IDLE);
         if (w == null || !body && !(parts && (has(MOVER) || has(MOVER2) || on && (has(HOT) || boost > 0 && has(BOOST))))) return;
         sweep();
-        Baked b = baked(id);
+        if (b == null) b = baked(id);
         // The mean of the light at its own block and over its top: a finished one's inner blocks are dark
         int light = w.getLightBrightnessForSkyBlocks(x, y + size[1] - at[1], z, 0), own = w.getLightBrightnessForSkyBlocks(lx, ly, lz, 0);
         int sky = Math.max(light >> 16, own >> 16), block = Math.max(light & 0xFFFF, own & 0xFFFF);

@@ -30,6 +30,16 @@ The **Void** tab is the other way round: it destroys only what you name. That do
 
 Put one Ethereal Essence in **Keep**. Every aspect counts. For a single aspect, use an essence of that aspect and switch on **Match NBT**.
 
+## Another mob
+
+1. Catch the mob you want in a **Soul Vial**: right-click it with an empty one. EnderIO makes the vials.
+2. Right-click the spawner with the full vial, or open its menu and press **Soul**.
+3. It makes that mob's loot from now on. The empty vial comes back.
+
+Upgrades, filters, settings and the loot in store all stay. A wither skeleton stays a wither skeleton, and a wisp keeps its aspect. Bosses are refused.
+
+The [Arcane Soul Vessel](soul_vessel.md) does the same to a spawner you carry as an item: spawner and full vial in, spawner and empty vial out.
+
 ## Upgrades
 
 | Put in | What it does | Levels |

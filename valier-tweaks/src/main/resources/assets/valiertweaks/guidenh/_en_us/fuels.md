@@ -1,8 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_6:4
-  - valiertweaks:arcane_machine_6:5
-  - valiertweaks:arcane_machine_6:6
 navigation:
   title: "Liquid generators"
   parent: index.md

@@ -1,9 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_6:13
-  - valiertweaks:arcane_machine_6:14
-  - valiertweaks:arcane_machine_6:15
-  - valiertweaks:arcane_machine_7:0
 navigation:
   title: "Resonance Reactors"
   parent: index.md

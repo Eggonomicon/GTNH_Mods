@@ -1,7 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_5:3
-  - valiertweaks:arcane_machine_5:4
 navigation:
   title: "Making your first copy"
   parent: index.md

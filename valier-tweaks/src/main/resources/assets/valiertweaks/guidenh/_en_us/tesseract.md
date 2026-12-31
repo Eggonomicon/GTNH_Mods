@@ -1,7 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_7:12
-  - valiertweaks:arcane_machine_7:13
 navigation:
   title: "Fold Anchor and Fold Mirror"
   parent: index.md

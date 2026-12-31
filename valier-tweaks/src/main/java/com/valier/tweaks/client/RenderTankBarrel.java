@@ -76,7 +76,8 @@ public class RenderTankBarrel extends TileEntitySpecialRenderer {
         }
         text(font, t.name, big ? 0.455 : 0.425, 0.0075F, 0.82, 0xFFFFFF, big);
         int colour = !t.shownChannel.isEmpty() ? 0xE6A0FF : t.shownVoid ? 0xFFB0B0 : t.shownLocked ? 0xB0E0FF : 0xFFFFFF;
-        text(font, t.label, -0.235, 0.0105F, 0.48, colour, true);
+        if (t.skin == BarrelSkin.ARCANE) text(font, t.label, -0.327, 0.0085F, 0.40, colour, true); // on its plaque
+        else text(font, t.label, -0.235, 0.0105F, 0.48, colour, true);
         GL11.glEnable(GL11.GL_LIGHTING);
         GL11.glColor4f(1, 1, 1, 1);
         GL11.glPopMatrix();

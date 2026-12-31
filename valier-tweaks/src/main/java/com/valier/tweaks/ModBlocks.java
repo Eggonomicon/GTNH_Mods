@@ -9,6 +9,8 @@ import cpw.mods.fml.common.registry.GameRegistry;
 public final class ModBlocks {
 
     public static ValierTab tab;
+    /** 2.28.0: how barrels, and the Loot Spawner and XP Crafter, are drawn: set on players' computers only (0: a plain cube). */
+    public static int barrelRender, arcaneRender;
     public static BlockLootSpawner lootSpawner;
     public static BlockXpCrafter xpCrafter;
     public static com.valier.tweaks.pipe.BlockPipe itemPipe, fluidPipe, essentiaPipe; // essentia: 2.8.0
@@ -40,6 +42,7 @@ public final class ModBlocks {
     public static com.valier.tweaks.storage.ItemSatchel satchel, flask;
     public static com.valier.tweaks.storage.ItemSatchelUpgrade satchelUpgrade;
     public static com.valier.tweaks.storage.BlockSatchelDock satchelDock;
+    public static com.valier.tweaks.storage.BlockArcaneChest arcaneChest; // 2.28.0
     public static com.valier.tweaks.grid.BlockGrid gridPlug, gridPoint, gridCell, gridController;
     // 2.6.0: the Moon biomes' blocks
     public static com.valier.tweaks.moon.BlockMoonDeco mareSoil, lunarMoss, impactGlass, starglass, alienGrass, silverPlanks,
@@ -205,6 +208,10 @@ public final class ModBlocks {
         satchelDock.setCreativeTab(tab);
         GameRegistry.registerBlock(satchelDock, "satchel_dock");
         GameRegistry.registerTileEntity(com.valier.tweaks.storage.TileSatchelDock.class, ValierTweaks.MODID + ".SatchelDock");
+        arcaneChest = new com.valier.tweaks.storage.BlockArcaneChest();
+        arcaneChest.setCreativeTab(tab);
+        GameRegistry.registerBlock(arcaneChest, com.valier.tweaks.storage.ItemBlockArcaneChest.class, "arcane_chest");
+        GameRegistry.registerTileEntity(com.valier.tweaks.storage.TileArcaneChest.class, ValierTweaks.MODID + ".ArcaneChest");
         gridPlug = grid(com.valier.tweaks.grid.TileGrid.PLUG, "grid_plug");
         gridPoint = grid(com.valier.tweaks.grid.TileGrid.POINT, "grid_point");
         gridCell = grid(com.valier.tweaks.grid.TileGrid.CELL, "grid_cell");

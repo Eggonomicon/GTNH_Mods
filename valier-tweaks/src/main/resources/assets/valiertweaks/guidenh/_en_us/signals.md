@@ -1,7 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_7:5
-  - valiertweaks:arcane_machine_7:6
 navigation:
   title: "Oath Beacon and Signal Lantern"
   parent: index.md

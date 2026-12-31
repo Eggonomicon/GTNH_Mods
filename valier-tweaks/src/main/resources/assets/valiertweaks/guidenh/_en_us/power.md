@@ -1,13 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_4:8
-  - valiertweaks:arcane_machine_4:9
-  - valiertweaks:arcane_machine_4:10
-  - valiertweaks:arcane_machine_4:11
-  - valiertweaks:arcane_machine_4:12
-  - valiertweaks:arcane_machine_4:13
-  - valiertweaks:arcane_machine_4:14
-  - valiertweaks:arcane_machine_4:15
 navigation:
   title: "Power and clean air"
   parent: index.md

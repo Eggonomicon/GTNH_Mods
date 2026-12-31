@@ -1,9 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_5:10
-  - valiertweaks:arcane_machine_5:11
-  - valiertweaks:arcane_machine_5:12
-  - valiertweaks:arcane_machine_5:13
 navigation:
   title: "Seed genetics"
   parent: index.md

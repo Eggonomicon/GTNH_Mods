@@ -1,7 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_6:9
-  - valiertweaks:arcane_machine_6:10
 navigation:
   title: "Solid generators"
   parent: index.md

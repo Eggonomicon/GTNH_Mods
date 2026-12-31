@@ -37,6 +37,10 @@ public class CommonProxy {
     }
 
     /** A barrel's menu screen (players' computers only). */
+    public Object chestGui(com.valier.tweaks.storage.ChestMenu container) {
+        return null;
+    }
+
     public Object barrelGui(com.valier.tweaks.storage.BarrelMenu container) {
         return null;
     }

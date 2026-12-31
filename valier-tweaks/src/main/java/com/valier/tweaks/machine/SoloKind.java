@@ -362,6 +362,80 @@ public enum SoloKind implements MachineKind {
                 return "Distils water, splits off oxygen, and liquefies it at HV.";
             case STATION:
                 return "Repairs tools and armour: put in it, or on players near it.";
+            case BENDER:
+                return "Bends ingots into plates, foil, cells and dense plates. The circuit number says which.";
+            case EXTRUDER:
+                return "Presses metal through a shape into rods, bolts, rings, wire and pipes. The shape stays.";
+            case LATHE:
+                return "Turns ingots into rods, bolts into screws and gem plates into lenses.";
+            case WIREMILL:
+                return "Draws an ingot into two wires, or into eight fine ones. Circuit 1 is single wire, 3 is fine.";
+            case CUTTER:
+                return "Cuts logs to planks, rods to bolts and boules to wafers. It needs water or lubricant.";
+            case PRESS:
+                return "Presses parts with a mold that stays, and copies molds and extruder shapes.";
+            case THERMAL:
+                return "Spins washed ore red hot for a new byproduct: centrifuged ore. From MV.";
+            case MAGNET:
+                return "Pulls iron, gold and neodymium out of purified dusts, by chance. Best on magic.";
+            case POLARIZER:
+                return "Makes magnetic rods for motors: iron and steel at LV, neodymium and samarium later.";
+            case REACTOR:
+                return "Plastics, acids, rubber and circuit boards. One fluid by pipe, a second one in cells.";
+            case ARC:
+                return "Melts old machines, pipes and tools back to metal, and makes annealed copper with oxygen.";
+            case RECYCLER:
+                return "Turns about one item in eight into scrap, whatever the item is.";
+            case ASSEMBLER:
+                return "Puts parts together: casings, hulls, motors, pumps. The circuit number picks between twins.";
+            case CIRCUIT:
+                return "Boards, chips and solder into circuits. The better ones want a cleanroom.";
+            case ENGRAVER:
+                return "Burns chips into wafers through a gem lens. The lens decides which chip, and stays.";
+            case PACKAGER:
+                return "Packs small piles into dusts by schematic, and crafts four or nine of a kind into one.";
+            case AUTOCLAVE:
+                return "Grows crystals out of dust or seeds and a fluid. Distilled water does it best.";
+            case UNPACKAGER:
+                return "Takes cables out of their rubber and packs apart again.";
+            case FURNACE:
+                return "Smelts what a furnace smelts, and leaves everything else in the barrel alone.";
+            case MACERATOR:
+                return "Two crushed ores from each ore, with every byproduct from LV on. Grinds nearly anything.";
+            case COMPRESSOR:
+                return "Nine ingots to a block, dusts to plates, and air into empty cells.";
+            case EXTRACTOR:
+                return "Resin to three rubber dusts. Its other mode melts glass, metal and plastic to fluid.";
+            case MIXER:
+                return "Stirs dusts and fluids into alloys, solder and concrete. The circuit tells twins apart.";
+            case ALLOY:
+                return "Two metals into an alloy: bronze, red alloy, solder. With a mold it casts plates.";
+            case BATH:
+                return "Paper, dyes and ore baths: mercury brings gold and silver, persulfate copper and nickel.";
+            case DISTILLERY:
+                return "One part out of a fluid: distilled water with no number, oils by circuit number.";
+            case ELECTROLYZER:
+                return "Water to hydrogen and oxygen, salt to chlorine, bauxite to aluminium.";
+            case CENTRIFUGE:
+                return "Spins a dust into up to six others, and air into nitrogen and oxygen.";
+            case HEATER:
+                return "Heats a fluid: circuit 1 makes steam of water, 20 hot spring water. Frying oil too.";
+            case COOLER:
+                return "Pours molten metal, plastic or rubber into a mold. The mold stays.";
+            case HAMMER:
+                return "Cobblestone to gravel to sand, and three ingots to two plates, before you own better.";
+            case PRINTER:
+                return "Prints books, maps and pages from paper and squid ink.";
+            case FERMENTER:
+                return "Turns biomass, mash and honey into something stronger. Fluids only, and slow: overclock it.";
+            case BREWER:
+                return "Lubricant from oil and redstone, biomass from plants and water, and potions.";
+            case FREEZER:
+                return "Cools hot ingots and gases: a vacuum freezer in one block.";
+            case IMPLOSION:
+                return "Gem dust and TNT into gems, iridium into plates. Nothing around it blows up.";
+            case CROP_MANAGER:
+                return "Waters, feeds, weeds and harvests every crop stick around it, and never uproots one.";
             default:
                 return "GregTech's " + does + " recipes.";
         }

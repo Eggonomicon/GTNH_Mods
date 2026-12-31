@@ -1,8 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_7:7
-  - valiertweaks:arcane_machine_7:8
-  - valiertweaks:arcane_machine_7:9
 navigation:
   title: "Vesper generators"
   parent: index.md

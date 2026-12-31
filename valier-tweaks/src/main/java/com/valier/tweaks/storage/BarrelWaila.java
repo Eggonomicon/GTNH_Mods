@@ -27,6 +27,8 @@ public final class BarrelWaila implements IWailaDataProvider {
         registrar.addConfig("Valier", OPTION, "option.valiertweaks.barrel", true);
         registrar.registerBodyProvider(new BarrelWaila(), TileBarrel.class);
         registrar.registerBodyProvider(new BarrelWaila(), TileTankBarrel.class); // 2.17.0
+        registrar.registerBodyProvider(new BarrelWaila(), TileArcaneChest.class); // 2.28.0: asked of the server while it is looked at
+        registrar.registerNBTProvider(new BarrelWaila(), TileArcaneChest.class);
     }
 
     @Override
@@ -35,6 +37,7 @@ public final class BarrelWaila implements IWailaDataProvider {
         TileEntity te = accessor.getTileEntity();
         if (te instanceof TileBarrel) tip.addAll(lines((TileBarrel) te));
         else if (te instanceof TileTankBarrel) tip.addAll(lines((TileTankBarrel) te));
+        else if (te instanceof TileArcaneChest && accessor.getNBTData() != null) tip.add(chest(accessor.getNBTData()));
         return tip;
     }
 
@@ -80,6 +83,12 @@ public final class BarrelWaila implements IWailaDataProvider {
         return out;
     }
 
+    static String chest(NBTTagCompound t) {
+        return t.getInteger("ChestKinds") == 0 ? EnumChatFormatting.GRAY + "Empty"
+            : EnumChatFormatting.WHITE + String.format("%,d", t.getLong("ChestItems")) + EnumChatFormatting.GRAY + " items, " + EnumChatFormatting.WHITE
+                + t.getInteger("ChestKinds") + EnumChatFormatting.GRAY + " of " + TileArcaneChest.KINDS + " kinds";
+    }
+
     static String stacks(long n) {
         return String.format("%,d %s", n, n == 1 ? "stack" : "stacks");
     }
@@ -87,6 +96,10 @@ public final class BarrelWaila implements IWailaDataProvider {
     @Override
     public NBTTagCompound getNBTData(net.minecraft.entity.player.EntityPlayerMP player, TileEntity te, NBTTagCompound tag,
         net.minecraft.world.World world, int x, int y, int z) {
+        if (te instanceof TileArcaneChest && tag != null) {
+            tag.setInteger("ChestKinds", ((TileArcaneChest) te).kinds());
+            tag.setLong("ChestItems", ((TileArcaneChest) te).items());
+        }
         return tag;
     }
 

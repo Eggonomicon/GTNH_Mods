@@ -1,7 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_6:1
-  - valiertweaks:arcane_machine_6:2
 navigation:
   title: "Item routing"
   parent: index.md

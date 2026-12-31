@@ -1,7 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_7:3
-  - valiertweaks:arcane_machine_7:4
 navigation:
   title: "Rune Siphon and Storm Spire"
   parent: index.md

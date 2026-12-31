@@ -25,16 +25,16 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class BlockXpCrafter extends BlockContainer {
 
     @SideOnly(Side.CLIENT)
-    private IIcon top, bottom;
+    private IIcon chips;
 
     public BlockXpCrafter() {
         super(Material.iron);
+        setLightOpacity(255); // as it always was: nothing round it is lit anew
         setHardness(3.0F);
         setResistance(10.0F);
         setStepSound(soundTypeMetal);
         setHarvestLevel("pickaxe", 0);
         setBlockName(ValierTweaks.MODID + ".xp_crafter");
-        setBlockTextureName(ValierTweaks.MODID + ":xp_crafter_side");
     }
 
     @Override
@@ -45,15 +45,39 @@ public class BlockXpCrafter extends BlockContainer {
     @Override
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister reg) {
-        blockIcon = reg.registerIcon(ValierTweaks.MODID + ":xp_crafter_side");
-        top = reg.registerIcon(ValierTweaks.MODID + ":xp_crafter_top");
-        bottom = reg.registerIcon(ValierTweaks.MODID + ":xp_crafter_bottom");
+        chips = blockIcon = reg.registerIcon(ValierTweaks.MODID + ":pipe_plate"); // as it breaks
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(int side, int meta) {
-        return side == 1 ? top : side == 0 ? bottom : blockIcon;
+        return chips;
+    }
+
+    /** 2.28.0: an altar on players' computers ({@code client.RenderArcaneBlock}); it still bears torches and covers. */
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
+
+    @Override
+    public boolean renderAsNormalBlock() {
+        return false;
+    }
+
+    @Override
+    public boolean isNormalCube(net.minecraft.world.IBlockAccess w, int x, int y, int z) {
+        return true;
+    }
+
+    @Override
+    public boolean isSideSolid(net.minecraft.world.IBlockAccess w, int x, int y, int z, net.minecraftforge.common.util.ForgeDirection side) {
+        return true;
+    }
+
+    @Override
+    public int getRenderType() {
+        return ModBlocks.arcaneRender;
     }
 
     @Override

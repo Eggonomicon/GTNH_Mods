@@ -2,26 +2,32 @@ package com.valier.tweaks.client;
 
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.RenderBlocks;
-import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import org.lwjgl.opengl.GL11;
 
+import com.valier.tweaks.client.art.ArtModel;
 import com.valier.tweaks.grid.BlockGrid;
 import com.valier.tweaks.grid.TileGrid;
+import com.valier.tweaks.grid.TileGridCell;
 
 import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
 
 /**
- * Draws Grid blocks into the chunk's mesh (no per-frame cost): the block, and over it a ring of light in its network's
- * colour (none when it is on no network). It reads only the colour the server sends ({@link TileGrid#shownColour}); a
- * change redraws the chunk. Plugs and points are small nodes, as Flux Networks' are: their whole face drawn on a core
- * half a block wide, and an arm with a plate out to each energy block beside them (a neighbour changing redraws it).
+ * The Grid's blocks, arcane since 2.28.0 ({@code tools/arcane_blocks.py}): each has light in its tier's colour and light in
+ * its network's ({@link TileGrid#shownColour}, dark when it is on none), and a Cell a band of it for every quarter it
+ * holds. All of that is in the chunk's mesh; only a Controller's orb and rings are drawn each frame, near by. Plugs and
+ * points are half a block wide with an arm and a plate out to each energy block beside them (a neighbour changing redraws
+ * them).
  */
-public class RenderGrid implements ISimpleBlockRenderingHandler {
+public class RenderGrid extends TileEntitySpecialRenderer implements ISimpleBlockRenderingHandler {
+
+    /** LV to UXV. */
+    static final int[] TIERS = { 0xC8C8D8, 0x54F0F0, 0xFFB020, 0xD060F0, 0x6C74FF, 0xFF78FF, 0xFF6464, 0x20DCD0, 0xFF3448, 0x64FF64, 0x28D878, 0xFFFF60, 0xFFFFFF };
+    static final int NO_NET = 0x3A3150, SHOWN = 0xB064FF;
 
     final int id;
 
@@ -29,145 +35,88 @@ public class RenderGrid implements ISimpleBlockRenderingHandler {
         this.id = id;
     }
 
+    private static ArtModel model(BlockGrid b) {
+        return ArtModel.of(b.model());
+    }
+
+    static int tier(BlockGrid b, int meta) {
+        return b.kind == TileGrid.CONTROLLER ? SHOWN : TIERS[Math.max(0, Math.min(TIERS.length - 1, meta))];
+    }
+
     @Override
-    public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId, RenderBlocks rb) {
-        TileEntity te = world.getTileEntity(x, y, z);
-        int c = te instanceof TileGrid ? ((TileGrid) te).shownColour : -1;
-        if (block instanceof BlockGrid && ((BlockGrid) block).node()) return node(world, x, y, z, (BlockGrid) block, c, rb);
-        rb.renderStandardBlock(block, x, y, z);
-        if (c < 0 || BlockGrid.light == null) return true;
-        rb.setOverrideBlockTexture(BlockGrid.light);
-        rb.renderStandardBlockWithColorMultiplier(block, x, y, z, (c >> 16 & 255) / 255F, (c >> 8 & 255) / 255F, (c & 255) / 255F);
-        rb.clearOverrideBlockTexture();
+    public boolean renderWorldBlock(IBlockAccess w, int x, int y, int z, Block block, int modelId, RenderBlocks rb) {
+        BlockGrid g = (BlockGrid) block;
+        if (rb.hasOverrideBlockTexture()) { // cracks while it is broken
+            float lo = g.node() ? BlockGrid.CORE : 0;
+            rb.setRenderBounds(lo, lo, lo, 1 - lo, 1 - lo, 1 - lo);
+            rb.renderStandardBlock(block, x, y, z);
+            rb.setRenderBounds(0, 0, 0, 1, 1, 1);
+            return true;
+        }
+        ArtModel m = model(g);
+        if (m == null) return false;
+        TileEntity te = w.getTileEntity(x, y, z);
+        int net = te instanceof TileGrid && ((TileGrid) te).shownColour >= 0 ? ((TileGrid) te).shownColour : NO_NET;
+        int tier = tier(g, w.getBlockMetadata(x, y, z)), light = g.node() ? block.getMixedBrightnessForBlock(w, x, y, z) : around(w, block, x, y, z);
+        m.inChunk(tier, net, ArtModel.facing(2), x, y, z, light);
+        if (te instanceof TileGridCell) for (int i = 0; i < ((TileGridCell) te).shownLevel; i++) {
+            ArtModel q = ArtModel.of("grid_cell_lit_" + i);
+            if (q != null) q.inChunk(tier, net, ArtModel.facing(2), x, y, z, light);
+        }
+        int arms = g.arms(w, x, y, z);
+        if (arms == 0) return true;
+        ArcaneMesh a = new ArcaneMesh(x, y, z, light);
+        for (ForgeDirection d : ForgeDirection.VALID_DIRECTIONS) if ((arms & 1 << d.ordinal()) != 0) arm(a, d.ordinal(), tier);
         return true;
     }
 
-    boolean node(IBlockAccess world, int x, int y, int z, BlockGrid block, int c, RenderBlocks rb) {
-        int meta = world.getBlockMetadata(x, y, z), arms = block.arms(world, x, y, z);
-        boolean all = rb.renderAllFaces;
-        rb.renderAllFaces = true; // its small boxes never hide behind a neighbour's face
-        float lo = BlockGrid.CORE, hi = 1 - lo;
-        rb.setRenderBounds(lo, lo, lo, hi, hi, hi);
-        rb.setOverrideBlockTexture(new Whole(block.getIcon(0, meta), lo, hi));
-        rb.renderStandardBlock(block, x, y, z);
-        if (c >= 0 && BlockGrid.light != null) {
-            rb.setOverrideBlockTexture(new Whole(BlockGrid.light, lo, hi));
-            rb.renderStandardBlockWithColorMultiplier(block, x, y, z, (c >> 16 & 255) / 255F, (c >> 8 & 255) / 255F, (c & 255) / 255F);
+    /** Light in a slim casing, and a gold plate on the block it feeds. */
+    private static void arm(ArcaneMesh a, int side, int tier) {
+        double px = 1 / 16D;
+        double[][] in = ArcaneMesh.arm(side, 7 * px, 9 * px, 11.5 * px, 15 * px), out = ArcaneMesh.arm(side, 6.5 * px, 9.5 * px, 11.5 * px, 15 * px),
+            plate = ArcaneMesh.arm(side, BlockGrid.PLATE, 1 - BlockGrid.PLATE, 15 * px, 1);
+        a.along(ArcaneMesh.AXIS[side], in[0], in[1], ArcaneMesh.glow(), tier, true);
+        a.along(ArcaneMesh.AXIS[side], out[0], out[1], ArcaneMesh.lane(), 0xFFFFFF, false);
+        for (int dir = 0; dir < 6; dir++) if (dir != side) {
+            if (ArcaneMesh.AXIS[dir] == ArcaneMesh.AXIS[side]) a.patch(dir, plate[0], plate[1], ArcaneMesh.joint(0), 7, 14, 0, 7, 0xFFFFFF, false);
+            else a.patch(dir, plate[0], plate[1], ArcaneMesh.joint(0), 8, 13, 1, 2, 0xFFFFFF, false);
         }
-        rb.setOverrideBlockTexture(block.arm(meta));
+    }
+
+    /** The light round a full block, which has none itself. */
+    static int around(IBlockAccess w, Block b, int x, int y, int z) {
+        int sky = 0, lamp = 0;
         for (ForgeDirection d : ForgeDirection.VALID_DIRECTIONS) {
-            if ((arms & 1 << d.ordinal()) == 0) continue;
-            for (boolean plate : new boolean[] { false, true }) {
-                float[] b = BlockGrid.armBox(d, plate);
-                rb.setRenderBounds(b[0], b[1], b[2], b[3], b[4], b[5]);
-                rb.renderStandardBlock(block, x, y, z);
-            }
+            int l = b.getMixedBrightnessForBlock(w, x + d.offsetX, y + d.offsetY, z + d.offsetZ);
+            sky = Math.max(sky, l >> 16);
+            lamp = Math.max(lamp, l & 0xFFFF);
         }
-        rb.clearOverrideBlockTexture();
-        rb.renderAllFaces = all;
-        return true;
+        return sky << 16 | lamp;
+    }
+
+    /** A Controller's orb and rings. */
+    @Override
+    public void renderTileEntityAt(TileEntity te, double x, double y, double z, float partial) {
+        TileGrid t = (TileGrid) te;
+        ArtModel m = ArtModel.of("grid_controller");
+        if (m != null) m.live(SHOWN, t.shownColour >= 0 ? t.shownColour : NO_NET, t.getWorldObj(), t.xCoord, t.yCoord, t.zCoord, x, y, z, partial, t.shownColour >= 0);
     }
 
     @Override
     public void renderInventoryBlock(Block block, int meta, int modelId, RenderBlocks rb) {
+        BlockGrid g = (BlockGrid) block;
+        ArtModel m = model(g);
+        if (m == null) return;
+        int tier = tier(g, meta);
+        GL11.glPushMatrix();
+        if (g.node()) GL11.glScalef(1.5F, 1.5F, 1.5F);
         GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
-        if (block instanceof BlockGrid && ((BlockGrid) block).node()) { // the core, with arms out both sides
-            BlockGrid g = (BlockGrid) block;
-            float lo = BlockGrid.CORE, hi = 1 - lo;
-            rb.setRenderBounds(lo, lo, lo, hi, hi, hi);
-            cube(block, rb, new Whole(g.getIcon(0, meta), lo, hi));
-            for (ForgeDirection d : new ForgeDirection[] { ForgeDirection.WEST, ForgeDirection.EAST }) {
-                for (boolean plate : new boolean[] { false, true }) {
-                    float[] b = BlockGrid.armBox(d, plate);
-                    rb.setRenderBounds(b[0], b[1], b[2], b[3], b[4], b[5]);
-                    cube(block, rb, g.arm(meta));
-                }
-            }
-        } else {
-            rb.setRenderBounds(0, 0, 0, 1, 1, 1);
-            cube(block, rb, block.getIcon(0, meta));
+        m.item(tier, SHOWN);
+        if (g.kind == TileGrid.CELL) for (int i = 0; i < 4; i++) {
+            ArtModel q = ArtModel.of("grid_cell_lit_" + i);
+            if (q != null) q.item(tier, SHOWN);
         }
-        GL11.glTranslatef(0.5F, 0.5F, 0.5F);
-    }
-
-    /** The six faces of the renderer's box, for the inventory. */
-    static void cube(Block block, RenderBlocks rb, IIcon icon) {
-        Tessellator t = Tessellator.instance;
-        t.startDrawingQuads();
-        t.setNormal(0, -1, 0);
-        rb.renderFaceYNeg(block, 0, 0, 0, icon);
-        t.setNormal(0, 1, 0);
-        rb.renderFaceYPos(block, 0, 0, 0, icon);
-        t.setNormal(0, 0, -1);
-        rb.renderFaceZNeg(block, 0, 0, 0, icon);
-        t.setNormal(0, 0, 1);
-        rb.renderFaceZPos(block, 0, 0, 0, icon);
-        t.setNormal(-1, 0, 0);
-        rb.renderFaceXNeg(block, 0, 0, 0, icon);
-        t.setNormal(1, 0, 0);
-        rb.renderFaceXPos(block, 0, 0, 0, icon);
-        t.draw();
-    }
-
-    /**
-     * An icon drawn whole across a smaller box: the box's lo to hi (0 to 1) maps to the icon's whole width and height
-     * (RenderBlocks takes a face's texture from where the box sits in the block).
-     */
-    static final class Whole implements IIcon {
-
-        final IIcon in;
-        final double lo, span;
-
-        Whole(IIcon in, float lo, float hi) {
-            this.in = in;
-            this.lo = lo * 16.0;
-            this.span = (hi - lo) * 16.0;
-        }
-
-        @Override
-        public int getIconWidth() {
-            return in.getIconWidth();
-        }
-
-        @Override
-        public int getIconHeight() {
-            return in.getIconHeight();
-        }
-
-        @Override
-        public float getMinU() {
-            return in.getMinU();
-        }
-
-        @Override
-        public float getMaxU() {
-            return in.getMaxU();
-        }
-
-        @Override
-        public float getInterpolatedU(double u) {
-            return in.getInterpolatedU((u - lo) * 16.0 / span);
-        }
-
-        @Override
-        public float getMinV() {
-            return in.getMinV();
-        }
-
-        @Override
-        public float getMaxV() {
-            return in.getMaxV();
-        }
-
-        @Override
-        public float getInterpolatedV(double v) {
-            return in.getInterpolatedV((v - lo) * 16.0 / span);
-        }
-
-        @Override
-        public String getIconName() {
-            return in.getIconName();
-        }
+        GL11.glPopMatrix();
     }
 
     @Override

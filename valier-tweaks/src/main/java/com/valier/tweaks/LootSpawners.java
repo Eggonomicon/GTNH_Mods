@@ -121,6 +121,9 @@ public final class LootSpawners {
             if (TweaksConfig.lootSpawnerWrench && isWrench(held, player, x, y, z)) {
                 event.setCanceled(true);
                 pickUp(player, (LootSpawnerTile) te, held);
+            } else if (SoulVials.mob(held) != null) { // 2.28.0
+                event.setCanceled(true);
+                SoulVials.use(player, (LootSpawnerTile) te, player.inventory.currentItem);
             } else if (TweaksConfig.lootSpawnerSpawnEggs && held != null && held.getItem() == Items.spawn_egg) {
                 event.setCanceled(true);
                 changeMob(player, (LootSpawnerTile) te, held);
@@ -355,12 +358,12 @@ public final class LootSpawners {
     static ItemStack toItem(LootSpawnerTile t) {
         String type = t.logic()
             .getEntityNameToSpawn();
-        String mob = mobWords(type);
+        String mob = SoulVials.words(t);
         ItemStack stack = new ItemStack(ModBlocks.lootSpawner);
         NBTTagCompound tag = new NBTTagCompound();
         tag.setTag(ITEM_TAG, t.saveForItem());
         NBTTagCompound display = new NBTTagCompound();
-        display.setString("Name", displayName(type, t.looting.level(), t.speedLevel()));
+        display.setString("Name", displayName(mob, t.looting.level(), t.speedLevel()));
         String grey = EnumChatFormatting.RESET + "" + EnumChatFormatting.GRAY;
         NBTTagList lore = new NBTTagList();
         lore.appendTag(new NBTTagString(grey + "Makes the loot of each " + mob + ", no mobs."));
@@ -379,9 +382,9 @@ public final class LootSpawners {
     }
 
     /** "Valier Loot Spawner (Zombie, Looting II, Speed I)", in gold: the item's name, and what players' WAILA shows. */
-    static String displayName(String type, int looting, int speed) {
+    static String displayName(String mob, int looting, int speed) {
         return EnumChatFormatting.RESET + "" + EnumChatFormatting.GOLD + "Valier Loot Spawner" + EnumChatFormatting.RESET + " ("
-            + mobWords(type) + (looting > 0 ? ", Looting " + roman(looting) : "") + (speed > 0 ? ", Speed " + roman(speed) : "")
+            + mob + (looting > 0 ? ", Looting " + roman(looting) : "") + (speed > 0 ? ", Speed " + roman(speed) : "")
             + ")";
     }
 
@@ -495,46 +498,45 @@ public final class LootSpawners {
             tell(player, text(EnumChatFormatting.RED, "That spawn egg has no mob."));
             return;
         }
-        if (t.candidates.size() == 1 && type.equals(t.candidates.get(0).type)) {
-            tell(player, text(EnumChatFormatting.GRAY, "It already makes the loot of ").appendSibling(mobName(type))
-                .appendSibling(new ChatComponentText(".")));
-            return;
-        }
-        if (MobLoot.blocked(type)) {
-            tell(player, text(EnumChatFormatting.RED, "A ").appendSibling(mobName(type))
-                .appendSibling(new ChatComponentText(" loot spawner isn't allowed on this server.")));
-            return;
-        }
-        World world = t.getWorldObj();
-        if (!mayChange(player, world, t.xCoord, t.yCoord, t.zCoord)) {
-            tell(player, text(EnumChatFormatting.RED, "You can't change this spawner: it's protected."));
-            return;
-        }
-        String was = t.logic()
-            .getEntityNameToSpawn();
-        NBTTagCompound nbt = new NBTTagCompound();
-        t.writeAll(nbt);
-        NBTTagCompound mark = (NBTTagCompound) nbt.getCompoundTag("SpawnData")
-            .getCompoundTag(LootSpawnerTile.MARK)
-            .copy();
-        mark.setBoolean("Egg", true); // no spawn data of its own: dressed as a vanilla spawner would dress it
-        NBTTagCompound data = new NBTTagCompound();
-        data.setTag(LootSpawnerTile.MARK, mark);
-        nbt.setTag("SpawnData", data);
-        nbt.removeTag("SpawnPotentials");
-        nbt.setString("EntityId", type);
-        t.readFromNBT(nbt);
+        if (!setMob(player, t, type, null, "spawn egg")) return;
         if (!player.capabilities.isCreativeMode) {
             egg.stackSize--;
             if (egg.stackSize <= 0) player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
             player.inventoryContainer.detectAndSendChanges();
         }
+    }
+
+    /**
+     * It makes the loot of another mob from now on (kind: what makes it a kind of its own, or null), if it may and the player
+     * may; says so either way.
+     */
+    static boolean setMob(EntityPlayer player, LootSpawnerTile t, String type, NBTTagCompound kind, String with) {
+        IChatComponent name = kind == null || kind.hasNoTags() ? mobName(type) : SoulVials.comp(type, kind);
+        if (SoulVials.same(t, type, kind)) {
+            tell(player, text(EnumChatFormatting.GRAY, "It already makes the loot of ").appendSibling(name)
+                .appendSibling(new ChatComponentText(".")));
+            return false;
+        }
+        if (MobLoot.blocked(type)) {
+            tell(player, text(EnumChatFormatting.RED, "A ").appendSibling(name)
+                .appendSibling(new ChatComponentText(" loot spawner isn't allowed on this server.")));
+            return false;
+        }
+        World world = t.getWorldObj();
+        if (!mayChange(player, world, t.xCoord, t.yCoord, t.zCoord)) {
+            tell(player, text(EnumChatFormatting.RED, "You can't change this spawner: it's protected."));
+            return false;
+        }
+        String was = t.logic()
+            .getEntityNameToSpawn();
+        t.readFromNBT(SoulVials.with(t, type, kind));
         t.markDirty();
         world.markBlockForUpdate(t.xCoord, t.yCoord, t.zCoord); // clients: the hover and the cage
-        ValierTweaks.LOG.info("{} changed the loot spawner at {} from {} to {} with a spawn egg", player.getCommandSenderName(),
-            t.where(), was, type);
-        tell(player, text(EnumChatFormatting.GREEN, "This loot spawner makes the loot of ").appendSibling(mobName(type))
+        ValierTweaks.LOG.info("{} changed the loot spawner at {} from {} to {} with a {}", player.getCommandSenderName(),
+            t.where(), was, type, with);
+        tell(player, text(EnumChatFormatting.GREEN, "This loot spawner makes the loot of ").appendSibling(name)
             .appendSibling(new ChatComponentText(" now.")));
+        return true;
     }
 
     /**
@@ -1452,7 +1454,7 @@ public final class LootSpawners {
         if (t.candidates.isEmpty()) mobs = "nothing";
         IChatComponent msg = text(EnumChatFormatting.GOLD, "Loot spawner: ");
         if (mobs != null) msg.appendSibling(new ChatComponentText(mobs));
-        else msg.appendSibling(mobName(t.candidates.get(0).type));
+        else msg.appendSibling(kindOf(t) ? new ChatComponentText(SoulVials.words(t)) : mobName(t.candidates.get(0).type));
         int count = Math.max(1, t.spawnCount);
         double speed = Math.max(0.01, TweaksConfig.lootSpawnerSpeed) * t.speedFactor() * t.focusFactor();
         msg.appendSibling(new ChatComponentText(". Every " + seconds(t.minDelay / speed) + "–" + seconds(t.maxDelay / speed)
@@ -1522,11 +1524,17 @@ public final class LootSpawners {
         return Integer.toString((int) Math.round(ticks / 20.0));
     }
 
-    private static IChatComponent mobName(String type) {
+    /** Whether its mob is a kind with a name of its own: a wither skeleton, a wisp of one aspect. */
+    private static boolean kindOf(LootSpawnerTile t) {
+        NBTTagCompound p = t.candidates.get(0).props;
+        return p != null && (p.getByte("SkeletonType") == 1 || "Thaumcraft.Wisp".equals(t.candidates.get(0).type) && !p.getString("Type").isEmpty());
+    }
+
+    static IChatComponent mobName(String type) {
         return new ChatComponentTranslation("entity." + type + ".name");
     }
 
-    private static IChatComponent text(EnumChatFormatting colour, String s) {
+    static IChatComponent text(EnumChatFormatting colour, String s) {
         IChatComponent c = new ChatComponentText(s);
         c.getChatStyle()
             .setColor(colour);
@@ -1538,7 +1546,7 @@ public final class LootSpawners {
         tell(player, status(t));
     }
 
-    private static void tell(EntityPlayer player, IChatComponent msg) {
+    static void tell(EntityPlayer player, IChatComponent msg) {
         player.addChatMessage(msg);
     }
 

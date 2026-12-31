@@ -4,7 +4,6 @@ import net.minecraft.block.Block;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 
 import org.lwjgl.opengl.GL11;
@@ -12,15 +11,16 @@ import org.lwjgl.opengl.GL11;
 import com.valier.tweaks.pipe.BlockConduit;
 import com.valier.tweaks.pipe.BlockPipe;
 import com.valier.tweaks.pipe.FaceMode;
+import com.valier.tweaks.pipe.PipeKind;
 import com.valier.tweaks.pipe.TileConduit;
 import com.valier.tweaks.pipe.TilePipe;
 
 import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
 
 /**
- * Draws pipes into the chunk's mesh (no per-frame cost): a core, an arm to each joined side, and where an arm touches a
- * block a plate in the colour of that face's mode. It reads only the one number the server sends per pipe
- * ({@link TilePipe#renderState}).
+ * Draws pipes into the chunk's mesh (no per-frame cost): light in a casing of runes ({@link ArcaneMesh}, 2.28.0), a cube
+ * with a gem where pipes meet, and where one touches a block a plate with a ring in the colour of that face's mode. It
+ * reads only the one number the server sends per pipe ({@link TilePipe#renderState}).
  */
 public class RenderPipe implements ISimpleBlockRenderingHandler {
 
@@ -36,56 +36,37 @@ public class RenderPipe implements ISimpleBlockRenderingHandler {
     @Override
     public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId, RenderBlocks rb) {
         TileEntity te = world.getTileEntity(x, y, z);
-        if (te instanceof TileConduit) return ConduitRender.world((TileConduit) te, world, x, y, z, (BlockConduit) block, rb);
-        int s = te instanceof TilePipe ? ((TilePipe) te).renderState : 0;
+        if (te instanceof TileConduit && !rb.hasOverrideBlockTexture()) return ConduitRender.world((TileConduit) te, world, x, y, z, (BlockConduit) block, rb);
         BlockPipe pipe = (BlockPipe) block;
-        IIcon icon = block.getIcon(0, world.getBlockMetadata(x, y, z));
-        rb.setOverrideBlockTexture(icon);
-        rb.setRenderBounds(LO, LO, LO, HI, HI, HI);
-        rb.renderStandardBlock(block, x, y, z);
-        for (int side = 0; side < 6; side++) {
-            boolean toPipe = (s >> side & 1) != 0, toBlock = (s >> (6 + side) & 1) != 0;
-            if (!toPipe && !toBlock) continue;
-            float end = toBlock ? 1 - P : 1;
-            arm(rb, side, LO, HI, HI, end);
-            rb.renderStandardBlock(block, x, y, z);
-            if (toBlock) {
-                FaceMode m = FaceMode.of(s >> (12 + 3 * side) & 7);
-                int c = m == FaceMode.OFF ? 0x606060 : m.colour;
-                rb.setOverrideBlockTexture(pipe.plate);
-                arm(rb, side, PLO, PHI, 1 - P, 1);
-                rb.renderStandardBlockWithColorMultiplier(block, x, y, z, (c >> 16 & 255) / 255F, (c >> 8 & 255) / 255F,
-                    (c & 255) / 255F);
-                rb.setOverrideBlockTexture(icon);
+        if (rb.hasOverrideBlockTexture()) { // cracks while it is broken
+            for (net.minecraft.util.AxisAlignedBB b : BlockPipe.boxes(te instanceof TilePipe ? ((TilePipe) te).renderState & 0xFFF : te instanceof TileConduit ? ((TileConduit) te).conn() : 0)) if (b != null) {
+                rb.setRenderBounds(b.minX, b.minY, b.minZ, b.maxX, b.maxY, b.maxZ);
+                rb.renderStandardBlock(block, x, y, z);
             }
+            rb.setRenderBounds(0, 0, 0, 1, 1, 1);
+            return true;
         }
-        rb.clearOverrideBlockTexture();
-        rb.setRenderBounds(0, 0, 0, 1, 1, 1);
+        int s = te instanceof TilePipe ? ((TilePipe) te).renderState : 0, tier = world.getBlockMetadata(x, y, z);
+        int blocks = s >> 6 & 63, arms = (s | blocks) & 63;
+        ArcaneMesh m = ArcaneMesh.in(world, block, x, y, z);
+        if (blocks == 0 && (arms == 3 || arms == 12 || arms == 48)) { // straight on
+            int axis = arms == 3 ? 1 : arms == 12 ? 2 : 0;
+            m.run(pipe.kind, axis, 0, 1);
+            m.collar(axis, tier);
+            return true;
+        }
+        m.hub(pipe.kind, tier, arms);
+        for (int side = 0; side < 6; side++) {
+            if ((arms >> side & 1) == 0) continue;
+            boolean toBlock = (blocks >> side & 1) != 0, high = (side & 1) == 1;
+            double end = toBlock ? 1 - P : 1;
+            m.run(pipe.kind, ArcaneMesh.AXIS[side], high ? HI : 1 - end, high ? end : LO);
+            if (!toBlock) continue;
+            FaceMode f = FaceMode.of(s >> (12 + 3 * side) & 7);
+            double[][] plate = ArcaneMesh.arm(side, PLO, PHI, 1 - P, 1), ring = ArcaneMesh.arm(side, 4 / 16D, 12 / 16D, 1 - 1.75 * P, 1 - P);
+            m.plate(side, plate[0], plate[1], ring[0], ring[1], f == FaceMode.OFF ? 0 : f.colour);
+        }
         return true;
-    }
-
-    /** Render bounds of a box sticking out of the core towards a side: from {@code from} to {@code to} along it. */
-    static void arm(RenderBlocks rb, int side, float lo, float hi, float from, float to) {
-        float a = 1 - to, b = 1 - from; // the same span on the low side
-        switch (side) {
-            case 0:
-                rb.setRenderBounds(lo, a, lo, hi, b, hi);
-                break;
-            case 1:
-                rb.setRenderBounds(lo, from, lo, hi, to, hi);
-                break;
-            case 2:
-                rb.setRenderBounds(lo, lo, a, hi, hi, b);
-                break;
-            case 3:
-                rb.setRenderBounds(lo, lo, from, hi, hi, to);
-                break;
-            case 4:
-                rb.setRenderBounds(a, lo, lo, b, hi, hi);
-                break;
-            default:
-                rb.setRenderBounds(from, lo, lo, to, hi, hi);
-        }
     }
 
     @Override
@@ -94,45 +75,17 @@ public class RenderPipe implements ISimpleBlockRenderingHandler {
             ConduitRender.item((BlockConduit) block, meta, rb);
             return;
         }
-        IIcon icon = block.getIcon(0, meta);
-        Tessellator t = Tessellator.instance;
-        rb.setRenderBounds(0, LO, LO, 1, HI, HI);
+        PipeKind k = ((BlockPipe) block).kind; // a length of it, with its collar
+        GL11.glPushMatrix();
+        GL11.glScalef(1, 1.35F, 1.35F);
         GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
-        t.startDrawingQuads();
-        t.setNormal(0, -1, 0);
-        rb.renderFaceYNeg(block, 0, 0, 0, icon);
-        t.setNormal(0, 1, 0);
-        rb.renderFaceYPos(block, 0, 0, 0, icon);
-        t.setNormal(0, 0, -1);
-        rb.renderFaceZNeg(block, 0, 0, 0, icon);
-        t.setNormal(0, 0, 1);
-        rb.renderFaceZPos(block, 0, 0, 0, icon);
-        t.setNormal(-1, 0, 0);
-        rb.renderFaceXNeg(block, 0, 0, 0, icon);
-        t.setNormal(1, 0, 0);
-        rb.renderFaceXPos(block, 0, 0, 0, icon);
-        t.draw();
-        GL11.glTranslatef(0.5F, 0.5F, 0.5F);
-        rb.setRenderBounds(0, 0, 0, 1, 1, 1);
-    }
-
-    static void itemBox(Block block, RenderBlocks rb, IIcon icon, int col) {
         Tessellator t = Tessellator.instance;
         t.startDrawingQuads();
-        t.setColorOpaque_I(col);
-        t.setNormal(0, -1, 0);
-        rb.renderFaceYNeg(block, 0, 0, 0, icon);
-        t.setNormal(0, 1, 0);
-        rb.renderFaceYPos(block, 0, 0, 0, icon);
-        t.setNormal(0, 0, -1);
-        rb.renderFaceZNeg(block, 0, 0, 0, icon);
-        t.setNormal(0, 0, 1);
-        rb.renderFaceZPos(block, 0, 0, 0, icon);
-        t.setNormal(-1, 0, 0);
-        rb.renderFaceXNeg(block, 0, 0, 0, icon);
-        t.setNormal(1, 0, 0);
-        rb.renderFaceXPos(block, 0, 0, 0, icon);
+        ArcaneMesh m = new ArcaneMesh(0, 0, 0, -1);
+        m.run(k, 0, 0, 1);
+        m.collar(0, meta);
         t.draw();
+        GL11.glPopMatrix();
     }
 
     @Override

@@ -42,7 +42,16 @@ public class ClientProxy extends CommonProxy {
             .register(new FarGlassKey());
         cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.adn.TileAdn.class, networks);
         com.valier.tweaks.grid.BlockGrid.renderId = RenderingRegistry.getNextAvailableRenderId();
-        RenderingRegistry.registerBlockHandler(new RenderGrid(com.valier.tweaks.grid.BlockGrid.renderId)); // network colours
+        RenderGrid grid = new RenderGrid(com.valier.tweaks.grid.BlockGrid.renderId);
+        RenderingRegistry.registerBlockHandler(grid);
+        cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.grid.TileGridController.class, grid);
+        com.valier.tweaks.ModBlocks.arcaneRender = RenderingRegistry.getNextAvailableRenderId(); // 2.28.0: the Loot Spawner and the XP Crafter
+        RenderingRegistry.registerBlockHandler(new RenderArcaneBlock());
+        cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.LootSpawnerClientTile.class, new RenderArcaneBlock.Spawner());
+        cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.TileXpCrafter.class, new RenderArcaneBlock.Crafter());
+        cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.storage.TileArcaneChest.class, new RenderArcaneBlock.Chest());
+        com.valier.tweaks.ModBlocks.barrelRender = RenderingRegistry.getNextAvailableRenderId(); // the seals of the Arcane barrel look
+        RenderingRegistry.registerBlockHandler(new RenderBarrelBlock());
         cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.storage.TileBarrel.class,
             new RenderBarrel()); // barrel labels
         RenderSkinnedItem skinned = new RenderSkinnedItem(); // 2.4.4: barrel and controller items in their skin
@@ -89,6 +98,7 @@ public class ClientProxy extends CommonProxy {
         else if (DevTanks.ENABLED) DevTanks.register(); // 2.14.0: -PvalierDevClient=tanks (fluid barrels)
         else if (DevControllers.ENABLED) DevControllers.register(); // 2.15.0: -PvalierDevClient=tankcontroller
         else if (DevConduits.ENABLED) DevConduits.register(); // 2.16.0: -PvalierDevClient=conduits
+        else if (DevArcane.ENABLED) DevArcane.register(); // 2.28.0
         else if (DevGuide.ENABLED) DevGuide.register(); // 2.20.0: -PvalierDevClient=guide
         else if (DevAlone.ENABLED) DevAlone.register(); // 2.22.0: -PvalierDevClient=alone (no GregTech, on a server)
         else if (DevProgress.ENABLED) DevProgress.register(); // 2.23.0: -PvalierDevClient=progress
@@ -116,6 +126,11 @@ public class ClientProxy extends CommonProxy {
     @Override
     public Object gridGui(com.valier.tweaks.grid.GridMenu container) {
         return new GuiGrid(container);
+    }
+
+    @Override
+    public Object chestGui(com.valier.tweaks.storage.ChestMenu container) {
+        return new GuiArcaneChest(container);
     }
 
     @Override

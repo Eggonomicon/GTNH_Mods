@@ -1,7 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_6:11
-  - valiertweaks:arcane_machine_6:12
 navigation:
   title: "Personal workbenches"
   parent: index.md

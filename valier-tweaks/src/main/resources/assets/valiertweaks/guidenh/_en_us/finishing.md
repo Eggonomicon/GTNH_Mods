@@ -1,7 +1,4 @@
 ---
-item_ids:
-  - valiertweaks:arcane_machine_6:7
-  - valiertweaks:arcane_machine_6:8
 navigation:
   title: "Finishing blocks"
   parent: index.md
