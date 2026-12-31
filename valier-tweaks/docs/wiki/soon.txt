@@ -5,3 +5,5 @@ splice_bench
 soul_vessel
 veil_painter
 howto-brew
+arcane_chest
+compressed-chest

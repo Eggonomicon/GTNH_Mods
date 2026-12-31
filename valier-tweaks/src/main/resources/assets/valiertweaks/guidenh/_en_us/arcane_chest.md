@@ -1,16 +1,16 @@
 ---
 item_ids:
-  - valiertweaks:arcane_chest
+  - valiertweaks:arcane_chest:0
 navigation:
   title: "Arcane Compressed Chest"
   parent: index.md
-  icon: valiertweaks:arcane_chest
+  icon: valiertweaks:arcane_chest:0
   position: 70
 ---
 
 # Arcane Compressed Chest
 
-<ItemImage id="valiertweaks:arcane_chest"/> <ItemLink id="valiertweaks:arcane_chest"/>
+<ItemImage id="valiertweaks:arcane_chest:0"/> <ItemLink id="valiertweaks:arcane_chest:0"/>
 
 One chest for a whole workshop: **243 kinds** of item, and **16,384 of each**. It never ticks, however full it is.
 
@@ -18,7 +18,7 @@ One chest for a whole workshop: **243 kinds** of item, and **16,384 of each**. I
 
 | | |
 | --- | --- |
-| **Search** | Type part of a name, or @ and a mod |
+| **Search** | Type part of a name. For a mod, put an at sign before its name |
 | **#**, **A**, **M** | Sorts by amount, name or mod |
 | **v** and **^** | Turns the order round |
 | **Fill** | Puts in everything you carry that it holds already. Your hotbar stays |
@@ -41,4 +41,4 @@ What is in it is kept by the world, not by the item. A copy of the item is an em
 
 A Valier Barrel takes one kind, and far more of it. Use the chest for the many things you have some of: parts, seeds, drops, tools.
 
-<RecipesFor id="valiertweaks:arcane_chest" />
+<RecipesFor id="valiertweaks:arcane_chest:0" />

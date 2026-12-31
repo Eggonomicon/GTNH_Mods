@@ -18,7 +18,7 @@ Rocket fuel holds a lot of power for its size. This engine gets all of it, where
 
 | | |
 | --- | --- |
-| **Burns** | Liquid rocket fuels, all of the EU. A Rocket Engine loses a fifth or more. |
+| **Burns** | Liquid rocket fuels, for all the EU listed |
 | **Lowest core** | EV |
 | **Pollutes** | Yes, while it runs |
 

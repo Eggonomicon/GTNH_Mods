@@ -26,6 +26,12 @@ Not on the server yet. The machines below come with the next update.
 - [Moonshade Distillery](moonshade_distillery.md): all the alchemy in the pack in one great cauldron: Thaumcraft's, Witchery's, Blood Magic's, Botania's, and every potion.
 - [Forester's Bench](foresters_bench.md), [Splice Bench](splice_bench.md), [Soul Vessel](soul_vessel.md) and [Veil Painter](veil_painter.md): Forestry's and EnderIO's machines on half the energy.
 
+## Coming in 2.28.0
+
+- Pipes, conduits, the Grid, spawners, XP Crafters and barrels get an arcane look.
+- [Arcane Compressed Chest](compressed-chest.md): 243 kinds of item, 16,384 of each.
+- A soul vial gives a [Loot Spawner](loot-spawner.md) another mob.
+
 ## Multiblocks
 
 GROUPS
