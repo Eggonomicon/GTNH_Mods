@@ -249,6 +249,10 @@ CHAINS = [
         [R + "Ore", M + "arcane_macerator", R + "Crushed Ore", M + "alchemical_washer", R + "Purified Ore", M + "arcane_macerator", "purified dust", M + "arcane_separator", "clean dust"],
         [R + "Ore", M + "lapidary_works", "all of it at once, from EV"],
         [R + "Crushed Ore", M + "moonfall_mill", R + "Milled Ore", M + "foamglass_cell", R + "Froth", M + "aether_retort", "rare metals"]]),
+    ("platinum", "The platinum metals", "Six metals out of one powder, and the acids go round. The whole plan is under How-tos.", [
+        ["raw nickel ore and mercury", M + "lapidary_works", "platinum powder", M + "arcane_neutralization_basin", "platinum salt", M + "arcane_vacuum_sifter", "refined salt", M + "infernal_furnace", "platinum powder"],
+        [M + "arcane_neutralization_basin", "platinum, palladium, rhodium, ruthenium, iridium"],
+        ["acidic osmium", M + "prismatic_fractionator", "osmium"]]),
     ("steel", "Coke, steel and hot ingots", "First steel without electricity, then every alloy with it.", [
         ["coal", M + "ember_cokery", R + "Coal Coke", M + "firebrick_bloomery", R + "Steel"],
         ["dust or ore", M + "infernal_furnace", R + "Hot Ingots", M + "runic_cryogenic_condenser", "ingots"]]),
@@ -296,4 +300,20 @@ GROUPS = {
     "Research and matter": "astral_material_scanner crystal_data_bank astral_mnemonic_engine astral_research_station arcane_assembly_line astral_procession sable_scriptorium arcane_copier aether_matter_array aether_orrery astral_nanoforge arcane_particle_cyclotron prism_inverter",
     "Space and the last ages": "ascendant_pillar aether_elevator_relay starward_dock starfall_altar astral_prism astral_worldheart celestial_collider stillpoint_forge aether_harmony_feeder stellar_fuel_chalice empyrean_crown",
     "Around the base": "arcane_cleanroom zephyr_sanctum grout_spire thaumic_essentia_smeltery moonshade_distillery",
+}
+
+# Floor plans, seen from above, one square a block: (name, width, depth, [(number, machine, what it does, x, z, wide, deep)], [words in the aisles: (text, x, z)]).
+# The build checks that each hall has the size its guide page gives and that none stands in another.
+PLANS = {
+    "ore": ("Sample ore hall", 27, 19, [
+        ("1", "lapidary_works", "Mercury bath", 0, 0, 5, 7), ("2", "lapidary_works", "Persulfate bath", 7, 0, 5, 7), ("3", "lapidary_works", "Gems", 14, 0, 5, 7), ("4", "lapidary_works", "All other ore", 21, 0, 5, 7),
+        ("5", "lapidary_works", "Redstone", 0, 12, 5, 7), ("6", "astral_separatorium", "Mercury", 7, 12, 5, 5), ("7", "infernal_furnace", "Hot ingots", 14, 12, 5, 5), ("8", "runic_cryogenic_condenser", "Cooling", 21, 12, 6, 4)],
+        [("Barrel wall, both sides of the aisle", 13.5, 9.7)]),
+    "platinum": ("Sample platinum line", 33, 34, [
+        ("1", "astral_separatorium", "Aqua regia", 0, 0, 5, 5), ("2", "arcane_neutralization_basin", "Dissolve", 7, 0, 5, 5), ("3", "arcane_neutralization_basin", "Salts", 14, 0, 5, 5), ("4", "arcane_vacuum_sifter", "Platinum salt", 21, 1, 5, 4), ("5", "infernal_furnace", "Back to powder", 28, 0, 5, 5),
+        ("6", "arcane_neutralization_basin", "Nitric acid", 0, 10, 5, 5), ("7", "arcane_neutralization_basin", "Ammonium chloride", 7, 10, 5, 5), ("8", "arcane_neutralization_basin", "Platinum, palladium", 14, 10, 5, 5), ("9", "arcane_neutralization_basin", "Ammonia side", 21, 10, 5, 5), ("10", "arcane_neutralization_basin", "Palladium salt", 28, 10, 5, 5),
+        ("11", "arcane_vacuum_sifter", "Other salts", 0, 19, 5, 4), ("12", "infernal_furnace", "Residues", 7, 18, 5, 5), ("13", "arcane_neutralization_basin", "Rhodium", 14, 18, 5, 5), ("14", "infernal_furnace", "Leach residue", 21, 18, 5, 5), ("15", "arcane_neutralization_basin", "Ruthenium, osmium", 28, 18, 5, 5),
+        ("16", "prismatic_fractionator", "Tower", 0, 28, 5, 4), ("17", "arcane_neutralization_basin", "Iridium", 7, 28, 5, 5),
+        ("a", "arcane_electrolyzer", "", 15, 29, 1, 1), ("b", "arcane_extractor", "", 18, 29, 1, 1), ("c", "arcane_blender", "", 21, 29, 1, 1), ("d", "arcane_fluid_heater", "", 24, 29, 1, 1), ("e", "arcane_fluid_cooler", "", 27, 29, 1, 1)],
+        [("Barrel wall: platinum and palladium", 16.5, 7.7), ("Barrel wall: the rare four", 16.5, 25.7), ("Single blocks a to e", 21.5, 31.6)]),
 }

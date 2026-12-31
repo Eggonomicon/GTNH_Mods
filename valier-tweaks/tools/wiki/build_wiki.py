@@ -638,6 +638,8 @@ class Site:
             return self.recipes(arg)
         if kind == "flow":  # blocks and the pipe faces between them; @ is a face with its mode
             return '<div class="chain flow">' + '<span class="arrow">→</span>'.join(self.face(x.strip()) for x in arg.split("|")) + "</div>"
+        if kind == "plan":
+            return self.plan(*P["PLANS"][arg])
         if kind == "lesson":
             return self.lesson(arg)
         if kind == "lessons":
@@ -649,6 +651,35 @@ class Site:
             return self.readme(arg)
         problems.append(f"unknown block {what}")
         return ""
+
+    def plan(self, name, w, d, halls, aisles):
+        """A floor plan from above: every hall in its real size, its controller on the aisle."""
+        u, out, taken = 24, [], {}
+        for n, mid, what, x, z, hw, hd in halls:
+            m = self.by_id[mid]
+            size = re.search(r"(\d+) wide, (\d+) deep and", (GUIDE / "_en_us" / f"{mid}.md").read_text(encoding="utf-8")) if m["kind"] == "grand" else None
+            if size and (int(size[1]), int(size[2])) != (hw, hd):
+                problems.append(f"plan {name}: {mid} is {size[1]} x {size[2]}")
+            for q in ((a, b) for a in range(x, x + hw) for b in range(z, z + hd)):
+                if q in taken or q[0] >= w or q[1] >= d:
+                    problems.append(f"plan {name}: {n} stands in {taken.get(q, 'the wall')}")
+                taken[q] = n
+            cx, small = (x + hw / 2) * u, hw == 1
+            box = f'<rect x="{x * u + 1}" y="{z * u + 1}" width="{hw * u - 2}" height="{hd * u - 2}" rx="4"/>'
+            if small:
+                text = f'<text class="n" x="{cx}" y="{(z + .5) * u + 5}">{n}</text>'
+            else:
+                near = min(aisles, key=lambda q: abs(q[2] - (z + hd / 2)))[2]
+                c = (z + hd - .5 if near > z else z + .5) * u
+                words, lines = E(m["label"].replace("Runic ", "").replace("Arcane ", "")).split(), [""]
+                for t in words:
+                    lines[-1:] = [lines[-1] + " " + t] if len(lines[-1]) + len(t) < 15 else [lines[-1], t]
+                top = (z + (.2 if near > z else .9)) * u + 12
+                text = f'<text class="n" x="{cx}" y="{top}">{n}</text>' + "".join(f'<text x="{cx}" y="{top + 15 + 13 * i}">{t.strip()}</text>' for i, t in enumerate(t for t in lines if t)) + f'<text class="w" x="{cx}" y="{top + 15 + 13 * sum(1 for t in lines if t)}">{E(what)}</text><circle cx="{cx}" cy="{c}" r="5"/>'
+            out.append(f'<a href="{m["url"]}.html"><title>{E(n + ": " + m["label"])}</title>{box}{text}</a>')
+        for t, x, z in aisles:
+            out.append(f'<text class="aisle" x="{x * u}" y="{z * u}">{E(t)}</text>')
+        return f'<div class="wide"><svg class="plan" viewBox="0 0 {w * u} {d * u}" width="{w * u}" height="{d * u}" role="img" aria-label="{E(name)}, seen from above">{"".join(out)}</svg></div><p class="dim">Seen from above, one hall in its real size: {w} by {d} blocks in all. The dot is the controller. Click a hall for its page.</p>'
 
     def face(self, x):
         if x.startswith("@"):

@@ -33,3 +33,5 @@ Every byproduct wants a barrel too. A machine waits when one of its outputs has 
 On [magical fuel](magic.md) the second, third and later outputs become up to three times as likely. See [How to overclock](howto-overclock.md).
 
 Read more: [From Rock to Riches](lesson:machines.orechain) and [The More the Merrier](lesson:machines.byproducts).
+
+From EV on one machine does the whole line: [a sample ore hall with a floor plan](howto-ore-line.md).

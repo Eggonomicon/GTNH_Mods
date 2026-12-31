@@ -39,7 +39,7 @@ Each recipe is run in our machine and must give GregTech's goods and chances, in
 |---|---|
 | Boilers: small, advanced, lava, large coal, bronze to tungstensteel | Arcane Boiler, Brimstone Boiler |
 | Steam singles and steam multiblocks | Arcane Furnace, Macerator, Mixer, Separator (steam) and the single machines |
-| Large and Mega Chemical Reactor | Alembic Court |
+| Large and Mega Chemical Reactor | Arcane Neutralization Basin |
 | COMET Compact Cyclotron, Neutron Activator | Particle Cyclotron, Stellar Neutron Activator |
 | Water Purification Plant and its eight units | Magical Purification Array, grades 1 to 8 |
 | Linear Accelerator, Synchrotron, Source and Target Chamber | Celestial Beam Line |
