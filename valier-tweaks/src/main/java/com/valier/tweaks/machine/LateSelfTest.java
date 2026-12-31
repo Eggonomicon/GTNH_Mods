@@ -3880,7 +3880,8 @@ final class LateSelfTest {
         fresh(3);
         g.essentia.clear();
         out.amps = 0;
-        String scope = com.valier.tweaks.storage.ChannelRig.essentia(t.world, g.xCoord + 9, g.yCoord, g.zCoord + 9, g.owner, "vtst-ley", "terra", 200);
+        String err = com.valier.tweaks.storage.ChannelRig.essentia(t.world, g.xCoord + 9, g.yCoord, g.zCoord + 9, g.owner, "vtst-ley", "terra", 200);
+        String scope = String.valueOf(com.valier.tweaks.pipe.TeamScope.of(g.owner));
         long in = com.valier.tweaks.storage.ChannelRig.tank(com.valier.tweaks.storage.BlockTankBarrel.ESSENTIA, scope, "vtst-ley");
         g.setTag(TileSoloMachine.TAG_MAGIC, "vtst-ley");
         for (int i = 0; i < 60; i++) time();
@@ -3895,7 +3896,7 @@ final class LateSelfTest {
             if (p.getSuctionType(ForgeDirection.DOWN) == null) asks++;
             tubes += p.addEssentia(of("vitreus"), 1, ForgeDirection.DOWN);
         }
-        check(in > 0 && kept == 0 && came == in && tubes > 0 && tubes == asks, "Leyheart: " + came + " of " + in + " Terra by tag from a barrel, and any kind from tubes at " + tubes + " places");
+        check(err == null && in == 200 && kept == 0 && came == in && tubes > 0 && tubes == asks, "Leyheart: " + came + " of " + in + " Terra by tag from a barrel, and any kind from tubes at " + tubes + " places");
         com.valier.tweaks.storage.ChannelRig.clear("vtst-ley");
         out.amps = 1 << 20;
 
