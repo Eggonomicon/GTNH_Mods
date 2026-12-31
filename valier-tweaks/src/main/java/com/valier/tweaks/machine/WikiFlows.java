@@ -32,19 +32,19 @@ public final class WikiFlows {
         for (SoloKind k : SoloKind.ALL) {
             JsonArray m = new JsonArray();
             for (int i = 0; i < Math.max(1, k.modes.length); i++) if (SoloWork.of(k) == null && !SoloRecipes.crafts(k, i)) mode(m, k.modes.length > 0 ? k.modes[i] : "", SoloRecipes.map(k, i));
-            add(a, BlockSoloMachine.item(k, 1), k.id, k.title, "solo", m);
+            own(add(a, BlockSoloMachine.item(k, 1), k.id, k.title, "solo", m), SoloWork.of(k), k.modes.length);
         }
         for (GrandKind k : GrandKind.ALL) {
             JsonArray m = new JsonArray();
             for (int i = 0; i < Math.max(1, k.modes().length); i++) if (SoloWork.of(k) == null) mode(m, k.modes().length > 0 ? k.modes()[i] : "", GrandRecipes.map(k, i));
-            add(a, BlockGrandMachine.item(k, 1), k.id, k.title, "grand", m);
+            own(add(a, BlockGrandMachine.item(k, 1), k.id, k.title, "grand", m), SoloWork.of(k), 0);
         }
         JsonObject o = new JsonObject();
         o.add("machines", a);
         return o;
     }
 
-    private static void add(JsonArray a, ItemStack s, String id, String title, String kind, JsonArray modes) {
+    private static JsonObject add(JsonArray a, ItemStack s, String id, String title, String kind, JsonArray modes) {
         JsonObject o = new JsonObject();
         o.addProperty("item", cpw.mods.fml.common.registry.GameData.getItemRegistry().getNameForObject(s.getItem()) + ":" + s.getItemDamage());
         o.addProperty("id", id);
@@ -52,6 +52,21 @@ public final class WikiFlows {
         o.addProperty("kind", kind);
         o.add("modes", modes);
         a.add(o);
+        return o;
+    }
+
+    /** What a machine makes from a recipe book of its own (2.27.0), by name. */
+    private static void own(JsonObject to, SoloWork w, int modes) {
+        java.util.Set<String> l = new java.util.TreeSet<>();
+        if (w instanceof BookWork) for (int i = 0; i < modes; i++) for (BookWork.Row r : ((BookWork) w).rows(i)) {
+            for (ItemStack s : r.out) l.add(name(s));
+            if (r.to != null) l.add(name(r.to));
+        }
+        if (w instanceof DrawerWork) for (DrawerWork.Row r : ((DrawerWork) w).all()) if (r.out != null) for (ItemStack s : r.out) if (s != null && s.getItem() != null) l.add(name(s));
+        if (l.isEmpty()) return;
+        JsonArray a = new JsonArray();
+        for (String s : l) a.add(new JsonPrimitive(s));
+        to.add("own", a);
     }
 
     private static final class Best {

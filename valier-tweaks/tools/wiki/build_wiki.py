@@ -42,6 +42,8 @@ def collect(src, icons):
     for i, m in enumerate(flows):
         out["machines"].append([m["item"], m["id"], m["title"], m["kind"],
                                 [[o["mode"], NEI.get(o["page"], o["page"]), o["n"]] for o in m["modes"]]])
+        for f in m.get("own", ()):
+            products[f].add(i)
         used = defaultdict(int)
         for k, o in enumerate(m["modes"]):
             if o["page"] in ("Canner", "Recycler"):
