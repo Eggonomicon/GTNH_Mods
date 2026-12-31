@@ -236,7 +236,7 @@ public final class AdnCraftSelfTest {
         throw new IllegalStateException("no " + name);
     }
 
-    private static NBTTagCompound message(boolean table, Object[][] in, long[] need, Object[] out, long[] make) {
+    static NBTTagCompound message(boolean table, Object[][] in, long[] need, Object[] out, long[] make) {
         NBTTagCompound t = new NBTTagCompound();
         t.setBoolean("Table", table);
         NBTTagList a = new NBTTagList(), b = new NBTTagList();

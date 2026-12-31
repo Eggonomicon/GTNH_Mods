@@ -45,12 +45,16 @@ public abstract class TileAdn extends TileEntity {
         saveSoon();
     }
 
-    /** Joins the network of another name (in its team). */
-    public void rename(String to) {
+    static String clean(String to) {
         to = to == null ? "" : to.replaceAll("[^\\p{L}\\p{N} _.-]", "")
             .trim();
-        if (to.length() > 24) to = to.substring(0, 24)
-            .trim();
+        return to.length() > 24 ? to.substring(0, 24)
+            .trim() : to;
+    }
+
+    /** Joins the network of another name (in its team). */
+    public void rename(String to) {
+        to = clean(to);
         if (to.isEmpty() || to.equals(net)) return;
         AdnNets.leave(this);
         net = to;

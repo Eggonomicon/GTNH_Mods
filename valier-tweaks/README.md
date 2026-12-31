@@ -1243,13 +1243,16 @@ Personal Space is optional: without it, `/pdim peaceful` simply finds no persona
 
 ![The network](docs/screenshots-2250/arcane-dimensional-network.png)
 
-One store for a whole team's items, fluids and essentia, which also crafts on demand. No cables, channels, power or crafting CPUs. Five blocks and nine folios, from HV on. It joins an ME network, which keeps working as it is.
+One store for a whole team's items, fluids and essentia, which also crafts on demand. No cables, channels, power or crafting CPUs. Seven blocks, nine folios and a glass for the hand, from HV on. It joins an ME network, which keeps working as it is.
 
 - **Astral Loom**: holds a network together. One for each network name. Valier pipes, hoppers and an ME Storage Bus work on it and reach everything.
 - **Folio Vault**: holds 8 folios. Anywhere, in any dimension, also while its chunk is not loaded.
 - **Scrying Glass**: shows everything, searches by name and `@mod`, sorts by amount, name or mod. Its tabs show everything, only items, fluids or essentia, what can be made, or the jobs under way. Its crafting grid fills itself again from the network, and NEI's `+` lays recipes in it.
 - **Arcane Envoy**: knows up to 90 recipes and hands their ingredients to the machines against it.
 - **Astral Bridge**: joins an ME network and this one, both ways.
+- **Astral Sentinel**: shows an amount and how fast it changes, and gives or heeds redstone.
+- **Astral Gate**: breaks and sets blocks, picks up and drops items, pumps springs, all straight from and into the network.
+- **Far Glass**: a Scrying Glass for the hand, from any place and dimension. No power, no access point.
 - **Astral Thread**: ties up to 16 far machines to an Envoy, in any dimension. It stands in for P2P tunnels.
 - Blocks of one team with the same network name belong together. The name is `Main` until changed in a block's menu. A Loom taken away leaves the network dark; nothing is lost.
 
@@ -1298,6 +1301,42 @@ A folio also holds as many buckets of fluid as items, and eight times as much es
 - A stock job stopped by hand stays stopped until Keep is pressed again.
 - Nothing is made that a barrel with void overflow would destroy.
 
+**From the hand**
+
+- A Far Glass (EV) opens the network of the team of whoever holds it. Right-clicking a block of another of the team's networks turns it to that one. A key of its own (Options, Controls) opens it from the inventory.
+- What lies in its crafting grid is kept in the item.
+- A folio right-clicked in the hand opens by itself, without a network. A folio is never open in two places: put into a Vault, it closes in the hand.
+
+**What goes where**
+
+- Each Vault has a priority. Things go to the highest first and are taken from the lowest first. Barrels of the network come before all Vaults.
+- A sealed folio takes only the kinds it has, and keeps the place of one that ran out.
+
+**Redstone and amounts: the Astral Sentinel**
+
+![An Astral Sentinel and its menu](docs/screenshots-2250/astral-sentinel.png)
+
+- Signal at so many or more, below so many, or while a job makes the thing. A comparator reads how near the amount is.
+- Order on a signal: each time redstone comes on, so many are made.
+- Send a signal and listen for one, by name, through the network and across dimensions.
+- Its front shows the thing, the amount and the change a minute. A click takes a stack, a right-click with the same item stores it.
+
+**The world before it: the Astral Gate**
+
+![An Astral Gate and its menu](docs/screenshots-2250/astral-gate.png)
+
+- Breaks blocks (never one that holds something), pumps springs, picks up items in 5 x 5 x 5 blocks, sets blocks down, drops items. With a filter of nine, or all but those, and redstone.
+- It never works on land another team has claimed.
+
+**Other things of the same ore.** A recipe learnt from NEI remembers which of its ingredients stand for an ore dictionary name. Click it in the Envoy and others of that name are taken when the listed ones run out. Off at first.
+
+**Thaumcraft** (it needs the research of the player who placed the Envoy)
+
+- Arcane worktable recipes are made by the Envoy itself. One essentia of the network stands for 2 vis, rounded up for each aspect.
+- Infusions: an Envoy against an Infuser hands it items and essentia, and tells it what to make.
+- An infusion altar within 12 blocks draws essentia from an Envoy or Loom as from jars.
+- Essentia of a recipe also goes into jars and other blocks that take it.
+
 **Astral Bridge: an ME network and this one**
 
 ![The Astral Bridge and its menu](docs/screenshots-2250/astral-bridge.png)
@@ -1324,6 +1363,8 @@ A folio also holds as many buckets of fluid as items, and eight times as much es
 | 196 interfaces, or Envoys, idle, a tick | 5.6 µs | 0.05 µs (0.045 with none) |
 | One craft on demand | 8.2 µs | 0.5 µs |
 
+100 Sentinels and 100 Gates together take 8 µs a tick with nothing to do, and 36 µs when what they show changes every tick (`selftest adnmore`).
+
 256 amounts kept in stock add nothing measurable to an idle tick (`selftest adnstock`). 256 that can't be made for lack of something cost 2 to 4 µs a tick in a network that changes every tick.
 
 An Astral Bridge adds nothing measurable to an idle tick on either side. A stack in and out costs 0.15 to 0.17 µs here (0.11 to 0.13 without a bridge) and 17 to 20 µs in the ME network (16 to 17 without). With 200 kinds changing in the ME network every tick, following them takes 0.05 ms a tick, which is also its limit: a thousandth of the server's time. What it can't look at in one tick waits for a later one (`selftest adnlinkperf`).
@@ -1334,7 +1375,7 @@ With 100,000 kinds, which would take 1,588 ME cells: 0.3 to 0.5 µs a stack, and
 
 **Commands** (operators): `/valiertweaks folios` lists every folio, `/valiertweaks folios give <start of its number>` makes a lost one's item again.
 
-Not in it yet: a wireless Glass, essentia in recipes, and redstone signals by amount ([the whole list](docs/adn-parity.md)). Hoppers and other mods' pipes can only put in.
+What AE2 and its add-ons have and this hasn't: [the whole list](docs/adn-parity.md). Hoppers and other mods' pipes can only put in.
 
 ## More water, bigger tanks (2.25.0)
 
@@ -1349,6 +1390,15 @@ Not in it yet: a wireless Glass, essentia in recipes, and redstone signals by am
 | Ember Well, Aetheric Condenser, steam | 16 | 1,024 |
 
 By tag a machine still brings only what it can use soon, so it doesn't empty your barrels into itself. Pipes fill a tank to the top.
+
+## Starward Dock (2.25.0)
+
+![The Starward Dock and its menu](docs/screenshots-2250/starward-dock.png)
+
+- **Starward Dock** (7 x 7 x 7): the Space Elevator's Assembler, Pumping and Mining modules in one, without an elevator, a computer or needed plasma. What lies under Make decides: a space part, a cell of a fluid, or an ore. Up to six take turns.
+- All 41 recipes of the Space Assembler for a fifth of the EU of its first module, all 40 fluids of the pumps for half, and every asteroid with every drone for half of what its cheapest flight takes. At least twice as fast as GregTech's best module at the same core.
+- Drones fly to the asteroid that brings the most of the wanted ore. A flight uses half the drill heads and rods. Its load goes to barrels at once, hundreds of stacks at a time.
+- On magic up to x4 for no more EU: one part or load of fluid in ten comes twice, and the drones bring twice as much of every ore but the first.
 
 ## Stillpoint Forge (2.25.0)
 

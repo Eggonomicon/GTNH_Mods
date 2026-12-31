@@ -126,7 +126,48 @@ final class Plan {
         return true;
     }
 
+    private long left(AdnKey k) {
+        return Math.max(0, there(k, false) - used.getOrDefault(k, 0L)) + spare.getOrDefault(k, 0L);
+    }
+
+    /** What is named first while it lasts, then others of its ore that are there, then the first one made. */
     private boolean run(Rite r, AdnKey k, long n) {
+        List<TileEnvoy> at = r.any && r.ores != null ? net.envoys(r) : null;
+        if (at == null || at.isEmpty()) return once(r, k, n);
+        long each = r.back(k);
+        boolean ok = true;
+        open.add(r);
+        for (int round = 0; n > 0; round++) {
+            long times = (n + each - 1) / each;
+            AdnKey[] now = r.in.clone();
+            Map<AdnKey, Long> from = new java.util.HashMap<>();
+            boolean other = false;
+            if (round < 64) for (int i = 0; i < now.length; i++) {
+                if (r.ores[i] == null || r.back(now[i]) > 0) continue;
+                AdnKey best = left(now[i]) >= r.need[i] ? now[i] : null;
+                if (best == null) for (AdnKey o : r.others(i)) if (!o.equals(r.in[i]) && left(o) >= r.need[i] && (best == null || left(o) > left(best))) best = o;
+                if (best == null) continue;
+                other |= best != now[i];
+                now[i] = best;
+                from.merge(best, r.need[i], Long::sum);
+            }
+            for (Map.Entry<AdnKey, Long> e : from.entrySet()) times = Math.min(times, Math.max(1, left(e.getKey()) / e.getValue()));
+            Rite v = other ? r.of(now, at.get(0)
+                .getWorldObj(), at.get(0).owner) : r;
+            if (v == null) {
+                v = r;
+                times = (n + each - 1) / each;
+            }
+            long q = Math.min(n, times(times, each));
+            ok &= once(v, k, q);
+            open.add(r);
+            n -= q;
+        }
+        open.remove(r);
+        return ok;
+    }
+
+    private boolean once(Rite r, AdnKey k, long n) {
         long each = r.back(k), times = (n + each - 1) / each;
         boolean ok = true;
         open.add(r);

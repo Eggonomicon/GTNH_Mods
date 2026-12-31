@@ -352,7 +352,7 @@ abstract class DrawerWork extends GrandWork {
         return null;
     }
 
-    private void use(TileGrandMachine m, String key, int n) {
+    final void use(TileGrandMachine m, String key, int n) {
         NBTTagCompound t = parts(m);
         for (Object o : t.func_150296_c().toArray()) {
             String k = (String) o;

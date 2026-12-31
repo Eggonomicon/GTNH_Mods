@@ -385,7 +385,7 @@ public class GuiGlass extends ValierScreen {
         search.drawTextBox();
         if (search.getText()
             .isEmpty() && !search.isFocused()) fontRendererObj.drawString("Search, @mod", guiLeft + 12, guiTop + 8, 0x707070);
-        name.drawTextBox();
+        if (!s().getBoolean("Folio")) name.drawTextBox();
         int ax = guiLeft + 88, ay = guiTop + GlassMenu.craftY(rows) + 22; // the arrow to what the grid makes
         drawRect(ax, ay + 2, ax + 14, ay + 6, 0xFF6A6A6A);
         for (int i = 0; i < 6; i++) drawRect(ax + 14 + i, ay - 2 + i, ax + 15 + i, ay + 10 - i, 0xFF6A6A6A);
@@ -472,7 +472,7 @@ public class GuiGlass extends ValierScreen {
             if (kept != null) tip.add(EnumChatFormatting.GOLD + String.format("%,d%s are kept in stock", kept.getLong("N"), unit(kept)));
             if (e.made) tip.add(EnumChatFormatting.GRAY + (e.count == 0 || view == MAKE ? "Click" : "Middle-click") + ": have some made.");
             drawHoveringText(tip, mx, my, fontRendererObj);
-        } else if (mx >= guiLeft + 126 && mx < guiLeft + 184 && my >= guiTop + 5 && my < guiTop + 19)
+        } else if (!s().getBoolean("Folio") && mx >= guiLeft + 126 && mx < guiLeft + 184 && my >= guiTop + 5 && my < guiTop + 19)
             drawHoveringText(lines(EnumChatFormatting.WHITE + "The network this Glass looks into", "Type another of your team's names and press Enter."), mx, my, fontRendererObj);
     }
 
@@ -480,7 +480,7 @@ public class GuiGlass extends ValierScreen {
 
     @Override
     protected void mouseClicked(int mx, int my, int button) {
-        name.mouseClicked(mx, my, button);
+        if (!s().getBoolean("Folio")) name.mouseClicked(mx, my, button);
         search.mouseClicked(mx, my, button);
         if (button == 1 && mx >= search.xPosition && mx < search.xPosition + search.width && my >= search.yPosition && my < search.yPosition + search.height) {
             search.setText("");

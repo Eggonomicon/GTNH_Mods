@@ -90,6 +90,18 @@ public class TileEnvoy extends TileDoor {
         return null;
     }
 
+    /** Turns taking other things of the same ore on or off; what to tell the player. */
+    String any(int i) {
+        if (i < 0 || i >= rites.size()) return null;
+        Rite r = rites.get(i), to = r.any(!r.any);
+        if (r.ores == null) return "Nothing can stand in for its ingredients.";
+        if (taught != null) taught.forget(this, r);
+        rites.set(i, to);
+        if (taught != null) taught.learn(this, to);
+        known();
+        return to.any ? "Takes others of the same kind too." : "Takes only what is listed.";
+    }
+
     void remove(int i) {
         if (i < 0 || i >= rites.size()) return;
         Rite r = rites.remove(i);

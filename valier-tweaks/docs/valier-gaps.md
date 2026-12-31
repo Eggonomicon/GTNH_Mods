@@ -52,12 +52,13 @@ Each recipe is run in our machine and must give GregTech's goods and chances, in
 | Industrial Apiary, Apicultural Acclimatiser | Apiary |
 | Electric Auto Workbench | Worktable |
 | Teleporter | Fold Anchor and Mirror move goods; nothing of ours moves people |
+| Space Assembler, Mining and Pumping modules Mk-I to Mk-III (14001 to 14009) | Starward Dock (2.25.0): all recipes, fluids and asteroids compared |
 | Extreme Entity Crusher (14201) | Duskbell Arena (2.25.0): every mob of its table compared, no mob in the world |
 
 ## Open: groups to plan as one project each
 
 - **Godforge modules**: 15412 to 15415. **Antimatter**: 32027, 32028. All UMV.
-- **Space**: Assembler, Mining and Pumping modules, Dyson Swarm (14001, 14004, 14007, 14010).
+- **Space**: Dyson Swarm (14010 and its ground unit).
 
 ## Open: proposed not to build (for the user to decide)
 

@@ -291,7 +291,7 @@ final class SoloThaum {
             String[] names = TileMachine.names(m.tags[TileRecipeMachine.TAG_FLUID_IN]);
             for (Aspect a : r.getAspects()
                 .getAspects()) if (a != null) {
-                    long has = 0;
+                    long has = m.essentia.getOrDefault(a.getTag(), 0);
                     int each = r.getAspects()
                         .getAmount(a);
                     for (String n : names) if (a.getTag()
@@ -312,6 +312,7 @@ final class SoloThaum {
                 .getAspects()) if (a != null) {
                     int need = r.getAspects()
                         .getAmount(a) * did;
+                    need -= m.takeEssentia(a.getTag(), need);
                     for (String n : names) if (need > 0 && a.getTag()
                         .equals(ChannelAccess.peekEssentia(sc, n))) need -= ChannelAccess.takeEssentia(sc, n, need);
                     for (IAspectContainer c : jars) {

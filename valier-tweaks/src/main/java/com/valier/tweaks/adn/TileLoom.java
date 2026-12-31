@@ -17,9 +17,6 @@ import net.minecraftforge.fluids.IFluidHandler;
 import com.valier.tweaks.storage.ManyStorage;
 
 import cpw.mods.fml.common.Optional;
-import thaumcraft.api.aspects.Aspect;
-import thaumcraft.api.aspects.AspectList;
-import thaumcraft.api.aspects.IAspectContainer;
 
 /**
  * The Astral Loom: a network works while it has one, and this is where everything else reaches it. Valier pipes see each
@@ -27,10 +24,9 @@ import thaumcraft.api.aspects.IAspectContainer;
  * on it show an ME network all of it. A Valier Barrel, Fluid or Essentia Controller against it brings its barrels in.
  */
 @Optional.InterfaceList({ @Optional.Interface(iface = "appeng.api.implementations.tiles.ITileStorageMonitorable", modid = "appliedenergistics2"),
-    @Optional.Interface(iface = "thaumcraft.api.aspects.IAspectContainer", modid = "Thaumcraft"),
     @Optional.Interface(iface = "thaumicenergistics.api.storage.IAspectStorage", modid = "thaumicenergistics") })
 public class TileLoom extends TileDoor implements ManyStorage, appeng.api.implementations.tiles.ITileStorageMonitorable,
-    IAspectContainer, thaumicenergistics.api.storage.IAspectStorage {
+    thaumicenergistics.api.storage.IAspectStorage {
 
     /** AE2's view of it, made when a storage bus first asks, and what tells that view to look at its network again. */
     Object ae;
@@ -124,72 +120,6 @@ public class TileLoom extends TileDoor implements ManyStorage, appeng.api.implem
     public FluidTankInfo[] getTankInfo(ForgeDirection from) {
         AdnNet n = net();
         return n == null ? new FluidTankInfo[0] : n.tanks();
-    }
-
-    // ---- essentia: Valier Essentia Tubes, conduits, and Thaumic Energistics' storage bus -------------------------------------
-
-    @Override
-    @Optional.Method(modid = "Thaumcraft")
-    public AspectList getAspects() {
-        AspectList l = new AspectList();
-        AdnNet n = net();
-        if (n != null) for (AdnNet.Entry e : n.aspects) if (e.total > 0) l.add(Aspect.getAspect(e.key.aspect()), (int) Math.min(Integer.MAX_VALUE, e.total));
-        return l;
-    }
-
-    @Override
-    @Optional.Method(modid = "Thaumcraft")
-    public void setAspects(AspectList l) {}
-
-    @Override
-    @Optional.Method(modid = "Thaumcraft")
-    public boolean doesContainerAccept(Aspect a) {
-        AdnNet n = a == null ? null : net();
-        return n != null && n.insert(AdnKey.aspect(a.getTag()), 1, true) > 0;
-    }
-
-    @Override
-    @Optional.Method(modid = "Thaumcraft")
-    public int addToContainer(Aspect a, int k) {
-        AdnNet n = a == null || k <= 0 ? null : net();
-        return n == null ? k : k - (int) n.insert(AdnKey.aspect(a.getTag()), k, false);
-    }
-
-    @Override
-    @Optional.Method(modid = "Thaumcraft")
-    public boolean takeFromContainer(Aspect a, int k) {
-        AdnNet n = a == null || k <= 0 ? null : net();
-        if (n == null || n.amount(AdnKey.aspect(a.getTag())) < k) return false;
-        return n.take(AdnKey.aspect(a.getTag()), k, false) == k;
-    }
-
-    @Override
-    @Optional.Method(modid = "Thaumcraft")
-    public boolean takeFromContainer(AspectList l) {
-        if (!doesContainerContain(l)) return false;
-        for (Aspect a : l.getAspects()) if (a != null) takeFromContainer(a, l.getAmount(a));
-        return true;
-    }
-
-    @Override
-    @Optional.Method(modid = "Thaumcraft")
-    public boolean doesContainerContainAmount(Aspect a, int k) {
-        return containerContains(a) >= k;
-    }
-
-    @Override
-    @Optional.Method(modid = "Thaumcraft")
-    public boolean doesContainerContain(AspectList l) {
-        if (l == null) return false;
-        for (Aspect a : l.getAspects()) if (a != null && containerContains(a) < l.getAmount(a)) return false;
-        return true;
-    }
-
-    @Override
-    @Optional.Method(modid = "Thaumcraft")
-    public int containerContains(Aspect a) {
-        AdnNet n = a == null ? null : net();
-        return n == null ? 0 : (int) Math.min(Integer.MAX_VALUE, n.amount(AdnKey.aspect(a.getTag())));
     }
 
     @Override

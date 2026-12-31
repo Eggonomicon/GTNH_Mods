@@ -70,6 +70,31 @@ public final class MachineDoor {
         m.setCircuit(n);
     }
 
+    /** An Infuser takes essentia by hand, enough for all it does at once. */
+    public int essentia(String tag, int n, boolean real) {
+        if (!(m instanceof TileSoloMachine) || ((TileSoloMachine) m).kind() != SoloKind.INFUSER) return 0;
+        java.util.Map<String, Integer> has = ((TileSoloMachine) m).essentia;
+        n = Math.max(0, Math.min(n, (1 << 18) - has.getOrDefault(tag, 0)));
+        if (real && n > 0) {
+            has.merge(tag, n, Integer::sum);
+            m.markDirty();
+        }
+        return n;
+    }
+
+    /** An Infuser is told what it makes: in its first free place, else in the last. */
+    public void making(ItemStack s) {
+        if (!(m instanceof TileSoloMachine) || ((TileSoloMachine) m).kind() != SoloKind.INFUSER) return;
+        ItemStack[] f = ((TileSoloMachine) m).filter;
+        int to = f.length - 1;
+        for (int i = f.length - 1; i >= 0; i--) {
+            if (f[i] == null) to = i;
+            else if (f[i].isItemEqual(s)) return;
+        }
+        f[to] = s;
+        m.markDirty();
+    }
+
     public int pour(FluidStack f, boolean real) {
         return m.pour(f, real);
     }

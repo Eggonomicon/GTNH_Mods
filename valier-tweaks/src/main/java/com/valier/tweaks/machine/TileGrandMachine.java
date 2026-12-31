@@ -533,6 +533,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.FUEL_PROCESSING) return 2;
         if (kind() == GrandKind.MANUAL) return 2;
         if (kind() == GrandKind.STILLPOINT) return 16 * AMPS * (1 + energyHatches); // GregTech's take lasers
+        if (kind() == GrandKind.STARDOCK) return MachineProfile.gregTech() ? DockWork.amps(tier()) * (1 + energyHatches) : 0;
         return AMPS * (1 + energyHatches);
     }
 
@@ -551,7 +552,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (PowerRules.engine(kind())) return volts() * 130.0; // two ticks at x4
         if (PowerRules.source(kind())) return volts() * 256.0;
         if (kind()==GrandKind.PILE || kind()==GrandKind.WINDMILL || kind().kiln() || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN) return 0;
-        if (kind() == GrandKind.STILLPOINT) return volts() * 32.0 * amps(); // eight ticks at x4
+        if (kind() == GrandKind.STILLPOINT || kind() == GrandKind.STARDOCK) return volts() * 32.0 * amps(); // eight ticks at x4
         return volts() * (double) STORE * AMPS / 2;
     }
 
@@ -571,6 +572,7 @@ public class TileGrandMachine extends TileSoloMachine {
     int fluidCap() {
         if (kind() == GrandKind.FRACTIONATOR) return 128_000_000; // liquid air comes by the hundred million
         if (kind() == GrandKind.CONDENSER) return Integer.MAX_VALUE; // and water for its singularity by two thousand
+        if (kind() == GrandKind.STARDOCK) return 2_000_000_000;
         if (kind() == GrandKind.PLASMA) return 1_024_000_000;
         if (kind() == GrandKind.SEPARATORIUM && tier() >= 11) return 1_024_000_000;
         return kind() == GrandKind.EXTREME ? 256_000_000 : FLUID_CAP;
@@ -673,7 +675,7 @@ public class TileGrandMachine extends TileSoloMachine {
             if (note != null) worldObj.spawnEntityInWorld(new net.minecraft.entity.item.EntityItem(worldObj, xCoord + .5, yCoord + .5, zCoord + .5, note));
             job = null;
         }
-        if (ComponentSlots.drawers(kind()) && MachineProfile.gregTech()) DrawerWork.broken(this, DrawerWork.PARTS, "Nanites");
+        if (ComponentSlots.drawers(kind()) && MachineProfile.gregTech()) DrawerWork.broken(this, DrawerWork.PARTS, "Nanites", "Haul");
         if (own.hasKey("Reserve49") && MachineProfile.gregTech()) CondenserWork.broken(this);
         super.dropAll();
     }

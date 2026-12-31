@@ -171,6 +171,7 @@ public class ValierTweaks {
         NET.registerMessage(com.valier.tweaks.adn.AdnMessage.Handler.class, com.valier.tweaks.adn.AdnMessage.class, 6, Side.CLIENT); // 2.25.0
         NET.registerMessage(com.valier.tweaks.adn.AdnMessage.Recipe.Handler.class, com.valier.tweaks.adn.AdnMessage.Recipe.class, 7, Side.SERVER);
         NET.registerMessage(com.valier.tweaks.adn.AdnMessage.Write.Handler.class, com.valier.tweaks.adn.AdnMessage.Write.class, 8, Side.SERVER);
+        NET.registerMessage(com.valier.tweaks.adn.AdnMessage.Open.Handler.class, com.valier.tweaks.adn.AdnMessage.Open.class, 9, Side.SERVER);
         com.valier.tweaks.adn.AdnNets networks = new com.valier.tweaks.adn.AdnNets();
         MinecraftForge.EVENT_BUS.register(networks); // the world saving
         FMLCommonHandler.instance()

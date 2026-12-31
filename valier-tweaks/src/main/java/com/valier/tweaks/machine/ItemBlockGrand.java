@@ -357,6 +357,12 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "To essentia barrels by the Essentia to tag, or by tube from a hatch. No aura node, no flux.");
             return;
         }
+        if (k == GrandKind.STARDOCK) {
+            tip.add(g + "UV+ | The Space Elevator's Assembler, Mining and Pumping modules in one, and no elevator.");
+            tip.add(l + "At least twice as fast as GregTech's best for its core, for half the EU or less.");
+            tip.add(l + "What lies under Make decides: a space part, a cell of a fluid, or an ore.");
+            return;
+        }
         if (k == GrandKind.STILLPOINT) {
             tip.add(g + "UMV+ | Every recipe of the five Bose-Einstein machines, straight from molten fluids and parts.");
             tip.add(l + "Twice as fast as those with the same nanites, for half the EU.");

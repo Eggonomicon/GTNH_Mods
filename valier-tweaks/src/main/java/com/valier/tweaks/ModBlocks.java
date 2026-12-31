@@ -21,6 +21,7 @@ public final class ModBlocks {
     public static com.valier.tweaks.adn.BlockAdn adn;
     public static com.valier.tweaks.adn.ItemFolio folio;
     public static com.valier.tweaks.adn.ItemThread thread;
+    public static com.valier.tweaks.adn.ItemFarGlass farGlass;
     /** 2.14.0; the essentia barrel only with Thaumcraft (else null). */
     public static com.valier.tweaks.storage.BlockTankBarrel fluidBarrel, essentiaBarrel;
     /** 2.15.0; the essentia controller only with Thaumcraft (else null). */
@@ -132,6 +133,11 @@ public final class ModBlocks {
         thread = new com.valier.tweaks.adn.ItemThread();
         thread.setCreativeTab(tab);
         GameRegistry.registerItem(thread, "astral_thread");
+        farGlass = new com.valier.tweaks.adn.ItemFarGlass();
+        farGlass.setCreativeTab(tab);
+        GameRegistry.registerItem(farGlass, "far_glass");
+        GameRegistry.registerTileEntity(com.valier.tweaks.adn.TileSentinel.class, ValierTweaks.MODID + ".AstralSentinel");
+        GameRegistry.registerTileEntity(com.valier.tweaks.adn.TileGate.class, ValierTweaks.MODID + ".AstralGate");
         folio = new com.valier.tweaks.adn.ItemFolio();
         folio.setCreativeTab(tab);
         GameRegistry.registerItem(folio, "folio");

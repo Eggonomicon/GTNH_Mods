@@ -209,6 +209,7 @@ public final class SelfTest {
             else if ("adn".equals(step)) new com.valier.tweaks.adn.AdnSelfTest().start(); // 2.25.0
             else if ("adntanks".equals(step)) new com.valier.tweaks.adn.AdnTankSelfTest().start(); // 2.25.0
             else if ("adncraft".equals(step)) new com.valier.tweaks.adn.AdnCraftSelfTest().start(false);
+            else if ("adnmore".equals(step)) new com.valier.tweaks.adn.AdnMoreSelfTest().start();
             else if ("adnstock".equals(step)) new com.valier.tweaks.adn.AdnStockSelfTest().start();
             else if (step.startsWith("adnlink")) { // 2.25.0
                 com.valier.tweaks.adn.AdnLinkSelfTest t = new com.valier.tweaks.adn.AdnLinkSelfTest();

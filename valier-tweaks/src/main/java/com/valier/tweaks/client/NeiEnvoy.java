@@ -57,6 +57,10 @@ final class NeiEnvoy implements IOverlayHandler {
                 if (p.items != null && col >= 0 && col < 3 && row >= 0 && row < 3) slots[row * 3 + col] = p.items;
             }
             for (Object[] s : slots) in.appendTag(AdnMessage.Write.in(1, s == null ? new Object[0] : s));
+        } else if (id != null && (id.startsWith("thaumcraft.arcane") || id.startsWith("thaumcraft.infusion"))) { // the server finds its aspects again
+            t.setBoolean(id.startsWith("thaumcraft.arcane") ? "Arcane" : "Infusion", true);
+            for (PositionedStack p : recipe.getIngredientStacks(index)) if (p.item != null && aspect(p.item) == null) in(p, in);
+            out(recipe.getResultStack(index), out);
         } else if (!Loader.isModLoaded("gregtech") || !Gt.read(recipe, index, in, out)) {
             for (PositionedStack p : recipe.getIngredientStacks(index)) in(p, in);
             out(recipe.getResultStack(index), out);
@@ -72,8 +76,32 @@ final class NeiEnvoy implements IOverlayHandler {
         return Loader.isModLoaded("gregtech") ? Gt.fluid(s) : null;
     }
 
+    /** The aspect an NEI page's symbol stands for (Aspect Recipe Index draws them as items), or null. */
+    private static String aspect(ItemStack s) {
+        if (s.getItem() == null || !s.getItem()
+            .getClass()
+            .getName()
+            .endsWith(".ItemAspect")) return null;
+        try {
+            Object a = s.getItem()
+                .getClass()
+                .getMethod("getAspect", ItemStack.class)
+                .invoke(null, s);
+            return a == null ? "" : (String) a.getClass()
+                .getMethod("getTag")
+                .invoke(a);
+        } catch (ReflectiveOperationException e) {
+            return "";
+        }
+    }
+
     private static void in(PositionedStack p, NBTTagList in) {
         if (p == null || p.items == null || p.items.length == 0) return;
+        String a = aspect(p.items[0]);
+        if (a != null) {
+            if (!a.isEmpty()) in.appendTag(AdnMessage.Write.in(p.items[0].stackSize, a));
+            return;
+        }
         FluidStack f = fluid(p.items[0]);
         in.appendTag(f != null ? AdnMessage.Write.in(f.amount, f) : AdnMessage.Write.in(p.items[0].stackSize, (Object[]) p.items));
     }

@@ -39,7 +39,7 @@ import com.valier.tweaks.ValierTweaks;
  */
 public final class Folios {
 
-    private static final int MAGIC = 0x56464F4C, VERSION = 2;
+    private static final int MAGIC = 0x56464F4C, VERSION = 3;
     static final Map<UUID, Folio> ALL = new HashMap<>();
     static final Set<Folio> DIRTY = new HashSet<>();
     private static ExecutorService writer;
@@ -103,7 +103,8 @@ public final class Folios {
             Folio.Lost[] lost = f.lost.toArray(new Folio.Lost[0]);
             UUID id = f.id;
             int tier = f.tier;
-            writer().execute(() -> write(dir, id, tier, keys, counts, lost));
+            boolean sealed = f.sealed;
+            writer().execute(() -> write(dir, id, tier, sealed, keys, counts, lost));
             lastSaveKinds += size;
             lastSaveFolios++;
         }
@@ -141,7 +142,7 @@ public final class Folios {
         DIRTY.clear();
     }
 
-    private static void write(File dir, UUID id, int tier, AdnKey[] keys, long[] counts, Folio.Lost[] lost) {
+    private static void write(File dir, UUID id, int tier, boolean sealed, AdnKey[] keys, long[] counts, Folio.Lost[] lost) {
         File to = new File(dir, id + ".dat"), tmp = new File(dir, id + ".new"), old = new File(dir, id + ".old");
         try {
             if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("no folder " + dir);
@@ -153,6 +154,7 @@ public final class Folios {
                 out.writeInt(MAGIC);
                 out.writeInt(VERSION);
                 out.writeInt(tier);
+                out.writeBoolean(sealed);
                 out.writeInt(keys.length + lost.length);
                 Map<Object, Integer> names = new HashMap<>();
                 for (int i = 0; i < keys.length; i++) {
@@ -208,6 +210,7 @@ public final class Folios {
             int version = in.readInt() == MAGIC ? in.readInt() : 0;
             if (version < 1 || version > VERSION) throw new IOException("not a folio of this version");
             Folio f = new Folio(id, in.readInt());
+            f.sealed = version >= 3 && in.readBoolean();
             int n = in.readInt();
             List<String> names = new ArrayList<>();
             List<Object> things = new ArrayList<>();
@@ -235,7 +238,7 @@ public final class Folios {
                 int damage = in.readInt();
                 long count = in.readLong();
                 NBTTagCompound tag = in.readBoolean() ? CompressedStreamTools.func_152456_a(in, NBTSizeTracker.field_152451_a) : null;
-                if (count <= 0) continue;
+                if (count <= 0 && !f.sealed) continue;
                 f.used[kind] += count;
                 if (what == null) {
                     Folio.Lost l = new Folio.Lost();

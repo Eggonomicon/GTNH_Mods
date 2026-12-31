@@ -972,3 +972,87 @@ smeltery()
 collider()
 chipworks()
 stillpoint()
+
+
+def dock():
+    """A quay for things that never land: a slim brass ship on its pad under a gate of stars, and drones that come and go."""
+    m = Model('starward_dock', 7, 7, 7, 0x7FA8FF)
+    c = 56
+    m.plate(112, 112)
+    m.panel(c)
+    # the pad: two steps, a ring of light, eight lamps
+    m.tube('hull_dark', Y, c, 0, c, 13, 18, 38, 36, sides=16)
+    m.tube('gold', Y, c, 0, c, 17.4, 19, 36.8, sides=16)
+    m.tube('hull', Y, c, 0, c, 19, 23, 25, 22, sides=16)
+    m.tube('gold', Y, c, 0, c, 22.4, 24, 22.6, sides=16)
+    m.part = 3
+    m.tube('glow', Y, c, 0, c, 18.6, 19.6, 32, inner=30, sides=32, light=0x4C78FF)
+    m.part = 0
+    for k in range(8):
+        a = (k + .5) * math.pi / 4
+        x, z = c + 33.6 * math.cos(a), c + 33.6 * math.sin(a)
+        m.tube('hull_dark', Y, x, 0, z, 18, 23, 3, 2.4, sides=8)
+        m.crystal('glow', x, 23, 28, z, 1.5, 0x5C90FF)
+    # the ship: four fins, engine, a ribbed hull with portholes, a crystal for its prow
+    for k in range(4):
+        a = k * math.pi / 2 + math.pi / 4
+        for r, y0, y1 in ((22, 24, 40), (18.4, 28, 52), (15, 34, 62)):
+            x, z = c + r * math.cos(a), c + r * math.sin(a)
+            m.tube('gold' if r == 22 else 'hull_dark', Y, x, 0, z, y0, y1, 2.6, 1.8, sides=8)
+    m.tube('steel', Y, c, 0, c, 26, 33, 11, 7.6, sides=16)
+    m.tube('hull', Y, c, 0, c, 33, 48, 10, 15.4, sides=16)
+    m.tube('steel', Y, c, 0, c, 48, 70, 15.4, 14, sides=16)
+    m.tube('hull', Y, c, 0, c, 70, 84, 14, 9, sides=16)
+    m.tube('hull_dark', Y, c, 0, c, 84, 93, 9, 4.4, sides=16)
+    for y, r in ((33, 10.6), (47.4, 16.2), (58, 15.6), (69, 15), (83.4, 9.8), (92, 5.2)):
+        m.tube('gold', Y, c, 0, c, y, y + 1.8, r, sides=16)
+    m.crystal('lens', c, 93, 108, c, 4)
+    for k in range(8):
+        a = k * math.pi / 4
+        m.crystal('glow', c + 15.2 * math.cos(a), 50, 56.4, c + 15.2 * math.sin(a), 1.8, 0x5C90FF)
+        m.crystal('glow', c + 14.6 * math.cos(a), 61.4, 67.8, c + 14.6 * math.sin(a), 1.8, 0x5C90FF)
+    m.part = 3
+    m.tube('glow', Y, c, 0, c, 23.6, 26.4, 9, 10, sides=16, light=0x3C68FF)
+    m.part = 0
+    # four masts with cranes that reach for the ship, and the gate above
+    for x in (9, 103):
+        for z in (9, 103):
+            m.tube('hull_dark', Y, x, 0, z, 12, 97, 5, 3.6, sides=8)
+            for y in (18, 44, 70, 90):
+                m.tube('gold', Y, x, 0, z, y, y + 2, 5.6, sides=8)
+            m.tube('steel', Y, x, 0, z, 97, 105, 6, 5, sides=8)
+            m.tube('gold', Y, x, 0, z, 105, 106.4, 5.4, sides=8)
+            m.crystal('glow', x, 106.4, 111.5, z, 2, 0x5C90FF)
+    for x in (9, 103): # arms from the sides, so that the front stays open
+        s = 1 if x < c else -1
+        m.box('steel', min(x, x + s * 32), 73, c - 2.4, max(x, x + s * 32), 76, c + 2.4)
+        m.box('gold', min(x + s * 28, x + s * 32), 68, c - 1.6, max(x + s * 28, x + s * 32), 73, c + 1.6)
+        m.box('hull_dark', x - 2.6, 71, 9, x + 2.6, 78, 103)
+        m.box('gold', x - 3.2, 77.4, 9, x + 3.2, 79, 103)
+    for q in (9, 103):
+        m.box('hull', 9, 97, q - 3.2, 103, 102.4, q + 3.2)
+        m.box('gold', 9, 102, q - 3.8, 103, 103.4, q + 3.8)
+        m.box('hull', q - 3.2, 97, 9, q + 3.2, 102.4, 103)
+        m.box('gold', q - 3.8, 102, 9, q + 3.8, 103.4, 103)
+    # the gate of stars turns one way, the drones the other
+    for part, turn, r, y, light in ((1, 2, 38, 100, 0x5C90FF), (2, -5, 30, 88, 0x5C90FF)):
+        m.part = part
+        m.m[part] = [0, Y, c, 0, c, turn]
+        m.tube('gold', Y, c, 0, c, y - .8, y + .8, r + .8, inner=r - .8, sides=32)
+        n = 12 if part == 1 else 4
+        for k in range(n):
+            a = k * 2 * math.pi / n
+            x, z = c + r * math.cos(a), c + r * math.sin(a)
+            if part == 1:
+                m.crystal('glow', x, y - 3, y + 3, z, 1.3, light)
+            else:
+                m.tube('hull_dark', Y, x, 0, z, y - 3, y + 3, 5, 3, sides=8)
+                m.tube('gold', Y, x, 0, z, y + 2.6, y + 4, 3.8, sides=8)
+                m.crystal('glow', x, y - 7, y - 2.6, z, 2, light)
+    m.crown([(x, 111, z, 1.6) for x in (9, 103) for z in (9, 103)] + [(c, 108, c, 2)])
+    m.save()
+    glyph(m.name, ['.......##.......', '......####......', '......####......', '.....##..##.....', '.....##..##.....', '.....######.....', '.....######.....', '.....##..##.....',
+                   '.....##..##.....', '....########....', '...#.######.#...', '..##.######.##..', '..#...####...#..', '......#..#......', '#......##......#', '################'])
+
+
+dock()

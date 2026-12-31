@@ -168,10 +168,11 @@ public class GuiEnvoy extends ValierScreen {
         List<String> tip = new ArrayList<>();
         list(tip, "Makes", r.getTagList("Out", 10));
         list(tip, "Of", r.getTagList("In", 10));
+        if (r.hasKey("Ores")) tip.add((r.getBoolean("Any") ? EnumChatFormatting.AQUA + "Others of the same kind are taken when these run out." : EnumChatFormatting.GRAY + "Takes only these.") + EnumChatFormatting.DARK_GRAY + " Click: " + (r.getBoolean("Any") ? "only these." : "others of the same kind too."));
         if (r.getByte("Circuit") > 0) tip.add(EnumChatFormatting.WHITE + "Circuit " + r.getByte("Circuit") + EnumChatFormatting.GRAY + " (it sets the machine to it)");
         NBTTagList tools = r.getTagList("Tools", 10);
         for (int i = 0; i < tools.tagCount(); i++) tip.add(EnumChatFormatting.GOLD + (r.hasKey("Grid") ? "Tool, from the network: " : "Put into the machine yourself: ") + EnvoyMenu.title(tools.getCompoundTagAt(i)));
-        tip.add(EnumChatFormatting.DARK_GRAY + (r.hasKey("Grid") ? "Made by the Envoy itself, as in a crafting table" : "Made by its machines") + ". Shift + right-click: forget.");
+        tip.add(EnumChatFormatting.DARK_GRAY + (r.getBoolean("Arcane") ? "Made by the Envoy itself; essentia stands in for vis" : r.hasKey("Grid") ? "Made by the Envoy itself, as in a crafting table" : "Made by its machines") + ". Shift + right-click: forget.");
         drawHoveringText(tip, mx, my, fontRendererObj);
     }
 
@@ -181,6 +182,7 @@ public class GuiEnvoy extends ValierScreen {
         int at = cell(mx, my);
         if (at >= 0) {
             if (mc.thePlayer.inventory.getItemStack() != null) send(EnvoyMenu.READ, 0, 0);
+            else if (button == 0 && at(at) != null && at(at).hasKey("Ores")) send(EnvoyMenu.ANY, at, c.shown);
             else if (button == 1 && shift() && at(at) != null) send(EnvoyMenu.FORGET, at, c.shown);
             return;
         }

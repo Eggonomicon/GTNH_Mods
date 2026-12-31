@@ -1,6 +1,6 @@
 # Arcane Dimensional Network beside AE2 and its add-ons
 
-State of 2.25.0, 30 December 2026. **No, it is not at parity.** The core (storing, looking, crafting on demand, keeping in stock) is there. Several smaller things are not. AE2 and all its add-ons stay in the pack, and an Astral Bridge joins both networks, so whatever is missing here can still be done by AE2.
+State of 2.25.0, 30 December 2026. **Nearly, not quite.** Storing, looking (also from the hand), crafting on demand, keeping in stock, redstone, planes, priorities and essentia are there. A few smaller things are not. AE2 and all its add-ons stay in the pack, and an Astral Bridge joins both networks, so whatever is missing here can still be done by AE2.
 
 Compared with Applied Energistics 2 rv3-beta-1104, AE2 Fluid Crafting 1.6.0, Thaumic Energistics 1.8.0, Wireless Crafting Terminal 1.12.17, Better P2P 1.5.0 and Not Enough Energistics 1.8.0. Blocks and parts were compared by what they do, from their code and item lists.
 
@@ -21,6 +21,20 @@ Compared with Applied Energistics 2 rv3-beta-1104, AE2 Fluid Crafting 1.6.0, Tha
 | Crafting status | Jobs tab |
 | Fluid and item level maintainer (ae2fc) | Stock tab |
 | Recipe transfer (Not Enough Energistics) | NEI's `+` in the Glass and the Envoy |
+| Wireless terminal, wireless crafting, fluid and essentia terminal | Far Glass: all in one, any dimension, no power |
+| Portable cell | a folio opened in the hand |
+| Level emitter | Astral Sentinel: at so many, below so many, while it is made |
+| Storage and conversion monitor, throughput monitor | the Sentinel's front |
+| Redstone P2P tunnel | Sentinels that send and listen by name |
+| Redstone control of a device | the Gate; an order on a signal |
+| Annihilation and formation plane | Astral Gate |
+| Partitioned cell, sticky card | sealed folio |
+| Priorities between drives | a priority for each Vault |
+| IO port to empty a cell | shift-click a folio's number in the Vault |
+| Substitutes in patterns | click a recipe in the Envoy (ore dictionary, tables and machines) |
+| Arcane assembler, arcane crafting terminal (Thaumic Energistics) | the Envoy makes arcane worktable recipes; essentia stands in for vis |
+| Infusion provider | an Envoy or Loom within 12 blocks of the altar; an Envoy at an Infuser |
+| Essentia in recipes | yes: Infuser, jars and other blocks that take essentia |
 
 ## Here, done another way
 
@@ -36,16 +50,10 @@ Compared with Applied Energistics 2 rv3-beta-1104, AE2 Fluid Crafting 1.6.0, Tha
 
 | In AE2 and add-ons | Weight |
 |---|---|
-| Wireless terminals (AE2, ae2fc universal), wireless crafting terminal with magnet and infinity cards | high |
-| Essentia in recipes; infusion, arcane assembler, arcane crafting terminal (Thaumic Energistics) | high |
-| Level emitter, redstone control of single devices | high |
-| Partitioned cells, priorities between stores, void and sticky cards (a barrel's lock and void do part of it) | medium |
-| Substitutes in patterns by ore dictionary for machine recipes | medium |
-| Storage, conversion and throughput monitors | medium |
-| Portable cell, IO port to empty a cell into the network | medium |
-| Formation and annihilation planes | medium |
-| P2P for redstone, light, EU, fluids and items without an Envoy; Better P2P's memory card | medium |
-| Interface that keeps items stocked in itself for other mods' machines | medium |
+| Magnet and infinity cards of the wireless terminals | medium |
+| Interface that keeps items stocked in itself for other mods' machines | medium: Valier Request pipes do it from the Loom |
+| P2P for light, EU, fluids and items without an Envoy | low: Valier wireless pipes and conduits carry items, fluids and essentia; our wireless grid carries EU |
+| Filters by fluid or essentia on the Gate | low |
 | Fluid packets, ingredient buffer, walrus (ae2fc) | low: Envoys need none |
 | Vis interface, golem gear box, knowledge inscriber, distillation encoder (Thaumic Energistics) | low |
 | Spatial storage | low |

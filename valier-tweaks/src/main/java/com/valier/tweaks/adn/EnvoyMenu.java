@@ -29,6 +29,8 @@ public class EnvoyMenu extends Container implements ValierMenu {
     public static final int FORGET = 58;
     /** The AE2 pattern in the hand is read (it stays in the hand). */
     public static final int READ = 59;
+    /** Recipe a takes others of its ores too, or no longer. */
+    public static final int ANY = 60;
 
     final TileEnvoy tile;
     final World world;
@@ -69,6 +71,9 @@ public class EnvoyMenu extends Container implements ValierMenu {
         if (action == GlassMenu.NAME) tile.rename(text);
         else if (action == FORGET) {
             if (b == tile.version) tile.remove(a); // else the list has moved since
+        }
+        else if (action == ANY) {
+            if (b == tile.version) say(tile.any(a));
         }
         else if (action == READ) {
             ItemStack held = p.inventory.getItemStack();
@@ -125,13 +130,11 @@ public class EnvoyMenu extends Container implements ValierMenu {
     }
 
     /** Of the things a slot takes: what the network has most of, else what it can make, else the first. */
-    private AdnKey pick(NBTTagList alts) {
+    AdnKey pick(List<AdnKey> alts) {
         AdnNet n = tile.net();
         AdnKey first = null, best = null, made = null;
         long most = 0;
-        for (int i = 0; i < alts.tagCount() && i < AdnMessage.Write.EACH; i++) {
-            AdnKey k = AdnKey.read(alts.getCompoundTagAt(i));
-            if (k == null) continue;
+        for (AdnKey k : alts) {
             if (k.kind == AdnKey.ITEM && k.damage == Short.MAX_VALUE) k = new AdnKey(k.item, 0, k.tag);
             if (first == null) first = k;
             long have = n == null ? 0 : n.amount(k);
@@ -144,6 +147,16 @@ public class EnvoyMenu extends Container implements ValierMenu {
         return best != null ? best : made != null ? made : first;
     }
 
+    static List<AdnKey> alts(NBTTagCompound in) {
+        NBTTagList l = in.getTagList("Alts", 10);
+        List<AdnKey> out = new ArrayList<>();
+        for (int i = 0; i < l.tagCount() && i < AdnMessage.Write.EACH; i++) {
+            AdnKey k = AdnKey.read(l.getCompoundTagAt(i));
+            if (k != null) out.add(k);
+        }
+        return out;
+    }
+
     /** For the dev client's pictures. */
     public static void teach(net.minecraft.tileentity.TileEntity envoy, EntityPlayer p, NBTTagCompound t) {
         TileEnvoy e = (TileEnvoy) envoy;
@@ -152,7 +165,10 @@ public class EnvoyMenu extends Container implements ValierMenu {
 
     void write(EntityPlayer p, NBTTagCompound t) {
         if (!server() || !canInteractWith(p) || !LootSpawners.mayChange(p, world, x, y, z)) return;
-        say(tile.add(rite(t)));
+        if (t.getBoolean("Arcane") || t.getBoolean("Infusion")) {
+            Object o = com.valier.tweaks.pipe.EssentiaMover.TC ? Arcana.read(t, this) : "Thaumcraft is not here.";
+            say(o instanceof Rite ? tile.add((Rite) o) : (String) o);
+        } else say(tile.add(rite(t)));
         now();
     }
 
@@ -160,35 +176,45 @@ public class EnvoyMenu extends Container implements ValierMenu {
     Rite rite(NBTTagCompound t) {
         NBTTagList in = t.getTagList("In", 10), out = t.getTagList("Out", 10);
         if (in.tagCount() > Rite.MOST * 2 || out.tagCount() > Rite.MOST) return null;
+        Map<AdnKey, String> ores = new java.util.HashMap<>();
         if (t.getBoolean("Table")) {
             ItemStack[] grid = new ItemStack[9];
             for (int i = 0; i < 9 && i < in.tagCount(); i++) {
-                AdnKey k = pick(in.getCompoundTagAt(i)
-                    .getTagList("Alts", 10));
-                if (k != null && k.kind == AdnKey.ITEM) grid[i] = k.stack(1);
+                List<AdnKey> alts = alts(in.getCompoundTagAt(i));
+                AdnKey k = pick(alts);
+                if (k == null || k.kind != AdnKey.ITEM) continue;
+                grid[i] = k.stack(1);
+                String ore = Rite.ore(k, alts);
+                if (ore != null) ores.put(k, ore);
             }
-            return Rite.table(grid, world);
+            Rite r = Rite.table(grid, world);
+            return r == null ? null : r.ores(ores);
         }
         Map<AdnKey, Long> ins = new LinkedHashMap<>(), outs = new LinkedHashMap<>();
         List<AdnKey> keep = new ArrayList<>();
         int circuit = 0;
         for (int i = 0; i < in.tagCount(); i++) {
-            AdnKey k = pick(in.getCompoundTagAt(i)
-                .getTagList("Alts", 10));
+            List<AdnKey> alts = alts(in.getCompoundTagAt(i));
+            AdnKey k = pick(alts);
             long n = Math.min(1 << 30, in.getCompoundTagAt(i)
                 .getLong("N"));
             if (k == null) continue;
             int c = k.kind == AdnKey.ITEM ? circuit(k.stack(1)) : 0;
             if (c > 0) circuit = c;
             else if (n <= 0) keep.add(k);
-            else ins.merge(k, n, Long::sum);
+            else {
+                ins.merge(k, n, Long::sum);
+                String ore = Rite.ore(k, alts);
+                if (ore != null) ores.put(k, ore);
+            }
         }
         for (int i = 0; i < out.tagCount(); i++) {
             AdnKey k = AdnKey.read(out.getCompoundTagAt(i));
             if (k != null) outs.merge(k, Math.min(1 << 30, out.getCompoundTagAt(i)
                 .getLong("N")), Long::sum);
         }
-        return Rite.machine(ins, outs, circuit, keep);
+        Rite r = Rite.machine(ins, outs, circuit, keep);
+        return r == null ? null : r.ores(ores);
     }
 
     // ---- what the player sees ----------------------------------------------------------------------------------------------------

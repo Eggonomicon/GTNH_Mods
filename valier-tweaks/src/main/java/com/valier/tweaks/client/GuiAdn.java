@@ -1,6 +1,7 @@
 package com.valier.tweaks.client;
 
 import net.minecraft.client.gui.GuiTextField;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumChatFormatting;
 
@@ -19,13 +20,17 @@ public class GuiAdn extends ValierScreen {
 
     final AdnMenu c;
     GuiTextField name;
+    /** A Sentinel's amount and signal, else null. */
+    private GuiTextField level, signal;
+    private long shownLevel = -1;
+    private String shownSignal;
     private String shownNet = "";
 
     public GuiAdn(AdnMenu c) {
         super(c);
         this.c = c;
         xSize = 176;
-        ySize = c.kind == BlockAdn.VAULT ? 224 : c.kind == BlockAdn.BRIDGE ? 212 : 210;
+        ySize = c.kind == BlockAdn.VAULT || c.kind == BlockAdn.SENTINEL || c.kind == BlockAdn.GATE ? 224 : c.kind == BlockAdn.BRIDGE ? 212 : 210;
     }
 
     private NBTTagCompound s() {
@@ -70,6 +75,14 @@ public class GuiAdn extends ValierScreen {
             }
             return;
         }
+        if (c.kind == BlockAdn.SENTINEL) {
+            sentinel();
+            return;
+        }
+        if (c.kind == BlockAdn.GATE) {
+            gate();
+            return;
+        }
         if (c.kind != BlockAdn.VAULT) {
             Widget every = add(120, 104, 48, 16, b -> send(AdnMenu.EVERY, 0, 0));
             every.visible = () -> s().getBoolean("Mine");
@@ -98,22 +111,171 @@ public class GuiAdn extends ValierScreen {
             }
             return;
         }
+        for (int i = 0; i < 2; i++) {
+            int by = i == 0 ? -1 : 1;
+            Widget w = add(i == 0 ? 118 : 156, 3, 12, 12, b -> send(AdnMenu.PRIORITY, shift() ? by * 10 : by, 0));
+            w.text = () -> by < 0 ? "-" : "+";
+            w.tip = () -> lines(EnumChatFormatting.WHITE + "This Vault's priority: " + s().getInteger("Priority"), "What comes in goes to the Vaults with the highest", "first; things are taken from the lowest first.", EnumChatFormatting.GRAY + "Shift: by 10.");
+        }
         for (int i = 0; i < TileVault.SIZE; i++) {
             int k = i;
             Widget full = add(28 + i % 2 * 84, 48 + i / 2 * 22, 52, 18, b -> {
                 if (shift()) send(AdnMenu.EMPTY, k, 0);
+                else if (socket(k).hasKey("Most")) send(AdnMenu.SEAL, k, 0);
             });
             full.flat = true;
             full.visible = () -> socket(k).hasKey("Most") || socket(k).getBoolean("Shut");
             full.text = () -> socket(k).getBoolean("Shut") ? "Shut" : number(socket(k).getLong("Items"));
-            full.colour = () -> socket(k).getBoolean("Shut") ? 0xFF7070 : socket(k).getLong("Items") >= socket(k).getLong("Most") ? 0xFFB040 : 0xFFFFFF;
+            full.colour = () -> socket(k).getBoolean("Shut") ? 0xFF7070 : socket(k).getBoolean("Sealed") ? 0x80F0FF : socket(k).getLong("Items") >= socket(k).getLong("Most") ? 0xFFB040 : 0xFFFFFF;
             full.tip = () -> socket(k).getBoolean("Shut")
                 ? lines(EnumChatFormatting.RED + "This folio is shut here", "It is open in another Vault, or its", "contents can't be read (see the server log).")
                 : lines(EnumChatFormatting.WHITE + String.format("%,d items", socket(k).getLong("Items")), String.format("of %,d", socket(k).getLong("Most")),
                     String.format("%,d mB of fluid, %,d essentia", socket(k).getLong("Fluid"), socket(k).getLong("Essentia")),
                     String.format("%,d of %,d kinds", socket(k).getInteger("Kinds"), socket(k).getInteger("KindsMost")),
-                    EnumChatFormatting.GRAY + "Shift-click: empty it into the others.");
+                    socket(k).getBoolean("Sealed") ? EnumChatFormatting.AQUA + "Sealed: takes only the kinds it holds, and keeps their places." : EnumChatFormatting.GRAY + "Takes anything.",
+                    EnumChatFormatting.GRAY + (socket(k).getBoolean("Sealed") ? "Click: let it take anything again." : "Click: seal it, so it takes only the kinds it holds now."), EnumChatFormatting.GRAY + "Shift-click: empty it into the others.");
         }
+    }
+
+    // ---- the Sentinel ------------------------------------------------------------------------------------------------------
+
+    private static final String[][] MODES = { { "Signal at so many or more", "Redstone while the network has the amount", "above, or more." },
+        { "Signal below so many", "Redstone while the network has fewer", "than the amount above." }, { "Signal while it is made", "Redstone while a job makes it.", "With no thing chosen: while anything is made." },
+        { "Order on a signal", "Each time redstone comes on, so many", "are made by the network's Envoys." }, { "Send a signal", "Redstone here comes out of every Sentinel of the", "network that listens to the same name, anywhere." },
+        { "Listen for a signal", "Gives redstone while a Sentinel sends", "a signal of this name." } };
+
+    private NBTTagCompound sentinelState() {
+        return s().getCompoundTag("Sentinel");
+    }
+
+    private int mode() {
+        return Math.max(0, Math.min(MODES.length - 1, sentinelState().getInteger("Mode")));
+    }
+
+    private Object thing;
+    private NBTTagCompound thingFrom;
+
+    private Object thing() {
+        NBTTagCompound k = sentinelState().getCompoundTag("Key");
+        if (thingFrom != k && !k.equals(thingFrom)) thing = com.valier.tweaks.adn.EnvoyMenu.thing(k);
+        thingFrom = k;
+        return thing;
+    }
+
+    private void sentinel() {
+        Widget what = add(8, 36, 18, 18, b -> send(AdnMenu.THING, 0, shift() ? 1 : 0));
+        what.flat = true;
+        what.tip = () -> lines(EnumChatFormatting.WHITE + (thing() == null ? "What it watches" : com.valier.tweaks.adn.EnvoyMenu.title(sentinelState().getCompoundTag("Key"))),
+            EnumChatFormatting.GRAY + "Click with the thing in the hand.", EnumChatFormatting.GRAY + "A full bucket, cell or phial: the fluid or essentia in it", EnumChatFormatting.GRAY + "(Shift: the bucket itself). An empty hand: nothing.");
+        level = new GuiTextField(fontRendererObj, guiLeft + 56, guiTop + 61, 70, 12);
+        level.setMaxStringLength(14);
+        shownLevel = -1;
+        signal = new GuiTextField(fontRendererObj, guiLeft + 56, guiTop + 61, 70, 12);
+        signal.setMaxStringLength(24);
+        shownSignal = null;
+        Widget set = add(132, 59, 36, 16, b -> set());
+        set.text = () -> "Set";
+        set.visible = () -> mode() != 2;
+        set.tip = () -> mode() >= 4 ? lines(EnumChatFormatting.WHITE + "The signal's name", "One name for all Sentinels that belong together.") : lines(EnumChatFormatting.WHITE + "How many", "64, 5k, 2m or 1g. Fluids in mB.");
+        Widget how = add(8, 80, 160, 16, b -> send(AdnMenu.MODE, b == 1 ? -1 : 1, 0));
+        how.text = () -> MODES[mode()][0];
+        how.colour = () -> mode() < 3 || mode() == 5 ? 0xFFB0A0 : 0xA0D8FF;
+        how.tip = () -> lines(EnumChatFormatting.WHITE + MODES[mode()][0], MODES[mode()][1], MODES[mode()][2], EnumChatFormatting.GRAY + "Click: the next. Right-click: the one before.");
+    }
+
+    private void set() {
+        boolean named = mode() >= 4;
+        GuiTextField f = named ? signal : level;
+        ValierTweaks.NET.sendToServer(new PipeActionMessage(c.windowId, named ? AdnMenu.SIGNAL : AdnMenu.LEVEL, 0, 0, null, f.getText()));
+        f.setFocused(false);
+    }
+
+    private GuiTextField typing() {
+        return level == null || mode() == 2 ? null : mode() >= 4 ? signal : level;
+    }
+
+    private void drawSentinel() {
+        NBTTagCompound t = sentinelState();
+        slot(guiLeft + 9, guiTop + 37, false, true);
+        if (thing() != null) GuiEnvoy.draw(this, thing(), guiLeft + 9, guiTop + 37);
+        GL11.glDisable(GL11.GL_LIGHTING);
+        if (typing() != null) typing().drawTextBox();
+    }
+
+    private void writeSentinel() {
+        NBTTagCompound t = sentinelState(), k = t.getCompoundTag("Key");
+        boolean fluid = k.hasKey("Fluid");
+        if (!s().getBoolean("On")) fontRendererObj.drawString("No Astral Loom on this network yet.", 30, 37, 0x9A4A1A);
+        else if (thing() == null) fontRendererObj.drawString("Click with a thing in the hand.", 30, 41, 0x707070);
+        else {
+            fontRendererObj.drawString(fontRendererObj.trimStringToWidth(com.valier.tweaks.adn.EnvoyMenu.title(k), 140), 30, 37, 0x303030);
+            long r = t.getLong("Rate");
+            fontRendererObj.drawString(fontRendererObj.trimStringToWidth(number(k.getLong("N")) + (fluid ? " mB" : "") + (r == 0 ? "" : " (" + (r > 0 ? "+" : "-") + number(Math.abs(r)) + " a minute)"), 140), 30, 47, 0x2E5D8A);
+        }
+        if (typing() != null) fontRendererObj.drawString(mode() >= 4 ? "Name" : "Amount", 8, 63, TEXT);
+        boolean on = t.getBoolean("Power");
+        fontRendererObj.drawString(mode() == 3 ? "Give it redstone to order." : mode() == 4 ? on ? "Sending." : "Not sending: no redstone comes in." : on ? "Redstone: on" : "Redstone: off", 8, 102, on ? 0xA02020 : 0x505050);
+        if (!t.getString("Why")
+            .isEmpty()) fontRendererObj.drawSplitString(t.getString("Why"), 8, 113, 160, 0x9A4A1A);
+    }
+
+    // ---- the Gate ----------------------------------------------------------------------------------------------------------
+
+    private static final String[][] GATES = { { "Break blocks", "Breaks the block before it, or takes a", "whole block of fluid there." }, { "Pick up items", "Takes in what lies in the space of 5 x 5 x 5", "blocks before it." },
+        { "Set down blocks", "Sets blocks from the network", "before it." }, { "Drop items", "Lets items from the network fall", "before it, up to eight stacks." } };
+    private static final String[] REDSTONE = { "Always", "With signal", "Without" };
+
+    private NBTTagCompound gateState() {
+        return s().getCompoundTag("Gate");
+    }
+
+    private void gate(int mode, int redstone, boolean except) {
+        send(AdnMenu.GATE, mode, redstone % 3 | (except ? 4 : 0));
+    }
+
+    private void gate() {
+        Widget how = add(8, 36, 160, 16, b -> gate((gateState().getInteger("Mode") + (b == 1 ? 3 : 1)) % 4, gateState().getInteger("Redstone"), gateState().getBoolean("Except")));
+        how.text = () -> GATES[gateState().getInteger("Mode") & 3][0];
+        how.colour = () -> 0x90FFB0;
+        how.tip = () -> lines(EnumChatFormatting.WHITE + GATES[gateState().getInteger("Mode") & 3][0], GATES[gateState().getInteger("Mode") & 3][1], GATES[gateState().getInteger("Mode") & 3][2], EnumChatFormatting.GRAY + "Click: the next. Right-click: the one before.");
+        Widget red = add(8, 56, 78, 16, b -> gate(gateState().getInteger("Mode"), gateState().getInteger("Redstone") + 1, gateState().getBoolean("Except")));
+        red.text = () -> REDSTONE[Math.min(2, gateState().getInteger("Redstone"))];
+        red.tip = () -> lines(EnumChatFormatting.WHITE + "Redstone", "It works always, only with a signal,", "or only without one.");
+        Widget but = add(90, 56, 78, 16, b -> gate(gateState().getInteger("Mode"), gateState().getInteger("Redstone"), !gateState().getBoolean("Except")));
+        but.visible = () -> gateState().getInteger("Mode") < 2;
+        but.text = () -> gateState().getBoolean("Except") ? "All but these" : "Only these";
+        but.tip = () -> lines(EnumChatFormatting.WHITE + (gateState().getBoolean("Except") ? "Everything but what is shown below" : "Only what is shown below"), EnumChatFormatting.GRAY + "Nothing shown: everything.");
+        for (int i = 0; i < 9; i++) {
+            int k = i;
+            Widget w = add(8 + 18 * i, 90, 18, 18, b -> send(AdnMenu.FILTER, k, 0));
+            w.flat = true;
+            w.tip = () -> {
+                ItemStack s = filter(k);
+                return lines(EnumChatFormatting.WHITE + (s == null ? "Empty" : s.getDisplayName()), EnumChatFormatting.GRAY + "Click with an item to show it; it is not used up.", EnumChatFormatting.GRAY + "An empty hand clears the place.");
+            };
+        }
+    }
+
+    private ItemStack filter(int i) {
+        NBTTagCompound t = gateState().getTagList("Filter", 10)
+            .getCompoundTagAt(i);
+        return t.hasNoTags() ? null : ItemStack.loadItemStackFromNBT(t);
+    }
+
+    private void drawGate() {
+        for (int i = 0; i < 9; i++) {
+            slot(guiLeft + 9 + 18 * i, guiTop + 91, false, true);
+            ItemStack s = filter(i);
+            if (s != null) item(s, guiLeft + 9 + 18 * i, guiTop + 91);
+        }
+        GL11.glDisable(GL11.GL_LIGHTING);
+    }
+
+    private void writeGate() {
+        int m = gateState().getInteger("Mode");
+        fontRendererObj.drawString(m == 2 ? "Blocks to set down, first to last" : m == 3 ? "Items to drop, first to last" : "Filter", 8, 79, TEXT);
+        String no = s().getBoolean("On") ? gateState().getString("Why") : "No Astral Loom on this network yet.";
+        fontRendererObj.drawSplitString(no.isEmpty() ? "It works on the block its front looks at." : no, 8, 113, 160, no.isEmpty() ? 0x707070 : 0x9A4A1A);
     }
 
     private static final String[][] SWITCHES = { { "ME sees this network", "The ME network counts, takes and fills", "what this network holds itself." },
@@ -156,16 +318,29 @@ public class GuiAdn extends ValierScreen {
         panel(guiLeft, guiTop, xSize, ySize);
         drawSlots();
         drawWidgets(mx, my);
+        if (c.kind == BlockAdn.SENTINEL) drawSentinel();
+        if (c.kind == BlockAdn.GATE) drawGate();
         name.drawTextBox();
     }
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
         NBTTagCompound s = s();
-        fontRendererObj.drawString(c.kind == BlockAdn.VAULT ? "Folio Vault" : c.kind == BlockAdn.BRIDGE ? "Astral Bridge" : "Astral Loom", 8, 6, TEXT);
+        fontRendererObj.drawString(c.kind == BlockAdn.VAULT ? "Folio Vault" : c.kind == BlockAdn.BRIDGE ? "Astral Bridge" : c.kind == BlockAdn.SENTINEL ? "Astral Sentinel" : c.kind == BlockAdn.GATE ? "Astral Gate" : "Astral Loom", 8, 6, TEXT);
         fontRendererObj.drawString("Network", 8, 20, TEXT);
         boolean on = s.getBoolean("On");
+        if (c.kind == BlockAdn.SENTINEL) {
+            writeSentinel();
+            return;
+        }
+        if (c.kind == BlockAdn.GATE) {
+            writeGate();
+            return;
+        }
         if (c.kind == BlockAdn.VAULT) {
+            String p = Integer.toString(s.getInteger("Priority"));
+            fontRendererObj.drawString("Priority", 74, 6, TEXT);
+            fontRendererObj.drawString(p, 143 - fontRendererObj.getStringWidth(p) / 2, 6, 0x303030);
             fontRendererObj.drawString(on ? String.format("%s items, %,d kinds in all", number(s.getLong("Items")), s.getInteger("Kinds"))
                 : "No Astral Loom on this network yet.", 8, 36, on ? 0x2E5D8A : 0x9A4A1A);
             return;
@@ -216,6 +391,14 @@ public class GuiAdn extends ValierScreen {
     public void updateScreen() {
         super.updateScreen();
         name.updateCursorCounter();
+        if (level != null) {
+            level.updateCursorCounter();
+            signal.updateCursorCounter();
+            NBTTagCompound t = sentinelState();
+            if (t.hasKey("Level") && t.getLong("Level") != shownLevel && !level.isFocused()) level.setText(String.valueOf(shownLevel = t.getLong("Level")));
+            if (t.hasKey("Signal") && !t.getString("Signal")
+                .equals(shownSignal) && !signal.isFocused()) signal.setText(shownSignal = t.getString("Signal"));
+        }
         String net = s().getString("Net");
         if (!net.equals(shownNet) && !name.isFocused()) name.setText(shownNet = net);
     }
@@ -223,11 +406,19 @@ public class GuiAdn extends ValierScreen {
     @Override
     protected void mouseClicked(int mx, int my, int button) {
         name.mouseClicked(mx, my, button);
+        if (typing() != null) typing().mouseClicked(mx, my, button);
         super.mouseClicked(mx, my, button);
     }
 
     @Override
     protected void keyTyped(char ch, int key) {
+        GuiTextField f = typing();
+        if (f != null && f.isFocused()) {
+            if (key == Keyboard.KEY_RETURN || key == Keyboard.KEY_NUMPADENTER) set();
+            else if (key == Keyboard.KEY_ESCAPE) f.setFocused(false);
+            else f.textboxKeyTyped(ch, key);
+            return;
+        }
         if (!name.isFocused()) {
             super.keyTyped(ch, key);
             return;

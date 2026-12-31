@@ -35,6 +35,15 @@ public final class AdnBench {
         if (te instanceof TileSoloMachine) ((TileSoloMachine) te).eu = ((TileSoloMachine) te).euCap();
     }
 
+    /** Its Infuser asks that player's research. */
+    public static void infuserFor(String who) {
+        SoloThaum.Infuser.tester = who;
+    }
+
+    public static int essentia(TileEntity te) {
+        return ((TileSoloMachine) te).essentiaHeld();
+    }
+
     public static String state(TileEntity te) {
         TileSoloMachine b = (TileSoloMachine) te;
         return "circuit " + b.circuit + ", status " + b.status + ", job " + (b.job != null) + ", finished " + b.finished;

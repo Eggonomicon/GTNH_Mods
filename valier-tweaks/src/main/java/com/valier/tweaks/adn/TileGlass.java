@@ -25,27 +25,34 @@ public class TileGlass extends TileAdn {
         for (GlassMenu m : open.toArray(new GlassMenu[0])) m.findRecipe();
     }
 
-    @Override
-    public void writeToNBT(NBTTagCompound t) {
-        super.writeToNBT(t);
+    NBTTagList grid() {
         NBTTagList l = new NBTTagList();
         for (int i = 0; i < 9; i++) if (matrix[i] != null) {
             NBTTagCompound s = matrix[i].writeToNBT(new NBTTagCompound());
             s.setByte("Slot", (byte) i);
             l.appendTag(s);
         }
-        t.setTag("Matrix", l);
+        return l;
     }
 
-    @Override
-    public void readFromNBT(NBTTagCompound t) {
-        super.readFromNBT(t);
+    void grid(NBTTagList l) {
         java.util.Arrays.fill(matrix, null);
-        NBTTagList l = t.getTagList("Matrix", 10);
         for (int i = 0; i < l.tagCount(); i++) {
             NBTTagCompound s = l.getCompoundTagAt(i);
             int at = s.getByte("Slot");
             if (at >= 0 && at < 9) matrix[at] = ItemStack.loadItemStackFromNBT(s);
         }
+    }
+
+    @Override
+    public void writeToNBT(NBTTagCompound t) {
+        super.writeToNBT(t);
+        t.setTag("Matrix", grid());
+    }
+
+    @Override
+    public void readFromNBT(NBTTagCompound t) {
+        super.readFromNBT(t);
+        grid(t.getTagList("Matrix", 10));
     }
 }

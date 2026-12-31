@@ -82,7 +82,9 @@ public final class AdnNet implements ManyStorage {
         /** So many are kept in stock, or null. */
         Level level;
         private int at;
-        private boolean marked;
+        private boolean marked, there;
+        /** Astral Sentinels that watch how many there are, or null. */
+        ArrayList<Watch> watch;
         /** What ME networks were last told is held here itself, and AE2's own stack for it. */
         long told;
         Object ae;
@@ -100,7 +102,7 @@ public final class AdnNet implements ManyStorage {
         }
 
         private boolean gone() {
-            return cells.isEmpty() && links == null && !made && level == null && away == 0;
+            return cells.isEmpty() && links == null && !made && level == null && watch == null && away == 0;
         }
 
         /** What the network holds itself. */
@@ -172,6 +174,24 @@ public final class AdnNet implements ManyStorage {
         }
     }
 
+    /** Told each time the amount of one kind has changed. */
+    interface Watch {
+
+        void moved();
+    }
+
+    void watch(AdnKey k, Watch w, boolean on) {
+        Entry e = index.get(k);
+        if (on) {
+            if (e == null) e = add(k.kept());
+            if (e.watch == null) e.watch = new ArrayList<>(1);
+            if (!e.watch.contains(w)) e.watch.add(w);
+        } else if (e != null && e.watch != null && e.watch.remove(w) && e.watch.isEmpty()) {
+            e.watch = null;
+            if (e.gone()) remove(e);
+        }
+    }
+
     /** Someone who looks at the network: told of changes, never asked every tick. */
     interface Viewer {
 
@@ -185,7 +205,7 @@ public final class AdnNet implements ManyStorage {
      * Another kind of storage network that an Astral Bridge joins to this one. What it holds counts as held here and is taken
      * last; it gets what no folio has room for; and what it knows how to make can be ordered from it.
      */
-    interface Joined {
+    interface Joined extends Works {
 
         Place at();
 
@@ -208,6 +228,11 @@ public final class AdnNet implements ManyStorage {
         void recipes();
 
         void again();
+
+    }
+
+    /** Something that wants to be called in a certain tick ({@link AdnNets#wake}). */
+    interface Works {
 
         /** Does what it put off; returns the tick it wants to be called next. */
         long work(long tick);
@@ -240,6 +265,24 @@ public final class AdnNet implements ManyStorage {
     final List<Job> jobs = new ArrayList<>();
     final Map<AdnKey, List<Job>> due = new HashMap<>();
     int lastJob;
+    /** Astral Sentinels in loaded chunks, and names of signals that are on now, with who gives them. */
+    final List<TileSentinel> sentinels = new ArrayList<>(0);
+    final Map<String, Set<Place>> signals = new HashMap<>();
+
+    void signal(String name, Place from, boolean on) {
+        Set<Place> s = signals.get(name);
+        boolean was = s != null;
+        if (on) signals.computeIfAbsent(name, q -> new java.util.HashSet<>(1))
+            .add(from);
+        else if (s != null && s.remove(from) && s.isEmpty()) signals.remove(name);
+        if (was != signals.containsKey(name)) for (TileSentinel t : sentinels) t.moved();
+    }
+
+    /** Jobs began or ended. */
+    void busy() {
+        for (int i = 0; i < sentinels.size(); i++) sentinels.get(i)
+            .moved();
+    }
     /** Kinds of which so many are kept (saved); the number moves with every one set or taken away. */
     final Map<AdnKey, Level> levels = new LinkedHashMap<>();
     int levelsVersion;
@@ -274,12 +317,10 @@ public final class AdnNet implements ManyStorage {
 
     /** Kinds it holds some of. */
     public int kinds() {
-        int n = listed();
-        for (AdnKey k : makers.keySet()) if (index.get(k).total <= 0) n--;
-        for (AdnKey k : farMakers.keySet()) if (!makers.containsKey(k) && index.get(k).total <= 0) n--;
-        for (AdnKey k : levels.keySet()) if (index.get(k).total <= 0 && !index.get(k).made) n--;
-        return n;
+        return present;
     }
+
+    private int present;
 
     /** And those it could make. */
     int listed() {
@@ -311,21 +352,74 @@ public final class AdnNet implements ManyStorage {
     void mount(Folio f) {
         if (f.net != null || f.broken) return;
         f.net = this;
-        folios.add(f);
+        int to = folios.size();
+        while (to > 0 && folios.get(to - 1).priority < f.priority) to--;
+        folios.add(to, f);
+        rank();
         java.util.Arrays.fill(roomFrom, 0);
         for (Folio.Cell c : f.cells.values()) {
             Entry e = index.get(c.key);
             if (e == null) e = add(c.key);
-            e.cells.add(c);
+            hold(e, c);
             e.recount();
             mark(e);
         }
+    }
+
+    /** Not all folios have the same priority. */
+    private boolean ranked;
+
+    private void rank() {
+        ranked = !folios.isEmpty() && folios.get(0).priority != folios.get(folios.size() - 1).priority;
+    }
+
+    /** A kind's places in folios stand by priority, the highest first. */
+    private static void hold(Entry e, Folio.Cell c) {
+        int to = e.cells.size();
+        while (to > 0 && e.cells.get(to - 1).folio.priority < c.folio.priority) to--;
+        e.cells.add(to, c);
+    }
+
+    /** Vaults' priorities, but for 0 (saved). */
+    final Map<Place, Integer> priorities = new HashMap<>();
+
+    void priority(Place vault, int n) {
+        if (n == 0 ? priorities.remove(vault) == null : Integer.valueOf(n)
+            .equals(priorities.put(vault, n))) return;
+        for (UUID id : vaults.getOrDefault(vault, Collections.emptyList())) {
+            Folio f = Folios.ALL.get(id);
+            if (f == null) continue;
+            boolean here = f.net == this;
+            if (here) unmount(f);
+            f.priority = n;
+            if (here) mount(f);
+        }
+        AdnNets.changed();
+    }
+
+    /** From now on that folio takes only what is in it, or anything again. */
+    void seal(Folio f, boolean on) {
+        if (f.sealed == on || f.net != this) return;
+        f.sealed = on;
+        f.changed();
+        java.util.Arrays.fill(roomFrom, 0);
+        if (!on) for (Folio.Cell c : f.cells.values()
+            .toArray(new Folio.Cell[0])) if (c.count == 0) drop(index.get(c.key), c);
+    }
+
+    /** A place that has run empty is given up. */
+    private void drop(Entry e, Folio.Cell c) {
+        c.folio.cells.remove(c.key);
+        if (e == null) return;
+        e.cells.remove(c);
+        if (e.gone()) remove(e);
     }
 
     void unmount(Folio f) {
         if (f.net != this) return;
         f.net = null;
         folios.remove(f);
+        rank();
         java.util.Arrays.fill(roomFrom, 0);
         for (Folio.Cell c : f.cells.values()) {
             Entry e = index.get(c.key);
@@ -581,6 +675,7 @@ public final class AdnNet implements ManyStorage {
 
     private void remove(Entry e) {
         if (index.get(e.key) != e) return;
+        if (e.there) present--;
         index.remove(e.key);
         ArrayList<Entry> list = lists[e.key.kind];
         Entry last = list.remove(list.size() - 1);
@@ -609,13 +704,13 @@ public final class AdnNet implements ManyStorage {
                 if (f == from || !f.roomForKind(e.key.kind) || f.cells.containsKey(e.key)) continue;
                 Folio.Cell o = new Folio.Cell(f, e.key, 0);
                 f.cells.put(e.key, o);
-                e.cells.add(o);
+                hold(e, o);
                 left -= fill(o, left);
             }
             moved += c.count - left;
             from.used[c.key.kind] -= c.count - left;
             c.count = left;
-            if (left == 0) {
+            if (left == 0 && !from.sealed) {
                 from.cells.remove(c.key);
                 e.cells.remove(c);
             }
@@ -685,11 +780,31 @@ public final class AdnNet implements ManyStorage {
             }
             outer = want - left;
         }
-        if (e != null) for (int i = 0; i < e.cells.size() && left > 0; i++) {
+        if (ranked && left > 0) { // the highest first: where it lies already, else a new place among those of one priority
+            for (int i = 0, end; i < folios.size() && left > 0; i = end) {
+                int p = folios.get(i).priority;
+                end = i;
+                while (end < folios.size() && folios.get(end).priority == p) end++;
+                for (int pass = 0; pass < 2; pass++) for (int j = i; j < end && left > 0; j++) {
+                    Folio f = folios.get(j);
+                    Folio.Cell c = f.cells.get(k);
+                    if (pass == 0 ? c == null : c != null || !f.roomForKind(k.kind)) continue;
+                    if (simulate) left -= Math.min(left, f.room(k.kind));
+                    else {
+                        if (c == null) {
+                            if (e == null) e = add(k.kept());
+                            f.cells.put(e.key, c = new Folio.Cell(f, e.key, 0));
+                            hold(e, c);
+                        }
+                        left -= fill(c, left);
+                    }
+                }
+            }
+        } else if (e != null) for (int i = 0; i < e.cells.size() && left > 0; i++) {
             Folio.Cell c = e.cells.get(i);
             left -= simulate ? Math.min(left, c.folio.room(k.kind)) : fill(c, left);
         }
-        if (left > 0) {
+        if (left > 0 && !ranked) {
             int from = roomFrom[k.kind];
             while (from < folios.size() && !folios.get(from)
                 .roomForKind(k.kind)) from++;
@@ -704,7 +819,7 @@ public final class AdnNet implements ManyStorage {
                 if (e == null) e = add(k.kept());
                 Folio.Cell c = new Folio.Cell(f, e.key, 0);
                 f.cells.put(e.key, c);
-                e.cells.add(c);
+                hold(e, c);
                 left -= fill(c, left);
             }
         }
@@ -748,7 +863,7 @@ public final class AdnNet implements ManyStorage {
             c.folio.used[kind] -= q;
             c.folio.changed();
             left -= q;
-            if (c.count == 0) {
+            if (c.count == 0 && !c.folio.sealed) {
                 c.folio.cells.remove(e.key);
                 e.cells.remove(i);
             }
@@ -806,6 +921,9 @@ public final class AdnNet implements ManyStorage {
 
     private void mark(Entry e) {
         versions[e.key.kind]++;
+        if (e.there != e.total > 0) present += (e.there = e.total > 0) ? 1 : -1;
+        if (e.watch != null) for (int i = 0; i < e.watch.size(); i++) e.watch.get(i)
+            .moved();
         if (e.level != null && e.total < e.level.keep) e.level.low();
         if (e.marked || viewers.isEmpty()) return;
         e.marked = true;

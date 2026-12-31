@@ -31,6 +31,13 @@ public class AdnMenu extends Container implements ValierMenu {
     /** An Astral Bridge: a = which of its four things to switch; a = how much to add to its priority. */
     public static final int SWITCH = 63, PRIORITY = 64;
 
+    /** A Sentinel's thing: what is in the hand (b = 1: a bucket as itself, not its fluid); the amount (text); its mode; its signal's name (text). */
+    public static final int THING = 65, LEVEL = 66, MODE = 67, SIGNAL = 68;
+    /** A Gate: a = its mode, b = redstone, and 4 more for all but what is shown to it; a = a place of the filter that gets what is in the hand. */
+    public static final int GATE = 69, FILTER = 70;
+    /** A Vault's folio a takes only what it holds from now on, or anything again. */
+    public static final int SEAL = 71;
+
     final TileAdn tile;
     final World world;
     public final int x, y, z, kind;
@@ -45,9 +52,9 @@ public class AdnMenu extends Container implements ValierMenu {
         this.x = x;
         this.y = y;
         this.z = z;
-        if (kind != BlockAdn.VAULT) return;
-        IInventory v = tile != null ? ((TileVault) tile).inventory : new InventoryBasic("", false, TileVault.SIZE);
-        for (int i = 0; i < TileVault.SIZE; i++) addSlotToContainer(new Slot(v, i, 8 + i % 2 * 84, 48 + i / 2 * 22) {
+        if (kind != BlockAdn.VAULT && kind != BlockAdn.SENTINEL && kind != BlockAdn.GATE) return;
+        IInventory v = kind != BlockAdn.VAULT ? null : tile != null ? ((TileVault) tile).inventory : new InventoryBasic("", false, TileVault.SIZE);
+        if (v != null) for (int i = 0; i < TileVault.SIZE; i++) addSlotToContainer(new Slot(v, i, 8 + i % 2 * 84, 48 + i / 2 * 22) {
 
             @Override
             public boolean isItemValid(ItemStack s) {
@@ -102,9 +109,68 @@ public class AdnMenu extends Container implements ValierMenu {
             AdnNets.barrels(n);
         } else if (action == SWITCH && tile instanceof TileBridge && a > 0 && a < 16) ((TileBridge) tile).set(((TileBridge) tile).does ^ a, ((TileBridge) tile).priority);
         else if (action == PRIORITY && tile instanceof TileBridge) ((TileBridge) tile).set(((TileBridge) tile).does, Math.max(-9999, Math.min(9999, ((TileBridge) tile).priority + a)));
+        else if (action == PRIORITY && tile instanceof TileVault && tile.network() != null) {
+            AdnNet n = tile.network();
+            AdnNet.Place at = AdnNets.place(tile);
+            n.priority(at, Math.max(-9999, Math.min(9999, n.priorities.getOrDefault(at, 0) + a)));
+        } else if (action == SEAL && tile instanceof TileVault && a >= 0 && a < TileVault.SIZE) {
+            Folio f = ((TileVault) tile).folio(a);
+            AdnNet n = tile.network();
+            if (f != null && n != null) n.seal(f, !f.sealed);
+        } else if (tile instanceof TileSentinel) {
+            TileSentinel s = (TileSentinel) tile;
+            if (action == THING) s.pick(thing(p.inventory.getItemStack(), b == 1));
+            else if (action == LEVEL) s.level(number(text));
+            else if (action == MODE) s.mode(s.mode + a);
+            else if (action == SIGNAL) s.signal(text);
+            else return;
+        } else if (tile instanceof TileGate) {
+            if (action == GATE) ((TileGate) tile).set(a, b & 3, (b & 4) != 0);
+            else if (action == FILTER) ((TileGate) tile).filter(a, p.inventory.getItemStack());
+            else return;
+        }
         else return;
         ticks = 0;
         detectAndSendChanges();
+    }
+
+    /** The item, or the fluid or essentia in it. */
+    static AdnKey thing(ItemStack s, boolean itself) {
+        if (s == null) return null;
+        if (!itself) {
+            String a = com.valier.tweaks.storage.Essence.tag(s);
+            if (AdnEssentia.phial(s) && a != null && AdnEssentia.known(a)) return AdnKey.aspect(a);
+            net.minecraftforge.fluids.FluidStack f = s.getItem() instanceof net.minecraftforge.fluids.IFluidContainerItem ? ((net.minecraftforge.fluids.IFluidContainerItem) s.getItem()).getFluid(s)
+                : net.minecraftforge.fluids.FluidContainerRegistry.getFluidForFilledItem(s);
+            if (f != null && f.getFluid() != null) return AdnKey.of(f);
+        }
+        return AdnKey.of(s);
+    }
+
+    /** For the dev client's pictures. */
+    public static void show(TileEntity t, Object thing, long level, int mode) {
+        if (t instanceof TileSentinel) {
+            TileSentinel s = (TileSentinel) t;
+            s.pick(AdnKey.any(thing));
+            s.level(level);
+            s.mode(mode);
+        } else if (t instanceof TileGate) {
+            ((TileGate) t).filter(0, (ItemStack) thing);
+            ((TileGate) t).set(mode, 0, false);
+        }
+    }
+
+    /** 64, 5k, 2m, 1g. */
+    static long number(String t) {
+        t = t == null ? "" : t.trim()
+            .toLowerCase(java.util.Locale.ROOT);
+        long by = t.endsWith("k") ? 1000 : t.endsWith("m") ? 1_000_000 : t.endsWith("g") ? 1_000_000_000 : 1;
+        try {
+            long n = Long.parseLong(by > 1 ? t.substring(0, t.length() - 1) : t);
+            return n <= 0 ? 0 : n > Plan.MOST / by ? Plan.MOST : n * by;
+        } catch (NumberFormatException e) {
+            return 0;
+        }
     }
 
     /** What every menu of a network shows of it. */
@@ -163,7 +229,10 @@ public class AdnMenu extends Container implements ValierMenu {
             s.setInteger("Priority", b.priority);
             t.setTag("Bridge", s);
         }
+        if (tile instanceof TileSentinel) t.setTag("Sentinel", ((TileSentinel) tile).state());
+        if (tile instanceof TileGate) t.setTag("Gate", ((TileGate) tile).state());
         if (tile instanceof TileVault) {
+            if (tile.network() != null) t.setInteger("Priority", tile.network().priorities.getOrDefault(AdnNets.place(tile), 0));
             NBTTagList l = new NBTTagList();
             for (int i = 0; i < TileVault.SIZE; i++) {
                 NBTTagCompound s = new NBTTagCompound();
@@ -174,6 +243,7 @@ public class AdnMenu extends Container implements ValierMenu {
                     if (f.used[AdnKey.FLUID] > 0) s.setLong("Fluid", f.used[AdnKey.FLUID]);
                     if (f.used[AdnKey.ESSENTIA] > 0) s.setLong("Essentia", f.used[AdnKey.ESSENTIA]);
                     s.setLong("Most", FolioTier.items(f.tier));
+                    if (f.sealed) s.setBoolean("Sealed", true);
                     s.setInteger("Kinds", f.kinds());
                     s.setInteger("KindsMost", FolioTier.kinds(f.tier));
                 }
@@ -203,7 +273,7 @@ public class AdnMenu extends Container implements ValierMenu {
     @Override
     public ItemStack transferStackInSlot(EntityPlayer p, int index) {
         Slot slot = (Slot) inventorySlots.get(index);
-        if (slot == null || !slot.getHasStack()) return null;
+        if (kind != BlockAdn.VAULT || slot == null || !slot.getHasStack()) return null;
         ItemStack s = slot.getStack();
         if (index < TileVault.SIZE) {
             if (p.inventory.getFirstEmptyStack() < 0) return null;

@@ -142,6 +142,29 @@ public class AdnMessage implements IMessage {
         }
     }
 
+    /** Player to server: the key for the Far Glass was pressed. */
+    public static class Open implements IMessage {
+
+        @Override
+        public void toBytes(ByteBuf b) {}
+
+        @Override
+        public void fromBytes(ByteBuf b) {}
+
+        public static class Handler implements IMessageHandler<Open, IMessage> {
+
+            @Override
+            public IMessage onMessage(Open m, MessageContext ctx) {
+                EntityPlayerMP p = ctx.getServerHandler().playerEntity;
+                PipeActionMessage.TASKS.add(() -> {
+                    int at = p.openContainer == p.inventoryContainer ? ItemFarGlass.find(p) : -1;
+                    if (at >= 0) p.openGui(com.valier.tweaks.ValierTweaks.instance, com.valier.tweaks.ValierGui.HAND, p.worldObj, at, 0, 0);
+                });
+                return null;
+            }
+        }
+    }
+
     /** Player to server: a recipe picked in NEI for an Envoy: its ingredients, each with what else may go there, and what it makes. */
     public static class Write implements IMessage {
 

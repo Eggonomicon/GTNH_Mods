@@ -9,8 +9,14 @@ import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidHandler;
 
+import cpw.mods.fml.common.Optional;
+import thaumcraft.api.aspects.Aspect;
+import thaumcraft.api.aspects.AspectList;
+import thaumcraft.api.aspects.IAspectSource;
+
 /** A block of a network that machines, hoppers and pipes put things into: an Astral Loom or an Arcane Envoy. */
-public abstract class TileDoor extends TileAdn implements ISidedInventory, IFluidHandler {
+@Optional.Interface(iface = "thaumcraft.api.aspects.IAspectSource", modid = "Thaumcraft")
+public abstract class TileDoor extends TileAdn implements ISidedInventory, IFluidHandler, IAspectSource {
 
     private static final int[] SLOTS = { 0 };
     /** What a hopper or another mod's pipe put in that didn't fit; nothing more goes in that way until it does. */
@@ -143,5 +149,71 @@ public abstract class TileDoor extends TileAdn implements ISidedInventory, IFlui
     public void readFromNBT(NBTTagCompound t) {
         super.readFromNBT(t);
         waiting = t.hasKey("Waiting") ? ItemStack.loadItemStackFromNBT(t.getCompoundTag("Waiting")) : null;
+    }
+
+    // ---- essentia: tubes, conduits, storage buses; and an infusion altar draws from it as from the jars round it -------------------------------------
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public AspectList getAspects() {
+        AspectList l = new AspectList();
+        AdnNet n = net();
+        if (n != null) for (AdnNet.Entry e : n.aspects) if (e.total > 0) l.add(Aspect.getAspect(e.key.aspect()), (int) Math.min(Integer.MAX_VALUE, e.total));
+        return l;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public void setAspects(AspectList l) {}
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public boolean doesContainerAccept(Aspect a) {
+        AdnNet n = a == null ? null : net();
+        return n != null && n.insert(AdnKey.aspect(a.getTag()), 1, true) > 0;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public int addToContainer(Aspect a, int k) {
+        AdnNet n = a == null || k <= 0 ? null : net();
+        return n == null ? k : k - (int) n.insert(AdnKey.aspect(a.getTag()), k, false);
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public boolean takeFromContainer(Aspect a, int k) {
+        AdnNet n = a == null || k <= 0 ? null : net();
+        if (n == null || n.amount(AdnKey.aspect(a.getTag())) < k) return false;
+        return n.take(AdnKey.aspect(a.getTag()), k, false) == k;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public boolean takeFromContainer(AspectList l) {
+        if (!doesContainerContain(l)) return false;
+        for (Aspect a : l.getAspects()) if (a != null) takeFromContainer(a, l.getAmount(a));
+        return true;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public boolean doesContainerContainAmount(Aspect a, int k) {
+        return containerContains(a) >= k;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public boolean doesContainerContain(AspectList l) {
+        if (l == null) return false;
+        for (Aspect a : l.getAspects()) if (a != null && containerContains(a) < l.getAmount(a)) return false;
+        return true;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public int containerContains(Aspect a) {
+        AdnNet n = a == null ? null : net();
+        return n == null ? 0 : (int) Math.min(Integer.MAX_VALUE, n.amount(AdnKey.aspect(a.getTag())));
     }
 }

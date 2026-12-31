@@ -135,7 +135,29 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
     public NBTTagCompound state = new NBTTagCompound();
     private final ItemStack[] clientMatrix = new ItemStack[9];
 
+    /** The slot of the player's inventory with what is looked into from the hand, or -1: a block. */
+    final int held;
+
     public GlassMenu(TileGlass tile, EntityPlayer player, World world, int x, int y, int z) {
+        this(tile, player, world, x, y, z, -1);
+    }
+
+    /** On the player's computer: what lies in that slot is looked into. */
+    public static GlassMenu hand(EntityPlayer p, int at) {
+        return new GlassMenu(null, p, p.worldObj, 0, -1, 0, at);
+    }
+
+    /** The same on the server, or null. */
+    public static GlassMenu open(EntityPlayer p, int at) {
+        return HandGlass.open(p, at);
+    }
+
+    private boolean may(EntityPlayer p) {
+        return held >= 0 || LootSpawners.mayChange(p, world, x, y, z);
+    }
+
+    GlassMenu(TileGlass tile, EntityPlayer player, World world, int x, int y, int z, int held) {
+        this.held = held;
         this.tile = tile;
         this.player = player;
         this.world = world;
@@ -145,14 +167,39 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
         grid = new Matrix();
         addSlotToContainer(new Result(player));
         for (int i = 0; i < 9; i++) addSlotToContainer(new Slot(grid, i, 0, 0));
-        for (int i = 0; i < 27; i++) addSlotToContainer(new Slot(player.inventory, 9 + i, 0, 0));
-        for (int i = 0; i < 9; i++) addSlotToContainer(new Slot(player.inventory, i, 0, 0));
+        for (int i = 0; i < 27; i++) addSlotToContainer(slot(9 + i));
+        for (int i = 0; i < 9; i++) addSlotToContainer(slot(i));
         layout(6);
         if (server()) {
             tile.open.add(this);
             look();
         }
         findRecipe();
+    }
+
+    /** What is looked into stays where it is while its menu is open. */
+    private Slot slot(int i) {
+        return i != held ? new Slot(player.inventory, i, 0, 0) : new Slot(player.inventory, i, 0, 0) {
+
+            @Override
+            public boolean canTakeStack(EntityPlayer p) {
+                return false;
+            }
+
+            @Override
+            public boolean isItemValid(ItemStack s) {
+                return false;
+            }
+        };
+    }
+
+    private boolean held(int slot) {
+        return held >= 0 && slot == (held < 9 ? INV + 27 + held : INV + held - 9);
+    }
+
+    @Override
+    public ItemStack slotClick(int slot, int button, int mode, EntityPlayer p) {
+        return held(slot) || mode == 2 && button == held && held >= 0 ? null : super.slotClick(slot, button, mode, p);
     }
 
     /** Where the slots are with that many rows of the network shown (the player's computer picks what fits). */
@@ -253,6 +300,7 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
         levels();
         NBTTagCompound t = AdnMenu.describe(tile, net);
         if (net != null && !net.jobs.isEmpty()) t.setTag("JobList", jobs());
+        if (held >= 0 && ((HandGlass) tile).folio()) t.setBoolean("Folio", true);
         String s = t.toString();
         if (s.equals(lastState)) return;
         lastState = s;
@@ -387,13 +435,14 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
 
     @Override
     public boolean canInteractWith(EntityPlayer p) {
+        if (held >= 0) return tile == null || ((HandGlass) tile).still();
         if (p.getDistanceSq(x + .5, y + .5, z + .5) > 64) return false;
         return tile == null || !tile.isInvalid() && world.getTileEntity(x, y, z) == tile;
     }
 
     @Override
     public void apply(EntityPlayer p, int action, int a, int b, ItemStack stack, String text) {
-        if (!server() || !canInteractWith(p) || !LootSpawners.mayChange(p, world, x, y, z)) return;
+        if (!server() || !canInteractWith(p) || !may(p)) return;
         if (action == NAME) {
             tile.rename(text);
             look();
@@ -521,7 +570,7 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
 
     /** A recipe from NEI: each slot gets the first of its items that the network or the player has. */
     void lay(EntityPlayer p, ItemStack[][] slots) {
-        if (!server() || !LootSpawners.mayChange(p, world, x, y, z)) return;
+        if (!server() || !may(p)) return;
         clear(p);
         for (int i = 0; i < 9; i++) {
             if (tile.matrix[i] != null || slots[i] == null) continue;
@@ -543,7 +592,7 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
         AdnNet.Entry e = net == null ? null : net.entry(s);
         if (e != null && net.take(e, 1, false) == 1) return e.key.stack(1);
         for (int i = 0; i < 36; i++) {
-            ItemStack o = p.inventory.mainInventory[i];
+            ItemStack o = i == held ? null : p.inventory.mainInventory[i];
             if (o != null && o.isItemEqual(s) && ItemStack.areItemStackTagsEqual(o, s)) return p.inventory.decrStackSize(i, 1);
         }
         return null;
@@ -563,7 +612,7 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
             if (net.take(e, 1, false) == 1) return e.key.stack(1);
         }
         for (int i = 0; i < 36; i++) {
-            ItemStack o = p.inventory.mainInventory[i];
+            ItemStack o = i == held ? null : p.inventory.mainInventory[i];
             if (o != null && o.getItem() == s.getItem() && (any || o.getItemDamage() == s.getItemDamage())) return p.inventory.decrStackSize(i, 1);
         }
         return null;
@@ -665,7 +714,7 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
     @Override
     public ItemStack transferStackInSlot(EntityPlayer p, int index) {
         Slot slot = (Slot) inventorySlots.get(index);
-        if (slot == null || !slot.getHasStack()) return null;
+        if (slot == null || !slot.getHasStack() || held(index)) return null;
         if (index == RESULT) {
             if (!server()) return null;
             ItemStack first = slot.getStack()
@@ -701,5 +750,6 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
         if (!server()) return;
         tile.open.remove(this);
         if (net != null) net.viewers.remove(this);
+        if (held >= 0) ((HandGlass) tile).close();
     }
 }

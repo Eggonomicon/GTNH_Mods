@@ -62,8 +62,13 @@ final class Folio {
         return cells.size() + lost.size();
     }
 
+    /** It takes only what it held when it was sealed; places of kinds that ran out are kept. */
+    boolean sealed;
+    /** Its Vault's: higher ones fill first and are emptied last. */
+    int priority;
+
     boolean roomForKind(int kind) {
-        return kinds() < FolioTier.kinds(tier) && used[kind] < FolioTier.most(kind, tier);
+        return !sealed && kinds() < FolioTier.kinds(tier) && used[kind] < FolioTier.most(kind, tier);
     }
 
     void changed() {

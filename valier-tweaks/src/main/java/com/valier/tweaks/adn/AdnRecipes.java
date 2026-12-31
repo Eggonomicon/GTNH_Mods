@@ -20,6 +20,9 @@ import cpw.mods.fml.common.registry.GameRegistry;
  * Scrying Glass:  an HV hull, an HV sensor, 2 glass, 2 HV circuits, 3 brass plates
  * Arcane Envoy:   an HV hull, an HV robot arm, an HV emitter, 2 HV circuits, a crafting table, 3 brass plates
  * Astral Bridge:  an HV hull, an ME Interface, an HV emitter and sensor, 2 HV circuits, 3 brass plates (with AE2)
+ * Astral Sentinel: an HV hull, an HV sensor and emitter, a comparator, 2 HV circuits, 3 brass plates
+ * Astral Gate:    an HV hull, an HV robot arm, an HV piston, a hopper, 2 HV circuits, 3 brass plates
+ * Far Glass:      a Scrying Glass, an EV emitter and sensor, 2 EV circuits, 3 titanium plates, an ender eye
  * Astral Thread:  an ender eye, 4 string, an HV circuit, 2 brass plates
  * Folio:          a book, its tier's emitter and sensor, 2 of its circuits, 4 of its plates
  *                 (assembler: the book, the sensor, 1 circuit, 2 plates)
@@ -39,6 +42,7 @@ public final class AdnRecipes {
     public static void register() {
         ItemStack loom = new ItemStack(ModBlocks.adn, 1, BlockAdn.LOOM), vault = new ItemStack(ModBlocks.adn, 1, BlockAdn.VAULT),
             glass = new ItemStack(ModBlocks.adn, 1, BlockAdn.GLASS), envoy = new ItemStack(ModBlocks.adn, 1, BlockAdn.ENVOY), thread = new ItemStack(ModBlocks.thread);
+        ItemStack sentinel = new ItemStack(ModBlocks.adn, 1, BlockAdn.SENTINEL), gate = new ItemStack(ModBlocks.adn, 1, BlockAdn.GATE), far = new ItemStack(ModBlocks.farGlass);
         ItemStack bridge = TileBridge.AE ? new ItemStack(ModBlocks.adn, 1, BlockAdn.BRIDGE) : null;
         if (!Loader.isModLoaded("gregtech")) {
             if (bridge != null) craft(bridge, "GEG", "EIE", "GEG", 'G', "ingotGold", 'E', Items.ender_eye, 'I', Ae.face());
@@ -46,12 +50,16 @@ public final class AdnRecipes {
             craft(vault, "GCG", "CDC", "GCG", 'G', "ingotGold", 'C', Blocks.chest, 'D', "gemDiamond");
             craft(glass, "GLG", "LDL", "GCG", 'G', "ingotGold", 'L', "blockGlass", 'D', "gemDiamond", 'C', Blocks.crafting_table);
             craft(envoy, "GPG", "TDT", "GPG", 'G', "ingotGold", 'P', Blocks.piston, 'T', Blocks.crafting_table, 'D', "gemDiamond");
+            craft(sentinel, "GRG", "REC", "GRG", 'G', "ingotGold", 'R', "dustRedstone", 'E', Items.ender_eye, 'C', Items.comparator);
+            craft(gate, "GPG", "HEH", "GPG", 'G', "ingotGold", 'P', Blocks.piston, 'H', Blocks.hopper, 'E', Items.ender_eye);
+            craft(far, "DED", "EGE", "DED", 'D', "gemDiamond", 'E', Items.ender_eye, 'G', glass);
             craft(thread, "SES", "SGS", 'S', Items.string, 'E', Items.ender_eye, 'G', "ingotGold");
             for (int t = 0; t < FolioTier.COUNT; t++) craft(new ItemStack(ModBlocks.folio, 1, t), "GRG", "RBR", "GRG", 'G', "ingotGold", 'R', "dustRedstone",
                 'B', t == 0 ? new ItemStack(Items.book) : new ItemStack(ModBlocks.folio, 1, t - 1));
             return;
         }
         Gt.register(loom, vault, glass, envoy, thread);
+        Gt.more(sentinel, gate, far, glass);
         if (bridge != null) Gt.bridge(bridge, Ae.face());
     }
 
@@ -73,6 +81,17 @@ public final class AdnRecipes {
         static ItemStack part(String prefix, int tier) {
             return gregtech.api.enums.ItemList.valueOf(prefix + new String[] { "ULV", "LV", "MV", "HV", "EV", "IV", "LuV", "ZPM", "UV", "UHV", "UEV", "UIV", "UMV" }[tier])
                 .get(1);
+        }
+
+        static void more(ItemStack sentinel, ItemStack gate, ItemStack far, ItemStack glass) {
+            ItemStack hull = part("Hull_", 3), emitter = part("Emitter_", 3), sensor = part("Sensor_", 3), arm = part("Robot_Arm_", 3), piston = part("Electric_Piston_", 3);
+            String c = ValierRecipes.circuit(3), ev = ValierRecipes.circuit(4);
+            craft(sentinel, "ERS", "CHC", "BBB", 'E', emitter, 'R', Items.comparator, 'S', sensor, 'C', c, 'H', hull, 'B', "plateBrass");
+            craft(gate, "AOP", "CHC", "BBB", 'A', arm, 'O', Blocks.hopper, 'P', piston, 'C', c, 'H', hull, 'B', "plateBrass");
+            craft(far, "EYS", "CGC", "TTT", 'E', part("Emitter_", 4), 'Y', Items.ender_eye, 'S', part("Sensor_", 4), 'C', ev, 'G', glass, 'T', "plateTitanium");
+            ValierRecipes.assembler(sentinel, 15, ValierRecipes.HV, hull, emitter, new ItemStack(Items.comparator), ValierRecipes.ore(c, 1), ValierRecipes.ore("plateBrass", 2));
+            ValierRecipes.assembler(gate, 15, ValierRecipes.HV, hull, arm, new ItemStack(Blocks.hopper), ValierRecipes.ore(c, 1), ValierRecipes.ore("plateBrass", 2));
+            ValierRecipes.assembler(far, 20, ValierRecipes.EV, glass, part("Emitter_", 4), part("Sensor_", 4), ValierRecipes.ore(ev, 1), ValierRecipes.ore("plateTitanium", 2));
         }
 
         static void bridge(ItemStack bridge, ItemStack face) {

@@ -48,6 +48,18 @@ public final class EssentiaMover {
         }
     }
 
+    /** 2.25.0: puts essentia into a block by hand; returns how much it took (or may take: TC's tubes can't be asked). */
+    public static int put(TileEntity te, ForgeDirection side, String tag, int n, boolean real) {
+        Tank t = isTarget(te, side) ? Tank.of(te, side) : null;
+        Aspect a = t == null ? null : Aspect.getAspect(tag);
+        return a == null ? 0 : real ? t.add(a, n) : t.room(a, n);
+    }
+
+    /** A block that keeps essentia: a jar, say, and no tube. */
+    public static boolean isJar(TileEntity te, ForgeDirection side) {
+        return isTarget(te, side) && te instanceof IAspectContainer;
+    }
+
     /** One block's side, as an essentia tank. */
     static final class Tank {
 

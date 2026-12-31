@@ -61,7 +61,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still };
+        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock };
         for (Part q : LAST > 0 ? java.util.Arrays.copyOfRange(all, all.length - LAST, all.length) : all) {
             l.nanos = l.steps = 0;
             try {
@@ -3490,6 +3490,248 @@ final class LateSelfTest {
         for (int i = 0; i < 40; i++) world.setBlockToAir(x + i % 5, t.y + i / 5 % 4, z + i / 20);
         if (mine) u.players.remove(SoloSelfTest.OWNER);
         check(chipsIn == 33_554_432 && loose == 100 && drops <= 4 && !g.own.hasKey(DrawerWork.PARTS), "Stillpoint Forge: broken, 33 million chips drop in one barrel (" + chipsIn + ", " + loose + ", " + drops + " drops)");
+    }
+
+    // ---- the Starward Dock --------------------------------------------------------------------------------------------------------
+
+    /** Its tray and outlets emptied into this. */
+    private static void clear(TileGrandMachine g, java.util.Map<String, Double> got) {
+        for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + TileRecipeMachine.OUT; i++) if (g.slots[i] != null) {
+            got.merge(DrawerWork.name(g.slots[i]), (double) g.slots[i].stackSize, Double::sum);
+            g.slots[i] = null;
+        }
+        NBTTagCompound haul = g.own.getCompoundTag(DockWork.HAUL);
+        for (Object k : haul.func_150296_c()) got.merge((String) k, (double) haul.getInteger((String) k), Double::sum);
+        g.own.removeTag(DockWork.HAUL);
+        for (int i = 0; i < g.fluidOut.length; i++) if (g.fluidOut[i] != null) {
+            got.merge(g.fluidOut[i].getFluid().getName(), (double) g.fluidOut[i].amount, Double::sum);
+            g.fluidOut[i] = null;
+        }
+        g.changed = true;
+    }
+
+    private static void kit(TileGrandMachine g, DockWork.Rock r, int flights) {
+        for (int i = 0; i < r.kit.length; i++) DrawerWork.add(g, DrawerWork.PARTS, r.kit[i], r.use[i] == 0 ? 1 : Math.max(1, r.use[i] / 2) * flights);
+    }
+
+    private void dock() {
+        TileGrandMachine g = stand(GrandKind.STARDOCK);
+        DockWork w = (DockWork) DrawerWork.at(g);
+        java.util.Map<String, Double> got = new java.util.HashMap<>();
+
+        // Everything built in space, at every core that can, against the best module GregTech has for that voltage
+        int n = 0, runs = 0, locked = 0;
+        for (GTRecipe q : gtnhintergalactic.recipe.IGRecipeMaps.spaceAssemblerRecipes.getAllRecipes()) if (q.mEnabled && !q.mFakeRecipe) n++;
+        List<DockWork.Row> rows = DockWork.rows();
+        String bad = "";
+        double least = 99, dearest = 0;
+        nanos = steps = 0;
+        for (DockWork.Row r : rows) {
+            String project = r.project;
+            if (project != null) locked++;
+            for (int tier = r.tier; tier <= 13; tier++) {
+                fresh(tier);
+                g.filter[0] = r.out[0].copy();
+                if (project != null) {
+                    r.project = project;
+                    for (ItemStack i : r.in.values()) DrawerWork.add(g, DrawerWork.PARTS, DrawerWork.name(i), i.stackSize);
+                    if (tier == r.tier && w.lacks(g, r) == null) bad += name(r.out[0]) + " needs no project; ";
+                    r.project = null;
+                    g.own = new NBTTagCompound();
+                }
+                int sets = 64;
+                for (ItemStack i : r.in.values()) sets = Math.min(sets, 1_000_000_000 / i.stackSize);
+                for (FluidStack f : r.fluid) sets = Math.min(sets, 1_000_000_000 / f.amount);
+                for (ItemStack i : r.in.values()) DrawerWork.add(g, DrawerWork.PARTS, DrawerWork.name(i), i.stackSize * sets);
+                for (int i = 0; i < r.fluid.size(); i++) g.fluidIn[i] = new FluidStack(r.fluid.get(i), r.fluid.get(i).amount * sets);
+                got.clear();
+                eu = ticks = 0;
+                for (int idle = 0; g.finished < sets && ticks < 60_000 && idle < 60;) {
+                    step(0);
+                    clear(g, got);
+                    idle = g.job == null ? idle + 1 : 0;
+                }
+                int spent = ticks;
+                for (int i = 0; i < 60; i++) { // what waits in it follows
+                    step(0);
+                    clear(g, got);
+                }
+                ticks = spent;
+                int module = tier < 11 ? 1 : tier < 13 ? 2 : 3, par = module == 1 ? 4 : module == 2 ? 16 : 64, eut = 0, time = 0;
+                double speed = module == 1 ? 1 : module == 2 ? 2 / 3.0 : .5;
+                for (GTRecipe q : gtnhintergalactic.recipe.IGRecipeMaps.spaceAssemblerRecipes.getAllRecipes()) if (TileMachine.same(q.mOutputs[0], r.out[0]) && Math.abs((double) q.mEUt * q.mDuration - r.eu) < 1) {
+                    eut = q.mEUt;
+                    time = q.mDuration;
+                }
+                double each = eut * speed * time, left = Math.max(1, time * speed);
+                for (double v = eut * 4.0; v <= ItemVoltageCore.volts(module == 1 ? 9 : module == 2 ? 11 : 13) && left >= 2; v *= 4) {
+                    left /= 2;
+                    each *= 2;
+                }
+                double theirs = left * Math.ceil(sets / (double) par), fast = theirs / Math.max(2, ticks - 1), part = eu / sets / each;
+                least = Math.min(least, ticks > 20 ? fast : 99);
+                dearest = Math.max(dearest, part);
+                double out = got.getOrDefault(DrawerWork.name(r.out[0]), 0.0);
+                if (g.finished != sets || out != (double) sets * r.out[0].stackSize || part > .51 || theirs > 40 && fast < 2 || !DrawerWork.parts(g).hasNoTags())
+                    bad += String.format("%s at %d: %d ticks of %.1f, %.3f of the EU, %.0f of %d sets, %d/%d; ", name(r.out[0]), tier, ticks, theirs, part, out, sets, g.status, g.why);
+                runs++;
+            }
+            r.project = project;
+        }
+        check(bad.isEmpty() && n > 10 && n == rows.size(), String.format("Starward Dock: all %d recipes of the Space Assembler (%d behind a space project), %d runs: at least %.2f times as fast and at most %.3f of the EU (%s)",
+            n, locked, runs, least, dearest, bad.length() > 1200 ? bad.substring(0, 1200) : bad));
+
+        // Every fluid at every core
+        bad = "";
+        for (int tier = 9; tier <= 13; tier++) for (java.util.Map.Entry<net.minecraftforge.fluids.Fluid, Integer> f : DockWork.wells().entrySet()) for (int level = 0; level < 4; level += 3) {
+            fresh(tier);
+            g.filter[0] = gregtech.api.util.GTUtility.getFluidDisplayStack(new FluidStack(f.getKey(), 1), false);
+            if (DockWork.well(g.filter[0]) != f.getKey() || !w.makes(g.filter[0])) bad += f.getKey().getName() + " isn't known under Make; ";
+            got.clear();
+            step(level);
+            eu = ticks = 0;
+            for (int i = 0; i < 240; i++) {
+                step(level);
+                clear(g, got);
+            }
+            double rate = got.getOrDefault(f.getKey().getName(), 0.0) / ticks, theirs = (tier == 9 ? 4 : tier == 13 ? 256 : 16) * (double) f.getValue() / 20, load = eu / ticks / (theirs * 20 / f.getValue() * gregtech.api.enums.GTValues.VP[9]) / (rate / theirs);
+            // The last load is still on its way; and more than two billion a load can't wait in it
+            rate *= 240 / 220.0;
+            if (rate < (Math.min(theirs * 20, 512e6) / 20) * (level == 0 ? 1.95 : 7) || level == 0 && (rate > theirs * 8.8 || load > .56)) bad += String.format("%s at %d x%d: %.2f of theirs for %.2f of the EU; ", f.getKey().getName(), tier, level + 1, rate / theirs, load);
+        }
+        check(bad.isEmpty() && DockWork.wells().size() > 30, "Starward Dock: all " + DockWork.wells().size() + " fluids of the Pumping module, at least twice as fast for half the EU, eight times on magic (" + (bad.length() > 1200 ? bad.substring(0, 1200) : bad) + ")");
+
+        // Every asteroid with every drone
+        bad = "";
+        List<DockWork.Rock> rocks = DockWork.rocks();
+        int[] uses = new int[5];
+        try {
+            String[] names = { "HELIUM", "BISMUTH", "RADON", "TECHNETIUM", "PLUTONIUM241" };
+            for (int i = 0; i < 5; i++) {
+                java.lang.reflect.Field f = gtnhintergalactic.tile.multi.elevatormodules.TileEntityModuleMiner.class.getDeclaredField("PLASMA_" + names[i] + "_USAGE");
+                f.setAccessible(true);
+                uses[i] = f.getInt(null);
+            }
+        } catch (ReflectiveOperationException e) {
+            bad += e;
+        }
+        if (!java.util.Arrays.equals(uses, DockWork.PLASMA)) bad += "plasma " + java.util.Arrays.toString(uses);
+        least = 99;
+        dearest = 0;
+        int flown = 0;
+        for (DockWork.Rock r : rocks) for (int gas = 0; gas <= 5; gas += 5) {
+            int tier = Math.max(r.tier, r.id % 6 + 8);
+            fresh(tier);
+            g.filter[0] = r.ore[0].copy();
+            // It would take a better asteroid with the same drone: that one is what is measured
+            kit(g, r, 64);
+            if (gas > 0) g.fluidIn[0] = new FluidStack(DockWork.plasma(gas), DockWork.PLASMA[gas - 1] * 64);
+            got.clear();
+            step(0);
+            if (g.job == null || !g.job.extra.hasKey("Rock")) {
+                bad += r.name + " with drone " + r.drone + ": no flight, " + w.note(g) + "; ";
+                continue;
+            }
+            DockWork.Rock to = null;
+            for (DockWork.Rock o : rocks) if (o.name.equals(g.job.extra.getString("Rock")) && o.drone == r.drone) to = o;
+            eu = 0;
+            ticks = 0;
+            int flights = 0, idle = 0;
+            while (ticks < 60_000 && flights < 64) {
+                long before = g.finished;
+                step(0);
+                clear(g, got);
+                flights += g.finished - before;
+                idle = g.job == null ? idle + 1 : 0;
+                if (idle > 20) break;
+            }
+            int par = tier == 8 ? 2 : tier == 9 ? 4 : 8, plasma = Math.max(1, gas);
+            // GregTech's at overdrive 2, and at 1, whichever brings more
+            double bonus = Math.min(.75, Math.pow(plasma / 6.0, 3)), mid = to.least + (to.most - to.least) * bonus, slow = 1 - .1 * (plasma - 1),
+                theirs = par / to.ticks * Math.max(mid / slow, to.least / Math.max(.5, slow / 2)), stacks = 0;
+            for (double v : got.values()) stacks += v;
+            stacks /= to.ore[0].stackSize;
+            double fast = stacks / Math.max(1, ticks) / theirs, part = eu / flights / (to.eu * Math.max(.5, slow / 2));
+            least = Math.min(least, fast);
+            dearest = Math.max(dearest, part);
+            boolean drone = DrawerWork.parts(g).getInteger(r.kit[0]) == 1;
+            double due = to.stacks(gas) * 64;
+            if (flights != 64 || !drone || fast < 1.9 || part > .52 || Math.abs(stacks - due) > due * .02 + 1 || gas > 0 && g.fluidIn[0] != null)
+                bad += String.format("%s, drone %d at %d, plasma %d: %d flights, %.1f of %.1f stacks, %.2f as fast, %.2f of the EU; ", to.name, r.drone, tier, gas, flights, stacks, due, fast, part);
+            flown++;
+        }
+        check(bad.isEmpty() && rocks.size() > 100, String.format("Starward Dock: %d asteroids and drones, %d runs: at least %.2f times as many stacks as GregTech's at its best, at most %.2f of its cheapest EU for a flight, half the drill heads (%s)",
+            rocks.size(), flown, least, dearest, bad.length() > 1200 ? bad.substring(0, 1200) : bad));
+        check(nanos / 1000.0 / steps < 50, String.format("Starward Dock: %.2f us a tick", nanos / 1000.0 / steps));
+
+        // On magic: the first ore as before, more of the others
+        DockWork.Rock coal = rocks.get(0);
+        double[] first = new double[2], rest = new double[2];
+        for (int k = 0; k < 2; k++) {
+            fresh(10);
+            g.filter[0] = coal.ore[0].copy();
+            kit(g, coal, 64);
+            got.clear();
+            g.finished = 0;
+            for (int i = 0; i < 20_000 && g.finished < 64; i++) {
+                step(k * 3);
+                clear(g, got);
+            }
+            first[k] = got.getOrDefault(DrawerWork.name(coal.ore[0]), 0.0);
+            for (double v : got.values()) rest[k] += v;
+            rest[k] -= first[k];
+        }
+        check(first[0] > 0 && Math.abs(first[1] / first[0] - 1) < .02 && rest[1] > rest[0] * 1.1, "Starward Dock: on x4 the drones bring more of the other ores (" + java.util.Arrays.toString(first) + ", " + java.util.Arrays.toString(rest) + ")");
+
+        // A reload in flight and with a load that waits; three wishes take turns; the drones come back
+        fresh(13);
+        g.filter[0] = coal.ore[0].copy();
+        kit(g, coal, 16);
+        step(0);
+        boolean flying = g.job != null && w.note(g) != null && w.note(g).contains("flights to a");
+        for (int i = 0; i < 5; i++) step(0);
+        reload();
+        g = (TileGrandMachine) m;
+        got.clear();
+        for (int i = 0; i < 4000 && g.job != null; i++) step(0);
+        int waits = 0;
+        for (Object k : g.own.getCompoundTag(DockWork.HAUL).func_150296_c()) waits += g.own.getCompoundTag(DockWork.HAUL).getInteger((String) k);
+        reload();
+        g = (TileGrandMachine) m;
+        clear(g, got);
+        double all = 0;
+        for (double v : got.values()) all += v;
+        double due = coal.stacks(0) * 16 * coal.ore[0].stackSize;
+        check(flying && waits > 1000 && Math.abs(all - due) < 8, "Starward Dock: reloads in flight and with a load that waits lose nothing (" + all + " of " + due + ", " + waits + " waited)");
+        fresh(13);
+        g.filter[0] = coal.ore[0].copy();
+        g.filter[1] = gregtech.api.util.GTUtility.getFluidDisplayStack(new FluidStack(net.minecraftforge.fluids.FluidRegistry.LAVA, 1), false);
+        g.filter[2] = gregtech.api.enums.Materials.Helium3.getCells(1);
+        kit(g, coal, 1000);
+        got.clear();
+        for (int i = 0; i < 400; i++) {
+            step(0);
+            clear(g, got);
+        }
+        check(got.getOrDefault("lava", 0.0) > 0 && got.size() >= 5 && got.keySet()
+            .stream()
+            .filter(k -> !k.contains("@"))
+            .count() == 2, "Starward Dock: an ore, lava and a cell of helium-3 under Make take turns (" + got + ")");
+        java.util.Arrays.fill(g.filter, null);
+        got.clear();
+        for (int i = 0; i < 1500; i++) {
+            step(0);
+            clear(g, got);
+        }
+        check(got.getOrDefault(coal.kit[0], 0.0) == 1 && DrawerWork.parts(g).hasNoTags(), "Starward Dock: with nothing under Make the drone and the drill heads come back (" + DrawerWork.parts(g) + ")");
+        fresh(9);
+        g.filter[0] = coal.ore[0].copy();
+        step(0);
+        String says = w.note(g);
+        fresh(8);
+        g.filter[0] = gregtech.api.enums.Materials.Helium3.getCells(1);
+        step(0);
+        check(says != null && says.startsWith("Lacks 1 ") && String.valueOf(w.note(g)).contains("UHV"), "Starward Dock: says what it lacks (" + says + "; " + w.note(g) + ")");
     }
 
     // ---- the Nightward ------------------------------------------------------------------------------------------------------------

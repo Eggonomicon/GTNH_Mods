@@ -128,7 +128,7 @@ abstract class Port {
         String name = te.getClass()
             .getName();
         if (name.startsWith("com.valier.") || name.startsWith("appeng.") || name.startsWith("com.glodblock.")) return null; // pipes, barrels, ME blocks
-        return te instanceof IInventory || te instanceof IFluidHandler ? new Plain(te, side) : null;
+        return te instanceof IInventory || te instanceof IFluidHandler || com.valier.tweaks.pipe.EssentiaMover.isJar(te, side) ? new Plain(te, side) : null;
     }
 
     // ---- what fits ---------------------------------------------------------------------------------------------------------
@@ -156,14 +156,15 @@ abstract class Port {
     long put(Rite r, long k) {
         boolean items = false;
         for (int i = 0; i < r.in.length; i++) {
-            if (r.in[i].kind == AdnKey.ESSENTIA) return 0;
             if (r.in[i].kind == AdnKey.ITEM) items = true;
+            else if (r.in[i].kind == AdnKey.ESSENTIA) k = Math.min(k, essentia(r.in[i].aspect(), (int) (Math.min(Integer.MAX_VALUE / r.need[i], k) * r.need[i]), false) / r.need[i]);
             else {
                 long want = Math.min(Integer.MAX_VALUE / r.need[i], k) * r.need[i];
                 k = Math.min(k, pour(r.in[i].fluid((int) want), false) / r.need[i]);
             }
         }
         if (k <= 0) return 0;
+        making(r);
         int bus = 0;
         if (items) {
             long best = 0;
@@ -180,6 +181,11 @@ abstract class Port {
         if (settable()) circuit(bus, r.circuit);
         for (int i = 0; i < r.in.length; i++) {
             long n = r.need[i] * k;
+            if (r.in[i].kind == AdnKey.ESSENTIA) {
+                int got = essentia(r.in[i].aspect(), (int) n, true);
+                if (got < n) left(r.in[i], n - got);
+                continue;
+            }
             if (r.in[i].kind == AdnKey.FLUID) {
                 int got = pour(r.in[i].fluid((int) n), true);
                 if (got < n) left(r.in[i], n - got);
@@ -197,6 +203,14 @@ abstract class Port {
     private void left(AdnKey k, long n) {
         over.add(new Object[] { k, n });
     }
+
+    /** How much of that essentia it takes. */
+    int essentia(String tag, int n, boolean real) {
+        return 0;
+    }
+
+    /** That is to be made next: a machine that is told its product is told now. */
+    void making(Rite r) {}
 
     /** Empty slots that item may still fill. */
     int fresh(ItemStack s) {
@@ -288,6 +302,7 @@ abstract class Port {
 
     /** A thing that was left over once more; returns what still doesn't fit. */
     long more(AdnKey k, long n) {
+        if (k.kind == AdnKey.ESSENTIA) return n - essentia(k.aspect(), (int) Math.min(Integer.MAX_VALUE, n), true);
         if (k.kind == AdnKey.FLUID) return n - pour(k.fluid((int) Math.min(Integer.MAX_VALUE, n)), true);
         for (List<Cell> bus : in) if (n > 0) n = fill(bus, k, n, true);
         return n;
@@ -332,6 +347,16 @@ abstract class Port {
         @Override
         int fresh(ItemStack s) {
             return d.fresh(s);
+        }
+
+        @Override
+        int essentia(String tag, int n, boolean real) {
+            return d.essentia(tag, n, real);
+        }
+
+        @Override
+        void making(Rite r) {
+            if (r.out[0].kind == AdnKey.ITEM) d.making(r.out[0].stack(1));
         }
 
         @Override
@@ -425,6 +450,11 @@ abstract class Port {
                 if (s != null && c.takes(s) && !stay.contains(AdnKey.of(s))) return false;
             }
             return true;
+        }
+
+        @Override
+        int essentia(String tag, int n, boolean real) {
+            return com.valier.tweaks.pipe.EssentiaMover.put((TileEntity) self, side, tag, n, real);
         }
 
         @Override

@@ -37,6 +37,9 @@ public class ClientProxy extends CommonProxy {
         com.valier.tweaks.adn.BlockAdn.renderId = RenderingRegistry.getNextAvailableRenderId(); // 2.25.0
         RenderAdn networks = new RenderAdn();
         RenderingRegistry.registerBlockHandler(networks);
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(new FarGlassKey());
         cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.adn.TileAdn.class, networks);
         com.valier.tweaks.grid.BlockGrid.renderId = RenderingRegistry.getNextAvailableRenderId();
         RenderingRegistry.registerBlockHandler(new RenderGrid(com.valier.tweaks.grid.BlockGrid.renderId)); // network colours

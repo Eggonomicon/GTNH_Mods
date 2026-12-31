@@ -160,6 +160,7 @@ final class Job {
             .add(this);
         AdnNets.CRAFTING.add(n);
         AdnNets.changed();
+        n.busy();
     }
 
     // ---- what comes back ---------------------------------------------------------------------------------------------------
@@ -287,7 +288,7 @@ final class Job {
     }
 
     private long push(Task t, long able) {
-        List<TileEnvoy> at = net.envoys(t.rite);
+        List<TileEnvoy> at = net.envoys(t.rite.root());
         if (at.isEmpty()) {
             t.why = "no Envoy with this recipe is loaded";
             return 0;
@@ -311,7 +312,7 @@ final class Job {
 
     /** A crafting table's recipe: up to 1,024 at once in each Envoy that knows it, five times a second. */
     private long craft(Task t, long able) {
-        List<TileEnvoy> at = net.envoys(t.rite);
+        List<TileEnvoy> at = net.envoys(t.rite.root());
         if (at.isEmpty()) {
             t.why = "no Envoy with this recipe is loaded";
             return 0;
@@ -320,7 +321,7 @@ final class Job {
         long k = 0, most = Math.min(able, 1024L * at.size());
         Rite r = t.rite;
         if (r.tools.length == 0) {
-            ItemStack now = Rite.result(r.grid, e.getWorldObj());
+            ItemStack now = r.now(slots(r), e.getWorldObj(), e.owner);
             if (now == null || !AdnKey.of(now)
                 .equals(r.out[0]) || now.stackSize != r.make[0]) {
                 t.why = "the game no longer has this recipe";
@@ -344,7 +345,7 @@ final class Job {
                 if (!ready) break;
                 for (Map.Entry<Integer, ItemStack> s : tools.entrySet()) slots[s.getKey()] = s.getValue()
                     .copy();
-                ItemStack now = Rite.result(slots, e.getWorldObj());
+                ItemStack now = r.now(slots, e.getWorldObj(), e.owner);
                 if (now == null || !AdnKey.of(now)
                     .equals(r.out[0]) || now.stackSize != r.make[0]) {
                     t.why = "the game no longer has this recipe";
@@ -372,6 +373,12 @@ final class Job {
             }
         }
         return k;
+    }
+
+    private static ItemStack[] slots(Rite r) {
+        ItemStack[] s = new ItemStack[9];
+        for (int i = 0; i < 9; i++) if (r.grid[i] != null) s[i] = r.grid[i].stack(1);
+        return s;
     }
 
     private static boolean tool(Rite r, AdnKey k) {
@@ -407,6 +414,7 @@ final class Job {
 
     void over() {
         net.jobs.remove(this);
+        net.busy();
         if (net.jobs.isEmpty()) AdnNets.CRAFTING.remove(net);
         AdnNets.changed();
         Level l = level();

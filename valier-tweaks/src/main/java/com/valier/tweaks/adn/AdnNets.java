@@ -85,6 +85,7 @@ public final class AdnNets {
                     NBTTagList l = v.getTagList("Folios", 8);
                     for (int m = 0; m < l.tagCount(); m++) ids.add(UUID.fromString(l.getStringTagAt(m)));
                     net.vaults.put(p, ids);
+                    if (v.getInteger("Priority") != 0) net.priorities.put(p, v.getInteger("Priority"));
                 }
                 int[] b = n.getIntArray("Bridges");
                 for (int k = 0; k + 3 < b.length; k += 4) net.bridges.put(new AdnNet.Place(b[k], b[k + 1], b[k + 2], b[k + 3]), 0L);
@@ -128,6 +129,7 @@ public final class AdnNets {
                     NBTTagList l = new NBTTagList();
                     for (UUID id : e.getValue()) l.appendTag(new NBTTagString(id.toString()));
                     v.setTag("Folios", l);
+                    if (net.priorities.containsKey(e.getKey())) v.setInteger("Priority", net.priorities.get(e.getKey()));
                     vs.appendTag(v);
                 }
                 n.setTag("Vaults", vs);
@@ -181,7 +183,11 @@ public final class AdnNets {
             data = new Data(Data.NAME);
             w.mapStorage.setData(Data.NAME, data);
         }
-        for (AdnNet net : NETS.values()) for (List<UUID> ids : net.vaults.values()) for (UUID id : ids) net.mount(Folios.open(id, 0));
+        for (AdnNet net : NETS.values()) for (Map.Entry<AdnNet.Place, List<UUID>> v : net.vaults.entrySet()) for (UUID id : v.getValue()) {
+            Folio f = Folios.open(id, 0);
+            f.priority = net.priorities.getOrDefault(v.getKey(), 0);
+            net.mount(f);
+        }
         barrels();
         for (AdnNet net : NETS.values()) for (Level l : net.levels.values()
             .toArray(new Level[0])) {
@@ -290,6 +296,8 @@ public final class AdnNets {
         } else if (t instanceof TileVault) vault((TileVault) t);
         else if (t instanceof TileEnvoy) ((TileEnvoy) t).teach(net);
         else if (t instanceof TileBridge) ((TileBridge) t).link(net);
+        else if (t instanceof TileSentinel) ((TileSentinel) t).enter(net);
+        else if (t instanceof TileGate) ((TileGate) t).moved();
         t.shown();
     }
 
@@ -328,6 +336,7 @@ public final class AdnNets {
                 had.remove(id);
                 if (f.net != net) {
                     if (f.net != null) f.net.unmount(f);
+                    f.priority = net.priorities.getOrDefault(at, 0);
                     net.mount(f);
                 }
             }
@@ -375,6 +384,8 @@ public final class AdnNets {
         AdnNet.Place at = place(t);
         if (t instanceof TileEnvoy) ((TileEnvoy) t).teach(null);
         if (t instanceof TileBridge) ((TileBridge) t).unlink(true);
+        if (t instanceof TileSentinel) ((TileSentinel) t).enter(null);
+        if (t instanceof TileGate) asleep((TileGate) t);
         if (t instanceof TileLoom && at.equals(net.loom)) {
             net.loom = null;
             changed();
@@ -387,6 +398,7 @@ public final class AdnNets {
             }
             shown(net);
         }
+        if (net.priorities.remove(at) != null) changed();
         List<UUID> ids = net.vaults.remove(at);
         if (ids != null) {
             for (UUID id : ids) unmount(net, id);
@@ -437,6 +449,7 @@ public final class AdnNets {
     public void onServerTick(TickEvent.ServerTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
         tick++;
+        lastTickNanos = 0; // so that a tick with nothing to do counts as one
         boolean moved = !NETS.isEmpty() && barrelsMoved();
         if (!moved && LOADED.isEmpty() && ACTIVE.isEmpty() && LATER.isEmpty() && CRAFTING.isEmpty() && FETCHING.isEmpty() && tick < Level.due && tick < wake) return;
         long t0 = System.nanoTime();
@@ -460,24 +473,29 @@ public final class AdnNets {
     }
 
     /** Astral Bridges with something to do, and when; the first of those ticks. */
-    private static final Map<AdnNet.Joined, Long> WAKE = new java.util.IdentityHashMap<>();
+    private static final Map<AdnNet.Works, Long> WAKE = new java.util.IdentityHashMap<>();
     private static long wake = Long.MAX_VALUE;
 
-    static void wake(AdnNet.Joined j, long at) {
+    static void wake(AdnNet.Works j, long at) {
         Long was = WAKE.get(j);
         if (was != null && was <= at) return;
         WAKE.put(j, at);
         wake = Math.min(wake, at);
     }
 
-    static void asleep(AdnNet.Joined j) {
+    /** When it is called next; MAX_VALUE: only when something happens. */
+    static long waiting(AdnNet.Works j) {
+        return WAKE.getOrDefault(j, Long.MAX_VALUE);
+    }
+
+    static void asleep(AdnNet.Works j) {
         WAKE.remove(j);
     }
 
     private static void bridges() {
         wake = Long.MAX_VALUE;
-        for (AdnNet.Joined j : WAKE.keySet()
-            .toArray(new AdnNet.Joined[0])) {
+        for (AdnNet.Works j : WAKE.keySet()
+            .toArray(new AdnNet.Works[0])) {
             Long at = WAKE.get(j);
             if (at == null) continue;
             if (at <= tick) {

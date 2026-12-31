@@ -25,7 +25,7 @@ public class RenderBarrel extends TileEntitySpecialRenderer {
     /** 2.4.4: the marks of a locked barrel (an iron door, as its menu's Lock button) and a voiding one (a lava bucket). */
     private static final net.minecraft.item.ItemStack LOCK_MARK = new net.minecraft.item.ItemStack(net.minecraft.init.Items.iron_door),
         VOID_MARK = new net.minecraft.item.ItemStack(net.minecraft.init.Items.lava_bucket);
-    private final RenderItem items = new RenderItem();
+    private static final RenderItem items = new RenderItem();
 
     @Override
     public void renderTileEntityAt(TileEntity te, double x, double y, double z, float partial) {
@@ -86,7 +86,7 @@ public class RenderBarrel extends TileEntitySpecialRenderer {
     }
 
     /** An item drawn flat on the face, centred at (x, y) and size wide (in blocks). */
-    private void flat(Minecraft mc, FontRenderer font, net.minecraft.item.ItemStack stack, double x, double y, float size) {
+    static void flat(Minecraft mc, FontRenderer font, net.minecraft.item.ItemStack stack, double x, double y, float size) {
         GL11.glPushMatrix();
         GL11.glTranslated(x, y, 0);
         float s = size / 16F;

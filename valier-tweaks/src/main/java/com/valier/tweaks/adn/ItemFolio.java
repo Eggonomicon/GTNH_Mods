@@ -12,6 +12,8 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
 
+import net.minecraft.world.World;
+
 import com.valier.tweaks.ValierTweaks;
 
 import cpw.mods.fml.relauncher.Side;
@@ -46,6 +48,13 @@ public class ItemFolio extends Item {
         return id;
     }
 
+    /** In the hand: this folio alone, without a network. */
+    @Override
+    public ItemStack onItemRightClick(ItemStack s, World w, EntityPlayer p) {
+        if (!w.isRemote) p.openGui(ValierTweaks.instance, com.valier.tweaks.ValierGui.HAND, w, p.inventory.currentItem, 0, 0);
+        return s;
+    }
+
     static ItemStack stack(int tier, UUID id) {
         ItemStack s = new ItemStack(com.valier.tweaks.ModBlocks.folio, 1, tier);
         s.setTagCompound(new NBTTagCompound());
@@ -64,6 +73,8 @@ public class ItemFolio extends Item {
         for (int k = 1; k < AdnKey.KINDS; k++) if (f.used[k] > 0) t.setLong(k == AdnKey.FLUID ? "Fluid" : "Essentia", f.used[k]);
         else t.removeTag(k == AdnKey.FLUID ? "Fluid" : "Essentia");
         t.setInteger("Kinds", f.kinds());
+        if (f.sealed) t.setBoolean("Sealed", true);
+        else t.removeTag("Sealed");
     }
 
     @Override
@@ -104,10 +115,12 @@ public class ItemFolio extends Item {
             if (t.hasKey("Essentia")) tip.add(String.format("%,d essentia", t.getLong("Essentia")));
         }
         else tip.add("Empty");
+        if (t != null && t.hasKey("Sealed")) tip.add(EnumChatFormatting.AQUA + "Sealed: takes only the kinds it holds");
         tip.add(EnumChatFormatting.GRAY + String.format("Room for %,d items,", FolioTier.items(d)));
         tip.add(EnumChatFormatting.GRAY + String.format("%s buckets of fluid and %s essentia,", big(FolioTier.most(AdnKey.FLUID, d) / 1000), big(FolioTier.most(AdnKey.ESSENTIA, d))));
         tip.add(EnumChatFormatting.GRAY + String.format("of %,d kinds together", FolioTier.kinds(d)));
         tip.add(EnumChatFormatting.GRAY + "Goes into a Folio Vault. Keeps everything in it when moved.");
+        tip.add(EnumChatFormatting.GRAY + "Right-click in the air: look into it from the hand.");
     }
 
     private static String big(long n) {

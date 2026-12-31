@@ -136,6 +136,26 @@ public final class AdnSelfTest {
         n.keep(AdnKey.of(nbt(-4)), 10);
         n.levels.get(AdnKey.of(nbt(-4))).paused = true;
         AdnNets.changed();
+        // A second Vault with a priority and a sealed folio, a Sentinel and a Gate as set
+        TileVault w = (TileVault) put(bx + 4, y, bz + 70, BlockAdn.VAULT);
+        w.rename("Kept");
+        w.inventory.setInventorySlotContents(2, folio(1));
+        n.priority(AdnNets.place(w), 25);
+        n.insert(nbt(-9), 5, false);
+        n.seal(w.folio(2), true);
+        n.take(nbt(-9), 5, false);
+        TileSentinel s = (TileSentinel) put(bx + 6, y, bz + 70, BlockAdn.SENTINEL);
+        s.rename("Kept");
+        s.pick(AdnKey.of(kept(3)));
+        s.level(150);
+        s.mode(TileSentinel.BELOW);
+        s.signal("left on");
+        TileGate g = (TileGate) put(bx + 8, y, bz + 70, BlockAdn.GATE);
+        g.rename("Kept");
+        g.filter(4, kept(1));
+        g.set(TileGate.DROP, TileGate.WITH, true);
+        run(5);
+        SelfTest.check(w.folio(2).sealed && w.folio(2).cells.size() == 1 && !s.power, "a sealed folio with one empty place, a Vault of priority 25, a Sentinel and a Gate are left too");
         SelfTest.check(j != null && j.done == 40 && l.net().jobs.size() == 1, "a job of 200 is left in the middle, 40 of it done");
         SelfTest.summary();
     }
@@ -145,12 +165,31 @@ public final class AdnSelfTest {
         AdnNet n = AdnNets.of("p:" + OWNER, "Kept");
         Level a = n.levels.get(AdnKey.of(nbt(-3))), b = n.levels.get(AdnKey.of(nbt(-4)));
         SelfTest.check(n.levels.size() == 2 && a != null && a.keep == 64 && !a.paused && b != null && b.keep == 10 && b.paused, "what is kept in stock is known after a real restart, and what was stopped is still stopped");
-        SelfTest.check(n.on() && n.vaults.size() == 1 && right(n) && n.jobs.size() == 1 && n.jobs.get(0).done == 40, "after a real restart the network is there to the item before its chunks load (" + n.kinds() + " kinds, a job at 40 of 200)");
+        SelfTest.check(n.on() && n.vaults.size() == 2 && n.priorities.containsValue(25) && right(n) && n.jobs.size() == 1 && n.jobs.get(0).done == 40, "after a real restart the network is there to the item before its chunks load (" + n.kinds() + " kinds, a job at 40 of 200)");
         at();
         TileAdn l = (TileAdn) world.getTileEntity(bx + 2, y, bz + 68), v = (TileAdn) world.getTileEntity(bx + 4, y, bz + 68), g = (TileAdn) world.getTileEntity(bx + 6, y, bz + 68);
         for (TileAdn t : new TileAdn[] { l, v, g }) AdnNets.join(t);
         SelfTest.check(l.on && v.on && g.on && ((TileLoom) l).net() == n && ((TileVault) v).folio(3) != null && ((TileVault) v).folio(3).net == n && right(n),
             "and its blocks are part of it again, the folio in its place");
+        TileVault w = (TileVault) world.getTileEntity(bx + 4, y, bz + 70);
+        TileSentinel s = (TileSentinel) world.getTileEntity(bx + 6, y, bz + 70);
+        TileGate g2 = (TileGate) world.getTileEntity(bx + 8, y, bz + 70);
+        for (TileAdn t : new TileAdn[] { w, s, g2 }) AdnNets.join(t);
+        n.insert(nbt(-9), 3, false);
+        Folio f = w.folio(2);
+        SelfTest.check(f != null && f.sealed && f.priority == 25 && f.cells.size() == 1 && f.cells.get(AdnKey.of(nbt(-9))).count == 3, "the sealed folio is still sealed, kept its empty place, and its Vault its priority");
+        n.take(nbt(-9), 3, false);
+        n.seal(f, false);
+        run(5);
+        boolean full = !s.power;
+        n.take(kept(3), 10, false);
+        run(6);
+        boolean low = s.power;
+        n.insert(kept(3), 10, false);
+        SelfTest.check(full && low && s.mode == TileSentinel.BELOW && s.level == 150 && s.signal.equals("left on") && g2.mode == TileGate.DROP && g2.redstone == TileGate.WITH && g2.except && g2.filter[4] != null,
+            "the Sentinel and the Gate work on as they were set");
+        w.inventory.setInventorySlotContents(2, null);
+        for (TileAdn t : new TileAdn[] { w, s, g2 }) world.setBlockToAir(t.xCoord, t.yCoord, t.zCoord);
         TileAdn e4 = (TileAdn) world.getTileEntity(bx + 8, y, bz + 68);
         AdnNets.join(e4);
         for (int i = 0; i < 20 && !n.jobs.isEmpty(); i++) {
@@ -226,14 +265,14 @@ public final class AdnSelfTest {
 
     void recipes() {
         List<String> bad = new ArrayList<>();
-        for (int k = 0; k <= BlockAdn.KINDS + FolioTier.COUNT; k++) {
-            Item item = k < BlockAdn.KINDS ? Item.getItemFromBlock(ModBlocks.adn) : k == BlockAdn.KINDS + FolioTier.COUNT ? ModBlocks.thread : ModBlocks.folio;
-            int d = k < BlockAdn.KINDS ? k : k == BlockAdn.KINDS + FolioTier.COUNT ? 0 : k - BlockAdn.KINDS;
+        for (int k = 0; k <= BlockAdn.KINDS + FolioTier.COUNT + 1; k++) {
+            Item item = k < BlockAdn.KINDS ? Item.getItemFromBlock(ModBlocks.adn) : k == BlockAdn.KINDS + FolioTier.COUNT ? ModBlocks.thread : k > BlockAdn.KINDS + FolioTier.COUNT ? ModBlocks.farGlass : ModBlocks.folio;
+            int d = k < BlockAdn.KINDS ? k : k >= BlockAdn.KINDS + FolioTier.COUNT ? 0 : k - BlockAdn.KINDS;
             int[] n = com.valier.tweaks.grid.TierSelfTest.made(item, d);
             String name = new ItemStack(item, 1, d).getDisplayName();
             if (n[0] < 1 || n[1] < 1 || name.contains(".name") || name.contains("tile.")) bad.add(name + " " + n[0] + "/" + n[1]);
         }
-        SelfTest.check(bad.isEmpty(), "the Loom, Vault, Glass, Envoy, Thread and nine folios have names, and recipes by hand and in the assembler" + (bad.isEmpty() ? "" : "; not: " + bad));
+        SelfTest.check(bad.isEmpty(), "every block of the network, the Thread, the Far Glass and nine folios have names, and recipes by hand and in the assembler" + (bad.isEmpty() ? "" : "; not: " + bad));
     }
 
     void blocks() {

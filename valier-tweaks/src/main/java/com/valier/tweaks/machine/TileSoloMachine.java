@@ -574,7 +574,7 @@ public class TileSoloMachine extends TileRecipeMachine
         if (kind() == SoloKind.LOCKER) return;
         if (RoutingWork.handles(kind()) && (!RoutingWork.here(this) || !allowed())) return;
         super.giveOut();
-        if (!essentia.isEmpty() && SoloWork.of(SoloKind.TRANSPOSER) != null) SoloThaum.Transposer.push(this);
+        if (!essentia.isEmpty() && kind() != SoloKind.INFUSER && SoloWork.of(SoloKind.TRANSPOSER) != null) SoloThaum.Transposer.push(this);
     }
 
     int essentiaHeld() {
@@ -593,7 +593,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     String givesEssentia() {
-        return essentia.isEmpty() ? null
+        return essentia.isEmpty() || kind() == SoloKind.INFUSER ? null // an Infuser's is for its own work
             : essentia.keySet()
                 .iterator()
                 .next();
