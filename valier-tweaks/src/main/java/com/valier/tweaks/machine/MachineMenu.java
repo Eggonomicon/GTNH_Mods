@@ -127,6 +127,7 @@ public abstract class MachineMenu extends Container implements ValierMenu {
                 }
                 if (b.length > 0 || a < b.shape().min() || a > b.shape().max()) return false;
                 b.build(p, a);
+                if (b.blocked != null) p.addChatMessage(new net.minecraft.util.ChatComponentText(net.minecraft.util.EnumChatFormatting.RED + b.blocked));
                 return true;
             default:
                 return false;

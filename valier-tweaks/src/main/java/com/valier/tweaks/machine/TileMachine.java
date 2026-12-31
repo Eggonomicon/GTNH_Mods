@@ -262,25 +262,52 @@ public abstract class TileMachine extends TileMachineIO {
 
     /**
      * Places missing blocks of a length from the player's inventory (creative: for nothing), as if by hand; returns how
-     * many are still missing.
+     * many are still missing. 2.30.0: a wrong part of ours that stands in a place is swapped for the right one and goes back
+     * to the player, and {@link #blocked} says what else is in the way.
      */
     int build(EntityPlayer p, int l) {
         Shape shape = shape();
+        blocked = null;
         for (int h = shape.bottom(); h <= shape.top(); h++) for (int d = 0; d < l; d++) for (int a = shape.low(); a <= shape.high(); a++) {
             int k = shape.part(a, h, d, l);
             if (k < 0) continue;
             int[] o = Shape.offset(facing, a, h, d);
             int x = xCoord + o[0], y = yCoord + o[1], z = zCoord + o[2];
             if (shape.fits(worldObj, x, y, z, k) || y < 1 || y > 254 || !worldObj.blockExists(x, y, z)) continue;
-            if (!worldObj.getBlock(x, y, z)
-                .isReplaceable(worldObj, x, y, z) || !LootSpawners.mayChange(p, worldObj, x, y, z)) continue;
-            if (!worldObj.checkNoEntityCollision(AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1))) continue;
+            net.minecraft.block.Block at = worldObj.getBlock(x, y, z);
+            int meta = worldObj.getBlockMetadata(x, y, z);
+            boolean swap = at == net.minecraft.block.Block.getBlockFromItem(shape.item(k).getItem()) && !BlockMachinePart.formed(meta);
+            if (!swap && !at.isReplaceable(worldObj, x, y, z)) {
+                block(at.getLocalizedName() + " is in the way", shape, k, x, y, z);
+                continue;
+            }
+            if (!LootSpawners.mayChange(p, worldObj, x, y, z)) {
+                block("That land is protected", shape, k, x, y, z);
+                continue;
+            }
+            if (!swap && !worldObj.checkNoEntityCollision(AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1))) {
+                block("Someone is standing in the way", shape, k, x, y, z);
+                continue;
+            }
             ItemStack s = p.capabilities.isCreativeMode ? shape.item(k) : takeFrom(p, shape, k);
-            if (s != null) worldObj.setBlock(x, y, z, net.minecraft.block.Block.getBlockFromItem(s.getItem()), s.getItemDamage(), 3);
+            if (s == null) {
+                if (swap) block(new ItemStack(at, 1, meta & 7).getDisplayName() + " is in the way", shape, k, x, y, z);
+                continue;
+            }
+            worldObj.setBlock(x, y, z, net.minecraft.block.Block.getBlockFromItem(s.getItem()), s.getItemDamage(), 3);
+            if (swap && !p.capabilities.isCreativeMode) LootSpawners.give(p, new ItemStack(at, 1, meta & 7));
         }
         p.inventoryContainer.detectAndSendChanges();
         checkIn = 1;
         return shape.missing(worldObj, xCoord, yCoord, zCoord, facing, l, null);
+    }
+
+    /** What kept the last {@link #build} from finishing; null: nothing did. */
+    String blocked;
+
+    private void block(String why, Shape shape, int kind, int x, int y, int z) {
+        if (blocked == null) blocked = why + " at " + x + " " + y + " " + z + ". " + shape.item(kind)
+            .getDisplayName() + " goes there.";
     }
 
     /**

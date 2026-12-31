@@ -86,7 +86,7 @@ Seen from above, bottom layer first, back row on top. **C** controller, **A** Ar
 ## Building it
 
 1. Place the controller, with its front towards you. The rest goes behind it.
-2. Right-click it. The menu lists the missing blocks and outlines them in the world, and **Build it** places the ones you carry.
+2. Right-click it. The menu lists the missing blocks and outlines them in the world, and **Build it** places the ones you carry. It swaps a wrong casing too, and says what else is in the way.
 3. Or use the <ItemImage id="structurelib:item.structurelib.constructableTrigger"/> <ItemLink id="structurelib:item.structurelib.constructableTrigger"/> on the controller. Sneak and right-click to build from your inventory.
 
 ## Overclocking with magic

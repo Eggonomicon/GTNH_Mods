@@ -62,7 +62,7 @@ There is nothing to swap, and nothing to get wrong. Every place takes the one bl
 ## Building it
 
 1. Place the controller, with its front towards you. The rest goes behind it.
-2. Right-click it. The menu lists the missing blocks and outlines them in the world, and **Build it** places the ones you carry.
+2. Right-click it. The menu lists the missing blocks and outlines them in the world, and **Build it** places the ones you carry. It swaps a wrong casing too, and says what else is in the way.
 3. Or use the <ItemImage id="structurelib:item.structurelib.constructableTrigger"/> <ItemLink id="structurelib:item.structurelib.constructableTrigger"/> on the controller. One projector in the stack shows it 3 long, five show it 7 long. Sneak and right-click to build from your inventory.
 
 The menu starts at 5 long: **-** and **+** beside it choose 3 to 7.

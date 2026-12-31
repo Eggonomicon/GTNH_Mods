@@ -63,7 +63,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar, l::eclipse, l::crown, l::leyheart, l::starwell, l::maelstrom, l::pillar, l::starfall, l::everbloom, l::moonshade, l::benches, l::souls, l::lines, l::chalice, l::lectern, l::librarium, l::sides };
+        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar, l::eclipse, l::crown, l::leyheart, l::starwell, l::maelstrom, l::pillar, l::starfall, l::everbloom, l::moonshade, l::benches, l::souls, l::lines, l::chalice, l::lectern, l::librarium, l::sides, l::building };
         for (Part q : LAST > 0 ? java.util.Arrays.copyOfRange(all, all.length - LAST, all.length) : all) {
             l.nanos = l.steps = 0;
             try {
@@ -7018,6 +7018,41 @@ final class LateSelfTest {
         int n = 0;
         for (int i = 0; i < c.getSizeInventory(); i++) if (c.getStackInSlot(i) != null && (s == null || TileMachine.same(c.getStackInSlot(i), s))) n += c.getStackInSlot(i).stackSize;
         return n;
+    }
+
+    /** "Build it" where a player laid a whole floor of casings: the wrong ones are swapped, and what isn't ours is named. */
+    private void building() {
+        TileGrandMachine g = stand(GrandKind.COLLECTOR);
+        boolean stood = g.length > 0;
+        java.util.List<int[]> service = new java.util.ArrayList<>();
+        int[] stone = null;
+        Shape shape = g.shape();
+        for (int h = shape.bottom(); h <= shape.top(); h++) for (int d = 0; d < shape.min(); d++) for (int a = shape.low(); a <= shape.high(); a++) {
+            int k = shape.part(a, h, d, shape.min());
+            int[] o = Shape.offset(g.facing, a, h, d);
+            if (k == GrandShape.SERVICE) service.add(o);
+            else if (k == GrandShape.SIGHT) stone = o;
+        }
+        for (int[] o : service) t.world.setBlock(g.xCoord + o[0], g.yCoord + o[1], g.zCoord + o[2], com.valier.tweaks.ModBlocks.grandPart, GrandShape.CASING, 3);
+        t.world.setBlock(g.xCoord + stone[0], g.yCoord + stone[1], g.zCoord + stone[2], Blocks.stone, 0, 3);
+        for (int i = 0; i < 25; i++) g.updateEntity();
+        net.minecraftforge.common.util.FakePlayer p = net.minecraftforge.common.util.FakePlayerFactory.get(t.world, new com.mojang.authlib.GameProfile(SoloSelfTest.OWNER, "vtlate"));
+        p.inventory.clearInventory(null, -1);
+        ItemStack casing = new ItemStack(com.valier.tweaks.ModBlocks.grandPart, 1, GrandShape.CASING), glass = new ItemStack(com.valier.tweaks.ModBlocks.grandPart, 1, GrandShape.SIGHT);
+        int none = g.build(p, shape.min());
+        String why = g.blocked;
+        check(stood && service.size() == 2 && none == 3 && why != null && why.contains("Casing is in the way") && why.contains("Service Casing goes there"), "Build it: with nothing to swap it says which casing is in the way (" + none + ", " + why + ")");
+        p.inventory.mainInventory[4] = new ItemStack(com.valier.tweaks.ModBlocks.grandPart, 2, GrandShape.SERVICE);
+        p.inventory.mainInventory[5] = glass.copy();
+        int left = g.build(p, shape.min());
+        why = g.blocked;
+        check(left == 1 && count(p.inventory, casing) == 2 && count(p.inventory, null) == 3 && why != null && why.startsWith(Blocks.stone.getLocalizedName()), "Build it: two casings swapped for service casings and handed back, the stone is named (" + left + " missing, "
+            + count(p.inventory, casing) + " back, " + why + ")");
+        t.world.setBlockToAir(g.xCoord + stone[0], g.yCoord + stone[1], g.zCoord + stone[2]);
+        left = g.build(p, shape.min());
+        for (int i = 0; i < 25; i++) g.updateEntity();
+        check(left == 0 && g.blocked == null && g.length > 0 && count(p.inventory, glass) == 0, "Build it: and finished (" + left + ", " + g.length + ", " + g.blocked + ")");
+        p.inventory.clearInventory(null, -1);
     }
 
     private void sides() {

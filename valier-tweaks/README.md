@@ -1446,10 +1446,13 @@ By tag a machine still brings only what it can use soon, so it doesn't empty you
 
 ![The Arcane Lectern and the Satchel Dock](docs/screenshots-2300/small.png)
 
+![The menu and its Sides page](docs/screenshots-2300/menus.png)
+
 - **Sides**: every machine has a Sides page. Each side, for items and for fluids: in and out, only in, only out, pull in, push out or closed. Chests, barrels, tanks and other machines work side by side with no pipe. A machine with no side set does nothing for it.
 - **Programmed circuits**: the button shows the real circuit with its number, and copies one from your hand.
 - **Tags**: several barrels in one box, with commas. A barrel that holds the product comes before an empty one.
 - **Satchel Dock**: an altar with the Satchel or Flask floating over it.
+- **Build it** swaps a wrong casing for the right one, hands the wrong one back, and says what else is in the way and where.
 - No **Make it longer** button on single blocks any more.
 
 ## Two halls for farmers and witches, and four benches (2.27.0)

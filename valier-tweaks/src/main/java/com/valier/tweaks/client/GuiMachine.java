@@ -366,7 +366,7 @@ abstract class GuiMachine extends ValierScreen {
             if (targetAddress()) {
                 write("Use x,y,z or x,y,z,dimension.", 8, 121, 0x606060);
                 write("The machine works out the voltage.", 8, 131, 0x606060);
-            } else if (tag.length <= 4) {
+            } else {
                 write("Several barrels: commas between, like", 8, 121, 0x606060);
                 write("oxygen, hydrogen", 8, 131, 0x606060);
             }
