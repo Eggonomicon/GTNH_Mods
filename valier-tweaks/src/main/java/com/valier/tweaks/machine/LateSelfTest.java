@@ -4413,6 +4413,26 @@ final class LateSelfTest {
     }
 
     private void moonshade() throws Exception {
+        // NEI was told at startup of our machines, on every page GregTech puts a list's recipes on
+        String page = gregtech.api.recipe.RecipeMaps.blastFurnaceRecipes.unlocalizedName, own = "", theirsOn = "";
+        for (String l : SteamRecipes.NEI_SENT) if (l.startsWith(page + " ")) {
+            String[] id = l.substring(page.length() + 1).split(":");
+            ItemStack is = cpw.mods.fml.common.registry.GameRegistry.makeItemStack(id[0] + ":" + id[1], Integer.parseInt(id[2]), 1, "");
+            own += (is == null ? "nothing for " + l : is.getDisplayName()) + ", ";
+        }
+        for (gregtech.api.interfaces.metatileentity.IMetaTileEntity mte : gregtech.api.GregTechAPI.METATILEENTITIES) if (mte instanceof gregtech.api.interfaces.tileentity.RecipeMapWorkable) {
+            gregtech.api.interfaces.tileentity.RecipeMapWorkable w = (gregtech.api.interfaces.tileentity.RecipeMapWorkable) mte;
+            if (w.getAvailableRecipeMaps().contains(gregtech.api.recipe.RecipeMaps.blastFurnaceRecipes)) theirsOn += w.getStackForm(1).getDisplayName() + " " + w.getRecipeCatalystPriority() + ", ";
+        }
+        String split = "";
+        for (gregtech.api.recipe.RecipeCategory c : gregtech.api.recipe.RecipeCategory.ALL_RECIPE_CATEGORIES.values()) for (GrandKind k : GrandKind.ALL) if (c.recipeMap != null) {
+            String item = " valiertweaks:" + BlockGrandMachine.name(k.ordinal() / GrandKind.PAGE) + ":" + k.ordinal() % GrandKind.PAGE;
+            if (SteamRecipes.NEI_SENT.contains(c.recipeMap.unlocalizedName + item) && !SteamRecipes.NEI_SENT.contains(c.unlocalizedName + item)) split += k + " " + c.unlocalizedName + ", ";
+        }
+        String steel = "";
+        for (GTRecipe r : gregtech.api.recipe.RecipeMaps.blastFurnaceRecipes.getAllRecipes()) for (ItemStack in : r.mInputs) if (in != null && in.getDisplayName().equals("Blue Steel Dust"))
+            steel += (r.getRecipeCategory() == null ? "null" : r.getRecipeCategory().unlocalizedName) + (r.mHidden ? " hidden" : "") + ", ";
+        check(own.contains("Infernal Furnace") && !own.contains("nothing for") && split.isEmpty() && steel.contains(page), "NEI's blast furnace page: ours " + own + "| theirs " + theirsOn + "| blue steel dust on " + steel + "| missing " + split);
         TileGrandMachine g = stand(GrandKind.MOONSHADE);
         MoonshadeWork w = (MoonshadeWork) DrawerWork.at(g);
         check(g.length > 0 && w != null, "Moonshade Distillery: stands whole");

@@ -263,7 +263,23 @@ final class SteamRecipes {
         }
     }
 
+    /** What NEI was told at startup: page and machine. */
+    static final java.util.Set<String> NEI_SENT = new java.util.LinkedHashSet<>();
+
+    /** GregTech shows some of a list's recipes on pages of their own, such as the alloy smelter's moulding: all of them. */
+    static java.util.Set<String> neiPages(String handler) {
+        java.util.Set<String> l = new java.util.LinkedHashSet<>();
+        l.add(handler);
+        for (gregtech.api.recipe.RecipeCategory c : gregtech.api.recipe.RecipeCategory.ALL_RECIPE_CATEGORIES.values()) if (c.recipeMap != null && handler.equals(c.recipeMap.unlocalizedName)) l.add(c.unlocalizedName);
+        return l;
+    }
+
     static void nei(String handler, String item) {
+        for (String page : neiPages(handler)) neiPage(page, item);
+    }
+
+    private static void neiPage(String handler, String item) {
+        NEI_SENT.add(handler + " " + item);
         net.minecraft.nbt.NBTTagCompound t = new net.minecraft.nbt.NBTTagCompound();
         t.setString("handlerID", handler);
         t.setString("itemName", item);
