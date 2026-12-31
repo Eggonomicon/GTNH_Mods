@@ -5233,12 +5233,12 @@ final class LateSelfTest {
         TileSoloMachine b = solo(SoloKind.SOUL_VESSEL);
         m = b;
         String bad = "";
-        int right = 0, tried = 0;
+        int right = 0, tried = 0, refused = 0;
         for (Object o : crazypants.enderio.machine.MachineRecipeRegistry.instance.getRecipesForMachine(crazypants.enderio.ModObject.blockSoulBinder.unlocalisedName).values()) {
             crazypants.enderio.machine.soul.ISoulBinderRecipe r = (crazypants.enderio.machine.soul.ISoulBinderRecipe) o;
             int nth = 0;
             for (Object mob : r.getSupportedSouls()) {
-                if (nth++ >= 12) break;
+                nth++;
                 tried++;
                 fresh(6);
                 ItemStack vial = crazypants.enderio.EnderIO.itemSoulVessel.createVesselWithEntityStub((String) mob), base = r.getInputStack().copy();
@@ -5246,13 +5246,20 @@ final class LateSelfTest {
                 b.slots[0] = vial.copy();
                 b.slots[1] = vial.copy();
                 b.slots[2] = base;
+                crazypants.enderio.machine.MachineRecipeInput one = crazypants.enderio.machine.MachineRecipeInput.create(1, many(base.copy(), 1)), soul = crazypants.enderio.machine.MachineRecipeInput.create(0, vial);
+                boolean may = ((crazypants.enderio.machine.IMachineRecipe) o).isRecipe(soul, one) && ((crazypants.enderio.machine.IMachineRecipe) o).getCompletedResult(1, soul, one).length > 0; // EnderIO keeps villagers and some others out of spawners
                 int xp = SoulWork.experience(r), full = crazypants.enderio.xp.XpUtil.experienceToLiquid(r.getExperienceRequired());
                 b.fluidIn[0] = new FluidStack(crazypants.enderio.EnderIO.fluidXpJuice, 2 * xp);
                 b.changed = true;
                 b.finished = 0;
                 eu = ticks = 0;
-                for (int i = 0; i < 4000 && b.finished < 2; i++) step(0);
-                crazypants.enderio.machine.MachineRecipeInput one = crazypants.enderio.machine.MachineRecipeInput.create(1, many(base.copy(), 1)), soul = crazypants.enderio.machine.MachineRecipeInput.create(0, vial);
+                for (int i = 0; i < (may ? 4000 : 40) && b.finished < 2; i++) step(0);
+                if (!may) {
+                    refused++;
+                    if (b.finished == 0 && b.job == null && b.slots[0] != null && b.slots[1] != null && b.slots[2] != null) right++;
+                    else bad += "made " + mob + ", which EnderIO refuses; ";
+                    continue;
+                }
                 int want = 0, got = 0;
                 for (crazypants.enderio.machine.IMachineRecipe.ResultStack q : ((crazypants.enderio.machine.IMachineRecipe) o).getCompletedResult(1, soul, one)) {
                     want += 2 * q.item.stackSize;
@@ -5264,7 +5271,7 @@ final class LateSelfTest {
                 if (nth == 1) SelfTest.log(String.format("RIVAL Arcane Soul Vessel LuV %s: 2 in %d ticks, %.0f EU and %d mB of experience each; a Soul Binder %.0f EU and %d mB, %.0f ticks each with its best capacitor", r.getOutputStack().getDisplayName(), ticks, eu / 2, xp, r.getEnergyRequired() / 4.0, full, r.getEnergyRequired() / 32000.0));
             }
         }
-        check(bad.isEmpty() && right == tried && tried > 5, "Arcane Soul Vessel: " + right + " of " + tried + " bindings as a Soul Binder makes them, the vials come back (" + bad + ")");
+        check(bad.isEmpty() && right == tried && tried > 5, "Arcane Soul Vessel: " + right + " of " + tried + " bindings as a Soul Binder makes them, " + refused + " of them refused as it refuses them, the vials come back (" + bad + ")");
         fresh(3);
         b.slots[0] = crazypants.enderio.EnderIO.itemSoulVessel.createVesselWithEntityStub("Zombie");
         boolean vialIn = b.isItemValidForSlot(0, b.slots[0]), rock = b.isItemValidForSlot(1, new ItemStack(Blocks.bedrock));

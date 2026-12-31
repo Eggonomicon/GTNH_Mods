@@ -558,7 +558,7 @@ public class GrandSelfTest {
             if(matches==1 && made.add(built.getUnlocalizedName()))machines++;
             if(built.getDisplayName().contains("tile."))names+=built.getDisplayName()+"; ";
         }
-        for (GrandKind hall : new GrandKind[] { GrandKind.METALWORKS, GrandKind.SEPARATORIUM, GrandKind.MANUFACTORY }) {
+        for (GrandKind hall : new GrandKind[] { GrandKind.METALWORKS, GrandKind.SEPARATORIUM, GrandKind.MANUFACTORY, GrandKind.EVERBLOOM }) {
             ItemStack built = BlockGrandMachine.item(hall, 1);
             int ways = 0;
             for (GTRecipe r : RecipeMaps.assemblerRecipes.getAllRecipes()) if (r.mEnabled && !r.mFakeRecipe && r.mOutputs.length == 1 && built.isItemEqual(r.mOutputs[0])
