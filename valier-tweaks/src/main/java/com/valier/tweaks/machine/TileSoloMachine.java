@@ -339,16 +339,17 @@ public class TileSoloMachine extends TileRecipeMachine
         planAt(j, eut, amps, duration, volts(), power(), time());
     }
 
-    /** 2.25.0: room for the thirstiest recipe of each core's voltage. */
+    /** 2.25.0: room for the thirstiest recipe of each core's voltage, and plenty for the small ones. */
     @Override
     int fluidCap() {
-        int t = tier();
-        return t < 5 ? 128_000 : t < 8 ? 256_000 : t < 12 ? 4_096_000 : 1_024_000_000;
+        return tier() < 12 ? FLUID_CAP : 1_024_000_000;
     }
 
+    /** By tag it brings no more than its voltage needs, so it doesn't empty your barrels. */
     @Override
     int pullCap() {
-        return Math.min(fluidCap(), 4_096_000);
+        int t = tier();
+        return t < 5 ? 128_000 : t < 8 ? 256_000 : 4_096_000;
     }
 
     /** What recipes it may start: the best core there is does those of the highest voltage too, on its four amps. */

@@ -10,7 +10,7 @@
         "damage": 0
       },
       "x": 240,
-      "y": 72,
+      "y": 156,
       "main": true,
       "requires": [],
       "tasks": [
@@ -48,8 +48,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 0
       },
-      "x": 282,
-      "y": 156,
+      "x": 198,
+      "y": 72,
       "main": true,
       "requires": [
         "logistics.intro",
@@ -97,8 +97,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 0
       },
-      "x": 282,
-      "y": 198,
+      "x": 198,
+      "y": 30,
       "requires": [
         "logistics.pipes"
       ],
@@ -137,7 +137,7 @@
         "id": "valiertweaks:fluid_pipe",
         "damage": 0
       },
-      "x": 282,
+      "x": 198,
       "y": 114,
       "requires": [
         "logistics.pipes"
@@ -183,8 +183,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 1
       },
-      "x": 324,
-      "y": 198,
+      "x": 156,
+      "y": 30,
       "requires": [
         "logistics.pipes.faces"
       ],
@@ -223,8 +223,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 2
       },
-      "x": 282,
-      "y": 240,
+      "x": 198,
+      "y": -12,
       "requires": [
         "logistics.pipes.faces"
       ],
@@ -263,8 +263,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 2
       },
-      "x": 324,
-      "y": 240,
+      "x": 156,
+      "y": -12,
       "requires": [
         "logistics.pipes.filters"
       ],
@@ -303,7 +303,7 @@
         "id": "valiertweaks:pipe_configurator",
         "damage": 0
       },
-      "x": 324,
+      "x": 156,
       "y": 114,
       "requires": [
         "logistics.pipes.fluid"
@@ -349,8 +349,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 1
       },
-      "x": 324,
-      "y": 156,
+      "x": 156,
+      "y": 72,
       "requires": [
         "logistics.pipes.request",
         "gtnh:88"
@@ -402,8 +402,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 2
       },
-      "x": 366,
-      "y": 156,
+      "x": 114,
+      "y": 72,
       "requires": [
         "logistics.pipes.advanced",
         "gtnh:1148"
@@ -455,8 +455,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 3
       },
-      "x": 408,
-      "y": 156,
+      "x": 72,
+      "y": 72,
       "requires": [
         "logistics.pipes.elite"
       ],
@@ -507,8 +507,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 4
       },
-      "x": 366,
-      "y": 198,
+      "x": 114,
+      "y": 30,
       "requires": [
         "logistics.pipes.elite",
         "gtnh:160"
@@ -560,8 +560,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 5
       },
-      "x": 408,
-      "y": 198,
+      "x": 72,
+      "y": 30,
       "requires": [
         "logistics.pipes.superior",
         "gtnh:176"
@@ -613,8 +613,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 7
       },
-      "x": 408,
-      "y": 240,
+      "x": 72,
+      "y": -12,
       "requires": [
         "logistics.pipes.ultimate",
         "gtnh:1493"
@@ -674,8 +674,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 8
       },
-      "x": 450,
-      "y": 198,
+      "x": 30,
+      "y": 30,
       "requires": [
         "logistics.pipes.astral",
         "gtnh:2613"
@@ -735,8 +735,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 9
       },
-      "x": 492,
-      "y": 198,
+      "x": -12,
+      "y": 30,
       "requires": [
         "logistics.pipes.celestial"
       ],
@@ -795,8 +795,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 10
       },
-      "x": 492,
-      "y": 240,
+      "x": -12,
+      "y": -12,
       "requires": [
         "logistics.pipes.cosmic",
         "gtnh:3242"
@@ -856,8 +856,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 11
       },
-      "x": 450,
-      "y": 240,
+      "x": 30,
+      "y": -12,
       "requires": [
         "logistics.pipes.astral",
         {
@@ -969,7 +969,7 @@
         "damage": 0
       },
       "x": 282,
-      "y": 72,
+      "y": 156,
       "main": true,
       "requires": [
         "logistics.intro"
@@ -1016,7 +1016,7 @@
         "damage": 0
       },
       "x": 324,
-      "y": 72,
+      "y": 156,
       "requires": [
         "logistics.barrels"
       ],
@@ -1056,7 +1056,7 @@
         "damage": 1
       },
       "x": 324,
-      "y": 30,
+      "y": 198,
       "requires": [
         "logistics.barrels.settings"
       ],
@@ -1096,7 +1096,7 @@
         "damage": 0
       },
       "x": 282,
-      "y": 30,
+      "y": 198,
       "requires": [
         "logistics.barrels"
       ],
@@ -1142,7 +1142,7 @@
         "damage": 0
       },
       "x": 282,
-      "y": -12,
+      "y": 240,
       "requires": [
         "logistics.barrels.controller",
         {
@@ -1186,7 +1186,7 @@
         "damage": 1
       },
       "x": 324,
-      "y": -12,
+      "y": 240,
       "requires": [
         "logistics.barrels.linked",
         "gtnh:88"
@@ -1233,7 +1233,7 @@
         "damage": 2
       },
       "x": 366,
-      "y": -12,
+      "y": 240,
       "requires": [
         "logistics.barrels.lv",
         "gtnh:1148"
@@ -1280,7 +1280,7 @@
         "damage": 3
       },
       "x": 408,
-      "y": -12,
+      "y": 240,
       "requires": [
         "logistics.barrels.mv",
         "gtnh:160"
@@ -1327,7 +1327,7 @@
         "damage": 4
       },
       "x": 450,
-      "y": -12,
+      "y": 240,
       "requires": [
         "logistics.barrels.hv",
         "gtnh:176"
@@ -1374,7 +1374,7 @@
         "damage": 5
       },
       "x": 492,
-      "y": -12,
+      "y": 240,
       "requires": [
         "logistics.barrels.ev",
         "gtnh:213"
@@ -1421,7 +1421,7 @@
         "damage": 6
       },
       "x": 492,
-      "y": 30,
+      "y": 198,
       "requires": [
         "logistics.barrels.iv",
         "gtnh:1493"
@@ -1468,7 +1468,7 @@
         "damage": 8
       },
       "x": 492,
-      "y": 72,
+      "y": 156,
       "requires": [
         "logistics.barrels.luv",
         "gtnh:2610"
@@ -1515,7 +1515,7 @@
         "damage": 9
       },
       "x": 450,
-      "y": 72,
+      "y": 156,
       "requires": [
         "logistics.barrels.zpm",
         "gtnh:2613"
@@ -1562,7 +1562,7 @@
         "damage": 10
       },
       "x": 450,
-      "y": 30,
+      "y": 198,
       "requires": [
         "logistics.barrels.uv",
         "gtnh:2616"
@@ -1609,7 +1609,7 @@
         "damage": 11
       },
       "x": 408,
-      "y": 30,
+      "y": 198,
       "requires": [
         "logistics.barrels.uhv"
       ],
@@ -1655,7 +1655,7 @@
         "damage": 12
       },
       "x": 408,
-      "y": 72,
+      "y": 156,
       "requires": [
         "logistics.barrels.uev"
       ],
@@ -1701,7 +1701,7 @@
         "damage": 13
       },
       "x": 366,
-      "y": 72,
+      "y": 156,
       "requires": [
         "logistics.barrels.uiv",
         "gtnh:3242"
@@ -1748,7 +1748,7 @@
         "damage": 14
       },
       "x": 366,
-      "y": 30,
+      "y": 198,
       "requires": [
         "logistics.barrels.umv",
         "gtnh:3244"
@@ -1794,8 +1794,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 0
       },
-      "x": 156,
-      "y": 114,
+      "x": 282,
+      "y": 72,
       "main": true,
       "requires": [
         "logistics.intro",
@@ -1846,8 +1846,8 @@
         "id": "valiertweaks:grid_point",
         "damage": 0
       },
-      "x": 156,
-      "y": 156,
+      "x": 282,
+      "y": 30,
       "requires": [
         "logistics.grid"
       ],
@@ -1886,8 +1886,8 @@
         "id": "valiertweaks:grid_point",
         "damage": 0
       },
-      "x": 156,
-      "y": 72,
+      "x": 282,
+      "y": 114,
       "requires": [
         "logistics.grid"
       ],
@@ -1926,8 +1926,8 @@
         "id": "valiertweaks:grid_cell",
         "damage": 0
       },
-      "x": 114,
-      "y": 72,
+      "x": 324,
+      "y": 114,
       "requires": [
         "logistics.grid"
       ],
@@ -1972,8 +1972,8 @@
         "id": "valiertweaks:grid_controller",
         "damage": 0
       },
-      "x": 156,
-      "y": 198,
+      "x": 282,
+      "y": -12,
       "requires": [
         "logistics.grid.networks",
         "gtnh:1148"
@@ -2019,8 +2019,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 1
       },
-      "x": 114,
-      "y": 114,
+      "x": 324,
+      "y": 72,
       "requires": [
         "logistics.grid",
         "gtnh:1148"
@@ -2072,8 +2072,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 2
       },
-      "x": 72,
-      "y": 114,
+      "x": 366,
+      "y": 72,
       "requires": [
         "logistics.grid.mv",
         "gtnh:160"
@@ -2125,8 +2125,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 3
       },
-      "x": 30,
-      "y": 114,
+      "x": 408,
+      "y": 72,
       "requires": [
         "logistics.grid.hv",
         "gtnh:176"
@@ -2178,8 +2178,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 4
       },
-      "x": -12,
-      "y": 114,
+      "x": 450,
+      "y": 72,
       "requires": [
         "logistics.grid.ev",
         "gtnh:213"
@@ -2231,8 +2231,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 5
       },
-      "x": -12,
-      "y": 156,
+      "x": 450,
+      "y": 30,
       "requires": [
         "logistics.grid.iv",
         "gtnh:1493"
@@ -2284,8 +2284,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 6
       },
-      "x": -12,
-      "y": 198,
+      "x": 450,
+      "y": -12,
       "requires": [
         "logistics.grid.luv",
         "gtnh:2610"
@@ -2337,8 +2337,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 7
       },
-      "x": 30,
-      "y": 198,
+      "x": 408,
+      "y": -12,
       "requires": [
         "logistics.grid.zpm",
         "gtnh:2613"
@@ -2390,8 +2390,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 8
       },
-      "x": 30,
-      "y": 156,
+      "x": 408,
+      "y": 30,
       "requires": [
         "logistics.grid.uv",
         "gtnh:2616"
@@ -2443,8 +2443,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 9
       },
-      "x": 72,
-      "y": 156,
+      "x": 366,
+      "y": 30,
       "requires": [
         "logistics.grid.uhv"
       ],
@@ -2495,8 +2495,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 10
       },
-      "x": 72,
-      "y": 198,
+      "x": 366,
+      "y": -12,
       "requires": [
         "logistics.grid.uev"
       ],
@@ -2547,8 +2547,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 11
       },
-      "x": 114,
-      "y": 198,
+      "x": 324,
+      "y": -12,
       "requires": [
         "logistics.grid.uiv",
         "gtnh:3242"
@@ -2600,8 +2600,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 12
       },
-      "x": 114,
-      "y": 156,
+      "x": 324,
+      "y": 30,
       "requires": [
         "logistics.grid.umv",
         "gtnh:3244"
@@ -2673,7 +2673,7 @@
         "damage": 0
       },
       "x": 240,
-      "y": 30,
+      "y": 198,
       "main": true,
       "requires": [
         "logistics.intro",
@@ -2715,13 +2715,13 @@
     {
       "key": "logistics.adn.vault",
       "name": "§5§lFolio Vault",
-      "desc": "§eGoal:§r Craft a §6Folio Vault§r and a §6Linen Folio§r.\n\n§eWhy:§r Folios are what your items are kept in. A Linen Folio holds 1,048,576 items of up to 512 kinds: as many kinds as 8 ME cells and a bit more.\n\n1. Vault: HV hull, HV sensor, 2 HV circuits, 2 chests and 3 brass plates.\n2. Folio: a book, an HV emitter, an HV sensor, 2 HV circuits and 4 stainless steel plates.\n3. Set the Vault anywhere: next to the Loom, across the base or in another dimension. Nothing has to touch.\n4. Right-click it and put the folio in one of its 8 places. You see the folio on the Vault's front.\n5. Any mix of kinds goes in: a kind takes one place in the folio, no matter how many items of it there are.\n\n[note]Vaults keep working while their chunk is not loaded.[/note]",
+      "desc": "§eGoal:§r Craft a §6Folio Vault§r and a §6Linen Folio§r.\n\n§eWhy:§r Folios are what your items are kept in. A Linen Folio holds 1,048,576 items of up to 512 kinds: as many kinds as 8 ME cells and a bit more.\n\n1. Vault: HV hull, HV sensor, 2 HV circuits, 2 chests and 3 brass plates.\n2. Folio: a book, an HV emitter, an HV sensor, 2 HV circuits and 4 stainless steel plates.\n3. Set the Vault anywhere: next to the Loom, across the base or in another dimension. Nothing has to touch.\n4. Right-click it and put the folio in one of its 8 places. You see the folio on the Vault's front.\n5. Any mix of kinds goes in: a kind takes one place in the folio, no matter how many items of it there are. Fluids and essentia go in as well.\n\n[note]Vaults keep working while their chunk is not loaded.[/note]",
       "icon": {
         "id": "valiertweaks:adn",
         "damage": 1
       },
       "x": 198,
-      "y": 30,
+      "y": 198,
       "main": true,
       "requires": [
         "logistics.adn"
@@ -2772,7 +2772,7 @@
         "damage": 2
       },
       "x": 156,
-      "y": 30,
+      "y": 198,
       "main": true,
       "requires": [
         "logistics.adn.vault"
@@ -2811,6 +2811,219 @@
       ]
     },
     {
+      "key": "logistics.adn.fluids",
+      "name": "§5§lFluids and Essentia",
+      "desc": "§eGoal:§r Store a fluid in the network.\n\n§eWhy:§r The same folios hold fluids and essentia too, each with room of its own. A Linen Folio takes 1,048,576 buckets and 8,388,608 essentia beside its items.\n\n1. Put §6fluid pipes§r, §6essentia pipes§r or a conduit on the Loom. It takes and gives fluids and essentia as it does items. An ME Fluid Storage Bus on it works too.\n2. The tabs on the left of the Scrying Glass choose what is shown: everything, items, fluids, essentia, or what can be made.\n3. Click a fluid with an empty bucket, cell or tank in hand to fill it. Click with a full one to empty it.\n4. Essentia is the same with phials.\n\n[note]Each fluid or aspect takes one of the folio's places for kinds, as an item does.[/note]",
+      "icon": {
+        "id": "valiertweaks:adn",
+        "damage": 2
+      },
+      "x": 156,
+      "y": 156,
+      "requires": [
+        "logistics.adn.glass"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.adn.barrels",
+      "name": "§5§lBarrels in the Network",
+      "desc": "§eGoal:§r Bring your Valier barrels into the network.\n\n§eWhy:§r What is in your barrels shows up in the Glass, and what comes into the network goes to its barrel first. Nothing has to be moved, and your folios stay free.\n\n1. Right-click the Loom. It lists your team's §6barrel channels§r. Click those that belong in the network, or press the button for all of them.\n2. Item, fluid and essentia barrels all work.\n3. Or set a §6Barrel Controller§r against the Loom: all its barrels are in, without a channel.\n4. A barrel's own rules still hold: a locked one takes only its own item, one that voids goes on voiding, and an amount to keep is kept.\n\n[note]Taken off the list, a barrel leaves the network with everything in it.[/note]",
+      "icon": {
+        "id": "valiertweaks:barrel",
+        "damage": 0
+      },
+      "x": 156,
+      "y": 240,
+      "requires": [
+        "logistics.adn.glass"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.adn.envoy",
+      "name": "§5§lArcane Envoy",
+      "desc": "§eGoal:§r Craft an §6Arcane Envoy§r and have the network make something.\n\n§eWhy:§r You ask for a thing, and the network makes it with every step before it. There is no crafting CPU to build, there are no patterns to write, and no channels.\n\n1. Envoy: HV hull, HV robot arm, HV emitter, a crafting table, 2 HV circuits and 3 brass plates.\n2. Set it down and open it. Then open NEI and press §6+§r on a recipe: the Envoy knows it now. It holds 90.\n3. §6Crafting table§r recipes need no machine: the Envoy makes them itself, up to 1,024 at a time. Tools come from the network, wear, and go back.\n4. In the §6Scrying Glass§r the §6Crafting§r tab lists what can be made. Click one, type how many (5k and 2m work) and press Enter. In the other tabs, middle-click.\n5. The plan shows what is taken, what is made on the way, and in red what is missing. Press §6Start§r.\n6. The §6Jobs§r tab (the clock) shows what is under way and what each job waits for. The x stops one, and all it still holds goes back.\n\n[note]ME patterns work too: click one onto the Envoy's list and it learns the recipe. The pattern stays yours.[/note]",
+      "icon": {
+        "id": "valiertweaks:adn",
+        "damage": 3
+      },
+      "x": 114,
+      "y": 198,
+      "main": true,
+      "requires": [
+        "logistics.adn.glass"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:adn",
+              "damage": 3
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.adn.machines",
+      "name": "§5§lMachines at Work",
+      "desc": "§eGoal:§r Have a machine make things for the network.\n\n§eWhy:§r An Envoy works with GregTech's machines, with ours and with a plain furnace, and looks after circuits by itself.\n\n1. Set the Envoy against the machine: all six sides work, so one Envoy serves up to six machines and shares the work between them.\n2. A §6multiblock§r: set it against the controller. It finds the input buses and hatches by itself. Ours: any block of the machine will do.\n3. The recipe's §6circuit§r is set in the machine for you. Moulds, lenses and the like are shown in gold: put those in yourself, they stay there.\n4. What the machine makes is fetched. You can also let the machine or a pipe put it into the Envoy, or into the Loom.\n5. Two recipes in one machine never mix: the second waits until the first one's things are used up.\n\n[note]Leave an ME hatch or bus out of it: those feed themselves. Something not coming back? The Jobs list says what it waits for.[/note]",
+      "icon": {
+        "id": "valiertweaks:adn",
+        "damage": 3
+      },
+      "x": 72,
+      "y": 198,
+      "requires": [
+        "logistics.adn.envoy"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "logistics.adn.thread",
+      "name": "§5§lAstral Thread",
+      "desc": "§eGoal:§r Craft an §6Astral Thread§r and tie a far machine to an Envoy.\n\n§eWhy:§r One Envoy can serve machines across the base or in another dimension. An ME network needs P2P tunnels for that; here there is no tunnel, cable or channel.\n\n1. Thread: an ender eye, 4 string, an HV circuit and 2 brass plates. It is not used up.\n2. §6Right-click the Envoy§r with it, then each machine. Up to 16.\n3. Use it on a machine again to let that one go.\n4. Both the Envoy and the machine must be in loaded chunks, and the machine on land you may use.",
+      "icon": {
+        "id": "valiertweaks:astral_thread",
+        "damage": 0
+      },
+      "x": 114,
+      "y": 156,
+      "requires": [
+        "logistics.adn.envoy"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:astral_thread",
+              "damage": 0
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
       "key": "logistics.adn.automation",
       "name": "§5§lPipes, Hoppers and AE2",
       "desc": "§eGoal:§r Connect the Loom to your machines.\n\n§eWhy:§r Every part of the network is reached through the Loom, so one pipe or one ME bus on it reaches all of it.\n\n1. §6Valier pipes§r on the Loom: §9Push§r stores, §6Pull§r takes what is on its Allow list, §5Request§r on a machine keeps it stocked from the network. Wireless pipes do the same from anywhere.\n2. §6Hoppers§r and other mods' pipes put items into the Loom. They can't take out: use a Valier pipe or AE2 for that.\n3. §6AE2§r: put an ME Storage Bus on the Loom. Your ME network then sees, fills and takes everything here, and can craft with it.\n4. Moving over: set that storage bus to a higher priority than your drives, so new items go here first. Then move the old ones when you like.\n\n[note]Don't put a Valier network behind two storage buses of one ME network: AE2 would count it twice.[/note]",
@@ -2819,7 +3032,7 @@
         "damage": 2
       },
       "x": 198,
-      "y": -12,
+      "y": 156,
       "requires": [
         "logistics.adn.vault",
         {
@@ -2863,7 +3076,7 @@
         "damage": 0
       },
       "x": 114,
-      "y": 30,
+      "y": 240,
       "requires": [
         "logistics.adn.glass"
       ],
@@ -2902,8 +3115,8 @@
         "id": "valiertweaks:folio",
         "damage": 2
       },
-      "x": 156,
-      "y": -12,
+      "x": 198,
+      "y": 240,
       "requires": [
         "logistics.adn.glass",
         "gtnh:213"
@@ -2955,8 +3168,8 @@
         "id": "valiertweaks:folio",
         "damage": 0
       },
-      "x": 198,
-      "y": 72,
+      "x": 240,
+      "y": 240,
       "requires": [
         "logistics.adn.vault"
       ],

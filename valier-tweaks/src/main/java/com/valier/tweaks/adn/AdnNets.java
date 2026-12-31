@@ -23,9 +23,12 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldSavedData;
 import net.minecraftforge.common.DimensionManager;
+import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.world.WorldEvent;
 
 import com.valier.tweaks.ValierTweaks;
+import com.valier.tweaks.pipe.TeamScope;
+import com.valier.tweaks.storage.OuterStore;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -38,6 +41,9 @@ public final class AdnNets {
 
     /** Networks with changes to tell. */
     static final Set<AdnNet> ACTIVE = new LinkedHashSet<>();
+    /** Networks that are making something, and Envoys whose machines' products are fetched. */
+    static final Set<AdnNet> CRAFTING = new LinkedHashSet<>();
+    static final Set<TileEnvoy> FETCHING = new LinkedHashSet<>();
     private static final List<TileAdn> LOADED = new ArrayList<>();
     private static final ConcurrentLinkedQueue<Runnable> LATER = new ConcurrentLinkedQueue<>();
     /** Blocks of networks now in loaded chunks, to light or darken them when their Loom comes or goes. */
@@ -60,11 +66,15 @@ public final class AdnNets {
         @Override
         public void readFromNBT(NBTTagCompound t) {
             NETS.clear();
+            CRAFTING.clear();
             NBTTagList nets = t.getTagList("Nets", 10);
             for (int i = 0; i < nets.tagCount(); i++) {
                 NBTTagCompound n = nets.getCompoundTagAt(i);
                 AdnNet net = new AdnNet(n.getString("Scope"), n.getString("Name"));
                 if (n.hasKey("Loom")) net.loom = place(n.getIntArray("Loom"));
+                net.everyChannel = n.getBoolean("EveryChannel");
+                NBTTagList cs = n.getTagList("Channels", 8);
+                for (int k = 0; k < cs.tagCount(); k++) net.channels.add(cs.getStringTagAt(k));
                 NBTTagList vs = n.getTagList("Vaults", 10);
                 for (int k = 0; k < vs.tagCount(); k++) {
                     NBTTagCompound v = vs.getCompoundTagAt(k);
@@ -76,6 +86,10 @@ public final class AdnNets {
                     net.vaults.put(p, ids);
                 }
                 NETS.put(key(net.scope, net.name), net);
+                net.lastJob = n.getInteger("LastJob");
+                NBTTagList js = n.getTagList("Jobs", 10);
+                for (int k = 0; k < js.tagCount(); k++) Job.read(js.getCompoundTagAt(k))
+                    .join(net);
             }
         }
 
@@ -83,11 +97,17 @@ public final class AdnNets {
         public void writeToNBT(NBTTagCompound t) {
             NBTTagList nets = new NBTTagList();
             for (AdnNet net : NETS.values()) {
-                if (net.loom == null && net.vaults.isEmpty()) continue;
+                if (net.loom == null && net.vaults.isEmpty() && net.channels.isEmpty() && net.jobs.isEmpty()) continue;
                 NBTTagCompound n = new NBTTagCompound();
                 n.setString("Scope", net.scope);
                 n.setString("Name", net.name);
                 if (net.loom != null) n.setIntArray("Loom", ints(net.loom));
+                if (net.everyChannel) n.setBoolean("EveryChannel", true);
+                if (!net.channels.isEmpty()) {
+                    NBTTagList cs = new NBTTagList();
+                    for (String c : net.channels) cs.appendTag(new NBTTagString(c));
+                    n.setTag("Channels", cs);
+                }
                 NBTTagList vs = new NBTTagList();
                 for (Map.Entry<AdnNet.Place, List<UUID>> e : net.vaults.entrySet()) {
                     NBTTagCompound v = new NBTTagCompound();
@@ -98,6 +118,12 @@ public final class AdnNets {
                     vs.appendTag(v);
                 }
                 n.setTag("Vaults", vs);
+                n.setInteger("LastJob", net.lastJob);
+                if (!net.jobs.isEmpty()) {
+                    NBTTagList js = new NBTTagList();
+                    for (Job j : net.jobs) js.appendTag(j.write());
+                    n.setTag("Jobs", js);
+                }
                 nets.appendTag(n);
             }
             t.setTag("Nets", nets);
@@ -127,6 +153,7 @@ public final class AdnNets {
             w.mapStorage.setData(Data.NAME, data);
         }
         for (AdnNet net : NETS.values()) for (List<UUID> ids : net.vaults.values()) for (UUID id : ids) net.mount(Folios.open(id, 0));
+        barrels();
         return true;
     }
 
@@ -146,6 +173,53 @@ public final class AdnNets {
 
     static AdnNet of(TileAdn t) {
         return of(t.scope, t.net);
+    }
+
+    // ---- barrels ----------------------------------------------------------------------------------------------------------
+
+    private static long topology = -1;
+    private static int channels = -1;
+
+    /** Whether barrels came, went or changed channel anywhere since the networks last looked: two numbers to compare. */
+    static boolean barrelsMoved() {
+        return topology != OuterStore.topology() || channels != OuterStore.channelsVersion();
+    }
+
+    /** Every network looks at which barrels are in it. */
+    static void barrels() {
+        topology = OuterStore.topology();
+        channels = OuterStore.channelsVersion();
+        for (AdnNet n : NETS.values()) barrels(n);
+    }
+
+    /** The team's channels chosen at the Loom, and the barrels of controllers beside it while they are loaded. */
+    static void barrels(AdnNet n) {
+        Set<Object> now = OuterStore.set();
+        AdnNet.Place p = n.loom;
+        if (p != null) {
+            if (n.everyChannel || !n.channels.isEmpty()) OuterStore.channels(n.scope, n.everyChannel, n.channels, now);
+            World w = DimensionManager.getWorld(p.dim);
+            if (w != null && w.blockExists(p.x, p.y, p.z)) for (ForgeDirection d : ForgeDirection.VALID_DIRECTIONS) {
+                int x = p.x + d.offsetX, y = p.y + d.offsetY, z = p.z + d.offsetZ;
+                if (y < 0 || y > 255 || !w.blockExists(x, y, z)) continue;
+                TileEntity te = w.getTileEntity(x, y, z);
+                if (OuterStore.isController(te) && !te.isInvalid() && TeamScope.mayUse(owner(n), w, x, z)) OuterStore.controller(te, now);
+            }
+        }
+        if (now.isEmpty() && n.links.isEmpty()) return;
+        n.barrels(now);
+    }
+
+    /** Whose Loom it is, for land claims. */
+    private static UUID owner(AdnNet n) {
+        TileAdn t = at(n.loom);
+        return t == null ? null : t.owner;
+    }
+
+    static TileAdn at(AdnNet.Place p) {
+        World w = p == null ? null : DimensionManager.getWorld(p.dim);
+        TileEntity te = w == null || !w.blockExists(p.x, p.y, p.z) ? null : w.getTileEntity(p.x, p.y, p.z);
+        return te instanceof TileAdn ? (TileAdn) te : null;
     }
 
     // ---- blocks ------------------------------------------------------------------------------------------------------------
@@ -177,8 +251,10 @@ public final class AdnNets {
                 net.reset();
                 shown(net);
             }
+            if (at.equals(net.loom)) barrels(net);
             if (((TileLoom) t).follow != null) ((TileLoom) t).follow.run();
         } else if (t instanceof TileVault) vault((TileVault) t);
+        else if (t instanceof TileEnvoy) ((TileEnvoy) t).teach(net);
         t.shown();
     }
 
@@ -262,9 +338,11 @@ public final class AdnNets {
         if (t.getWorldObj() == null || t.scope.isEmpty() || !ready()) return;
         AdnNet net = of(t);
         AdnNet.Place at = place(t);
+        if (t instanceof TileEnvoy) ((TileEnvoy) t).teach(null);
         if (t instanceof TileLoom && at.equals(net.loom)) {
             net.loom = null;
             changed();
+            barrels(net);
             net.reset();
             // Another Loom of the same name that stood idle takes over
             for (TileAdn o : HERE.toArray(new TileAdn[0])) if (o instanceof TileLoom && o != t && !o.isInvalid() && of(o) == net) {
@@ -299,7 +377,7 @@ public final class AdnNets {
                 .startsWith(args[2].toLowerCase(java.util.Locale.ROOT))) continue;
             Folio f = Folios.open(id, 0);
             AdnNet.Place at = where(id);
-            out.add(id + ": " + FolioTier.KEYS[f.tier] + ", " + String.format("%,d items of %,d kinds", f.used, f.kinds()) + (f.broken ? ", its file can't be read"
+            out.add(id + ": " + FolioTier.KEYS[f.tier] + ", " + String.format("%,d items of %,d kinds", f.used[0], f.kinds()) + (f.broken ? ", its file can't be read"
                 : at == null ? ", in no Vault" : ", in the Vault at " + at));
             if (!give) continue;
             if (at != null && !lost(at, id)) {
@@ -323,7 +401,8 @@ public final class AdnNets {
     public void onServerTick(TickEvent.ServerTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
         tick++;
-        if (LOADED.isEmpty() && ACTIVE.isEmpty() && LATER.isEmpty()) return;
+        boolean moved = !NETS.isEmpty() && barrelsMoved();
+        if (!moved && LOADED.isEmpty() && ACTIVE.isEmpty() && LATER.isEmpty() && CRAFTING.isEmpty() && FETCHING.isEmpty()) return;
         long t0 = System.nanoTime();
         for (Runnable r; (r = LATER.poll()) != null;) r.run();
         if (!LOADED.isEmpty()) {
@@ -331,6 +410,8 @@ public final class AdnNets {
             LOADED.clear();
             for (TileAdn t : now) join(t);
         }
+        if (moved) barrels();
+        if (!FETCHING.isEmpty() || !CRAFTING.isEmpty()) crafts();
         if (tick % 4 == 0 && !ACTIVE.isEmpty()) {
             AdnNet[] now = ACTIVE.toArray(new AdnNet[0]);
             ACTIVE.clear();
@@ -338,6 +419,46 @@ public final class AdnNets {
         }
         lastTickNanos = System.nanoTime() - t0;
         com.valier.tweaks.ValierCost.add(com.valier.tweaks.ValierCost.Part.BARRELS, t0);
+    }
+
+    /** The server's tick, for jobs. */
+    static long now() {
+        return tick;
+    }
+
+    /** Crafting may take this long of a tick; the rest waits for the next. */
+    static final long BUDGET = 2_000_000;
+    private static int turn;
+
+    /** Products are fetched, then the jobs that are due go on. */
+    private static void crafts() {
+        long until = System.nanoTime() + BUDGET;
+        for (TileEnvoy e : FETCHING.toArray(new TileEnvoy[0])) if (!e.fetch(tick)) FETCHING.remove(e);
+        if (CRAFTING.isEmpty()) return;
+        AdnNet[] nets = CRAFTING.toArray(new AdnNet[0]);
+        turn++;
+        for (int i = 0; i < nets.length; i++) {
+            AdnNet n = nets[(i + turn) % nets.length];
+            if (n.jobs.isEmpty()) CRAFTING.remove(n);
+            if (!n.on()) continue;
+            Job[] jobs = n.jobs.toArray(new Job[0]);
+            for (int k = 0; k < jobs.length; k++) {
+                Job j = jobs[(k + turn) % jobs.length];
+                if (j.next > tick) continue;
+                if (System.nanoTime() > until) return;
+                if (!j.step()) continue;
+                j.over();
+                if (!j.cancelled) finished(j);
+            }
+        }
+    }
+
+    private static void finished(Job j) {
+        net.minecraft.server.MinecraftServer s = net.minecraft.server.MinecraftServer.getServer();
+        if (s == null || j.player == null) return;
+        for (Object o : s.getConfigurationManager().playerEntityList) if (o instanceof EntityPlayer && ((EntityPlayer) o).getUniqueID()
+            .equals(j.player)) BlockAdn.tell((EntityPlayer) o, net.minecraft.util.EnumChatFormatting.GREEN,
+                "Made: " + String.format("%,d", j.count) + (j.what.kind == AdnKey.FLUID ? " mB " : " x ") + j.what.title());
     }
 
     @SubscribeEvent
@@ -361,6 +482,9 @@ public final class AdnNets {
         LOADED.clear();
         LATER.clear();
         HERE.clear();
+        CRAFTING.clear();
+        FETCHING.clear();
+        topology = channels = -1;
         data = null;
     }
 }

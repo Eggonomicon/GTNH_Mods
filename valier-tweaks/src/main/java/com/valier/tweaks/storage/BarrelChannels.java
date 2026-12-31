@@ -200,6 +200,7 @@ public final class BarrelChannels extends WorldSavedData {
             c.store.count = own.count;
             c.store.copySettings(own);
             channels.put(key(scope, name), c);
+            OuterStore.channels++;
         } else if (!own.isEmpty()) {
             if (c.store.item == null) {
                 c.store.item = own.item.copy();
@@ -232,6 +233,7 @@ public final class BarrelChannels extends WorldSavedData {
                 own.item = c.store.item == null ? null : c.store.item.copy();
                 own.count = c.store.count;
                 channels.remove(key(c.scope, c.name));
+                OuterStore.channels++;
                 c.removed = true;
                 c.store.count = 0;
                 c.store.item = null;

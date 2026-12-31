@@ -28,6 +28,6 @@ Supply the first water by hand or pipe. Fuel the boiler, then send steam to the 
 
 ## Check the gauges
 
-Three blocks long, it trades 80 mB of steam for 500 mB of ordinary water twice a second. Five blocks long gives 1,000 mB per pulse and seven gives 1,500. Keep room for a whole pulse. Missing water, a blocked outlet or a redstone stop costs no steam. The pump cannot drill fluid fields.
+Three blocks long, it trades 80 mB of steam for 5 buckets of ordinary water twice a second. Five blocks long gives 10 buckets per pulse and seven gives 15. On magic at x4 that is up to 60 buckets a pulse, for no more steam. Its tank holds 32,768 buckets. Keep room for a whole pulse. Missing water, a blocked outlet or a redstone stop costs no steam. The pump cannot drill fluid fields.
 
-The brass pistons lift in turn. A rising band marks the water stroke. Steam can drive double speed at higher cost. Magical charge unlocks up to four times the rate, with violet sparks around the lift column. When charge runs out the pump can fall back to double speed using steam.
+The brass pistons lift in turn. A rising band marks the water stroke. Magical charge drives it at two to four times the rate, with violet sparks around the lift column. When the charge runs out, it goes on at x1.

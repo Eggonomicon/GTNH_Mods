@@ -572,6 +572,7 @@ public class TileBarrelController extends TileEntity
     public void validate() {
         super.validate();
         builtFor = -1;
+        OuterStore.loads++; // 2.25.0: a network's Loom may stand beside it
     }
 
     @Override

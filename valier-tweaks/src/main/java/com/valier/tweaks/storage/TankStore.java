@@ -27,6 +27,8 @@ public final class TankStore {
     boolean locked, voidOverflow;
     /** Loaded barrels showing it (server). */
     final List<TileTankBarrel> viewers = new ArrayList<>(1);
+    /** Told with the barrels (2.25.0: an Arcane Dimensional Network's view, {@link OuterStore}). */
+    final List<BarrelStore.Watcher> watchers = new ArrayList<>(0);
     /** Told when it changes (a channel marks its saved data dirty; a barrel its chunk). */
     Runnable onChange;
     /** Changed since the barrels showing it were last told. */
@@ -69,6 +71,11 @@ public final class TankStore {
     String name() {
         if (what == null) return "nothing";
         return kind == BlockTankBarrel.FLUID ? ((FluidStack) what).getLocalizedName() : Tc.name(what);
+    }
+
+    /** The tag of the aspect it holds. */
+    String tag() {
+        return what == null ? null : Tc.tag(what);
     }
 
     /** A comparator's level: 0 when empty, 1 to 15 by how full. */

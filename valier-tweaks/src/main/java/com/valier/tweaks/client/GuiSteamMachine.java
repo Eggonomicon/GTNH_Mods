@@ -63,7 +63,7 @@ public class GuiSteamMachine extends GuiRecipeMachine {
 
     @Override
     String using() {
-        if (pump) return i("PumpRate") + " mB/t water, " + i("Used") + " mB/t steam";
+        if (pump) return String.format("%,d mB/t water, %,d mB/t steam", i("PumpRate"), i("Used"));
         return String.format("%,d mB/t of steam, %.1f s a batch", i("Used"), i("Ticks") / 20.0);
     }
 
@@ -85,7 +85,7 @@ public class GuiSteamMachine extends GuiRecipeMachine {
 
     @Override
     String promise(int length) {
-        if (pump) return 25 * (length - 1) + " mB/t of water";
+        if (pump) return String.format("%,d mB/t of water", TileSteamMachine.PUMP_RATE * (length - 1));
         return TileSteamMachine.PARALLEL * (length - 1) + " recipes at once";
     }
 }

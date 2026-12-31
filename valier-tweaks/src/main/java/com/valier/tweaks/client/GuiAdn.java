@@ -25,7 +25,7 @@ public class GuiAdn extends ValierScreen {
         super(c);
         this.c = c;
         xSize = 176;
-        ySize = c.kind == BlockAdn.VAULT ? 224 : 124;
+        ySize = c.kind == BlockAdn.VAULT ? 224 : 210;
     }
 
     private NBTTagCompound s() {
@@ -54,7 +54,34 @@ public class GuiAdn extends ValierScreen {
         Widget go = add(132, 16, 36, 16, b -> join());
         go.text = () -> "Join";
         go.tip = () -> lines(EnumChatFormatting.WHITE + "Join \"" + name.getText() + "\"", "Your team's blocks with one network name", "share their folios, in any dimension.");
-        if (c.kind != BlockAdn.VAULT) return;
+        if (c.kind != BlockAdn.VAULT) {
+            Widget every = add(120, 104, 48, 16, b -> send(AdnMenu.EVERY, 0, 0));
+            every.visible = () -> s().getBoolean("Mine");
+            every.text = () -> s().getBoolean("Every") ? "All in" : "Chosen";
+            every.colour = () -> s().getBoolean("Every") ? 0x90FFB0 : 0xFFFFFF;
+            every.tip = () -> s().getBoolean("Every") ? lines(EnumChatFormatting.WHITE + "All your team's channels are in", "New ones join by themselves.", EnumChatFormatting.GRAY + "Click: only those you choose.")
+                : lines(EnumChatFormatting.WHITE + "Only the channels you choose are in", EnumChatFormatting.GRAY + "Click: all of your team's.");
+            for (int i = 0; i < ROWS; i++) {
+                int k = i;
+                Widget row = add(8, 122 + 11 * i, 160, 11, b -> {
+                    if (!s().getBoolean("Every") && channel(k) != null)
+                        ValierTweaks.NET.sendToServer(new PipeActionMessage(c.windowId, AdnMenu.CHANNEL, 0, 0, null, channel(k).getString("Id")));
+                });
+                row.flat = true;
+                row.visible = () -> channel(k) != null;
+                row.text = () -> channel(k) == null ? "" : fontRendererObj.trimStringToWidth((channel(k).getBoolean("In") ? "\u00bb " : "") + channel(k).getString("Name") + ": " + channel(k).getString("Holds"), 154);
+                row.colour = () -> channel(k) != null && channel(k).getBoolean("In") ? 0x90FFB0 : 0xFFFFFF;
+                row.tip = () -> {
+                    NBTTagCompound r = channel(k);
+                    if (r == null) return null;
+                    char kind = r.getString("Id")
+                        .charAt(0);
+                    return lines(EnumChatFormatting.WHITE + r.getString("Name"), (kind == '0' ? "Barrels" : kind == '1' ? "Fluid barrels" : "Essentia barrels") + ": " + r.getInteger("Barrels"), "Holds: " + r.getString("Holds"),
+                        EnumChatFormatting.GRAY + (r.getBoolean("In") ? "In the network." + (s().getBoolean("Every") ? "" : " Click to take it out.") : "Click to bring it into the network."));
+                };
+            }
+            return;
+        }
         for (int i = 0; i < TileVault.SIZE; i++) {
             int k = i;
             Widget full = add(28 + i % 2 * 84, 48 + i / 2 * 22, 52, 18, b -> {
@@ -67,9 +94,26 @@ public class GuiAdn extends ValierScreen {
             full.tip = () -> socket(k).getBoolean("Shut")
                 ? lines(EnumChatFormatting.RED + "This folio is shut here", "It is open in another Vault, or its", "contents can't be read (see the server log).")
                 : lines(EnumChatFormatting.WHITE + String.format("%,d items", socket(k).getLong("Items")), String.format("of %,d", socket(k).getLong("Most")),
+                    String.format("%,d mB of fluid, %,d essentia", socket(k).getLong("Fluid"), socket(k).getLong("Essentia")),
                     String.format("%,d of %,d kinds", socket(k).getInteger("Kinds"), socket(k).getInteger("KindsMost")),
                     EnumChatFormatting.GRAY + "Shift-click: empty it into the others.");
         }
+    }
+
+    private static final int ROWS = 7;
+    private int first;
+
+    private NBTTagCompound channel(int row) {
+        net.minecraft.nbt.NBTTagList l = s().getTagList("Channels", 10);
+        return first + row < l.tagCount() ? l.getCompoundTagAt(first + row) : null;
+    }
+
+    @Override
+    public void handleMouseInput() {
+        super.handleMouseInput();
+        int dir = wheel();
+        if (dir != 0 && c.kind != BlockAdn.VAULT) first = Math.max(0, Math.min(first - dir, s().getTagList("Channels", 10)
+            .tagCount() - ROWS));
     }
 
     private NBTTagCompound socket(int i) {
@@ -103,12 +147,19 @@ public class GuiAdn extends ValierScreen {
             fontRendererObj.drawString("Give this one another name.", 8, 58, 0x9A4A1A);
             return;
         }
-        fontRendererObj.drawString(on ? "It holds this network together." : "Joining its network..", 8, 38, 0x2E5D8A);
-        fontRendererObj.drawString(String.format("Items: %s of %s", number(s.getLong("Items")), number(s.getLong("Most"))), 8, 52, 0x303030);
-        fontRendererObj.drawString(String.format("Kinds: %,d of %,d", s.getInteger("Kinds"), s.getInteger("KindsMost")), 8, 63, 0x303030);
-        fontRendererObj.drawString(String.format("%,d folios in %,d Vaults", s.getInteger("Folios"), s.getInteger("Vaults")), 8, 74, 0x303030);
-        fontRendererObj.drawString("Pipes, hoppers and an ME", 8, 90, 0x707070);
-        fontRendererObj.drawString("Storage Bus reach everything.", 8, 100, 0x707070);
+        if (!on) {
+            fontRendererObj.drawString("Joining its network..", 8, 38, 0x2E5D8A);
+            return;
+        }
+        fontRendererObj.drawString(String.format("Items: %s of %s", number(s.getLong("Items")), number(s.getLong("Most"))), 8, 37, 0x303030);
+        fontRendererObj.drawString(String.format("Fluids: %s of %s mB", number(s.getLong("Fluid")), number(s.getLong("FluidMost"))), 8, 48, 0x303030);
+        fontRendererObj.drawString(String.format("Essentia: %s of %s", number(s.getLong("Essentia")), number(s.getLong("EssentiaMost"))), 8, 59, 0x303030);
+        fontRendererObj.drawString(String.format("Kinds: %,d of %,d", s.getInteger("Kinds"), s.getInteger("KindsMost")), 8, 70, 0x303030);
+        fontRendererObj.drawString(String.format("%,d folios in %,d Vaults", s.getInteger("Folios"), s.getInteger("Vaults")), 8, 81, 0x303030);
+        fontRendererObj.drawString("Barrel channels", 8, 100, TEXT);
+        fontRendererObj.drawString(String.format("%,d barrel stores in it", s.getInteger("Barrels")), 8, 110, 0x505050);
+        if (s.getTagList("Channels", 10)
+            .tagCount() == 0) fontRendererObj.drawSplitString("Link barrels to a channel in their own menu, or put a Barrel Controller against the Loom.", 8, 126, 160, 0x707070);
     }
 
     @Override

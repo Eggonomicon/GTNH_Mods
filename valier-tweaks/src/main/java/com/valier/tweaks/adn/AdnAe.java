@@ -15,6 +15,7 @@ import appeng.api.storage.IStorageMonitorable;
 import appeng.api.storage.StorageChannel;
 import appeng.api.storage.data.IAEFluidStack;
 import appeng.api.storage.data.IAEItemStack;
+import appeng.api.storage.data.IAEStack;
 import appeng.api.storage.data.IItemList;
 
 /**
@@ -23,32 +24,72 @@ import appeng.api.storage.data.IItemList;
  * listening this does nothing.
  */
 @SuppressWarnings({ "rawtypes", "unchecked" })
-final class AdnAe implements IStorageMonitorable, IMEMonitor<IAEItemStack>, AdnNet.Viewer {
+final class AdnAe implements IMEMonitor<IAEStack>, AdnNet.Viewer {
 
     private final TileLoom loom;
     /** The network it tells of, while someone listens. */
     private AdnNet told;
-    private final Map<IMEMonitorHandlerReceiver<IAEItemStack>, Object> listeners = new HashMap<>();
+    private final Map<IMEMonitorHandlerReceiver<IAEStack>, Object> listeners = new HashMap<>();
     private final BaseActionSource source = new BaseActionSource();
 
-    private AdnAe(TileLoom loom) {
+    /** {@link AdnKey#ITEM} or FLUID. */
+    private final int kind;
+
+    private AdnAe(TileLoom loom, int kind) {
         this.loom = loom;
-        loom.follow = this::follow;
+        this.kind = kind;
     }
 
-    static AdnAe of(TileLoom t) {
-        if (t.ae == null) t.ae = new AdnAe(t);
-        return (AdnAe) t.ae;
+    /** A Loom's two sides: its items and its fluids. */
+    private static final class Both implements IStorageMonitorable {
+
+        final AdnAe items, fluids;
+
+        Both(TileLoom t) {
+            items = new AdnAe(t, AdnKey.ITEM);
+            fluids = new AdnAe(t, AdnKey.FLUID);
+            t.follow = () -> {
+                items.follow();
+                fluids.follow();
+            };
+        }
+
+        @Override
+        public IMEMonitor<IAEItemStack> getItemInventory() {
+            return (IMEMonitor) items;
+        }
+
+        @Override
+        public IMEMonitor<IAEFluidStack> getFluidInventory() {
+            return (IMEMonitor) fluids;
+        }
     }
 
-    private static IAEItemStack stack(AdnNet.Entry e, long n) {
+    static IStorageMonitorable of(TileLoom t) {
+        if (t.ae == null) t.ae = new Both(t);
+        return (Both) t.ae;
+    }
+
+    private List<AdnNet.Entry> entries(AdnNet n) {
+        return n.lists[kind];
+    }
+
+    private static AdnKey key(IAEStack s) {
+        if (s instanceof IAEItemStack) return AdnKey.of(((IAEItemStack) s).getItemStack());
+        return AdnKey.of(((IAEFluidStack) s).getFluidStack());
+    }
+
+    private static IAEStack stack(AdnNet.Entry e, long n) {
         if (e.ae == null) {
-            e.ae = AEApi.instance()
+            e.ae = e.proto != null ? AEApi.instance()
                 .storage()
-                .createItemStack(e.proto);
+                .createItemStack(e.proto)
+                : AEApi.instance()
+                    .storage()
+                    .createFluidStack(e.fluid);
             if (e.ae == null) return null;
         }
-        IAEItemStack a = ((IAEItemStack) e.ae).copy();
+        IAEStack a = ((IAEStack) e.ae).copy();
         a.setStackSize(n);
         return a;
     }
@@ -57,19 +98,19 @@ final class AdnAe implements IStorageMonitorable, IMEMonitor<IAEItemStack>, AdnN
 
     @Override
     public void changed(List<AdnNet.Entry> now) {
-        List<IAEItemStack> ch = new ArrayList<>(now.size());
-        for (AdnNet.Entry e : now) if (e.total != e.told) add(ch, e, e.total - e.told);
+        List<IAEStack> ch = new ArrayList<>(now.size());
+        for (AdnNet.Entry e : now) if (e.key.kind == kind && e.total != e.told) add(ch, e, e.total - e.told);
         post(ch);
     }
 
-    private static void add(List<IAEItemStack> ch, AdnNet.Entry e, long n) {
-        IAEItemStack a = n == 0 ? null : stack(e, n);
+    private static void add(List<IAEStack> ch, AdnNet.Entry e, long n) {
+        IAEStack a = n == 0 ? null : stack(e, n);
         if (a != null) ch.add(a);
     }
 
-    private void post(List<IAEItemStack> ch) {
+    private void post(List<IAEStack> ch) {
         if (ch.isEmpty()) return;
-        for (Map.Entry<IMEMonitorHandlerReceiver<IAEItemStack>, Object> l : new ArrayList<>(listeners.entrySet())) { // a copy: they may leave as they hear
+        for (Map.Entry<IMEMonitorHandlerReceiver<IAEStack>, Object> l : new ArrayList<>(listeners.entrySet())) { // a copy: they may leave as they hear
             if (l.getKey()
                 .isValid(l.getValue())) l.getKey()
                     .postChange(this, ch, source);
@@ -87,10 +128,10 @@ final class AdnAe implements IStorageMonitorable, IMEMonitor<IAEItemStack>, AdnN
     private void follow() {
         AdnNet was = told, now = listeners.isEmpty() ? null : loom.net();
         if (was == now) return;
-        List<IAEItemStack> ch = new ArrayList<>();
-        if (was != null) for (AdnNet.Entry e : was.entries) add(ch, e, -e.told);
+        List<IAEStack> ch = new ArrayList<>();
+        if (was != null) for (AdnNet.Entry e : entries(was)) add(ch, e, -e.told);
         watch(now);
-        if (now != null) for (AdnNet.Entry e : now.entries) add(ch, e, e.total);
+        if (now != null) for (AdnNet.Entry e : entries(now)) add(ch, e, e.total);
         post(ch);
     }
 
@@ -99,7 +140,7 @@ final class AdnAe implements IStorageMonitorable, IMEMonitor<IAEItemStack>, AdnN
         told = n;
         if (n == null) return;
         n.flush();
-        for (AdnNet.Entry e : n.entries) e.told = e.total;
+        for (AdnNet.Entry e : entries(n)) e.told = e.total;
         n.viewers.add(this);
     }
 
@@ -118,25 +159,25 @@ final class AdnAe implements IStorageMonitorable, IMEMonitor<IAEItemStack>, AdnN
     // ---- in and out --------------------------------------------------------------------------------------------------------
 
     @Override
-    public IAEItemStack injectItems(IAEItemStack input, Actionable mode, BaseActionSource src) {
+    public IAEStack injectItems(IAEStack input, Actionable mode, BaseActionSource src) {
         if (input == null) return null;
         AdnNet net = loom.net();
         if (net == null) return input;
-        long took = net.insert(input.getItemStack(), input.getStackSize(), mode == Actionable.SIMULATE);
+        long took = net.insert(key(input), input.getStackSize(), mode == Actionable.SIMULATE);
         if (took <= 0) return input;
         if (took >= input.getStackSize()) return null;
-        IAEItemStack left = input.copy();
+        IAEStack left = input.copy();
         left.setStackSize(input.getStackSize() - took);
         return left;
     }
 
     @Override
-    public IAEItemStack extractItems(IAEItemStack request, Actionable mode, BaseActionSource src) {
+    public IAEStack extractItems(IAEStack request, Actionable mode, BaseActionSource src) {
         AdnNet net = loom.net();
         if (request == null || net == null) return null;
-        long k = net.take(request.getItemStack(), request.getStackSize(), mode == Actionable.SIMULATE);
+        long k = net.take(key(request), request.getStackSize(), mode == Actionable.SIMULATE);
         if (k <= 0) return null;
-        IAEItemStack out = request.copy();
+        IAEStack out = request.copy();
         out.setStackSize(k);
         return out;
     }
@@ -144,58 +185,51 @@ final class AdnAe implements IStorageMonitorable, IMEMonitor<IAEItemStack>, AdnN
     @Override
     public IItemList getAvailableItems(IItemList out) {
         AdnNet net = loom.net();
-        if (net != null) for (AdnNet.Entry e : net.entries) {
-            IAEItemStack a = stack(e, e.total);
+        if (net != null) for (AdnNet.Entry e : entries(net)) {
+            IAEStack a = e.total <= 0 ? null : stack(e, e.total);
             if (a != null) out.add(a);
         }
         return out;
     }
 
     /** One kind's amount, from the lookup (AE2's own default would list everything to find it). */
-    public IAEItemStack getAvailableItem(IAEItemStack request, int iteration) {
+    public IAEStack getAvailableItem(IAEStack request, int iteration) {
         AdnNet net = loom.net();
         if (request == null || net == null) return null;
-        long n = net.amount(request.getItemStack());
+        long n = net.amount(key(request));
         if (n <= 0) return null;
-        IAEItemStack a = request.copy();
+        IAEStack a = request.copy();
         a.setStackSize(n);
         return a;
     }
 
     @Override
-    public IItemList<IAEItemStack> getStorageList() {
-        return getAvailableItems(AEApi.instance()
+    public IItemList<IAEStack> getStorageList() {
+        return getAvailableItems(kind == AdnKey.ITEM ? AEApi.instance()
             .storage()
-            .createItemList());
+            .createItemList()
+            : AEApi.instance()
+                .storage()
+                .createFluidList());
     }
 
     @Override
-    public boolean isPrioritized(IAEItemStack s) {
+    public boolean isPrioritized(IAEStack s) {
         AdnNet net = loom.net();
-        return s != null && net != null && net.amount(s.getItemStack()) > 0;
+        return s != null && net != null && net.amount(key(s)) > 0;
     }
 
     @Override
-    public boolean canAccept(IAEItemStack s) {
+    public boolean canAccept(IAEStack s) {
         AdnNet net = loom.net();
-        return s != null && net != null && net.insert(s.getItemStack(), 1, true) > 0;
+        return s != null && net != null && net.insert(key(s), 1, true) > 0;
     }
 
     // ---- the rest of a handler ---------------------------------------------------------------------------------------------
 
     @Override
-    public IMEMonitor<IAEItemStack> getItemInventory() {
-        return this;
-    }
-
-    @Override
-    public IMEMonitor<IAEFluidStack> getFluidInventory() {
-        return null;
-    }
-
-    @Override
     public StorageChannel getChannel() {
-        return StorageChannel.ITEMS;
+        return kind == AdnKey.ITEM ? StorageChannel.ITEMS : StorageChannel.FLUIDS;
     }
 
     @Override

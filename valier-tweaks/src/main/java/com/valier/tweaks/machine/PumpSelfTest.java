@@ -61,7 +61,7 @@ final class PumpSelfTest {
         step(b, 30);
         b.redstone = 1;
         step(b, 20);
-        check(b.steam == 100_000 - 3 * 160 && water(b) == 3 * 2000, "one is left for the restart (" + b.steam + ", " + water(b) + ")");
+        check(b.steam == 100_000 - 3 * 160 && water(b) == 3 * 20_000, "one is left for the restart (" + b.steam + ", " + water(b) + ")");
     }
 
     static void found(WorldServer w, int x, int y, int z) {
@@ -70,13 +70,13 @@ final class PumpSelfTest {
         boolean there = te instanceof TileSteamMachine && ((TileSteamMachine) te).kind() == SteamKind.WATER_PUMP;
         if (there) {
             TileSteamMachine b = (TileSteamMachine) te;
-            boolean same = b.length == 5 && b.steam == 99_520 && water(b) == 6000 && b.charge < 1000 && b.overclock == 1 && b.redstone == 1 && b.tags[TileRecipeMachine.TAG_FLUID_OUT].equals(CH + "later");
+            boolean same = b.length == 5 && b.steam == 99_520 && water(b) == 60_000 && b.charge < 1000 && b.overclock == 1 && b.redstone == 1 && b.tags[TileRecipeMachine.TAG_FLUID_OUT].equals(CH + "later");
             step(b, 10 - b.clock % 10);
             step(b, 30);
             same &= b.steam == 99_520;
             b.redstone = 0;
             step(b, 30);
-            check(same && b.steam == 99_520 - 480 && water(b) == 12_000, "after the restart it is as it was left, and pumps on (" + same + " " + b.steam + ", " + water(b) + ")");
+            check(same && b.steam == 99_520 - 480 && water(b) == 120_000, "after the restart it is as it was left, and pumps on (" + same + " " + b.steam + ", " + water(b) + ")");
         } else check(false, "it is there after the restart (" + te + ")");
         t.clear();
     }
@@ -157,7 +157,7 @@ final class PumpSelfTest {
             int[][] pool = pool(b, side);
             fill(pool, Blocks.water);
             step(b, 10);
-            int steam = 40 * (l - 1), out = 250 * (l - 1);
+            int steam = 40 * (l - 1), out = 2500 * (l - 1);
             if (b.steam != 10_000 - steam || water(b) != out || b.status != TileRecipeMachine.RUNNING) bad += at + ": " + (10_000 - b.steam) + " steam for " + water(b) + "; ";
             step(b, 90);
             if (b.steam != 10_000 - 10 * steam || water(b) != 10 * out) bad += at + ": after ten pulses " + (10_000 - b.steam) + " steam for " + water(b) + "; ";
@@ -177,7 +177,7 @@ final class PumpSelfTest {
             n++;
             clear();
         }
-        check(n == 40 && bad.isEmpty(), n + " placements (4 facings, 3 to 7 long, both pools): 3 long takes 80 mB of steam for 500 mB of water every 10 ticks, 40 and 250 more a block; none of the four sources may be missing; the spring stays ("
+        check(n == 40 && bad.isEmpty(), n + " placements (4 facings, 3 to 7 long, both pools): 3 long takes 80 mB of steam for 5,000 mB of water every 10 ticks, 40 and 2,500 more a block; none of the four sources may be missing; the spring stays ("
             + cut(bad) + ")");
     }
 
@@ -195,10 +195,10 @@ final class PumpSelfTest {
     private void stops() {
         TileSteamMachine b = wet(3);
         int cap = b.fluidCap();
-        b.fluidOut[0] = new FluidStack(FluidRegistry.WATER, cap - 499);
+        b.fluidOut[0] = new FluidStack(FluidRegistry.WATER, cap - 4999);
         step(b, 50);
-        check(b.steam == 100_000 && water(b) == cap - 499 && b.status == TileRecipeMachine.FULL, "no room for a whole pulse: it waits and takes no steam (" + b.steam + ")");
-        b.fluidOut[0].amount = cap - 500;
+        check(b.steam == 100_000 && water(b) == cap - 4999 && b.status == TileRecipeMachine.FULL, "no room for a whole pulse: it waits and takes no steam (" + b.steam + ")");
+        b.fluidOut[0].amount = cap - 5000;
         step(b, 10);
         check(b.steam == 99_920 && water(b) == cap, "exactly enough room: one pulse (" + (100_000 - b.steam) + ")");
         empty(b, 79);
@@ -206,7 +206,7 @@ final class PumpSelfTest {
         check(b.steam == 79 && water(b) == 0 && b.status == TileSteamMachine.NO_STEAM, "79 mB of steam: nothing");
         b.steam = 80;
         step(b, 10);
-        check(b.steam == 0 && water(b) == 500, "80 mB: one pulse");
+        check(b.steam == 0 && water(b) == 5000, "80 mB: one pulse");
         empty(b, 10_000);
         b.redstone = 1; // only with a signal
         step(b, 50);
@@ -237,7 +237,7 @@ final class PumpSelfTest {
             b.charge = magic * cost * 3;
             step(b, 10);
             int mult = o == 0 ? 1 : magic > 0 ? TileRecipeMachine.MULT[o] : 1, steam = 160;
-            if (water(b) != 1000 * mult || 100_000 - b.steam != steam || Math.abs(b.charge - magic * cost * (o == 0 ? 3 : 2)) > 1e-6)
+            if (water(b) != 10_000 * mult || 100_000 - b.steam != steam || Math.abs(b.charge - magic * cost * (o == 0 ? 3 : 2)) > 1e-6)
                 s += "x" + (o + 1) + (magic > 0 ? " with" : " without") + " magic: " + water(b) + " mB for " + (100_000 - b.steam) + ", charge " + b.charge + "; ";
         }
         check(s.isEmpty(), "x1 to x4: with magic so many times the water for the same steam; without, x1 (" + s + ")");
@@ -246,7 +246,7 @@ final class PumpSelfTest {
         b.charge = b.drain(3) * SteamWaterPump.PERIOD * 1.5;
         double left = b.charge / 3;
         step(b, 20);
-        check(water(b) == 4000 + 1000 && Math.abs(b.charge - left) < 1e-6 && !b.pumpMagic, "x4 falls back to x1 when the charge is gone, and leaves what doesn't pay a pulse (" + water(b) + ", " + b.charge + ")");
+        check(water(b) == 40_000 + 10_000 && Math.abs(b.charge - left) < 1e-6 && !b.pumpMagic, "x4 falls back to x1 when the charge is gone, and leaves what doesn't pay a pulse (" + water(b) + ", " + b.charge + ")");
         clear();
     }
 
@@ -284,7 +284,7 @@ final class PumpSelfTest {
         int in = p.fill(ForgeDirection.DOWN, steam, true);
         step(b, 10);
         FluidStack out = p.drain(ForgeDirection.DOWN, new FluidStack(FluidRegistry.WATER, 400), true), wrong = p.drain(ForgeDirection.DOWN, steam, true);
-        check(in == 800 && b.steam == 720 && out != null && out.amount == 400 && water(b) == 100 && wrong == null, "steam in and water out through a floor casing; steam doesn't come back out");
+        check(in == 800 && b.steam == 720 && out != null && out.amount == 400 && water(b) == 4600 && wrong == null, "steam in and water out through a floor casing; steam doesn't come back out");
         clear();
         ChannelRig.fluid(w, x + 30, y, z + 30, OWNER, CH + "steam", new FluidStack(TileArcaneBoiler.steam(), 32_000));
         ChannelRig.fluid(w, x + 31, y, z + 30, OWNER, CH + "water", null);
@@ -295,7 +295,7 @@ final class PumpSelfTest {
         step(b, 105);
         String sc = String.valueOf(TeamScope.of(OWNER));
         long got = ChannelRig.tank(com.valier.tweaks.storage.BlockTankBarrel.FLUID, sc, CH + "water"), left = ChannelRig.tank(com.valier.tweaks.storage.BlockTankBarrel.FLUID, sc, CH + "steam");
-        check(got >= 4500 && (32_000 - left - b.steam) * 500 / 80 == got + water(b), "steam by tag from a barrel, water by tag to one, nothing lost (" + got + " mB for " + (32_000 - left - b.steam) + ")");
+        check(got >= 45_000 && (32_000 - left - b.steam) * 5000 / 80 == got + water(b), "steam by tag from a barrel, water by tag to one, nothing lost (" + got + " mB for " + (32_000 - left - b.steam) + ")");
         clear();
         ChannelRig.clear(CH);
     }

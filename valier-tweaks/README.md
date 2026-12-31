@@ -1243,12 +1243,16 @@ Personal Space is optional: without it, `/pdim peaceful` simply finds no persona
 
 ![The network](docs/screenshots-2250/arcane-dimensional-network.png)
 
-One store for a whole team's items, without cables, channels or power. Three blocks and nine folios, from HV on.
+One store for a whole team's items, fluids and essentia, which also crafts on demand. No cables, channels, power or crafting CPUs. Four blocks and nine folios, from HV on.
 
 - **Astral Loom**: holds a network together. One for each network name. Valier pipes, hoppers and an ME Storage Bus work on it and reach everything.
 - **Folio Vault**: holds 8 folios. Anywhere, in any dimension, also while its chunk is not loaded.
-- **Scrying Glass**: shows everything, searches by name and `@mod`, sorts by amount, name or mod. Its crafting grid fills itself again from the network, and NEI's `+` lays recipes in it.
+- **Scrying Glass**: shows everything, searches by name and `@mod`, sorts by amount, name or mod. Its tabs show everything, only items, fluids or essentia, what can be made, or the jobs under way. Its crafting grid fills itself again from the network, and NEI's `+` lays recipes in it.
+- **Arcane Envoy**: knows up to 90 recipes and hands their ingredients to the machines against it.
+- **Astral Thread**: ties up to 16 far machines to an Envoy, in any dimension. It stands in for P2P tunnels.
 - Blocks of one team with the same network name belong together. The name is `Main` until changed in a block's menu. A Loom taken away leaves the network dark; nothing is lost.
+
+![The Scrying Glass: everything, fluids, what can be made](docs/screenshots-2250/scrying-glass-tabs.png)
 
 | Folio | Items | Kinds |
 |---|---|---|
@@ -1262,7 +1266,28 @@ One store for a whole team's items, without cables, channels or power. Three blo
 | Transcendent (UEV) | 1,126 trillion | 65,536 |
 | Eternal (UMV) | 288,230 trillion | 262,144 |
 
-**Server time.** Nothing ticks. `selftest adnperf` holds the same 5,040 kinds in an ME network of 8 drives and 80 cells and in one Vault, on the same server:
+A folio also holds as many buckets of fluid as items, and eight times as much essentia, beside its items. The kinds are shared.
+
+**Valier barrels.** Item, fluid and essentia barrels can be part of a network: by channel, chosen in the Loom's menu, or by a Barrel Controller against the Loom. What comes in goes to its barrel first. Locks, kept amounts and void overflow still hold.
+
+**Crafting on demand**
+
+![An Envoy with three machines](docs/screenshots-2250/arcane-envoy.png)
+
+![Its recipes, a plan, a job](docs/screenshots-2250/arcane-envoy-menus.png)
+
+- NEI's `+` with an Envoy open writes any recipe into it. An encoded ME pattern clicked onto its list is read too.
+- Crafting table recipes need no machine. Tools come from the network, wear and go back.
+- In the Glass, things that can be made are listed even with none in stock. Click one in the Crafting tab (middle-click elsewhere), give an amount, look at the plan, press Start. The Jobs tab lists what is under way and what each job waits for.
+- **GregTech**: single machines on any side, multiblocks through their controller. The programmed circuit is set for each recipe. Moulds and lenses stay in the machine: the player puts them in. ME hatches and buses are left out.
+- **Ours**: any block of the machine, large or small.
+- Furnaces and other blocks with an inventory or a tank work too.
+- Products are fetched from the machine, or caught when they come into the network by any other way.
+- Two recipes in one machine do not mix: the second waits until the first one's things are used up.
+- A job takes all it needs at the start and is saved with the world. Stopped, it gives back what it still holds.
+- Only products that are certain are planned with. Chance products are stored when they come.
+
+**Server time.** No block ticks, so more devices don't make it slower. `selftest adnperf` holds the same 5,040 kinds in an ME network of 8 drives and 80 cells and in one Vault, on the same server:
 
 | | ME network | Arcane Dimensional Network |
 |---|---|---|
@@ -1270,14 +1295,30 @@ One store for a whole team's items, without cables, channels or power. Three blo
 | One stack in or out | 10 to 13 µs | 0.07 to 0.1 µs |
 | 64 stacks a tick, one player looking | 745 to 970 µs | 14 to 25 µs |
 | Saving, held up in the tick | 4.7 to 5.9 ms | 0.4 to 0.7 ms |
+| 196 interfaces, or Envoys, idle, a tick | 5.6 µs | 0.05 µs (0.045 with none) |
+| One craft on demand | 8.2 µs | 0.5 µs |
 
-With 100,000 kinds, which would take 1,588 ME cells: 0.3 to 0.5 µs a stack, and 17 to 18 ms in the tick to save all of them. This ME network is drives only: no buses, no terminals, no autocrafting.
+With 100,000 kinds, which would take 1,588 ME cells: 0.3 to 0.5 µs a stack, and 17 to 18 ms in the tick to save all of them. The first four lines are of an ME network with drives only. The last two (`selftest adncraftperf`) time each network's own update: the middle of seven rounds of 1,024 crafts.
 
 **Where things are kept.** In `<world>/valier_folios/<number>.dat`, with the version before it as `.old`. The folio item only carries its number, so a full one is as small as an empty one. Changed folios are copied when the world saves and written on another thread. If a file can't be read, the one before it is used; if neither can, the folio stays shut and its files are left alone. Kinds from a mod that is missing are kept in the file.
 
 **Commands** (operators): `/valiertweaks folios` lists every folio, `/valiertweaks folios give <start of its number>` makes a lost one's item again.
 
-Not in it yet: fluids and essentia, crafting on demand, a wireless Glass, and Valier barrels as part of a network. Hoppers and other mods' pipes can only put in. Existing ME networks are not changed.
+Not in it yet: keeping a set amount in stock, an ME network as a source, a wireless Glass, and essentia in recipes. Hoppers and other mods' pipes can only put in. Existing ME networks are not changed.
+
+## More water, bigger tanks (2.25.0)
+
+- **Arcane Water Pump**: ten times the water for the same steam. 500 mB a tick at 3 long, 1,500 at 7, and 6,000 on magic at x4 (60 buckets an operation). Its tank holds 32,768 buckets.
+
+| Tank | Before | Now |
+|---|---|---|
+| Steam machines | 64 buckets | 4,096 |
+| Single block machines | 128 to 4,096 by core | 4,096 (UMV core and up: 1,024,000) |
+| Large machines | 4,000 | 32,768 (those that held more: as before) |
+| Arcane Boiler, water and liquid fuel | 32 and 16 | 1,024 each |
+| Ember Well, Aetheric Condenser, steam | 16 | 1,024 |
+
+By tag a machine still brings only what it can use soon, so it doesn't empty your barrels into itself. Pipes fill a tank to the top.
 
 ## Stillpoint Forge (2.25.0)
 

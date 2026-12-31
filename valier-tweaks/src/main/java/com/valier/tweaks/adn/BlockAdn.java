@@ -30,12 +30,12 @@ import com.valier.tweaks.ValierTweaks;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/** 2.25.0: the Arcane Dimensional Network's blocks, one to a damage: Astral Loom, Folio Vault, Scrying Glass. */
+/** 2.25.0: the Arcane Dimensional Network's blocks, one to a damage: Astral Loom, Folio Vault, Scrying Glass, Arcane Envoy. */
 public class BlockAdn extends BlockContainer {
 
-    public static final int LOOM = 0, VAULT = 1, GLASS = 2, KINDS = 3;
+    public static final int LOOM = 0, VAULT = 1, GLASS = 2, ENVOY = 3, KINDS = 4;
     /** Their models' names (client/art) and their names' ends. */
-    public static final String[] IDS = { "astral_loom", "folio_vault", "scrying_glass" };
+    public static final String[] IDS = { "astral_loom", "folio_vault", "scrying_glass", "arcane_envoy" };
     /** Set by the client proxy. */
     public static int renderId = -1;
 
@@ -52,7 +52,7 @@ public class BlockAdn extends BlockContainer {
 
     @Override
     public TileEntity createNewTileEntity(World w, int meta) {
-        return meta == LOOM ? new TileLoom() : meta == VAULT ? new TileVault() : new TileGlass();
+        return meta == LOOM ? new TileLoom() : meta == VAULT ? new TileVault() : meta == ENVOY ? new TileEnvoy() : new TileGlass();
     }
 
     static TileAdn at(IBlockAccess w, int x, int y, int z) {
@@ -112,6 +112,8 @@ public class BlockAdn extends BlockContainer {
         if (t == null) return;
         int dir = MathHelper.floor_double(who.rotationYaw * 4.0F / 360.0F + 0.5D) & 3;
         t.facing = new int[] { 2, 5, 3, 4 }[dir];
+        if (!w.isRemote && t instanceof TileEnvoy && stack.hasTagCompound()) ((TileEnvoy) t).recipes(stack.getTagCompound()
+            .getTagList("Rites", 10));
         if (!w.isRemote && who instanceof EntityPlayer) {
             t.setOwner(who.getUniqueID());
             if (t instanceof TileLoom && ((TileLoom) t).net() == null) tell((EntityPlayer) who, EnumChatFormatting.YELLOW, "Your team's network \"" + t.net
@@ -126,7 +128,8 @@ public class BlockAdn extends BlockContainer {
         if (t != null && !w.isRemote) {
             List<ItemStack> out = new ArrayList<>();
             if (t instanceof TileVault) for (ItemStack s : ((TileVault) t).takeAll()) out.add(s);
-            if (t instanceof TileLoom) out.add(((TileLoom) t).takeWaiting());
+            if (t instanceof TileDoor) out.add(((TileDoor) t).takeWaiting());
+            if (t instanceof TileEnvoy) out.add(item((TileEnvoy) t));
             if (t instanceof TileGlass) for (int i = 0; i < 9; i++) {
                 out.add(((TileGlass) t).matrix[i]);
                 ((TileGlass) t).matrix[i] = null;
@@ -139,6 +142,32 @@ public class BlockAdn extends BlockContainer {
             }
         }
         super.breakBlock(w, x, y, z, b, meta);
+    }
+
+    /** An Envoy's item keeps its recipes. */
+    static ItemStack item(TileEnvoy t) {
+        ItemStack s = new ItemStack(com.valier.tweaks.ModBlocks.adn, 1, ENVOY);
+        if (t.rites.isEmpty()) return s;
+        s.setTagCompound(new net.minecraft.nbt.NBTTagCompound());
+        s.getTagCompound()
+            .setTag("Rites", t.recipes());
+        return s;
+    }
+
+    @Override
+    public java.util.ArrayList<ItemStack> getDrops(World w, int x, int y, int z, int meta, int fortune) {
+        return meta == ENVOY ? new java.util.ArrayList<>() : super.getDrops(w, x, y, z, meta, fortune); // breakBlock dropped it
+    }
+
+    /** A Barrel Controller put against a Loom, or taken away. */
+    @Override
+    public void onNeighborBlockChange(World w, int x, int y, int z, Block b) {
+        if (w.isRemote) return;
+        TileAdn t = at(w, x, y, z);
+        if (t instanceof TileLoom) AdnNets.later(() -> {
+            AdnNet n = t.isInvalid() ? null : ((TileLoom) t).net();
+            if (n != null) AdnNets.barrels(n);
+        });
     }
 
     /** Wrenches turn it. */
@@ -186,7 +215,7 @@ public class BlockAdn extends BlockContainer {
         return true;
     }
 
-    /** Its item: which of the three. */
+    /** Its item: which of them. */
     public static class Items extends ItemBlock {
 
         public Items(Block b) {
@@ -217,6 +246,14 @@ public class BlockAdn extends BlockContainer {
                     break;
                 case VAULT:
                     tip.add(g + "Eight folios for your network, from any dimension. No cables.");
+                    break;
+                case ENVOY:
+                    if (s.hasTagCompound()) tip.add(s.getTagCompound()
+                        .getTagList("Rites", 10)
+                        .tagCount() + " recipes");
+                    tip.add(g + "Knows recipes, and hands their ingredients to the machines against it");
+                    tip.add(g + "or tied to it with an Astral Thread. What they make comes back by itself.");
+                    tip.add(g + "Crafting table recipes need no machine.");
                     break;
                 default:
                     tip.add(g + "Look into your network, take things out and craft from it.");

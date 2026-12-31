@@ -57,7 +57,7 @@ public class TileArcaneBoiler extends TileMachine {
     /** By overclock level: how much more steam; ordinary fuel without magic; charge a tick for each 4 blocks of length. */
     public static final int[] MULT = { 1, 2, 3, 4 };
     public static final double[] DRAIN = { 0, 2, 4, 8 };
-    public static final int CHARGE_CAP = 20_000, WATER_CAP = 32_000, LIQUID_CAP = 16_000, STEAM_PER_LENGTH = 4_000_000;
+    public static final int CHARGE_CAP = 20_000, WATER_CAP = 1_024_000, LIQUID_CAP = 1_024_000, PULL = 64_000, STEAM_PER_LENGTH = 4_000_000;
     public static final int OFF = 0, RUNNING = 1, HEATING = 2, NO_FUEL = 3, NO_WATER = 4, FULL = 5, STOPPED = 6;
     public static final int TAG_FUEL = 0, TAG_WATER = 1, TAG_STEAM = 2, TAG_MAGIC = 3, TAGS = 4;
 
@@ -230,16 +230,16 @@ public class TileArcaneBoiler extends TileMachine {
                     if (got == null) continue;
                     if (slots[at] == null) slots[at] = got;
                     else slots[at].stackSize += got.stackSize;
-                } else if (liquid < LIQUID_CAP / 2) {
-                    FluidStack f = ChannelAccess.takeFluid(sc, n, x -> liquidFuel(x.getFluid()) > 0 && pour(x, false) > 0, LIQUID_CAP - liquid);
+                } else if (liquid < PULL / 2) {
+                    FluidStack f = ChannelAccess.takeFluid(sc, n, x -> liquidFuel(x.getFluid()) > 0 && pour(x, false) > 0, PULL - liquid);
                     if (f != null) pour(f, true);
                 }
             }
         }
-        if (!tags[TAG_WATER].isEmpty() && water < WATER_CAP * 3 / 4) {
+        if (!tags[TAG_WATER].isEmpty() && water < PULL * 3 / 4) {
             if (sc == null) sc = scope();
             for (String n : names(tags[TAG_WATER])) {
-                FluidStack f = ChannelAccess.takeFluid(sc, n, x -> isWater(x.getFluid()), WATER_CAP - water);
+                FluidStack f = ChannelAccess.takeFluid(sc, n, x -> isWater(x.getFluid()), PULL - water);
                 if (f != null) water += f.amount;
             }
         }

@@ -45,6 +45,28 @@ public final class Fluids {
         }
     }
 
+    private static java.lang.reflect.Method gtShow;
+    private static boolean gtShowLooked;
+
+    /** The item NEI knows a fluid by (GregTech's), or null. */
+    public static ItemStack show(FluidStack f) {
+        if (!gtShowLooked) {
+            gtShowLooked = true;
+            try {
+                gtShow = Class.forName("gregtech.api.util.GTUtility")
+                    .getMethod("getFluidDisplayStack", FluidStack.class, boolean.class);
+            } catch (Throwable e) {
+                gtShow = null;
+            }
+        }
+        if (gtShow == null || f == null) return null;
+        try {
+            return (ItemStack) gtShow.invoke(null, f, false);
+        } catch (Throwable e) {
+            return null;
+        }
+    }
+
     public static FluidStack copy(FluidStack f, int amount) {
         if (f == null || amount <= 0) return null;
         FluidStack c = f.copy();

@@ -13,6 +13,7 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 
+import com.valier.tweaks.storage.OuterStore;
 import com.valier.tweaks.LootSpawners;
 import com.valier.tweaks.ValierTweaks;
 import com.valier.tweaks.pipe.PipeFaceMessage;
@@ -23,6 +24,10 @@ public class AdnMenu extends Container implements ValierMenu {
 
     /** a = a socket: that folio's contents go into the network's others. */
     public static final int EMPTY = 54;
+    /** text = a channel's id: it joins the network, or leaves it. */
+    public static final int CHANNEL = 55;
+    /** All of the team's channels are in the network, also new ones, or only those chosen. */
+    public static final int EVERY = 56;
 
     final TileAdn tile;
     final World world;
@@ -60,12 +65,13 @@ public class AdnMenu extends Container implements ValierMenu {
         TileEntity te = w.getTileEntity(x, y, z);
         if (!(te instanceof TileAdn) || !LootSpawners.mayChange(p, w, x, y, z)) return null;
         if (te instanceof TileGlass) return new GlassMenu((TileGlass) te, p, w, x, y, z);
+        if (te instanceof TileEnvoy) return new EnvoyMenu((TileEnvoy) te, p, w, x, y, z);
         return new AdnMenu((TileAdn) te, ((TileAdn) te).kind(), p, w, x, y, z);
     }
 
     public static Container client(EntityPlayer p, World w, int x, int y, int z) {
         int kind = w.getBlockMetadata(x, y, z);
-        return kind == BlockAdn.GLASS ? new GlassMenu(null, p, w, x, y, z) : new AdnMenu(null, kind, p, w, x, y, z);
+        return kind == BlockAdn.ENVOY ? new EnvoyMenu(null, p, w, x, y, z) : kind == BlockAdn.GLASS ? new GlassMenu(null, p, w, x, y, z) : new AdnMenu(null, kind, p, w, x, y, z);
     }
 
     private boolean server() {
@@ -86,6 +92,12 @@ public class AdnMenu extends Container implements ValierMenu {
             Folio f = ((TileVault) tile).folio(a);
             AdnNet n = tile.network();
             if (f != null && n != null) n.empty(f);
+        } else if ((action == CHANNEL || action == EVERY) && tile instanceof TileLoom && ((TileLoom) tile).net() != null) {
+            AdnNet n = tile.network();
+            if (action == EVERY) n.everyChannel = !n.everyChannel;
+            else if (text != null && text.length() < 64 && !n.channels.remove(text) && n.channels.size() < 1024) n.channels.add(text);
+            AdnNets.changed();
+            AdnNets.barrels(n);
         } else return;
         ticks = 0;
         detectAndSendChanges();
@@ -106,8 +118,15 @@ public class AdnMenu extends Container implements ValierMenu {
         t.setLong("Most", a[1]);
         t.setInteger("Kinds", n.kinds());
         t.setInteger("KindsMost", n.kindsMost());
+        for (int k = 1; k < AdnKey.KINDS; k++) {
+            a = n.amounts(k);
+            t.setLong(k == AdnKey.FLUID ? "Fluid" : "Essentia", a[0]);
+            t.setLong(k == AdnKey.FLUID ? "FluidMost" : "EssentiaMost", a[1]);
+        }
+        t.setInteger("Barrels", n.links.size());
         t.setInteger("Vaults", n.vaults.size());
         t.setInteger("Folios", n.folios.size());
+        t.setInteger("Jobs", n.jobs.size());
         return t;
     }
 
@@ -116,6 +135,22 @@ public class AdnMenu extends Container implements ValierMenu {
         super.detectAndSendChanges();
         if (!server() || ticks++ % 10 != 0) return;
         NBTTagCompound t = describe(tile, tile.network());
+        if (t.getBoolean("Mine")) {
+            AdnNet n = tile.network();
+            NBTTagList l = new NBTTagList();
+            for (Object[] c : OuterStore.list(n.scope)) {
+                if (l.tagCount() >= 200) break;
+                NBTTagCompound s = new NBTTagCompound();
+                s.setString("Id", (String) c[0]);
+                s.setString("Name", (String) c[1]);
+                s.setString("Holds", (String) c[2]);
+                s.setInteger("Barrels", (Integer) c[3]);
+                s.setBoolean("In", n.everyChannel || n.channels.contains(c[0]));
+                l.appendTag(s);
+            }
+            t.setTag("Channels", l);
+            t.setBoolean("Every", n.everyChannel);
+        }
         if (tile instanceof TileVault) {
             NBTTagList l = new NBTTagList();
             for (int i = 0; i < TileVault.SIZE; i++) {
@@ -123,7 +158,9 @@ public class AdnMenu extends Container implements ValierMenu {
                 Folio f = ((TileVault) tile).folio(i);
                 if (((TileVault) tile).shut[i]) s.setBoolean("Shut", true);
                 else if (f != null) {
-                    s.setLong("Items", f.used);
+                    s.setLong("Items", f.used[AdnKey.ITEM]);
+                    if (f.used[AdnKey.FLUID] > 0) s.setLong("Fluid", f.used[AdnKey.FLUID]);
+                    if (f.used[AdnKey.ESSENTIA] > 0) s.setLong("Essentia", f.used[AdnKey.ESSENTIA]);
                     s.setLong("Most", FolioTier.items(f.tier));
                     s.setInteger("Kinds", f.kinds());
                     s.setInteger("KindsMost", FolioTier.kinds(f.tier));

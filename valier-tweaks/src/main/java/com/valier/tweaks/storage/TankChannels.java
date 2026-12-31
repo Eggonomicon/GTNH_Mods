@@ -146,6 +146,7 @@ public final class TankChannels extends WorldSavedData {
             c.store.amount = own.amount;
             c.store.copySettings(own);
             channels.put(key(c.kind, scope, name), c);
+            OuterStore.channels++;
         } else if (!own.isEmpty()) {
             if (c.store.what == null) c.store.what = TankStore.copy(own.what);
             c.store.amount += own.amount;
@@ -175,6 +176,7 @@ public final class TankChannels extends WorldSavedData {
                 own.what = TankStore.copy(c.store.what);
                 own.amount = c.store.amount;
                 channels.remove(key(c.kind, c.scope, c.name));
+                OuterStore.channels++;
                 c.removed = true;
                 c.store.clear();
             } else {

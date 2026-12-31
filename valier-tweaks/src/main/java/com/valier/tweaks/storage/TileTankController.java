@@ -176,6 +176,7 @@ public abstract class TileTankController extends TileEntity {
     public void validate() {
         super.validate();
         builtFor = -1;
+        OuterStore.loads++; // 2.25.0
         if (worldObj != null && !worldObj.isRemote) BarrelSync.controllerLoaded(this);
     }
 

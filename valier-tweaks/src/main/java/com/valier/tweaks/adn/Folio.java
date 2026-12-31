@@ -27,9 +27,10 @@ final class Folio {
         }
     }
 
-    /** Items of a mod that isn't there now: kept and written back, so they return with it. */
+    /** Something of a mod that isn't there now: kept and written back, so it returns with it. */
     static final class Lost {
 
+        int kind;
         String name;
         int damage;
         NBTTagCompound tag;
@@ -40,8 +41,8 @@ final class Folio {
     int tier;
     final HashMap<AdnKey, Cell> cells = new HashMap<>();
     final List<Lost> lost = new ArrayList<>();
-    /** Items in it, all kinds together. */
-    long used;
+    /** Items, mB of fluid and essentia in it, all kinds of each together. */
+    final long[] used = new long[AdnKey.KINDS];
     /** The network it is open in now, or null. */
     AdnNet net;
     /** Its file couldn't be read: it stays shut, and its file is never written over. */
@@ -53,16 +54,16 @@ final class Folio {
         this.tier = FolioTier.clamp(tier);
     }
 
-    long room() {
-        return Math.max(0, FolioTier.items(tier) - used);
+    long room(int kind) {
+        return Math.max(0, FolioTier.most(kind, tier) - used[kind]);
     }
 
     int kinds() {
         return cells.size() + lost.size();
     }
 
-    boolean roomForKind() {
-        return kinds() < FolioTier.kinds(tier) && used < FolioTier.items(tier);
+    boolean roomForKind(int kind) {
+        return kinds() < FolioTier.kinds(tier) && used[kind] < FolioTier.most(kind, tier);
     }
 
     void changed() {

@@ -117,25 +117,72 @@ public final class AdnSelfTest {
             .insert(kept(i), 7L + i * 50, false);
         SelfTest.check(l.net()
             .kinds() == 2000, "a network with 2,000 kinds is left for the restart");
+        TileEnvoy e = (TileEnvoy) put(bx + 8, y, bz + 68, BlockAdn.ENVOY);
+        e.rename("Kept");
+        world.setBlock(bx + 9, y, bz + 68, net.minecraft.init.Blocks.chest, 0, 3);
+        java.util.Map<AdnKey, Long> in = new java.util.HashMap<>(), out = new java.util.HashMap<>();
+        in.put(AdnKey.of(nbt(-1)), 1L);
+        out.put(AdnKey.of(nbt(-2)), 1L);
+        e.add(Rite.machine(in, out, 0, new ArrayList<>()));
+        l.net()
+            .insert(nbt(-1), 200, false);
+        Job j = Job.start(l.net(), new Plan(l.net(), AdnKey.of(nbt(-2)), 200), null);
+        run(5);
+        turned(40);
+        run(30);
+        SelfTest.check(j != null && j.done == 40 && l.net().jobs.size() == 1, "a job of 200 is left in the middle, 40 of it done");
         SelfTest.summary();
     }
 
     /** {@code adnload}: it is all there after a real restart, before and after its chunks load. */
     public void load() {
         AdnNet n = AdnNets.of("p:" + OWNER, "Kept");
-        SelfTest.check(n.on() && n.vaults.size() == 1 && right(n), "after a real restart the network is there to the item before its chunks load (" + n.kinds() + " kinds)");
+        SelfTest.check(n.on() && n.vaults.size() == 1 && right(n) && n.jobs.size() == 1 && n.jobs.get(0).done == 40, "after a real restart the network is there to the item before its chunks load (" + n.kinds() + " kinds, a job at 40 of 200)");
         at();
         TileAdn l = (TileAdn) world.getTileEntity(bx + 2, y, bz + 68), v = (TileAdn) world.getTileEntity(bx + 4, y, bz + 68), g = (TileAdn) world.getTileEntity(bx + 6, y, bz + 68);
         for (TileAdn t : new TileAdn[] { l, v, g }) AdnNets.join(t);
         SelfTest.check(l.on && v.on && g.on && ((TileLoom) l).net() == n && ((TileVault) v).folio(3) != null && ((TileVault) v).folio(3).net == n && right(n),
             "and its blocks are part of it again, the folio in its place");
+        TileAdn e4 = (TileAdn) world.getTileEntity(bx + 8, y, bz + 68);
+        AdnNets.join(e4);
+        for (int i = 0; i < 20 && !n.jobs.isEmpty(); i++) {
+            turned(200);
+            run(30);
+        }
+        SelfTest.check(n.jobs.isEmpty() && n.amount(nbt(-2)) == 200 && n.amount(nbt(-1)) == 0, "the job goes on where it was: 200 of 200 made (" + n.amount(nbt(-2)) + ")");
         for (AdnNet.Entry e : n.entries.toArray(new AdnNet.Entry[0])) n.take(e, Long.MAX_VALUE, false);
-        for (TileAdn t : new TileAdn[] { l, v, g }) world.setBlockToAir(t.xCoord, t.yCoord, t.zCoord);
+        world.setBlockToAir(bx + 9, y, bz + 68);
+        for (TileAdn t : new TileAdn[] { l, v, g, e4 }) world.setBlockToAir(t.xCoord, t.yCoord, t.zCoord);
         SelfTest.summary();
     }
 
+    /** The network's own ticks, as the server gives them. */
+    private static void run(int n) {
+        AdnNets nets = new AdnNets();
+        for (int i = 0; i < n; i++) nets.onServerTick(new cpw.mods.fml.common.gameevent.TickEvent.ServerTickEvent(cpw.mods.fml.common.gameevent.TickEvent.Phase.END));
+    }
+
+    /** The chest stands for a machine: that many of what lies in it are done. */
+    private void turned(int n) {
+        net.minecraft.inventory.IInventory c = (net.minecraft.inventory.IInventory) world.getTileEntity(bx + 9, y, bz + 68);
+        for (int i = 0; i < c.getSizeInventory() && n > 0; i++) {
+            ItemStack s = c.getStackInSlot(i);
+            if (s == null || s.getTagCompound() == null || s.getTagCompound()
+                .getInteger("n") != -1) continue;
+            int k = Math.min(n, s.stackSize);
+            n -= k;
+            ItemStack made = nbt(-2);
+            made.stackSize = k;
+            c.decrStackSize(i, k);
+            for (int q = c.getSizeInventory() - 1; q >= 0; q--) if (c.getStackInSlot(q) == null) {
+                c.setInventorySlotContents(q, made);
+                break;
+            }
+        }
+    }
+
     private static boolean right(AdnNet n) {
-        boolean ok = n.kinds() == 2000;
+        boolean ok = n.kinds() == 2000 + (n.amount(nbt(-2)) > 0 ? 1 : 0);
         for (int i = 0; i < 2000; i++) ok &= n.amount(kept(i)) == 7L + i * 50;
         return ok;
     }
@@ -154,14 +201,14 @@ public final class AdnSelfTest {
 
     void recipes() {
         List<String> bad = new ArrayList<>();
-        for (int k = 0; k < BlockAdn.KINDS + FolioTier.COUNT; k++) {
-            Item item = k < BlockAdn.KINDS ? Item.getItemFromBlock(ModBlocks.adn) : ModBlocks.folio;
-            int d = k < BlockAdn.KINDS ? k : k - BlockAdn.KINDS;
+        for (int k = 0; k <= BlockAdn.KINDS + FolioTier.COUNT; k++) {
+            Item item = k < BlockAdn.KINDS ? Item.getItemFromBlock(ModBlocks.adn) : k == BlockAdn.KINDS + FolioTier.COUNT ? ModBlocks.thread : ModBlocks.folio;
+            int d = k < BlockAdn.KINDS ? k : k == BlockAdn.KINDS + FolioTier.COUNT ? 0 : k - BlockAdn.KINDS;
             int[] n = com.valier.tweaks.grid.TierSelfTest.made(item, d);
             String name = new ItemStack(item, 1, d).getDisplayName();
             if (n[0] < 1 || n[1] < 1 || name.contains(".name") || name.contains("tile.")) bad.add(name + " " + n[0] + "/" + n[1]);
         }
-        SelfTest.check(bad.isEmpty(), "the Loom, Vault, Glass and nine folios have names, and recipes by hand and in the assembler" + (bad.isEmpty() ? "" : "; not: " + bad));
+        SelfTest.check(bad.isEmpty(), "the Loom, Vault, Glass, Envoy, Thread and nine folios have names, and recipes by hand and in the assembler" + (bad.isEmpty() ? "" : "; not: " + bad));
     }
 
     void blocks() {
@@ -201,7 +248,7 @@ public final class AdnSelfTest {
         SelfTest.check(got == 400 && over == 7 && none == 0 && n.amount(stone) == 600 && n.entry(wool) == null && n.kinds() == 21, "exactly what is there comes out: 400 of 1,000, 7 of 7 asked as 100, 0 of nothing");
         for (int i = 0; i < 20; i++) n.take(nbt(i), 100, false);
         n.take(stone, 600, false);
-        SelfTest.check(n.kinds() == 0 && n.amounts()[0] == 0 && vault.folio(0).used == 0 && vault.folio(0).cells.isEmpty(), "emptied, nothing is left over anywhere");
+        SelfTest.check(n.kinds() == 0 && n.amounts()[0] == 0 && vault.folio(0).used[0] == 0 && vault.folio(0).cells.isEmpty(), "emptied, nothing is left over anywhere");
     }
 
     void limits() {
@@ -223,7 +270,7 @@ public final class AdnSelfTest {
         SelfTest.check(kinds == 512 && more, "it stops at 512 kinds, and still takes more of those (" + kinds + ")");
         vault.inventory.setInventorySlotContents(1, folio(3));
         long moved = n.empty(vault.folio(0));
-        SelfTest.check(moved == 612 && vault.folio(0).cells.isEmpty() && vault.folio(1).cells.size() == 512 && vault.folio(1).used == 612 && n.amount(new ItemStack(Items.paper, 1, 3)) == 101,
+        SelfTest.check(moved == 612 && vault.folio(0).cells.isEmpty() && vault.folio(1).cells.size() == 512 && vault.folio(1).used[0] == 612 && n.amount(new ItemStack(Items.paper, 1, 3)) == 101,
             "one folio empties into another, nothing lost (" + moved + " items)");
     }
 
@@ -426,8 +473,8 @@ public final class AdnSelfTest {
         m.toBytes(b);
         AdnMessage r = new AdnMessage();
         r.fromBytes(b);
-        SelfTest.check(r.window == 7 && r.fresh && r.n == 3 && r.counts[0] == 1_234_567_890_123L && ItemStack.areItemStacksEqual(r.items[0], nbt(4)) && r.ids[1] == 900_000
-            && r.items[1].getItemDamage() == 5 && r.items[2] == null && r.counts[2] == 0 && b.readableBytes() == 0, "what the Glass is told arrives whole");
+        SelfTest.check(r.window == 7 && r.fresh && r.n == 3 && r.counts[0] == 1_234_567_890_123L && ItemStack.areItemStacksEqual((ItemStack) r.items[0], nbt(4)) && r.ids[1] == 900_000
+            && ((ItemStack) r.items[1]).getItemDamage() == 5 && r.items[2] == null && r.counts[2] == 0 && b.readableBytes() == 0, "what the Glass is told arrives whole");
         GlassMenu c = new GlassMenu(null, player, world, 0, 0, 0);
         c.heard(r);
         boolean two = c.shown.size() == 2 && c.shown.get(1).count == 1_234_567_890_123L && c.shown.get(900_000)
@@ -542,7 +589,7 @@ public final class AdnSelfTest {
         for (AdnNet n : AdnNets.all()
             .toArray(new AdnNet[0])) if (n.scope.contains(OWNER.toString())) for (Folio f : n.folios.toArray(new Folio[0])) {
                 f.cells.clear();
-                f.used = 0;
+                java.util.Arrays.fill(f.used, 0);
                 f.changed();
             }
         for (int x = bx - 2; x < bx + 24; x++) for (int z = bz - 2; z < bz + 24; z++) for (int yy = y - 1; yy < y + 4; yy++) {

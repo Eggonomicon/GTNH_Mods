@@ -28,7 +28,7 @@ import com.valier.tweaks.storage.ChannelAccess;
  */
 public class TileMagicSource extends TileEntity implements ISidedInventory, IFluidHandler {
 
-    public static final int WELL = 0, CONDENSER = 1, SLOTS = 4, STEAM_CAP = 16_000, STEAM_USE = 32, BOOST = 4, EVERY = 5;
+    public static final int WELL = 0, CONDENSER = 1, SLOTS = 4, STEAM_CAP = 1_024_000, PULL = 64_000, STEAM_USE = 32, BOOST = 4, EVERY = 5;
     /** Ticks an item takes without steam. */
     public static final int[] PERIOD = { 400, 600 };
     public static final int TAG_STEAM = 0, TAG_OUT = 1, TAGS = 2;
@@ -62,8 +62,8 @@ public class TileMagicSource extends TileEntity implements ISidedInventory, IFlu
             return;
         }
         if ((++clock + xCoord + zCoord) % EVERY != 0) return;
-        if (!tags[TAG_STEAM].isEmpty() && steam < STEAM_CAP / 2) for (String n : TileArcaneBoiler.names(tags[TAG_STEAM])) {
-            FluidStack f = ChannelAccess.takeFluid(scope(), n, x -> x.getFluid() == TileArcaneBoiler.steam(), STEAM_CAP - steam);
+        if (!tags[TAG_STEAM].isEmpty() && steam < PULL / 2) for (String n : TileArcaneBoiler.names(tags[TAG_STEAM])) {
+            FluidStack f = ChannelAccess.takeFluid(scope(), n, x -> x.getFluid() == TileArcaneBoiler.steam(), PULL - steam);
             if (f != null) steam += f.amount;
         }
         work();

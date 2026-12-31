@@ -236,14 +236,14 @@ public final class SteamSelfTest {
                 world.setBlock(b.xCoord + p[0], b.yCoord + p[1], b.zCoord + p[2], Blocks.water, 0, 2);
             }
             run(b, 10);
-            check(b.steam == 9920 && b.fluidOut[0] != null && b.fluidOut[0].amount == 500
+            check(b.steam == 9920 && b.fluidOut[0] != null && b.fluidOut[0].amount == 5000
                 && b.fluidOut[0].getFluid() == net.minecraftforge.fluids.FluidRegistry.WATER,
-                "one pulse, 80 steam for 500 water, facing " + face);
+                "one pulse, 80 steam for 5,000 water, facing " + face);
             b.overclock = 3;
             b.charge = 40;
             b.saving = 0;
             run(b, 10);
-            check(b.charge == 0 && b.steam == 9840 && b.fluidOut[0].amount == 2500 && b.pumpMagic, "paid x4 pumping: four times the water for the same steam");
+            check(b.charge == 0 && b.steam == 9840 && b.fluidOut[0].amount == 25_000 && b.pumpMagic, "paid x4 pumping: four times the water for the same steam");
             b.fluidOut[0].amount = b.fluidCap() - 1;
             run(b, 10);
             check(b.steam == 9840 && b.status == TileRecipeMachine.FULL, "no partial sale into a blocked tank");

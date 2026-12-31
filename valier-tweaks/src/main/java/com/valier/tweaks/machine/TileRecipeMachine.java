@@ -25,7 +25,7 @@ public abstract class TileRecipeMachine extends TileMachine {
     public static final int[] MULT = { 1, 2, 3, 4 };
     /** How much likelier second, third... outputs are on magic, at each level. */
     public static final double[] BONUS = { 1, 1.5, 2, 3 };
-    public static final int FLUID_CAP = 64_000, CHARGE_CAP = 20_000;
+    public static final int FLUID_CAP = 4_096_000, CHARGE_CAP = 20_000;
 
     /** What is being made. Everything it used is gone already, so it is saved whole. */
     static final class Job {
@@ -253,7 +253,7 @@ public abstract class TileRecipeMachine extends TileMachine {
 
     /** How much of a fluid its tags bring while that keeps it busy: a tank for a thousand million would empty your barrels. */
     int pullCap() {
-        return fluidCap();
+        return Math.min(fluidCap(), 256_000);
     }
 
     private FluidStack full(FluidStack f) {

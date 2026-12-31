@@ -243,7 +243,8 @@ final class PreciseWork extends GrandWork {
             if (s == null) total += max;
             else if (s.stackSize > 0 && s.stackSize < max && TileMachine.same(out, s)) total += max - s.stackSize;
         }
-        return total / out.stackSize;
+        // 2.25.0: sixteen of something that does not stack: one order, the rest of it waits inside
+        return total >= out.stackSize ? total / out.stackSize : m.fits(new ItemStack[] { out }, null, 1) ? 1 : 0;
     }
 
     private static boolean room(TileGrandMachine m, ItemStack out, int orders) {

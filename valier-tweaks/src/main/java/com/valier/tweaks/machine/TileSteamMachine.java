@@ -35,6 +35,13 @@ public class TileSteamMachine extends TileRecipeMachine {
     /** Magical charge a tick at each level, for each 16 recipes at once. */
     public static final double[] DRAIN = { 0, 2, 4, 8 };
     public static final int STEAM_CAP = 1_000_000;
+    /** 2.25.0: the Arcane Water Pump, a tick for each block of length after the first. */
+    public static final int PUMP_RATE = SteamWaterPump.RATE;
+
+    @Override
+    int fluidCap() {
+        return kind() == SteamKind.WATER_PUMP ? SteamWaterPump.CAP : super.fluidCap();
+    }
 
     boolean pumpMagic;
     int steam;

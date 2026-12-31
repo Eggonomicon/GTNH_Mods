@@ -20,3 +20,6 @@ if (project.hasProperty("valierDevClient")) {
         args("--width", "1280", "--height", "720")
     }
 }
+
+// 2.25.0: the source files no longer fit into the default 512 MB
+tasks.withType(Checkstyle).configureEach { maxHeapSize = "1g" }

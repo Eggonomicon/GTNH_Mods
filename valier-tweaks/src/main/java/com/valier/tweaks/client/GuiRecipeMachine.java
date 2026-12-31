@@ -50,7 +50,7 @@ abstract class GuiRecipeMachine extends GuiMachine {
         if (componentGrid) for (int i = 0; i < Math.min(8, in); i++) tanks.add(new Gauge(43 + i % 2 * 8, GAUGE_Y + i / 2 * 14, 6, 12, "In" + i));
         else if (in <= 2) for (int i = 0; i < in; i++) tanks.add(new Gauge(FLUID_X[i], GAUGE_Y, 14, GAUGE_H, "In" + i));
         else for (int i = 0; i < in; i++) tanks.add(new Gauge(46 + 11 * (i % 3), GAUGE_Y + i / 3 * 30, 9, 28, "In" + i));
-        if (out <= 2) for (int i = 0; i < out; i++) tanks.add(new Gauge(FLUID_X[2 + i], GAUGE_Y, 14, GAUGE_H - 4, "Out" + i));
+        if (out <= 2) for (int i = 0; i < out; i++) tanks.add(new Gauge(FLUID_X[2 + i], GAUGE_Y, 14, GAUGE_H - 5, "Out" + i));
         else for (int i = 0; i < out; i++) tanks.add(new Gauge(222 + i % 3 * 10, GAUGE_Y + i / 3 * 14, 8, 12, "Out" + i));
     }
 
@@ -178,7 +178,7 @@ abstract class GuiRecipeMachine extends GuiMachine {
         String[] names = statusNames();
         int st = Math.max(0, Math.min(names.length - 1, i("Status")));
         String s = names[st] + (st == TileRecipeMachine.RUNNING && !c.s.getBoolean("Pump") && !c.s.getBoolean("PowerFlow") ? ", " + i("At") + " of " + i("Max") + " at once" : "");
-        fontRendererObj.drawString("Magic", 219, 77, 0x7A2AA0);
+        fontRendererObj.drawString("Magic", 219, 76, 0x7A2AA0);
         fontRendererObj.drawString(s, Math.min(80, 214 - fontRendererObj.getStringWidth(s)), 77, statusColour(st));
         fontRendererObj.drawString("Overclock", 8, 89, TEXT);
         fontRendererObj.drawString(filterName(), 8, 111, TEXT);

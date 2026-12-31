@@ -165,7 +165,7 @@ public final class DevAlone {
         if (now == 780) open(0); // 2.23.0: the water pump, a block further on
         if (now == 820) {
             MachineMenu m = menu();
-            check(mc.currentScreen instanceof GuiSteamMachine && m != null && m.s.getBoolean("Pump") && m.s.getInteger("Length") == 3 && m.s.getInteger("PumpRate") == 50 && m.s.getInteger("Used") == 8,
+            check(mc.currentScreen instanceof GuiSteamMachine && m != null && m.s.getBoolean("Pump") && m.s.getInteger("Length") == 3 && m.s.getInteger("PumpRate") == 500 && m.s.getInteger("Used") == 8,
                 "the pump's menu: " + (m == null ? "closed" : m.s.toString()));
         }
         if (now == 830) shot("6-pump");

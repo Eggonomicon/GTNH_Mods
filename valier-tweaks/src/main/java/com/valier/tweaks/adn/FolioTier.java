@@ -16,7 +16,13 @@ public final class FolioTier {
         return Math.max(0, Math.min(COUNT - 1, t));
     }
 
-    /** Different kinds of item it holds at most. */
+    /** What it holds at most of items, fluid (as many buckets as items) or essentia (as many phials of 8). */
+    public static long most(int kind, int t) {
+        long n = items(t);
+        return kind == AdnKey.ITEM ? n : Math.min(1L << 62, n * (kind == AdnKey.FLUID ? Math.min(1000, (1L << 62) / n) : 8));
+    }
+
+    /** Different kinds it holds at most, items, fluids and aspects together. */
     public static int kinds(int t) {
         return KINDS[clamp(t)];
     }

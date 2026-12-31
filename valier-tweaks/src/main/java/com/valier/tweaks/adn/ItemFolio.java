@@ -60,7 +60,9 @@ public class ItemFolio extends Item {
         Folio f = id == null ? null : Folios.ALL.get(id);
         if (f == null || f.broken) return;
         NBTTagCompound t = s.getTagCompound();
-        t.setLong("Items", f.used);
+        t.setLong("Items", f.used[AdnKey.ITEM]);
+        for (int k = 1; k < AdnKey.KINDS; k++) if (f.used[k] > 0) t.setLong(k == AdnKey.FLUID ? "Fluid" : "Essentia", f.used[k]);
+        else t.removeTag(k == AdnKey.FLUID ? "Fluid" : "Essentia");
         t.setInteger("Kinds", f.kinds());
     }
 
@@ -96,9 +98,19 @@ public class ItemFolio extends Item {
     public void addInformation(ItemStack s, EntityPlayer p, List tip, boolean more) {
         int d = FolioTier.clamp(s.getItemDamage());
         NBTTagCompound t = s.getTagCompound();
-        if (t != null && t.hasKey("Items")) tip.add(String.format("%,d items of %,d kinds", t.getLong("Items"), t.getInteger("Kinds")));
+        if (t != null && t.hasKey("Items")) {
+            tip.add(String.format("%,d kinds: %,d items", t.getInteger("Kinds"), t.getLong("Items")));
+            if (t.hasKey("Fluid")) tip.add(String.format("%,d mB of fluid", t.getLong("Fluid")));
+            if (t.hasKey("Essentia")) tip.add(String.format("%,d essentia", t.getLong("Essentia")));
+        }
         else tip.add("Empty");
-        tip.add(EnumChatFormatting.GRAY + String.format("Room for %,d items of %,d kinds", FolioTier.items(d), FolioTier.kinds(d)));
+        tip.add(EnumChatFormatting.GRAY + String.format("Room for %,d items,", FolioTier.items(d)));
+        tip.add(EnumChatFormatting.GRAY + String.format("%s buckets of fluid and %s essentia,", big(FolioTier.most(AdnKey.FLUID, d) / 1000), big(FolioTier.most(AdnKey.ESSENTIA, d))));
+        tip.add(EnumChatFormatting.GRAY + String.format("of %,d kinds together", FolioTier.kinds(d)));
         tip.add(EnumChatFormatting.GRAY + "Goes into a Folio Vault. Keeps everything in it when moved.");
+    }
+
+    private static String big(long n) {
+        return String.format("%,d", n);
     }
 }

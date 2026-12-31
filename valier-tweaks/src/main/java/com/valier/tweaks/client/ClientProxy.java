@@ -163,6 +163,7 @@ public class ClientProxy extends CommonProxy {
 
     @Override
     public Object adnGui(net.minecraft.inventory.Container c) {
+        if (c instanceof com.valier.tweaks.adn.EnvoyMenu) return new GuiEnvoy((com.valier.tweaks.adn.EnvoyMenu) c);
         return c instanceof com.valier.tweaks.adn.GlassMenu ? new GuiGlass((com.valier.tweaks.adn.GlassMenu) c) : new GuiAdn((com.valier.tweaks.adn.AdnMenu) c);
     }
 

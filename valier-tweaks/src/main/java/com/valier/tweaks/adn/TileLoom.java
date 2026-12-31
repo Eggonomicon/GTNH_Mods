@@ -1,6 +1,5 @@
 package com.valier.tweaks.adn;
 
-import net.minecraftforge.common.util.ForgeDirection;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Predicate;
@@ -9,20 +8,30 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidTankInfo;
+import net.minecraftforge.fluids.IFluidHandler;
 
 import com.valier.tweaks.storage.ManyStorage;
 
+import cpw.mods.fml.common.Optional;
+import thaumcraft.api.aspects.Aspect;
+import thaumcraft.api.aspects.AspectList;
+import thaumcraft.api.aspects.IAspectContainer;
+
 /**
  * The Astral Loom: a network works while it has one, and this is where everything else reaches it. Valier pipes see each
- * kind with its whole amount, hoppers and other mods' pipes put things in, and an ME Storage Bus on it shows an ME network
- * all of it.
+ * kind of item, fluid and essentia with its whole amount, hoppers and other mods' pipes put things in, and ME Storage Buses
+ * on it show an ME network all of it. A Valier Barrel, Fluid or Essentia Controller against it brings its barrels in.
  */
-@cpw.mods.fml.common.Optional.Interface(iface = "appeng.api.implementations.tiles.ITileStorageMonitorable", modid = "appliedenergistics2")
-public class TileLoom extends TileAdn implements ManyStorage, ISidedInventory, appeng.api.implementations.tiles.ITileStorageMonitorable {
+@Optional.InterfaceList({ @Optional.Interface(iface = "appeng.api.implementations.tiles.ITileStorageMonitorable", modid = "appliedenergistics2"),
+    @Optional.Interface(iface = "thaumcraft.api.aspects.IAspectContainer", modid = "Thaumcraft"),
+    @Optional.Interface(iface = "thaumicenergistics.api.storage.IAspectStorage", modid = "thaumicenergistics") })
+public class TileLoom extends TileDoor implements ManyStorage, appeng.api.implementations.tiles.ITileStorageMonitorable,
+    IAspectContainer, thaumicenergistics.api.storage.IAspectStorage {
 
-    private static final int[] SLOTS = { 0 };
-    /** What a hopper or another mod's pipe put in that didn't fit; nothing more goes in that way until it does. */
-    private ItemStack waiting;
     /** AE2's view of it, made when a storage bus first asks, and what tells that view to look at its network again. */
     Object ae;
     Runnable follow;
@@ -33,6 +42,7 @@ public class TileLoom extends TileAdn implements ManyStorage, ISidedInventory, a
     }
 
     /** Its network, when this is the Loom that holds it together. */
+    @Override
     AdnNet net() {
         AdnNet n = network();
         return n != null && n.on() && n.loom.x == xCoord && n.loom.y == yCoord && n.loom.z == zCoord && n.loom.dim == worldObj.provider.dimensionId ? n : null;
@@ -76,126 +86,122 @@ public class TileLoom extends TileAdn implements ManyStorage, ISidedInventory, a
         return n == null ? 0 : n.manyInsert(s, max);
     }
 
-    // ---- hoppers and other pipes: one slot, inward ---------------------------------------------------------------------------
-
-    private void settle() {
-        AdnNet n = waiting == null ? null : net();
-        if (n == null) return;
-        waiting.stackSize -= (int) n.insert(waiting, waiting.stackSize, false);
-        if (waiting.stackSize <= 0) waiting = null;
-        saveSoon();
-    }
-
-    @Override
-    public int getSizeInventory() {
-        return 1;
-    }
-
-    @Override
-    public ItemStack getStackInSlot(int i) {
-        settle();
-        return waiting;
-    }
-
-    @Override
-    public ItemStack decrStackSize(int i, int n) {
-        if (waiting == null) return null;
-        ItemStack out = waiting.splitStack(Math.min(n, waiting.stackSize));
-        if (waiting.stackSize <= 0) waiting = null;
-        saveSoon();
-        return out;
-    }
-
-    @Override
-    public ItemStack getStackInSlotOnClosing(int i) {
-        return null;
-    }
-
-    @Override
-    public void setInventorySlotContents(int i, ItemStack s) {
-        waiting = s == null || s.stackSize <= 0 ? null : s;
-        settle();
-    }
-
-    @Override
-    public void markDirty() {
-        settle();
-    }
-
-    @Override
-    public boolean isItemValidForSlot(int i, ItemStack s) {
-        settle();
-        AdnNet n = net();
-        return waiting == null && n != null && s != null && n.insert(s, s.stackSize, true) >= s.stackSize;
-    }
-
-    @Override
-    public int[] getAccessibleSlotsFromSide(int side) {
-        return SLOTS;
-    }
-
-    @Override
-    public boolean canInsertItem(int i, ItemStack s, int side) {
-        return isItemValidForSlot(i, s);
-    }
-
-    @Override
-    public boolean canExtractItem(int i, ItemStack s, int side) {
-        return false;
-    }
-
-    @Override
-    public String getInventoryName() {
-        return "Astral Loom";
-    }
-
-    @Override
-    public boolean hasCustomInventoryName() {
-        return true;
-    }
-
-    @Override
-    public int getInventoryStackLimit() {
-        return 64;
-    }
-
-    @Override
-    public boolean isUseableByPlayer(EntityPlayer p) {
-        return false;
-    }
-
-    @Override
-    public void openInventory() {}
-
-    @Override
-    public void closeInventory() {}
-
-    /** What waits goes with the block, not lost. */
-    ItemStack takeWaiting() {
-        settle();
-        ItemStack s = waiting;
-        waiting = null;
-        return s;
-    }
-
     // ---- AE2 ---------------------------------------------------------------------------------------------------------------
 
     @Override
-    @cpw.mods.fml.common.Optional.Method(modid = "appliedenergistics2")
+    @Optional.Method(modid = "appliedenergistics2")
     public appeng.api.storage.IStorageMonitorable getMonitorable(ForgeDirection side,
         appeng.api.networking.security.BaseActionSource src) {
         return AdnAe.of(this);
     }
 
+    // ---- fluids ------------------------------------------------------------------------------------------------------------
+
     @Override
-    public void writeToNBT(NBTTagCompound t) {
-        super.writeToNBT(t);
-        if (waiting != null) t.setTag("Waiting", waiting.writeToNBT(new NBTTagCompound()));
+    public FluidStack drain(ForgeDirection from, FluidStack want, boolean really) {
+        AdnNet n = want == null || want.amount <= 0 ? null : net();
+        int k = n == null ? 0 : (int) n.take(want, want.amount, !really);
+        if (k <= 0) return null;
+        FluidStack out = want.copy();
+        out.amount = k;
+        return out;
+    }
+
+    /** Whoever doesn't say which fluid gets none: with hundreds in the network it would be the wrong one. */
+    @Override
+    public FluidStack drain(ForgeDirection from, int most, boolean really) {
+        AdnNet n = net();
+        return n == null || n.fluids.size() != 1 ? null : drain(from, n.fluids.get(0).key.fluid(most), really);
     }
 
     @Override
-    public void readFromNBT(NBTTagCompound t) {
-        super.readFromNBT(t);
-        waiting = t.hasKey("Waiting") ? ItemStack.loadItemStackFromNBT(t.getCompoundTag("Waiting")) : null;
+    public boolean canDrain(ForgeDirection from, Fluid f) {
+        AdnNet n = net();
+        return n != null && (f == null ? !n.fluids.isEmpty() : n.amount(new AdnKey(f, 0, null)) > 0);
+    }
+
+    @Override
+    public FluidTankInfo[] getTankInfo(ForgeDirection from) {
+        AdnNet n = net();
+        return n == null ? new FluidTankInfo[0] : n.tanks();
+    }
+
+    // ---- essentia: Valier Essentia Tubes, conduits, and Thaumic Energistics' storage bus -------------------------------------
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public AspectList getAspects() {
+        AspectList l = new AspectList();
+        AdnNet n = net();
+        if (n != null) for (AdnNet.Entry e : n.aspects) if (e.total > 0) l.add(Aspect.getAspect(e.key.aspect()), (int) Math.min(Integer.MAX_VALUE, e.total));
+        return l;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public void setAspects(AspectList l) {}
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public boolean doesContainerAccept(Aspect a) {
+        AdnNet n = a == null ? null : net();
+        return n != null && n.insert(AdnKey.aspect(a.getTag()), 1, true) > 0;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public int addToContainer(Aspect a, int k) {
+        AdnNet n = a == null || k <= 0 ? null : net();
+        return n == null ? k : k - (int) n.insert(AdnKey.aspect(a.getTag()), k, false);
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public boolean takeFromContainer(Aspect a, int k) {
+        AdnNet n = a == null || k <= 0 ? null : net();
+        if (n == null || n.amount(AdnKey.aspect(a.getTag())) < k) return false;
+        return n.take(AdnKey.aspect(a.getTag()), k, false) == k;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public boolean takeFromContainer(AspectList l) {
+        if (!doesContainerContain(l)) return false;
+        for (Aspect a : l.getAspects()) if (a != null) takeFromContainer(a, l.getAmount(a));
+        return true;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public boolean doesContainerContainAmount(Aspect a, int k) {
+        return containerContains(a) >= k;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public boolean doesContainerContain(AspectList l) {
+        if (l == null) return false;
+        for (Aspect a : l.getAspects()) if (a != null && containerContains(a) < l.getAmount(a)) return false;
+        return true;
+    }
+
+    @Override
+    @Optional.Method(modid = "Thaumcraft")
+    public int containerContains(Aspect a) {
+        AdnNet n = a == null ? null : net();
+        return n == null ? 0 : (int) Math.min(Integer.MAX_VALUE, n.amount(AdnKey.aspect(a.getTag())));
+    }
+
+    @Override
+    @Optional.Method(modid = "thaumicenergistics")
+    public int getContainerCapacity() {
+        AdnNet n = net();
+        return n == null ? 0 : (int) Math.min(Integer.MAX_VALUE, n.amounts(AdnKey.ESSENTIA)[1]);
+    }
+
+    @Override
+    @Optional.Method(modid = "thaumicenergistics")
+    public boolean doesShareCapacity() {
+        return true;
     }
 }

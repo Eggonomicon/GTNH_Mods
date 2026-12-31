@@ -12,8 +12,11 @@ import java.util.UUID;
 import java.util.function.Predicate;
 
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidTankInfo;
 
 import com.valier.tweaks.storage.ManyStorage;
+import com.valier.tweaks.storage.OuterStore;
 
 /**
  * One Arcane Dimensional Network: a team's folios under one name, whatever dimension their Vaults stand in.
@@ -62,11 +65,17 @@ public final class AdnNet implements ManyStorage {
     static final class Entry {
 
         final AdnKey key;
-        /** One of it, for looking at only: never handed out. */
+        /** One of it, for looking at only: never handed out. An item's stack; null for a fluid or an aspect. */
         final ItemStack proto;
+        /** A bucket of the fluid, also only to look at. */
+        final FluidStack fluid;
         final int id;
         final ArrayList<Folio.Cell> cells = new ArrayList<>(1);
+        /** Barrels holding it that are part of the network, or null. */
+        ArrayList<Link> links;
         long total;
+        /** An Envoy knows how to make it. */
+        boolean made;
         private int at;
         private boolean marked;
         /** What AE2 was last told, and its own stack for it. */
@@ -76,13 +85,80 @@ public final class AdnNet implements ManyStorage {
         Entry(AdnKey key, int id) {
             this.key = key;
             this.id = id;
-            proto = key.stack(1);
+            proto = key.kind == AdnKey.ITEM ? key.stack(1) : null;
+            fluid = key.kind == AdnKey.FLUID ? key.fluid(1000) : null;
+        }
+
+        /** What a player's computer is told it is. */
+        Object proto() {
+            return proto != null ? proto : fluid != null ? fluid : key.what;
+        }
+
+        private boolean gone() {
+            return cells.isEmpty() && links == null && !made;
         }
 
         private void recount() {
             long n = 0;
             for (Folio.Cell c : cells) n = Math.min(MOST, n + c.count);
+            if (links != null) for (Link l : links) n = Math.min(MOST, n + l.seen);
             total = n;
+        }
+    }
+
+    /** A barrel (or a channel of them) in the network: what it held when last looked at. */
+    final class Link implements Runnable {
+
+        final OuterStore store;
+        Entry entry;
+        private Object raw;
+        long seen;
+
+        Link(OuterStore store) {
+            this.store = store;
+        }
+
+        /** It changed, whoever did it. */
+        @Override
+        public void run() {
+            Object now = store.raw();
+            if (now != raw) {
+                Entry was = entry;
+                raw = now;
+                if (was != null) {
+                    was.links.remove(this);
+                    if (was.links.isEmpty()) was.links = null;
+                    entry = null;
+                    was.recount();
+                    mark(was);
+                    if (was.gone()) remove(was);
+                }
+                seen = 0;
+                if (now == null) return;
+                AdnKey k = AdnKey.any(store.what());
+                entry = index.get(k);
+                if (entry == null) entry = add(k.kept());
+                if (entry.links == null) entry.links = new ArrayList<>(1);
+                entry.links.add(this);
+            } else if (now == null) return;
+            long n = Math.min(MOST, store.amount());
+            if (n == seen) return;
+            seen = n;
+            entry.recount();
+            mark(entry);
+        }
+
+        void unlink() {
+            store.leave();
+            Entry was = entry;
+            entry = null;
+            raw = null;
+            if (was == null) return;
+            was.links.remove(this);
+            if (was.links.isEmpty()) was.links = null;
+            was.recount();
+            mark(was);
+            if (was.gone()) remove(was);
         }
     }
 
@@ -103,16 +179,34 @@ public final class AdnNet implements ManyStorage {
     final List<Folio> folios = new ArrayList<>();
     private final HashMap<AdnKey, Entry> index = new HashMap<>();
     private final HashMap<AdnKey, List<Entry>> byAnyNbt = new HashMap<>();
-    final ArrayList<Entry> entries = new ArrayList<>();
-    /** Folios before this one are known to be full (for a new kind). */
-    private int roomFrom;
+    final ArrayList<Entry> entries = new ArrayList<>(), fluids = new ArrayList<>(), aspects = new ArrayList<>();
+    /** The three lists by {@link AdnKey#kind}. */
+    @SuppressWarnings("unchecked")
+    final ArrayList<Entry>[] lists = new ArrayList[] { entries, fluids, aspects };
+    /** Folios before this one are known to be full (for a new kind of item, fluid or aspect). */
+    private final int[] roomFrom = new int[AdnKey.KINDS];
+    /** Barrels in the network: the team's channels chosen at the Loom (all of them, or by id; saved), and those of controllers beside it. */
+    boolean everyChannel;
+    final Set<String> channels = new java.util.TreeSet<>();
+    final Map<Object, Link> links = new java.util.IdentityHashMap<>();
     private int nextId = 1;
+
+    /** Recipes of the Envoys in loaded chunks: by what they make, and who knows them. */
+    final Map<AdnKey, List<Rite>> makers = new HashMap<>();
+    private final Map<Rite, List<TileEnvoy>> known = new HashMap<>();
+    /** What is being made now (saved), and which of them wait for what. */
+    final List<Job> jobs = new ArrayList<>();
+    final Map<AdnKey, List<Job>> due = new HashMap<>();
+    int lastJob;
 
     final Set<Viewer> viewers = new LinkedHashSet<>();
     private final ArrayList<Entry> changed = new ArrayList<>();
 
     private List<ItemStack> peek = Collections.emptyList();
-    private long version, peekVersion = -1;
+    /** Move with every change to items, fluids or essentia. */
+    final long[] versions = new long[AdnKey.KINDS];
+    private long peekVersion = -1, tanksVersion = -1;
+    private FluidTankInfo[] tanks;
     private int peekFrom;
 
     AdnNet(String scope, String name) {
@@ -125,16 +219,28 @@ public final class AdnNet implements ManyStorage {
         return loom != null;
     }
 
+    /** Kinds it holds some of. */
     public int kinds() {
-        return entries.size();
+        int n = listed();
+        for (AdnKey k : makers.keySet()) if (index.get(k).total <= 0) n--;
+        return n;
     }
 
-    /** {items held, items it has room for in all}. */
+    /** And those it could make. */
+    int listed() {
+        return entries.size() + fluids.size() + aspects.size();
+    }
+
+    /** {items held, items there is room for in all}, in its folios. */
     long[] amounts() {
+        return amounts(AdnKey.ITEM);
+    }
+
+    long[] amounts(int kind) {
         long used = 0, most = 0;
         for (Folio f : folios) {
-            used = Math.min(MOST, used + f.used);
-            most = Math.min(MOST, most + FolioTier.items(f.tier));
+            used = Math.min(MOST, used + f.used[kind]);
+            most = Math.min(MOST, most + FolioTier.most(kind, f.tier));
         }
         return new long[] { used, most };
     }
@@ -151,7 +257,7 @@ public final class AdnNet implements ManyStorage {
         if (f.net != null || f.broken) return;
         f.net = this;
         folios.add(f);
-        roomFrom = 0;
+        java.util.Arrays.fill(roomFrom, 0);
         for (Folio.Cell c : f.cells.values()) {
             Entry e = index.get(c.key);
             if (e == null) e = add(c.key);
@@ -165,33 +271,111 @@ public final class AdnNet implements ManyStorage {
         if (f.net != this) return;
         f.net = null;
         folios.remove(f);
-        roomFrom = 0;
+        java.util.Arrays.fill(roomFrom, 0);
         for (Folio.Cell c : f.cells.values()) {
             Entry e = index.get(c.key);
             if (e == null || !e.cells.remove(c)) continue;
             e.recount();
             mark(e);
-            if (e.cells.isEmpty()) remove(e);
+            if (e.gone()) remove(e);
         }
+    }
+
+    /** The barrels in it are these now. */
+    void barrels(Set<Object> stores) {
+        for (Object o : links.keySet().toArray()) if (!stores.contains(o)) links.remove(o)
+            .unlink();
+        for (Object o : stores) if (!links.containsKey(o)) {
+            Link l = new Link(OuterStore.of(o));
+            links.put(o, l);
+            l.store.listen(l);
+            l.run();
+        }
+    }
+
+    // ---- recipes -----------------------------------------------------------------------------------------------------------
+
+    void learn(TileEnvoy e, Rite r) {
+        List<TileEnvoy> at = known.computeIfAbsent(r, q -> new ArrayList<>(1));
+        if (at.contains(e)) return;
+        at.add(e);
+        if (at.size() > 1) return;
+        for (AdnKey k : r.out) {
+            makers.computeIfAbsent(k, q -> new ArrayList<>(1))
+                .add(r);
+            Entry x = index.get(k);
+            if (x == null) x = add(k);
+            if (x.made) continue;
+            x.made = true;
+            mark(x);
+        }
+    }
+
+    void forget(TileEnvoy e, Rite r) {
+        List<TileEnvoy> at = known.get(r);
+        if (at == null || !at.remove(e) || !at.isEmpty()) return;
+        known.remove(r);
+        for (AdnKey k : r.out) {
+            List<Rite> l = makers.get(k);
+            if (l == null || !l.remove(r) || !l.isEmpty()) continue;
+            makers.remove(k);
+            Entry x = index.get(k);
+            if (x == null) continue;
+            x.made = false;
+            mark(x);
+            if (x.gone()) remove(x);
+        }
+    }
+
+    List<TileEnvoy> envoys(Rite r) {
+        List<TileEnvoy> l = known.get(r);
+        return l == null ? Collections.emptyList() : l;
+    }
+
+    /** A tool like k, however worn: exactly k first. */
+    private Entry anyOf(AdnKey k) {
+        Entry e = now(k);
+        if (e != null && e.total > 0) return e;
+        boolean worn = k.item.isDamageable();
+        for (int d = worn ? 0 : k.damage; d <= (worn ? Math.min(4096, k.item.getMaxDamage()) : k.damage); d++) {
+            List<Entry> l = byAnyNbt.get(new AdnKey(k.item, d, null));
+            if (l != null) for (Entry x : l) if (x.total > 0) return x;
+        }
+        return null;
+    }
+
+    boolean hasAny(AdnKey k) {
+        return loom != null && anyOf(k) != null;
+    }
+
+    ItemStack takeAny(AdnKey k) {
+        Entry e = loom == null ? null : anyOf(k);
+        if (e == null) return null;
+        AdnKey of = e.key;
+        return take(e, 1, false) == 1 ? of.stack(1) : null;
     }
 
     private Entry add(AdnKey k) {
         Entry e = new Entry(k, nextId++);
-        e.at = entries.size();
-        entries.add(e);
+        ArrayList<Entry> list = lists[k.kind];
+        e.at = list.size();
+        list.add(e);
         index.put(k, e);
-        byAnyNbt.computeIfAbsent(k.anyNbt(), q -> new ArrayList<>(1))
+        if (k.kind == AdnKey.ITEM) byAnyNbt.computeIfAbsent(k.anyNbt(), q -> new ArrayList<>(1))
             .add(e);
         return e;
     }
 
     private void remove(Entry e) {
+        if (index.get(e.key) != e) return;
         index.remove(e.key);
-        Entry last = entries.remove(entries.size() - 1);
+        ArrayList<Entry> list = lists[e.key.kind];
+        Entry last = list.remove(list.size() - 1);
         if (last != e) {
-            entries.set(e.at, last);
+            list.set(e.at, last);
             last.at = e.at;
         }
+        if (e.key.kind != AdnKey.ITEM) return;
         AdnKey any = e.key.anyNbt();
         List<Entry> l = byAnyNbt.get(any);
         if (l != null && l.remove(e) && l.isEmpty()) byAnyNbt.remove(any);
@@ -209,14 +393,14 @@ public final class AdnNet implements ManyStorage {
             for (Folio.Cell o : e.cells.toArray(new Folio.Cell[0])) if (o != c && left > 0) left -= fill(o, left);
             for (int i = 0; i < folios.size() && left > 0; i++) {
                 Folio f = folios.get(i);
-                if (f == from || !f.roomForKind() || f.cells.containsKey(e.key)) continue;
+                if (f == from || !f.roomForKind(e.key.kind) || f.cells.containsKey(e.key)) continue;
                 Folio.Cell o = new Folio.Cell(f, e.key, 0);
                 f.cells.put(e.key, o);
                 e.cells.add(o);
                 left -= fill(o, left);
             }
             moved += c.count - left;
-            from.used -= c.count - left;
+            from.used[c.key.kind] -= c.count - left;
             c.count = left;
             if (left == 0) {
                 from.cells.remove(c.key);
@@ -224,15 +408,15 @@ public final class AdnNet implements ManyStorage {
             }
         }
         if (moved > 0) from.changed();
-        roomFrom = 0;
+        java.util.Arrays.fill(roomFrom, 0);
         return moved;
     }
 
     private static long fill(Folio.Cell c, long n) {
-        long k = Math.min(n, c.folio.room());
+        long k = Math.min(n, c.folio.room(c.key.kind));
         if (k <= 0) return 0;
         c.count += k;
-        c.folio.used += k;
+        c.folio.used[c.key.kind] += k;
         c.folio.changed();
         return k;
     }
@@ -241,22 +425,67 @@ public final class AdnNet implements ManyStorage {
 
     /** Puts up to n of s in (s itself is not changed); returns how many it took. */
     public long insert(ItemStack s, long n, boolean simulate) {
-        if (loom == null || s == null || s.getItem() == null || n <= 0) return 0;
-        AdnKey k = AdnKey.of(s);
+        return s == null || s.getItem() == null ? 0 : insert(AdnKey.of(s), n, simulate);
+    }
+
+    public long insert(FluidStack f, long n, boolean simulate) {
+        return f == null || f.getFluid() == null ? 0 : insert(AdnKey.of(f), n, simulate);
+    }
+
+    /** What is held of k, its barrels looked at just now. */
+    private Entry now(AdnKey k) {
+        if (!links.isEmpty() && AdnNets.barrelsMoved()) AdnNets.barrels();
         Entry e = index.get(k);
-        long want = e == null ? Math.min(n, MOST) : Math.min(n, MOST - e.total), left = want;
+        if (e == null || e.links == null) return e;
+        if (e.links.size() == 1) e.links.get(0)
+            .run();
+        else for (Link l : e.links.toArray(new Link[0])) l.run();
+        return e.links != null ? e : index.get(k);
+    }
+
+    /** What a craft waits for goes to it; the rest is stored. */
+    long insert(AdnKey k, long n, boolean simulate) {
+        if (loom == null || n <= 0) return 0;
+        List<Job> wait = due.isEmpty() ? null : due.get(k);
+        if (wait == null) return store(k, n, simulate);
+        long kept = 0;
+        for (Job j : wait.toArray(new Job[0])) if (kept < n) kept += j.hear(k, n - kept, simulate);
+        if (kept == n) return n;
+        long in = store(k, n - kept, simulate);
+        if (!simulate && in > 0) {
+            long left = in;
+            wait = due.get(k);
+            if (wait != null) for (Job j : wait.toArray(new Job[0])) if (left > 0) left -= j.arrived(j.what.equals(k) ? left : 0);
+        }
+        return kept + in;
+    }
+
+    /** Barrels holding it come first, then the folios that hold it, then one with room for a new kind. */
+    private long store(AdnKey k, long n, boolean simulate) {
+        Entry e = now(k);
+        long want = e == null ? Math.min(n, MOST) : Math.min(n, MOST - e.total), left = want, outer = 0;
+        if (e != null && e.links != null) {
+            for (int i = 0; i < e.links.size() && left > 0; i++) {
+                Link l = e.links.get(i);
+                left -= l.store.put(left, simulate);
+                if (!simulate) l.seen = Math.min(MOST, l.store.amount());
+            }
+            outer = want - left;
+        }
         if (e != null) for (int i = 0; i < e.cells.size() && left > 0; i++) {
             Folio.Cell c = e.cells.get(i);
-            left -= simulate ? Math.min(left, c.folio.room()) : fill(c, left);
+            left -= simulate ? Math.min(left, c.folio.room(k.kind)) : fill(c, left);
         }
         if (left > 0) {
-            while (roomFrom < folios.size() && !folios.get(roomFrom)
-                .roomForKind()) roomFrom++;
-            for (int i = roomFrom; i < folios.size() && left > 0; i++) {
+            int from = roomFrom[k.kind];
+            while (from < folios.size() && !folios.get(from)
+                .roomForKind(k.kind)) from++;
+            roomFrom[k.kind] = from;
+            for (int i = from; i < folios.size() && left > 0; i++) {
                 Folio f = folios.get(i);
-                if (!f.roomForKind() || e != null && f.cells.containsKey(k)) continue;
+                if (!f.roomForKind(k.kind) || e != null && f.cells.containsKey(k)) continue;
                 if (simulate) {
-                    left -= Math.min(left, f.room());
+                    left -= Math.min(left, f.room(k.kind));
                     continue;
                 }
                 if (e == null) e = add(k.kept());
@@ -267,7 +496,8 @@ public final class AdnNet implements ManyStorage {
             }
         }
         if (!simulate && left < want) {
-            e.total += want - left;
+            if (outer > 0) e.recount(); // a barrel may have destroyed some
+            else e.total += want - left;
             mark(e);
         }
         return want - left;
@@ -275,20 +505,33 @@ public final class AdnNet implements ManyStorage {
 
     /** Takes up to n of exactly s out; returns how many. */
     public long take(ItemStack s, long n, boolean simulate) {
-        if (loom == null || s == null || s.getItem() == null || n <= 0) return 0;
-        return take(index.get(AdnKey.of(s)), n, simulate);
+        return s == null || s.getItem() == null ? 0 : take(AdnKey.of(s), n, simulate);
+    }
+
+    public long take(FluidStack f, long n, boolean simulate) {
+        return f == null || f.getFluid() == null ? 0 : take(AdnKey.of(f), n, simulate);
+    }
+
+    long take(AdnKey key, long n, boolean simulate) {
+        return loom == null || n <= 0 ? 0 : takeNow(now(key), n, simulate);
     }
 
     long take(Entry e, long n, boolean simulate) {
-        if (loom == null || e == null || n <= 0) return 0;
+        return loom == null || e == null || n <= 0 ? 0 : takeNow(e.links == null ? e : now(e.key), n, simulate);
+    }
+
+    /** The folios give first, so that they have room again; then the barrels, but for what they keep. */
+    private long takeNow(Entry e, long n, boolean simulate) {
+        if (e == null) return 0;
         long k = Math.min(n, e.total), left = k;
         if (simulate || k <= 0) return Math.max(0, k);
         boolean most = e.total >= MOST;
+        int kind = e.key.kind;
         for (int i = e.cells.size() - 1; i >= 0 && left > 0; i--) {
             Folio.Cell c = e.cells.get(i);
             long q = Math.min(left, c.count);
             c.count -= q;
-            c.folio.used -= q;
+            c.folio.used[kind] -= q;
             c.folio.changed();
             left -= q;
             if (c.count == 0) {
@@ -296,22 +539,38 @@ public final class AdnNet implements ManyStorage {
                 e.cells.remove(i);
             }
         }
+        if (left > 0 && e.links != null) {
+            for (Link l : e.links.toArray(new Link[0])) if (left > 0) {
+                left -= l.store.take(left, false);
+                l.run(); // emptied and not locked, it is no longer this kind's
+            }
+            most = true;
+        }
+        k -= left;
         if (most) e.recount();
         else e.total -= k;
-        roomFrom = 0;
+        roomFrom[kind] = 0;
         mark(e);
-        if (e.cells.isEmpty()) remove(e);
+        if (e.gone()) remove(e);
         return k;
     }
 
     /** How many of exactly s it holds. */
     public long amount(ItemStack s) {
-        Entry e = entry(s);
+        return s == null || s.getItem() == null ? 0 : amount(AdnKey.of(s));
+    }
+
+    public long amount(FluidStack f) {
+        return f == null || f.getFluid() == null ? 0 : amount(AdnKey.of(f));
+    }
+
+    long amount(AdnKey k) {
+        Entry e = loom == null ? null : now(k);
         return e == null ? 0 : e.total;
     }
 
     Entry entry(ItemStack s) {
-        return loom == null || s == null || s.getItem() == null ? null : index.get(AdnKey.of(s));
+        return loom == null || s == null || s.getItem() == null ? null : now(AdnKey.of(s));
     }
 
     /** Every kind of that item and damage, whatever its NBT. */
@@ -323,7 +582,7 @@ public final class AdnNet implements ManyStorage {
     // ---- telling those who look -------------------------------------------------------------------------------------------
 
     private void mark(Entry e) {
-        version++;
+        versions[e.key.kind]++;
         if (e.marked || viewers.isEmpty()) return;
         e.marked = true;
         changed.add(e);
@@ -348,7 +607,7 @@ public final class AdnNet implements ManyStorage {
     void reset() {
         for (Entry e : changed) e.marked = false;
         changed.clear();
-        version++;
+        for (int i = 0; i < versions.length; i++) versions[i]++;
         for (Viewer v : viewers.toArray(new Viewer[0])) v.reset();
     }
 
@@ -363,11 +622,11 @@ public final class AdnNet implements ManyStorage {
     @Override
     public List<ItemStack> manyPeek() {
         if (loom == null) return Collections.emptyList();
-        if (peekVersion == version) return peek;
+        if (peekVersion == versions[0]) return peek;
         List<ItemStack> out = new ArrayList<>(entries.size());
-        for (Entry e : entries) out.add(big(e));
+        for (Entry e : entries) if (e.total > 0) out.add(big(e));
         peek = Collections.unmodifiableList(out);
-        peekVersion = version;
+        peekVersion = versions[0];
         return peek;
     }
 
@@ -380,7 +639,7 @@ public final class AdnNet implements ManyStorage {
         int start = Math.floorMod(peekFrom, n), look = Math.min(n, 1024);
         for (int i = 0; i < look; i++) {
             Entry e = entries.get((start + i) % n);
-            if (test != null && !test.test(e.proto)) continue;
+            if (e.total <= 0 || test != null && !test.test(e.proto)) continue;
             out.add(big(e));
             if (out.size() >= max) {
                 peekFrom = start + i + 1;
@@ -419,5 +678,21 @@ public final class AdnNet implements ManyStorage {
     @Override
     public int manyInsert(ItemStack s, int max) {
         return (int) insert(s, Math.min(max, s.stackSize), false);
+    }
+
+    // ---- for tanks and fluid pipes ----------------------------------------------------------------------------------------
+
+    /** One tank for every fluid and an empty one at the end, made again only when a fluid changed. */
+    FluidTankInfo[] tanks() {
+        if (loom == null) return new FluidTankInfo[0];
+        if (tanks != null && tanksVersion == versions[AdnKey.FLUID]) return tanks;
+        FluidTankInfo[] out = new FluidTankInfo[fluids.size() + 1];
+        for (int i = 0; i < fluids.size(); i++) {
+            Entry e = fluids.get(i);
+            out[i] = new FluidTankInfo(e.total <= 0 ? null : e.key.fluid((int) Math.min(Integer.MAX_VALUE, e.total)), Integer.MAX_VALUE);
+        }
+        out[fluids.size()] = new FluidTankInfo(null, Integer.MAX_VALUE);
+        tanksVersion = versions[AdnKey.FLUID];
+        return tanks = out;
     }
 }

@@ -35,7 +35,7 @@ public class SteamMenu extends RecipeMenu {
         t.setInteger("Steam", m.steam);
         if (kind == SteamKind.WATER_PUMP) {
             t.setBoolean("Pump", true);
-            t.setInteger("PumpRate", m.status == TileRecipeMachine.RUNNING ? 25 * Math.max(0, m.length - 1) * TileRecipeMachine.MULT[m.level] : 0);
+            t.setInteger("PumpRate", m.status == TileRecipeMachine.RUNNING ? SteamWaterPump.RATE * Math.max(0, m.length - 1) * TileRecipeMachine.MULT[m.level] : 0);
             t.setString("Note", "2x2 spring under the rear. Set Fluid to.");
         }
     }

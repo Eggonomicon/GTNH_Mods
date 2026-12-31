@@ -92,8 +92,8 @@ def network(to, used, glyphs):
                     s["skin"] = "plate_" + name
         return m
 
-    for name in ("astral_loom", "folio_vault", "scrying_glass"):
-        path = src / name / "model.json"
+    for name in ("astral_loom", "folio_vault", "scrying_glass", "arcane_envoy"):
+        path = (Path(__file__).resolve().parent / "art" if name == "arcane_envoy" else src) / name / "model.json"  # the Envoy is ours: tools/envoy_model.py
         if name != "folio_vault":
             n += pack(path, name, to, used, glyphs, coloured)
             names.append(name)
@@ -142,6 +142,8 @@ def textures(to, used, glyphs):
         src = OUT / "skins" / f"{name}.png"
         if name.startswith("plate_"):  # a picture in its own colours: that model's glyph
             src = OUT / "arcane-dimensional-art" / name[6:] / "glyph.png"
+            if name == "plate_arcane_envoy":
+                src = Path(__file__).resolve().parent / "art/arcane_envoy/glyph.png"
         if not src.is_file():
             src = SOLO / f"{name}.png"
         img = Image.open(src).convert("RGBA")

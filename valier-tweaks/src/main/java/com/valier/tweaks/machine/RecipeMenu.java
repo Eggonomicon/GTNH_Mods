@@ -16,8 +16,8 @@ public abstract class RecipeMenu extends MachineMenu {
             at[i] = new int[] { 80 + i % 3 * 18, 22 + i / 3 * 18 };
             at[TileRecipeMachine.IN + i] = new int[] { 162 + i % 3 * 18, 22 + i / 3 * 18 };
         }
-        at[18] = new int[] { 219, 86 };
-        at[19] = new int[] { 237, 86 };
+        at[18] = new int[] { 219, 87 };
+        at[19] = new int[] { 237, 87 };
         for (int i = 0; i < more.length / 2; i++) at[20 + i] = new int[] { more[2 * i], more[2 * i + 1] };
         return at;
     }

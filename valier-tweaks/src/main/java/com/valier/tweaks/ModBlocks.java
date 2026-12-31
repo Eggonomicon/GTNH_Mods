@@ -20,6 +20,7 @@ public final class ModBlocks {
     /** 2.25.0: the Arcane Dimensional Network. */
     public static com.valier.tweaks.adn.BlockAdn adn;
     public static com.valier.tweaks.adn.ItemFolio folio;
+    public static com.valier.tweaks.adn.ItemThread thread;
     /** 2.14.0; the essentia barrel only with Thaumcraft (else null). */
     public static com.valier.tweaks.storage.BlockTankBarrel fluidBarrel, essentiaBarrel;
     /** 2.15.0; the essentia controller only with Thaumcraft (else null). */
@@ -126,6 +127,10 @@ public final class ModBlocks {
         GameRegistry.registerTileEntity(com.valier.tweaks.adn.TileLoom.class, ValierTweaks.MODID + ".AstralLoom");
         GameRegistry.registerTileEntity(com.valier.tweaks.adn.TileVault.class, ValierTweaks.MODID + ".FolioVault");
         GameRegistry.registerTileEntity(com.valier.tweaks.adn.TileGlass.class, ValierTweaks.MODID + ".ScryingGlass");
+        GameRegistry.registerTileEntity(com.valier.tweaks.adn.TileEnvoy.class, ValierTweaks.MODID + ".ArcaneEnvoy");
+        thread = new com.valier.tweaks.adn.ItemThread();
+        thread.setCreativeTab(tab);
+        GameRegistry.registerItem(thread, "astral_thread");
         folio = new com.valier.tweaks.adn.ItemFolio();
         folio.setCreativeTab(tab);
         GameRegistry.registerItem(folio, "folio");

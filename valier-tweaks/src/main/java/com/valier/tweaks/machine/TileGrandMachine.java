@@ -24,7 +24,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class TileGrandMachine extends TileSoloMachine {
     transient CoolingWork.Link cooling;
 
-    public static final int TANKS_IN = 6, TANKS_OUT = 12, FLUID_CAP = 4_000_000, CHARGE_CAP = 200_000;
+    public static final int TANKS_IN = 6, TANKS_OUT = 12, FLUID_CAP = 32_768_000, CHARGE_CAP = 200_000;
     public static final int AMPS = 16;
     public static final int COMPONENT_SLOTS = ComponentSlots.SIZE;
     public static final int COMPONENT_TANKS = ComponentSlots.TANKS, WIDE_TANKS = ComponentSlots.WIDE_TANKS;
@@ -563,20 +563,17 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     int pullCap() {
         GrandKind k = kind();
-        return k == GrandKind.FRACTIONATOR || k == GrandKind.CONDENSER || k == GrandKind.SEPARATORIUM ? 4_096_000 : fluidCap();
+        if (k == GrandKind.EXTREME || k == GrandKind.PLASMA) return fluidCap();
+        return k == GrandKind.HARMONY || k == GrandKind.THERMAL_BOILER || k == GrandKind.THERMAL_WELL || k == GrandKind.XL_EXCHANGER || k == GrandKind.DEEP_RIG || k == GrandKind.FUSION ? 32_768_000 : 4_096_000;
     }
 
     @Override
     int fluidCap() {
-        if (kind() == GrandKind.XL_EXCHANGER || kind() == GrandKind.DEEP_RIG) return 32_768_000;
         if (kind() == GrandKind.FRACTIONATOR) return 128_000_000; // liquid air comes by the hundred million
         if (kind() == GrandKind.CONDENSER) return Integer.MAX_VALUE; // and water for its singularity by two thousand
         if (kind() == GrandKind.PLASMA) return 1_024_000_000;
-        if (kind() == GrandKind.FUSION) return 32_768_000;
-        if (kind() == GrandKind.ARENA) return 4_096_000;
         if (kind() == GrandKind.SEPARATORIUM && tier() >= 11) return 1_024_000_000;
-        if (kind() == GrandKind.METALWORKS || kind() == GrandKind.SEPARATORIUM || kind() == GrandKind.MANUFACTORY) return 4_096_000;
-        return kind() == GrandKind.EXTREME ? 256_000_000 : kind() == GrandKind.HARMONY || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.THERMAL_WELL ? 32_768_000 : FLUID_CAP;
+        return kind() == GrandKind.EXTREME ? 256_000_000 : FLUID_CAP;
     }
 
     @Override

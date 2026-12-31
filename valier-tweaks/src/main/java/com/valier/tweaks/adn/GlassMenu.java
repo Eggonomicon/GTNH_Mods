@@ -20,8 +20,11 @@ import net.minecraft.inventory.SlotCrafting;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
+import net.minecraftforge.fluids.FluidRegistry;
+import net.minecraftforge.fluids.FluidStack;
 
 import com.valier.tweaks.LootSpawners;
 import com.valier.tweaks.ValierTweaks;
@@ -42,24 +45,48 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
     public static final int CLEAR = 52;
     /** Another network's name. */
     public static final int NAME = 53;
+    /** The bucket, cell, tank or phial in the hand is filled with kind a, or emptied into the network: b = 0 all of the stack, 1 one. */
+    public static final int POUR = 57;
+    /** b of kind a are to be made: the plan is worked out and shown. */
+    public static final int CRAFT = 58;
+    /** The plan shown is carried out. */
+    public static final int START = 59;
+    /** The job of number a is stopped. */
+    public static final int STOP = 60;
     static final int RESULT = 0, MATRIX = 1, INV = 10, END = 46, A_TICK = 2000;
 
     /** A kind as the player's computer knows it. */
     public static final class Shown {
 
         public final int id;
+        /** One of these three. */
         public final ItemStack item;
+        public final FluidStack fluid;
+        public final String aspect;
         public long count;
+        /** An Envoy can make it. */
+        public boolean made;
         private String name, mod;
 
-        Shown(int id, ItemStack item) {
+        Shown(int id, Object what) {
             this.id = id;
-            this.item = item;
+            item = what instanceof ItemStack ? (ItemStack) what : null;
+            fluid = what instanceof FluidStack ? (FluidStack) what : null;
+            aspect = what instanceof String ? (String) what : null;
+        }
+
+        public int kind() {
+            return item != null ? AdnKey.ITEM : fluid != null ? AdnKey.FLUID : AdnKey.ESSENTIA;
+        }
+
+        /** Its name as players see it. */
+        public String title() {
+            return item != null ? item.getDisplayName() : fluid != null ? fluid.getLocalizedName() : AdnEssentia.name(aspect);
         }
 
         public String name() {
             if (name == null) try {
-                name = EnumChatFormatting.getTextWithoutFormattingCodes(item.getDisplayName())
+                name = EnumChatFormatting.getTextWithoutFormattingCodes(title())
                     .toLowerCase(Locale.ROOT);
             } catch (RuntimeException e) {
                 name = "";
@@ -69,7 +96,8 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
 
         public String mod() {
             if (mod == null) {
-                String s = String.valueOf(Item.itemRegistry.getNameForObject(item.getItem()));
+                String s = item != null ? String.valueOf(Item.itemRegistry.getNameForObject(item.getItem()))
+                    : fluid != null ? String.valueOf(FluidRegistry.getDefaultFluidName(fluid.getFluid())) : "Thaumcraft:";
                 mod = s.substring(0, Math.max(0, s.indexOf(':')))
                     .toLowerCase(Locale.ROOT);
             }
@@ -177,9 +205,9 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
     }
 
     private void add(AdnMessage m, AdnNet.Entry e) {
-        if (e.total <= 0) {
+        if (e.total <= 0 && !e.made) {
             if (sent.remove(e.id)) m.add(e.id, 0, null);
-        } else m.add(e.id, e.total, sent.add(e.id) ? e.proto : null);
+        } else m.add(e.id, Math.max(0, e.total), e.made, sent.add(e.id) ? e.proto() : null);
     }
 
     @Override
@@ -188,25 +216,31 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
         if (!server() || client() == null) return;
         if (net != null && net != tile.network()) look(); // another player gave it another network
         if (fresh || sendAt > 0) {
-            int size = net == null || !net.on() ? 0 : net.entries.size(), to = Math.min(size, sendAt + A_TICK);
+            // Items first, then fluids, then essentia
+            boolean on = net != null && net.on();
+            int items = on ? net.entries.size() : 0, fluids = on ? net.fluids.size() : 0, size = on ? net.listed() : 0, to = Math.min(size, sendAt + A_TICK);
             AdnMessage m = new AdnMessage(windowId, fresh, to - Math.min(to, sendAt));
-            for (int i = sendAt; i < to; i++) if (!sent.contains(net.entries.get(i).id)) add(m, net.entries.get(i));
+            for (int i = sendAt; i < to; i++) {
+                AdnNet.Entry e = i < items ? net.entries.get(i) : i < items + fluids ? net.fluids.get(i - items) : net.aspects.get(i - items - fluids);
+                if (!sent.contains(e.id)) add(m, e);
+            }
             fresh = false;
             // Kinds that move down the list as others go are told as they change; a last look finds any that were passed over
             sendAt = to < size ? to : 0;
-            if (sendAt == 0 && net != null && net.on() && sent.size() < net.entries.size()) {
+            if (sendAt == 0 && on && sent.size() < size) {
                 int missing = 0;
-                for (AdnNet.Entry e : net.entries) if (!sent.contains(e.id)) missing++;
+                for (List<AdnNet.Entry> l : net.lists) for (AdnNet.Entry e : l) if ((e.total > 0 || e.made) && !sent.contains(e.id)) missing++;
                 if (missing > 0) {
                     ValierTweaks.NET.sendTo(m, client());
                     m = new AdnMessage(windowId, false, missing);
-                    for (AdnNet.Entry e : net.entries) if (!sent.contains(e.id)) add(m, e);
+                    for (List<AdnNet.Entry> l : net.lists) for (AdnNet.Entry e : l) if ((e.total > 0 || e.made) && !sent.contains(e.id)) add(m, e);
                 }
             }
             ValierTweaks.NET.sendTo(m, client());
         }
         if (ticks++ % 10 != 0) return;
         NBTTagCompound t = AdnMenu.describe(tile, net);
+        if (net != null && !net.jobs.isEmpty()) t.setTag("JobList", jobs());
         String s = t.toString();
         if (s.equals(lastState)) return;
         lastState = s;
@@ -217,20 +251,88 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
     void heard(AdnMessage m) {
         if (m.fresh) shown.clear();
         for (int i = 0; i < m.n; i++) {
-            if (m.counts[i] <= 0) {
+            if (m.counts[i] <= 0 && !m.made[i]) {
                 shown.remove(m.ids[i]);
                 continue;
             }
             Shown s = shown.get(m.ids[i]);
             if (m.items[i] != null) shown.put(m.ids[i], s = new Shown(m.ids[i], m.items[i]));
-            if (s != null) s.count = m.counts[i];
+            if (s == null) continue;
+            s.count = m.counts[i];
+            s.made = m.made[i];
         }
         news++;
     }
 
     @Override
     public void receive(NBTTagCompound t) {
-        state = t;
+        if (t.hasKey("Plan")) plan = t.getCompoundTag("Plan");
+        else state = t;
+    }
+
+    // ---- crafting by the network ---------------------------------------------------------------------------------------------
+
+    /** Player's computer: the plan last worked out, until it is started or put away. */
+    public NBTTagCompound plan;
+    private Plan planned;
+
+    private NBTTagList jobs() {
+        NBTTagList l = new NBTTagList();
+        for (Job j : net.jobs) {
+            if (l.tagCount() >= 50) break;
+            NBTTagCompound k = j.what.write(j.count);
+            k.setInteger("Id", j.id);
+            k.setLong("Done", j.done);
+            long left = 0;
+            for (Job.Task q : j.tasks) left += q.left;
+            k.setLong("Left", left);
+            k.setString("Why", j.why());
+            l.appendTag(k);
+        }
+        return l;
+    }
+
+    private void plan(AdnNet.Entry e, int n) {
+        long t0 = System.nanoTime();
+        planned = new Plan(net, e.key, n);
+        show(planned, System.nanoTime() - t0, "");
+    }
+
+    private void start(EntityPlayer p) {
+        if (planned == null) return;
+        Plan q = planned.possible() ? new Plan(net, planned.what, planned.count) : planned; // things may have gone since
+        planned = null;
+        if (net.jobs.size() >= 256) show(q, 0, "256 jobs are running: that is the most.");
+        else if (!q.possible() || Job.start(net, q, p.getUniqueID()) == null) show(planned = q, 0, "Something it needs is gone now.");
+        else ticks = 0;
+    }
+
+    /** What is missing first, then what is taken, then what is made. */
+    private void show(Plan q, long nanos, String said) {
+        NBTTagCompound t = q.what.write(q.count);
+        t.setBoolean("Possible", q.possible());
+        t.setString("Said", q.tooLong ? "This is too long a chain to work out." : said);
+        t.setInteger("Micros", (int) (nanos / 1000));
+        NBTTagList l = new NBTTagList();
+        for (int part = 0; part < 3; part++) {
+            Map<AdnKey, Long> m = part == 0 ? q.missing : q.used;
+            if (part == 2) {
+                m = new java.util.LinkedHashMap<>();
+                for (Map.Entry<Rite, Long> e : q.crafts.entrySet()) m.merge(e.getKey()
+                    .makes(), e.getValue() * e.getKey().make[0], Long::sum);
+            }
+            for (Map.Entry<AdnKey, Long> e : m.entrySet()) if (l.tagCount() < 200) {
+                NBTTagCompound k = e.getKey()
+                    .write(e.getValue());
+                k.setByte("Part", (byte) part);
+                l.appendTag(k);
+            }
+        }
+        t.setTag("Lines", l);
+        NBTTagCompound all = new NBTTagCompound();
+        all.setTag("Plan", t);
+        if (client() != null) ValierTweaks.NET.sendTo(new PipeFaceMessage(windowId, all), client());
+        else plan = t;
     }
 
     // ---- actions -----------------------------------------------------------------------------------------------------------
@@ -248,14 +350,57 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
             tile.rename(text);
             look();
         } else if (action == CLEAR) clear(p);
+        else if (net != null && net.on() && action == CRAFT) {
+            AdnNet.Entry e = byId(a);
+            if (e != null && e.made && b > 0) plan(e, b);
+        } else if (net != null && net.on() && action == START) start(p);
+        else if (net != null && action == STOP) {
+            for (Job j : net.jobs.toArray(new Job[0])) if (j.id == a) j.cancel();
+            ticks = 0;
+        }
         else if (net != null && action == PUT) put(p, b == 1);
-        else if (net != null && action == TAKE) for (AdnNet.Entry e : net.entries) if (e.id == a) {
-            take(p, e, b);
-            break;
+        else if (net != null && action == POUR) pour(p, byId(a), b == 1);
+        else if (net != null && action == TAKE) {
+            AdnNet.Entry e = byId(a);
+            if (e != null && e.key.kind == AdnKey.ITEM) take(p, e, b);
         }
         if (net != null) net.flush();
         if (client() != null) client().updateHeldItem();
         detectAndSendChanges();
+    }
+
+    private AdnNet.Entry byId(int id) {
+        for (List<AdnNet.Entry> l : net.lists) for (AdnNet.Entry e : l) if (e.id == id) return e;
+        return null;
+    }
+
+    /** Fills what is in the hand from the network, or empties it into it, one of the stack or as many as it goes. */
+    private void pour(EntityPlayer p, AdnNet.Entry want, boolean one) {
+        ItemStack held = p.inventory.getItemStack();
+        if (held == null) return;
+        ItemStack done = null;
+        for (int left = one ? 1 : held.stackSize; left > 0; left--) {
+            ItemStack single = held.copy();
+            single.stackSize = 1;
+            ItemStack now = Pouring.use(net, single, want == null ? null : want.key);
+            if (now == null) break;
+            held.stackSize--;
+            if (now.stackSize <= 0 || now.getItem() == null) continue;
+            if (done != null && done.isItemEqual(now) && ItemStack.areItemStackTagsEqual(done, now) && done.stackSize < done.getMaxStackSize()) done.stackSize++;
+            else {
+                if (done != null) give(p, done);
+                done = now;
+            }
+        }
+        if (held.stackSize <= 0) {
+            p.inventory.setItemStack(done);
+            done = null;
+        }
+        if (done != null) give(p, done);
+    }
+
+    private static void give(EntityPlayer p, ItemStack s) {
+        if (!p.inventory.addItemStackToInventory(s) || s.stackSize > 0) if (s.stackSize > 0) p.dropPlayerItemWithRandomChoice(s, false);
     }
 
     private void put(EntityPlayer p, boolean one) {

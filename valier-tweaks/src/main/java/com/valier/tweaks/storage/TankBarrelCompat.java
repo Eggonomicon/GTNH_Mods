@@ -14,7 +14,10 @@ public final class TankBarrelCompat {
             boolean ctrl = thaumicenergistics.api.ThEApi.instance() // 2.15.0
                 .transportPermissions()
                 .addAspectStorageTileToBothPermissions(TileEssentiaController.class);
-            com.valier.tweaks.ValierTweaks.LOG.info("Thaumic Energistics: essentia barrels ({}) and controllers ({}) registered", ok, ctrl);
+            boolean loom = thaumicenergistics.api.ThEApi.instance() // 2.25.0
+                .transportPermissions()
+                .addAspectStorageTileToBothPermissions(com.valier.tweaks.adn.TileLoom.class);
+            com.valier.tweaks.ValierTweaks.LOG.info("Thaumic Energistics: essentia barrels ({}) and controllers ({}) and Looms ({}) registered", ok, ctrl, loom);
         } catch (Throwable e) {
             com.valier.tweaks.ValierTweaks.LOG.warn("Thaumic Energistics: essentia barrels not registered", e);
         }

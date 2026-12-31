@@ -11,6 +11,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.WorldServer;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidRegistry;
+import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.common.DimensionManager;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -96,12 +99,15 @@ public final class AdnPerfTest {
 
     @SubscribeEvent
     public void onTick(TickEvent.ServerTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || ++ticks < 100) return;
+        if (e.phase != TickEvent.Phase.END) return;
+        SelfTest.keepLoaded(world, (bx >> 4) - 1, (bz >> 4) - 1, (bx >> 4) + 2, (bz >> 4) + 2);
+        if (++ticks < 100) return;
         try {
             FMLCommonHandler.instance()
                 .bus()
                 .unregister(this);
             compare();
+            fluids();
             large();
             finish();
         } catch (Throwable t) {
@@ -206,6 +212,34 @@ public final class AdnPerfTest {
         SelfTest.check(save[1] * 2 < save[0], String.format("saving everything holds the server up %.2f ms, less than half of the ME network's %.2f ms", save[1] / 1e6, save[0] / 1e6));
     }
 
+    /** Every fluid there is, 300 at least: in and out by name, and as a pipe does it that looks at the tanks each time. */
+    void fluids() throws Exception {
+        AdnNet net = loom.net();
+        List<FluidStack> all = new ArrayList<>();
+        for (Fluid f : FluidRegistry.getRegisteredFluids()
+            .values()) all.add(new FluidStack(f, 1000));
+        for (FluidStack f : all) net.insert(f, 1_000_000, false);
+        int[] pick = new Random(7).ints(OPS, 0, all.size())
+            .toArray();
+        double one = time(OPS * 2, () -> {
+            for (int k : pick) {
+                net.insert(all.get(k), 1000, false);
+                net.take(all.get(k), 1000, false);
+            }
+        });
+        ForgeDirection up = ForgeDirection.UP;
+        double pipe = time(2000, () -> {
+            for (int i = 0; i < 2000; i++) {
+                loom.getTankInfo(up);
+                loom.fill(up, all.get(pick[i]), true);
+            }
+        });
+        SelfTest.log(String.format("adnperf: %,d fluids: %,.0f ns in or out; a pipe that lists every tank before each push %.1f µs", all.size(), one, pipe / 1000));
+        SelfTest.check(net.fluids.size() == all.size() && one < 1000 && pipe < 150_000,
+            String.format("%,d fluids: %,.0f ns in or out, %.1f µs a push for a pipe that lists them all each time", all.size(), one, pipe / 1000));
+        for (AdnNet.Entry e : net.fluids.toArray(new AdnNet.Entry[0])) net.take(e, Long.MAX_VALUE, false);
+    }
+
     /** 100,000 kinds: over 1,580 ME cells. */
     void large() throws Exception {
         AdnNet net = loom.net();
@@ -256,7 +290,7 @@ public final class AdnPerfTest {
 
     void finish() {
         for (AdnNet n : AdnNets.all()
-            .toArray(new AdnNet[0])) if (n.scope.contains(OWNER.toString())) for (AdnNet.Entry e : n.entries.toArray(new AdnNet.Entry[0])) n.take(e, Long.MAX_VALUE, false);
+            .toArray(new AdnNet[0])) if (n.scope.contains(OWNER.toString())) AdnTankSelfTest.emptyAll(n);
         for (int x = bx; x < bx + 16; x++) for (int z = bz; z < bz + 12; z++) for (int yy = y; yy < y + 2; yy++) {
             TileEntity te = world.getTileEntity(x, yy, z);
             if (te instanceof IInventory) for (int i = 0; i < ((IInventory) te).getSizeInventory(); i++) ((IInventory) te).setInventorySlotContents(i, null);

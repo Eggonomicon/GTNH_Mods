@@ -4,6 +4,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraftforge.fluids.FluidRegistry;
+import net.minecraftforge.fluids.FluidStack;
 
 import com.valier.tweaks.pipe.PipeActionMessage;
 
@@ -21,8 +24,10 @@ public class AdnMessage implements IMessage {
     boolean fresh;
     int[] ids;
     long[] counts;
-    /** The item, or null when the player's computer has it already. */
-    ItemStack[] items;
+    /** An Envoy can make it. */
+    boolean[] made;
+    /** Null when the player's computer has it already. What a new number stands for: an ItemStack, a FluidStack or an aspect's tag. */
+    Object[] items;
 
     public AdnMessage() {}
 
@@ -31,10 +36,16 @@ public class AdnMessage implements IMessage {
         this.fresh = fresh;
         ids = new int[size];
         counts = new long[size];
-        items = new ItemStack[size];
+        made = new boolean[size];
+        items = new Object[size];
     }
 
-    void add(int id, long count, ItemStack item) {
+    void add(int id, long count, Object item) {
+        add(id, count, false, item);
+    }
+
+    void add(int id, long count, boolean make, Object item) {
+        made[n] = make;
         ids[n] = id;
         counts[n] = count;
         items[n++] = item;
@@ -47,14 +58,28 @@ public class AdnMessage implements IMessage {
         ByteBufUtils.writeVarInt(b, n, 5);
         for (int i = 0; i < n; i++) {
             ByteBufUtils.writeVarInt(b, items[i] == null ? ids[i] << 1 : ids[i] << 1 | 1, 5);
-            long c = counts[i];
+            long c = counts[i] << 1 | (made[i] ? 1 : 0);
             for (; (c & ~0x7FL) != 0; c >>>= 7) b.writeByte((int) (c & 0x7F | 0x80));
             b.writeByte((int) c);
             if (items[i] == null) continue;
-            ByteBufUtils.writeVarInt(b, Item.getIdFromItem(items[i].getItem()), 5);
-            b.writeShort(items[i].getItemDamage());
-            b.writeBoolean(items[i].hasTagCompound());
-            if (items[i].hasTagCompound()) ByteBufUtils.writeTag(b, items[i].getTagCompound());
+            NBTTagCompound tag = null;
+            if (items[i] instanceof ItemStack) {
+                ItemStack s = (ItemStack) items[i];
+                b.writeByte(AdnKey.ITEM);
+                ByteBufUtils.writeVarInt(b, Item.getIdFromItem(s.getItem()), 5);
+                b.writeShort(s.getItemDamage());
+                tag = s.getTagCompound();
+            } else if (items[i] instanceof FluidStack) {
+                b.writeByte(AdnKey.FLUID);
+                ByteBufUtils.writeUTF8String(b, ((FluidStack) items[i]).getFluid()
+                    .getName());
+                tag = ((FluidStack) items[i]).tag;
+            } else {
+                b.writeByte(AdnKey.ESSENTIA);
+                ByteBufUtils.writeUTF8String(b, (String) items[i]);
+            }
+            b.writeBoolean(tag != null);
+            if (tag != null) ByteBufUtils.writeTag(b, tag);
         }
     }
 
@@ -65,7 +90,8 @@ public class AdnMessage implements IMessage {
         int size = ByteBufUtils.readVarInt(b, 5);
         ids = new int[size];
         counts = new long[size];
-        items = new ItemStack[size];
+        made = new boolean[size];
+        items = new Object[size];
         for (n = 0; n < size; n++) {
             int id = ByteBufUtils.readVarInt(b, 5);
             ids[n] = id >>> 1;
@@ -75,14 +101,23 @@ public class AdnMessage implements IMessage {
                 c |= (long) (x & 0x7F) << shift;
                 if (x >= 0) break;
             }
-            counts[n] = c;
+            counts[n] = c >>> 1;
+            made[n] = (c & 1) != 0;
             if ((id & 1) == 0) continue;
-            Item item = Item.getItemById(ByteBufUtils.readVarInt(b, 5));
-            int damage = b.readShort();
-            net.minecraft.nbt.NBTTagCompound tag = b.readBoolean() ? ByteBufUtils.readTag(b) : null;
-            if (item == null) continue;
-            items[n] = new ItemStack(item, 1, damage);
-            items[n].setTagCompound(tag);
+            int kind = b.readByte();
+            Item item = kind == AdnKey.ITEM ? Item.getItemById(ByteBufUtils.readVarInt(b, 5)) : null;
+            int damage = kind == AdnKey.ITEM ? b.readShort() : 0;
+            String name = kind == AdnKey.ITEM ? null : ByteBufUtils.readUTF8String(b);
+            NBTTagCompound tag = b.readBoolean() ? ByteBufUtils.readTag(b) : null;
+            if (item != null) {
+                ItemStack s = new ItemStack(item, 1, damage);
+                s.setTagCompound(tag);
+                items[n] = s;
+            } else if (kind == AdnKey.FLUID && FluidRegistry.getFluid(name) != null) {
+                FluidStack f = new FluidStack(FluidRegistry.getFluid(name), 1000);
+                f.tag = tag;
+                items[n] = f;
+            } else if (kind == AdnKey.ESSENTIA) items[n] = name;
         }
     }
 
@@ -104,6 +139,60 @@ public class AdnMessage implements IMessage {
                 if (mc.thePlayer != null && mc.thePlayer.openContainer instanceof GlassMenu && mc.thePlayer.openContainer.windowId == m.window)
                     ((GlassMenu) mc.thePlayer.openContainer).heard(m);
             });
+        }
+    }
+
+    /** Player to server: a recipe picked in NEI for an Envoy: its ingredients, each with what else may go there, and what it makes. */
+    public static class Write implements IMessage {
+
+        public static final int EACH = 16;
+        int window;
+        NBTTagCompound recipe;
+
+        public Write() {}
+
+        public Write(int window, NBTTagCompound recipe) {
+            this.window = window;
+            this.recipe = recipe;
+        }
+
+        /** An ingredient that may be any of those (the first is the one shown), n of it: 0 when it is not used up. */
+        public static NBTTagCompound in(long n, Object... any) {
+            NBTTagCompound t = new NBTTagCompound();
+            net.minecraft.nbt.NBTTagList l = new net.minecraft.nbt.NBTTagList();
+            for (Object o : any) if (o != null && l.tagCount() < EACH) l.appendTag(out(1, o));
+            t.setTag("Alts", l);
+            t.setLong("N", n);
+            return t;
+        }
+
+        public static NBTTagCompound out(long n, Object o) {
+            return AdnKey.any(o)
+                .write(n);
+        }
+
+        @Override
+        public void toBytes(ByteBuf b) {
+            b.writeInt(window);
+            ByteBufUtils.writeTag(b, recipe);
+        }
+
+        @Override
+        public void fromBytes(ByteBuf b) {
+            window = b.readInt();
+            recipe = ByteBufUtils.readTag(b);
+        }
+
+        public static class Handler implements IMessageHandler<Write, IMessage> {
+
+            @Override
+            public IMessage onMessage(Write m, MessageContext ctx) {
+                EntityPlayerMP p = ctx.getServerHandler().playerEntity;
+                if (m.recipe != null) PipeActionMessage.TASKS.add(() -> {
+                    if (p.openContainer instanceof EnvoyMenu && p.openContainer.windowId == m.window) ((EnvoyMenu) p.openContainer).write(p, m.recipe);
+                });
+                return null;
+            }
         }
     }
 

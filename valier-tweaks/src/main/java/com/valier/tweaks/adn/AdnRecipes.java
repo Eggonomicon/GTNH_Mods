@@ -18,6 +18,8 @@ import cpw.mods.fml.common.registry.GameRegistry;
  * Astral Loom:    an HV hull, an HV field generator, 2 HV emitters, 2 HV circuits, 3 brass plates
  * Folio Vault:    an HV hull, an HV sensor, 2 HV circuits, 2 chests, 3 brass plates
  * Scrying Glass:  an HV hull, an HV sensor, 2 glass, 2 HV circuits, 3 brass plates
+ * Arcane Envoy:   an HV hull, an HV robot arm, an HV emitter, 2 HV circuits, a crafting table, 3 brass plates
+ * Astral Thread:  an ender eye, 4 string, an HV circuit, 2 brass plates
  * Folio:          a book, its tier's emitter and sensor, 2 of its circuits, 4 of its plates
  *                 (assembler: the book, the sensor, 1 circuit, 2 plates)
  * </pre>
@@ -35,16 +37,18 @@ public final class AdnRecipes {
 
     public static void register() {
         ItemStack loom = new ItemStack(ModBlocks.adn, 1, BlockAdn.LOOM), vault = new ItemStack(ModBlocks.adn, 1, BlockAdn.VAULT),
-            glass = new ItemStack(ModBlocks.adn, 1, BlockAdn.GLASS);
+            glass = new ItemStack(ModBlocks.adn, 1, BlockAdn.GLASS), envoy = new ItemStack(ModBlocks.adn, 1, BlockAdn.ENVOY), thread = new ItemStack(ModBlocks.thread);
         if (!Loader.isModLoaded("gregtech")) {
             craft(loom, "GEG", "EDE", "GEG", 'G', "ingotGold", 'E', Items.ender_eye, 'D', Blocks.diamond_block);
             craft(vault, "GCG", "CDC", "GCG", 'G', "ingotGold", 'C', Blocks.chest, 'D', "gemDiamond");
             craft(glass, "GLG", "LDL", "GCG", 'G', "ingotGold", 'L', "blockGlass", 'D', "gemDiamond", 'C', Blocks.crafting_table);
+            craft(envoy, "GPG", "TDT", "GPG", 'G', "ingotGold", 'P', Blocks.piston, 'T', Blocks.crafting_table, 'D', "gemDiamond");
+            craft(thread, "SES", "SGS", 'S', Items.string, 'E', Items.ender_eye, 'G', "ingotGold");
             for (int t = 0; t < FolioTier.COUNT; t++) craft(new ItemStack(ModBlocks.folio, 1, t), "GRG", "RBR", "GRG", 'G', "ingotGold", 'R', "dustRedstone",
                 'B', t == 0 ? new ItemStack(Items.book) : new ItemStack(ModBlocks.folio, 1, t - 1));
             return;
         }
-        Gt.register(loom, vault, glass);
+        Gt.register(loom, vault, glass, envoy, thread);
     }
 
     /** With GregTech's parts. */
@@ -55,12 +59,16 @@ public final class AdnRecipes {
                 .get(1);
         }
 
-        static void register(ItemStack loom, ItemStack vault, ItemStack glass) {
+        static void register(ItemStack loom, ItemStack vault, ItemStack glass, ItemStack envoy, ItemStack thread) {
             ItemStack hull = part("Hull_", 3), emitter = part("Emitter_", 3), sensor = part("Sensor_", 3), field = part("Field_Generator_", 3);
             String c = ValierRecipes.circuit(3);
             craft(loom, "EFE", "CHC", "BBB", 'E', emitter, 'F', field, 'C', c, 'H', hull, 'B', "plateBrass");
             craft(vault, "KSK", "CHC", "BBB", 'K', Blocks.chest, 'S', sensor, 'C', c, 'H', hull, 'B', "plateBrass");
             craft(glass, "GSG", "CHC", "BBB", 'G', "blockGlass", 'S', sensor, 'C', c, 'H', hull, 'B', "plateBrass");
+            craft(envoy, "ETA", "CHC", "BBB", 'E', emitter, 'T', Blocks.crafting_table, 'A', part("Robot_Arm_", 3), 'C', c, 'H', hull, 'B', "plateBrass");
+            craft(thread, "SES", "SCS", "B B", 'S', Items.string, 'E', Items.ender_eye, 'C', c, 'B', "plateBrass");
+            ValierRecipes.assembler(envoy, 15, ValierRecipes.HV, hull, part("Robot_Arm_", 3), new ItemStack(Blocks.crafting_table), ValierRecipes.ore(c, 1), ValierRecipes.ore("plateBrass", 2));
+            ValierRecipes.assembler(thread, 10, ValierRecipes.HV, new ItemStack(Items.ender_eye), new ItemStack(Items.string, 4), ValierRecipes.ore(c, 1));
             ValierRecipes.assembler(loom, 20, ValierRecipes.HV, hull, field, emitter, ValierRecipes.ore(c, 1), ValierRecipes.ore("plateBrass", 2));
             ValierRecipes.assembler(vault, 15, ValierRecipes.HV, hull, sensor, new ItemStack(Blocks.chest), ValierRecipes.ore(c, 1), ValierRecipes.ore("plateBrass", 2));
             ValierRecipes.assembler(glass, 15, ValierRecipes.HV, hull, sensor, new ItemStack(Blocks.glass), ValierRecipes.ore(c, 1), ValierRecipes.ore("plateBrass", 2));

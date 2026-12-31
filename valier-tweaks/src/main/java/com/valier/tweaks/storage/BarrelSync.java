@@ -169,6 +169,7 @@ public final class BarrelSync {
             for (TankStore s : now) {
                 s.dirty = false;
                 for (TileTankBarrel t : s.viewers.toArray(new TileTankBarrel[0])) t.sync();
+                for (BarrelStore.Watcher w : s.watchers.toArray(new BarrelStore.Watcher[0])) w.storeChanged(); // 2.25.0
             }
         }
     }

@@ -23,6 +23,8 @@ import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 
 import net.minecraft.item.Item;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraft.nbt.CompressedStreamTools;
 import net.minecraft.nbt.NBTSizeTracker;
 import net.minecraft.nbt.NBTTagCompound;
@@ -37,7 +39,7 @@ import com.valier.tweaks.ValierTweaks;
  */
 public final class Folios {
 
-    private static final int MAGIC = 0x56464F4C, VERSION = 1;
+    private static final int MAGIC = 0x56464F4C, VERSION = 2;
     static final Map<UUID, Folio> ALL = new HashMap<>();
     static final Set<Folio> DIRTY = new HashSet<>();
     private static ExecutorService writer;
@@ -152,20 +154,22 @@ public final class Folios {
                 out.writeInt(VERSION);
                 out.writeInt(tier);
                 out.writeInt(keys.length + lost.length);
-                Map<Item, Integer> names = new HashMap<>();
+                Map<Object, Integer> names = new HashMap<>();
                 for (int i = 0; i < keys.length; i++) {
                     AdnKey k = keys[i];
-                    Integer n = names.get(k.item);
+                    Integer n = names.get(k.what);
                     if (n == null) { // a name is written where it is first used, then only its number
                         n = names.size();
-                        names.put(k.item, n);
+                        names.put(k.what, n);
                         out.writeInt(-1);
-                        out.writeUTF(String.valueOf(Item.itemRegistry.getNameForObject(k.item)));
+                        out.writeByte(k.kind);
+                        out.writeUTF(String.valueOf(name(k)));
                     } else out.writeInt(n);
                     record(out, k.damage, k.tag, counts[i]);
                 }
                 for (Folio.Lost l : lost) {
                     out.writeInt(-2);
+                    out.writeByte(l.kind);
                     out.writeUTF(l.name);
                     record(out, l.damage, l.tag, l.count);
                 }
@@ -182,6 +186,16 @@ public final class Folios {
         }
     }
 
+    private static String name(AdnKey k) {
+        return k.kind == AdnKey.ITEM ? Item.itemRegistry.getNameForObject(k.item) : k.kind == AdnKey.FLUID ? FluidRegistry.getFluidName((Fluid) k.what) : k.aspect();
+    }
+
+    private static Object what(int kind, String name) {
+        if (kind == AdnKey.ITEM) return Item.itemRegistry.getObject(name);
+        if (kind == AdnKey.FLUID) return FluidRegistry.getFluid(name);
+        return AdnEssentia.known(name) ? name.intern() : null;
+    }
+
     private static void record(DataOutputStream out, int damage, NBTTagCompound tag, long count) throws IOException {
         out.writeInt(damage);
         out.writeLong(count);
@@ -191,33 +205,41 @@ public final class Folios {
 
     private static Folio read(File file, UUID id) {
         try (DataInputStream in = new DataInputStream(new BufferedInputStream(new GZIPInputStream(Files.newInputStream(file.toPath()), 8192), 1 << 16))) {
-            if (in.readInt() != MAGIC || in.readInt() != VERSION) throw new IOException("not a folio of this version");
+            int version = in.readInt() == MAGIC ? in.readInt() : 0;
+            if (version < 1 || version > VERSION) throw new IOException("not a folio of this version");
             Folio f = new Folio(id, in.readInt());
             int n = in.readInt();
             List<String> names = new ArrayList<>();
-            List<Item> items = new ArrayList<>();
+            List<Object> things = new ArrayList<>();
+            List<Integer> kinds = new ArrayList<>();
             for (int i = 0; i < n; i++) {
                 int at = in.readInt();
                 String name;
-                Item item;
+                Object what;
+                int kind;
                 if (at >= 0) {
                     name = names.get(at);
-                    item = items.get(at);
+                    what = things.get(at);
+                    kind = kinds.get(at);
                 } else {
+                    kind = version < 2 ? AdnKey.ITEM : in.readByte();
+                    if (kind < 0 || kind >= AdnKey.KINDS) throw new IOException("no such kind: " + kind);
                     name = in.readUTF();
-                    item = (Item) Item.itemRegistry.getObject(name);
+                    what = what(kind, name);
                     if (at == -1) {
                         names.add(name);
-                        items.add(item);
+                        things.add(what);
+                        kinds.add(kind);
                     }
                 }
                 int damage = in.readInt();
                 long count = in.readLong();
                 NBTTagCompound tag = in.readBoolean() ? CompressedStreamTools.func_152456_a(in, NBTSizeTracker.field_152451_a) : null;
                 if (count <= 0) continue;
-                f.used += count;
-                if (item == null) {
+                f.used[kind] += count;
+                if (what == null) {
                     Folio.Lost l = new Folio.Lost();
+                    l.kind = kind;
                     l.name = name;
                     l.damage = damage;
                     l.tag = tag;
@@ -225,7 +247,7 @@ public final class Folios {
                     f.lost.add(l);
                     continue;
                 }
-                AdnKey k = new AdnKey(item, damage, tag);
+                AdnKey k = new AdnKey(what, damage, tag);
                 Folio.Cell c = f.cells.get(k);
                 if (c == null) f.cells.put(k, new Folio.Cell(f, k, count));
                 else c.count += count;

@@ -90,7 +90,7 @@ final class LineSelfTest {
             double faster = 1e9, use = 0;
             String s = "";
             for (GTRecipe r : (mode == 0 ? goodgenerator.api.recipe.GoodGeneratorRecipeMaps.preciseAssemblerRecipes : RecipeMaps.assemblerRecipes).getAllRecipes()) {
-                if (!r.mEnabled || r.mFakeRecipe || r.mHidden || r.mOutputs.length != 1 || r.mOutputs[0] == null || mode == 1 && (r.mInputs.length > 9 || r.mFluidInputs.length > 1 || seen++ % 25 != 0)) continue;
+                if (!r.mEnabled || r.mFakeRecipe || r.mHidden || r.mOutputs.length != 1 || r.mOutputs[0] == null || mode == 1 && (r.mInputs.length > 9 || r.mFluidInputs.length > 1 || seen++ % 25 != 0 && r.mOutputs[0].stackSize <= 9 * r.mOutputs[0].getMaxStackSize())) continue;
                 if (r.mEUt > ItemVoltageCore.volts(9)) { // a UHV floor lets a better core use its own voltage
                     above++;
                     if (r.mEUt > ItemVoltageCore.volts(ItemVoltageCore.MAX)) continue;

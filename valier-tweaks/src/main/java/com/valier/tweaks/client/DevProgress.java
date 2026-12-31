@@ -109,8 +109,49 @@ public final class DevProgress {
             if (n > 600) break;
         }
         for (int i = 0; i < 9; i++) p.inventory.setInventorySlotContents(i, new ItemStack(ModBlocks.folio, 1, i));
-        for (int i = 0; i < 3; i++) p.inventory.setInventorySlotContents(9 + i, new ItemStack(ModBlocks.adn, 1, i));
+        for (int i = 0; i < 4; i++) p.inventory.setInventorySlotContents(9 + i, new ItemStack(ModBlocks.adn, 1, i));
+        p.inventory.setInventorySlotContents(13, new ItemStack(ModBlocks.thread));
         ((com.valier.tweaks.adn.TileGlass) w.getTileEntity(6, y0, 0)).matrix[4] = new ItemStack(Blocks.log, 7);
+        // Envoys: one free, one among machines, one without a Loom
+        adn(w, p, 10, 0, 3, 2, 0);
+        adn(w, p, 14, 0, 3, 2, 0);
+        adn(w, p, 10, 8, 3, 2, 1);
+        MachineShots.solo(w, 13, y0, 0, SoloKind.REACTOR, 2);
+        MachineShots.solo(w, 15, y0, 0, SoloKind.ASSEMBLER, 2);
+        MachineShots.solo(w, 14, y0 + 1, 0, SoloKind.BENDER, 2);
+        for (int at : new int[] { 10, 14 }) {
+            net.minecraft.tileentity.TileEntity m = w.getTileEntity(at, y0, 0);
+            Object log = new ItemStack(Blocks.log), plank = new ItemStack(Blocks.planks), stick = new ItemStack(net.minecraft.init.Items.stick);
+            teach(m, p, true, log);
+            teach(m, p, true, plank, null, null, plank);
+            teach(m, p, true, stick, null, stick, stick, stick, stick, stick, null, stick);
+            for (net.minecraft.item.Item i : new net.minecraft.item.Item[] { net.minecraft.init.Items.iron_ingot, net.minecraft.init.Items.gold_ingot, net.minecraft.init.Items.diamond, net.minecraft.init.Items.redstone,
+                net.minecraft.init.Items.emerald, net.minecraft.init.Items.coal, net.minecraft.init.Items.wheat }) {
+                Object o = new ItemStack(i);
+                teach(m, p, true, o, o, o, o, o, o, o, o, o);
+            }
+            for (int d = 0; d < 16; d++) teach(m, p, false, new ItemStack(Blocks.stained_hardened_clay, 1, d), new ItemStack(Blocks.wool, 1, d),
+                new ItemStack(Blocks.hardened_clay));
+        }
+        loom.manyInsert(new ItemStack(Blocks.log, 5000), 5000);
+        int part = 7;
+        for (net.minecraftforge.fluids.Fluid f : net.minecraftforge.fluids.FluidRegistry.getRegisteredFluids()
+            .values()) loom.fill(net.minecraftforge.common.util.ForgeDirection.UP, new net.minecraftforge.fluids.FluidStack(f, (part = part * 31 % 9973) * 100_000), true);
+        if (ModBlocks.essentiaBarrel != null) for (Object a : thaumcraft.api.aspects.Aspect.aspects.values()) loom.addToContainer((thaumcraft.api.aspects.Aspect) a, (part = part * 31 % 9973) * 900);
+        loom.manyInsert(new ItemStack(Blocks.hardened_clay, 5000), 5000);
+        for (int d = 0; d < 16; d++) loom.manyInsert(new ItemStack(Blocks.wool, 5000, d), 5000);
+    }
+
+    /** A table's recipe from its slots, or a machine's: the first is made of the others. */
+    private static void teach(net.minecraft.tileentity.TileEntity m, EntityPlayerMP p, boolean table, Object... of) {
+        net.minecraft.nbt.NBTTagCompound t = new net.minecraft.nbt.NBTTagCompound();
+        net.minecraft.nbt.NBTTagList in = new net.minecraft.nbt.NBTTagList(), out = new net.minecraft.nbt.NBTTagList();
+        for (int i = table ? 0 : 1; i < of.length; i++) in.appendTag(com.valier.tweaks.adn.AdnMessage.Write.in(of[i] instanceof net.minecraftforge.fluids.FluidStack ? 144 : 1, of[i] == null ? new Object[0] : new Object[] { of[i] }));
+        if (!table) out.appendTag(com.valier.tweaks.adn.AdnMessage.Write.out(4, of[0]));
+        t.setBoolean("Table", table);
+        t.setTag("In", in);
+        t.setTag("Out", out);
+        com.valier.tweaks.adn.EnvoyMenu.teach(m, p, t);
     }
 
     private static void adn(WorldServer w, EntityPlayerMP p, int x, int z, int kind, int facing, int row) {
@@ -134,9 +175,21 @@ public final class DevProgress {
             view("adn-7-turned", 30, 3.6, -5, 0, 24, 5000, 0);
             view("adn-8-back", 4, 2.6, 6, 180, 18, 5000, 0);
             view("adn-menu-glass", 6, 3, -4, 0, 10, 5000, 1);
+            view("adn-menu-tab-fluids", 6, 3, -4, 0, 10, 5000, 22);
+            view("adn-menu-tab-essentia", 6, 3, -4, 0, 10, 5000, 23);
+            view("adn-menu-tab-crafting", 6, 3, -4, 0, 10, 5000, 24);
+            view("adn-menu-tab-all", 6, 3, -4, 0, 10, 5000, 20);
             view("adn-menu-vault", 0, 3, -4, 0, 10, 5000, 2);
             view("adn-menu-loom", 4, 3, -4, 0, 10, 5000, 3);
             view("adn-menu-dark", 6, 3, 4, 0, 10, 5000, 4);
+            view("adn-9-envoy", 10.6, 2.1, -2.1, 0, 22, 5000, 0);
+            view("adn-9-machines", 12.6, 2.6, -3, -15, 22, 5000, 0);
+            view("adn-9-night", 12.6, 2.6, -3, -15, 22, 13400, 0);
+            view("adn-menu-envoy", 10, 3, -4, 0, 10, 5000, 5);
+            view("adn-menu-envoy-machines", 14, 3, -4, 0, 10, 5000, 9);
+            view("adn-menu-ask", 6, 3, -4, 0, 10, 5000, 6);
+            view("adn-menu-plan", 6, 3, -4, 0, 10, 5000, 7);
+            view("adn-menu-jobs", 6, 3, -4, 0, 10, 5000, 8);
             return;
         }
         if (TIERS) {
@@ -182,8 +235,8 @@ public final class DevProgress {
         if (ADN) {
             if (!adnLaid) network(w, p);
             adnLaid = true;
-            int a = ask, x = a == 2 ? 0 : a == 3 ? 4 : 6;
-            if (a != done && a >= 1 && a <= 4) p.openGui(ValierTweaks.instance, ValierGui.ADN, w, x, y0, a == 4 ? 8 : 0);
+            int a = ask, x = a == 2 ? 0 : a == 3 ? 4 : a == 5 ? 10 : a == 9 ? 14 : 6;
+            if (a != done && a >= 1 && a <= 9) p.openGui(ValierTweaks.instance, ValierGui.ADN, w, x, y0, a == 4 ? 8 : 0);
             done = a;
             return;
         }
@@ -492,14 +545,22 @@ public final class DevProgress {
         mc.gameSettings.hideGUI = want == 0;
         if (want == 0 && mc.currentScreen != null) mc.displayGuiScreen(null);
         if (in < 0) return;
-        if (in == 2 && want > 0 && want < 10) ask = want;
-        if (in == 2 && want >= 10) mc.displayGuiScreen(new Items(want - 10));
+        boolean tab = ADN && want >= 20;
+        if (in == (want < 5 ? 2 : 8) && want > 0 && (want < 10 || tab)) ask = tab ? 1 : want;
+        if (tab && in == 24 && mc.currentScreen instanceof GuiGlass) ((GuiGlass) mc.currentScreen).pictureTab(want - 20);
+        if (in == 2 && want >= 10 && !tab) mc.displayGuiScreen(new Items(want - 10));
         if (want > 0 && in > 4) org.lwjgl.input.Mouse.setCursorPosition(mc.displayWidth - 20, 20);
-        if (in < 30) return;
+        if (want >= 6 && want < 9 && mc.currentScreen instanceof GuiGlass) {
+            if (in == 20) ((GuiGlass) mc.currentScreen).picture(1, want == 8 ? net.minecraft.item.Item.getItemFromBlock(Blocks.stained_hardened_clay) : net.minecraft.item.Item.getItemFromBlock(Blocks.ladder));
+            if (in == 24 && want > 6 || in == 30 && want == 8) ((GuiGlass) mc.currentScreen).picture(2, null);
+        }
+        if (in < (want >= 5 ? 46 : 30)) return;
         ScreenShotHelper.saveScreenshot(mc.mcDataDir, "progress-" + v[0] + ".png", mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
         ValierTweaks.LOG.info("[DevProgress] screenshot " + v[0]);
         if (want > 0 && mc.currentScreen != null) mc.thePlayer.closeScreen();
+        if (tab || want == 1) ask = 0; // so that the same menu opens again
         shot++;
+        t = Math.min(t, 80 + shot * 34 - 4); // a menu may have taken longer
     }
 
     /** An item large with its tooltip, or all of them small and large. */

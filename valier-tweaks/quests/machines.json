@@ -8858,7 +8858,7 @@
     {
       "key": "machines.water_pump",
       "name": "§b§lA Spring Under Brass",
-      "desc": "§eTry it§r\nForm the short steam frame over four still water sources in a square below its rear floor. Use the centre column and either side. Prime your boiler by hand and connect steam to the pump.\n\n§eCheck the result§r\nSend ordinary water back into the boiler, then branch to the washer. Close the water outlet until the buffer fills. The next stroke should wait.\n\n§eIf it stalls§r\nIf the pistons stay still, check every source block and the steam supply. Keep the steam and water routes separate.",
+      "desc": "§eWhy§r\nWater without end for boilers, washers and everything after them: 100 buckets a second from the shortest pump, 1,200 from the longest on x4 magic, for the same trickle of steam.\n\n§eTry it§r\nForm the short steam frame over four still water sources in a square below its rear floor. Use the centre column and either side. Prime your boiler by hand and connect steam to the pump.\n\n§eCheck the result§r\nSend ordinary water back into the boiler, then branch to the washer. Its own tank keeps 32,768 buckets; only when that is full does it wait.\n\n§eIf it stalls§r\nIf the pistons stay still, check every source block and the steam supply. Keep the steam and water routes separate.",
       "icon": {
         "id": "valiertweaks:steam_machine",
         "damage": 8

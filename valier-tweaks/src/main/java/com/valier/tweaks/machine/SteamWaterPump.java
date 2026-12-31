@@ -11,6 +11,8 @@ final class SteamWaterPump {
 
     static final int DRY = 6;
     static final int PERIOD = 10;
+    /** Water a tick for each block of its length after the first (25 before 2.25.0), and what its tank holds. */
+    static final int RATE = 250, CAP = 32_768_000;
     private static final FluidStack WATER = new FluidStack(FluidRegistry.WATER, 1);
 
     private SteamWaterPump() {}
@@ -57,7 +59,7 @@ final class SteamWaterPump {
         boolean magic = level > 0 && b.charge >= cost;
         if (!magic) level = 0;
         int sections = b.length - 1;
-        int water = 25 * PERIOD * sections * TileRecipeMachine.MULT[level];
+        int water = RATE * PERIOD * sections * TileRecipeMachine.MULT[level];
         double factor = magic ? 1 - b.saving : 1;
         int steam = (int) Math.ceil(4 * PERIOD * sections * factor);
         if (b.add(b.fluidOut, WATER, water, false) != water) {
