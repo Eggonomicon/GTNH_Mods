@@ -71,6 +71,8 @@ final class GrandCrafting {
                 return new Object[] { 3, SmelteryWork.donor(), ItemList.Electric_Pump_HV };
             case DECAY:
                 return new Object[] { 4, DecayWork.donor(), ItemList.Conveyor_Module_EV };
+            case DAYSTAR:
+                return new Object[] { 10, DaystarWork.donor(), ItemList.Emitter_UEV };
             case STARDOCK:
                 return new Object[] { 9, DockWork.donor(), ItemList.SpaceElevatorModuleMinerT1 };
             case STILLPOINT:
@@ -989,7 +991,7 @@ final class GrandCrafting {
                 continue;
             }
             if (k == GrandKind.QUANTUM && !QuantumWork.available() || k == GrandKind.ARENA && !ArenaWork.available() || k == GrandKind.DECAY && !DecayWork.available() || k == GrandKind.SMELTERY && !SmelteryWork.available()
-                || k == GrandKind.PLASMA && !PlasmaWork.available() || k == GrandKind.COLLIDER && !CollideWork.available() || k == GrandKind.CHIPWORKS && !ChipWork.available() || k == GrandKind.STILLPOINT && !StillWork.available() || k == GrandKind.STARDOCK && !DockWork.available()) continue;
+                || k == GrandKind.PLASMA && !PlasmaWork.available() || k == GrandKind.COLLIDER && !CollideWork.available() || k == GrandKind.CHIPWORKS && !ChipWork.available() || k == GrandKind.STILLPOINT && !StillWork.available() || k == GrandKind.STARDOCK && !DockWork.available() || k == GrandKind.DAYSTAR && !DaystarWork.available()) continue;
             Object[] o = of(k);
             int t = (Integer) o[0];
             if (k == GrandKind.STILLPOINT) { // what stills the fluids and what builds with them

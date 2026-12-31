@@ -44,6 +44,7 @@ public final class PowerRules {
 
     static int floor(MachineKind k) {
         if (xl(k) > 0) return xl(k);
+        if (k == GrandKind.DAYSTAR) return 10;
         if (k == GrandKind.UNIVERSAL_ENGINE) return 6;
         if (k == GrandKind.ROCKETDYNE) return 5;
         if (k == GrandKind.NEUTRAL_ENGINE) return 4;
@@ -74,7 +75,7 @@ public final class PowerRules {
 
     public static boolean source(MachineKind k) {
         if (xl(k) > 0) return true;
-        if (k == GrandKind.UNIVERSAL_ENGINE) return true;
+        if (k == GrandKind.UNIVERSAL_ENGINE || k == GrandKind.DAYSTAR) return true;
         if (k == GrandKind.ROCKETDYNE) return true;
         if (k == GrandKind.LFTR) return true;
         if (k == GrandKind.NEUTRAL_ENGINE) return true;
@@ -107,6 +108,7 @@ public final class PowerRules {
     static int packets(MachineKind k, int mode, boolean input) {
         if (xl(k) > 0) return input ? 0 : 16;
         if (k == GrandKind.UNIVERSAL_ENGINE) return input ? 0 : 16;
+        if (k == GrandKind.DAYSTAR) return input ? 0 : 4096;
         if (k == GrandKind.ROCKETDYNE) return input ? 0 : 16;
         if (k == GrandKind.NEUTRAL_ENGINE) return input ? 0 : 1; // nameplate alone. Actual fitted amps govern send.
         if (k == GrandKind.LFTR) return input ? 0 : 32;
@@ -119,7 +121,7 @@ public final class PowerRules {
 
     static long voltage(MachineKind k, int mode, long rated, boolean input) {
         if (xl(k) > 0) return input ? 0 : rated;
-        if (k == GrandKind.UNIVERSAL_ENGINE) return input ? 0 : rated;
+        if (k == GrandKind.UNIVERSAL_ENGINE || k == GrandKind.DAYSTAR) return input ? 0 : rated;
         if (k == GrandKind.ROCKETDYNE) return input ? 0 : rated;
         if (k == GrandKind.LFTR) return 0; // Only an active fuel ticket supplies voltage.
         if (solar(k)) return !input && k == SoloKind.SOLAR_PANEL ? 8 : 0;

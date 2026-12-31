@@ -357,6 +357,12 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "To essentia barrels by the Essentia to tag, or by tube from a hatch. No aura node, no flux.");
             return;
         }
+        if (k == GrandKind.DAYSTAR) {
+            tip.add(g + "UEV+ | The Dyson Swarm Ground Unit in 9 x 9 blocks, for twice the EU a module.");
+            tip.add(l + "No computer, half the modules lost, half the coolant, and full sun in any dimension.");
+            tip.add(l + "Power leaves by the front or goes to your wireless network. Recall gives the modules back.");
+            return;
+        }
         if (k == GrandKind.STARDOCK) {
             tip.add(g + "UV+ | The Space Elevator's Assembler, Mining and Pumping modules in one, and no elevator.");
             tip.add(l + "At least twice as fast as GregTech's best for its core, for half the EU or less.");

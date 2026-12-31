@@ -138,7 +138,8 @@ public enum GrandKind implements MachineKind {
     COLLIDER("celestial_collider", "Celestial Collider", 0x7CB8FF, 0, true, 1, 1, 1),
     CHIPWORKS("runelight_chipworks", "Runelight Chipworks", 0x8CFFC0, 1, true, 1, 1, 1),
     STILLPOINT("stillpoint_forge", "Stillpoint Forge", 0x9FDCFF, 1, true, 1, 1, 1),
-    STARDOCK("starward_dock", "Starward Dock", 0x7FA8FF, 1, true, 1, 1, 1);
+    STARDOCK("starward_dock", "Starward Dock", 0x7FA8FF, 1, true, 1, 1, 1),
+    DAYSTAR("daystar_array", "Daystar Array", 0xFFB347, 1, true, 0, 1, 0, "Front", "Wireless", "Recall");
 
     /** The Cinder Manufactory's furnace. */
     static final int SMELT = 3;
@@ -362,6 +363,8 @@ public enum GrandKind implements MachineKind {
                 return "EV+. Dusts that decay, whole loads in seconds. Alpha decay leaves helium.";
             case SMELTERY:
                 return "HV+. Whole loads of items and fluids into essentia, whatever they are. No aura node.";
+            case DAYSTAR:
+                return "UEV+. Dyson Swarm Modules and Gelid Cryotheum. Power to the front or to your wireless network.";
             case STARDOCK:
                 return "UV+. Put a space part, a fluid cell or an ore under Make: it builds, pumps or sends drones.";
             case STILLPOINT:

@@ -214,7 +214,7 @@ abstract class DrawerWork extends GrandWork {
         }
     }
 
-    private static void drop(TileGrandMachine m, ItemStack s) {
+    static void drop(TileGrandMachine m, ItemStack s) {
         m.getWorldObj().spawnEntityInWorld(new EntityItem(m.getWorldObj(), m.xCoord + .5, m.yCoord + .5, m.zCoord + .5, s));
     }
 

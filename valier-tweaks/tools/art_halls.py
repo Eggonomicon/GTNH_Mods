@@ -1055,4 +1055,58 @@ def dock():
                    '.....##..##.....', '....########....', '...#.######.#...', '..##.######.##..', '..#...####...#..', '......#..#......', '#......##......#', '################'])
 
 
+
+def daystar():
+    """A small sun held over a basin of brass, eight mirrors like petals around it, and the sails that catch its light."""
+    m = Model('daystar_array', 9, 5, 9, 0xFFA030)
+    c = 72
+    m.plate(144, 144)
+    m.panel(c)
+    # the basin: three steps, a ring of fire, and the cup below the sun
+    m.tube('hull_dark', Y, c, 0, c, 9, 14, 50, 47, sides=32)
+    m.tube('gold', Y, c, 0, c, 13.4, 15, 47.6, sides=32)
+    m.tube('hull', Y, c, 0, c, 15, 19, 34, 31, sides=32)
+    m.tube('gold', Y, c, 0, c, 18.4, 20, 31.4, sides=32)
+    m.tube('steel', Y, c, 0, c, 20, 27, 14, 9, sides=16)
+    m.tube('hull_dark', Y, c, 0, c, 27, 34, 6, 6, sides=16)
+    m.tube('gold', Y, c, 0, c, 33, 38, 7, 15, inner=0, sides=16)
+    m.part = 3
+    m.tube('glow', Y, c, 0, c, 14.6, 15.6, 42, inner=39.6, sides=32, light=0xFF8A18)
+    m.tube('glow', Y, c, 0, c, 19.6, 20.6, 24, inner=22, sides=32, light=0xFF8A18)
+    m.part = 0
+    # eight mirrors, each a petal of three leaves that lean outward
+    for k in range(8):
+        a = (k + .5) * math.pi / 4
+        ca, sa = math.cos(a), math.sin(a)
+        for n, (r, y0, y1, w) in enumerate(((44, 14, 30, 6.4), (50, 26, 46, 8), (55.4, 42, 64, 6.4))):
+            x, z = c + r * ca, c + r * sa
+            m.tube('hull_dark', Y, x, 0, z, y0, y1, w, w - 1, sides=6)
+            xi, zi = c + (r - 2.2) * ca, c + (r - 2.2) * sa
+            m.tube('steel', Y, xi, 0, zi, y0 + 1, y1 - 1, w - .6, w - 1.6, sides=6)
+            m.tube('gold', Y, x, 0, z, y1 - 1, y1 + .8, w - .4, sides=6)
+        x, z = c + 55.4 * ca, c + 55.4 * sa
+        m.crystal('glow', x, 64.8, 74, z, 2.2, 0xFFA030)
+        m.crystal('glow', c + 46.4 * ca, 32, 42, c + 46.4 * sa, 1.8, 0xFFA030)
+    # the sun
+    m.part = 3
+    ball(m, 'glow', c, 57, c, 14, n=10, sides=24)
+    m.part = 0
+    # sails: an inner ring one way, an outer ring the other
+    for part, turn, r, y, n in ((1, 3, 21, 57, 6), (2, -2, 31, 57, 10)):
+        m.part = part
+        m.m[part] = [0, Y, c, 0, c, turn]
+        m.tube('gold', Y, c, 0, c, y - .7, y + .7, r + .7, inner=r - .7, sides=32)
+        for k in range(n):
+            a = k * 2 * math.pi / n
+            x, z = c + r * math.cos(a), c + r * math.sin(a)
+            m.tube('steel', Y, x, 0, z, y - 5, y + 5, 2.8, 2.8, sides=6)
+            m.tube('gold', Y, x, 0, z, y - 6, y - 5, 3.2, sides=6)
+            m.tube('gold', Y, x, 0, z, y + 5, y + 6, 3.2, sides=6)
+    m.crown([(c, 57, c, 5)] + [(c + 55.4 * math.cos((k + .5) * math.pi / 4), 74, c + 55.4 * math.sin((k + .5) * math.pi / 4), 1.6) for k in range(8)])
+    m.save()
+    glyph(m.name, ['.......##.......', '..#....##....#..', '...#........#...', '......####......', '....########....', '...###....###...', '...##......##...', '##.##..##..##.##',
+                   '##.##..##..##.##', '...##......##...', '...###....###...', '....########....', '......####......', '...#........#...', '..#....##....#..', '.......##.......'])
+
+
 dock()
+daystar()

@@ -61,7 +61,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock };
+        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar };
         for (Part q : LAST > 0 ? java.util.Arrays.copyOfRange(all, all.length - LAST, all.length) : all) {
             l.nanos = l.steps = 0;
             try {
@@ -3732,6 +3732,137 @@ final class LateSelfTest {
         g.filter[0] = gregtech.api.enums.Materials.Helium3.getCells(1);
         step(0);
         check(says != null && says.startsWith("Lacks 1 ") && String.valueOf(w.note(g)).contains("UHV"), "Starward Dock: says what it lacks (" + says + "; " + w.note(g) + ")");
+    }
+
+    // ---- the Daystar Array ---------------------------------------------------------------------------------------------------------
+
+    /** GregTech's own loss of n modules in an hour, with all the computation that it takes. */
+    private static double swarmLoss(int n) {
+        gtnhintergalactic.config.IGConfig.DysonSwarm c = gtnhintergalactic.config.IGConfig.dysonSwarm;
+        return n * 2.0 * c.destroyModuleChance / (Math.exp(-c.destroyModuleA * (n - 1)) + Math.exp(c.destroyModuleB * Math.min(100_000, c.destroyModuleMaxCPS)));
+    }
+
+    private void daystar() {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.DAYSTAR);
+        GrandWork w = (GrandWork) SoloWork.of(GrandKind.DAYSTAR);
+        gtnhintergalactic.config.IGConfig.DysonSwarm c = gtnhintergalactic.config.IGConfig.dysonSwarm;
+        net.minecraftforge.fluids.Fluid cold = c.getCoolantStack().getFluid();
+        ItemStack module = gregtech.api.enums.ItemList.DysonSwarmModule.get(64);
+        Sink out = front(g);
+        out.amps = 1 << 20;
+
+        // Its modules go in by the slots and join the swarm, up to ten thousand; from a barrel by tag too
+        fresh(13);
+        boolean fits = g.canInsertItem(0, module, 1) && !g.canInsertItem(0, new ItemStack(net.minecraft.init.Items.diamond), 1);
+        for (int i = 0; i < 400; i++) {
+            for (int k = 0; k < TileRecipeMachine.IN; k++) if (g.slots[k] == null) g.slots[k] = module.copy();
+            time();
+        }
+        int full = DaystarWork.swarm(g), waits = 0;
+        for (int k = 0; k < TileRecipeMachine.IN; k++) if (g.slots[k] != null) waits += g.slots[k].stackSize;
+        check(fits && full == c.maxModules && full == 10_000 && waits == 9 * 64 - 10_000 % 64, "Daystar Array: takes " + full + " modules and leaves the rest where they are (" + waits + ", takes modules alone: " + fits + ")");
+        check(g.status == TileSoloMachine.LACKS && out.got == 0 && String.valueOf(w.note(g)).startsWith("Lacks "), "Daystar Array: without coolant it rests (" + w.note(g) + ")");
+        java.util.Arrays.fill(g.slots, 0, TileRecipeMachine.IN, null);
+
+        // An hour of each number of modules beside GregTech's with all the computation it takes; and on magic
+        String bad = "";
+        for (int n : new int[] { 1, 100, 1000, 10_000 }) for (int level = 0; level < 4; level += 3) {
+            fresh(13);
+            g.own.setInteger(DaystarWork.SWARM, n);
+            g.fluidIn[0] = new FluidStack(cold, 60_000_000);
+            out.got = 0;
+            nanos = steps = 0;
+            double used = 0;
+            for (int i = 0; i < 72_000; i++) {
+                g.charge = level > 0 ? 10_000 : 0;
+                g.overclock = level;
+                time();
+                used += level > 0 ? 10_000 - g.charge : 0;
+                if (i == 30_000) {
+                    reload();
+                    g.cleanroom = CLEAN;
+                }
+            }
+            double theirs = 72_000.0 * n * c.euPerModule, lost = n - DaystarWork.swarm(g) + g.own.getDouble(DaystarWork.WORN), coolant = 60_000_000 - (g.fluidIn[0] == null ? 0 : g.fluidIn[0].amount);
+            SelfTest.log(String.format("RIVAL Daystar Array x%d, %d modules: %.3f GEU a tick (GregTech's %.3f), %.2f modules lost an hour (%.2f with 100,000 computation a second), %.0f mB of coolant (%d), %.2f magic a tick, %.2f us a tick",
+                level + 1, n, out.got / 72_000.0 / 1e9, theirs / 72_000 / 1e9, lost, swarmLoss(n), coolant, c.coolantConsumption, used / 72_000, nanos / 1000.0 / steps));
+            double more = out.got / theirs / (1 + level);
+            if (more < 1.98 || more > 2.001 || lost > swarmLoss(n) * .51 + 1e-6 || lost < swarmLoss(n) * .45 || coolant > c.coolantConsumption * .51 || (used > 0) != (level > 0) || nanos / 1000.0 / steps > 20)
+                bad += String.format("%d modules x%d: %.3f times the EU, %.3f lost, %.0f coolant, %.1f magic; ", n, level + 1, more, lost, coolant, used);
+        }
+        check(bad.isEmpty(), "Daystar Array: an hour of 1 to 10,000 modules: twice the EU of GregTech's, half its losses at its most computation, half its coolant, four times that on magic, through a reload (" + bad + ")");
+
+        // Weak sun, a front that takes little, and nobody there
+        World world = t.world;
+        fresh(13);
+        double sun = DaystarWork.sun(world);
+        g.own.setInteger(DaystarWork.SWARM, 10_000);
+        g.fluidIn[0] = new FluidStack(cold, 60_000);
+        out.amps = 2;
+        out.got = 0;
+        for (int i = 0; i < 100; i++) {
+            g.charge = 10_000;
+            g.overclock = 3;
+            time();
+        }
+        double kept = g.charge;
+        check(sun >= 1 && out.got > 90 * 2 * ItemVoltageCore.volts(13) && kept == 10_000, "Daystar Array: a cable that takes 2 A gets 2 A, and no magic goes for what it doesn't take (" + out.got + ", " + kept + ")");
+        out.amps = 0;
+        for (int i = 0; i < 60; i++) time();
+        int cool = g.own.getInteger(DaystarWork.COOL);
+        for (int i = 0; i < 5000; i++) time();
+        check(g.status == TileRecipeMachine.FULL && g.own.getInteger(DaystarWork.COOL) == cool && DaystarWork.swarm(g) == 10_000, "Daystar Array: while nobody takes its EU nothing is used up (" + w.note(g) + ")");
+
+        // To the wireless network
+        java.util.UUID team = new java.util.UUID(0x5645L, 128), owner = g.owner;
+        gregtech.common.misc.WirelessNetworkManager.strongCheckOrAddUser(team);
+        gregtech.common.misc.WirelessNetworkManager.setUserEU(team, java.math.BigInteger.ZERO);
+        fresh(10);
+        g.owner = team;
+        g.setMode(DaystarWork.WIRELESS);
+        g.own.setInteger(DaystarWork.SWARM, 10_000);
+        g.fluidIn[0] = new FluidStack(cold, 60_000);
+        nanos = steps = 0;
+        for (int i = 0; i < 1200; i++) time();
+        double got = gregtech.common.misc.WirelessNetworkManager.getUserEU(team).doubleValue(), due = 1200.0 * 10_000 * 2 * c.euPerModule;
+        check(Math.abs(got / due - 1) < .02, String.format("Daystar Array: all of it to the wireless network, whatever the core (%.4g of %.4g EU, %.2f us a tick)", got, due, nanos / 1000.0 / steps));
+        gregtech.common.misc.WirelessNetworkManager.setUserEU(team, java.math.BigInteger.ZERO);
+        g.owner = owner;
+
+        // Recall, and broken with its modules
+        g.setMode(DaystarWork.RECALL);
+        int left = DaystarWork.swarm(g), back = 0;
+        boolean refuses = !g.canInsertItem(0, module, 1);
+        for (int i = 0; i < 600; i++) {
+            time();
+            for (int k = TileRecipeMachine.IN; k < TileRecipeMachine.IN + TileRecipeMachine.OUT; k++) if (g.slots[k] != null) {
+                back += DaystarWork.module(g.slots[k]) ? g.slots[k].stackSize : 0;
+                g.slots[k] = null;
+            }
+        }
+        check(back == left && left > 9900 && DaystarWork.swarm(g) == 0 && refuses, "Daystar Array: Recall gives them all back (" + back + " of " + left + ", takes none: " + refuses + ")");
+        g.own.setInteger(DaystarWork.SWARM, 9000);
+        net.minecraft.util.AxisAlignedBB box = net.minecraft.util.AxisAlignedBB.getBoundingBox(g.xCoord - 3, g.yCoord - 3, g.zCoord - 3, g.xCoord + 4, g.yCoord + 4, g.zCoord + 4);
+        for (Object o : world.getEntitiesWithinAABB(net.minecraft.entity.item.EntityItem.class, box)) ((net.minecraft.entity.item.EntityItem) o).setDead();
+        world.updateEntities();
+        DaystarWork.broken(g);
+        long in = 0, drops = 0;
+        for (Object o : world.getEntitiesWithinAABB(net.minecraft.entity.item.EntityItem.class, box)) {
+            net.minecraft.entity.item.EntityItem e = (net.minecraft.entity.item.EntityItem) o;
+            ItemStack s = e.getEntityItem();
+            drops++;
+            if (s.getItem() == Item.getItemFromBlock(com.valier.tweaks.ModBlocks.barrel)) {
+                NBTTagCompound store = s.getTagCompound().getCompoundTag(com.valier.tweaks.storage.BarrelClicks.ITEM_TAG).getCompoundTag("Store");
+                in += DaystarWork.module(ItemStack.loadItemStackFromNBT(store.getCompoundTag("Item"))) ? store.getLong("Amount") : 0;
+            }
+            e.setDead();
+        }
+        check(in == 9000 && drops == 1 && DaystarWork.swarm(g) == 0, "Daystar Array: broken, its modules drop in one barrel (" + in + " in " + drops + ")");
+        fresh(9);
+        g.own.setInteger(DaystarWork.SWARM, 10);
+        for (int i = 0; i < 40; i++) time();
+        check(g.status == TileSoloMachine.BETTER_CORE && String.valueOf(w.note(g)).contains("UEV"), "Daystar Array: needs a UEV core (" + w.note(g) + ")");
     }
 
     // ---- the Nightward ------------------------------------------------------------------------------------------------------------

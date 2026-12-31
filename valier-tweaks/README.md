@@ -1391,6 +1391,15 @@ What AE2 and its add-ons have and this hasn't: [the whole list](docs/adn-parity.
 
 By tag a machine still brings only what it can use soon, so it doesn't empty your barrels into itself. Pipes fill a tank to the top.
 
+## Daystar Array (2.25.0)
+
+![The Daystar Array](docs/screenshots-2250/daystar-array.png)
+
+- **Daystar Array** (9 x 9 x 5): instead of the Dyson Swarm Ground Unit. Twice the EU of every Dyson Swarm Module, up to 200 billion a tick from 10,000 of them.
+- No computer: it loses half the modules GregTech's loses with 100,000 computation a second. Half the coolant. At least full sun in any dimension, also in a personal one.
+- Its power leaves by the front, up to 4,096 A, or goes to the team's wireless EU network. While nobody takes it nothing is used up.
+- On magic up to x4 from the same modules and coolant. It takes 0.5 to 2 µs a tick.
+
 ## Starward Dock (2.25.0)
 
 ![The Starward Dock and its menu](docs/screenshots-2250/starward-dock.png)

@@ -419,7 +419,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.NEUTRAL_ENGINE) return 0;
         if (kind() == GrandKind.ACTIVE_TRANSFORMER) return 0;
         if (kind() == GrandKind.LAPOTRONIC) return MachineProfile.gregTech() ? LapotronicWork.requested(this, voltage) : 0;
-        if (kind() == GrandKind.UNIVERSAL_ENGINE) return 0;
+        if (kind() == GrandKind.UNIVERSAL_ENGINE || kind() == GrandKind.DAYSTAR) return 0;
         if (kind() == GrandKind.ROCKETDYNE) return 0;
         if (PowerRules.xl(kind()) > 0) return 0;
         if (kind() == GrandKind.HTGR) return MachineProfile.gregTech() && GasCooledWork.supply(this, voltage) ? amps() : 0;
@@ -453,7 +453,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.PROCESSION && (!MachineProfile.gregTech() || !ProcessionWork.supply(this, volts))) return 0;
         if (kind() == GrandKind.SOLAR_FACTORY && (!MachineProfile.gregTech() || !SolarFactoryWork.supply(this, volts))) return 0;
         if (kind() == GrandKind.NUCLEAR_SALT && (!MachineProfile.gregTech() || !NuclearSaltWork.supply(this, volts))) return 0;
-        if (kind() == GrandKind.UNIVERSAL_ENGINE) return 0;
+        if (kind() == GrandKind.UNIVERSAL_ENGINE || kind() == GrandKind.DAYSTAR) return 0;
         if (kind() == GrandKind.ROCKETDYNE) return 0;
         if (PowerRules.xl(kind()) > 0) return 0;
         if (kind() == GrandKind.HTGR && (!MachineProfile.gregTech() || !GasCooledWork.supply(this, volts))) return 0;
@@ -542,7 +542,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.NEUTRAL_ENGINE) return MachineProfile.gregTech() ? NeutralWork.capacity(this) : 0;
         if (kind() == GrandKind.ACTIVE_TRANSFORMER) return MachineProfile.gregTech() ? ActiveWork.capacity(this) : 0;
         if (kind() == GrandKind.LAPOTRONIC) return MachineProfile.gregTech() ? LapotronicWork.capacity(this) : 0;
-        if (kind() == GrandKind.UNIVERSAL_ENGINE) return 0;
+        if (kind() == GrandKind.UNIVERSAL_ENGINE || kind() == GrandKind.DAYSTAR) return 0;
         if (kind() == GrandKind.ROCKETDYNE) return 0;
         if (PowerRules.xl(kind()) > 0) return 0;
         if (kind() == GrandKind.LFTR) return 0;
@@ -677,6 +677,7 @@ public class TileGrandMachine extends TileSoloMachine {
         }
         if (ComponentSlots.drawers(kind()) && MachineProfile.gregTech()) DrawerWork.broken(this, DrawerWork.PARTS, "Nanites", "Haul");
         if (own.hasKey("Reserve49") && MachineProfile.gregTech()) CondenserWork.broken(this);
+        if (kind() == GrandKind.DAYSTAR && MachineProfile.gregTech()) DaystarWork.broken(this);
         super.dropAll();
     }
 
@@ -1001,7 +1002,7 @@ public class TileGrandMachine extends TileSoloMachine {
             updateAlarm();
             return;
         }
-        if (kind() == GrandKind.ROCKETDYNE || kind() == GrandKind.UNIVERSAL_ENGINE || kind() == GrandKind.LFTR || PowerRules.xl(kind()) > 0) {
+        if (kind() == GrandKind.ROCKETDYNE || kind() == GrandKind.UNIVERSAL_ENGINE || kind() == GrandKind.LFTR || kind() == GrandKind.DAYSTAR || PowerRules.xl(kind()) > 0) {
             SoloWork reactor = MachineProfile.gregTech() ? SoloWork.of(kind()) : null;
             if (reactor == null || job != null) {
                 status = STOPPED;
@@ -1248,7 +1249,7 @@ public class TileGrandMachine extends TileSoloMachine {
         super.show(t);
         if (status != RUNNING) t.setByte("O", (byte) 0);
         else if (PowerRules.xl(kind()) > 0) t.setByte("O", PowerRules.shown(true, level));
-        else if (kind() == GrandKind.UNIVERSAL_ENGINE) t.setByte("O", PowerRules.shown(true, level));
+        else if (kind() == GrandKind.UNIVERSAL_ENGINE || kind() == GrandKind.DAYSTAR) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.ROCKETDYNE) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.MICROWAVE_GRINDER) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.ALGAE_POND) t.setByte("O", PowerRules.shown(true, level));
