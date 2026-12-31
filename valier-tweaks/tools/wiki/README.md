@@ -10,7 +10,7 @@
 | `docs/wiki/data`, `docs/wiki/icons` | Exported from the game |
 
 For a new version: run `valiertweaks selftest all:wikiexport` on a test server (writes `wiki-items.json` and `wiki-flows.json`) and the dev client with `-PvalierPictures=wiki` for the icons, then
-`build_wiki.py --collect <folder of the two files> --icons <folder>`, and set `docs/wiki/version.txt`.
+`build_wiki.py --collect <folder of the two files> --icons <folder>`, and set `docs/wiki/version.txt`. Pages named in `docs/wiki/soon.txt` say that the server does not have them yet; at go-live delete that file and the same words in `home.md`.
 
 In the pages: `{{chain id}}`, `{{machines id id}}`, `{{resources A, B}}`, `{{recipe item}}`, `{{lessons prefix*}}`, `{{readme Chapter}}`, `{{flow A | @Provide | pipe | @Request | B}}`, `{{@Pull}}`, and `[text](lesson:key)`.
 

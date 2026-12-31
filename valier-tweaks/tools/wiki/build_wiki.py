@@ -677,12 +677,14 @@ class Site:
         side = "".join(f'<h4>{h}</h4><ul>' + "".join(f'<li><a href="{u}.html"{" class=on" if u == url else ""}>{t}</a></li>' for u, t in ls) + "</ul>" for h, ls in self.side)
         first = re.search(r"<p>(.*?)</p>", body, re.S)
         desc = re.sub(r"\s+", " ", re.sub("<[^>]+>", "", first[1]))[:150] if first else title
+        f = DOCS / "soon.txt"  # pages of machines the server doesn't have yet; delete it at go-live
+        soon = f'<div class="note">Comes with version {self.version}. It is not on the server yet.</div>' if f.exists() and url in f.read_text(encoding="utf-8").split() else ""
         page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} · Valier Wiki</title><meta name="description" content="{E(html.unescape(desc))}"><link rel="icon" href="icons/valiertweaks-machine_part-4.png"><script>try{{var t=localStorage.getItem("valier-theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script><link rel="stylesheet" href="style.css"></head><body>
 <header><a class="brand" href="index.html"><img src="icons/valiertweaks-machine_part-4.png" width="30" height="30" alt="">Valier Wiki</a>
 <div class="search"><input id="q" type="search" placeholder="Search machines, fluids, guides" aria-label="Search" autocomplete="off"><div id="hits" hidden></div></div><button id="theme" type="button" hidden></button></header>
 <div class="cols"><details class="side" id="side"><summary>Menu</summary><nav>{side}</nav></details>
-<main>{f'<div class="crumb">{crumb}</div>' if crumb else ''}<h1>{E(title)}</h1>{box}{toc}{body}</main></div>
+<main>{f'<div class="crumb">{crumb}</div>' if crumb else ''}<h1>{E(title)}</h1>{soon}{box}{toc}{body}</main></div>
 <footer>Valier Tweaks {self.version} for GT New Horizons 2.9.2. Written from the same texts as the in-game guide and quest book. Not an official GTNH or Mojang page.</footer>
 <script src="search.js" defer></script><script src="app.js" defer></script></body></html>"""
         (self.out / f"{url}.html").write_text(page, encoding="utf-8")
