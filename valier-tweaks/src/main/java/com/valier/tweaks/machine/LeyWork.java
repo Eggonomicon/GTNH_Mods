@@ -199,12 +199,11 @@ final class LeyWork extends GrandWork {
         if (w == null || w.isRemote) return;
         boolean second = m.clock % 20 == 0, running = m.status == TileRecipeMachine.RUNNING;
         if (!second && (m.mode == WIRELESS || !running)) return; // the last second's stands
-        PowerLedger l = m.ledger();
         m.changed = false;
         m.used = 0;
         m.level = 0;
         m.onMagic = false;
-        l.sent = 0;
+        if (m.ledger != null) m.ledger.sent = 0;
         int ticks = m.mode == WIRELESS ? 20 : 1;
         if (second && !running && m.own.getInteger(HEAT) > 0) m.own.setInteger(HEAT, Math.max(0, m.own.getInteger(HEAT) - 80)); // it cools
         if (m.tier() < MIN_TIER || m.mode == WIRELESS && m.tier() < WIRELESS_TIER) {
@@ -248,7 +247,7 @@ final class LeyWork extends GrandWork {
         m.level = paid;
         m.onMagic = paid > 0;
         m.status = TileRecipeMachine.RUNNING;
-        l.sent = sent / ticks;
+        m.ledger().sent = sent / ticks;
         m.saveSoon();
     }
 

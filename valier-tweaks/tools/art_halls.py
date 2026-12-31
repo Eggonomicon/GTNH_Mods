@@ -83,8 +83,11 @@ class Model:
         (OUT / 'art' / (self.name + '.json')).write_text(json.dumps(o, separators=(',', ':')), encoding='utf-8')
         i = OUT / 'art/index.json'
         index = json.loads(i.read_text(encoding='utf-8'))
-        if self.name not in index['models']:
-            index['models'].append(self.name)
+        skins = [k for k in self.n if (OUT / 'textures/blocks/art' / (k + '.png')).exists() and k not in index['skins']]
+        if self.name not in index['models'] or skins:
+            index['skins'] += skins
+            if self.name not in index['models']:
+                index['models'].append(self.name)
             i.write_text(json.dumps(index, separators=(',', ':')), encoding='utf-8')
         print(self.name, [len(p) for p in self.p], self.n)
 
