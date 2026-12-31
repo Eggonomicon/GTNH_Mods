@@ -270,6 +270,7 @@ final class SteamRecipes {
     static java.util.Set<String> neiPages(String handler) {
         java.util.Set<String> l = new java.util.LinkedHashSet<>();
         l.add(handler);
+        Object made = gregtech.api.recipe.RecipeCategories.arcFurnaceRecycling; // GregTech makes them only when first asked for
         for (gregtech.api.recipe.RecipeCategory c : gregtech.api.recipe.RecipeCategory.ALL_RECIPE_CATEGORIES.values()) if (c.recipeMap != null && handler.equals(c.recipeMap.unlocalizedName)) l.add(c.unlocalizedName);
         return l;
     }
