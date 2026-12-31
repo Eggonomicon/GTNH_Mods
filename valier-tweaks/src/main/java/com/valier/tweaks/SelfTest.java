@@ -142,6 +142,9 @@ public final class SelfTest {
 
     private static void next() {
         String step = queue.poll();
+        // An autosave lets every chunk without a player go, and with it a network test's ground, halfway through it
+        boolean still = step != null && step.startsWith("adn") && !step.endsWith("save") && !step.endsWith("load");
+        for (net.minecraft.world.WorldServer w : net.minecraft.server.MinecraftServer.getServer().worldServers) if (w != null) w.levelSaving = still;
         if (step == null) {
             log("RUN DONE: " + allSteps + " steps, " + (allPassed + allFailed) + " checks, " + failedSteps.size()
                 + " failed steps " + failedSteps);
