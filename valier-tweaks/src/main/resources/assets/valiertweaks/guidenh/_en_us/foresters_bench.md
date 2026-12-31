@@ -26,7 +26,7 @@ Six of Forestry's machines in one block. Every recipe costs **half the energy**,
 ## Running it
 
 1. Give it EU by cable or from the Valier Grid. A better [Voltage Core](voltage_cores.md) does more at once.
-2. Choose the machine at the top of its menu.
+2. Choose the machine with the button to the right of **Make**. Its tip shows the whole name.
 3. Put in the parts by hand, by pipe, or name their barrels in **Items from**. Name a fluid barrel in **Fluid from**.
 
 ## On magic

@@ -24,7 +24,7 @@ Four of EnderIO's machines in one block. **Nothing wears out**, every recipe cos
 ## Running it
 
 1. Give it EU by cable or from the Valier Grid. A better [Voltage Core](voltage_cores.md) does more at once.
-2. Choose the machine at the top of its menu.
+2. Choose the machine with the button to the right of **Make**. Its tip shows the whole name.
 3. Put in the parts by hand, by pipe, or name their barrels in **Items from**.
 4. If two recipes want the same parts, put the one you want under **Make**.
 

@@ -18,7 +18,7 @@ Binds souls as EnderIO's Soul Binder does, on **half the experience** and **half
 
 1. Give it EU by cable or from the Valier Grid. Binding a spawner takes 3 million EU, so an **EV** [Voltage Core](voltage_cores.md) or better saves you a long wait.
 2. Put in **filled Soul Vials**. Vials of the same mob are done together.
-3. Put in **what the soul goes into**. NEI shows what each soul fits.
+3. Put in **what the soul goes into**. NEI shows what each soul fits. Villagers and iron golems can't go into a spawner: that is EnderIO's own rule.
 4. Pipe in **liquid experience**, or name a fluid barrel in **Fluid from**.
 
 The bound things and the **empty vials** come out together.
