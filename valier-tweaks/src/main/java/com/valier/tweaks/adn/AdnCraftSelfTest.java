@@ -115,7 +115,8 @@ public final class AdnCraftSelfTest {
             planning();
             furnace();
             greg();
-            mould();
+            mould(false);
+            mould(true);
             many();
             ours();
             far();
@@ -518,16 +519,19 @@ public final class AdnCraftSelfTest {
     BaseMetaTileEntity solid, melter;
     AdnKey molten;
 
-    private void mould() {
-        stage("fluid out, then fluid in with a mould", 6000, () -> {
-            melter = gt(world, bx + 8, y, bz + 1, ItemList.Machine_HV_FluidExtractor.get(1));
-            solid = gt(world, bx + 10, y, bz + 1, ItemList.Machine_HV_FluidSolidifier.get(1));
+    /** @param two one that gives a thing beside its fluid, such as the nuggets from a restrictive pipe. */
+    private void mould(boolean two) {
+        int z = two ? bz + 24 : bz + 1;
+        AdnKey[] fluid = new AdnKey[1];
+        stage(two ? "a thing and a fluid out" : "fluid out, then fluid in with a mould", 6000, () -> {
+            melter = gt(world, bx + 8, y, z, ItemList.Machine_HV_FluidExtractor.get(1));
+            solid = gt(world, bx + 10, y, z, ItemList.Machine_HV_FluidSolidifier.get(1));
             powered.add(melter);
             powered.add(solid);
             GTRecipe out = null, in = null;
             for (GTRecipe r : RecipeMaps.fluidExtractionRecipes.getAllRecipes()) {
                 if (r.mEUt > 32 || r.mFluidOutputs == null || r.mFluidOutputs.length != 1 || r.mInputs.length != 1 || r.mInputs[0] == null || r.mInputs[0].stackSize != 1 || r.mInputs[0].hasTagCompound()
-                    || r.mFluidOutputs[0].amount < 144 || r.mFluidOutputs[0].amount > 1000) continue;
+                    || (r.mOutputs != null && r.mOutputs.length > 0 && r.mOutputs[0] != null) != two || r.mFluidOutputs[0].amount < 144 || r.mFluidOutputs[0].amount > 1000) continue;
                 FluidStack f = r.mFluidOutputs[0].copy();
                 f.amount = 8000;
                 GTRecipe s = RecipeMaps.fluidSolidifierRecipes.findRecipeQuery()
@@ -541,25 +545,29 @@ public final class AdnCraftSelfTest {
                 break;
             }
             if (out == null) throw new IllegalStateException("no metal to melt at LV");
-            TileEnvoy a = envoy(bx + 8, y, bz + 2), b = envoy(bx + 10, y, bz + 2);
-            Rite melt = melted = learn(a, out), cast = learn(b, in);
+            TileEnvoy a = envoy(bx + 8, y, z + 1), b = envoy(bx + 10, y, z + 1);
+            Rite melt = learn(a, out), cast = learn(b, in);
             check(cast.tools.length == 1, "the mould is known as a thing that stays in the machine: " + (cast.tools.length > 0 ? cast.tools[0].title() : "none"));
             ((IInventory) solid).setInventorySlotContents(((gregtech.api.metatileentity.implementations.MTEBasicMachine) solid.getMetaTileEntity()).getInputSlot(), ItemList.Shape_Mold_Ingot.get(1));
-            molten = melt.makes();
+            fluid[0] = AdnKey.of(out.mFluidOutputs[0]);
+            if (!two) {
+                melted = melt;
+                molten = fluid[0];
+            }
             net.insert(out.mInputs[0], 12, false);
             made = cast;
-            SelfTest.log("adncraft: " + out.mInputs[0].getDisplayName() + " to " + molten.title() + " to " + cast.makes()
+            SelfTest.log("adncraft: " + out.mInputs[0].getDisplayName() + " to " + melt.makes().title() + (two ? " and " + fluid[0].title() : "") + " to " + cast.makes()
                 .title());
             before = has(cast.makes());
             if (melt.in[0].equals(cast.makes())) before = 0;
-            job = make(molten, 3 * melt.make[0]);
+            job = make(fluid[0], 3 * out.mFluidOutputs[0].amount);
         }, () -> net.jobs.isEmpty(), () -> {
-            check(has(molten) == job.count, "a fluid is made and fetched from the machine's tank: " + has(molten) + " mB");
+            check(has(fluid[0]) == job.count, "a fluid is made and fetched from the machine's tank: " + has(fluid[0]) + " mB");
         });
-        stage("cast in a mould", 6000, () -> {
+        stage(two ? "cast from the second thing it gave" : "cast in a mould", 6000, () -> {
             before = has(made.makes());
             job = Job.start(net, plan(made, 3), null);
-        }, () -> net.jobs.isEmpty(), () -> check(has(made.makes()) == before + 3 * made.make[0] && has(molten) == 0 && has(AdnKey.of(ItemList.Shape_Mold_Ingot.get(1))) == 0,
+        }, () -> net.jobs.isEmpty(), () -> check(has(made.makes()) == before + 3 * made.make[0] && has(fluid[0]) == 0 && has(AdnKey.of(ItemList.Shape_Mold_Ingot.get(1))) == 0,
             "3 cast from it in a mould that stayed where it was"));
     }
 

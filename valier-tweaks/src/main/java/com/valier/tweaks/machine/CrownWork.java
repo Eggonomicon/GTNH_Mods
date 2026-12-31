@@ -71,7 +71,7 @@ final class CrownWork extends DrawerWork {
     private static final Map<String, String> SAME = new HashMap<>();
 
     static boolean available() {
-        return MachineProfile.gregTech() && CustomItemList.Machine_Multi_ForgeOfGods.hasBeenSet() && CustomItemList.Machine_Multi_SmeltingModule.hasBeenSet() && !offers().isEmpty();
+        return MachineProfile.gregTech() && CustomItemList.Machine_Multi_ForgeOfGods.hasBeenSet() && CustomItemList.Machine_Multi_SmeltingModule.hasBeenSet(); // its offerings are known only after our recipes are made
     }
 
     static ItemStack donor() {
