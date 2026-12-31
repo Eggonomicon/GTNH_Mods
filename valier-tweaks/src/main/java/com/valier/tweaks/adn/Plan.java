@@ -20,6 +20,8 @@ final class Plan {
     final long count;
     Map<AdnKey, Long> used = new LinkedHashMap<>(), missing = new LinkedHashMap<>();
     Map<Rite, Long> crafts = new LinkedHashMap<>();
+    /** What is ordered from a joined network that knows how to make it. */
+    Map<AdnKey, Long> orders = new LinkedHashMap<>();
     /** Made beyond what was asked for. */
     private Map<AdnKey, Long> spare = new LinkedHashMap<>();
     /** For what is kept in stock: it leaves alone what other kept amounts need, or two of them made of each other never end. */
@@ -42,7 +44,7 @@ final class Plan {
     }
 
     boolean possible() {
-        return missing.isEmpty() && !tooLong && !crafts.isEmpty();
+        return missing.isEmpty() && !tooLong && !(crafts.isEmpty() && orders.isEmpty());
     }
 
     private static long times(long a, long b) {
@@ -91,13 +93,15 @@ final class Plan {
             if (only == null) only = r;
             able++;
         }
+        boolean far = !tooLong && net.farMakers.containsKey(k);
+        if (able == 0 && far) return order(k, n);
         if (able == 0) {
             missing.merge(k, n, Long::sum);
             return false;
         }
-        if (able == 1) return run(only, k, n);
+        if (able == 1 && !far) return run(only, k, n);
         // The first that lacks nothing; when all do, the first one's gaps are shown
-        Map<AdnKey, Long> u = used, m = missing, s = spare;
+        Map<AdnKey, Long> u = used, m = missing, s = spare, o = orders;
         Map<Rite, Long> c = crafts;
         for (Rite r : how) {
             if (shut(r)) continue;
@@ -105,6 +109,7 @@ final class Plan {
             missing = new LinkedHashMap<>(m);
             spare = new LinkedHashMap<>(s);
             crafts = new LinkedHashMap<>(c);
+            orders = new LinkedHashMap<>(o);
             if (run(r, k, n)) return true;
             if (tooLong) return false;
         }
@@ -112,7 +117,13 @@ final class Plan {
         missing = m;
         spare = s;
         crafts = c;
-        return run(only, k, n);
+        orders = o;
+        return far ? order(k, n) : run(only, k, n);
+    }
+
+    private boolean order(AdnKey k, long n) {
+        orders.merge(k, n, Long::sum);
+        return true;
     }
 
     private boolean run(Rite r, AdnKey k, long n) {

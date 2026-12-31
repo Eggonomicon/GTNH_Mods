@@ -253,8 +253,8 @@ public class GuiGlass extends ValierScreen {
         return i < cells().tagCount() ? cells().getCompoundTagAt(i) : null;
     }
 
-    private static final String[] PARTS = { "Missing", "Taken from the network", "Made on the way" };
-    private static final int[] PART_COLOURS = { 0xFF8080, 0xFFFFFF, 0x90FFB0 };
+    private static final String[] PARTS = { "Missing", "Taken from the network", "Made on the way", "Ordered from the ME network" };
+    private static final int[] PART_COLOURS = { 0xFF8080, 0xFFFFFF, 0x90FFB0, 0xD0A0FF };
 
     private static String unit(NBTTagCompound t) {
         return t.hasKey("Fluid") ? " mB" : "";

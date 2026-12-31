@@ -305,7 +305,7 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
             long left = 0;
             for (Job.Task q : j.tasks) left += q.left;
             k.setLong("Left", left);
-            k.setString("Why", (j.level() != null ? "For the stock. " : "") + j.why());
+            k.setString("Why", (j.home != null ? "For the ME network. " : j.level() != null ? "For the stock. " : "") + j.why());
             l.appendTag(k);
         }
         return l;
@@ -362,8 +362,8 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
         t.setString("Said", q.tooLong ? "This is too long a chain to work out." : said);
         t.setInteger("Micros", (int) (nanos / 1000));
         NBTTagList l = new NBTTagList();
-        for (int part = 0; part < 3; part++) {
-            Map<AdnKey, Long> m = part == 0 ? q.missing : q.used;
+        for (int part = 0; part < 4; part++) {
+            Map<AdnKey, Long> m = part == 0 ? q.missing : part == 3 ? q.orders : q.used;
             if (part == 2) {
                 m = new java.util.LinkedHashMap<>();
                 for (Map.Entry<Rite, Long> e : q.crafts.entrySet()) m.merge(e.getKey()

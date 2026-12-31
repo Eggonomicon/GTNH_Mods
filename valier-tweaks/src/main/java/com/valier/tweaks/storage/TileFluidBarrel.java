@@ -44,7 +44,7 @@ public class TileFluidBarrel extends TileTankBarrel
 
     @Override
     public void aeEach(java.util.function.ObjLongConsumer<FluidStack> to) {
-        if (fluid() != null && amount() > 0) to.accept(fluid(), amount());
+        if (fluid() != null && amount() > 0 && !OuterStore.hides(store())) to.accept(fluid(), amount());
     }
 
     @Override

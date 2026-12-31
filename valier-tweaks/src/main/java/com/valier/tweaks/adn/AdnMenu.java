@@ -28,6 +28,8 @@ public class AdnMenu extends Container implements ValierMenu {
     public static final int CHANNEL = 55;
     /** All of the team's channels are in the network, also new ones, or only those chosen. */
     public static final int EVERY = 56;
+    /** An Astral Bridge: a = which of its four things to switch; a = how much to add to its priority. */
+    public static final int SWITCH = 63, PRIORITY = 64;
 
     final TileAdn tile;
     final World world;
@@ -98,7 +100,9 @@ public class AdnMenu extends Container implements ValierMenu {
             else if (text != null && text.length() < 64 && !n.channels.remove(text) && n.channels.size() < 1024) n.channels.add(text);
             AdnNets.changed();
             AdnNets.barrels(n);
-        } else return;
+        } else if (action == SWITCH && tile instanceof TileBridge && a > 0 && a < 16) ((TileBridge) tile).set(((TileBridge) tile).does ^ a, ((TileBridge) tile).priority);
+        else if (action == PRIORITY && tile instanceof TileBridge) ((TileBridge) tile).set(((TileBridge) tile).does, Math.max(-9999, Math.min(9999, ((TileBridge) tile).priority + a)));
+        else return;
         ticks = 0;
         detectAndSendChanges();
     }
@@ -150,6 +154,14 @@ public class AdnMenu extends Container implements ValierMenu {
             }
             t.setTag("Channels", l);
             t.setBoolean("Every", n.everyChannel);
+        }
+        if (tile instanceof TileBridge) {
+            TileBridge b = (TileBridge) tile;
+            NBTTagCompound s = b.link == null ? new NBTTagCompound() : ((AeLink) b.link).describe();
+            if (b.link == null) s.setString("State", TileBridge.AE ? "Joining.." : "It needs Applied Energistics 2.");
+            s.setInteger("Does", b.does);
+            s.setInteger("Priority", b.priority);
+            t.setTag("Bridge", s);
         }
         if (tile instanceof TileVault) {
             NBTTagList l = new NBTTagList();

@@ -85,7 +85,7 @@ public final class SelfTest {
      * before it, gridperf's points delivered nothing. pipebench is a benchmark and stays opt-in.
      */
     static final String[] ALL = { "grid", "lootspawner", "gtpipes", "pipes", "filterpages", "pipeperf", "filterperf", "mod", "barrels", "barrelperf",
-        "barrelcontroller", "barrelskins", "tankbarrels", "tankcontroller", "aestorage", "conduits", "conduitperf", "tiers", "adn", "adntanks", "adncraft", "adnstock", "adnperf", "adncraftperf", "machines", "steammachines", "solomachines", "soloworks", "grandmachines", "satchels", "quests", "xpcrafter", "gridperf", "gridbalance", "cost", "railboiler", "boilers",
+        "barrelcontroller", "barrelskins", "tankbarrels", "tankcontroller", "aestorage", "conduits", "conduitperf", "tiers", "adn", "adntanks", "adncraft", "adnstock", "adnlink", "adnperf", "adncraftperf", "machines", "steammachines", "solomachines", "soloworks", "grandmachines", "satchels", "quests", "xpcrafter", "gridperf", "gridbalance", "cost", "railboiler", "boilers",
         "trees", "peaceful", "oplock", "wand", "pdimreset", "pdimterrain", "spectate", "space", "prism", "essentia", "essentiaperf", "trades", "planettrades" }; // the order of the 2.4.4 run (2.5.0: filter pages after pipes)
 
     /** {@code selftest all}: the steps still to run, the totals so far, and a watchdog per step. */
@@ -210,6 +210,13 @@ public final class SelfTest {
             else if ("adntanks".equals(step)) new com.valier.tweaks.adn.AdnTankSelfTest().start(); // 2.25.0
             else if ("adncraft".equals(step)) new com.valier.tweaks.adn.AdnCraftSelfTest().start(false);
             else if ("adnstock".equals(step)) new com.valier.tweaks.adn.AdnStockSelfTest().start();
+            else if (step.startsWith("adnlink")) { // 2.25.0
+                com.valier.tweaks.adn.AdnLinkSelfTest t = new com.valier.tweaks.adn.AdnLinkSelfTest();
+                if (step.endsWith("save")) t.save();
+                else if (step.endsWith("load")) t.load();
+                else if (step.endsWith("perf")) t.perf();
+                else t.start();
+            }
             else if ("adncraftperf".equals(step)) new com.valier.tweaks.adn.AdnCraftSelfTest().start(true);
             else if ("adnsave".equals(step)) new com.valier.tweaks.adn.AdnSelfTest().save();
             else if ("adnload".equals(step)) new com.valier.tweaks.adn.AdnSelfTest().load();

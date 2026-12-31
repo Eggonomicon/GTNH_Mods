@@ -27,6 +27,8 @@ final class Level {
     boolean paused;
     String why = "";
     private long next, seen = -1;
+    /** What an ME network that makes it could not do at once is tried with less. */
+    private long share = Long.MAX_VALUE;
 
     Level(AdnNet net, AdnKey key, long keep) {
         this.net = net;
@@ -55,10 +57,20 @@ final class Level {
     }
 
     /** Its job is over, whether it went well or not. */
-    void over() {
+    void over(String gaveUp, long tried) {
         job = null;
-        if (net.amount(key) < keep) low();
-        else why = "";
+        if (net.amount(key) >= keep) {
+            why = "";
+            share = Long.MAX_VALUE;
+        } else if (gaveUp.isEmpty()) {
+            share = Long.MAX_VALUE;
+            low();
+        } else if (!paused && net.on()) {
+            why = gaveUp;
+            if (tried <= 1) seen = net.version(); // not again before something changes
+            share = tried <= 1 ? Long.MAX_VALUE : tried / 2;
+            again(tried <= 1 ? AGAIN : REST);
+        }
     }
 
     void gone() {
@@ -90,6 +102,11 @@ final class Level {
             why = "";
             return;
         }
+        if (net.awaits()) {
+            why = "waiting for the ME network at its Astral Bridge";
+            again(AGAIN);
+            return;
+        }
         if (net.jobs.size() >= JOBS) {
             why = "many jobs are running";
             again(AGAIN);
@@ -100,7 +117,7 @@ final class Level {
             again(AGAIN);
             return;
         }
-        want = Math.min(want, net.space(key, want));
+        want = Math.min(share, Math.min(want, net.space(key, want)));
         if (want <= 0) {
             seen = now;
             why = "the network has no room for more";
@@ -125,7 +142,7 @@ final class Level {
         if (p.possible()) return p;
         Plan one = want == 1 ? p : new Plan(net, key, 1, true);
         if (!one.possible()) {
-            why = one.tooLong ? "too long a chain to work out" : net.makers.get(key) == null ? "no Envoy with this recipe is loaded" : lacks(one);
+            why = one.tooLong ? "too long a chain to work out" : net.makers.get(key) == null && !net.farMakers.containsKey(key) ? "no Envoy with this recipe is loaded" : lacks(one);
             return null;
         }
         for (long n = want / 2; n > 1; n /= 2) if ((p = new Plan(net, key, n, true)).possible()) return p;

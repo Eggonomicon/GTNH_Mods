@@ -210,7 +210,7 @@ final class ControllerAe implements IStorageMonitorable, IMEMonitor<IAEItemStack
         ctrl.network();
         for (BarrelStore st : ctrl.stores) {
             long n = st.available(true);
-            if (n <= 0 || st.item == null) continue;
+            if (n <= 0 || st.item == null || OuterStore.hides(st)) continue;
             IAEItemStack a = ae(st.item, n);
             if (a != null) out.add(a);
         }
@@ -220,7 +220,9 @@ final class ControllerAe implements IStorageMonitorable, IMEMonitor<IAEItemStack
     /** One item's amount, from the controller's lookup (AE2's default would list the whole network to find it). */
     public IAEItemStack getAvailableItem(IAEItemStack request, int iteration) {
         if (request == null) return null;
-        long n = ctrl.available(request.getItemStack());
+        long n = 0;
+        if (!OuterStore.hiding()) n = ctrl.available(request.getItemStack());
+        else for (BarrelStore st : ctrl.stores) if (!OuterStore.hides(st) && st.matches(request.getItemStack())) n += st.available(true);
         if (n <= 0) return null;
         IAEItemStack a = request.copy();
         a.setStackSize(n);

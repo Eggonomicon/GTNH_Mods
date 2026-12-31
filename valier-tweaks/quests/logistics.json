@@ -1056,7 +1056,7 @@
         "damage": 1
       },
       "x": 324,
-      "y": 198,
+      "y": 114,
       "requires": [
         "logistics.barrels.settings"
       ],
@@ -1096,7 +1096,7 @@
         "damage": 0
       },
       "x": 282,
-      "y": 198,
+      "y": 114,
       "requires": [
         "logistics.barrels"
       ],
@@ -1142,7 +1142,7 @@
         "damage": 0
       },
       "x": 282,
-      "y": 240,
+      "y": 72,
       "requires": [
         "logistics.barrels.controller",
         {
@@ -1186,7 +1186,7 @@
         "damage": 1
       },
       "x": 324,
-      "y": 240,
+      "y": 72,
       "requires": [
         "logistics.barrels.linked",
         "gtnh:88"
@@ -1233,7 +1233,7 @@
         "damage": 2
       },
       "x": 366,
-      "y": 240,
+      "y": 72,
       "requires": [
         "logistics.barrels.lv",
         "gtnh:1148"
@@ -1280,7 +1280,7 @@
         "damage": 3
       },
       "x": 408,
-      "y": 240,
+      "y": 72,
       "requires": [
         "logistics.barrels.mv",
         "gtnh:160"
@@ -1327,7 +1327,7 @@
         "damage": 4
       },
       "x": 450,
-      "y": 240,
+      "y": 72,
       "requires": [
         "logistics.barrels.hv",
         "gtnh:176"
@@ -1374,7 +1374,7 @@
         "damage": 5
       },
       "x": 492,
-      "y": 240,
+      "y": 72,
       "requires": [
         "logistics.barrels.ev",
         "gtnh:213"
@@ -1421,7 +1421,7 @@
         "damage": 6
       },
       "x": 492,
-      "y": 198,
+      "y": 114,
       "requires": [
         "logistics.barrels.iv",
         "gtnh:1493"
@@ -1562,7 +1562,7 @@
         "damage": 10
       },
       "x": 450,
-      "y": 198,
+      "y": 114,
       "requires": [
         "logistics.barrels.uv",
         "gtnh:2616"
@@ -1609,7 +1609,7 @@
         "damage": 11
       },
       "x": 408,
-      "y": 198,
+      "y": 114,
       "requires": [
         "logistics.barrels.uhv"
       ],
@@ -1748,7 +1748,7 @@
         "damage": 14
       },
       "x": 366,
-      "y": 198,
+      "y": 114,
       "requires": [
         "logistics.barrels.umv",
         "gtnh:3244"
@@ -1794,8 +1794,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 0
       },
-      "x": 282,
-      "y": 72,
+      "x": 240,
+      "y": 198,
       "main": true,
       "requires": [
         "logistics.intro",
@@ -1847,7 +1847,7 @@
         "damage": 0
       },
       "x": 282,
-      "y": 30,
+      "y": 198,
       "requires": [
         "logistics.grid"
       ],
@@ -1886,8 +1886,8 @@
         "id": "valiertweaks:grid_point",
         "damage": 0
       },
-      "x": 282,
-      "y": 114,
+      "x": 198,
+      "y": 198,
       "requires": [
         "logistics.grid"
       ],
@@ -1926,8 +1926,8 @@
         "id": "valiertweaks:grid_cell",
         "damage": 0
       },
-      "x": 324,
-      "y": 114,
+      "x": 198,
+      "y": 240,
       "requires": [
         "logistics.grid"
       ],
@@ -1972,8 +1972,8 @@
         "id": "valiertweaks:grid_controller",
         "damage": 0
       },
-      "x": 282,
-      "y": -12,
+      "x": 324,
+      "y": 198,
       "requires": [
         "logistics.grid.networks",
         "gtnh:1148"
@@ -2019,8 +2019,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 1
       },
-      "x": 324,
-      "y": 72,
+      "x": 240,
+      "y": 240,
       "requires": [
         "logistics.grid",
         "gtnh:1148"
@@ -2072,8 +2072,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 2
       },
-      "x": 366,
-      "y": 72,
+      "x": 240,
+      "y": 282,
       "requires": [
         "logistics.grid.mv",
         "gtnh:160"
@@ -2125,8 +2125,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 3
       },
-      "x": 408,
-      "y": 72,
+      "x": 240,
+      "y": 324,
       "requires": [
         "logistics.grid.hv",
         "gtnh:176"
@@ -2178,8 +2178,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 4
       },
-      "x": 450,
-      "y": 72,
+      "x": 240,
+      "y": 366,
       "requires": [
         "logistics.grid.ev",
         "gtnh:213"
@@ -2231,8 +2231,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 5
       },
-      "x": 450,
-      "y": 30,
+      "x": 282,
+      "y": 366,
       "requires": [
         "logistics.grid.iv",
         "gtnh:1493"
@@ -2284,8 +2284,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 6
       },
-      "x": 450,
-      "y": -12,
+      "x": 324,
+      "y": 366,
       "requires": [
         "logistics.grid.luv",
         "gtnh:2610"
@@ -2337,8 +2337,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 7
       },
-      "x": 408,
-      "y": -12,
+      "x": 324,
+      "y": 324,
       "requires": [
         "logistics.grid.zpm",
         "gtnh:2613"
@@ -2390,8 +2390,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 8
       },
-      "x": 408,
-      "y": 30,
+      "x": 282,
+      "y": 324,
       "requires": [
         "logistics.grid.uv",
         "gtnh:2616"
@@ -2443,8 +2443,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 9
       },
-      "x": 366,
-      "y": 30,
+      "x": 282,
+      "y": 282,
       "requires": [
         "logistics.grid.uhv"
       ],
@@ -2495,8 +2495,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 10
       },
-      "x": 366,
-      "y": -12,
+      "x": 324,
+      "y": 282,
       "requires": [
         "logistics.grid.uev"
       ],
@@ -2548,7 +2548,7 @@
         "damage": 11
       },
       "x": 324,
-      "y": -12,
+      "y": 240,
       "requires": [
         "logistics.grid.uiv",
         "gtnh:3242"
@@ -2600,8 +2600,8 @@
         "id": "valiertweaks:grid_plug",
         "damage": 12
       },
-      "x": 324,
-      "y": 30,
+      "x": 282,
+      "y": 240,
       "requires": [
         "logistics.grid.umv",
         "gtnh:3244"
@@ -2653,8 +2653,8 @@
         "id": "valiertweaks:loot_spawner",
         "damage": 0
       },
-      "x": 240,
-      "y": 114,
+      "x": 198,
+      "y": 156,
       "requires": [
         "logistics.intro"
       ],
@@ -2672,7 +2672,7 @@
         "id": "valiertweaks:adn",
         "damage": 0
       },
-      "x": 240,
+      "x": 156,
       "y": 198,
       "main": true,
       "requires": [
@@ -2720,7 +2720,7 @@
         "id": "valiertweaks:adn",
         "damage": 1
       },
-      "x": 198,
+      "x": 114,
       "y": 198,
       "main": true,
       "requires": [
@@ -2771,7 +2771,7 @@
         "id": "valiertweaks:adn",
         "damage": 2
       },
-      "x": 156,
+      "x": 72,
       "y": 198,
       "main": true,
       "requires": [
@@ -2818,7 +2818,7 @@
         "id": "valiertweaks:adn",
         "damage": 2
       },
-      "x": 156,
+      "x": 72,
       "y": 156,
       "requires": [
         "logistics.adn.glass"
@@ -2858,7 +2858,7 @@
         "id": "valiertweaks:barrel",
         "damage": 0
       },
-      "x": 156,
+      "x": 72,
       "y": 240,
       "requires": [
         "logistics.adn.glass"
@@ -2898,7 +2898,7 @@
         "id": "valiertweaks:adn",
         "damage": 3
       },
-      "x": 114,
+      "x": 30,
       "y": 198,
       "main": true,
       "requires": [
@@ -2945,7 +2945,7 @@
         "id": "valiertweaks:adn",
         "damage": 2
       },
-      "x": 72,
+      "x": -12,
       "y": 198,
       "requires": [
         "logistics.adn.envoy"
@@ -2985,7 +2985,7 @@
         "id": "valiertweaks:adn",
         "damage": 3
       },
-      "x": 114,
+      "x": 30,
       "y": 156,
       "requires": [
         "logistics.adn.envoy"
@@ -3025,7 +3025,7 @@
         "id": "valiertweaks:astral_thread",
         "damage": 0
       },
-      "x": 72,
+      "x": -12,
       "y": 156,
       "requires": [
         "logistics.adn.envoy"
@@ -3066,12 +3066,12 @@
     {
       "key": "logistics.adn.automation",
       "name": "§5§lPipes, Hoppers and AE2",
-      "desc": "§eGoal:§r Connect the Loom to your machines.\n\n§eWhy:§r Every part of the network is reached through the Loom, so one pipe or one ME bus on it reaches all of it.\n\n1. §6Valier pipes§r on the Loom: §9Push§r stores, §6Pull§r takes what is on its Allow list, §5Request§r on a machine keeps it stocked from the network. Wireless pipes do the same from anywhere.\n2. §6Hoppers§r and other mods' pipes put items into the Loom. They can't take out: use a Valier pipe or AE2 for that.\n3. §6AE2§r: put an ME Storage Bus on the Loom. Your ME network then sees, fills and takes everything here, and can craft with it.\n4. Moving over: set that storage bus to a higher priority than your drives, so new items go here first. Then move the old ones when you like.\n\n[note]Don't put a Valier network behind two storage buses of one ME network: AE2 would count it twice.[/note]",
+      "desc": "§eGoal:§r Connect the Loom to your machines.\n\n§eWhy:§r Every part of the network is reached through the Loom, so one pipe or one ME bus on it reaches all of it.\n\n1. §6Valier pipes§r on the Loom: §9Push§r stores, §6Pull§r takes what is on its Allow list, §5Request§r on a machine keeps it stocked from the network. Wireless pipes do the same from anywhere.\n2. §6Hoppers§r and other mods' pipes put items into the Loom. They can't take out: use a Valier pipe or AE2 for that.\n3. §6AE2§r: put an ME Storage Bus on the Loom. Your ME network then sees, fills and takes everything here, and can craft with it.\n4. For fluids, essentia and crafting both ways, use an §6Astral Bridge§r instead of that bus: the next lesson.\n\n[note]Don't put a Valier network behind two storage buses of one ME network: AE2 would count it twice.[/note]",
       "icon": {
         "id": "valiertweaks:item_pipe",
         "damage": 2
       },
-      "x": 198,
+      "x": 114,
       "y": 156,
       "requires": [
         "logistics.adn.vault",
@@ -3108,6 +3108,56 @@
       ]
     },
     {
+      "key": "logistics.adn.bridge",
+      "name": "§5§lAstral Bridge",
+      "desc": "§eGoal:§r Join your ME network and this network.\n\n§eWhy:§r You need not choose or move anything. What lies in ME cells shows in the Scrying Glass, what lies in folios shows in ME terminals, and each network orders what only the other can make.\n\n1. Craft an §6Astral Bridge§r and set it anywhere in a loaded chunk, under the same network name as your Loom.\n2. Lead any ME cable to it. It needs no channel, and 4 AE a tick.\n3. Its menu says how many kinds come over. Four switches turn single directions off: storage each way, crafting each way.\n4. The Glass takes from folios and barrels first, then from ME. What no folio has room for goes into ME.\n5. §6Crafting§r: your Envoys' recipes stand in the ME terminal like patterns. In the Glass, things only ME can make are listed too; its crafting CPUs do them.\n6. §6Priority§r works as on a drive: a higher one makes the ME network store here first.\n\n[note]One bridge joins the two: a second stays idle. A barrel that has its own ME Storage Bus and also belongs to this network counts twice in the ME terminal. Use one of the two.[/note]\n\n§eIf it goes wrong:§r the menu says why. No cable, no power, or no Loom.",
+      "icon": {
+        "id": "valiertweaks:adn",
+        "damage": 4
+      },
+      "x": 156,
+      "y": 156,
+      "requires": [
+        {
+          "key": "logistics.adn.envoy",
+          "type": "implicit"
+        },
+        "logistics.adn.automation"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:adn",
+              "damage": 4
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
       "key": "logistics.adn.names",
       "name": "§5§lOne Team, Many Networks",
       "desc": "§eGoal:§r Learn how networks are named.\n\n§eWhy:§r A second name is a second store: one for mob drops, say, so they don't fill up the main one.\n\n1. Each Loom, Vault and Glass shows its network's name in its menu. Type another and press §6Join§r, or Enter on a Glass.\n2. Blocks of your team with the same name are one network, in every dimension.\n3. Only your team can open them.\n4. Take the Loom away and the network goes dark: nothing goes in or out, and nothing is lost. Put it back and all is there.",
@@ -3115,7 +3165,7 @@
         "id": "valiertweaks:adn",
         "damage": 0
       },
-      "x": 114,
+      "x": 30,
       "y": 240,
       "requires": [
         "logistics.adn.glass"
@@ -3155,7 +3205,7 @@
         "id": "valiertweaks:folio",
         "damage": 2
       },
-      "x": 198,
+      "x": 114,
       "y": 240,
       "requires": [
         "logistics.adn.glass",
@@ -3208,7 +3258,7 @@
         "id": "valiertweaks:folio",
         "damage": 0
       },
-      "x": 240,
+      "x": 156,
       "y": 240,
       "requires": [
         "logistics.adn.vault"

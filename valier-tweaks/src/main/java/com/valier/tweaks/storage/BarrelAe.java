@@ -99,7 +99,7 @@ final class BarrelAe implements IStorageMonitorable, IMEMonitor<IAEItemStack>, B
     @Override
     public IItemList getAvailableItems(IItemList out) {
         long n = store.available(true);
-        if (n > 0 && store.item != null) {
+        if (n > 0 && store.item != null && !OuterStore.hides(store)) {
             IAEItemStack a = ae(store.item, n);
             if (a != null) out.add(a);
         }

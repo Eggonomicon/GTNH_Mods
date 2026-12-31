@@ -109,13 +109,17 @@ public final class DevProgress {
             if (n > 600) break;
         }
         for (int i = 0; i < 9; i++) p.inventory.setInventorySlotContents(i, new ItemStack(ModBlocks.folio, 1, i));
-        for (int i = 0; i < 4; i++) p.inventory.setInventorySlotContents(9 + i, new ItemStack(ModBlocks.adn, 1, i));
-        p.inventory.setInventorySlotContents(13, new ItemStack(ModBlocks.thread));
+        for (int i = 0; i < 5; i++) p.inventory.setInventorySlotContents(9 + i, new ItemStack(ModBlocks.adn, 1, i));
+        p.inventory.setInventorySlotContents(14, new ItemStack(ModBlocks.thread));
         ((com.valier.tweaks.adn.TileGlass) w.getTileEntity(6, y0, 0)).matrix[4] = new ItemStack(Blocks.log, 7);
         // Envoys: one free, one among machines, one without a Loom
         adn(w, p, 10, 0, 3, 2, 0);
         adn(w, p, 14, 0, 3, 2, 0);
         adn(w, p, 10, 8, 3, 2, 1);
+        // Bridges: one with an ME network (if AE2 is there), one without a Loom
+        adn(w, p, 20, 0, 4, 2, 0);
+        adn(w, p, 18, 8, 4, 2, 1);
+        if (cpw.mods.fml.common.Loader.isModLoaded("appliedenergistics2")) Me.lay(w);
         MachineShots.solo(w, 13, y0, 0, SoloKind.REACTOR, 2);
         MachineShots.solo(w, 15, y0, 0, SoloKind.ASSEMBLER, 2);
         MachineShots.solo(w, 14, y0 + 1, 0, SoloKind.BENDER, 2);
@@ -144,6 +148,44 @@ public final class DevProgress {
         com.valier.tweaks.adn.GlassMenu.keep(loom, new ItemStack(Blocks.planks), 2000);
         com.valier.tweaks.adn.GlassMenu.keep(loom, new ItemStack(Blocks.stained_hardened_clay, 1, 15), 3000);
         com.valier.tweaks.adn.GlassMenu.keep(loom, new ItemStack(Blocks.coal_block), 1000);
+    }
+
+    /** A small ME network behind the bridge. */
+    private static final class Me {
+
+        static void lay(WorldServer w) {
+            appeng.api.definitions.IBlocks b = appeng.api.AEApi.instance()
+                .definitions()
+                .blocks();
+            ItemStack[] row = { b.drive()
+                .maybeStack(1)
+                .get(),
+                b.energyCellCreative()
+                    .maybeStack(1)
+                    .get(),
+                b.iface()
+                    .maybeStack(1)
+                    .get() };
+            for (int i = 0; i < 3; i++) w.setBlock(19 + i, y0, 1, net.minecraft.block.Block.getBlockFromItem(row[i].getItem()), row[i].getItemDamage(), 3);
+            net.minecraft.inventory.IInventory drive = (net.minecraft.inventory.IInventory) w.getTileEntity(19, y0, 1);
+            int n = 0;
+            for (Object o : net.minecraft.item.Item.itemRegistry) if (o != null && n++ % 5 == 0 && n < 1200) {
+                ItemStack cell = drive.getStackInSlot(n / 300);
+                if (cell == null) drive.setInventorySlotContents(n / 300, cell = appeng.api.AEApi.instance()
+                    .definitions()
+                    .items()
+                    .cell64k()
+                    .maybeStack(1)
+                    .get());
+                appeng.api.storage.IMEInventoryHandler<appeng.api.storage.data.IAEItemStack> h = appeng.api.AEApi.instance()
+                    .registries()
+                    .cell()
+                    .getCellInventory(cell, null, appeng.api.storage.StorageChannel.ITEMS);
+                h.injectItems(appeng.api.AEApi.instance()
+                    .storage()
+                    .createItemStack(new ItemStack((net.minecraft.item.Item) o, 1000 + n)), appeng.api.config.Actionable.MODULATE, new appeng.api.networking.security.BaseActionSource());
+            }
+        }
     }
 
     /** A table's recipe from its slots, or a machine's: the first is made of the others. */
@@ -190,6 +232,11 @@ public final class DevProgress {
             view("adn-9-envoy", 10.6, 2.1, -2.1, 0, 22, 5000, 0);
             view("adn-9-machines", 12.6, 2.6, -3, -15, 22, 5000, 0);
             view("adn-9-night", 12.6, 2.6, -3, -15, 22, 13400, 0);
+            view("adn-9-bridge", 20.6, 2.1, -2.1, 0, 22, 5000, 0);
+            view("adn-9-bridge-side", 18.6, 2.7, -1.9, -40, 26, 5000, 0);
+            view("adn-9-bridge-night", 20.6, 2.1, -2.1, 0, 22, 13400, 0);
+            view("adn-9-bridge-dark", 18.6, 2.1, 5.9, 0, 22, 5000, 0);
+            view("adn-menu-bridge", 20, 3, -4, 0, 10, 5000, 10);
             view("adn-menu-envoy", 10, 3, -4, 0, 10, 5000, 5);
             view("adn-menu-envoy-machines", 14, 3, -4, 0, 10, 5000, 9);
             view("adn-menu-ask", 6, 3, -4, 0, 10, 5000, 6);
@@ -240,8 +287,8 @@ public final class DevProgress {
         if (ADN) {
             if (!adnLaid) network(w, p);
             adnLaid = true;
-            int a = ask, x = a == 2 ? 0 : a == 3 ? 4 : a == 5 ? 10 : a == 9 ? 14 : 6;
-            if (a != done && a >= 1 && a <= 9) p.openGui(ValierTweaks.instance, ValierGui.ADN, w, x, y0, a == 4 ? 8 : 0);
+            int a = ask, x = a == 2 ? 0 : a == 3 ? 4 : a == 5 ? 10 : a == 9 ? 14 : a == 10 ? 20 : 6;
+            if (a != done && a >= 1 && a <= 10) p.openGui(ValierTweaks.instance, ValierGui.ADN, w, x, y0, a == 4 ? 8 : 0);
             done = a;
             return;
         }
@@ -551,9 +598,9 @@ public final class DevProgress {
         if (want == 0 && mc.currentScreen != null) mc.displayGuiScreen(null);
         if (in < 0) return;
         boolean tab = ADN && want >= 20;
-        if (in == (want < 5 ? 2 : 8) && want > 0 && (want < 10 || tab)) ask = tab ? 1 : want;
+        if (in == (want < 5 ? 2 : 8) && want > 0 && (want < 10 || ADN)) ask = tab ? 1 : want;
         if (tab && in == 24 && mc.currentScreen instanceof GuiGlass) ((GuiGlass) mc.currentScreen).pictureTab(want - 20);
-        if (in == 2 && want >= 10 && !tab) mc.displayGuiScreen(new Items(want - 10));
+        if (in == 2 && want >= 10 && !ADN) mc.displayGuiScreen(new Items(want - 10));
         if (want > 0 && in > 4) org.lwjgl.input.Mouse.setCursorPosition(mc.displayWidth - 20, 20);
         if (want >= 6 && want < 9 && mc.currentScreen instanceof GuiGlass) {
             if (in == 20) ((GuiGlass) mc.currentScreen).picture(1, want == 8 ? net.minecraft.item.Item.getItemFromBlock(Blocks.stained_hardened_clay) : net.minecraft.item.Item.getItemFromBlock(Blocks.ladder));

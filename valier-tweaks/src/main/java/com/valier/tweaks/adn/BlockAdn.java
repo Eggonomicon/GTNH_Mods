@@ -30,12 +30,12 @@ import com.valier.tweaks.ValierTweaks;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/** 2.25.0: the Arcane Dimensional Network's blocks, one to a damage: Astral Loom, Folio Vault, Scrying Glass, Arcane Envoy. */
+/** 2.25.0: the Arcane Dimensional Network's blocks, one to a damage: Astral Loom, Folio Vault, Scrying Glass, Arcane Envoy, Astral Bridge. */
 public class BlockAdn extends BlockContainer {
 
-    public static final int LOOM = 0, VAULT = 1, GLASS = 2, ENVOY = 3, KINDS = 4;
+    public static final int LOOM = 0, VAULT = 1, GLASS = 2, ENVOY = 3, BRIDGE = 4, KINDS = 5;
     /** Their models' names (client/art) and their names' ends. */
-    public static final String[] IDS = { "astral_loom", "folio_vault", "scrying_glass", "arcane_envoy" };
+    public static final String[] IDS = { "astral_loom", "folio_vault", "scrying_glass", "arcane_envoy", "astral_bridge" };
     /** Set by the client proxy. */
     public static int renderId = -1;
 
@@ -52,7 +52,7 @@ public class BlockAdn extends BlockContainer {
 
     @Override
     public TileEntity createNewTileEntity(World w, int meta) {
-        return meta == LOOM ? new TileLoom() : meta == VAULT ? new TileVault() : meta == ENVOY ? new TileEnvoy() : new TileGlass();
+        return meta == LOOM ? new TileLoom() : meta == VAULT ? new TileVault() : meta == ENVOY ? new TileEnvoy() : meta == BRIDGE ? new TileBridge() : new TileGlass();
     }
 
     static TileAdn at(IBlockAccess w, int x, int y, int z) {
@@ -254,6 +254,10 @@ public class BlockAdn extends BlockContainer {
                     tip.add(g + "Knows recipes, and hands their ingredients to the machines against it");
                     tip.add(g + "or tied to it with an Astral Thread. What they make comes back by itself.");
                     tip.add(g + "Crafting table recipes need no machine.");
+                    break;
+                case BRIDGE:
+                    tip.add(g + "Joins your network and an ME network: lead an ME cable to it.");
+                    tip.add(g + "Each sees, takes and orders what the other has. No channel needed.");
                     break;
                 default:
                     tip.add(g + "Look into your network, take things out and craft from it.");

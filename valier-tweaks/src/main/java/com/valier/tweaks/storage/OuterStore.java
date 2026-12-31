@@ -26,6 +26,24 @@ public final class OuterStore implements BarrelStore.Watcher {
     static long loads;
 
     public final int kind;
+    /** Stores that ME networks must not list just now: a network that has them itself is counting. */
+    private static Set<Object> hidden;
+
+    /** Hides these (null: none); returns what was hidden before, to be put back. */
+    public static Set<Object> hide(Set<Object> stores) {
+        Set<Object> was = hidden;
+        hidden = stores;
+        return was;
+    }
+
+    static boolean hides(Object store) {
+        return hidden != null && hidden.contains(store);
+    }
+
+    static boolean hiding() {
+        return hidden != null && !hidden.isEmpty();
+    }
+
     private final BarrelStore item;
     private final TankStore tank;
     private Runnable listener;

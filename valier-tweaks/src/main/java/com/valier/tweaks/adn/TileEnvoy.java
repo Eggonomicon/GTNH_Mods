@@ -49,7 +49,7 @@ public class TileEnvoy extends TileDoor {
     /** What stays in machines (moulds, lenses), and everything its recipes make. */
     private Set<AdnKey> stay = new HashSet<>(), made = new HashSet<>();
     /** Handed out, but it did not go in yet. */
-    private final Map<AdnKey, Long> over = new java.util.HashMap<>();
+    final Map<AdnKey, Long> over = new java.util.HashMap<>();
     private List<Port> ports;
     private long portsAt = -1, fetchAt, lastSeen;
     private int pause = 5;

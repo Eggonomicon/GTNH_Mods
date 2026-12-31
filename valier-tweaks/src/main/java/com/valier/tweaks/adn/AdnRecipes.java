@@ -19,6 +19,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
  * Folio Vault:    an HV hull, an HV sensor, 2 HV circuits, 2 chests, 3 brass plates
  * Scrying Glass:  an HV hull, an HV sensor, 2 glass, 2 HV circuits, 3 brass plates
  * Arcane Envoy:   an HV hull, an HV robot arm, an HV emitter, 2 HV circuits, a crafting table, 3 brass plates
+ * Astral Bridge:  an HV hull, an ME Interface, an HV emitter and sensor, 2 HV circuits, 3 brass plates (with AE2)
  * Astral Thread:  an ender eye, 4 string, an HV circuit, 2 brass plates
  * Folio:          a book, its tier's emitter and sensor, 2 of its circuits, 4 of its plates
  *                 (assembler: the book, the sensor, 1 circuit, 2 plates)
@@ -38,7 +39,9 @@ public final class AdnRecipes {
     public static void register() {
         ItemStack loom = new ItemStack(ModBlocks.adn, 1, BlockAdn.LOOM), vault = new ItemStack(ModBlocks.adn, 1, BlockAdn.VAULT),
             glass = new ItemStack(ModBlocks.adn, 1, BlockAdn.GLASS), envoy = new ItemStack(ModBlocks.adn, 1, BlockAdn.ENVOY), thread = new ItemStack(ModBlocks.thread);
+        ItemStack bridge = TileBridge.AE ? new ItemStack(ModBlocks.adn, 1, BlockAdn.BRIDGE) : null;
         if (!Loader.isModLoaded("gregtech")) {
+            if (bridge != null) craft(bridge, "GEG", "EIE", "GEG", 'G', "ingotGold", 'E', Items.ender_eye, 'I', Ae.face());
             craft(loom, "GEG", "EDE", "GEG", 'G', "ingotGold", 'E', Items.ender_eye, 'D', Blocks.diamond_block);
             craft(vault, "GCG", "CDC", "GCG", 'G', "ingotGold", 'C', Blocks.chest, 'D', "gemDiamond");
             craft(glass, "GLG", "LDL", "GCG", 'G', "ingotGold", 'L', "blockGlass", 'D', "gemDiamond", 'C', Blocks.crafting_table);
@@ -49,6 +52,19 @@ public final class AdnRecipes {
             return;
         }
         Gt.register(loom, vault, glass, envoy, thread);
+        if (bridge != null) Gt.bridge(bridge, Ae.face());
+    }
+
+    private static final class Ae {
+
+        static ItemStack face() {
+            return appeng.api.AEApi.instance()
+                .definitions()
+                .blocks()
+                .iface()
+                .maybeStack(1)
+                .get();
+        }
     }
 
     /** With GregTech's parts. */
@@ -57,6 +73,13 @@ public final class AdnRecipes {
         static ItemStack part(String prefix, int tier) {
             return gregtech.api.enums.ItemList.valueOf(prefix + new String[] { "ULV", "LV", "MV", "HV", "EV", "IV", "LuV", "ZPM", "UV", "UHV", "UEV", "UIV", "UMV" }[tier])
                 .get(1);
+        }
+
+        static void bridge(ItemStack bridge, ItemStack face) {
+            ItemStack hull = part("Hull_", 3), emitter = part("Emitter_", 3), sensor = part("Sensor_", 3);
+            String c = ValierRecipes.circuit(3);
+            craft(bridge, "EIS", "CHC", "BBB", 'E', emitter, 'I', face, 'S', sensor, 'C', c, 'H', hull, 'B', "plateBrass");
+            ValierRecipes.assembler(bridge, 15, ValierRecipes.HV, hull, face, emitter, ValierRecipes.ore(c, 1), ValierRecipes.ore("plateBrass", 2));
         }
 
         static void register(ItemStack loom, ItemStack vault, ItemStack glass, ItemStack envoy, ItemStack thread) {

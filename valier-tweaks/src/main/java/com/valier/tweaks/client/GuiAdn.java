@@ -25,7 +25,7 @@ public class GuiAdn extends ValierScreen {
         super(c);
         this.c = c;
         xSize = 176;
-        ySize = c.kind == BlockAdn.VAULT ? 224 : 210;
+        ySize = c.kind == BlockAdn.VAULT ? 224 : c.kind == BlockAdn.BRIDGE ? 212 : 210;
     }
 
     private NBTTagCompound s() {
@@ -54,6 +54,22 @@ public class GuiAdn extends ValierScreen {
         Widget go = add(132, 16, 36, 16, b -> join());
         go.text = () -> "Join";
         go.tip = () -> lines(EnumChatFormatting.WHITE + "Join \"" + name.getText() + "\"", "Your team's blocks with one network name", "share their folios, in any dimension.");
+        if (c.kind == BlockAdn.BRIDGE) {
+            for (int i = 0; i < SWITCHES.length; i++) {
+                int k = i;
+                Widget w = add(8, 70 + 18 * i, 160, 16, b -> send(AdnMenu.SWITCH, 1 << k, 0));
+                w.text = () -> SWITCHES[k][0] + ": " + (does(k) ? "on" : "off");
+                w.colour = () -> does(k) ? 0x90FFB0 : 0xFF9090;
+                w.tip = () -> lines(EnumChatFormatting.WHITE + SWITCHES[k][0], SWITCHES[k][1], SWITCHES[k][2], EnumChatFormatting.GRAY + (does(k) ? "Click: switch it off." : "Click: switch it on."));
+            }
+            for (int i = 0; i < 2; i++) {
+                int by = i == 0 ? -1 : 1;
+                Widget w = add(i == 0 ? 100 : 152, 146, 16, 16, b -> send(AdnMenu.PRIORITY, shift() ? by * 10 : by, 0));
+                w.text = () -> by < 0 ? "-" : "+";
+                w.tip = () -> lines(EnumChatFormatting.WHITE + "Priority among the ME network's storages", "Higher: the ME network fills this network first", "and takes from it last.", EnumChatFormatting.GRAY + "Shift: by 10.");
+            }
+            return;
+        }
         if (c.kind != BlockAdn.VAULT) {
             Widget every = add(120, 104, 48, 16, b -> send(AdnMenu.EVERY, 0, 0));
             every.visible = () -> s().getBoolean("Mine");
@@ -100,6 +116,19 @@ public class GuiAdn extends ValierScreen {
         }
     }
 
+    private static final String[][] SWITCHES = { { "ME sees this network", "The ME network counts, takes and fills", "what this network holds itself." },
+        { "This network sees ME", "What the ME network holds counts here", "and is taken last. It gets what no folio has room for." },
+        { "ME orders from Envoys", "Your Envoys' recipes stand in the ME", "network as if they were ME patterns." },
+        { "Orders from ME patterns", "What only the ME network can make can be", "ordered in the Scrying Glass and kept in stock." } };
+
+    private boolean does(int i) {
+        return (bridge().getInteger("Does") & 1 << i) != 0;
+    }
+
+    private NBTTagCompound bridge() {
+        return s().getCompoundTag("Bridge");
+    }
+
     private static final int ROWS = 7;
     private int first;
 
@@ -112,7 +141,7 @@ public class GuiAdn extends ValierScreen {
     public void handleMouseInput() {
         super.handleMouseInput();
         int dir = wheel();
-        if (dir != 0 && c.kind != BlockAdn.VAULT) first = Math.max(0, Math.min(first - dir, s().getTagList("Channels", 10)
+        if (dir != 0 && c.kind == BlockAdn.LOOM) first = Math.max(0, Math.min(first - dir, s().getTagList("Channels", 10)
             .tagCount() - ROWS));
     }
 
@@ -133,12 +162,27 @@ public class GuiAdn extends ValierScreen {
     @Override
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
         NBTTagCompound s = s();
-        fontRendererObj.drawString(c.kind == BlockAdn.VAULT ? "Folio Vault" : "Astral Loom", 8, 6, TEXT);
+        fontRendererObj.drawString(c.kind == BlockAdn.VAULT ? "Folio Vault" : c.kind == BlockAdn.BRIDGE ? "Astral Bridge" : "Astral Loom", 8, 6, TEXT);
         fontRendererObj.drawString("Network", 8, 20, TEXT);
         boolean on = s.getBoolean("On");
         if (c.kind == BlockAdn.VAULT) {
             fontRendererObj.drawString(on ? String.format("%s items, %,d kinds in all", number(s.getLong("Items")), s.getInteger("Kinds"))
                 : "No Astral Loom on this network yet.", 8, 36, on ? 0x2E5D8A : 0x9A4A1A);
+            return;
+        }
+        if (c.kind == BlockAdn.BRIDGE) {
+            NBTTagCompound b = bridge();
+            String no = on ? b.getString("State") : "No Astral Loom on this network yet.";
+            if (!no.isEmpty()) fontRendererObj.drawSplitString(no, 8, 38, 160, 0x9A4A1A);
+            else {
+                fontRendererObj.drawString(String.format("From ME: %,d items, %,d fluids", b.getInteger("Kinds0"), b.getInteger("Kinds1")), 8, 37, 0x2E5D8A);
+                fontRendererObj.drawString(String.format("%,d aspects, %,d things it can make", b.getInteger("Kinds2"), b.getInteger("Can")), 8, 47, 0x303030);
+                fontRendererObj.drawString(String.format("To ME: %,d recipes", b.getInteger("Offers")), 8, 57, 0x303030);
+            }
+            fontRendererObj.drawString("ME priority", 8, 150, TEXT);
+            String p = Integer.toString(b.getInteger("Priority"));
+            fontRendererObj.drawString(p, 134 - fontRendererObj.getStringWidth(p) / 2, 150, 0x303030);
+            fontRendererObj.drawSplitString(b.getBoolean("Bus") ? "An ME Storage Bus on the Loom shows ME this network already: it is not counted twice." : "No channel needed. A barrel in both networks counts twice in ME.", 8, 168, 160, b.getBoolean("Bus") ? 0x9A4A1A : 0x707070);
             return;
         }
         if (on && !s.getBoolean("Mine")) {

@@ -12,6 +12,7 @@ import java.util.UUID;
 import java.util.function.Predicate;
 
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidTankInfo;
 
@@ -74,13 +75,15 @@ public final class AdnNet implements ManyStorage {
         /** Barrels holding it that are part of the network, or null. */
         ArrayList<Link> links;
         long total;
-        /** An Envoy knows how to make it. */
+        /** How much of the total lies in ME networks joined by an Astral Bridge. */
+        long away;
+        /** An Envoy knows how to make it, or an ME network joined to this one does. */
         boolean made;
         /** So many are kept in stock, or null. */
         Level level;
         private int at;
         private boolean marked;
-        /** What AE2 was last told, and its own stack for it. */
+        /** What ME networks were last told is held here itself, and AE2's own stack for it. */
         long told;
         Object ae;
 
@@ -97,14 +100,19 @@ public final class AdnNet implements ManyStorage {
         }
 
         private boolean gone() {
-            return cells.isEmpty() && links == null && !made && level == null;
+            return cells.isEmpty() && links == null && !made && level == null && away == 0;
+        }
+
+        /** What the network holds itself. */
+        long own() {
+            return total - away;
         }
 
         private void recount() {
             long n = 0;
             for (Folio.Cell c : cells) n = Math.min(MOST, n + c.count);
             if (links != null) for (Link l : links) n = Math.min(MOST, n + l.seen);
-            total = n;
+            total = Math.min(MOST, n + away);
         }
     }
 
@@ -173,6 +181,38 @@ public final class AdnNet implements ManyStorage {
         void reset();
     }
 
+    /**
+     * Another kind of storage network that an Astral Bridge joins to this one. What it holds counts as held here and is taken
+     * last; it gets what no folio has room for; and what it knows how to make can be ordered from it.
+     */
+    interface Joined {
+
+        Place at();
+
+        /** Takes up to n out of it; returns how much it really gave. */
+        long take(AdnKey k, long n);
+
+        long put(AdnKey k, long n, boolean simulate);
+
+        /** A job's products go to where they were ordered; returns how much went. */
+        long bring(AdnKey k, long n);
+
+        /** Goes on with something ordered from it: {@link Job.Order#WAITS}, DONE, LACKS or STOPPED. */
+        int order(Job j, Job.Order o);
+
+        void drop(Job.Order o);
+
+        NBTTagCompound save(Job.Order o);
+
+        /** Recipes came or went here; or the network or another bridge changed, so it looks at everything again. */
+        void recipes();
+
+        void again();
+
+        /** Does what it put off; returns the tick it wants to be called next. */
+        long work(long tick);
+    }
+
     final String scope, name;
     Place loom;
     /** The folios in each Vault, by its place (saved: they serve while their chunk sleeps). */
@@ -204,6 +244,13 @@ public final class AdnNet implements ManyStorage {
     final Map<AdnKey, Level> levels = new LinkedHashMap<>();
     int levelsVersion;
     private long recipes;
+    /** Networks joined to this one, and what they can make. */
+    final List<Joined> joined = new ArrayList<>(1);
+    final Map<AdnKey, Joined> farMakers = new HashMap<>();
+    /** It is asking a joined network at this moment: that one must not count or give what comes from here. */
+    boolean out;
+    /** A joined network is asking: only what is held here itself. */
+    private boolean alone;
 
     final Set<Viewer> viewers = new LinkedHashSet<>();
     private final ArrayList<Entry> changed = new ArrayList<>();
@@ -229,6 +276,7 @@ public final class AdnNet implements ManyStorage {
     public int kinds() {
         int n = listed();
         for (AdnKey k : makers.keySet()) if (index.get(k).total <= 0) n--;
+        for (AdnKey k : farMakers.keySet()) if (!makers.containsKey(k) && index.get(k).total <= 0) n--;
         for (AdnKey k : levels.keySet()) if (index.get(k).total <= 0 && !index.get(k).made) n--;
         return n;
     }
@@ -311,12 +359,23 @@ public final class AdnNet implements ManyStorage {
         for (AdnKey k : r.out) {
             makers.computeIfAbsent(k, q -> new ArrayList<>(1))
                 .add(r);
-            Entry x = index.get(k);
-            if (x == null) x = add(k);
-            if (x.made) continue;
-            x.made = true;
-            mark(x);
+            remade(k);
         }
+        for (Joined j : joined) j.recipes();
+    }
+
+    /** Whether k can be made may have changed. */
+    private void remade(AdnKey k) {
+        boolean now = makers.containsKey(k) || farMakers.containsKey(k);
+        Entry x = index.get(k);
+        if (x == null) {
+            if (!now) return;
+            x = add(k);
+        }
+        if (x.made == now) return;
+        x.made = now;
+        mark(x);
+        if (x.gone()) remove(x);
     }
 
     void forget(TileEnvoy e, Rite r) {
@@ -328,12 +387,102 @@ public final class AdnNet implements ManyStorage {
             List<Rite> l = makers.get(k);
             if (l == null || !l.remove(r) || !l.isEmpty()) continue;
             makers.remove(k);
-            Entry x = index.get(k);
-            if (x == null) continue;
-            x.made = false;
-            mark(x);
-            if (x.gone()) remove(x);
+            remade(k);
         }
+        for (Joined j : joined) j.recipes();
+    }
+
+    /** Every recipe its Envoys know. */
+    java.util.Collection<Rite> rites() {
+        return known.keySet();
+    }
+
+    // ---- joined networks ---------------------------------------------------------------------------------------------------
+
+    /** The amount of k in joined networks went up or down by so much. */
+    void away(AdnKey k, long by) {
+        if (by == 0) return;
+        Entry e = index.get(k);
+        if (e == null) {
+            if (by < 0) return;
+            e = add(k.kept());
+        }
+        e.away = Math.max(0, e.away + by);
+        e.recount();
+        mark(e);
+        if (e.gone()) remove(e);
+    }
+
+    /** j can make k from now on, or no longer. */
+    void farMade(Joined j, AdnKey k, boolean can) {
+        if (can ? farMakers.putIfAbsent(k, j) != null : !farMakers.remove(k, j)) return;
+        recipes++;
+        remade(k);
+    }
+
+    /** Astral Bridges that count an ME network in (saved), and since when each has none, or -1 while it is joined. */
+    final Map<Place, Long> bridges = new LinkedHashMap<>();
+
+    /** That bridge counts an ME network in, or not (false), or is gone for good (null). */
+    void bridge(Place at, Boolean uses) {
+        if (uses != null && uses ? bridges.putIfAbsent(at, AdnNets.now()) == null : bridges.remove(at) != null) AdnNets.changed();
+    }
+
+    void arrived(Place at) {
+        if (bridges.containsKey(at)) bridges.put(at, -1L);
+    }
+
+    void lost(Place at) {
+        if (bridges.containsKey(at)) bridges.put(at, AdnNets.now());
+    }
+
+    /** An ME network was here within the last minute, or before the restart: what it holds is not gone. */
+    boolean awaits() {
+        for (long since : bridges.values()) if (since >= 0 && AdnNets.now() - since < 1200) return true;
+        return false;
+    }
+
+    Joined joined(Place at) {
+        for (Joined j : joined) if (j.at()
+            .equals(at)) return j;
+        return null;
+    }
+
+    /** As {@link #insert} and {@link #take}, without the joined networks. */
+    long insertOwn(AdnKey k, long n, boolean simulate) {
+        boolean was = alone;
+        alone = true;
+        try {
+            return insert(k, n, simulate);
+        } finally {
+            alone = was;
+        }
+    }
+
+    /** Into its own folios and barrels, past every job. */
+    long storeOwn(AdnKey k, long n) {
+        boolean was = alone;
+        alone = true;
+        try {
+            return store(k, n, false);
+        } finally {
+            alone = was;
+        }
+    }
+
+    long takeOwn(AdnKey k, long n, boolean simulate) {
+        boolean was = alone;
+        alone = true;
+        try {
+            return take(k, n, simulate);
+        } finally {
+            alone = was;
+        }
+    }
+
+    long own(AdnKey k) {
+        Entry e = loom == null ? null : now(k);
+        return e == null ? 0 : e.own();
     }
 
     // ---- kept in stock -----------------------------------------------------------------------------------------------------
@@ -525,7 +674,7 @@ public final class AdnNet implements ManyStorage {
     }
 
     /** Barrels holding it come first, then the folios that hold it, then one with room for a new kind. */
-    private long store(AdnKey k, long n, boolean simulate) {
+    long store(AdnKey k, long n, boolean simulate) {
         Entry e = now(k);
         long want = e == null ? Math.min(n, MOST) : Math.min(n, MOST - e.total), left = want, outer = 0;
         if (e != null && e.links != null) {
@@ -564,6 +713,7 @@ public final class AdnNet implements ManyStorage {
             else e.total += want - left;
             mark(e);
         }
+        if (left > 0 && !alone && !out) for (Joined j : joined.toArray(new Joined[0])) if (left > 0) left -= j.put(k, left, simulate);
         return want - left;
     }
 
@@ -584,10 +734,10 @@ public final class AdnNet implements ManyStorage {
         return loom == null || e == null || n <= 0 ? 0 : takeNow(e.links == null ? e : now(e.key), n, simulate);
     }
 
-    /** The folios give first, so that they have room again; then the barrels, but for what they keep. */
+    /** The folios give first, so that they have room again; then the barrels, but for what they keep; joined networks last. */
     private long takeNow(Entry e, long n, boolean simulate) {
         if (e == null) return 0;
-        long k = Math.min(n, e.total), left = k;
+        long k = Math.min(n, alone ? e.own() : e.total), left = k;
         if (simulate || k <= 0) return Math.max(0, k);
         boolean most = e.total >= MOST;
         int kind = e.key.kind;
@@ -608,6 +758,10 @@ public final class AdnNet implements ManyStorage {
                 left -= l.store.take(left, false);
                 l.run(); // emptied and not locked, it is no longer this kind's
             }
+            most = true;
+        }
+        if (left > 0 && e.away > 0 && !alone && !out) {
+            for (Joined j : joined.toArray(new Joined[0])) if (left > 0) left -= j.take(e.key, left);
             most = true;
         }
         k -= left;
@@ -671,7 +825,7 @@ public final class AdnNet implements ManyStorage {
         changed.clear();
         for (Entry e : now) e.marked = false;
         for (Viewer v : viewers.toArray(new Viewer[0])) v.changed(now);
-        for (Entry e : now) e.told = e.total;
+        for (Entry e : now) e.told = e.own();
     }
 
     void reset() {
@@ -679,6 +833,7 @@ public final class AdnNet implements ManyStorage {
         changed.clear();
         for (int i = 0; i < versions.length; i++) versions[i]++;
         for (Viewer v : viewers.toArray(new Viewer[0])) v.reset();
+        for (Joined j : joined) j.again();
         for (Level l : levels.values()) l.check();
     }
 

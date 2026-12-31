@@ -29,9 +29,32 @@ final class Job {
         }
     }
 
+    /** Something this job needs that a joined network makes. */
+    static final class Order {
+
+        static final int WAITS = 0, DONE = 1, LACKS = 2, STOPPED = 3;
+
+        final AdnKey key;
+        final long n;
+        /** The Astral Bridge it goes through. */
+        final AdnNet.Place at;
+        /** AE2's own part of it: what is being worked out, or what runs; and that as saved. */
+        Object ae;
+        NBTTagCompound saved;
+        /** Not asked again before this tick. */
+        long next;
+        String why = "";
+
+        Order(AdnKey key, long n, AdnNet.Place at) {
+            this.key = key;
+            this.n = n;
+            this.at = at;
+        }
+    }
+
     final int id;
     final AdnKey what;
-    final long count;
+    long count;
     UUID player;
     /** Of {@link #what}, come so far. */
     long done;
@@ -39,6 +62,12 @@ final class Job {
     final List<Task> tasks = new ArrayList<>();
     /** What it holds, and what the machines still owe it. */
     final Map<AdnKey, Long> hand = new HashMap<>(), due = new HashMap<>();
+    final List<Order> orders = new ArrayList<>(0);
+    /** The Astral Bridge whose ME network ordered it, or null; and what is ready to go back there. */
+    AdnNet.Place home;
+    final Map<AdnKey, Long> ready = new HashMap<>();
+    /** Why it was given up, for what is kept in stock. */
+    String gaveUp = "";
     /** The tick it is looked at next. */
     long next;
     private AdnNet net;
@@ -64,6 +93,17 @@ final class Job {
         }
         for (Map.Entry<Rite, Long> e : p.crafts.entrySet()) j.tasks.add(new Task(e.getKey(), e.getValue()));
         j.join(n);
+        if (all) for (Map.Entry<AdnKey, Long> e : p.orders.entrySet()) {
+            AdnNet.Joined f = n.farMakers.get(e.getKey());
+            if (f == null) {
+                all = false;
+                break;
+            }
+            AdnKey k = e.getKey()
+                .kept();
+            j.orders.add(new Order(k, e.getValue(), f.at()));
+            j.owe(k, e.getValue());
+        }
         if (!all) { // a barrel kept some back
             j.cancel();
             return null;
@@ -76,6 +116,41 @@ final class Job {
         Job j = start(l.net, p, null);
         l.job = j;
         return j != null;
+    }
+
+    /** A joined ME network handed over the ingredients of one craft: they are in it now. */
+    static Job order(AdnNet n, AdnNet.Place home, Rite r) {
+        Job j = null;
+        for (Job o : n.jobs) if (home.equals(o.home) && !o.cancelled && o.what.equals(r.makes()) && (o.tasks.isEmpty() || o.tasks.get(0).rite.equals(r))) j = o;
+        if (j == null) {
+            j = new Job(++n.lastJob, r.makes(), 0, null);
+            j.home = home;
+            j.join(n);
+        }
+        if (j.tasks.isEmpty()) j.tasks.add(new Task(r, 0));
+        j.tasks.get(0).left++;
+        j.count += r.make[0];
+        for (int i = 0; i < r.in.length; i++) j.hand.merge(r.in[i], r.need[i], Long::sum);
+        j.next = 0;
+        AdnNets.CRAFTING.add(n);
+        AdnNets.changed();
+        return j;
+    }
+
+    /** What an order of this job brought; returns how much it took. */
+    long brought(AdnKey k, long n, boolean simulate) {
+        long q = Math.min(n, due.getOrDefault(k, 0L));
+        if (q <= 0) return 0;
+        if (k.equals(what) && home == null) {
+            q = net.store(k, q, simulate);
+            if (!simulate) arrived(q);
+            return q;
+        }
+        if (simulate) return q;
+        paid(k, q);
+        hand.merge(k, q, Long::sum);
+        next = 0;
+        return q;
     }
 
     void join(AdnNet n) {
@@ -108,12 +183,12 @@ final class Job {
 
     /** Something comes into the network: what of it stays with this job. */
     long hear(AdnKey k, long n, boolean simulate) {
-        if (k.equals(what)) return 0; // that goes on into the network
+        if (k.equals(what) && home == null) return 0; // that goes on into the network
         Long d = due.get(k);
         long q = d == null ? 0 : Math.min(d, n);
         if (simulate || q <= 0) return q;
         paid(k, q);
-        hand.merge(k, q, Long::sum);
+        (home != null ? ready : hand).merge(k, q, Long::sum);
         next = 0;
         return q;
     }
@@ -132,6 +207,15 @@ final class Job {
     boolean step() {
         AdnNets.changed();
         boolean moved = false, wants = false;
+        if (!ready.isEmpty()) bring();
+        for (Order o : orders.toArray(new Order[0])) if (!cancelled) order(o);
+        if (cancelled && !orders.isEmpty()) {
+            for (Order o : orders) {
+                AdnNet.Joined f = net.joined(o.at);
+                if (f != null) f.drop(o);
+            }
+            orders.clear();
+        }
         for (Iterator<Task> it = tasks.iterator(); it.hasNext();) {
             Task t = it.next();
             long able = cancelled ? 0 : able(t);
@@ -144,9 +228,47 @@ final class Job {
             } else t.why = "";
             if (t.left <= 0 || cancelled) it.remove();
         }
-        if (tasks.isEmpty() && due.isEmpty()) return empty();
-        next = AdnNets.now() + (moved ? 2 : wants ? 5 : 200);
+        if (tasks.isEmpty() && due.isEmpty() && orders.isEmpty()) return empty() && ready.isEmpty();
+        next = AdnNets.now() + (moved ? 2 : wants ? 5 : !orders.isEmpty() ? 10 : !ready.isEmpty() ? 40 : 200);
         return false;
+    }
+
+    /** To the ME network that ordered it; what that has no room for waits here. */
+    private void bring() {
+        AdnNet.Joined f = home == null ? null : net.joined(home);
+        for (AdnKey k : ready.keySet()
+            .toArray(new AdnKey[0])) {
+            long n = ready.remove(k), left = f == null ? n : n - f.bring(k, n);
+            if (k.equals(what)) done += n - left;
+            if (left > 0) ready.merge(k, left, Long::sum);
+        }
+    }
+
+    /** The bridge it was ordered through is gone for good: what it still makes stays in this network. */
+    void homeless() {
+        home = null;
+        for (Map.Entry<AdnKey, Long> e : ready.entrySet()) hand.merge(e.getKey(), e.getValue(), Long::sum);
+        ready.clear();
+        next = 0;
+    }
+
+    private void order(Order o) {
+        if (AdnNets.now() < o.next) return;
+        AdnNet.Joined f = net.joined(o.at);
+        int is = f == null ? Order.WAITS : f.order(this, o);
+        if (f == null) {
+            o.why = "its Astral Bridge is not loaded or has no ME network";
+            o.next = AdnNets.now() + 40;
+        } else if (is == Order.DONE) {
+            orders.remove(o);
+            return;
+        }
+        if (is == Order.STOPPED || is == Order.LACKS && level() != null) {
+            gaveUp = o.why;
+            cancelled = true;
+            for (AdnKey k : due.keySet()
+                .toArray(new AdnKey[0])) paid(k, Long.MAX_VALUE);
+        }
     }
 
     /** How many crafts what it holds is enough for. */
@@ -266,6 +388,7 @@ final class Job {
     /** What it still holds goes back into the network; true when all of it did. */
     private boolean empty() {
         next = AdnNets.now() + 40;
+        if (cancelled && home != null) homeless();
         for (AdnKey k : hand.keySet()
             .toArray(new AdnKey[0])) {
             long n = hand.remove(k), left = n - net.insert(k, n, false);
@@ -287,7 +410,7 @@ final class Job {
         if (net.jobs.isEmpty()) AdnNets.CRAFTING.remove(net);
         AdnNets.changed();
         Level l = level();
-        if (l != null) l.over();
+        if (l != null) l.over(gaveUp, count);
     }
 
     /** What is kept in stock by it, or null: a player asked for it. */
@@ -298,9 +421,11 @@ final class Job {
 
     /** What it waits for, in a few words. */
     String why() {
+        if (!ready.isEmpty()) return "the ME network has no room for it, or its Astral Bridge is not loaded";
         if (tasks.isEmpty() && due.isEmpty()) return "the network has no room for what is left";
         for (Task t : tasks) if (!t.why.isEmpty()) return t.rite.makes()
             .title() + ": " + t.why;
+        for (Order o : orders) return o.key.title() + ": " + (o.why.isEmpty() ? "the ME network is making it" : o.why);
         for (AdnKey k : due.keySet()) return "machines are making " + k.title();
         return "";
     }
@@ -331,6 +456,20 @@ final class Job {
         if (player != null) t.setString("Player", player.toString());
         t.setTag("Hand", write(hand));
         t.setTag("Due", write(due));
+        if (home != null) t.setIntArray("Home", new int[] { home.dim, home.x, home.y, home.z });
+        if (!ready.isEmpty()) t.setTag("Ready", write(ready));
+        if (!orders.isEmpty()) {
+            NBTTagList os = new NBTTagList();
+            for (Order o : orders) {
+                NBTTagCompound q = o.key.write(o.n);
+                q.setIntArray("At", new int[] { o.at.dim, o.at.x, o.at.y, o.at.z });
+                AdnNet.Joined f = net == null ? null : net.joined(o.at);
+                NBTTagCompound ae = f == null ? o.saved : f.save(o);
+                if (ae != null) q.setTag("Ae", ae);
+                os.appendTag(q);
+            }
+            t.setTag("Orders", os);
+        }
         NBTTagList l = new NBTTagList();
         for (Task k : tasks) {
             NBTTagCompound q = k.rite.write();
@@ -357,6 +496,23 @@ final class Job {
         }
         j.cancelled = t.getBoolean("Cancelled") || !whole; // a mod is gone: what it holds goes back
         if (!j.cancelled) read(t.getTagList("Due", 10), j.due);
+        int[] h = t.getIntArray("Home");
+        if (h.length == 4) j.home = new AdnNet.Place(h[0], h[1], h[2], h[3]);
+        read(t.getTagList("Ready", 10), j.ready);
+        l = t.getTagList("Orders", 10);
+        for (int i = 0; i < l.tagCount() && !j.cancelled; i++) {
+            NBTTagCompound q = l.getCompoundTagAt(i);
+            AdnKey k = AdnKey.read(q);
+            int[] a = q.getIntArray("At");
+            if (k == null || a.length != 4) {
+                j.cancelled = true;
+                j.due.clear();
+                break;
+            }
+            Order o = new Order(k, q.getLong("N"), new AdnNet.Place(a[0], a[1], a[2], a[3]));
+            if (q.hasKey("Ae")) o.saved = q.getCompoundTag("Ae");
+            j.orders.add(o);
+        }
         return j;
     }
 }

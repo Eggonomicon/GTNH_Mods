@@ -1243,12 +1243,13 @@ Personal Space is optional: without it, `/pdim peaceful` simply finds no persona
 
 ![The network](docs/screenshots-2250/arcane-dimensional-network.png)
 
-One store for a whole team's items, fluids and essentia, which also crafts on demand. No cables, channels, power or crafting CPUs. Four blocks and nine folios, from HV on.
+One store for a whole team's items, fluids and essentia, which also crafts on demand. No cables, channels, power or crafting CPUs. Five blocks and nine folios, from HV on. It joins an ME network, which keeps working as it is.
 
 - **Astral Loom**: holds a network together. One for each network name. Valier pipes, hoppers and an ME Storage Bus work on it and reach everything.
 - **Folio Vault**: holds 8 folios. Anywhere, in any dimension, also while its chunk is not loaded.
 - **Scrying Glass**: shows everything, searches by name and `@mod`, sorts by amount, name or mod. Its tabs show everything, only items, fluids or essentia, what can be made, or the jobs under way. Its crafting grid fills itself again from the network, and NEI's `+` lays recipes in it.
 - **Arcane Envoy**: knows up to 90 recipes and hands their ingredients to the machines against it.
+- **Astral Bridge**: joins an ME network and this one, both ways.
 - **Astral Thread**: ties up to 16 far machines to an Envoy, in any dimension. It stands in for P2P tunnels.
 - Blocks of one team with the same network name belong together. The name is `Main` until changed in a block's menu. A Loom taken away leaves the network dark; nothing is lost.
 
@@ -1297,6 +1298,21 @@ A folio also holds as many buckets of fluid as items, and eight times as much es
 - A stock job stopped by hand stays stopped until Keep is pressed again.
 - Nothing is made that a barrel with void overflow would destroy.
 
+**Astral Bridge: an ME network and this one**
+
+![The Astral Bridge and its menu](docs/screenshots-2250/astral-bridge.png)
+
+- Any ME cable to it is enough. No channel, 4 AE a tick. AE2 and all its add-ons stay as they are.
+- Items, fluids and essentia of either side are seen, taken and stored from the other, and count once.
+- The Glass takes from folios and barrels first, then from ME. What no folio has room for goes into ME.
+- ME orders from Envoys as if their recipes were patterns. What only ME can make is listed in the Glass, can be ordered there, and can be kept in stock. A job may use both.
+- Four switches turn off single directions. Its priority is the one of an ME drive.
+- An ME order is taken on only if the ME network has every part. Kept amounts are never used up for others.
+- Broken in mid-job, both sides keep what they hold. Over a restart both go on.
+- One bridge joins two networks; a second stays idle. Several of our networks can share one ME network. A storage bus on the Loom is noticed and not counted twice.
+- A barrel that belongs to this network and also has its own ME Storage Bus counts twice in ME terminals. Use one of the two.
+- What AE2 and its add-ons can do and this can't yet: [docs/adn-parity.md](docs/adn-parity.md).
+
 **Server time.** No block ticks, so more devices don't make it slower. `selftest adnperf` holds the same 5,040 kinds in an ME network of 8 drives and 80 cells and in one Vault, on the same server:
 
 | | ME network | Arcane Dimensional Network |
@@ -1310,13 +1326,15 @@ A folio also holds as many buckets of fluid as items, and eight times as much es
 
 256 amounts kept in stock add nothing measurable to an idle tick (`selftest adnstock`). 256 that can't be made for lack of something cost 2 to 4 µs a tick in a network that changes every tick.
 
+An Astral Bridge adds nothing measurable to an idle tick on either side. A stack in and out costs 0.15 to 0.17 µs here (0.11 to 0.13 without a bridge) and 17 to 20 µs in the ME network (16 to 17 without). With 200 kinds changing in the ME network every tick, following them takes 0.05 ms a tick, which is also its limit: a thousandth of the server's time. What it can't look at in one tick waits for a later one (`selftest adnlinkperf`).
+
 With 100,000 kinds, which would take 1,588 ME cells: 0.3 to 0.5 µs a stack, and 17 to 18 ms in the tick to save all of them. The first four lines are of an ME network with drives only. The last two lines (`selftest adncraftperf`) time each network's own update: the middle of seven rounds of 1,024 crafts.
 
 **Where things are kept.** In `<world>/valier_folios/<number>.dat`, with the version before it as `.old`. The folio item only carries its number, so a full one is as small as an empty one. Changed folios are copied when the world saves and written on another thread. If a file can't be read, the one before it is used; if neither can, the folio stays shut and its files are left alone. Kinds from a mod that is missing are kept in the file.
 
 **Commands** (operators): `/valiertweaks folios` lists every folio, `/valiertweaks folios give <start of its number>` makes a lost one's item again.
 
-Not in it yet: an ME network as a source, a wireless Glass, and essentia in recipes. Hoppers and other mods' pipes can only put in. Existing ME networks are not changed.
+Not in it yet: a wireless Glass, essentia in recipes, and redstone signals by amount ([the whole list](docs/adn-parity.md)). Hoppers and other mods' pipes can only put in.
 
 ## More water, bigger tanks (2.25.0)
 

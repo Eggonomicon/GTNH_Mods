@@ -86,6 +86,8 @@ public final class AdnNets {
                     for (int m = 0; m < l.tagCount(); m++) ids.add(UUID.fromString(l.getStringTagAt(m)));
                     net.vaults.put(p, ids);
                 }
+                int[] b = n.getIntArray("Bridges");
+                for (int k = 0; k + 3 < b.length; k += 4) net.bridges.put(new AdnNet.Place(b[k], b[k + 1], b[k + 2], b[k + 3]), 0L);
                 NETS.put(key(net.scope, net.name), net);
                 net.lastJob = n.getInteger("LastJob");
                 NBTTagList js = n.getTagList("Jobs", 10);
@@ -129,6 +131,12 @@ public final class AdnNets {
                     vs.appendTag(v);
                 }
                 n.setTag("Vaults", vs);
+                if (!net.bridges.isEmpty()) {
+                    int[] b = new int[net.bridges.size() * 4];
+                    int k = 0;
+                    for (AdnNet.Place p : net.bridges.keySet()) for (int v : ints(p)) b[k++] = v;
+                    n.setIntArray("Bridges", b);
+                }
                 n.setInteger("LastJob", net.lastJob);
                 if (!net.jobs.isEmpty()) {
                     NBTTagList js = new NBTTagList();
@@ -281,6 +289,7 @@ public final class AdnNets {
             if (((TileLoom) t).follow != null) ((TileLoom) t).follow.run();
         } else if (t instanceof TileVault) vault((TileVault) t);
         else if (t instanceof TileEnvoy) ((TileEnvoy) t).teach(net);
+        else if (t instanceof TileBridge) ((TileBridge) t).link(net);
         t.shown();
     }
 
@@ -365,6 +374,7 @@ public final class AdnNets {
         AdnNet net = of(t);
         AdnNet.Place at = place(t);
         if (t instanceof TileEnvoy) ((TileEnvoy) t).teach(null);
+        if (t instanceof TileBridge) ((TileBridge) t).unlink(true);
         if (t instanceof TileLoom && at.equals(net.loom)) {
             net.loom = null;
             changed();
@@ -428,7 +438,7 @@ public final class AdnNets {
         if (e.phase != TickEvent.Phase.END) return;
         tick++;
         boolean moved = !NETS.isEmpty() && barrelsMoved();
-        if (!moved && LOADED.isEmpty() && ACTIVE.isEmpty() && LATER.isEmpty() && CRAFTING.isEmpty() && FETCHING.isEmpty() && tick < Level.due) return;
+        if (!moved && LOADED.isEmpty() && ACTIVE.isEmpty() && LATER.isEmpty() && CRAFTING.isEmpty() && FETCHING.isEmpty() && tick < Level.due && tick < wake) return;
         long t0 = System.nanoTime();
         for (Runnable r; (r = LATER.poll()) != null;) r.run();
         if (!LOADED.isEmpty()) {
@@ -438,6 +448,7 @@ public final class AdnNets {
         }
         if (moved) barrels();
         if (!FETCHING.isEmpty() || !CRAFTING.isEmpty()) crafts();
+        if (tick >= wake) bridges();
         if (tick >= Level.due) Level.run(tick);
         if (tick % 4 == 0 && !ACTIVE.isEmpty()) {
             AdnNet[] now = ACTIVE.toArray(new AdnNet[0]);
@@ -446,6 +457,36 @@ public final class AdnNets {
         }
         lastTickNanos = System.nanoTime() - t0;
         com.valier.tweaks.ValierCost.add(com.valier.tweaks.ValierCost.Part.BARRELS, t0);
+    }
+
+    /** Astral Bridges with something to do, and when; the first of those ticks. */
+    private static final Map<AdnNet.Joined, Long> WAKE = new java.util.IdentityHashMap<>();
+    private static long wake = Long.MAX_VALUE;
+
+    static void wake(AdnNet.Joined j, long at) {
+        Long was = WAKE.get(j);
+        if (was != null && was <= at) return;
+        WAKE.put(j, at);
+        wake = Math.min(wake, at);
+    }
+
+    static void asleep(AdnNet.Joined j) {
+        WAKE.remove(j);
+    }
+
+    private static void bridges() {
+        wake = Long.MAX_VALUE;
+        for (AdnNet.Joined j : WAKE.keySet()
+            .toArray(new AdnNet.Joined[0])) {
+            Long at = WAKE.get(j);
+            if (at == null) continue;
+            if (at <= tick) {
+                WAKE.remove(j);
+                long next = j.work(tick);
+                if (next < Long.MAX_VALUE) wake(j, Math.max(tick + 1, next));
+            }
+        }
+        for (long at : WAKE.values()) wake = Math.min(wake, at);
     }
 
     /** The server's tick, for jobs. */
@@ -512,6 +553,8 @@ public final class AdnNets {
         CRAFTING.clear();
         FETCHING.clear();
         Level.clear();
+        WAKE.clear();
+        wake = Long.MAX_VALUE;
         topology = channels = -1;
         data = null;
     }

@@ -70,18 +70,36 @@ final class AdnAe implements IMEMonitor<IAEStack>, AdnNet.Viewer {
         return (Both) t.ae;
     }
 
+    /** The network, but none while that asks a joined ME network itself: what comes from here would be counted twice. */
+    private AdnNet asked() {
+        AdnNet n = loom.net();
+        return n == null || n.out ? null : n;
+    }
+
+    /** Whether a storage bus of that ME network looks at this Loom. */
+    static boolean heardBy(TileLoom t, appeng.api.networking.IGrid g) {
+        if (t == null || t.ae == null) return false;
+        for (AdnAe a : new AdnAe[] { ((Both) t.ae).items, ((Both) t.ae).fluids }) for (Object l : a.listeners.keySet()) {
+            appeng.api.networking.IGridNode n = l instanceof appeng.api.networking.security.IActionHost ? ((appeng.api.networking.security.IActionHost) l).getActionableNode() : null;
+            if (n != null && n.getGrid() == g) return true;
+        }
+        return false;
+    }
+
     private List<AdnNet.Entry> entries(AdnNet n) {
         return n.lists[kind];
     }
 
-    private static AdnKey key(IAEStack s) {
+    /** Null for a kind of thing this network can't hold. */
+    static AdnKey key(IAEStack s) {
         if (s instanceof IAEItemStack) return AdnKey.of(((IAEItemStack) s).getItemStack());
-        return AdnKey.of(((IAEFluidStack) s).getFluidStack());
+        if (s instanceof IAEFluidStack) return AdnKey.of(((IAEFluidStack) s).getFluidStack());
+        return AeEssentia.HERE ? AeEssentia.key(s) : null;
     }
 
-    private static IAEStack stack(AdnNet.Entry e, long n) {
+    static IAEStack stack(AdnNet.Entry e, long n) {
         if (e.ae == null) {
-            e.ae = e.proto != null ? AEApi.instance()
+            e.ae = e.key.kind == AdnKey.ESSENTIA ? AeEssentia.stack(e.key) : e.proto != null ? AEApi.instance()
                 .storage()
                 .createItemStack(e.proto)
                 : AEApi.instance()
@@ -99,7 +117,7 @@ final class AdnAe implements IMEMonitor<IAEStack>, AdnNet.Viewer {
     @Override
     public void changed(List<AdnNet.Entry> now) {
         List<IAEStack> ch = new ArrayList<>(now.size());
-        for (AdnNet.Entry e : now) if (e.key.kind == kind && e.total != e.told) add(ch, e, e.total - e.told);
+        for (AdnNet.Entry e : now) if (e.key.kind == kind && e.own() != e.told) add(ch, e, e.own() - e.told);
         post(ch);
     }
 
@@ -131,7 +149,7 @@ final class AdnAe implements IMEMonitor<IAEStack>, AdnNet.Viewer {
         List<IAEStack> ch = new ArrayList<>();
         if (was != null) for (AdnNet.Entry e : entries(was)) add(ch, e, -e.told);
         watch(now);
-        if (now != null) for (AdnNet.Entry e : entries(now)) add(ch, e, e.total);
+        if (now != null) for (AdnNet.Entry e : entries(now)) add(ch, e, e.own());
         post(ch);
     }
 
@@ -140,7 +158,7 @@ final class AdnAe implements IMEMonitor<IAEStack>, AdnNet.Viewer {
         told = n;
         if (n == null) return;
         n.flush();
-        for (AdnNet.Entry e : entries(n)) e.told = e.total;
+        for (AdnNet.Entry e : entries(n)) e.told = e.own();
         n.viewers.add(this);
     }
 
@@ -161,9 +179,9 @@ final class AdnAe implements IMEMonitor<IAEStack>, AdnNet.Viewer {
     @Override
     public IAEStack injectItems(IAEStack input, Actionable mode, BaseActionSource src) {
         if (input == null) return null;
-        AdnNet net = loom.net();
+        AdnNet net = asked();
         if (net == null) return input;
-        long took = net.insert(key(input), input.getStackSize(), mode == Actionable.SIMULATE);
+        long took = net.insertOwn(key(input), input.getStackSize(), mode == Actionable.SIMULATE);
         if (took <= 0) return input;
         if (took >= input.getStackSize()) return null;
         IAEStack left = input.copy();
@@ -173,9 +191,9 @@ final class AdnAe implements IMEMonitor<IAEStack>, AdnNet.Viewer {
 
     @Override
     public IAEStack extractItems(IAEStack request, Actionable mode, BaseActionSource src) {
-        AdnNet net = loom.net();
+        AdnNet net = asked();
         if (request == null || net == null) return null;
-        long k = net.take(key(request), request.getStackSize(), mode == Actionable.SIMULATE);
+        long k = net.takeOwn(key(request), request.getStackSize(), mode == Actionable.SIMULATE);
         if (k <= 0) return null;
         IAEStack out = request.copy();
         out.setStackSize(k);
@@ -184,9 +202,9 @@ final class AdnAe implements IMEMonitor<IAEStack>, AdnNet.Viewer {
 
     @Override
     public IItemList getAvailableItems(IItemList out) {
-        AdnNet net = loom.net();
+        AdnNet net = asked();
         if (net != null) for (AdnNet.Entry e : entries(net)) {
-            IAEStack a = e.total <= 0 ? null : stack(e, e.total);
+            IAEStack a = e.own() <= 0 ? null : stack(e, e.own());
             if (a != null) out.add(a);
         }
         return out;
@@ -194,9 +212,9 @@ final class AdnAe implements IMEMonitor<IAEStack>, AdnNet.Viewer {
 
     /** One kind's amount, from the lookup (AE2's own default would list everything to find it). */
     public IAEStack getAvailableItem(IAEStack request, int iteration) {
-        AdnNet net = loom.net();
+        AdnNet net = asked();
         if (request == null || net == null) return null;
-        long n = net.amount(key(request));
+        long n = net.own(key(request));
         if (n <= 0) return null;
         IAEStack a = request.copy();
         a.setStackSize(n);
@@ -215,14 +233,14 @@ final class AdnAe implements IMEMonitor<IAEStack>, AdnNet.Viewer {
 
     @Override
     public boolean isPrioritized(IAEStack s) {
-        AdnNet net = loom.net();
-        return s != null && net != null && net.amount(key(s)) > 0;
+        AdnNet net = asked();
+        return s != null && net != null && net.own(key(s)) > 0;
     }
 
     @Override
     public boolean canAccept(IAEStack s) {
-        AdnNet net = loom.net();
-        return s != null && net != null && net.insert(key(s), 1, true) > 0;
+        AdnNet net = asked();
+        return s != null && net != null && net.insertOwn(key(s), 1, true) > 0;
     }
 
     // ---- the rest of a handler ---------------------------------------------------------------------------------------------

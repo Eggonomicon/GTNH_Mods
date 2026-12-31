@@ -128,6 +128,7 @@ public final class ModBlocks {
         GameRegistry.registerTileEntity(com.valier.tweaks.adn.TileVault.class, ValierTweaks.MODID + ".FolioVault");
         GameRegistry.registerTileEntity(com.valier.tweaks.adn.TileGlass.class, ValierTweaks.MODID + ".ScryingGlass");
         GameRegistry.registerTileEntity(com.valier.tweaks.adn.TileEnvoy.class, ValierTweaks.MODID + ".ArcaneEnvoy");
+        GameRegistry.registerTileEntity(com.valier.tweaks.adn.TileBridge.class, ValierTweaks.MODID + ".AstralBridge");
         thread = new com.valier.tweaks.adn.ItemThread();
         thread.setCreativeTab(tab);
         GameRegistry.registerItem(thread, "astral_thread");
