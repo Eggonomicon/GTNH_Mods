@@ -190,6 +190,18 @@ public final class MachineShots {
         return cpw.mods.fml.common.registry.GameRegistry.findItem("Thaumcraft", thaumcraft);
     }
 
+    /** One of the halls of light at work; the star, or the rider, always that many ticks ago. */
+    public static void hall(World w, int x, int y, int z, int level, int since) {
+        keepSolo(w, x, y, z, 8, level);
+        TileEntity te = w.getTileEntity(x, y, z);
+        if (!(te instanceof TileGrandMachine)) return;
+        TileGrandMachine m = (TileGrandMachine) te;
+        m.star = since < 0 ? 0 : w.getTotalWorldTime() - since;
+        m.tint = m.kind() == GrandKind.STARFALL ? 0x6FA8FF : m.kind() == GrandKind.LEYHEART ? 0xC58CFF : 0;
+        m.many = m.kind() == GrandKind.STARFALL ? 8 : 0;
+        if (since >= 0) m.sync();
+    }
+
     /** At work on made-up things, on EU or with magic at an overclock level, again and again. */
     public static void keepSolo(World w, int x, int y, int z, int tier, int overclock) {
         TileEntity te = w.getTileEntity(x, y, z);

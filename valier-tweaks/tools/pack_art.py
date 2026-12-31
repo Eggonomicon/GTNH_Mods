@@ -21,7 +21,7 @@ FACES = ["north", "south", "west", "east", "up"]
 AXES = "xyz"
 
 
-OURS = ("arcane_envoy", "astral_bridge", "astral_sentinel", "astral_gate")
+OURS = ("arcane_envoy", "astral_bridge", "astral_sentinel", "astral_gate", "astral_larder")
 
 
 def r(v):
@@ -95,7 +95,7 @@ def network(to, used, glyphs):
                     s["skin"] = "plate_" + name
         return m
 
-    for name in ("astral_loom", "folio_vault", "scrying_glass", "arcane_envoy", "astral_bridge", "astral_sentinel", "astral_gate"):
+    for name in ("astral_loom", "folio_vault", "scrying_glass", "arcane_envoy", "astral_bridge", "astral_sentinel", "astral_gate", "astral_larder"):
         path = (Path(__file__).resolve().parent / "art" if name in OURS else src) / name / "model.json"  # ours: tools/envoy_model.py, bridge_model.py
         if name != "folio_vault":
             n += pack(path, name, to, used, glyphs, coloured)

@@ -357,6 +357,36 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "To essentia barrels by the Essentia to tag, or by tube from a hatch. No aura node, no flux.");
             return;
         }
+        if (k == GrandKind.LEYHEART) {
+            tip.add(g + "HV+ | Drinks essentia of any kind for twice the EU of GregTech's Magical Energy Absorber.");
+            tip.add(l + "Up to 16 A of its core's voltage, 64 A on magic. Tubes, or essentia barrels by the Magic tag.");
+            tip.add(l + "Power leaves by the front, or with a LuV core goes to your wireless network.");
+            return;
+        }
+        if (k == GrandKind.STARWELL) {
+            tip.add(g + "HV+ | EU from starlight, and nothing else. It needs the open sky.");
+            tip.add(l + "4 A of its core's voltage at night and in space, 2 A by day, half of that in rain. Four times as much on magic.");
+            tip.add(l + "Power leaves by the front, or with a LuV core goes to your wireless network.");
+            return;
+        }
+        if (k == GrandKind.MAELSTROM) {
+            tip.add(g + "HV+ | Burns embers, aspect shards, wisp essence, blaze powder and every solid magic fuel of GregTech's.");
+            tip.add(l + "Up to 16 A of its core's voltage, 64 A on magic. After five minutes of fire it gets twice as much of each.");
+            tip.add(l + "Power leaves by the front, or with a LuV core goes to your wireless network.");
+            return;
+        }
+        if (k == GrandKind.PILLAR) {
+            tip.add(g + "UV+ | The Space Elevator for people, in 7 x 7 blocks. Step into the light and it carries you up to the map of worlds.");
+            tip.add(l + "UV and UHV cores reach what the elevator's first motors do, UEV the farthest worlds.");
+            tip.add(l + "It takes EU only for a trip. On magic it is faster and cheaper. Sneak in it to come down.");
+            return;
+        }
+        if (k == GrandKind.STARFALL) {
+            tip.add(g + "IV+ | Calls Blood Magic's meteors by the same focus, for half the life essence. Nothing lands in the world.");
+            tip.add(l + "Two and a half times the ore of the ritual's best meteor, and no stone. Each core above IV doubles how many fall at once.");
+            tip.add(l + "Life essence from its tank, then from your own network. It needs the open sky.");
+            return;
+        }
         if (k == GrandKind.CROWN) {
             tip.add(g + "UMV+ | The Forge of the Gods and its four modules in one: smelts, melts, makes plasma, quark gluon plasma and magmatter.");
             tip.add(l + "It ascends seven times by what the forge's upgrades ask for. The offerings stay in it and come back when it is broken.");

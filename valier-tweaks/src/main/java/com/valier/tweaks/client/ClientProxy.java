@@ -153,6 +153,11 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void starCalled(com.valier.tweaks.machine.TileGrandMachine hall) {
+        HallFx.heard(hall);
+    }
+
+    @Override
     public void machineTick(com.valier.tweaks.machine.TileMachine machine) {
         if (machine instanceof com.valier.tweaks.machine.TileArcaneBoiler) RenderArcaneBoiler.tick((com.valier.tweaks.machine.TileArcaneBoiler) machine);
         else if (machine instanceof com.valier.tweaks.machine.TileSteamMachine) RenderSteamMachine.tick((com.valier.tweaks.machine.TileSteamMachine) machine);
@@ -166,6 +171,7 @@ public class ClientProxy extends CommonProxy {
 
     @Override
     public Object adnGui(net.minecraft.inventory.Container c) {
+        if (c instanceof com.valier.tweaks.adn.FarMenu) return new GuiFar((com.valier.tweaks.adn.FarMenu) c);
         if (c instanceof com.valier.tweaks.adn.EnvoyMenu) return new GuiEnvoy((com.valier.tweaks.adn.EnvoyMenu) c);
         return c instanceof com.valier.tweaks.adn.GlassMenu ? new GuiGlass((com.valier.tweaks.adn.GlassMenu) c) : new GuiAdn((com.valier.tweaks.adn.AdnMenu) c);
     }

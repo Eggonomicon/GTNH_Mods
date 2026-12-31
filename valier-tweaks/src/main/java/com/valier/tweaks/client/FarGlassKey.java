@@ -16,13 +16,17 @@ import cpw.mods.fml.common.gameevent.InputEvent;
 public final class FarGlassKey {
 
     private final KeyBinding key = new KeyBinding("key.valiertweaks.farglass", Keyboard.KEY_NONE, "key.categories.valiertweaks");
+    /** 2.26.0: its magnet on or off. */
+    private final KeyBinding magnet = new KeyBinding("key.valiertweaks.farmagnet", Keyboard.KEY_NONE, "key.categories.valiertweaks");
 
     FarGlassKey() {
         ClientRegistry.registerKeyBinding(key);
+        ClientRegistry.registerKeyBinding(magnet);
     }
 
     @SubscribeEvent
     public void pressed(InputEvent.KeyInputEvent e) {
-        if (key.isPressed() && Minecraft.getMinecraft().currentScreen == null) ValierTweaks.NET.sendToServer(new AdnMessage.Open());
+        if (key.isPressed() && Minecraft.getMinecraft().currentScreen == null) ValierTweaks.NET.sendToServer(new AdnMessage.Open(AdnMessage.Open.GLASS));
+        if (magnet.isPressed() && Minecraft.getMinecraft().currentScreen == null) ValierTweaks.NET.sendToServer(new AdnMessage.Open(AdnMessage.Open.MAGNET));
     }
 }

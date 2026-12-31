@@ -37,6 +37,8 @@ public class AdnMenu extends Container implements ValierMenu {
     public static final int GATE = 69, FILTER = 70;
     /** A Vault's folio a takes only what it holds from now on, or anything again. */
     public static final int SEAL = 71;
+    /** A Larder's shelf a is for what is in the hand (b = 1: a bucket as itself; b = 2: for nothing); it keeps so many (text). */
+    public static final int SHELF = 72, KEEP = 73;
 
     final TileAdn tile;
     final World world;
@@ -52,7 +54,7 @@ public class AdnMenu extends Container implements ValierMenu {
         this.x = x;
         this.y = y;
         this.z = z;
-        if (kind != BlockAdn.VAULT && kind != BlockAdn.SENTINEL && kind != BlockAdn.GATE) return;
+        if (kind != BlockAdn.VAULT && kind != BlockAdn.SENTINEL && kind != BlockAdn.GATE && kind != BlockAdn.LARDER) return;
         IInventory v = kind != BlockAdn.VAULT ? null : tile != null ? ((TileVault) tile).inventory : new InventoryBasic("", false, TileVault.SIZE);
         if (v != null) for (int i = 0; i < TileVault.SIZE; i++) addSlotToContainer(new Slot(v, i, 8 + i % 2 * 84, 48 + i / 2 * 22) {
 
@@ -128,6 +130,11 @@ public class AdnMenu extends Container implements ValierMenu {
             if (action == GATE) ((TileGate) tile).set(a, b & 3, (b & 4) != 0);
             else if (action == FILTER) ((TileGate) tile).filter(a, p.inventory.getItemStack());
             else return;
+        } else if (tile instanceof TileLarder) {
+            AdnKey k = b == 2 ? null : thing(p.inventory.getItemStack(), b == 1);
+            if (action == SHELF && (k != null || b == 2)) ((TileLarder) tile).pick(a, k);
+            else if (action == KEEP) ((TileLarder) tile).keep(a, number(text));
+            else return;
         }
         else return;
         ticks = 0;
@@ -157,6 +164,9 @@ public class AdnMenu extends Container implements ValierMenu {
         } else if (t instanceof TileGate) {
             ((TileGate) t).filter(0, (ItemStack) thing);
             ((TileGate) t).set(mode, 0, false);
+        } else if (t instanceof TileLarder) {
+            ((TileLarder) t).pick(mode, AdnKey.any(thing));
+            if (level > 0) ((TileLarder) t).keep(mode, level);
         }
     }
 
@@ -231,6 +241,7 @@ public class AdnMenu extends Container implements ValierMenu {
         }
         if (tile instanceof TileSentinel) t.setTag("Sentinel", ((TileSentinel) tile).state());
         if (tile instanceof TileGate) t.setTag("Gate", ((TileGate) tile).state());
+        if (tile instanceof TileLarder) t.setTag("Larder", ((TileLarder) tile).state());
         if (tile instanceof TileVault) {
             if (tile.network() != null) t.setInteger("Priority", tile.network().priorities.getOrDefault(AdnNets.place(tile), 0));
             NBTTagList l = new NBTTagList();

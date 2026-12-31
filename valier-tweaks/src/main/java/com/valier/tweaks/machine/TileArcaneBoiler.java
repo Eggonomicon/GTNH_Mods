@@ -236,10 +236,11 @@ public class TileArcaneBoiler extends TileMachine {
                 }
             }
         }
-        if (!tags[TAG_WATER].isEmpty() && water < PULL * 3 / 4) {
+        if (!tags[TAG_WATER].isEmpty() && water < WATER_CAP * 3 / 4) {
             if (sc == null) sc = scope();
             for (String n : names(tags[TAG_WATER])) {
-                FluidStack f = ChannelAccess.takeFluid(sc, n, x -> isWater(x.getFluid()), PULL - water);
+                FluidStack f = ChannelAccess.takeFluid(sc, n, x -> isWater(x.getFluid()),
+                    Math.min(WATER_CAP - water, (int) Math.max(PULL - water, ChannelAccess.fluidHeld(sc, n) / 4))); // the others that share it come first;
                 if (f != null) water += f.amount;
             }
         }

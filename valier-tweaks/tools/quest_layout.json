@@ -190,6 +190,12 @@
           "machines.grand_aether_eternal_well",
           "machines.grand_astral_nanoforge"
         ],
+        "machines.grand_leyheart": [
+          "machines.grand_starwell",
+          "machines.grand_ember_maelstrom",
+          "machines.grand_starfall_altar",
+          "machines.grand_ascendant_pillar"
+        ],
         "machines.grand_skyfire_foundry": [
           "machines.grand_aether_ember_hearth",
           "machines.grand_aether_containment_press",

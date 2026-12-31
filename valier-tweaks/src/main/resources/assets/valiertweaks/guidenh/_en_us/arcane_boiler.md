@@ -69,6 +69,20 @@ The menu starts at 5 long: **-** and **+** beside it choose 3 to 7.
 
 To make a finished one longer, carry 3 Arcane Brick Casings and 6 Brass-Bound Boiler Shells for each step and press **Make it longer** in its menu. The tanks move back by themselves and it keeps its steam.
 
+## Water
+
+One bucket of water makes 160 buckets of steam. The water gauge says what the boiler uses.
+
+| Length | Water a tick | On magic at x4 | How many a 7 long [Arcane Water Pump](arcane_water_pump.md) at x4 can water, at x4 |
+| --- | --- | --- | --- |
+| 3 | 7 mB | 27 mB | 222 |
+| 5 | 14 mB | 54 mB | 111 |
+| 7 | 20 mB | 81 mB | 74 |
+
+By tag it fills its whole tank, a quarter of the barrel at a time, so that several boilers share one barrel.
+
+**Steam tank full** means that nothing takes its steam: the barrel it goes to is full too. Then the boiler stops and takes no water. Use the steam, or give it a bigger barrel.
+
 ## Overclocking with magic
 
 | Level | Without magic | With magical charge |

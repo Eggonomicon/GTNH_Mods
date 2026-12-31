@@ -142,7 +142,12 @@ public enum GrandKind implements MachineKind {
     DAYSTAR("daystar_array", "Daystar Array", 0xFFB347, 1, true, 0, 1, 0, "Front", "Wireless", "Recall"),
     ECLIPSE("eclipse_matrix", "Eclipse Matrix", 0xB06CFF, 1, true, 1, 1, 1, "Grow", "Power", "Empty"),
     // 2.26.0
-    CROWN("empyrean_crown", "Empyrean Crown", 0xFFD36B, 1, true, 1, 1, 1);
+    CROWN("empyrean_crown", "Empyrean Crown", 0xFFD36B, 1, true, 1, 1, 1),
+    LEYHEART("leyheart", "Leyheart", 0xC58CFF, 1, false, 0, 1, 0, "Front", "Wireless"),
+    STARWELL("starwell", "Starwell", 0x8FC4FF, 1, false, 0, 1, 0, "Front", "Wireless"),
+    MAELSTROM("ember_maelstrom", "Ember Maelstrom", 0xFF7A28, 1, false, 0, 1, 0, "Front", "Wireless"),
+    PILLAR("ascendant_pillar", "Ascendant Pillar", 0x7CF0E0, 1, false, 0, 1, 1),
+    STARFALL("starfall_altar", "Starfall Altar", 0xFF9A3C, 1, true, 1, 1, 1);
 
     /** The Cinder Manufactory's furnace. */
     static final int SMELT = 3;
@@ -229,6 +234,11 @@ public enum GrandKind implements MachineKind {
 
     public boolean kiln() {
         return this == COKERY || this == BLOOM;
+    }
+
+    /** 2.26.0: the three that make EU of magic. */
+    public boolean ley() {
+        return this == LEYHEART || this == STARWELL || this == MAELSTROM;
     }
 
     /** What it does, for its tooltip and the guide. */
@@ -368,6 +378,16 @@ public enum GrandKind implements MachineKind {
                 return "HV+. Whole loads of items and fluids into essentia, whatever they are. No aura node.";
             case CROWN:
                 return "UMV+. Put a metal or a cell of a fluid under Make. Offer it what a Forge of the Gods asks for, and it ascends.";
+            case LEYHEART:
+                return "HV+. Drinks essentia of any kind and makes EU. Power to the front, from LuV to your wireless network.";
+            case STARWELL:
+                return "HV+. Makes EU from starlight under an open sky, for nothing. Half as much by day, half as much in rain.";
+            case MAELSTROM:
+                return "HV+. Burns embers, shards, wisp essence and magic fuels. After five minutes it gets twice the EU from each.";
+            case PILLAR:
+                return "UV+. Step into the light: it carries you up and opens the map of worlds.";
+            case STARFALL:
+                return "IV+. Put in the focus of a meteor. It takes half the ritual's life essence and gives all of it as ore.";
             case ECLIPSE:
                 return "UIV+. Grows antimatter from protomatter and turns it into EU for your wireless network.";
             case DAYSTAR:

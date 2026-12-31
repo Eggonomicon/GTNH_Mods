@@ -138,6 +138,7 @@ public final class ModBlocks {
         GameRegistry.registerItem(farGlass, "far_glass");
         GameRegistry.registerTileEntity(com.valier.tweaks.adn.TileSentinel.class, ValierTweaks.MODID + ".AstralSentinel");
         GameRegistry.registerTileEntity(com.valier.tweaks.adn.TileGate.class, ValierTweaks.MODID + ".AstralGate");
+        GameRegistry.registerTileEntity(com.valier.tweaks.adn.TileLarder.class, ValierTweaks.MODID + ".AstralLarder"); // 2.26.0
         folio = new com.valier.tweaks.adn.ItemFolio();
         folio.setCreativeTab(tab);
         GameRegistry.registerItem(folio, "folio");

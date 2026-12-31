@@ -189,13 +189,13 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
     @Optional.Method(modid = "Thaumcraft")
     public thaumcraft.api.aspects.Aspect getSuctionType(ForgeDirection face) {
         TileMachine m = machine(ESSENTIA);
-        return m == null || m.lastAspect.isEmpty() ? null : thaumcraft.api.aspects.Aspect.getAspect(m.lastAspect);
+        return m == null || m.lastAspect.isEmpty() || m.thirst() > 0 ? null : thaumcraft.api.aspects.Aspect.getAspect(m.lastAspect);
     }
 
     @Override
     public int getSuctionAmount(ForgeDirection face) {
         TileMachine m = machine(ESSENTIA);
-        return m != null && m.burnsEssentia() && m.wantsCharge(50) ? 64 : 0;
+        return m != null && m.burnsEssentia() && (m.wantsCharge(50) || m.thirst() > 0) ? 64 : 0;
     }
 
     @Override

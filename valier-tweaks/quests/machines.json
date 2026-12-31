@@ -5754,7 +5754,7 @@
       "also": {
         "valiermultiblocks": {
           "x": 66,
-          "y": 150,
+          "y": 108,
           "size": 36
         }
       },
@@ -5810,8 +5810,8 @@
       "size": 36,
       "also": {
         "valiermultiblocks": {
-          "x": 276,
-          "y": 150,
+          "x": 318,
+          "y": 108,
           "size": 36
         }
       },
@@ -5867,8 +5867,8 @@
       "size": 36,
       "also": {
         "valiermultiblocks": {
-          "x": 486,
-          "y": 150,
+          "x": 528,
+          "y": 108,
           "size": 36
         }
       },
@@ -5924,8 +5924,8 @@
       "size": 36,
       "also": {
         "valiermultiblocks": {
-          "x": 696,
-          "y": 150,
+          "x": 738,
+          "y": 108,
           "size": 36
         }
       },
@@ -5981,8 +5981,8 @@
       "size": 36,
       "also": {
         "valiermultiblocks": {
-          "x": 948,
-          "y": 150,
+          "x": 990,
+          "y": 108,
           "size": 36
         }
       },
@@ -6384,7 +6384,7 @@
         "damage": 0
       },
       "x": 72,
-      "y": 240,
+      "y": 198,
       "main": true,
       "requires": [
         "machines.core_mv",
@@ -6442,7 +6442,7 @@
         "damage": 0
       },
       "x": 66,
-      "y": 276,
+      "y": 234,
       "main": true,
       "requires": [
         "machines.grand"
@@ -6534,7 +6534,7 @@
         "damage": 5
       },
       "x": 72,
-      "y": 324,
+      "y": 282,
       "requires": [
         "machines.grand_blocks"
       ],
@@ -6597,7 +6597,7 @@
         "damage": 2
       },
       "x": 114,
-      "y": 282,
+      "y": 240,
       "requires": [
         "machines.grand_blocks",
         "machines.magic"
@@ -6648,8 +6648,8 @@
         "id": "valiertweaks:grand_machine",
         "damage": 0
       },
-      "x": 324,
-      "y": 198,
+      "x": 240,
+      "y": 72,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -6736,10 +6736,13 @@
         "id": "valiertweaks:grand_machine",
         "damage": 1
       },
-      "x": 366,
-      "y": 198,
+      "x": 240,
+      "y": 30,
       "requires": [
-        "machines.core_hv",
+        {
+          "key": "machines.core_hv",
+          "type": "implicit"
+        },
         {
           "key": "machines.grand_arcane_vacuum_sifter",
           "type": "beside"
@@ -6820,10 +6823,13 @@
         "id": "valiertweaks:grand_machine",
         "damage": 2
       },
-      "x": 324,
-      "y": 240,
+      "x": 198,
+      "y": 72,
       "requires": [
-        "machines.core_hv",
+        {
+          "key": "machines.core_hv",
+          "type": "implicit"
+        },
         {
           "key": "machines.grand_arcane_vacuum_sifter",
           "type": "beside"
@@ -6909,8 +6915,8 @@
         "id": "valiertweaks:grand_machine",
         "damage": 3
       },
-      "x": 450,
-      "y": 198,
+      "x": 492,
+      "y": 156,
       "requires": [
         "machines.core_ev",
         {
@@ -6997,8 +7003,8 @@
         "id": "valiertweaks:grand_machine",
         "damage": 4
       },
-      "x": 408,
-      "y": 240,
+      "x": 450,
+      "y": 198,
       "requires": [
         {
           "key": "machines.core_ev",
@@ -7093,8 +7099,8 @@
         "id": "valiertweaks:grand_machine",
         "damage": 5
       },
-      "x": 408,
-      "y": 72,
+      "x": 450,
+      "y": 30,
       "requires": [
         {
           "key": "machines.core_ev",
@@ -7189,8 +7195,8 @@
         "id": "valiertweaks:grand_machine",
         "damage": 6
       },
-      "x": 198,
-      "y": 114,
+      "x": 324,
+      "y": 72,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -7272,8 +7278,8 @@
         "id": "valiertweaks:grand_machine",
         "damage": 7
       },
-      "x": 240,
-      "y": 72,
+      "x": 366,
+      "y": 30,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -7360,8 +7366,8 @@
         "id": "valiertweaks:grand_machine",
         "damage": 8
       },
-      "x": 408,
-      "y": 198,
+      "x": 450,
+      "y": 156,
       "requires": [
         "machines.core_ev",
         {
@@ -7453,8 +7459,8 @@
         "id": "valiertweaks:grand_machine",
         "damage": 9
       },
-      "x": 450,
-      "y": 30,
+      "x": 492,
+      "y": -12,
       "requires": [
         {
           "key": "machines.core_ev",
@@ -7545,8 +7551,8 @@
         "id": "valiertweaks:grand_machine",
         "damage": 10
       },
-      "x": 408,
-      "y": 30,
+      "x": 450,
+      "y": -12,
       "requires": [
         {
           "key": "machines.core_ev",
@@ -7637,8 +7643,8 @@
         "id": "valiertweaks:grand_machine",
         "damage": 11
       },
-      "x": 492,
-      "y": 114,
+      "x": 534,
+      "y": 72,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -7725,8 +7731,8 @@
         "id": "valiertweaks:grand_machine",
         "damage": 12
       },
-      "x": 282,
-      "y": 114,
+      "x": 366,
+      "y": 72,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -7813,8 +7819,8 @@
         "id": "valiertweaks:grand_machine",
         "damage": 13
       },
-      "x": 660,
-      "y": 198,
+      "x": 702,
+      "y": 156,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -7901,8 +7907,8 @@
         "id": "valiertweaks:grand_machine",
         "damage": 14
       },
-      "x": 618,
-      "y": 198,
+      "x": 660,
+      "y": 156,
       "requires": [
         "machines.core_iv",
         {
@@ -7991,7 +7997,7 @@
         "damage": 15
       },
       "x": 114,
-      "y": 324,
+      "y": 282,
       "requires": [
         "machines.grand_blocks",
         "gtnh:2613"
@@ -8080,8 +8086,8 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 0
       },
-      "x": 366,
-      "y": 114,
+      "x": 282,
+      "y": 72,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -8173,7 +8179,7 @@
         "damage": 1
       },
       "x": 324,
-      "y": 114,
+      "y": 156,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -8266,7 +8272,7 @@
         "damage": 2
       },
       "x": 156,
-      "y": 240,
+      "y": 198,
       "requires": [
         "machines.grand_blocks"
       ],
@@ -8349,7 +8355,7 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 3
       },
-      "x": 240,
+      "x": 408,
       "y": 30,
       "requires": [
         {
@@ -8436,8 +8442,8 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 4
       },
-      "x": 576,
-      "y": 240,
+      "x": 618,
+      "y": 198,
       "requires": [
         {
           "key": "machines.core_ev",
@@ -8528,8 +8534,8 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 5
       },
-      "x": 996,
-      "y": 156,
+      "x": 1038,
+      "y": 114,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -8620,8 +8626,8 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 6
       },
-      "x": 954,
-      "y": 114,
+      "x": 996,
+      "y": 72,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -8703,8 +8709,8 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 7
       },
-      "x": 996,
-      "y": 114,
+      "x": 1038,
+      "y": 72,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -8792,7 +8798,7 @@
         "damage": 6
       },
       "x": 156,
-      "y": 282,
+      "y": 240,
       "main": true,
       "requires": [
         "machines.grand_arcane_fluid_drilling_station",
@@ -9118,7 +9124,7 @@
         "damage": 10
       },
       "x": 114,
-      "y": 114,
+      "y": 72,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -9149,8 +9155,8 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 11
       },
-      "x": 240,
-      "y": 240,
+      "x": 366,
+      "y": 156,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -9181,8 +9187,8 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 12
       },
-      "x": 450,
-      "y": 240,
+      "x": 492,
+      "y": 198,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -9467,8 +9473,8 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 13
       },
-      "x": 324,
-      "y": 72,
+      "x": 366,
+      "y": 198,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -9499,8 +9505,8 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 14
       },
-      "x": 282,
-      "y": 72,
+      "x": 408,
+      "y": 198,
       "requires": [
         {
           "key": "machines.core_hv",
@@ -9536,7 +9542,7 @@
         "damage": 15
       },
       "x": -12,
-      "y": 198,
+      "y": 156,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -9567,8 +9573,8 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 0
       },
-      "x": 240,
-      "y": 114,
+      "x": 282,
+      "y": 156,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -9627,8 +9633,8 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 1
       },
-      "x": 198,
-      "y": 72,
+      "x": 366,
+      "y": -12,
       "requires": [
         {
           "key": "machines.core_hv",
@@ -9699,8 +9705,8 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 2
       },
-      "x": 450,
-      "y": 72,
+      "x": 492,
+      "y": 30,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -9731,8 +9737,8 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 3
       },
-      "x": 450,
-      "y": 114,
+      "x": 492,
+      "y": 72,
       "requires": [
         "machines.core_ev",
         {
@@ -9764,8 +9770,8 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 4
       },
-      "x": 408,
-      "y": 114,
+      "x": 450,
+      "y": 72,
       "requires": [
         "machines.grand_moonfall_mill"
       ],
@@ -9829,7 +9835,7 @@
         "damage": 5
       },
       "x": 72,
-      "y": 114,
+      "y": 72,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -9860,8 +9866,8 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 6
       },
-      "x": 576,
-      "y": 114,
+      "x": 618,
+      "y": 72,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -9892,8 +9898,8 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 7
       },
-      "x": 576,
-      "y": 72,
+      "x": 618,
+      "y": 30,
       "requires": [
         {
           "key": "machines.core_ev",
@@ -9984,8 +9990,8 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 8
       },
-      "x": 492,
-      "y": 30,
+      "x": 534,
+      "y": -12,
       "requires": [
         {
           "key": "machines.core_ev",
@@ -10020,8 +10026,8 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 9
       },
-      "x": 744,
-      "y": 240,
+      "x": 786,
+      "y": 198,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -10052,8 +10058,8 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 10
       },
-      "x": 786,
-      "y": 240,
+      "x": 828,
+      "y": 198,
       "requires": [
         {
           "key": "machines.core_iv",
@@ -10088,8 +10094,8 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 11
       },
-      "x": 744,
-      "y": 114,
+      "x": 786,
+      "y": 72,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -10120,8 +10126,8 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 12
       },
-      "x": 702,
-      "y": 282,
+      "x": 744,
+      "y": 240,
       "requires": [
         {
           "key": "machines.core_iv",
@@ -10156,8 +10162,8 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 13
       },
-      "x": 744,
-      "y": 198,
+      "x": 786,
+      "y": 156,
       "requires": [
         "machines.core_iv",
         {
@@ -10190,7 +10196,7 @@
         "damage": 14
       },
       "x": -12,
-      "y": 114,
+      "y": 72,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -10221,8 +10227,8 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 15
       },
-      "x": 534,
-      "y": 114,
+      "x": 576,
+      "y": 72,
       "requires": [
         "machines.core_ev",
         {
@@ -10254,8 +10260,8 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 0
       },
-      "x": 660,
-      "y": 72,
+      "x": 702,
+      "y": 30,
       "requires": [
         "machines.core_iv",
         {
@@ -10287,8 +10293,8 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 1
       },
-      "x": 660,
-      "y": 114,
+      "x": 702,
+      "y": 72,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -10319,8 +10325,8 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 2
       },
-      "x": 618,
-      "y": 114,
+      "x": 660,
+      "y": 72,
       "requires": [
         "machines.core_iv",
         {
@@ -10352,8 +10358,8 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 3
       },
-      "x": 618,
-      "y": 72,
+      "x": 660,
+      "y": 30,
       "requires": [
         {
           "key": "machines.core_iv",
@@ -10816,8 +10822,8 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 4
       },
-      "x": 786,
-      "y": 198,
+      "x": 828,
+      "y": 156,
       "requires": [
         "machines.grand_runic_pcb_factory",
         "machines.core_iv"
@@ -10845,8 +10851,8 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 5
       },
-      "x": 198,
-      "y": 30,
+      "x": 408,
+      "y": -12,
       "requires": [
         "machines.grand_rainspire_coolant_tower",
         {
@@ -11141,8 +11147,8 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 6
       },
-      "x": 534,
-      "y": 240,
+      "x": 576,
+      "y": 198,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -11174,7 +11180,7 @@
         "damage": 7
       },
       "x": 114,
-      "y": 240,
+      "y": 198,
       "requires": [
         "machines.grand_blocks"
       ],
@@ -11273,8 +11279,8 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 8
       },
-      "x": 324,
-      "y": 30,
+      "x": 366,
+      "y": 240,
       "requires": [
         "machines.grand_tempest_steam_turbine",
         {
@@ -11305,8 +11311,8 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 9
       },
-      "x": 324,
-      "y": -12,
+      "x": 366,
+      "y": 282,
       "requires": [
         "machines.grand_gale_turbine"
       ],
@@ -11333,8 +11339,8 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 10
       },
-      "x": 282,
-      "y": 30,
+      "x": 408,
+      "y": 240,
       "requires": [
         "machines.grand_gale_turbine"
       ],
@@ -11361,8 +11367,8 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 11
       },
-      "x": 492,
-      "y": 282,
+      "x": 534,
+      "y": 240,
       "requires": [
         {
           "key": "machines.core_ev",
@@ -11397,8 +11403,8 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 12
       },
-      "x": 450,
-      "y": 282,
+      "x": 492,
+      "y": 240,
       "requires": [
         "machines.grand_cinderheart_engine",
         {
@@ -11429,8 +11435,8 @@
         "id": "valiertweaks:grand_machine_4",
         "damage": 13
       },
-      "x": 534,
-      "y": 198,
+      "x": 576,
+      "y": 156,
       "requires": [
         "machines.core_ev",
         {
@@ -11623,7 +11629,7 @@
         "damage": 14
       },
       "x": -12,
-      "y": 324,
+      "y": 282,
       "requires": [
         "machines.grand_blocks",
         "machines.solo_resonance_reactor_iii"
@@ -11652,7 +11658,7 @@
         "damage": 15
       },
       "x": -12,
-      "y": 366,
+      "y": 324,
       "requires": [
         "machines.grand_celestial_crucible",
         "machines.solo_resonance_reactor_v"
@@ -11712,8 +11718,8 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 0
       },
-      "x": 702,
-      "y": 198,
+      "x": 744,
+      "y": 156,
       "requires": [
         "machines.grand_runic_pcb_factory"
       ],
@@ -11741,7 +11747,7 @@
         "damage": 1
       },
       "x": 30,
-      "y": 282,
+      "y": 240,
       "requires": [
         "machines.grand_blocks"
       ],
@@ -11768,8 +11774,8 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 2
       },
-      "x": 744,
-      "y": 282,
+      "x": 786,
+      "y": 240,
       "requires": [
         {
           "key": "machines.core_iv",
@@ -11805,7 +11811,7 @@
         "damage": 3
       },
       "x": 30,
-      "y": 324,
+      "y": 282,
       "requires": [
         "machines.grand_blocks"
       ],
@@ -11900,8 +11906,8 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 4
       },
-      "x": 660,
-      "y": 240,
+      "x": 702,
+      "y": 198,
       "requires": [
         {
           "key": "machines.core_iv",
@@ -11937,7 +11943,7 @@
         "damage": 5
       },
       "x": 30,
-      "y": 240,
+      "y": 198,
       "requires": [
         "machines.grand_blocks"
       ],
@@ -12071,8 +12077,8 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 6
       },
-      "x": 618,
-      "y": 240,
+      "x": 660,
+      "y": 198,
       "requires": [
         {
           "key": "machines.core_iv",
@@ -12108,7 +12114,7 @@
         "damage": 7
       },
       "x": 30,
-      "y": 156,
+      "y": 114,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -12240,7 +12246,7 @@
         "damage": 8
       },
       "x": 156,
-      "y": 198,
+      "y": 156,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -12339,8 +12345,8 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 9
       },
-      "x": 702,
-      "y": 240,
+      "x": 744,
+      "y": 198,
       "requires": [
         {
           "key": "machines.core_iv",
@@ -12435,8 +12441,8 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 10
       },
-      "x": 366,
-      "y": 72,
+      "x": 324,
+      "y": 198,
       "requires": [
         {
           "key": "machines.core_hv",
@@ -12471,8 +12477,8 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 11
       },
-      "x": 576,
-      "y": 198,
+      "x": 618,
+      "y": 156,
       "requires": [
         "machines.core_ev",
         {
@@ -12564,8 +12570,8 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 12
       },
-      "x": 492,
-      "y": 198,
+      "x": 534,
+      "y": 156,
       "requires": [
         "machines.core_ev",
         {
@@ -12597,8 +12603,8 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 13
       },
-      "x": 996,
-      "y": 30,
+      "x": 1038,
+      "y": -12,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -12633,8 +12639,8 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 14
       },
-      "x": 702,
-      "y": 114,
+      "x": 744,
+      "y": 72,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -12666,8 +12672,8 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 15
       },
-      "x": 996,
-      "y": 72,
+      "x": 1038,
+      "y": 30,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -12698,8 +12704,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 0
       },
-      "x": 1038,
-      "y": 72,
+      "x": 1080,
+      "y": 30,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -12734,8 +12740,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 1
       },
-      "x": 744,
-      "y": 72,
+      "x": 786,
+      "y": 30,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -12766,8 +12772,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 2
       },
-      "x": 786,
-      "y": 72,
+      "x": 828,
+      "y": 30,
       "requires": [
         {
           "key": "machines.core_iv",
@@ -12802,8 +12808,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 3
       },
-      "x": 1038,
-      "y": 30,
+      "x": 1080,
+      "y": -12,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -12838,8 +12844,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 4
       },
-      "x": 534,
-      "y": 282,
+      "x": 576,
+      "y": 240,
       "requires": [
         {
           "key": "machines.core_ev",
@@ -12874,8 +12880,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 5
       },
-      "x": 744,
-      "y": 30,
+      "x": 786,
+      "y": -12,
       "requires": [
         {
           "key": "machines.core_iv",
@@ -12910,8 +12916,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 6
       },
-      "x": 870,
-      "y": 72,
+      "x": 912,
+      "y": 30,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -12946,8 +12952,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 7
       },
-      "x": 912,
-      "y": 30,
+      "x": 954,
+      "y": -12,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -12982,8 +12988,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 8
       },
-      "x": 870,
-      "y": 30,
+      "x": 912,
+      "y": -12,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -13018,8 +13024,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 9
       },
-      "x": 912,
-      "y": 72,
+      "x": 954,
+      "y": 30,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -13050,8 +13056,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 10
       },
-      "x": 954,
-      "y": 30,
+      "x": 996,
+      "y": -12,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -13086,8 +13092,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 11
       },
-      "x": 912,
-      "y": 114,
+      "x": 954,
+      "y": 72,
       "requires": [
         "machines.core_luv",
         {
@@ -13119,8 +13125,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 12
       },
-      "x": 786,
-      "y": 30,
+      "x": 828,
+      "y": -12,
       "requires": [
         {
           "key": "machines.core_iv",
@@ -13155,8 +13161,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 13
       },
-      "x": 576,
-      "y": 282,
+      "x": 618,
+      "y": 240,
       "requires": [
         {
           "key": "machines.core_ev",
@@ -13191,8 +13197,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 14
       },
-      "x": 1038,
-      "y": 240,
+      "x": 1080,
+      "y": 198,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -13227,8 +13233,8 @@
         "id": "valiertweaks:grand_machine_6",
         "damage": 15
       },
-      "x": 240,
-      "y": 198,
+      "x": 408,
+      "y": 72,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -13260,7 +13266,7 @@
         "damage": 0
       },
       "x": 114,
-      "y": 366,
+      "y": 324,
       "requires": [
         "machines.grand_blocks"
       ],
@@ -13287,8 +13293,8 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 1
       },
-      "x": 996,
-      "y": 198,
+      "x": 1038,
+      "y": 156,
       "requires": [
         "machines.core_luv",
         {
@@ -13321,7 +13327,7 @@
         "damage": 2
       },
       "x": 30,
-      "y": 114,
+      "y": 72,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -13352,8 +13358,8 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 3
       },
-      "x": 282,
-      "y": 198,
+      "x": 408,
+      "y": 156,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -13384,8 +13390,8 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 4
       },
-      "x": 408,
-      "y": 282,
+      "x": 450,
+      "y": 240,
       "requires": [
         {
           "key": "machines.core_ev",
@@ -13420,8 +13426,8 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 5
       },
-      "x": 786,
-      "y": 282,
+      "x": 828,
+      "y": 240,
       "requires": [
         {
           "key": "machines.core_iv",
@@ -13456,8 +13462,8 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 6
       },
-      "x": 492,
-      "y": 240,
+      "x": 534,
+      "y": 198,
       "requires": [
         {
           "key": "machines.core_ev",
@@ -13492,8 +13498,8 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 7
       },
-      "x": 828,
-      "y": 198,
+      "x": 870,
+      "y": 156,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -13528,8 +13534,8 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 8
       },
-      "x": 870,
-      "y": 240,
+      "x": 912,
+      "y": 198,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -13564,8 +13570,8 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 9
       },
-      "x": 1038,
-      "y": 114,
+      "x": 1080,
+      "y": 72,
       "requires": [
         "machines.core_luv",
         {
@@ -13597,8 +13603,8 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 10
       },
-      "x": 870,
-      "y": 198,
+      "x": 912,
+      "y": 156,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -13629,8 +13635,8 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 11
       },
-      "x": 828,
-      "y": 240,
+      "x": 870,
+      "y": 198,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -13665,8 +13671,8 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 12
       },
-      "x": 912,
-      "y": 240,
+      "x": 954,
+      "y": 198,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -13701,8 +13707,8 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 13
       },
-      "x": 954,
-      "y": 72,
+      "x": 996,
+      "y": 30,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -13737,8 +13743,8 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 14
       },
-      "x": 996,
-      "y": 240,
+      "x": 1038,
+      "y": 198,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -13769,8 +13775,8 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 15
       },
-      "x": 660,
-      "y": 282,
+      "x": 702,
+      "y": 240,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -13805,8 +13811,8 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 0
       },
-      "x": 1038,
-      "y": 198,
+      "x": 1080,
+      "y": 156,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -13841,8 +13847,8 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 1
       },
-      "x": 198,
-      "y": 198,
+      "x": 240,
+      "y": 156,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -13873,8 +13879,8 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 2
       },
-      "x": 954,
-      "y": 198,
+      "x": 996,
+      "y": 156,
       "requires": [
         "machines.core_luv",
         {
@@ -13907,7 +13913,7 @@
         "damage": 3
       },
       "x": 156,
-      "y": 114,
+      "y": 72,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -13938,8 +13944,8 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 4
       },
-      "x": 786,
-      "y": 114,
+      "x": 828,
+      "y": 72,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -13975,7 +13981,7 @@
         "damage": 5
       },
       "x": 30,
-      "y": 366,
+      "y": 324,
       "requires": [
         "machines.grand_blocks",
         "machines.solo_bender",
@@ -14005,7 +14011,7 @@
         "damage": 6
       },
       "x": 30,
-      "y": 198,
+      "y": 156,
       "requires": [
         "machines.grand_blocks",
         "machines.solo_centrifuge",
@@ -14035,7 +14041,7 @@
         "damage": 7
       },
       "x": 114,
-      "y": 198,
+      "y": 156,
       "requires": [
         "machines.grand_blocks",
         "machines.solo_assembler",
@@ -14065,7 +14071,7 @@
         "damage": 8
       },
       "x": 156,
-      "y": 324,
+      "y": 282,
       "requires": [
         "machines.grand_blocks"
       ],
@@ -14092,8 +14098,8 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 9
       },
-      "x": 492,
-      "y": 72,
+      "x": 534,
+      "y": 30,
       "requires": [
         {
           "key": "machines.core_ev",
@@ -14128,8 +14134,8 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 10
       },
-      "x": 996,
-      "y": 282,
+      "x": 1038,
+      "y": 240,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -14164,8 +14170,8 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 12
       },
-      "x": 1038,
-      "y": 282,
+      "x": 1080,
+      "y": 240,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -14193,15 +14199,187 @@
       "line": "valiermultiblocks"
     },
     {
+      "key": "machines.grand_leyheart",
+      "name": "§d§lLeyheart",
+      "desc": "§eWhy§r\nEvery essentia farm ends with jars of things you never use. GregTech's Magical Energy Absorber can burn them, at one ampere and with a good part lost. The Leyheart takes any of it, gets twice the EU out of each, and gives sixteen amperes.\n\n§eTry it§r\nPut a Magical Energy Absorber and an HV pump on a crafting table with an HV hull, HV circuits, Runic Brass and a Runic Brass Core. It is seven wide, seven deep and six high. Hold G on it for the floors. Fit an HV core.\n\n§eUse it§r\n1. Run essentia tubes to a hatch, or name your essentia barrels in Tags, at Magic from.\n2. Put a cable at its front.\n3. With a LuV core, press Front to change it to Wireless.\n\n§eCheck the result§r\nThe menu shows the EU it gives and how much essentia it holds. One Ignis is 2,560 EU and one Potentia 10,240. The heart takes the colour of what it drinks.\n\n§eOverclock it§r\nAt x4 it gives four times the EU for the same essentia. It lights its own charge from Ignis, Potentia and other bright kinds.\n\n§eIf it stalls§r\nBring it essentia means that it is empty. Nothing at the front takes EU means that the cable is missing or full. It uses nothing up while it waits.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_9",
+        "damage": 3
+      },
+      "x": 282,
+      "y": 30,
+      "requires": [
+        "machines.core_hv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_9",
+              "damage": 3
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [],
+      "line": "valiermultiblocks"
+    },
+    {
+      "key": "machines.grand_starwell",
+      "name": "§d§lStarwell",
+      "desc": "§eWhy§r\nSolar panels sleep half the day and stop in every shower. The Starwell lives on starlight: it gives most at night, still works by day and in rain, and never asks for anything.\n\n§eTry it§r\nPut an HV solar panel cover and an HV emitter on a crafting table with an HV hull, HV circuits, Runic Brass and a Runic Brass Core. It is seven wide, seven deep and six high. Hold G on it for the floors. Build it under the open sky and fit an HV core.\n\n§eUse it§r\n1. Put a cable at its front.\n2. Read the starlight in the menu. Night and space are full, day is half, rain halves it again.\n3. With a LuV core, press Front to change it to Wireless.\n\n§eCheck the result§r\nWith an HV core it gives 2,048 EU a tick at night and 1,024 by day. A pillar of light stands on it while it works.\n\n§eOverclock it§r\nAt x4 it gives four times the EU: 8,192 a tick at night with an HV core.\n\n§eIf it stalls§r\nIt sees no sky means that something solid is above its middle. Nothing at the front takes EU means that the cable is missing or full.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_9",
+        "damage": 4
+      },
+      "x": 324,
+      "y": 30,
+      "requires": [
+        {
+          "key": "machines.core_hv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_leyheart",
+          "type": "beside"
+        }
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_9",
+              "damage": 4
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
+    },
+    {
+      "key": "machines.grand_ember_maelstrom",
+      "name": "§d§lEmber Maelstrom",
+      "desc": "§eWhy§r\nEmbers and shards are the easiest magic to come by: a Well and a Condenser make them from almost nothing. GregTech's Magic Energy Converter burns them at one ampere. The Maelstrom gives sixteen, and once it is hot it gets twice as much out of each piece.\n\n§eTry it§r\nPut a Magic Energy Converter and an HV conveyor on a crafting table with an HV hull, HV circuits, Runic Brass and a Runic Brass Core. It is seven wide, seven deep and six high. Hold G on it for the floors. Fit an HV core.\n\n§eUse it§r\n1. Put shards, embers, wisp essence or blaze powder in, or name their barrel in Tags, at Items from.\n2. Put a cable at its front.\n3. Keep it fed. After five minutes it is hot.\n4. With a LuV core, press Front to change it to Wireless.\n\n§eCheck the result§r\nThe menu shows its heat. One element's shard is 320,000 EU in a cold hall and 640,000 in a hot one. An Aetheric Condenser gives a shard every 30 seconds.\n\n§eOverclock it§r\nAt x4 it gives four times the EU for the same fuel. Put magical fuel in the Magic slots for that.\n\n§eIf it stalls§r\nPut in embers means that it is out of fuel, and cooling. Nothing at the front takes EU means that the cable is missing or full. It burns nothing while it waits.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_9",
+        "damage": 5
+      },
+      "x": 282,
+      "y": -12,
+      "requires": [
+        {
+          "key": "machines.core_hv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_leyheart",
+          "type": "beside"
+        }
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_9",
+              "damage": 5
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
+    },
+    {
+      "key": "machines.grand_ascendant_pillar",
+      "name": "§d§lAscendant Pillar",
+      "desc": "§eWhy§r\nThe Space Elevator is a wonder, and a huge tower that must be fed and fitted with motors before it moves anyone. The Ascendant Pillar does its first job, taking you there, on seven by seven blocks, and takes EU only when somebody goes.\n\n§eTry it§r\nPut a Space Elevator and a UV field generator on a crafting table with a UV hull, UV circuits, Runic Brass and a Runic Brass Core. It is seven wide, seven deep and six high. Hold G on it for the floors. Fit a UV core and give it EU.\n\n§eUse it§r\n1. Walk onto the runes in the middle. The light lifts you.\n2. Pick a world on the map.\n3. Close the map to come down softly. Sneak in the light to stay on the ground.\n4. Take what you need for the way back.\n\n§eCheck the result§r\nA trip takes about three seconds and 21 million EU with a UV core. UV and UHV cores reach what the elevator's first motors do. A UEV core reaches every world.\n\n§eOverclock it§r\nAt x4 the light lifts you four times as fast, for a quarter of the EU.\n\n§eIf it stalls§r\nThe menu says how much EU a trip needs. UV core or higher means that the core is too low. It takes nothing while nobody is in it.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_9",
+        "damage": 6
+      },
+      "x": 324,
+      "y": -12,
+      "requires": [
+        {
+          "key": "machines.core_luv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_leyheart",
+          "type": "beside"
+        }
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_9",
+              "damage": 6
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
+    },
+    {
+      "key": "machines.grand_starfall_altar",
+      "name": "§d§lStarfall Altar",
+      "desc": "§eWhy§r\nA meteor ritual costs a sea of life essence, and drops a mountain on your land that you have to dig out, stone and all. The Starfall Altar calls the same star for half the essence, catches it, and gives you two and a half times the ore of the best one, with nothing to dig.\n\n§eTry it§r\nPut a Master Ritual Stone, an awakened Activation Crystal and an IV emitter on a crafting table with an IV hull, IV circuits, Runic Brass and a Runic Brass Core. It is nine wide, nine deep and six high. Hold G on it for the floors. Build it under the open sky and fit an IV core.\n\n§eUse it§r\n1. Put in the focus of a meteor, the item you would throw into the ritual.\n2. Pipe in life essence, or let it take from your own network.\n3. Name barrels for the ore in Tags, at Items to.\n4. Look up.\n\n§eCheck the result§r\nA star falls every 20 seconds. The menu says how many fall. Each core above IV doubles that. Nothing in the world is broken.\n\n§eOverclock it§r\nAt x4 a star falls every 5 seconds, for a quarter of the EU, with half as much again in it.\n\n§eIf it stalls§r\nLacks LP means that neither its tank nor your network has enough life essence. It sees no sky means that something solid is above its middle. Its ore has nowhere to go means that the outputs are full.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_9",
+        "damage": 7
+      },
+      "x": 240,
+      "y": -12,
+      "requires": [
+        {
+          "key": "machines.core_iv",
+          "type": "implicit"
+        },
+        {
+          "key": "machines.grand_leyheart",
+          "type": "beside"
+        }
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_9",
+              "damage": 7
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [],
+      "questLogic": "OR",
+      "line": "valiermultiblocks"
+    },
+    {
       "key": "machines.grand_empyrean_crown",
       "name": "§d§lEmpyrean Crown",
-      "desc": "§eWhy§r\nThe Forge of the Gods is the last great machine: a hall over a hundred blocks long, four kinds of module, a star that must be fed without end, and an upgrade tree that swallows what you give it. The Empyrean Crown does all four jobs in one place, twice as fast for three quarters of the EU, and it holds your offerings instead of using them up.\n\n§eTry it§r\nPut a Forge of the Gods and a Helioflare Power Forge on a crafting table with a UMV field generator, a UMV hull, UMV circuits, Runic Brass and a Runic Brass Core. It is nine wide, nine deep and seven high. Hold G on it for the floors. Fit a UMV core.\n\n§eUse it§r\n1. Read the menu: Offer names the first thing it wants. Pipe the offerings in until it ascends.\n2. Put what you want under Make. An ingot is smelted. A cell of a molten metal, a plasma, Quark Gluon Plasma or Magmatter is made as a fluid.\n3. Pipe in what that is made of, or name its barrels in Items from and Fluids from.\n4. Keep EU in your team's wireless network. It pays for a whole batch at once.\n\n§eCheck the result§r\nThe menu shows its ascension, and what the last batch cost. Smelting comes first, melting with the second ascension, plasma with the third, Quark Gluon Plasma with the fourth and Magmatter with the sixth.\n\n§eOverclock it§r\nOn magic it works up to four times as fast for the same EU, and gives a tenth more at x4.\n\n§eIf it stalls§r\nLacks names what is missing. Ascension and a number means that what you asked for needs that ascension first. Break it and every offering drops.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "desc": "§eWhy§r\nThe Forge of the Gods is the last great machine: a hall over a hundred blocks long, four kinds of module, a star that must be fed without end, and an upgrade tree that swallows what you give it. The Empyrean Crown does all four jobs in one place, twice as fast for three quarters of the EU, and it holds your offerings instead of using them up.\n\n§eTry it§r\nPut a Forge of the Gods and a Helioflare Power Forge on a crafting table with a UMV field generator, a UMV hull, UMV circuits, Runic Brass and a Runic Brass Core. It is nine wide, nine deep and seven high. Hold G on it for the floors. Fit a UMV core.\n\n§eUse it§r\n1. Read the menu: Offer names the first thing it wants. Pipe the offerings in until it ascends.\n2. Put what you want under Make. An ingot is smelted. A cell of a molten metal, a plasma, Quark Gluon Plasma or Magmatter is made as a fluid.\n3. Pipe in what that is made of, or name its barrels in Items from and Fluid from.\n4. Keep EU in your team's wireless network. It pays for a whole batch at once.\n\n§eCheck the result§r\nThe menu shows its ascension, and what the last batch cost. Smelting comes first, melting with the second ascension, plasma with the third, Quark Gluon Plasma with the fourth and Magmatter with the sixth.\n\n§eOverclock it§r\nOn magic it works up to four times as fast for the same EU, and gives a tenth more at x4.\n\n§eIf it stalls§r\nLacks names what is missing. Ascension and a number means that what you asked for needs that ascension first. Break it and every offering drops.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine_9",
         "damage": 2
       },
-      "x": 954,
-      "y": 282,
+      "x": 996,
+      "y": 240,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -14236,8 +14414,8 @@
         "id": "valiertweaks:grand_machine_9",
         "damage": 1
       },
-      "x": 1080,
-      "y": 198,
+      "x": 1122,
+      "y": 156,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -14272,8 +14450,8 @@
         "id": "valiertweaks:grand_machine_9",
         "damage": 0
       },
-      "x": 1080,
-      "y": 282,
+      "x": 1122,
+      "y": 240,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -14303,13 +14481,13 @@
     {
       "key": "machines.grand_starward_dock",
       "name": "§d§lStarward Dock",
-      "desc": "§eWhy§r\nIn GregTech the best things of the last ages come from the Space Elevator: a tower that fills several chunks, with a module for each kind of work and a computer for its drones. This dock does the work of three kinds of module in one small gantry, at least twice as fast and for half the EU, wherever you put it.\n\n§eTry it§r\nPut an Assembler, a Mining and a Pumping Module Mk-I on a crafting table with a UHV hull, UHV circuits, Runic Brass and a Runic Brass Core. It is seven wide, seven deep and seven high. Hold G on it for the floors. Fit a UHV core.\n\n§eUse it§r\n1. Take a helium-3 cell and put it under Make.\n2. Name a large fluid barrel under Fluids to. That is all pumping needs.\n3. Now put an ore under Make too, dragged from NEI. Put in a Mining Drone, and drill heads and rods of the same metal.\n4. Name a barrel for each ore under Items to. A flight brings hundreds of stacks.\n\n§eCheck the result§r\nThe menu says which asteroid the drones fly to. The ore and the fluid take turns. The drone is still in it after the flight.\n\n§eOverclock it§r\nOn magic it goes up to four times as fast for the same EU. At x4 the drones also bring twice as much of every ore but the first, and one load of fluid in ten comes twice.\n\n§eIf it stalls§r\nLacks names what is missing: a drone, a drill head or a part. Core means that what is under Make needs a better voltage core. Full means a load still waits for room: name more barrels.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "desc": "§eWhy§r\nIn GregTech the best things of the last ages come from the Space Elevator: a tower that fills several chunks, with a module for each kind of work and a computer for its drones. This dock does the work of three kinds of module in one small gantry, at least twice as fast and for half the EU, wherever you put it.\n\n§eTry it§r\nPut an Assembler, a Mining and a Pumping Module Mk-I on a crafting table with a UHV hull, UHV circuits, Runic Brass and a Runic Brass Core. It is seven wide, seven deep and seven high. Hold G on it for the floors. Fit a UHV core.\n\n§eUse it§r\n1. Take a helium-3 cell and put it under Make.\n2. Name a large fluid barrel under Fluid to. That is all pumping needs.\n3. Now put an ore under Make too, dragged from NEI. Put in a Mining Drone, and drill heads and rods of the same metal.\n4. Name a barrel for each ore under Items to. A flight brings hundreds of stacks.\n\n§eCheck the result§r\nThe menu says which asteroid the drones fly to. The ore and the fluid take turns. The drone is still in it after the flight.\n\n§eOverclock it§r\nOn magic it goes up to four times as fast for the same EU. At x4 the drones also bring twice as much of every ore but the first, and one load of fluid in ten comes twice.\n\n§eIf it stalls§r\nLacks names what is missing: a drone, a drill head or a part. Core means that what is under Make needs a better voltage core. Full means a load still waits for room: name more barrels.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine_8",
         "damage": 15
       },
-      "x": 912,
-      "y": 282,
+      "x": 954,
+      "y": 240,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -14344,8 +14522,8 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 14
       },
-      "x": 912,
-      "y": 198,
+      "x": 954,
+      "y": 156,
       "requires": [
         "machines.core_luv",
         {
@@ -14377,8 +14555,8 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 13
       },
-      "x": 1038,
-      "y": 156,
+      "x": 1080,
+      "y": 114,
       "requires": [
         {
           "key": "machines.core_luv",
@@ -14413,8 +14591,8 @@
         "id": "valiertweaks:grand_machine_8",
         "damage": 11
       },
-      "x": 534,
-      "y": 72,
+      "x": 576,
+      "y": 30,
       "requires": [
         {
           "key": "machines.core_hv",

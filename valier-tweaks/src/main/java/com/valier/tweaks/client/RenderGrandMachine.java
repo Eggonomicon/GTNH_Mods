@@ -44,6 +44,7 @@ public class RenderGrandMachine extends TileEntitySpecialRenderer implements ISi
             return;
         }
         if (m != null) m.live(b.getWorldObj(), b.xCoord, b.yCoord, b.zCoord, x, y, z, partial, ArtModel.facing(b.facing()), true, b.shownFire, b.shownFire ? b.shownLevel & 7 : 0);
+        HallFx.draw(b, x, y, z, partial);
         GrandKind k = b.kind();
         int sections = k.shape.sections(b.length());
         if (sections == 0) return;

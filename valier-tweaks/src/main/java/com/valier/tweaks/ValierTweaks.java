@@ -174,6 +174,7 @@ public class ValierTweaks {
         NET.registerMessage(com.valier.tweaks.adn.AdnMessage.Open.Handler.class, com.valier.tweaks.adn.AdnMessage.Open.class, 9, Side.SERVER);
         com.valier.tweaks.adn.AdnNets networks = new com.valier.tweaks.adn.AdnNets();
         MinecraftForge.EVENT_BUS.register(networks); // the world saving
+        MinecraftForge.EVENT_BUS.register(new com.valier.tweaks.adn.FarHand()); // 2.26.0: the stack in the hand is filled up
         FMLCommonHandler.instance()
             .bus()
             .register(networks); // changes to those who look, on server ticks

@@ -1307,6 +1307,17 @@ A folio also holds as many buckets of fluid as items, and eight times as much es
 - What lies in its crafting grid is kept in the item.
 - A folio right-clicked in the hand opens by itself, without a network. A folio is never open in two places: put into a Vault, it closes in the hand.
 
+- Its magnet (2.26.0): what lies within 16 blocks goes into the network, the bag, or both. A filter picks what, sneaking rests it, and it has a key of its own. Sneak and right-click, or the tab in its menu, sets it.
+- Fill up my hand (2.26.0): set blocks or eat, and the stack in the hand is made full again from the network.
+
+**For other mods' machines: the Astral Larder (2.26.0)**
+
+![An Astral Larder and its menu](docs/screenshots-2260/astral-larder.png)
+
+- Nine shelves the network keeps full, each of an item (up to a stack) or a fluid (up to 64 buckets). Hoppers, pipes and machines of any mod take from it as from a chest or tank.
+- What is put into it goes to the network.
+- What lies on a shelf has left the network, so nothing is counted or taken twice. Broken, it gives it back.
+
 **What goes where**
 
 - Each Vault has a priority. Things go to the highest first and are taken from the lowest first. Barrels of the network come before all Vaults.
@@ -1365,6 +1376,8 @@ A folio also holds as many buckets of fluid as items, and eight times as much es
 
 100 Sentinels and 100 Gates together take 8 µs a tick with nothing to do, and 36 µs when what they show changes every tick (`selftest adnmore`).
 
+56 Larders with full shelves take 0.04 µs a tick, 56 ME interfaces 5.5 µs. A stack taken from each of them every tick: 19 µs and 104 µs. The magnet costs 0.05 µs a tick while nothing lies there (`selftest adnlarder`).
+
 256 amounts kept in stock add nothing measurable to an idle tick (`selftest adnstock`). 256 that can't be made for lack of something cost 2 to 4 µs a tick in a network that changes every tick.
 
 An Astral Bridge adds nothing measurable to an idle tick on either side. A stack in and out costs 0.15 to 0.17 µs here (0.11 to 0.13 without a bridge) and 17 to 20 µs in the ME network (16 to 17 without). With 200 kinds changing in the ME network every tick, following them takes 0.05 ms a tick, which is also its limit: a thousandth of the server's time. What it can't look at in one tick waits for a later one (`selftest adnlinkperf`).
@@ -1375,7 +1388,7 @@ With 100,000 kinds, which would take 1,588 ME cells: 0.3 to 0.5 µs a stack, and
 
 **Commands** (operators): `/valiertweaks folios` lists every folio, `/valiertweaks folios give <start of its number>` makes a lost one's item again.
 
-What AE2 and its add-ons have and this hasn't: [the whole list](docs/adn-parity.md). Hoppers and other mods' pipes can only put in.
+What AE2 and its add-ons have and this hasn't: [the whole list](docs/adn-parity.md). Hoppers and other mods' pipes take from an Astral Larder; everywhere else they can only put in.
 
 ## More water, bigger tanks (2.25.0)
 
@@ -1390,6 +1403,21 @@ What AE2 and its add-ons have and this hasn't: [the whole list](docs/adn-parity.
 | Ember Well, Aetheric Condenser, steam | 16 | 1,024 |
 
 By tag a machine still brings only what it can use soon, so it doesn't empty your barrels into itself. Pipes fill a tank to the top.
+
+**Boiler and pump (2.26.0).** By tag the Arcane Boiler fills its whole water tank, a quarter of the barrel at a time so that several share it. Its water gauge says what it uses. A 5 long boiler at x4 uses 54 mB of water a tick for 8,640 mB of steam, so one 7 long pump at x4 (6,000 mB a tick) waters over a hundred of them. A boiler whose steam has nowhere to go stops and takes no water.
+
+## The halls of light (2.26.0)
+
+![The five halls](docs/screenshots-2260/halls-of-light.png)
+
+Five halls with light of their own: beams, rune circles, lightning, fire and falling stars, drawn by each player's own game. The server only sends when it starts. They are made for shader packs and work without.
+
+- **Leyheart** (7 x 7 x 6, HV+): instead of GregTech's Magical Energy Absorber. Drinks essentia of any kind for twice the EU, up to 16 A of its core's voltage.
+- **Starwell** (7 x 7 x 6, HV+): EU from starlight, for nothing. 4 A of its core's voltage at night and in space, half by day, half again in rain. It needs the open sky.
+- **Ember Maelstrom** (7 x 7 x 6, HV+): instead of GregTech's Magic Energy Converter. Burns embers, shards, wisp essence, blaze powder and every solid magic fuel. As much EU as GregTech's when cold, twice that after five minutes of fire.
+- All three give four times as much on magic, use nothing up while nobody takes their EU, and reach the wireless network with a LuV core. 1 to 15 µs a tick measured.
+- **Ascendant Pillar** (7 x 7 x 6, UV+): instead of the Space Elevator, for people. Step into the light: it carries you up and opens the map of worlds. UV and UHV cores reach what the elevator's first motors do, UEV every world. It takes EU only for a trip. Under 1 µs a tick while nobody is in it.
+- **Starfall Altar** (9 x 9 x 6, IV+): instead of Blood Magic's meteor ritual. The same focus items call the same 57 meteors for half the life essence, from its tank or your own network. All of it is ore, two and a half times what the ritual gives with every reagent, and nothing lands in the world. Each core above IV doubles how many fall at once. 2 to 9 µs a tick measured.
 
 ## Empyrean Crown (2.26.0)
 

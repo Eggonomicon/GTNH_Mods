@@ -2818,8 +2818,8 @@
         "id": "valiertweaks:adn",
         "damage": 2
       },
-      "x": 114,
-      "y": 198,
+      "x": 198,
+      "y": 156,
       "requires": [
         "logistics.adn.glass"
       ],
@@ -2858,8 +2858,8 @@
         "id": "valiertweaks:barrel",
         "damage": 0
       },
-      "x": 156,
-      "y": 156,
+      "x": 114,
+      "y": 282,
       "requires": [
         "logistics.adn.glass"
       ],
@@ -3165,7 +3165,7 @@
         "id": "valiertweaks:adn",
         "damage": 0
       },
-      "x": 114,
+      "x": 72,
       "y": 156,
       "requires": [
         "logistics.adn.glass"
@@ -3206,7 +3206,7 @@
         "damage": 2
       },
       "x": 198,
-      "y": 156,
+      "y": 240,
       "requires": [
         "logistics.adn.glass",
         "gtnh:213"
@@ -3293,12 +3293,12 @@
     {
       "key": "logistics.adn.farglass",
       "name": "§5§lThe Far Glass",
-      "desc": "§eGoal:§r Craft a §6Far Glass§r and look into your network from the hand.\n\n§eWhy:§r Your whole store goes with you: from the other end of the base, the Nether or the Moon. It needs no power, no access point and no card.\n\n1. A Scrying Glass, an EV emitter and sensor, 2 EV circuits, 3 titanium plates and an ender eye.\n2. §6Right-click§r with it: the same menu as the Scrying Glass, with crafting, orders and stock. What lies in its crafting grid stays there when you close it.\n3. A key of your own opens it from anywhere in your inventory: §6Options, Controls, Valier Tweaks§r.\n4. More than one network? Right-click any block of the other one with it.\n\n[note]It always looks into the network of the one who holds it. A lost one shows a stranger nothing of yours.[/note]",
+      "desc": "§eGoal:§r Craft a §6Far Glass§r and look into your network from the hand.\n\n§eWhy:§r Your whole store goes with you: from the other end of the base, the Nether or the Moon. It needs no power, no access point and no card.\n\n1. A Scrying Glass, an EV emitter and sensor, 2 EV circuits, 3 titanium plates and an ender eye.\n2. §6Right-click§r with it: the same menu as the Scrying Glass, with crafting, orders and stock. What lies in its crafting grid stays there when you close it.\n3. A key of your own opens it from anywhere in your inventory: §6Options, Controls, Valier Tweaks§r.\n4. More than one network? Right-click any block of the other one with it.\n5. §6Sneak and right-click§r, or its own tab in the menu: the §6magnet§r. What lies within 16 blocks of you goes into the network, into your bag, or both. A filter picks what. Sneak, and it rests.\n6. §6Fill up my hand§r in the same place: when you set blocks or eat, the stack in your hand is made full again from the network.\n\n[note]It always looks into the network of the one who holds it. A lost one shows a stranger nothing of yours.[/note]",
       "icon": {
         "id": "valiertweaks:far_glass",
         "damage": 0
       },
-      "x": 156,
+      "x": 114,
       "y": 240,
       "requires": [
         "logistics.adn.glass",
@@ -3345,7 +3345,7 @@
         "id": "valiertweaks:adn",
         "damage": 5
       },
-      "x": 114,
+      "x": 156,
       "y": 240,
       "requires": [
         "logistics.adn.glass"
@@ -3391,8 +3391,8 @@
         "id": "valiertweaks:adn",
         "damage": 6
       },
-      "x": 198,
-      "y": 240,
+      "x": 156,
+      "y": 156,
       "requires": [
         "logistics.adn.glass"
       ],
@@ -3430,6 +3430,52 @@
       ]
     },
     {
+      "key": "logistics.adn.larder",
+      "name": "§5§lAstral Larder",
+      "desc": "§eGoal:§r Craft an §6Astral Larder§r and set one of its shelves.\n\n§eWhy:§r Other mods' hoppers, pipes and machines can't ask the network for a thing. The Larder is a chest and a tank to them, and the network keeps it full. It costs the server nothing while its shelves are full.\n\n1. HV hull, 2 HV conveyors, a chest, 2 HV circuits and 3 brass plates.\n2. Set it down against the machine, or lead a pipe to it that pulls. A hopper below it works too.\n3. Click a shelf with the thing it should hold. A full bucket or cell stands for the fluid in it; with Shift it is the bucket itself.\n4. Click a shelf with an empty hand and type how many it keeps: up to a stack of an item, or 64,000 mB of a fluid. For more, use more shelves.\n5. Right-click a shelf to clear it. What lay there goes back to the network.\n6. What is put into the Larder goes to the network, so a machine may take from it and give back to it.\n\n[note]It only holds what the network has. To have more made when that runs low, keep an amount in the §6Stock§r tab of a Scrying Glass.[/note]",
+      "icon": {
+        "id": "valiertweaks:adn",
+        "damage": 7
+      },
+      "x": 114,
+      "y": 156,
+      "requires": [
+        "logistics.adn.glass"
+      ],
+      "tasks": [
+        {
+          "type": "crafting",
+          "items": [
+            {
+              "id": "valiertweaks:adn",
+              "damage": 7
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "enhancedlootbags:lootbag",
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "items": [
+            {
+              "id": "dreamcraft:CoinDarkWizardI",
+              "damage": 0,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
       "key": "logistics.adn.tidy",
       "name": "§5§lTidy Folios",
       "desc": "§eGoal:§r Learn how to decide what lies where.\n\n§eWhy:§r A folio for ores and one for everything else is easier to carry away, and a flood of cobblestone can't fill the places you need.\n\n1. §6Priority§r: each Vault has a number in its menu. New items go to the highest first. They are taken from the lowest first.\n2. §6Seal§r: put one of each thing you want into a folio, then click its number in the Vault. From then on it takes only those kinds, also after one of them ran out.\n3. Shift-click a folio's number in the Vault: it empties into the others.\n4. §6Right-click a folio in your hand§r and it opens by itself, without a network. Good for a trip.\n\n[note]A Barrel of the network comes before any Vault.[/note]",
@@ -3437,8 +3483,8 @@
         "id": "valiertweaks:folio",
         "damage": 1
       },
-      "x": 72,
-      "y": 156,
+      "x": 114,
+      "y": 198,
       "requires": [
         "logistics.adn.glass"
       ],

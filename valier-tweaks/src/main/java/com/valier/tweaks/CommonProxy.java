@@ -71,6 +71,9 @@ public class CommonProxy {
     /** 2.18.0: a tick of a boiler or a fuel maker on a player's computer: smoke and sparks. */
     public void machineTick(com.valier.tweaks.machine.TileMachine machine) {}
 
+    /** 2.26.0: a star was called down to it, or someone went up in it. */
+    public void starCalled(com.valier.tweaks.machine.TileGrandMachine hall) {}
+
     public void sourceTick(com.valier.tweaks.machine.TileMagicSource source) {}
 
     /** 2.25.0: the menus of an Arcane Dimensional Network. */

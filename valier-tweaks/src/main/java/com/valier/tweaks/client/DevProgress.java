@@ -45,9 +45,14 @@ public final class DevProgress {
     private static final boolean TIERS = "tiers".equals(System.getenv("VALIER_PICTURES"));
     /** 2.25.0, env VALIER_PICTURES=adn: the Arcane Dimensional Network. */
     private static final boolean ADN = "adn".equals(System.getenv("VALIER_PICTURES"));
+    /** 2.26.0, env VALIER_PICTURES=halls: the five halls of light: idle, working, on magic, and their light at chosen moments. */
+    private static final boolean HALLS = "halls".equals(System.getenv("VALIER_PICTURES"));
+    private static final int HALL = 44, WORKS = 60;
+    /** Of the view being taken: the overclock level, and how long ago the star was called (-1: none). */
+    private static volatile int hallLevel, hallSince = -1;
     private static boolean adnLaid;
     private static final SoloKind[] FEW = PICTURES ? new SoloKind[0] : java.util.Arrays.copyOfRange(SoloKind.values(), SoloKind.STEAM_TURBINE.ordinal(), SoloKind.values().length);
-    private static final GrandKind[] MANY = TIERS || ADN ? new GrandKind[0] : PICTURES ? java.util.Arrays.copyOfRange(GrandKind.values(), Integer.parseInt(System.getenv("VALIER_PICTURES")), GrandKind.values().length) : java.util.Arrays.copyOfRange(GrandKind.values(), GrandKind.TEMPEST.ordinal(), GrandKind.values().length);
+    private static final GrandKind[] MANY = TIERS || ADN || HALLS ? new GrandKind[0] : PICTURES ? java.util.Arrays.copyOfRange(GrandKind.values(), Integer.parseInt(System.getenv("VALIER_PICTURES")), GrandKind.values().length) : java.util.Arrays.copyOfRange(GrandKind.values(), GrandKind.TEMPEST.ordinal(), GrandKind.values().length);
     private static final int WIDE = 20, BACK = 24;
 
     private static final SoloKind[] SMALL_MENU = { SoloKind.GEOTHERMAL, SoloKind.AUTO_CHISEL, SoloKind.DRAWER_FRAMER, SoloKind.NAQUADAH_REACTOR };
@@ -129,7 +134,16 @@ public final class DevProgress {
         com.valier.tweaks.adn.AdnMenu.show(w.getTileEntity(41, y0, 0), new net.minecraftforge.fluids.FluidStack(net.minecraftforge.fluids.FluidRegistry.LAVA, 1), 1000, 1);
         if (ModBlocks.essentiaBarrel != null) com.valier.tweaks.adn.AdnMenu.show(w.getTileEntity(42, y0, 0), "ignis", 64, 0);
         com.valier.tweaks.adn.AdnMenu.show(w.getTileEntity(45, y0, 0), new ItemStack(Blocks.cobblestone), 0, 3);
+        // Larders: one with shelves set, above a hopper and a chest; one without a Loom (2.26.0)
+        adn(w, p, 51, 0, 7, 2, 0);
+        adn(w, p, 53, 0, 7, 2, 0);
+        adn(w, p, 51, 8, 7, 2, 1);
+        Object[] shelf = { new ItemStack(Blocks.log), new ItemStack(net.minecraft.init.Items.diamond), new ItemStack(net.minecraft.init.Items.redstone), new net.minecraftforge.fluids.FluidStack(net.minecraftforge.fluids.FluidRegistry.LAVA, 1),
+            new net.minecraftforge.fluids.FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER, 1), new ItemStack(Blocks.dragon_egg) };
+        for (int i = 0; i < shelf.length; i++) com.valier.tweaks.adn.AdnMenu.show(w.getTileEntity(51, y0, 0), shelf[i], i == 1 ? 16 : i == 4 ? 64000 : 0, i < 5 ? i : 7);
         p.inventory.setInventorySlotContents(15, new ItemStack(ModBlocks.farGlass));
+        com.valier.tweaks.adn.FarMenu.show(p.inventory.getStackInSlot(15), new ItemStack(Blocks.cobblestone), new ItemStack(Blocks.dirt), new ItemStack(net.minecraft.init.Items.rotten_flesh));
+        p.inventory.setInventorySlotContents(18, new ItemStack(ModBlocks.adn, 1, 7));
         p.inventory.setInventorySlotContents(16, new ItemStack(ModBlocks.adn, 1, 5));
         p.inventory.setInventorySlotContents(17, new ItemStack(ModBlocks.adn, 1, 6));
         MachineShots.solo(w, 13, y0, 0, SoloKind.REACTOR, 2);
@@ -257,6 +271,12 @@ public final class DevProgress {
             view("adn-menu-sentinel", 40, 3, -4, 0, 10, 5000, 11);
             view("adn-menu-gate", 45, 3, -4, 0, 10, 5000, 12);
             view("adn-menu-hand", 45, 3, -4, 0, 10, 5000, 13);
+            view("adn-9-larder", 52, 2.1, -2.1, 0, 22, 5000, 0);
+            view("adn-9-larder-near", 51, 1.8, -1.2, 0, 18, 5000, 0);
+            view("adn-9-larder-night", 52, 2.1, -2.1, 0, 22, 13400, 0);
+            view("adn-9-larder-dark", 51, 2.1, 5.9, 0, 22, 5000, 0);
+            view("adn-menu-larder", 51, 3, -4, 0, 10, 5000, 14);
+            view("adn-menu-far", 51, 3, -4, 0, 10, 5000, 15);
             view("adn-menu-envoy", 10, 3, -4, 0, 10, 5000, 5);
             view("adn-menu-envoy-machines", 14, 3, -4, 0, 10, 5000, 9);
             view("adn-menu-ask", 6, 3, -4, 0, 10, 5000, 6);
@@ -271,6 +291,23 @@ public final class DevProgress {
             view("tiers-pipes-left", 42, 3.6, -7, 0, 10, 5000, 0);
             view("tiers-pipes-right", 57, 3.6, -7, 0, 10, 5000, 0);
             view("tiers-pipes-night", 57, 3.6, -7, 0, 10, 13400, 0);
+            return;
+        }
+        if (HALLS) {
+            for (int k = 0; k < 5; k++) {
+                GrandKind g = GrandKind.values()[GrandKind.LEYHEART.ordinal() + k];
+                double x = k * HALL, back = g == GrandKind.STARFALL ? 8.6 : 7;
+                hall(g.id() + "-0-idle", x - back, 6.2, -back, -42, 20, 5000, 0, -1);
+                hall(g.id() + "-1-day", x - back, 6.2, WORKS - back, -42, 14, 5000, 0, -1);
+                hall(g.id() + "-2-night", x - back, 6.2, WORKS - back, -42, 14, 17000, 3, -1);
+                hall(g.id() + "-3-above", x - back, 13, WORKS - back + 1, -42, 42, 13400, 3, -1);
+                hall(g.id() + "-4-far", x - 20, 9, WORKS - 20, -42, -8, 17000, 3, g == GrandKind.PILLAR ? 8 : g == GrandKind.STARFALL ? 38 : -1);
+            }
+            double x = 4 * HALL;
+            for (int since : new int[] { 14, 30, 50, 57, 64, 72, 82 }) hall("starfall_altar-5-" + since, x - 26, 10, WORKS - 26, -42, -14, since == 30 ? 5000 : 17000, 3, since);
+            hall("starfall_altar-6-near", x - 12, 6, WORKS - 12, -42, 6, 17000, 3, 66);
+            hall("ascendant_pillar-5-inside", 3 * HALL - 5, 4, WORKS - 5, -45, -10, 13400, 3, 12);
+            for (int k = 0; k < 5; k++) view("menu-" + GrandKind.values()[GrandKind.LEYHEART.ordinal() + k].id(), k * HALL, 4, WORKS - 6, 0, 10, 5000, 1 + k);
             return;
         }
         if (PICTURES) {
@@ -307,9 +344,17 @@ public final class DevProgress {
         if (ADN) {
             if (!adnLaid) network(w, p);
             adnLaid = true;
-            int a = ask, x = a == 2 ? 0 : a == 3 ? 4 : a == 5 ? 10 : a == 9 ? 14 : a == 10 ? 20 : a == 11 ? 40 : a == 12 ? 45 : 6;
+            int a = ask, x = a == 2 ? 0 : a == 3 ? 4 : a == 5 ? 10 : a == 9 ? 14 : a == 10 ? 20 : a == 11 ? 40 : a == 12 ? 45 : a == 14 ? 51 : 6;
             if (a != done && a == 13) p.openGui(ValierTweaks.instance, ValierGui.HAND, w, 15, 0, 0);
-            else if (a != done && a >= 1 && a <= 12) p.openGui(ValierTweaks.instance, ValierGui.ADN, w, x, y0, a == 4 ? 8 : 0);
+            else if (a != done && a == 15) p.openGui(ValierTweaks.instance, ValierGui.FAR, w, 15, 0, 0);
+            else if (a != done && a >= 1 && a <= 14) p.openGui(ValierTweaks.instance, ValierGui.ADN, w, x, y0, a == 4 ? 8 : 0);
+            done = a;
+            return;
+        }
+        if (HALLS) {
+            for (int k = 0; k < 5; k++) MachineShots.hall(w, k * HALL, y0, WORKS, hallLevel, hallSince);
+            int a = ask;
+            if (a != done && a >= 1 && a <= 5) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, (a - 1) * HALL, y0, WORKS);
             done = a;
             return;
         }
@@ -362,6 +407,7 @@ public final class DevProgress {
         if (laid == 0) {
             y0 = w.getHeightValue(0, 0);
             if (TIERS) tiers(w);
+            if (HALLS) for (int k = 0; k < 5; k++) for (int n = 0; n < 2; n++) MachineShots.grand(w, k * HALL, y0, n * WORKS, GrandKind.values()[GrandKind.LEYHEART.ordinal() + k], 2, true);
             w.getGameRules().setOrCreateGameRule("doDaylightCycle", "false");
             w.getGameRules().setOrCreateGameRule("doMobSpawning", "false");
             for (int k = 0; k < FEW.length; k++) for (int n = 0; n < 5; n++) {
@@ -400,6 +446,10 @@ public final class DevProgress {
     private static final List<Object[]> VIEWS = new ArrayList<>();
 
     /** Name, x, height, z, yaw, pitch, time of day, what to ask of the server (from 10: a page of items). */
+    private static void hall(String name, double x, double h, double z, double yaw, double pitch, long time, int level, int since) {
+        VIEWS.add(new Object[] { name, x, h, z, yaw, pitch, time, 0, level, since });
+    }
+
     private static void view(String name, double x, double h, double z, double yaw, double pitch, long time, int ask) {
         VIEWS.add(new Object[] { name, x, h, z, yaw, pitch, time, ask });
     }
@@ -614,6 +664,10 @@ public final class DevProgress {
         Object[] v = VIEWS.get(shot);
         int in = t - 80 - shot * 34, want = (Integer) v[7];
         clock = (Long) v[6];
+        if (v.length > 9) {
+            hallLevel = (Integer) v[8];
+            hallSince = (Integer) v[9];
+        }
         DevClient.camera(mc, (Double) v[1] + .5, y0 + (Double) v[2], (Double) v[3] + .5, ((Double) v[4]).floatValue(), ((Double) v[5]).floatValue());
         mc.gameSettings.hideGUI = want == 0;
         if (want == 0 && mc.currentScreen != null) mc.displayGuiScreen(null);

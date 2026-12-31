@@ -14,6 +14,8 @@ public final class ValierGui implements IGuiHandler {
         TANK_CONTROLLER = 26, BOILER = 27, MAGIC_SOURCE = 28, STEAM_MACHINE = 29, SOLO_MACHINE = 30, ADN = 31;
     /** 2.25.0: what lies in slot x of the inventory is looked into: a Far Glass or a folio. */
     public static final int HAND = 32;
+    /** 2.26.0: how the Far Glass in slot x of the inventory is set. */
+    public static final int FAR = 33;
 
     private final PipeGui pipes = new PipeGui();
 
@@ -36,6 +38,7 @@ public final class ValierGui implements IGuiHandler {
         if (id == GRID) return com.valier.tweaks.grid.GridMenu.server(player, world, x, y, z);
         if (id == ADN) return com.valier.tweaks.adn.AdnMenu.server(player, world, x, y, z);
         if (id == HAND) return com.valier.tweaks.adn.GlassMenu.open(player, x);
+        if (id == FAR) return com.valier.tweaks.adn.FarMenu.open(player, x);
         if (id == SATCHEL) return satchel(player, x) ? new com.valier.tweaks.storage.SatchelMenu(player, x) : null;
         return pipes.getServerGuiElement(id, player, world, x, y, z);
     }
@@ -56,6 +59,7 @@ public final class ValierGui implements IGuiHandler {
         if (id == GRID) return ValierTweaks.proxy.gridGui(com.valier.tweaks.grid.GridMenu.client(player, world, x, y, z));
         if (id == ADN) return ValierTweaks.proxy.adnGui(com.valier.tweaks.adn.AdnMenu.client(player, world, x, y, z));
         if (id == HAND) return ValierTweaks.proxy.adnGui(com.valier.tweaks.adn.GlassMenu.hand(player, x));
+        if (id == FAR) return ValierTweaks.proxy.adnGui(new com.valier.tweaks.adn.FarMenu(player, x));
         if (id == SATCHEL) return satchel(player, x) ? ValierTweaks.proxy.satchelGui(new com.valier.tweaks.storage.SatchelMenu(player, x)) : null;
         return pipes.getClientGuiElement(id, player, world, x, y, z);
     }

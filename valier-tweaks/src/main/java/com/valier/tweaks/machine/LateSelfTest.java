@@ -61,7 +61,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar, l::eclipse, l::crown };
+        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar, l::eclipse, l::crown, l::leyheart, l::starwell, l::maelstrom, l::pillar, l::starfall };
         for (Part q : LAST > 0 ? java.util.Arrays.copyOfRange(all, all.length - LAST, all.length) : all) {
             l.nanos = l.steps = 0;
             try {
@@ -3796,6 +3796,395 @@ final class LateSelfTest {
 
     private static ItemStack cell(Fluid f) {
         return gregtech.api.util.GTUtility.getFluidDisplayStack(f);
+    }
+
+    // ---- 2.26.0: the halls of light ----------------------------------------------------------------------------------------
+
+    /** A second of it into a cable that takes all, plain or on magic: EU a tick. */
+    private double flow(int level, Sink out) {
+        for (int i = 0; i < 25; i++) lit(level);
+        out.got = out.most = 0;
+        for (int i = 0; i < 40; i++) lit(level);
+        return out.got / 40.0;
+    }
+
+    private void lit(int level) {
+        m.overclock = level;
+        if (level > 0) m.charge = 100_000;
+        time();
+    }
+
+    private static thaumcraft.api.aspects.Aspect of(String a) {
+        return thaumcraft.api.aspects.Aspect.getAspect(a);
+    }
+
+    private void leyheart() {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.LEYHEART);
+        GrandWork w = (GrandWork) SoloWork.of(GrandKind.LEYHEART);
+        Sink out = sink(g, 1 << 20);
+        StringBuilder l = new StringBuilder();
+        for (String a : new String[] { "ignis", "aer", "potentia", "praecantatio", "electrum", "terra", "auram" }) l.append(a).append(" ").append(LeyWork.theirs(a)).append(" -> ").append(LeyWork.essentia(a)).append(", ");
+        SelfTest.log("Leyheart EU of an essentia (GregTech's -> ours): " + l);
+
+        // The rate at each voltage, and what an essentia gives
+        fresh(3);
+        g.addEssentia("ignis", 1000);
+        flow(0, out); // the first look costs more
+        String bad = "";
+        for (int tier : new int[] { 3, 5, 8 }) for (int level = 0; level < 4; level += 3) {
+            fresh(tier);
+            g.essentia.clear();
+            for (int i = 0; i < 25; i++) lit(level);
+            int put = g.addEssentia("ignis", 500_000), had = g.essentiaHeld();
+            double held = g.own.getDouble(LeyWork.STORE);
+            nanos = steps = 0;
+            double rate = flow(level, out);
+            double want = g.volts() * 16.0 * (1 + level);
+            SelfTest.log(String.format("RIVAL Leyheart tier %d x%d: %,.0f EU/t at %d A of %d V; %.2f us a tick", tier, level + 1, rate, out.most, out.volts, nanos / 1000.0 / steps));
+            if (put != 500_000 || had != 500_000 || Math.abs(rate / want - 1) > .001 || out.most != 16 * (1 + level) || nanos / 1000.0 / steps > 25) bad += tier + " x" + level + ": " + rate + " of " + want + ", put " + put + ", " + out.most + " A; ";
+        }
+        check(bad.isEmpty(), "Leyheart: 16 A of its core's voltage, 64 A on magic (" + bad + ")");
+        bad = "";
+        for (String a : new String[] { "ignis", "potentia", "terra" }) for (int level = 0; level < 4; level += 3) {
+            fresh(3);
+            g.essentia.clear();
+            for (int i = 0; i < 25; i++) lit(level);
+            g.addEssentia(a, 100);
+            out.got = 0;
+            for (int i = 0; i < 4000 && (i < 40 || g.status == TileRecipeMachine.RUNNING); i++) {
+                lit(level);
+                if (i == 30) reload();
+            }
+            double eu = (out.got + g.own.getDouble(LeyWork.STORE) * (1 + level)) / (1 + level), due = 100.0 * LeyWork.theirs(a) * 2;
+            SelfTest.log(String.format("RIVAL Leyheart 100 %s x%d: %,.0f EU before magic's share, GregTech's absorber %,.0f; held after %d", a, level + 1, eu, due / 2, g.essentiaHeld()));
+            if (Math.abs(eu / due - 1) > .001 || g.essentiaHeld() != 0) bad += a + " x" + level + " " + eu + " of " + due + "; ";
+        }
+        check(bad.isEmpty(), "Leyheart: twice the EU of an essentia that GregTech's absorber gets, through a reload, none lost (" + bad + ")");
+
+        // It takes any kind up to its hold, and gives none back to tubes
+        fresh(3);
+            g.essentia.clear();
+        for (int i = 0; i < 25; i++) time();
+        out.amps = 0;
+        int took = g.addEssentia("vitreus", 900_000) + g.addEssentia("tenebrae", 900_000);
+        for (int i = 0; i < 60; i++) time();
+        double store = g.own.getDouble(LeyWork.STORE);
+        int held = g.essentiaHeld();
+        for (int i = 0; i < 2000; i++) time();
+        check(took == LeyWork.HOLD && g.thirst() == LeyWork.HOLD - held && g.givesEssentia() == null && g.status == TileRecipeMachine.FULL && g.own.getDouble(LeyWork.STORE) == store && held == g.essentiaHeld(),
+            "Leyheart: any kind, up to " + took + "; nobody takes its EU, nothing is used (" + w.note(g) + ")");
+        out.amps = 1 << 20;
+
+        // From a barrel by tag, also a kind that is no magic fuel, and from a tube at any of its hatches
+        fresh(3);
+        g.essentia.clear();
+        out.amps = 0;
+        String scope = com.valier.tweaks.storage.ChannelRig.essentia(t.world, g.xCoord + 9, g.yCoord, g.zCoord + 9, g.owner, "vtst-ley", "terra", 200);
+        long in = com.valier.tweaks.storage.ChannelRig.tank(com.valier.tweaks.storage.BlockTankBarrel.ESSENTIA, scope, "vtst-ley");
+        g.setTag(TileSoloMachine.TAG_MAGIC, "vtst-ley");
+        for (int i = 0; i < 60; i++) time();
+        long kept = com.valier.tweaks.storage.ChannelRig.tank(com.valier.tweaks.storage.BlockTankBarrel.ESSENTIA, scope, "vtst-ley");
+        int came = g.essentiaHeld() + (int) Math.round(g.own.getDouble(LeyWork.STORE) / LeyWork.essentia("terra")), tubes = 0, asks = 0;
+        g.setTag(TileSoloMachine.TAG_MAGIC, "");
+        for (int a = -3; a <= 3; a++) for (int b = -7; b <= 7; b++) {
+            net.minecraft.tileentity.TileEntity te = t.world.getTileEntity(g.xCoord + a, g.yCoord, g.zCoord + b);
+            if (!(te instanceof thaumcraft.api.aspects.IEssentiaTransport) || te == g) continue;
+            thaumcraft.api.aspects.IEssentiaTransport p = (thaumcraft.api.aspects.IEssentiaTransport) te;
+            if (p.getSuctionAmount(ForgeDirection.DOWN) <= 0) continue;
+            if (p.getSuctionType(ForgeDirection.DOWN) == null) asks++;
+            tubes += p.addEssentia(of("vitreus"), 1, ForgeDirection.DOWN);
+        }
+        check(in > 0 && kept == 0 && came == in && tubes > 0 && tubes == asks, "Leyheart: " + came + " of " + in + " Terra by tag from a barrel, and any kind from tubes at " + tubes + " places");
+        com.valier.tweaks.storage.ChannelRig.clear("vtst-ley");
+        out.amps = 1 << 20;
+
+        // Wireless
+        java.util.UUID team = new java.util.UUID(0x5645L, 131), owner = g.owner;
+        gregtech.common.misc.WirelessNetworkManager.strongCheckOrAddUser(team);
+        gregtech.common.misc.WirelessNetworkManager.setUserEU(team, java.math.BigInteger.ZERO);
+        fresh(5);
+        g.setMode(LeyWork.WIRELESS);
+        for (int i = 0; i < 40; i++) time();
+        boolean low = g.status == TileSoloMachine.BETTER_CORE;
+        fresh(6);
+        g.essentia.clear();
+        g.owner = team;
+        g.setMode(LeyWork.WIRELESS);
+        g.addEssentia("potentia", 1_000_000);
+        for (int i = 0; i < 25; i++) time();
+        double before = gregtech.common.misc.WirelessNetworkManager.getUserEU(team).doubleValue();
+        nanos = steps = 0;
+        for (int i = 0; i < 400; i++) time();
+        double got = gregtech.common.misc.WirelessNetworkManager.getUserEU(team).doubleValue() - before, due = 400.0 * 16 * g.volts();
+        check(low && Math.abs(got / due - 1) < .001, String.format("Leyheart: from LuV to the wireless network (%,.0f of %,.0f EU, %.2f us a tick)", got, due, nanos / 1000.0 / steps));
+        gregtech.common.misc.WirelessNetworkManager.setUserEU(team, java.math.BigInteger.ZERO);
+        g.owner = owner;
+        g.setMode(0);
+        fresh(3);
+    }
+
+    private void starwell() {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.STARWELL);
+        GrandWork w = (GrandWork) SoloWork.of(GrandKind.STARWELL);
+        Sink out = sink(g, 1 << 20);
+        World world = t.world;
+        int dark = world.skylightSubtracted;
+        float r = world.rainingStrength;
+        try {
+            String bad = "";
+            for (int tier : new int[] { 3, 8 }) for (int state = 0; state < 4; state++) for (int level = 0; level < 4; level += 3) {
+                fresh(tier);
+                world.skylightSubtracted = state < 2 ? 0 : 11;
+                world.rainingStrength = world.prevRainingStrength = state % 2 == 0 ? 0 : 1;
+                nanos = steps = 0;
+                double rate = flow(level, out), want = g.volts() * 4.0 * (1 + level) * (state < 2 ? .5 : 1) * (state % 2 == 0 ? 1 : .5);
+                if (tier == 3) SelfTest.log(String.format("RIVAL Starwell %s x%d: %,.0f EU/t (a GregTech solar panel of its voltage: %d by day, none in rain or at night); %.2f us a tick; %s", new String[] { "day", "day, rain", "night", "night, rain" }[state], level + 1, rate,
+                    state == 0 ? g.volts() : 0, nanos / 1000.0 / steps, w.note(g)));
+                if (Math.abs(rate / want - 1) > .01 || nanos / 1000.0 / steps > 25) bad += tier + "/" + state + " x" + level + ": " + rate + " of " + want + "; ";
+            }
+            check(bad.isEmpty(), "Starwell: 4 A of its core's voltage at night, half by day, half in rain, four times that on magic (" + bad + ")");
+            ForgeDirection f = ForgeDirection.getOrientation(g.facing);
+            fresh(3);
+            world.setBlock(g.xCoord - 3 * f.offsetX, g.yCoord + 20, g.zCoord - 3 * f.offsetZ, Blocks.stone);
+            boolean shut = flow(0, out) == 0 && w.note(g).equals("It sees no sky");
+            world.setBlockToAir(g.xCoord - 3 * f.offsetX, g.yCoord + 20, g.zCoord - 3 * f.offsetZ);
+            check(shut && flow(0, out) > 0, "Starwell: nothing under a roof, and again when it is open (" + w.note(g) + ")");
+        } finally {
+            world.skylightSubtracted = dark;
+            world.rainingStrength = world.prevRainingStrength = r;
+        }
+    }
+
+    private void maelstrom() {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.MAELSTROM);
+        GrandWork w = (GrandWork) SoloWork.of(GrandKind.MAELSTROM);
+        Sink out = sink(g, 1 << 20);
+        List<ItemStack> fuels = new ArrayList<>();
+        StringBuilder l = new StringBuilder();
+        String bad = "";
+        for (GTRecipe r : gregtech.api.recipe.RecipeMaps.magicFuels.getAllRecipes()) {
+            if (!r.mEnabled || r.mFakeRecipe || r.mInputs.length != 1 || r.mInputs[0] == null) continue;
+            ItemStack s = r.mInputs[0];
+            long ours = LeyWork.solid(s);
+            l.append(name(s)).append(" ").append(r.mSpecialValue * 1000L).append(" -> ").append(ours).append(", ");
+            if (ours == 0) continue; // a full cell, or with data
+            fuels.add(s);
+            if (ours < r.mSpecialValue * 1000L) bad += name(s) + " " + ours + "; ";
+        }
+        SelfTest.log("Ember Maelstrom, EU cold (GregTech's magic energy converter -> ours): " + l);
+        l.setLength(0);
+        for (ItemStack s : new ItemStack[] { new ItemStack(net.minecraft.init.Items.blaze_powder), cpw.mods.fml.common.registry.GameRegistry.findItemStack("Thaumcraft", "ItemShard", 1), cpw.mods.fml.common.registry.GameRegistry.findItemStack("Thaumcraft", "ItemWispEssence", 1),
+            cpw.mods.fml.common.registry.GameRegistry.findItemStack("Embers", "shard_ember", 1), cpw.mods.fml.common.registry.GameRegistry.findItemStack("embers", "crystal_ember", 1) }) if (s != null) l.append(name(s)).append(" ").append(LeyWork.solid(s)).append(", ");
+        SelfTest.log("Ember Maelstrom, magic fuels: " + l);
+        check(bad.isEmpty() && fuels.size() > 0 && LeyWork.solid(new ItemStack(Blocks.dirt)) == 0, "Ember Maelstrom: at least what GregTech's converter gets of each of its " + fuels.size() + " solid fuels, and twice that when it is hot (" + bad + ")");
+
+        // It heats up in five minutes; what one stack gives, cold and hot
+        bad = "";
+        ItemStack fuel = new ItemStack(net.minecraft.init.Items.blaze_powder, 64);
+        for (int hot = 0; hot < 2; hot++) for (int level = 0; level < 4; level += 3) {
+            fresh(3);
+            for (int i = 0; i < 25; i++) lit(level);
+            g.own.setInteger(LeyWork.HEAT, hot * LeyWork.HOT);
+            g.slots[0] = fuel.copy();
+            out.got = 0;
+            nanos = steps = 0;
+            int n = 0;
+            while (n < 6000 && (n < 21 || g.status == TileRecipeMachine.RUNNING)) {
+                lit(level);
+                if (n++ == 30) reload();
+            }
+            double eu = out.got / (1.0 + level) + g.own.getDouble(LeyWork.STORE), due = 64.0 * LeyWork.solid(fuel) * (1 + hot);
+            SelfTest.log(String.format("RIVAL Ember Maelstrom 64 blaze powder, %s x%d: %,.0f EU in %d ticks, %d A; %.2f us a tick; %s", hot == 0 ? "cold" : "hot", level + 1, eu, n, out.most, nanos / 1000.0 / steps, w.note(g)));
+            if (g.slots[0] != null || eu < due * .995 || eu > due * (hot == 0 ? 1.05 : 1.001) || nanos / 1000.0 / steps > 25) bad += hot + " x" + level + ": " + eu + " of " + due + "; ";
+        }
+        check(bad.isEmpty(), "Ember Maelstrom: burns a stack to the last EU, twice as much when it is hot, through a reload (" + bad + ")");
+        fresh(3);
+        for (int i = 0; i < LeyWork.HOT + 200; i++) {
+            g.slots[0] = fuel.copy();
+            time();
+        }
+        double full = LeyWork.heat(g);
+        g.slots[0] = null;
+        for (int i = 0; i < 4000; i++) time();
+        check(full == 1 && LeyWork.heat(g) < .1 && g.canInsertItem(0, fuel, 1) && !g.canInsertItem(0, new ItemStack(Blocks.dirt), 1), "Ember Maelstrom: hot after five minutes, cools when the fire is out (" + LeyWork.heat(g) + "), takes only what burns");
+        fresh(3);
+    }
+
+    private void pillar() {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.PILLAR);
+        GrandWork w = (GrandWork) SoloWork.of(GrandKind.PILLAR);
+        ForgeDirection f = ForgeDirection.getOrientation(g.facing);
+        double cx = g.xCoord + .5 - 3 * f.offsetX, cz = g.zCoord + .5 - 3 * f.offsetZ;
+        net.minecraft.entity.player.EntityPlayerMP p = new net.minecraftforge.common.util.FakePlayer((net.minecraft.world.WorldServer) t.world, new com.mojang.authlib.GameProfile(new java.util.UUID(0x5645L, 134), "[ValierPillar]"));
+        int[] asked = new int[2];
+        java.util.function.BiPredicate<net.minecraft.entity.player.EntityPlayerMP, Integer> real = PillarWork.map;
+        t.world.playerEntities.add(p);
+        try {
+            PillarWork.map = (q, reach) -> {
+                asked[0]++;
+                asked[1] = reach;
+                return true;
+            };
+            GTRecipe r = null;
+            for (GTRecipe q : gregtech.api.recipe.RecipeMaps.assemblylineVisualRecipes.getAllRecipes()) for (ItemStack s : q.mOutputs) if (TileMachine.same(s, PillarWork.donor())) r = q;
+            SelfTest.log("Ascendant Pillar: " + PillarWork.donor().getDisplayName() + (r == null ? ", no assembly line recipe seen" : ", made at " + r.mEUt + " EU/t") + "; worlds at rank 8: " + worlds(8, p) + "; at rank 9: " + worlds(9, p));
+            String bad = "";
+            for (int tier : new int[] { 7, 8, 10 }) for (int level = 0; level < 4; level += 3) {
+                fresh(tier);
+                g.eu = g.euCap();
+                asked[0] = asked[1] = 0;
+                p.setPosition(cx, g.yCoord + 1.1, cz);
+                p.setSneaking(false);
+                int n = 0;
+                double top = 0, had = g.eu;
+                while (n < 200 && asked[0] == 0) {
+                    p.motionY = 0;
+                    lit(level);
+                    p.setPosition(cx, p.posY + p.motionY, cz);
+                    top = Math.max(top, p.posY - g.yCoord);
+                    n++;
+                }
+                double paid = had - g.eu, due = tier < 8 ? 0 : g.volts() * 40.0 / (1 + level);
+                SelfTest.log(String.format("Ascendant Pillar tier %d x%d: the map after %d ticks at %.0f blocks up, rank %d, for %,.0f EU", tier, level + 1, n, top, asked[1], paid));
+                if (tier < 8 ? asked[0] != 0 || !w.note(g).startsWith("UV") : asked[0] != 1 || asked[1] != (tier < 10 ? 8 : 9) || Math.abs(paid - due) > 1 || top < 25 || top > 80) bad += tier + " x" + level + ": " + asked[0] + "/" + asked[1] + ", " + paid + " of " + due + ", " + top + "; ";
+                // Then down again, once, without a second map
+                for (int i = 0; i < 400; i++) {
+                    p.motionY = 0;
+                    lit(level);
+                    p.setPosition(cx, Math.max(g.yCoord + 1, p.posY + p.motionY), cz);
+                }
+                if (tier >= 8 && (asked[0] != 1 || p.posY > g.yCoord + 2)) bad += "not let down: " + asked[0] + ", " + (p.posY - g.yCoord) + "; ";
+                p.setPosition(cx + 20, g.yCoord + 1, cz);
+                for (int i = 0; i < 20; i++) lit(level);
+            }
+            check(bad.isEmpty(), "Ascendant Pillar: carries a player up, opens the map as far as its core reaches, charges one fare and lets them down softly (" + bad + ")");
+            fresh(8);
+            g.eu = 0;
+            asked[0] = 0;
+            p.setPosition(cx, g.yCoord + 1.1, cz);
+            for (int i = 0; i < 100; i++) time();
+            boolean poor = asked[0] == 0 && g.status == TileRecipeMachine.NO_POWER;
+            g.eu = g.euCap();
+            p.setSneaking(true);
+            for (int i = 0; i < 100; i++) time();
+            check(poor && asked[0] == 0 && g.euCap() >= 2 * PillarWork.fare(g), "Ascendant Pillar: stays dark without EU and leaves someone who sneaks on the ground (" + w.note(g) + ")");
+            p.setPosition(cx + 20, g.yCoord + 1, cz);
+            nanos = steps = 0;
+            for (int i = 0; i < 4000; i++) time();
+            check(nanos / 1000.0 / steps < 5, String.format("Ascendant Pillar: %.2f us a tick while nobody is in it", nanos / 1000.0 / steps));
+        } finally {
+            PillarWork.map = real;
+            t.world.playerEntities.remove(p);
+        }
+    }
+
+    private static String worlds(int reach, net.minecraft.entity.player.EntityPlayerMP p) {
+        try {
+            return new java.util.TreeSet<>(micdoodle8.mods.galacticraft.core.util.WorldUtil.getArrayOfPossibleDimensions(reach, p).keySet()).toString();
+        } catch (Exception e) {
+            return e.toString();
+        }
+    }
+
+    private void starfall() {
+        t.clear();
+        TileGrandMachine g = stand(GrandKind.STARFALL);
+        StarfallWork w = (StarfallWork) DrawerWork.at(g);
+        java.util.UUID me = new java.util.UUID(0x5645L, 135), owner = g.owner;
+        String who = "ValierStar";
+        net.minecraft.server.MinecraftServer.getServer().func_152358_ax().func_152649_a(new com.mojang.authlib.GameProfile(me, who));
+        Map<String, StarfallWork.Star> stars = StarfallWork.stars();
+        // How much more a pickaxe with Fortune III brings home of the ores in them
+        String bad = "";
+        double fortune = 0;
+        for (Map.Entry<String, StarfallWork.Star> e : stars.entrySet()) {
+            StarfallWork.Star s = e.getValue();
+            double sum = 0;
+            StringBuilder l = new StringBuilder();
+            for (Map.Entry<String, Double> q : s.gives.entrySet()) {
+                sum += q.getValue();
+                if (l.length() < 160) l.append(String.format("%.0f %s, ", q.getValue(), name(DrawerWork.stack(q.getKey(), 1))));
+            }
+            SelfTest.log(String.format("RIVAL Starfall Altar %s: %,.0f ores for %,d LP (the ritual: %,d LP, %,.0f plain, %,.0f with every reagent), colour %06X: %s", name(DrawerWork.stack(e.getKey(), 1)), sum, s.cost, s.of.cost, s.plain, s.best, s.tint, l));
+            if (sum < s.best * 2.49 || s.cost > s.of.cost * .5 + 1 || sum < s.plain * 2.5) bad += e.getKey() + "; ";
+        }
+        check(bad.isEmpty() && stars.size() == new java.util.HashSet<Object>(focuses()).size() && stars.size() > 5, "Starfall Altar: all " + stars.size() + " meteors, for half the life essence two and a half times the best ritual's ore (" + bad + ")");
+        if (stars.isEmpty()) return;
+        String key = null;
+        for (Map.Entry<String, StarfallWork.Star> e : stars.entrySet()) if (key == null || e.getValue().cost < stars.get(key).cost) key = e.getKey();
+        StarfallWork.Star s = stars.get(key);
+        ItemStack focus = DrawerWork.stack(key, 1);
+        double each = 0;
+        for (double d : s.gives.values()) each += d;
+
+        // Stars from the tank, plain and on magic, at two cores
+        bad = "";
+        for (int tier : new int[] { 5, 8 }) for (int level = 0; level < 4; level += 3) {
+            fresh(tier);
+            int many = 1 << tier - 5;
+            DrawerWork.add(g, DrawerWork.PARTS, key, many * 3);
+            g.fluidIn[0] = new FluidStack(StarfallWork.life(), (int) (s.cost * many * 3));
+            g.changed = true;
+            nanos = steps = 0;
+            eu = magic = ticks = 0;
+            long got = 0, most = 0;
+            while (ticks < 9000 && (ticks < 40 || g.job != null || g.own.hasKey(StarfallWork.HAUL))) {
+                step(level);
+                if (g.job != null) most = Math.max(most, g.job.parallel);
+                for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + g.outs(); i++) if (g.slots[i] != null) {
+                    got += g.slots[i].stackSize;
+                    g.slots[i] = null;
+                    g.changed = true;
+                }
+                if (ticks == 50) reload();
+            }
+            double want = each * many * 3 * (level == 0 ? 1 : 1.5);
+            SelfTest.log(String.format("RIVAL Starfall Altar tier %d x%d: %d stars, %d at once, in %d ticks: %,d ores of %,.0f, %,.0f EU, %.0f magic, %.2f us a tick", tier, level + 1, many * 3, most, ticks, got, want, eu, magic, nanos / 1000.0 / steps));
+            if (most != many || Math.abs(got / want - 1) > .02 || g.fluidIn[0] != null || DrawerWork.parts(g).getInteger(key) != 0 || nanos / 1000.0 / steps > 60) bad += tier + " x" + level + ": " + got + " of " + want + ", " + most + " at once; ";
+        }
+        check(bad.isEmpty(), "Starfall Altar: each star's ore once, half as much again at x4, twice as many at once for each core, through a reload (" + bad + ")");
+
+        // From its owner's network, and not more than there is
+        fresh(5);
+        g.owner = me;
+        WayofTime.alchemicalWizardry.api.soulNetwork.SoulNetworkHandler.setCurrentEssence(who, (int) (s.cost + s.cost / 2));
+        w.put(g, key, w.room(g, focus) > 5 ? 5 : 0);
+        for (int i = 0; i < 60; i++) step(0);
+        int left = WayofTime.alchemicalWizardry.api.soulNetwork.SoulNetworkHandler.getCurrentEssence(who);
+        boolean one = g.job != null && left == s.cost + s.cost / 2 - s.cost && g.star > 0 && g.tint == s.tint;
+        for (int i = 0; i < 1200; i++) {
+            step(0);
+            for (int k = TileRecipeMachine.IN; k < TileRecipeMachine.IN + g.outs(); k++) g.slots[k] = null;
+            g.changed = true;
+        }
+        String poor = w.note(g);
+        check(one && DrawerWork.parts(g).getInteger(key) == 4 && WayofTime.alchemicalWizardry.api.soulNetwork.SoulNetworkHandler.getCurrentEssence(who) == left && poor.startsWith("Lacks "), "Starfall Altar: life essence from its owner's network, once a star, and waits when there is too little (" + poor + ")");
+        WayofTime.alchemicalWizardry.api.soulNetwork.SoulNetworkHandler.setCurrentEssence(who, 0);
+        ForgeDirection f = ForgeDirection.getOrientation(g.facing);
+        t.world.setBlock(g.xCoord - 4 * f.offsetX, g.yCoord + 20, g.zCoord - 4 * f.offsetZ, Blocks.stone);
+        g.fluidIn[0] = new FluidStack(StarfallWork.life(), 1_000_000);
+        g.changed = true;
+        for (int i = 0; i < 60; i++) step(0);
+        boolean shut = g.job == null && w.note(g).equals("It sees no sky");
+        t.world.setBlockToAir(g.xCoord - 4 * f.offsetX, g.yCoord + 20, g.zCoord - 4 * f.offsetZ);
+        g.changed = true;
+        for (int i = 0; i < 60; i++) step(0);
+        check(shut && g.job != null, "Starfall Altar: not under a roof, and again when it is open");
+        g.owner = owner;
+        fresh(5);
+    }
+
+    private static List<Object> focuses() {
+        List<Object> l = new ArrayList<>();
+        for (Object o : WayofTime.alchemicalWizardry.common.summoning.meteor.MeteorRegistry.meteorList) {
+            ItemStack f = ((WayofTime.alchemicalWizardry.common.summoning.meteor.Meteor) o).focusItem;
+            if (f != null && f.getItem() != null) l.add(DrawerWork.name(f));
+        }
+        return l;
     }
 
     private void crown() {

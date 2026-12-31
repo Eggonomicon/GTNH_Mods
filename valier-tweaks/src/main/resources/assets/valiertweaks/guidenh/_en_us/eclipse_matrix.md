@@ -31,7 +31,7 @@ Grows **Semi-Stable Antimatter** and turns it into EU for your team's wireless n
 ## Use it
 
 1. Fit a **UIV core** or better.
-2. Set **Grow**. Pipe in **Protomatter**, or name its barrel in **Fluids from**. The first antimatter makes itself.
+2. Set **Grow**. Pipe in **Protomatter**, or name its barrel in **Fluid from**. The first antimatter makes itself.
 3. Let the reserve grow. The more there is, the faster it goes.
 4. Set **Power** and pipe in matter to burn. Now the reserve stays as it is, and all that grows becomes EU.
 
@@ -39,7 +39,7 @@ Grows **Semi-Stable Antimatter** and turns it into EU for your team's wireless n
 | --- | --- |
 | **Grow** | Adds what it gains to the reserve, up to 2 billion mB |
 | **Power** | Burns what it gains, and sends the EU to your team's wireless network |
-| **Empty** | Gives the reserve back as antimatter, by its hatches or to **Fluids to** |
+| **Empty** | Gives the reserve back as antimatter, by its hatches or to **Fluid to** |
 
 It pays from its cables first, and then from your team's wireless EU network. Antimatter that you already have joins the reserve when you pipe it in.
 

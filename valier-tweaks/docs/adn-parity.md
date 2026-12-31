@@ -1,6 +1,6 @@
 # Arcane Dimensional Network beside AE2 and its add-ons
 
-State of 2.25.0, 30 December 2026. **Nearly, not quite.** Storing, looking (also from the hand), crafting on demand, keeping in stock, redstone, planes, priorities and essentia are there. A few smaller things are not. AE2 and all its add-ons stay in the pack, and an Astral Bridge joins both networks, so whatever is missing here can still be done by AE2.
+State of 2.26.0, 31 December 2026. **Nearly.** Storing, looking (also from the hand, with a magnet), crafting on demand, keeping in stock, feeding other mods' machines, redstone, planes, priorities and essentia are there. Only small things are not. AE2 and all its add-ons stay in the pack, and an Astral Bridge joins both networks, so whatever is missing here can still be done by AE2.
 
 Compared with Applied Energistics 2 rv3-beta-1104, AE2 Fluid Crafting 1.6.0, Thaumic Energistics 1.8.0, Wireless Crafting Terminal 1.12.17, Better P2P 1.5.0 and Not Enough Energistics 1.8.0. Blocks and parts were compared by what they do, from their code and item lists.
 
@@ -33,6 +33,10 @@ Compared with Applied Energistics 2 rv3-beta-1104, AE2 Fluid Crafting 1.6.0, Tha
 | IO port to empty a cell | shift-click a folio's number in the Vault |
 | Substitutes in patterns | click a recipe in the Envoy (ore dictionary, tables and machines) |
 | Arcane assembler, arcane crafting terminal (Thaumic Energistics) | the Envoy makes arcane worktable recipes; essentia stands in for vis |
+| Interface that keeps items stocked in itself, for other mods' machines | Astral Larder, nine shelves, fluids too (2.26.0) |
+| Wireless terminals, with their infinity and dimension cards | Far Glass: any distance and dimension, no power, no card |
+| Magnet card of the wireless terminals | built into the Far Glass, with a filter (2.26.0) |
+| Restock of the ultra terminal (ae2fc) | "Fill up my hand" in the Far Glass (2.26.0) |
 | Infusion provider | an Envoy or Loom within 12 blocks of the altar; an Envoy at an Infuser |
 | Essentia in recipes | yes: Infuser, jars and other blocks that take essentia |
 
@@ -50,8 +54,6 @@ Compared with Applied Energistics 2 rv3-beta-1104, AE2 Fluid Crafting 1.6.0, Tha
 
 | In AE2 and add-ons | Weight |
 |---|---|
-| Magnet and infinity cards of the wireless terminals | medium |
-| Interface that keeps items stocked in itself for other mods' machines | medium: Valier Request pipes do it from the Loom |
 | P2P for light, EU, fluids and items without an Envoy | low: Valier wireless pipes and conduits carry items, fluids and essentia; our wireless grid carries EU |
 | Filters by fluid or essentia on the Gate | low |
 | Fluid packets, ingredient buffer, walrus (ae2fc) | low: Envoys need none |

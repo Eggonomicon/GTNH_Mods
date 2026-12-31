@@ -30,7 +30,7 @@ public class GuiAdn extends ValierScreen {
         super(c);
         this.c = c;
         xSize = 176;
-        ySize = c.kind == BlockAdn.VAULT || c.kind == BlockAdn.SENTINEL || c.kind == BlockAdn.GATE ? 224 : c.kind == BlockAdn.BRIDGE ? 212 : 210;
+        ySize = c.kind == BlockAdn.VAULT || c.kind == BlockAdn.SENTINEL || c.kind == BlockAdn.GATE || c.kind == BlockAdn.LARDER ? 224 : c.kind == BlockAdn.BRIDGE ? 212 : 210;
     }
 
     private NBTTagCompound s() {
@@ -81,6 +81,10 @@ public class GuiAdn extends ValierScreen {
         }
         if (c.kind == BlockAdn.GATE) {
             gate();
+            return;
+        }
+        if (c.kind == BlockAdn.LARDER) {
+            larder();
             return;
         }
         if (c.kind != BlockAdn.VAULT) {
@@ -184,6 +188,11 @@ public class GuiAdn extends ValierScreen {
     }
 
     private void set() {
+        if (c.kind == BlockAdn.LARDER) {
+            ValierTweaks.NET.sendToServer(new PipeActionMessage(c.windowId, AdnMenu.KEEP, shelf, 0, null, level.getText()));
+            level.setFocused(false);
+            return;
+        }
         boolean named = mode() >= 4;
         GuiTextField f = named ? signal : level;
         ValierTweaks.NET.sendToServer(new PipeActionMessage(c.windowId, named ? AdnMenu.SIGNAL : AdnMenu.LEVEL, 0, 0, null, f.getText()));
@@ -191,7 +200,7 @@ public class GuiAdn extends ValierScreen {
     }
 
     private GuiTextField typing() {
-        return level == null || mode() == 2 ? null : mode() >= 4 ? signal : level;
+        return c.kind == BlockAdn.LARDER ? shelf(shelf).hasKey("Keep") ? level : null : level == null || mode() == 2 ? null : mode() >= 4 ? signal : level;
     }
 
     private void drawSentinel() {
@@ -278,6 +287,93 @@ public class GuiAdn extends ValierScreen {
         fontRendererObj.drawSplitString(no.isEmpty() ? "It works on the block its front looks at." : no, 8, 113, 160, no.isEmpty() ? 0x707070 : 0x9A4A1A);
     }
 
+    // ---- the Larder (2.26.0) ------------------------------------------------------------------------------------------------
+
+    private int shelf, shownShelf = -1;
+    private final Object[] things = new Object[9];
+    private final NBTTagCompound[] thingsFrom = new NBTTagCompound[9];
+
+    private NBTTagCompound shelf(int i) {
+        return s().getCompoundTag("Larder")
+            .getTagList("Shelves", 10)
+            .getCompoundTagAt(i);
+    }
+
+    private Object thing(int i) {
+        NBTTagCompound k = shelf(i).getCompoundTag("Key");
+        if (thingsFrom[i] != k && !k.equals(thingsFrom[i])) things[i] = com.valier.tweaks.adn.EnvoyMenu.thing(k);
+        thingsFrom[i] = k;
+        return things[i];
+    }
+
+    private void larder() {
+        for (int i = 0; i < 9; i++) {
+            int k = i;
+            Widget w = add(8 + 18 * i, 48, 18, 18, b -> {
+                shelf = k;
+                shownShelf = -1;
+                if (b == 1) send(AdnMenu.SHELF, k, 2);
+                else if (mc.thePlayer.inventory.getItemStack() != null) send(AdnMenu.SHELF, k, shift() ? 1 : 0);
+            });
+            w.flat = true;
+            w.tip = () -> thing(k) == null
+                ? lines(EnumChatFormatting.WHITE + "An empty shelf", EnumChatFormatting.GRAY + "Click with the thing it should hold; it is not used up.", EnumChatFormatting.GRAY + "A full bucket or cell: the fluid in it (Shift: the bucket itself).")
+                : lines(EnumChatFormatting.WHITE + com.valier.tweaks.adn.EnvoyMenu.title(shelf(k).getCompoundTag("Key")), String.format("%,d of %,d here", shelf(k).getCompoundTag("Key")
+                    .getLong("N"), shelf(k).getInteger("Keep")), String.format("%,d in the network", shelf(k).getLong("Net")), EnumChatFormatting.GRAY + "Click: how many it keeps. Right-click: clear it.");
+        }
+        level = new GuiTextField(fontRendererObj, guiLeft + 56, guiTop + 85, 70, 12);
+        level.setMaxStringLength(14);
+        shownShelf = -1;
+        Widget set = add(132, 83, 36, 16, b -> set());
+        set.text = () -> "Set";
+        set.visible = () -> shelf(shelf).hasKey("Keep");
+        set.tip = () -> lines(EnumChatFormatting.WHITE + "How many this shelf keeps", String.format("Up to %,d. The same thing may stand on more shelves.", shelf(shelf).getInteger("Most")));
+    }
+
+    private void drawLarder() {
+        for (int i = 0; i < 9; i++) {
+            int x = guiLeft + 9 + 18 * i, y = guiTop + 49;
+            slot(x, y, i == shelf, true);
+            if (thing(i) == null) continue;
+            GuiEnvoy.draw(this, thing(i), x, y);
+            long n = shelf(i).getCompoundTag("Key")
+                .getLong("N");
+            String t = thing(i) instanceof net.minecraftforge.fluids.FluidStack && n >= 1000 ? n / 1000 + "B" : Long.toString(n);
+            GL11.glDisable(GL11.GL_LIGHTING);
+            GL11.glDisable(GL11.GL_DEPTH_TEST);
+            GL11.glPushMatrix();
+            float f = fontRendererObj.getStringWidth(t) > 16 ? .5F : .75F;
+            GL11.glTranslatef(x + 17, y + 17, 0);
+            GL11.glScalef(f, f, 1);
+            fontRendererObj.drawStringWithShadow(t, -fontRendererObj.getStringWidth(t), -8, n < shelf(i).getInteger("Keep") ? 0xFFB040 : 0xFFFFFF);
+            GL11.glPopMatrix();
+            GL11.glEnable(GL11.GL_DEPTH_TEST);
+            GL11.glColor4f(1, 1, 1, 1);
+        }
+        GL11.glDisable(GL11.GL_LIGHTING);
+        if (typing() == null) return;
+        int now = shelf * 100_000 + shelf(shelf).getInteger("Keep");
+        if (now != shownShelf && !level.isFocused()) {
+            shownShelf = now;
+            level.setText(Integer.toString(shelf(shelf).getInteger("Keep")));
+        }
+        level.drawTextBox();
+    }
+
+    private void writeLarder() {
+        if (!s().getBoolean("On")) fontRendererObj.drawString("No Astral Loom on this network yet.", 8, 37, 0x9A4A1A);
+        else fontRendererObj.drawString("Shelves, filled from the network", 8, 37, TEXT);
+        if (typing() == null) fontRendererObj.drawSplitString("Click a shelf with the thing it should hold. Hoppers, pipes and machines take it from here.", 8, 74, 160, 0x505050);
+        else {
+            boolean fluid = shelf(shelf).getCompoundTag("Key")
+                .hasKey("Fluid");
+            fontRendererObj.drawString(fit(com.valier.tweaks.adn.EnvoyMenu.title(shelf(shelf).getCompoundTag("Key")), 160), 8, 72, 0x303030);
+            fontRendererObj.drawString(fluid ? "Keep mB" : "Keep", 8, 87, TEXT);
+            fontRendererObj.drawString(String.format("In the network: %s%s", number(shelf(shelf).getLong("Net")), fluid ? " mB" : ""), 8, 104, 0x2E5D8A);
+            fontRendererObj.drawSplitString("What is put into the Larder goes to the network.", 8, 116, 160, 0x707070);
+        }
+    }
+
     private static final String[][] SWITCHES = { { "ME sees this network", "The ME network counts, takes and fills", "what this network holds itself." },
         { "This network sees ME", "What the ME network holds counts here", "and is taken last. It gets what no folio has room for." },
         { "ME orders from Envoys", "Your Envoys' recipes stand in the ME", "network as if they were ME patterns." },
@@ -320,13 +416,14 @@ public class GuiAdn extends ValierScreen {
         drawWidgets(mx, my);
         if (c.kind == BlockAdn.SENTINEL) drawSentinel();
         if (c.kind == BlockAdn.GATE) drawGate();
+        if (c.kind == BlockAdn.LARDER) drawLarder();
         name.drawTextBox();
     }
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
         NBTTagCompound s = s();
-        fontRendererObj.drawString(c.kind == BlockAdn.VAULT ? "Folio Vault" : c.kind == BlockAdn.BRIDGE ? "Astral Bridge" : c.kind == BlockAdn.SENTINEL ? "Astral Sentinel" : c.kind == BlockAdn.GATE ? "Astral Gate" : "Astral Loom", 8, 6, TEXT);
+        fontRendererObj.drawString(c.kind == BlockAdn.VAULT ? "Folio Vault" : c.kind == BlockAdn.BRIDGE ? "Astral Bridge" : c.kind == BlockAdn.SENTINEL ? "Astral Sentinel" : c.kind == BlockAdn.GATE ? "Astral Gate" : c.kind == BlockAdn.LARDER ? "Astral Larder" : "Astral Loom", 8, 6, TEXT);
         fontRendererObj.drawString("Network", 8, 20, TEXT);
         boolean on = s.getBoolean("On");
         if (c.kind == BlockAdn.SENTINEL) {
@@ -335,6 +432,10 @@ public class GuiAdn extends ValierScreen {
         }
         if (c.kind == BlockAdn.GATE) {
             writeGate();
+            return;
+        }
+        if (c.kind == BlockAdn.LARDER) {
+            writeLarder();
             return;
         }
         if (c.kind == BlockAdn.VAULT) {
@@ -391,8 +492,8 @@ public class GuiAdn extends ValierScreen {
     public void updateScreen() {
         super.updateScreen();
         name.updateCursorCounter();
-        if (level != null) {
-            level.updateCursorCounter();
+        if (level != null) level.updateCursorCounter();
+        if (signal != null) { // a Sentinel's; a Larder has only the amount
             signal.updateCursorCounter();
             NBTTagCompound t = sentinelState();
             if (t.hasKey("Level") && t.getLong("Level") != shownLevel && !level.isFocused()) level.setText(String.valueOf(shownLevel = t.getLong("Level")));

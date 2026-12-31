@@ -147,6 +147,11 @@ public class GlassMenu extends Container implements ValierMenu, AdnNet.Viewer {
         return new GlassMenu(null, p, p.worldObj, 0, -1, 0, at);
     }
 
+    /** A Far Glass, not a folio or a block. */
+    public boolean far() {
+        return held >= 0 && !state.getBoolean("Folio");
+    }
+
     /** The same on the server, or null. */
     public static GlassMenu open(EntityPlayer p, int at) {
         return HandGlass.open(p, at);

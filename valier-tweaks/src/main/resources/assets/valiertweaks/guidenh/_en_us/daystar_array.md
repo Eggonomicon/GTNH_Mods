@@ -32,7 +32,7 @@ Holds a swarm of **Dyson Swarm Modules** in the light of the nearest star and se
 
 1. Fit a **UEV core** or better.
 2. Put in Dyson Swarm Modules, by hand, by pipe or from a barrel named in **Items from**. They join the swarm at once, up to 10,000.
-3. Pipe in Gelid Cryotheum, or name its barrel in **Fluids from**.
+3. Pipe in Gelid Cryotheum, or name its barrel in **Fluid from**.
 4. Set how the power leaves.
 
 | Mode | What it does |

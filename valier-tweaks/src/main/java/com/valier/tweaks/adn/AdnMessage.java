@@ -145,11 +145,25 @@ public class AdnMessage implements IMessage {
     /** Player to server: the key for the Far Glass was pressed. */
     public static class Open implements IMessage {
 
-        @Override
-        public void toBytes(ByteBuf b) {}
+        /** The network; how it is set; its magnet on or off, without a menu. */
+        public static final int GLASS = 0, SETTINGS = 1, MAGNET = 2;
+        int what;
+
+        public Open() {}
+
+        public Open(int what) {
+            this.what = what;
+        }
 
         @Override
-        public void fromBytes(ByteBuf b) {}
+        public void toBytes(ByteBuf b) {
+            b.writeByte(what);
+        }
+
+        @Override
+        public void fromBytes(ByteBuf b) {
+            what = b.readByte();
+        }
 
         public static class Handler implements IMessageHandler<Open, IMessage> {
 
@@ -157,8 +171,14 @@ public class AdnMessage implements IMessage {
             public IMessage onMessage(Open m, MessageContext ctx) {
                 EntityPlayerMP p = ctx.getServerHandler().playerEntity;
                 PipeActionMessage.TASKS.add(() -> {
-                    int at = p.openContainer == p.inventoryContainer ? ItemFarGlass.find(p) : -1;
-                    if (at >= 0) p.openGui(com.valier.tweaks.ValierTweaks.instance, com.valier.tweaks.ValierGui.HAND, p.worldObj, at, 0, 0);
+                    if (m.what == MAGNET) {
+                        FarHand.toggle(p);
+                        return;
+                    }
+                    int at = p.openContainer == p.inventoryContainer ? ItemFarGlass.find(p) : p.openContainer instanceof FarMenu ? ((FarMenu) p.openContainer).at
+                        : p.openContainer instanceof GlassMenu ? ((GlassMenu) p.openContainer).held : -1;
+                    if (at >= 0 && p.inventory.getStackInSlot(at) != null && p.inventory.getStackInSlot(at)
+                        .getItem() instanceof ItemFarGlass) p.openGui(com.valier.tweaks.ValierTweaks.instance, m.what == SETTINGS ? com.valier.tweaks.ValierGui.FAR : com.valier.tweaks.ValierGui.HAND, p.worldObj, at, 0, 0);
                 });
                 return null;
             }

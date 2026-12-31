@@ -70,6 +70,12 @@ public final class ChannelAccess {
         return out;
     }
 
+    /** 2.26.0: how much of its fluid a barrel holds. */
+    public static long fluidHeld(String scope, String name) {
+        TankStore t = tank(BlockTankBarrel.FLUID, scope, name);
+        return t == null ? 0 : t.amount;
+    }
+
     /** Puts a fluid in; returns how many mB it took (with void overflow, all of it). */
     public static int putFluid(String scope, String name, FluidStack f) {
         TankStore t = tank(BlockTankBarrel.FLUID, scope, name);

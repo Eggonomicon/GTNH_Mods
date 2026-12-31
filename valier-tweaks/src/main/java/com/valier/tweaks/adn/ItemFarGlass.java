@@ -58,8 +58,13 @@ public class ItemFarGlass extends Item {
     }
 
     @Override
+    public void onUpdate(ItemStack s, World w, net.minecraft.entity.Entity e, int slot, boolean held) {
+        FarHand.carried(s, w, e);
+    }
+
+    @Override
     public ItemStack onItemRightClick(ItemStack s, World w, EntityPlayer p) {
-        if (!w.isRemote) p.openGui(ValierTweaks.instance, ValierGui.HAND, w, p.inventory.currentItem, 0, 0);
+        if (!w.isRemote) p.openGui(ValierTweaks.instance, p.isSneaking() ? ValierGui.FAR : ValierGui.HAND, w, p.inventory.currentItem, 0, 0);
         return s;
     }
 
@@ -72,7 +77,11 @@ public class ItemFarGlass extends Item {
         tip.add(g + "Right-click: your team's network, from anywhere,");
         tip.add(g + "in any dimension. It needs no power.");
         tip.add(g + "Right-click a block of another network of yours: that one.");
-        tip.add(g + "Options, Controls has a key that opens it from the bag.");
+        tip.add(g + "Sneak and right-click: its magnet, and filling up your hand.");
+        tip.add(g + "Options, Controls has keys for it.");
+        if (FarHand.magnet(s) != FarHand.OFF) tip.add(EnumChatFormatting.GREEN + "Its " + FarHand.WORDS[FarHand.magnet(s)] + ".");
+        if (s.hasTagCompound() && s.getTagCompound()
+            .getBoolean(FarHand.REFILL)) tip.add(EnumChatFormatting.GREEN + "It fills up the stack in your hand.");
         if (s.hasTagCompound() && s.getTagCompound()
             .hasKey("Matrix")) tip.add(EnumChatFormatting.YELLOW + "Something lies in its crafting grid.");
     }

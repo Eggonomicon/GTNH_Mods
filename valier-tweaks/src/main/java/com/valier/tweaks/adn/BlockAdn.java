@@ -30,12 +30,12 @@ import com.valier.tweaks.ValierTweaks;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/** 2.25.0: the Arcane Dimensional Network's blocks, one to a damage: Astral Loom, Folio Vault, Scrying Glass, Arcane Envoy, Astral Bridge, Astral Sentinel, Astral Gate. */
+/** 2.25.0: the Arcane Dimensional Network's blocks, one to a damage: Astral Loom, Folio Vault, Scrying Glass, Arcane Envoy, Astral Bridge, Astral Sentinel, Astral Gate; 2.26.0: Astral Larder. */
 public class BlockAdn extends BlockContainer {
 
-    public static final int LOOM = 0, VAULT = 1, GLASS = 2, ENVOY = 3, BRIDGE = 4, SENTINEL = 5, GATE = 6, KINDS = 7;
+    public static final int LOOM = 0, VAULT = 1, GLASS = 2, ENVOY = 3, BRIDGE = 4, SENTINEL = 5, GATE = 6, LARDER = 7, KINDS = 8;
     /** Their models' names (client/art) and their names' ends. */
-    public static final String[] IDS = { "astral_loom", "folio_vault", "scrying_glass", "arcane_envoy", "astral_bridge", "astral_sentinel", "astral_gate" };
+    public static final String[] IDS = { "astral_loom", "folio_vault", "scrying_glass", "arcane_envoy", "astral_bridge", "astral_sentinel", "astral_gate", "astral_larder" };
     /** Set by the client proxy. */
     public static int renderId = -1;
 
@@ -52,7 +52,7 @@ public class BlockAdn extends BlockContainer {
 
     @Override
     public TileEntity createNewTileEntity(World w, int meta) {
-        return meta == LOOM ? new TileLoom() : meta == VAULT ? new TileVault() : meta == ENVOY ? new TileEnvoy() : meta == BRIDGE ? new TileBridge() : meta == SENTINEL ? new TileSentinel() : meta == GATE ? new TileGate() : new TileGlass();
+        return meta == LOOM ? new TileLoom() : meta == VAULT ? new TileVault() : meta == ENVOY ? new TileEnvoy() : meta == BRIDGE ? new TileBridge() : meta == SENTINEL ? new TileSentinel() : meta == GATE ? new TileGate() : meta == LARDER ? new TileLarder() : new TileGlass();
     }
 
     static TileAdn at(IBlockAccess w, int x, int y, int z) {
@@ -114,6 +114,8 @@ public class BlockAdn extends BlockContainer {
         t.facing = new int[] { 2, 5, 3, 4 }[dir];
         if (!w.isRemote && t instanceof TileEnvoy && stack.hasTagCompound()) ((TileEnvoy) t).recipes(stack.getTagCompound()
             .getTagList("Rites", 10));
+        if (!w.isRemote && t instanceof TileLarder && stack.hasTagCompound()) ((TileLarder) t).shelves(stack.getTagCompound()
+            .getTagList("Shelves", 10));
         if (!w.isRemote && who instanceof EntityPlayer) {
             t.setOwner(who.getUniqueID());
             if (t instanceof TileLoom && ((TileLoom) t).net() == null) tell((EntityPlayer) who, EnumChatFormatting.YELLOW, "Your team's network \"" + t.net
@@ -130,6 +132,10 @@ public class BlockAdn extends BlockContainer {
             if (t instanceof TileVault) for (ItemStack s : ((TileVault) t).takeAll()) out.add(s);
             if (t instanceof TileDoor) out.add(((TileDoor) t).takeWaiting());
             if (t instanceof TileEnvoy) out.add(item((TileEnvoy) t));
+            if (t instanceof TileLarder) {
+                out.addAll(((TileLarder) t).clear());
+                out.add(item((TileLarder) t));
+            }
             if (t instanceof TileGlass) for (int i = 0; i < 9; i++) {
                 out.add(((TileGlass) t).matrix[i]);
                 ((TileGlass) t).matrix[i] = null;
@@ -154,9 +160,20 @@ public class BlockAdn extends BlockContainer {
         return s;
     }
 
+    /** A Larder's item keeps what its shelves are for, and a fluid that had no room in the network. */
+    static ItemStack item(TileLarder t) {
+        ItemStack s = new ItemStack(com.valier.tweaks.ModBlocks.adn, 1, LARDER);
+        net.minecraft.nbt.NBTTagList l = t.shelves();
+        if (l.tagCount() == 0) return s;
+        s.setTagCompound(new net.minecraft.nbt.NBTTagCompound());
+        s.getTagCompound()
+            .setTag("Shelves", l);
+        return s;
+    }
+
     @Override
     public java.util.ArrayList<ItemStack> getDrops(World w, int x, int y, int z, int meta, int fortune) {
-        return meta == ENVOY ? new java.util.ArrayList<>() : super.getDrops(w, x, y, z, meta, fortune); // breakBlock dropped it
+        return meta == ENVOY || meta == LARDER ? new java.util.ArrayList<>() : super.getDrops(w, x, y, z, meta, fortune); // breakBlock dropped it
     }
 
     /** A Barrel Controller put against a Loom, or taken away. */
@@ -182,7 +199,7 @@ public class BlockAdn extends BlockContainer {
 
     @Override
     public boolean canConnectRedstone(IBlockAccess w, int x, int y, int z, int side) {
-        return side >= 0 && w.getBlockMetadata(x, y, z) >= SENTINEL;
+        return side >= 0 && (w.getBlockMetadata(x, y, z) == SENTINEL || w.getBlockMetadata(x, y, z) == GATE);
     }
 
     @Override
@@ -303,6 +320,14 @@ public class BlockAdn extends BlockContainer {
                 case GATE:
                     tip.add(g + "Breaks the block before it, picks up what lies there,");
                     tip.add(g + "sets blocks down or drops items: from and to your network.");
+                    break;
+                case LARDER:
+                    if (s.hasTagCompound()) tip.add(s.getTagCompound()
+                        .getTagList("Shelves", 10)
+                        .tagCount() + " shelves set");
+                    tip.add(g + "Nine shelves your network keeps full, of items or fluids,");
+                    tip.add(g + "for hoppers, pipes and machines of any mod to take from.");
+                    tip.add(g + "What they put into it goes to the network.");
                     break;
                 case BRIDGE:
                     tip.add(g + "Joins your network and an ME network: lead an ME cable to it.");

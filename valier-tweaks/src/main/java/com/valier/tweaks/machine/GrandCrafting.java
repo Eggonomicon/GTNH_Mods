@@ -71,6 +71,16 @@ final class GrandCrafting {
                 return new Object[] { 3, SmelteryWork.donor(), ItemList.Electric_Pump_HV };
             case DECAY:
                 return new Object[] { 4, DecayWork.donor(), ItemList.Conveyor_Module_EV };
+            case LEYHEART:
+                return new Object[] { 3, ItemList.MagicEnergyAbsorber_HV, ItemList.Electric_Pump_HV };
+            case STARWELL:
+                return new Object[] { 3, ItemList.Cover_SolarPanel_HV, ItemList.Emitter_HV };
+            case MAELSTROM:
+                return new Object[] { 3, ItemList.MagicEnergyConverter_HV, ItemList.Conveyor_Module_HV };
+            case PILLAR:
+                return new Object[] { 8, PillarWork.donor(), ItemList.Field_Generator_UV };
+            case STARFALL:
+                return new Object[] { 5, StarfallWork.donor(), ItemList.Emitter_IV };
             case CROWN:
                 return new Object[] { 12, CrownWork.donor(), ItemList.Field_Generator_UMV };
             case ECLIPSE:
@@ -994,10 +1004,16 @@ final class GrandCrafting {
                 ValierRecipes.assembler(BlockGrandMachine.item(k, 1), 60, gregtech.api.enums.TierEU.RECIPE_HV, parts);
                 continue;
             }
+            if (k.ley() && !LeyWork.available() || k == GrandKind.PILLAR && !PillarWork.available() || k == GrandKind.STARFALL && !StarfallWork.available()) continue;
             if (k == GrandKind.QUANTUM && !QuantumWork.available() || k == GrandKind.ARENA && !ArenaWork.available() || k == GrandKind.DECAY && !DecayWork.available() || k == GrandKind.SMELTERY && !SmelteryWork.available()
                 || k == GrandKind.PLASMA && !PlasmaWork.available() || k == GrandKind.COLLIDER && !CollideWork.available() || k == GrandKind.CHIPWORKS && !ChipWork.available() || k == GrandKind.STILLPOINT && !StillWork.available() || k == GrandKind.STARDOCK && !DockWork.available() || k == GrandKind.DAYSTAR && !DaystarWork.available() || k == GrandKind.ECLIPSE && !EclipseWork.available() || k == GrandKind.CROWN && !CrownWork.available()) continue;
             Object[] o = of(k);
             int t = (Integer) o[0];
+            if (k == GrandKind.STARFALL) { // the ritual's stone and its crystal
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THM", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'M', StarfallWork.crystal(), 'H', SoloCrafting.HULL[t], 'B', brass,
+                    'K', core);
+                continue;
+            }
             if (k == GrandKind.CROWN) { // the forge and its first module
                 SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THM", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'M', CrownWork.second(), 'H', SoloCrafting.HULL[t], 'B', brass,
                     'K', core);

@@ -85,7 +85,7 @@ public final class SelfTest {
      * before it, gridperf's points delivered nothing. pipebench is a benchmark and stays opt-in.
      */
     static final String[] ALL = { "grid", "lootspawner", "gtpipes", "pipes", "filterpages", "pipeperf", "filterperf", "mod", "barrels", "barrelperf",
-        "barrelcontroller", "barrelskins", "tankbarrels", "tankcontroller", "aestorage", "conduits", "conduitperf", "tiers", "adn", "adntanks", "adnmore", "adncraft", "adnstock", "adnlink", "adnperf", "adncraftperf", "machines", "steammachines", "solomachines", "soloworks", "grandmachines", "satchels", "quests", "xpcrafter", "gridperf", "gridbalance", "cost", "railboiler", "boilers",
+        "barrelcontroller", "barrelskins", "tankbarrels", "tankcontroller", "aestorage", "conduits", "conduitperf", "tiers", "adn", "adntanks", "adnmore", "adnlarder", "adncraft", "adnstock", "adnlink", "adnperf", "adncraftperf", "machines", "steammachines", "solomachines", "soloworks", "grandmachines", "satchels", "quests", "xpcrafter", "gridperf", "gridbalance", "cost", "railboiler", "boilers",
         "trees", "peaceful", "oplock", "wand", "pdimreset", "pdimterrain", "spectate", "space", "prism", "essentia", "essentiaperf", "trades", "planettrades" }; // the order of the 2.4.4 run (2.5.0: filter pages after pipes)
 
     /** {@code selftest all}: the steps still to run, the totals so far, and a watchdog per step. */
@@ -213,6 +213,7 @@ public final class SelfTest {
             else if ("adntanks".equals(step)) new com.valier.tweaks.adn.AdnTankSelfTest().start(); // 2.25.0
             else if ("adncraft".equals(step)) new com.valier.tweaks.adn.AdnCraftSelfTest().start(false);
             else if ("adnmore".equals(step)) new com.valier.tweaks.adn.AdnMoreSelfTest().start();
+            else if ("adnlarder".equals(step)) new com.valier.tweaks.adn.AdnLarderSelfTest().start(); // 2.26.0
             else if ("adnstock".equals(step)) new com.valier.tweaks.adn.AdnStockSelfTest().start();
             else if (step.startsWith("adnlink")) { // 2.25.0
                 com.valier.tweaks.adn.AdnLinkSelfTest t = new com.valier.tweaks.adn.AdnLinkSelfTest();

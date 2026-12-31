@@ -574,13 +574,26 @@ public class TileSoloMachine extends TileRecipeMachine
         if (kind() == SoloKind.LOCKER) return;
         if (RoutingWork.handles(kind()) && (!RoutingWork.here(this) || !allowed())) return;
         super.giveOut();
-        if (!essentia.isEmpty() && kind() != SoloKind.INFUSER && SoloWork.of(SoloKind.TRANSPOSER) != null) SoloThaum.Transposer.push(this);
+        if (!essentia.isEmpty() && kind() != SoloKind.INFUSER && kind() != GrandKind.LEYHEART && SoloWork.of(SoloKind.TRANSPOSER) != null) SoloThaum.Transposer.push(this);
     }
 
     int essentiaHeld() {
         int n = 0;
         for (int k : essentia.values()) n += k;
         return n;
+    }
+
+    @Override
+    int thirst() {
+        return kind() == GrandKind.LEYHEART ? Math.max(0, LeyWork.HOLD - essentiaHeld()) : 0;
+    }
+
+    @Override
+    int addEssentia(String tag, int n) {
+        if (kind() != GrandKind.LEYHEART) return super.addEssentia(tag, n);
+        n = Math.min(n, thirst());
+        if (n > 0) essentia.merge(tag, n, Integer::sum);
+        return Math.max(0, n);
     }
 
     /** The two that work with essentia don't burn it as magical fuel. */
@@ -593,7 +606,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     String givesEssentia() {
-        return essentia.isEmpty() || kind() == SoloKind.INFUSER ? null // an Infuser's is for its own work
+        return essentia.isEmpty() || kind() == SoloKind.INFUSER || kind() == GrandKind.LEYHEART ? null // an Infuser's is for its own work
             : essentia.keySet()
                 .iterator()
                 .next();

@@ -22,6 +22,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
  * Astral Bridge:  an HV hull, an ME Interface, an HV emitter and sensor, 2 HV circuits, 3 brass plates (with AE2)
  * Astral Sentinel: an HV hull, an HV sensor and emitter, a comparator, 2 HV circuits, 3 brass plates
  * Astral Gate:    an HV hull, an HV robot arm, an HV piston, a hopper, 2 HV circuits, 3 brass plates
+ * Astral Larder:  an HV hull, 2 HV conveyors, a chest, 2 HV circuits, 3 brass plates (2.26.0)
  * Far Glass:      a Scrying Glass, an EV emitter and sensor, 2 EV circuits, 3 titanium plates, an ender eye
  * Astral Thread:  an ender eye, 4 string, an HV circuit, 2 brass plates
  * Folio:          a book, its tier's emitter and sensor, 2 of its circuits, 4 of its plates
@@ -42,7 +43,8 @@ public final class AdnRecipes {
     public static void register() {
         ItemStack loom = new ItemStack(ModBlocks.adn, 1, BlockAdn.LOOM), vault = new ItemStack(ModBlocks.adn, 1, BlockAdn.VAULT),
             glass = new ItemStack(ModBlocks.adn, 1, BlockAdn.GLASS), envoy = new ItemStack(ModBlocks.adn, 1, BlockAdn.ENVOY), thread = new ItemStack(ModBlocks.thread);
-        ItemStack sentinel = new ItemStack(ModBlocks.adn, 1, BlockAdn.SENTINEL), gate = new ItemStack(ModBlocks.adn, 1, BlockAdn.GATE), far = new ItemStack(ModBlocks.farGlass);
+        ItemStack sentinel = new ItemStack(ModBlocks.adn, 1, BlockAdn.SENTINEL), gate = new ItemStack(ModBlocks.adn, 1, BlockAdn.GATE), far = new ItemStack(ModBlocks.farGlass),
+            larder = new ItemStack(ModBlocks.adn, 1, BlockAdn.LARDER);
         ItemStack bridge = TileBridge.AE ? new ItemStack(ModBlocks.adn, 1, BlockAdn.BRIDGE) : null;
         if (!Loader.isModLoaded("gregtech")) {
             if (bridge != null) craft(bridge, "GEG", "EIE", "GEG", 'G', "ingotGold", 'E', Items.ender_eye, 'I', Ae.face());
@@ -52,6 +54,7 @@ public final class AdnRecipes {
             craft(envoy, "GPG", "TDT", "GPG", 'G', "ingotGold", 'P', Blocks.piston, 'T', Blocks.crafting_table, 'D', "gemDiamond");
             craft(sentinel, "GRG", "REC", "GRG", 'G', "ingotGold", 'R', "dustRedstone", 'E', Items.ender_eye, 'C', Items.comparator);
             craft(gate, "GPG", "HEH", "GPG", 'G', "ingotGold", 'P', Blocks.piston, 'H', Blocks.hopper, 'E', Items.ender_eye);
+            craft(larder, "GCG", "CEC", "GHG", 'G', "ingotGold", 'C', Blocks.chest, 'E', Items.ender_eye, 'H', Blocks.hopper);
             craft(far, "DED", "EGE", "DED", 'D', "gemDiamond", 'E', Items.ender_eye, 'G', glass);
             craft(thread, "SES", "SGS", 'S', Items.string, 'E', Items.ender_eye, 'G', "ingotGold");
             for (int t = 0; t < FolioTier.COUNT; t++) craft(new ItemStack(ModBlocks.folio, 1, t), "GRG", "RBR", "GRG", 'G', "ingotGold", 'R', "dustRedstone",
@@ -60,6 +63,7 @@ public final class AdnRecipes {
         }
         Gt.register(loom, vault, glass, envoy, thread);
         Gt.more(sentinel, gate, far, glass);
+        Gt.larder(larder);
         if (bridge != null) Gt.bridge(bridge, Ae.face());
     }
 
@@ -92,6 +96,13 @@ public final class AdnRecipes {
             ValierRecipes.assembler(sentinel, 15, ValierRecipes.HV, hull, emitter, new ItemStack(Items.comparator), ValierRecipes.ore(c, 1), ValierRecipes.ore("plateBrass", 2));
             ValierRecipes.assembler(gate, 15, ValierRecipes.HV, hull, arm, new ItemStack(Blocks.hopper), ValierRecipes.ore(c, 1), ValierRecipes.ore("plateBrass", 2));
             ValierRecipes.assembler(far, 20, ValierRecipes.EV, glass, part("Emitter_", 4), part("Sensor_", 4), ValierRecipes.ore(ev, 1), ValierRecipes.ore("plateTitanium", 2));
+        }
+
+        static void larder(ItemStack larder) {
+            ItemStack hull = part("Hull_", 3), belt = part("Conveyor_Module_", 3);
+            String c = ValierRecipes.circuit(3);
+            craft(larder, "VKV", "CHC", "BBB", 'V', belt, 'K', Blocks.chest, 'C', c, 'H', hull, 'B', "plateBrass");
+            ValierRecipes.assembler(larder, 15, ValierRecipes.HV, hull, belt, new ItemStack(Blocks.chest), ValierRecipes.ore(c, 1), ValierRecipes.ore("plateBrass", 2));
         }
 
         static void bridge(ItemStack bridge, ItemStack face) {

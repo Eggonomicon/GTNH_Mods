@@ -797,7 +797,7 @@ public final class AdnCraftSelfTest {
     }
 
     /** ME: a drive, interfaces with patterns at chests that stand for machines, a crafting CPU. */
-    private static final class Ae {
+    static final class Ae {
 
         static final int CRAFTS = 1024, ROUNDS = 7;
         static java.lang.reflect.Method update;
@@ -906,8 +906,8 @@ public final class AdnCraftSelfTest {
         static void grows(AdnCraftSelfTest t) {
             t.stage("196 interfaces and 196 Envoys stand", 300, () -> {
                 envoysNone = idle(t);
-                for (int k = 0; k < ROWS * 2; k++) small(t, t.bx, t.y + k / ROWS * 4, t.bz + 6 + k % ROWS * 2, EACH);
-                small(t, t.bx, t.y, t.bz + 36, 0);
+                for (int k = 0; k < ROWS * 2; k++) small(t.world, t.bx, t.y + k / ROWS * 4, t.bz + 6 + k % ROWS * 2, EACH);
+                small(t.world, t.bx, t.y, t.bz + 36, 0);
                 for (int i = 0; i < MANY; i++) {
                     int x = t.bx + 11 + i % ROWS, z = t.bz + 6 + i / ROWS * 2;
                     TileEnvoy e = t.envoy(x, t.y + 4, z);
@@ -967,10 +967,9 @@ public final class AdnCraftSelfTest {
         }
 
         /** A network of its own: power, a drive with iron, and interfaces with a pattern and a machine; nothing kept in stock, their lightest use. */
-        static void small(AdnCraftSelfTest t, int x, int y, int z, int interfaces) throws Exception {
+        static void small(World w, int x, int y, int z, int interfaces) throws Exception {
             appeng.api.definitions.IDefinitions d = appeng.api.AEApi.instance()
                 .definitions();
-            World w = t.world;
             w.setBlock(x, y, z, d.blocks()
                 .energyCellCreative()
                 .maybeBlock()
@@ -991,7 +990,7 @@ public final class AdnCraftSelfTest {
                 w.setBlock(x + 2 + i, y + 1, z, Blocks.dropper, 0, 2);
                 IInventory patterns = ((appeng.helpers.IInterfaceHost) w.getTileEntity(x + 2 + i, y, z)).getInterfaceDuality()
                     .getPatterns();
-                patterns.setInventorySlotContents(0, pattern());
+                if (from != null) patterns.setInventorySlotContents(0, pattern());
             }
         }
 

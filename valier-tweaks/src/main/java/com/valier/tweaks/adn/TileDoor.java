@@ -14,7 +14,7 @@ import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;
 import thaumcraft.api.aspects.IAspectSource;
 
-/** A block of a network that machines, hoppers and pipes put things into: an Astral Loom or an Arcane Envoy. */
+/** A block of a network that machines, hoppers and pipes put things into: an Astral Loom, an Arcane Envoy or an Astral Larder. */
 @Optional.Interface(iface = "thaumcraft.api.aspects.IAspectSource", modid = "Thaumcraft")
 public abstract class TileDoor extends TileAdn implements ISidedInventory, IFluidHandler, IAspectSource {
 

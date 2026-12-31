@@ -118,6 +118,10 @@ public class GuiGlass extends ValierScreen {
         list.item = () -> new ItemStack(net.minecraft.init.Items.clock);
         list.overlay = () -> s().getInteger("Jobs") > 0 ? String.valueOf(s().getInteger("Jobs")) : "";
         list.tip = () -> lines(EnumChatFormatting.WHITE + "Jobs", "What is being made now, and what it waits for.");
+        Widget own = add(-TAB, 4 + (VIEWS.length + 2) * 23, TAB, 22, b -> ValierTweaks.NET.sendToServer(new com.valier.tweaks.adn.AdnMessage.Open(com.valier.tweaks.adn.AdnMessage.Open.SETTINGS)));
+        own.visible = c::far;
+        own.item = () -> new ItemStack(com.valier.tweaks.ModBlocks.farGlass);
+        own.tip = () -> lines(EnumChatFormatting.WHITE + "This Far Glass", "Its magnet, and filling up the stack in your hand.");
         many = new GuiTextField(fontRendererObj, guiLeft + 32, guiTop + GlassMenu.TOP + 19, 60, 12);
         many.setMaxStringLength(10);
         Widget go = add(138, top - 1, 48, 16, b -> go());

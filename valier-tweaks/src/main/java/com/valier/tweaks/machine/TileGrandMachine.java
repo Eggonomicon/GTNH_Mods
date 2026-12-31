@@ -42,6 +42,11 @@ public class TileGrandMachine extends TileSoloMachine {
     NBTTagCompound own = new NBTTagCompound();
     /** The same while it is loaded: anything, not saved. */
     Object live;
+    /** 2.26.0, for its light: when a star was called or a rider went up, its colour, and how many. */
+    long star;
+    int tint, many;
+    public long shownStar;
+    public int shownTint, shownMany;
 
     public TileGrandMachine() {
         super(TANKS_IN, TANKS_OUT);
@@ -419,7 +424,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.NEUTRAL_ENGINE) return 0;
         if (kind() == GrandKind.ACTIVE_TRANSFORMER) return 0;
         if (kind() == GrandKind.LAPOTRONIC) return MachineProfile.gregTech() ? LapotronicWork.requested(this, voltage) : 0;
-        if (kind() == GrandKind.UNIVERSAL_ENGINE || kind() == GrandKind.DAYSTAR) return 0;
+        if (kind() == GrandKind.UNIVERSAL_ENGINE || kind() == GrandKind.DAYSTAR || kind().ley()) return 0;
         if (kind() == GrandKind.ROCKETDYNE) return 0;
         if (PowerRules.xl(kind()) > 0) return 0;
         if (kind() == GrandKind.HTGR) return MachineProfile.gregTech() && GasCooledWork.supply(this, voltage) ? amps() : 0;
@@ -453,7 +458,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.PROCESSION && (!MachineProfile.gregTech() || !ProcessionWork.supply(this, volts))) return 0;
         if (kind() == GrandKind.SOLAR_FACTORY && (!MachineProfile.gregTech() || !SolarFactoryWork.supply(this, volts))) return 0;
         if (kind() == GrandKind.NUCLEAR_SALT && (!MachineProfile.gregTech() || !NuclearSaltWork.supply(this, volts))) return 0;
-        if (kind() == GrandKind.UNIVERSAL_ENGINE || kind() == GrandKind.DAYSTAR) return 0;
+        if (kind() == GrandKind.UNIVERSAL_ENGINE || kind() == GrandKind.DAYSTAR || kind().ley()) return 0;
         if (kind() == GrandKind.ROCKETDYNE) return 0;
         if (PowerRules.xl(kind()) > 0) return 0;
         if (kind() == GrandKind.HTGR && (!MachineProfile.gregTech() || !GasCooledWork.supply(this, volts))) return 0;
@@ -542,7 +547,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.NEUTRAL_ENGINE) return MachineProfile.gregTech() ? NeutralWork.capacity(this) : 0;
         if (kind() == GrandKind.ACTIVE_TRANSFORMER) return MachineProfile.gregTech() ? ActiveWork.capacity(this) : 0;
         if (kind() == GrandKind.LAPOTRONIC) return MachineProfile.gregTech() ? LapotronicWork.capacity(this) : 0;
-        if (kind() == GrandKind.UNIVERSAL_ENGINE || kind() == GrandKind.DAYSTAR) return 0;
+        if (kind() == GrandKind.UNIVERSAL_ENGINE || kind() == GrandKind.DAYSTAR || kind().ley()) return 0;
         if (kind() == GrandKind.ROCKETDYNE) return 0;
         if (PowerRules.xl(kind()) > 0) return 0;
         if (kind() == GrandKind.LFTR) return 0;
@@ -1003,7 +1008,7 @@ public class TileGrandMachine extends TileSoloMachine {
             updateAlarm();
             return;
         }
-        if (kind() == GrandKind.ROCKETDYNE || kind() == GrandKind.UNIVERSAL_ENGINE || kind() == GrandKind.LFTR || kind() == GrandKind.DAYSTAR || kind() == GrandKind.ECLIPSE || PowerRules.xl(kind()) > 0) {
+        if (kind() == GrandKind.ROCKETDYNE || kind() == GrandKind.UNIVERSAL_ENGINE || kind() == GrandKind.LFTR || kind() == GrandKind.DAYSTAR || kind() == GrandKind.ECLIPSE || kind().ley() || kind() == GrandKind.PILLAR || PowerRules.xl(kind()) > 0) {
             SoloWork reactor = MachineProfile.gregTech() ? SoloWork.of(kind()) : null;
             if (reactor == null || job != null) {
                 status = STOPPED;
@@ -1247,10 +1252,13 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     void show(NBTTagCompound t) {
+        if (star != 0) t.setLong("Star", star);
+        if (tint != 0) t.setInteger("Tint", tint);
+        if (many > 1) t.setShort("Many", (short) Math.min(many, 1000));
         super.show(t);
         if (status != RUNNING) t.setByte("O", (byte) 0);
         else if (PowerRules.xl(kind()) > 0) t.setByte("O", PowerRules.shown(true, level));
-        else if (kind() == GrandKind.UNIVERSAL_ENGINE || kind() == GrandKind.DAYSTAR) t.setByte("O", PowerRules.shown(true, level));
+        else if (kind() == GrandKind.UNIVERSAL_ENGINE || kind() == GrandKind.DAYSTAR || kind().ley() || kind() == GrandKind.PILLAR) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.ROCKETDYNE) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.MICROWAVE_GRINDER) t.setByte("O", PowerRules.shown(true, level));
         else if (kind() == GrandKind.ALGAE_POND) t.setByte("O", PowerRules.shown(true, level));
@@ -1279,7 +1287,13 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
         int was = length;
+        long fell = shownStar;
         super.onDataPacket(net, pkt);
+        NBTTagCompound n = pkt.func_148857_g();
+        shownStar = n.getLong("Star");
+        shownTint = n.getInteger("Tint");
+        shownMany = n.getShort("Many");
+        if (shownStar != fell && shownStar != 0 && worldObj != null) com.valier.tweaks.ValierTweaks.proxy.starCalled(this);
         if (was != length && worldObj != null) {
             worldObj.func_147479_m(xCoord, yCoord, zCoord);
             worldObj.func_147451_t(xCoord, yCoord, zCoord);
@@ -1289,13 +1303,15 @@ public class TileGrandMachine extends TileSoloMachine {
     @Override
     @SideOnly(Side.CLIENT)
     public AxisAlignedBB getRenderBoundingBox() {
-        return bounds();
+        AxisAlignedBB b = bounds();
+        int up = com.valier.tweaks.client.HallFx.height(kind());
+        return up == 0 ? b : b.expand(up > 60 ? 34 : 4, 0, up > 60 ? 34 : 4).addCoord(0, up, 0);
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public double getMaxRenderDistanceSquared() {
-        return 160 * 160;
+        return com.valier.tweaks.client.HallFx.height(kind()) > 60 ? 320 * 320 : 160 * 160;
     }
 
     // ---- saving -------------------------------------------------------------------------------------------------------

@@ -298,6 +298,7 @@ public final class AdnNets {
         else if (t instanceof TileBridge) ((TileBridge) t).link(net);
         else if (t instanceof TileSentinel) ((TileSentinel) t).enter(net);
         else if (t instanceof TileGate) ((TileGate) t).moved();
+        else if (t instanceof TileLarder) ((TileLarder) t).enter(net);
         t.shown();
     }
 
@@ -386,6 +387,7 @@ public final class AdnNets {
         if (t instanceof TileBridge) ((TileBridge) t).unlink(true);
         if (t instanceof TileSentinel) ((TileSentinel) t).enter(null);
         if (t instanceof TileGate) asleep((TileGate) t);
+        if (t instanceof TileLarder) ((TileLarder) t).enter(null);
         if (t instanceof TileLoom && at.equals(net.loom)) {
             net.loom = null;
             changed();

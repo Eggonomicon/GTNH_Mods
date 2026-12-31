@@ -51,9 +51,13 @@ Each recipe is run in our machine and must give GregTech's goods and chances, in
 | Battery and Turbo Charger, Energy Infuser | Charger |
 | Industrial Apiary, Apicultural Acclimatiser | Apiary |
 | Electric Auto Workbench | Worktable |
-| Teleporter | Fold Anchor and Mirror move goods; nothing of ours moves people |
+| Teleporter | Fold Anchor and Mirror move goods; the Ascendant Pillar moves people between worlds |
 | Antimatter Stabilization Sequencer and Annihilation Matrix (32027, 32028) | Eclipse Matrix (2.25.0): growth, upkeep and yield compared from 10,000 to 250 million mB |
 | Forge of the Gods and its Smelting, Molten, Plasma and Exotic modules (15412 to 15415) | Empyrean Crown (2.26.0): all recipes, compared at each of seven ascensions |
+| Magical Energy Absorber, Magic Energy Converter | Leyheart, Ember Maelstrom (2.26.0): essentia and all 105 solid fuels compared |
+| Solar panel covers | Starwell (2.26.0): by day, at night and in rain |
+| Space Elevator, the trip itself | Ascendant Pillar (2.26.0): the same map and ranks of worlds |
+| Blood Magic's Mark of the Falling Tower | Starfall Altar (2.26.0): all 57 meteors compared |
 | Dyson Swarm Ground Unit (14010) | Daystar Array (2.25.0): an hour of each number of modules compared |
 | Space Assembler, Mining and Pumping modules Mk-I to Mk-III (14001 to 14009) | Starward Dock (2.25.0): all recipes, fluids and asteroids compared |
 | Extreme Entity Crusher (14201) | Duskbell Arena (2.25.0): every mob of its table compared, no mob in the world |

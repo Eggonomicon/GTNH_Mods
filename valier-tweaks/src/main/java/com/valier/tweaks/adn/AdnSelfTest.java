@@ -154,6 +154,11 @@ public final class AdnSelfTest {
         g.rename("Kept");
         g.filter(4, kept(1));
         g.set(TileGate.DROP, TileGate.WITH, true);
+        TileLarder r = (TileLarder) put(bx + 10, y, bz + 70, BlockAdn.LARDER); // 2.26.0
+        r.rename("Kept");
+        n.insert(nbt(-20), 30, false);
+        r.pick(4, AdnKey.of(nbt(-20)));
+        r.keep(4, 30);
         run(5);
         SelfTest.check(w.folio(2).sealed && w.folio(2).cells.size() == 1 && !s.power, "a sealed folio with one empty place, a Vault of priority 25, a Sentinel and a Gate are left too");
         SelfTest.check(j != null && j.done == 40 && l.net().jobs.size() == 1, "a job of 200 is left in the middle, 40 of it done");
@@ -175,6 +180,15 @@ public final class AdnSelfTest {
         TileSentinel s = (TileSentinel) world.getTileEntity(bx + 6, y, bz + 70);
         TileGate g2 = (TileGate) world.getTileEntity(bx + 8, y, bz + 70);
         for (TileAdn t : new TileAdn[] { w, s, g2 }) AdnNets.join(t);
+        TileLarder r = (TileLarder) world.getTileEntity(bx + 10, y, bz + 70);
+        AdnNets.join(r);
+        boolean whole = r.held[4] != null && r.held[4].stackSize == 30 && r.keep[4] == 30 && n.amount(nbt(-20)) == 0;
+        r.decrStackSize(5, 5);
+        n.insert(nbt(-20), 12, false);
+        run(6);
+        SelfTest.check(whole && r.held[4].stackSize == 30 && n.amount(nbt(-20)) == 7, "an Astral Larder has on its shelf what it had, and fills it on");
+        world.setBlockToAir(r.xCoord, r.yCoord, r.zCoord);
+        n.take(nbt(-20), 50, false);
         n.insert(nbt(-9), 3, false);
         Folio f = w.folio(2);
         SelfTest.check(f != null && f.sealed && f.priority == 25 && f.cells.size() == 1 && f.cells.get(AdnKey.of(nbt(-9))).count == 3, "the sealed folio is still sealed, kept its empty place, and its Vault its priority");

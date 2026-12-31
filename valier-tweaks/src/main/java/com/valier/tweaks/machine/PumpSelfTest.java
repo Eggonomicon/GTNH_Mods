@@ -43,6 +43,7 @@ final class PumpSelfTest {
         t.speeds();
         t.saved();
         t.ways();
+        t.boilers();
         t.loop();
         t.edge();
         t.cost();
@@ -275,6 +276,50 @@ final class PumpSelfTest {
     }
 
     /** By pipe: any of its blocks takes steam in and gives water; and nothing else. */
+    /** 2.26.0: the longest pump at x4 and two boilers at x4, all by one water tag. */
+    private void boilers() {
+        ChannelRig.fluid(w, x + 31, y, z + 30, OWNER, CH + "boil", null);
+        TileSteamMachine b = wet(7);
+        b.setTag(TileRecipeMachine.TAG_FLUID_OUT, CH + "boil");
+        TileArcaneBoiler[] two = new TileArcaneBoiler[2];
+        for (int i = 0; i < 2; i++) {
+            int bx = x + 4 + 20 * i, bz = z + 4;
+            w.setBlock(bx, y + 1, bz, ModBlocks.arcaneBoiler, 0, 3);
+            TileArcaneBoiler o = two[i] = (TileArcaneBoiler) w.getTileEntity(bx, y + 1, bz);
+            o.facing = 2;
+            o.owner = OWNER;
+            parts(o, 5);
+            step(o, 20 - o.clock % 10);
+            o.setTag(TileArcaneBoiler.TAG_WATER, CH + "boil");
+            o.heat = TileArcaneBoiler.MAX_HEAT;
+            o.overclock = 3;
+        }
+        long pumped = 0, steam = 0, lack = 0;
+        for (int i = 0; i < 1000; i++) {
+            b.overclock = 3;
+            b.charge = 1000;
+            b.steam = 100_000;
+            long done = b.finished;
+            step(b, 1);
+            if (b.finished > done) pumped += SteamWaterPump.RATE * SteamWaterPump.PERIOD * 6 * 4;
+            for (TileArcaneBoiler o : two) {
+                o.charge = 10_000;
+                if (o.slots[0] == null || o.slots[0].stackSize < 32) o.slots[0] = new ItemStack(Items.coal, 64);
+                step(o, 1);
+                steam += o.steam;
+                o.steam = 0;
+                if (i > 60 && o.water < TileArcaneBoiler.WATER_CAP / 32) lack++;
+            }
+        }
+        double used = steam / 160.0;
+        SelfTest.log(String.format("pump: a 7 long one at x4 gives %.0f mB/t; two 5 long boilers at x4 make %.0f mB/t of steam from %.1f of water: enough for %.0f such boilers", pumped / 1000.0,
+            steam / 1000.0, used / 1000, pumped / (used / 2)));
+        check(pumped == 6_000_000 && steam > 2 * 8_200_000L && lack == 0 && pumped / (used / 2) > 100, "one pump at x4 waters over a hundred 5 long boilers at x4 (" + pumped + ", " + (long) used + ", " + lack + ")");
+        check(two[0].water > 200_000 && two[1].water > 200_000, "by tag, from a barrel of only 64,000 mB, both boilers fill up beyond the 64,000 of before (" + two[0].water + ", " + two[1].water + ")");
+        clear();
+        ChannelRig.clear(CH);
+    }
+
     private void ways() {
         TileSteamMachine b = wet(3);
         b.steam = 0;

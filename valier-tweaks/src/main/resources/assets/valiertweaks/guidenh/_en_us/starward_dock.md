@@ -55,7 +55,7 @@ It needs nothing but EU. Each load is as large as on GregTech's page for the Pum
 | UMV | 128 | 16 |
 | UXV | 512 | 256 |
 
-A load is 1,800,000 mB of lava, or 2,800,000 mB of helium-3. So name a **large fluid barrel** in **Fluids to**. A full outlet stops only that fluid.
+A load is 1,800,000 mB of lava, or 2,800,000 mB of helium-3. So name a **large fluid barrel** in **Fluid to**. A full outlet stops only that fluid.
 
 ## Drones
 

@@ -99,7 +99,8 @@ public class GuiArcaneBoiler extends GuiMachine {
     List<String> mainTip(int gx, int gy) {
         if (gy < GAUGE_Y || gy >= GAUGE_Y + GAUGE_H) return null;
         String w = EnumChatFormatting.WHITE.toString();
-        if (gx >= 8 && gx < 22) return lines(w + "Water", mb(i("Water"), TileArcaneBoiler.WATER_CAP));
+        if (gx >= 8 && gx < 22) return lines(w + "Water", mb(i("Water"), TileArcaneBoiler.WATER_CAP),
+            EnumChatFormatting.GRAY + String.format("Uses %.1f mB/t while it makes steam", i("Rate") / (double) TileArcaneBoiler.STEAM_PER_WATER));
         if (gx >= 27 && gx < 41) return lines(w + "Steam", mb(i("Steam"), i("SteamCap")));
         if (gx >= 46 && gx < 60) return lines(w + "Heat", i("Heat") + " of 1,000", EnumChatFormatting.GRAY + "Hotter makes more steam.");
         if (gx >= 65 && gx < 79) return lines(w + "Magical charge", String.format("%,d of %,d", i("Charge"), TileArcaneBoiler.CHARGE_CAP),

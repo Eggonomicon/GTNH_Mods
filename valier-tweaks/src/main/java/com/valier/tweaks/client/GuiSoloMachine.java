@@ -301,6 +301,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
             MachineKind k = ((SoloMenu) c).kind;
             if (k == SoloKind.POLLUTION_DETECTOR) return c.s.getString("Note");
             if (k == SoloKind.SCRUBBER) return c.s.getString("Note");
+            if (k instanceof GrandKind && ((GrandKind) k).ley()) return c.s.getString("Note") + (c.s.getLong("SentEU") > 0 ? String.format(", %,d EU/t", c.s.getLong("SentEU")) : "");
             if (k == GrandKind.DAYSTAR) return c.s.getString("Note") + (c.s.getLong("SentEU") > 0 ? String.format(", %.1f GEU/t", c.s.getLong("SentEU") / 1e9) : "");
             return String.format("%,d EU sent", c.s.getLong("SentEU"));
         }
