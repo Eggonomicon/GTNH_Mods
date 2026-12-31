@@ -17,7 +17,7 @@ Hot steam can drive one turbine after another. Each takes its share of the EU an
 | [Tempest](tempest_steam_turbine.md) | Steam | Distilled water | HV |
 | [Astral Turbine](astral_turbine.md) | Plasma | The cooled fluid | UV |
 
-On the same rotor they make twice the EU a tick of GregTech's large turbines, and a tenth more from each mB.
+They use GregTech's large turbine rotors.
 
 ## Building one
 

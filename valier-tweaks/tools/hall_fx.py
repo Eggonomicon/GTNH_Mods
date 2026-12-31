@@ -107,7 +107,33 @@ def wisp(x, y):
     return edge(math.hypot(q * 1.9, y)) ** 1.5 * (.75 + .25 * math.sin(7 * q + 4 * y))
 
 
-for n, f in enumerate((petal, leaf, bubble, moon, wisp)):
+def vitae(x, y): # 2.30.0: the face of the blood in the chalice, turning in on itself
+    r, a = math.hypot(x, y), math.atan2(y, x)
+    if r > .97: return 0
+    s = math.sin(3 * a + 7 * r) * .5 + .5
+    return min(1, (.97 - r) * 14) * (.34 + .34 * s * (1 - r * .5) + .5 * max(0, 1 - abs(r - .9) * 14) + .3 * max(0, 1 - r * 3.4))
+
+
+def drop(x, y):
+    r = math.hypot(x, max(0, y - .3) if y > .3 else 0) if y > .3 else abs(x)
+    w = .52 if y > .3 else .52 * max(0, (y + .92) / 1.22) ** 1.5
+    d = r / max(.001, w)
+    return 0 if d > 1 or y < -.92 else min(1, (1 - d) * 3) * .75 + .6 * max(0, 1 - math.hypot(x + .18, y - .2) * 6)
+
+
+def page(x, y): # a leaf of writing
+    if abs(x) > .66 or abs(y) > .9: return 0
+    line = (y + .74) % .22
+    ink = -.74 < y < .74 and line < .09 and abs(x) < .5 - .22 * (int((y + .74) / .22) % 3 == 2) and (int((x + 1) * 13) * 7 + int((y + 1) * 5) * 3) % 5
+    return .95 if ink else .26 + .4 * max(0, 1 - (.66 - abs(x)) * 16) + .4 * max(0, 1 - (.9 - abs(y)) * 16)
+
+
+def heart(x, y): # a drop seen from above as it lands: a crown of drops
+    r, a = math.hypot(x, y), math.atan2(y, x)
+    return edge(abs(r - .62) * 5) * (.55 + .45 * math.cos(a * 9)) + .5 * edge(r * 3) + .8 * max(0, 1 - math.hypot((r - .86) * 9, math.sin(a * 4.5) * 3.2))
+
+
+for n, f in enumerate((petal, leaf, bubble, moon, wisp, vitae, drop, page, heart)):
     put(16 + n, field(f))
 Path('src/main/resources/assets/valiertweaks/textures/entity').mkdir(exist_ok=True)
 Image.merge('RGBA', (Image.new('L', sheet.size, 255),) * 3 + (sheet,)).save('src/main/resources/assets/valiertweaks/textures/entity/hall_fx.png', optimize=True)

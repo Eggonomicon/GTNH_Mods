@@ -29,7 +29,7 @@ This reactor heats IC2 coolant. Use the hot coolant in a separate heat exchanger
 
 ## Heat a full bed
 
-Select **Heat**. Supply **730,000 mB helium**. This is a retained charge. Add a continuous IC2 coolant supply. At full stock it takes 9,600 mB of cold coolant a tick and returns the same amount hot, twice as much as the reactor it replaces. The first paid step seals the pellet barrel into the job. Leave slot nine free for its return.
+Select **Heat**. Supply **730,000 mB helium**. This is a retained charge. Add a continuous IC2 coolant supply. At full stock it takes 9,600 mB of cold coolant a tick and returns the same amount hot. The first paid step seals the pellet barrel into the job. Leave slot nine free for its return.
 
 | Setting | Ticks | EU per tick | Magic per tick with IV core | Coolant buffer for a peak tick |
 | --- | --- | --- | --- | --- |

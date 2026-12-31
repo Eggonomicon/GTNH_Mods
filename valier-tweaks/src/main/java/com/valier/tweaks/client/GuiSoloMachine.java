@@ -102,6 +102,17 @@ public class GuiSoloMachine extends GuiRecipeMachine {
     }
 
     @Override
+    boolean grows() {
+        return large();
+    }
+
+    @Override
+    boolean hasSides() {
+        MachineKind k = ((SoloMenu) c).kind;
+        return !targetAddress() && k != SoloKind.LOCKER && k != SoloKind.TESSERACT_GENERATOR && k != SoloKind.TESSERACT_TERMINAL;
+    }
+
+    @Override
     boolean arrow() {
         return ((SoloMenu) c).kind != GrandKind.ASSEMBLY && ((SoloMenu) c).kind != GrandKind.PROCESSION;
     }

@@ -14,7 +14,7 @@ navigation:
 
 LV. Convert listed magical fuels. Face the font toward an LV buffer.
 
-Blood magic slates, wisp essence, enchanted things: magic burns well. The Vesper Font makes a tenth more EU of it than GregTech's Magic Energy Converter, at four times the power.
+Blood magic slates, wisp essence, enchanted things: magic burns well. The Vesper Font makes EU of it.
 
 | | |
 | --- | --- |

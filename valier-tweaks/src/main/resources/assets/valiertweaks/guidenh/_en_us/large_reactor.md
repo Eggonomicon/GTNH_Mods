@@ -11,7 +11,7 @@ navigation:
 
 # [Celestial Crucible](celestial_crucible.md)
 
-GregTech's Large Naquadah Reactor, rebuilt. It burns the **liquid naquadah fuels** (and the excited uranium, thorium and plutonium fuels) **twice as fast** and gets a tenth more EU out of each mB. Hold G over it for the building, layer by layer.
+GregTech's Large Naquadah Reactor, rebuilt. It burns the **liquid naquadah fuels** (and the excited uranium, thorium and plutonium fuels). Hold G over it for the building, layer by layer.
 
 ## Making it
 

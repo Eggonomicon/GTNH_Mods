@@ -12,7 +12,7 @@ navigation:
 
 <ItemImage id="valiertweaks:arcane_machine_8:4"/> <ItemLink id="valiertweaks:arcane_machine_8:4"/>
 
-Paints stairs, slabs, fences, walls, facades and the rest, as EnderIO's Painter does: the result looks like another block. It does up to **64** at once for **half the energy**.
+Paints stairs, slabs, fences, walls, facades and the rest, as EnderIO's Painter does: the result looks like another block. It does up to **64** at once.
 
 ## Running it
 

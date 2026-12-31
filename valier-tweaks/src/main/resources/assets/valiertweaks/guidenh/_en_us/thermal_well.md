@@ -8,7 +8,7 @@ navigation:
 
 # [Mantle Well](mantle_well.md)
 
-GregTech's Deep Earth Heating Pump, rebuilt: **twice the steam for a third of the EU**. It digs nothing, and it never explodes when the water runs out.
+It brings up the heat of the deep, as GregTech's Deep Earth Heating Pump does. It digs nothing, and it never explodes when the water runs out.
 
 1. Build GregTech's Deep Earth Heating Pump. It goes into the controller.
 2. Build the well anywhere with **bedrock** below it.

@@ -23,7 +23,7 @@ The Cascade takes heat from a circulating coolant. Pipe the recovered coolant ba
 ## Assemble the Cascade
 
 1. Put the XL Heat Exchanger (Whakawhiti Wera XL) between two LuV fluid input hatches. Put a LuV circuit between two LuV output hatches. Finish with a brass plate, Runic Brass Core and maintenance hatch.
-2. Place the controller at the front middle of the base. Project the 5 wide, 9 high and 5 deep vessel. Five positions can accept service hatches. Fit a LuV [Voltage Core](voltage_cores.md) or better. The heat input drives the process. No electrical feed is required. A pulse takes 10 ticks where the exchanger it replaces takes 20, and gives a tenth more steam.
+2. Place the controller at the front middle of the base. Project the 5 wide, 9 high and 5 deep vessel. Five positions can accept service hatches. Fit a LuV [Voltage Core](voltage_cores.md) or better. The heat input drives the process. No electrical feed is required. A pulse takes 10 ticks.
 3. Keep 64 reinforced XL casings in slot one, 26 more in slot two, 45 tungstensteel pipe casings in slot three and 16 Talonite frames in slot four.
 
 ## First steam

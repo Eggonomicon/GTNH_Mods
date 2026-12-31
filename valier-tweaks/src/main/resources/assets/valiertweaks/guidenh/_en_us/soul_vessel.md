@@ -12,7 +12,7 @@ navigation:
 
 <ItemImage id="valiertweaks:arcane_machine_8:3"/> <ItemLink id="valiertweaks:arcane_machine_8:3"/>
 
-Binds souls as EnderIO's Soul Binder does, on **half the experience** and **half the energy**. A Soul Binder does one at a time. This does up to **64**.
+Binds souls by the Soul Binder's recipes. It uses half the liquid experience NEI shows. A Soul Binder does one at a time. This does up to **64**.
 
 ## Running it
 

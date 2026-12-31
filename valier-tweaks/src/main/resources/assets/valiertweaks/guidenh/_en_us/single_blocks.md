@@ -19,8 +19,8 @@ Most of them run GregTech's own recipes, and you find those in the same NEI page
 
 - **One block for every tier.** It is LV as crafted. Put in a [Voltage Core](voltage_cores.md) for MV and up.
 - **EU** comes by GregTech cable or the Valier Grid. Without EU it runs on magical charge, 32 EU for each.
-- **Any side** takes and gives items and fluids.
-- **Programmed circuit:** set the number in its menu, no item needed.
+- **Any side** takes and gives items and fluids, until you say otherwise on the **Sides** page.
+- **Programmed circuit:** set the number in its menu, no item needed. [How to](sides.md).
 - **Mixer, Electrolyzer and Centrifuge** take and give fluids by pipe, or in cells. A button in the menu chooses.
 - **Cleanroom and low gravity** recipes need the same things as in GregTech's machines.
 
@@ -58,7 +58,7 @@ Hold G on any of them for its own page: what to make in it, how to set it up and
 
 ### Making things
 
-[Assembler](arcane_assembler.md) · [Circuit Assembler](arcane_circuit_assembler.md) · [Laser Engraver](arcane_laser_engraver.md) · [Worktable](arcane_worktable.md) · [3D Printer](arcane_printer.md) · [Forester's Bench](foresters_bench.md) · [Splice Bench](splice_bench.md) · [Soul Vessel](soul_vessel.md) · [Veil Painter](veil_painter.md) · [Glyph Carver](arcane_glyph_carver.md) · [Inlay Bench](arcane_inlay_bench.md) · [Frost Parlour](arcane_frost_parlour.md)
+[Assembler](arcane_assembler.md) · [Circuit Assembler](arcane_circuit_assembler.md) · [Laser Engraver](arcane_laser_engraver.md) · [Worktable](arcane_worktable.md) · [3D Printer](arcane_printer.md) · [Forester's Bench](foresters_bench.md) · [Splice Bench](splice_bench.md) · [Soul Vessel](soul_vessel.md) · [Veil Painter](veil_painter.md) · [Lectern](arcane_lectern.md) · [Glyph Carver](arcane_glyph_carver.md) · [Inlay Bench](arcane_inlay_bench.md) · [Frost Parlour](arcane_frost_parlour.md)
 
 ### Magic
 

@@ -8,7 +8,7 @@ navigation:
 
 # [Gale Mill](gale_mill.md)
 
-It grinds with wind alone, **twice as fast** as GregTech's Windmill in the same wind. For the same work its rotor wears half as much.
+It grinds with wind alone. For the same work its rotor wears half as much.
 
 ## The rotor
 

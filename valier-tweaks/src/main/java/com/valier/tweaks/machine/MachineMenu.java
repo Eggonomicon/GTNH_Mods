@@ -20,7 +20,7 @@ import com.valier.tweaks.pipe.ValierMenu;
 /** 2.18.0: a Valier machine's menu: its slots, the player's, and its state sent twice a second while it is open. */
 public abstract class MachineMenu extends Container implements ValierMenu {
 
-    public static final int OVERCLOCK = 40, REDSTONE = 41, FILTER = 42, TAG = 43, BUILD = 44, ASPECT = 45, CIRCUIT = 46, MODE = 47;
+    public static final int OVERCLOCK = 40, REDSTONE = 41, FILTER = 42, TAG = 43, BUILD = 44, ASPECT = 45, CIRCUIT = 46, MODE = 47, SIDE = 48;
 
     final World world;
     public final int x, y, z;
@@ -77,6 +77,7 @@ public abstract class MachineMenu extends Container implements ValierMenu {
         t.setInteger("Level", b.level);
         t.setInteger("Redstone", b.redstone);
         for (int i = 0; i < b.tags.length; i++) t.setString("Tag" + i, b.tags[i]);
+        if (b.sides != null) t.setByteArray("Sides", b.sides);
         for (int i = 0; i < b.filter.length; i++) if (b.filter[i] != null) t.setTag("Filter" + i, b.filter[i].writeToNBT(new NBTTagCompound()));
         if (b.length <= 0) for (int l = b.shape().min(); l <= b.shape().max(); l++) {
             int[][] m = new int[320][];
@@ -113,6 +114,10 @@ public abstract class MachineMenu extends Container implements ValierMenu {
             }
             case TAG:
                 b.setTag(a, text);
+                return true;
+            case SIDE: // 2.30.0
+                if (a < 0 || a >= Sides.ALL) return false;
+                Sides.set(b, a, button == 2 ? 0 : (b.sides == null ? 0 : b.sides[a]) + (button == 1 ? -1 : 1));
                 return true;
             case BUILD:
                 if (b.length > 0 && a == b.length + 1) { // 2.24.3: the button on a finished one

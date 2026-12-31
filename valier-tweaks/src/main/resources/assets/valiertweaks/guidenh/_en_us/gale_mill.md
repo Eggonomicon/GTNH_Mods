@@ -18,7 +18,7 @@ Finished. Below are the blocks it is built from: place the last one and it turns
   <ImportStructureLib controller="valiertweaks:grand_machine_5:1" />
 </GameScene>
 
-Dust from wind alone, twice as fast as GregTech's Windmill.
+Dust from wind alone.
 
 Drag the picture to turn it. The **Layer** slider takes it apart layer by layer. Point at a block to see what goes there.
 

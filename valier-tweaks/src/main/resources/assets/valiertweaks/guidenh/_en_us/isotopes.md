@@ -8,7 +8,7 @@ navigation:
 
 # Pellets and bolts
 
-Two generators that burn items. They need **no core**: the fuel sets the voltage. Both give 4 A where GregTech's give 1 A, and get a tenth more EU out of each item.
+Two generators that burn items. They need **no core**: the fuel sets the voltage. Both give 4 A.
 
 ## Afterglow Cell
 

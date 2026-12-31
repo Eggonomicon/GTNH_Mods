@@ -2880,6 +2880,56 @@ final class SoloMesh {
                 solid();
                 break;
             }
+            case LECTERN: {
+                frame(false);
+                // a book that lies open on a stand, a quill over it and a candle on either side
+                tube("hull_dark", Y, 8, 0, 8, 5, 5.8, 2.6, 2, 12);
+                tube("gold", Y, 8, 0, 8, 5.8, 6.2, 2.1, 1.7, 12);
+                tube("hull_dark", Y, 8, 0, 8, 6.2, 7.4, 1, 1, 10);
+                turn(X, 0, 8, 7.4, -30);
+                box("timber", 3.9, 7.4, 4.4, 12.1, 7.9, 10.4);
+                both("gold", 3.7, 7.3, 4.2, 4.4, 8.05, 5);
+                both("gold", 3.7, 7.3, 9.8, 4.4, 8.05, 10.6);
+                box("hull_dark", 4.4, 7.9, 4.8, 11.6, 8.15, 10);
+                lit(0xF4E2BC);
+                box("glow", 4.7, 8.15, 5, 7.9, 8.7, 9.8);
+                box("glow", 8.1, 8.15, 5, 11.3, 8.7, 9.8);
+                lit(0x6A4A68);
+                for (int s = 0; s < 2; s++) for (int i = 0; i < 5; i++) box("glow", 5.1 + 3.4 * s, 8.7, 5.5 + .85 * i, 7.5 + 3.4 * s - (i % 3 == 2 ? 1 : 0), 8.74, 5.8 + .85 * i);
+                solid();
+                box("gold", 7.8, 8.1, 4.9, 8.2, 8.8, 9.9);
+                still();
+                for (int s = 0; s < 2; s++) {
+                    double x = s == 0 ? 3.9 : 12.1;
+                    tube("gold", Y, x, 0, 4, 5, 5.4, .8, .6, 8);
+                    lit(0xFFF2DC);
+                    tube("glow", Y, x, 0, 4, 5.4, 7 + s * .6, .42, .4, 8);
+                    solid();
+                }
+                in(HOT);
+                lit(0xFFB040);
+                crystal(3.9, 7, 8.3, 4, .34);
+                crystal(12.1, 7.6, 8.9, 4, .34);
+                in(MOVER);
+                lit(0x8FB8FF);
+                box("glow", 5.6, 9.8, 7, 6.2, 10.4, 7.15);
+                box("glow", 7.8, 10.6, 7.4, 8.4, 11.2, 7.55);
+                lit(0xFFD98A);
+                box("glow", 9.7, 9.6, 7.2, 10.3, 10.2, 7.35);
+                box("glow", 6.8, 11, 7.8, 7.2, 11.4, 7.95);
+                in(MOVER2);
+                solid();
+                turn(Z, 8.4, 9.4, 0, -28);
+                tube("gold", Y, 8.4, 0, 6.6, 9, 9.8, .08, .16, 6);
+                lit(0xE8F0FF);
+                box("glow", 8.2, 9.8, 6.5, 8.95, 12, 6.7);
+                still();
+                in(BOOST);
+                lit(0xB66BFF);
+                ring("glow", Y, 8, 0, 7.4, 9.2, 9.4, 3.3, 3.3, 3.6, 3.6, 16);
+                solid();
+                break;
+            }
             case PAINTER: {
                 frame(false);
                 // a framed picture, half drawn, and the brush that draws it

@@ -421,6 +421,14 @@ public class SoloMenu extends RecipeMenu {
         return slot == TileSoloMachine.CORE ? !PowerRules.solar(kind) && PowerRules.vesper(kind) == 0 && !PowerRules.storm(kind) && !PowerRules.isotope(kind) && ItemVoltageCore.is(st) : super.fits(slot, st);
     }
 
+    /** GregTech's circuit of that number, to show; null without GregTech. */
+    public static ItemStack circuit(int n) {
+        if (!MachineProfile.gregTech()) return null;
+        ItemStack s = SteamRecipes.circuit(Math.max(1, n));
+        if (s != null) s.setItemDamage(n);
+        return s;
+    }
+
     public static Object server(EntityPlayer p, World w, int x, int y, int z) {
         if (!w.blockExists(x, y, z)) return null;
         TileEntity te = w.getTileEntity(x, y, z);

@@ -1,5 +1,6 @@
 package com.valier.tweaks.machine;
 
+import java.util.Collections;
 import java.lang.reflect.Proxy;
 import java.util.Arrays;
 
@@ -62,7 +63,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar, l::eclipse, l::crown, l::leyheart, l::starwell, l::maelstrom, l::pillar, l::starfall, l::everbloom, l::moonshade, l::benches, l::souls, l::lines };
+        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar, l::eclipse, l::crown, l::leyheart, l::starwell, l::maelstrom, l::pillar, l::starfall, l::everbloom, l::moonshade, l::benches, l::souls, l::lines, l::chalice, l::lectern, l::librarium, l::sides };
         for (Part q : LAST > 0 ? java.util.Arrays.copyOfRange(all, all.length - LAST, all.length) : all) {
             l.nanos = l.steps = 0;
             try {
@@ -6563,5 +6564,631 @@ final class LateSelfTest {
         SelfTest.log(String.format("TPS Oath Beacon: %.3f us a tick armed", (System.nanoTime() - nanos) / 2e7));
         nanos = steps = 0;
         check(rest && fake && armed && tag.getByte("BeaconConsent") == 2, "Oath Beacon: off when placed, no machine can arm it, armed it is saved and gives nothing while its owner is away (" + rest + fake + armed + ")");
+    }
+
+    // ---- 2.30.0 -----------------------------------------------------------------------------------------------------------------
+
+    private static boolean made(ItemStack q) {
+        for (Object o : net.minecraft.item.crafting.CraftingManager.getInstance().getRecipeList()) {
+            ItemStack r = ((net.minecraft.item.crafting.IRecipe) o).getRecipeOutput();
+            if (r != null && r.getItem() != null && TileMachine.same(r, q)) return true;
+        }
+        for (gregtech.api.util.GTRecipe r : gregtech.api.recipe.RecipeMaps.assemblerRecipes.getAllRecipes()) for (ItemStack o : r.mOutputs) if (o != null && TileMachine.same(o, q)) return true;
+        return false;
+    }
+
+    /** All that lies in its places for what comes out; they are empty after. */
+    private List<ItemStack> outs() {
+        List<ItemStack> l = new ArrayList<>();
+        for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + m.outs(); i++) if (m.slots[i] != null) {
+            l.add(m.slots[i]);
+            m.slots[i] = null;
+            m.changed = true;
+        }
+        return l;
+    }
+
+    /** Runs until nothing is worked on: all that came out. */
+    private List<ItemStack> all(int level, int most) {
+        List<ItemStack> l = new ArrayList<>();
+        eu = magic = ticks = 0;
+        m.changed = true;
+        for (int i = 0; i < most && (i < 12 || m.job != null || m.holding); i++) {
+            step(level);
+            l.addAll(outs());
+        }
+        return l;
+    }
+
+    private void chalice() {
+        check(made(BlockGrandMachine.item(GrandKind.CHALICE, 1)) && made(BlockGrandMachine.item(GrandKind.LIBRARIUM, 1)) && made(BlockSoloMachine.item(SoloKind.LECTERN, 1)), "2.30.0: the Chalice, the Librarium and the Lectern can be made");
+        TileGrandMachine g = stand(GrandKind.CHALICE);
+        ChaliceWork w = (ChaliceWork) DrawerWork.at(g);
+        check(g.length > 0 && w != null, "Crimson Chalice: stands whole");
+        String who = "ValierBrewer";
+        SoloThaum.Infuser.tester = who;
+        WayofTime.alchemicalWizardry.api.soulNetwork.SoulNetworkHandler.setMaxOrbToMax(who, 5);
+        Fluid red = MoonshadeWork.Blood.fluid();
+        try {
+            // Nothing of the altar's or the ritual's is missing, and each for half
+            int old = 0;
+            String missing = "";
+            for (Object o : WayofTime.alchemicalWizardry.api.altarRecipeRegistry.AltarRecipeRegistry.altarRecipes) {
+                WayofTime.alchemicalWizardry.api.altarRecipeRegistry.AltarRecipe r = (WayofTime.alchemicalWizardry.api.altarRecipeRegistry.AltarRecipe) o;
+                if (r.result == null || r.requiredItem == null || r.requiredItem.getItem() == null || r.result.getItem() == null) continue;
+                old++;
+                boolean here = false;
+                for (MoonshadeWork.Brew b : w.all()) here |= b.from.equals("altar") && TileMachine.same(b.out[0], r.result) && b.out[0].stackSize == r.result.stackSize && b.tier == Math.max(2, r.minTier) && b.life == (int) Math.ceil(r.liquidRequired * .5) && b.in.containsKey(MoonshadeWork.learn(r.requiredItem));
+                if (!here) missing += r.requiredItem + " to " + r.result + "; ";
+            }
+            int bound = 0;
+            for (Object o : WayofTime.alchemicalWizardry.api.bindingRegistry.BindingRegistry.bindingRecipes) {
+                WayofTime.alchemicalWizardry.api.bindingRegistry.BindingRecipe r = (WayofTime.alchemicalWizardry.api.bindingRegistry.BindingRecipe) o;
+                bound++;
+                boolean here = false;
+                for (MoonshadeWork.Brew b : w.all()) here |= b.from.equals("binding") && TileMachine.same(b.out[0], r.outputItem) && b.in.containsKey(MoonshadeWork.learn(r.requiredItem)) && b.life == (int) Math.ceil(ChaliceWork.binding() * .5);
+                if (!here) missing += "binding " + r.requiredItem + "; ";
+            }
+            SelfTest.log("Crimson Chalice: " + old + " altar recipes, " + bound + " bindings at " + ChaliceWork.binding() + " life essence; missing " + missing);
+            check(missing.isEmpty() && old > 20 && bound > 3 && ChaliceWork.binding() > 0, "Crimson Chalice: every one of " + old + " altar recipes and " + bound + " bindings is in it for half the life essence (" + missing + ")");
+
+            // Each of them made, two of each, from just its part and just that much
+            String bad = "";
+            int right = 0, tried = 0;
+            for (MoonshadeWork.Brew b : w.all()) {
+                tried++;
+                fresh(Math.max(2, b.tier));
+                g.filter[0] = b.out[0].copy();
+                String part = b.in.keySet().iterator().next();
+                g.slots[0] = DrawerWork.stack(part, 1);
+                ItemStack first = g.slots[0];
+                g.slots[0] = null;
+                boolean lets = g.isItemValidForSlot(0, first);
+                g.slots[0] = first;
+                if (g.slots[0].getMaxStackSize() > 1) g.slots[0].stackSize = 2;
+                else g.slots[1] = g.slots[0].copy();
+                boolean tank = tried % 2 == 0;
+                WayofTime.alchemicalWizardry.api.soulNetwork.SoulNetworkHandler.setCurrentEssence(who, tank ? 0 : b.life * 2);
+                if (tank && b.life > 0) g.fluidIn[0] = new FluidStack(red, b.life * 2);
+                int got = 0, other = 0;
+                for (ItemStack s : all(0, 6000)) if (TileMachine.same(s, b.out[0])) got += s.stackSize;
+                else other++;
+                boolean ok = lets && other == 0 && got >= 2 * b.out[0].stackSize && got <= 3 * b.out[0].stackSize && DrawerWork.parts(g).hasNoTags() && life() == 0 && Enchanting.poured(g, red) == 0;
+                if (ok) right++;
+                else if (bad.length() < 900) bad += b.from + " " + b.out[0].getDisplayName() + " " + got + (lets ? "" : " refused") + " left " + life() + " " + DrawerWork.parts(g) + " " + w.note(g) + "; ";
+            }
+            check(right == tried, "Crimson Chalice: " + right + " of " + tried + " made from their part and half the altar's life essence (" + bad + ")");
+
+            // Beside an altar of that tier with every rune a speed rune
+            bad = "";
+            for (int tier = 2; tier <= 6; tier++) {
+                MoonshadeWork.Brew b = null;
+                int rate = 0, lp = 0;
+                for (Object o : WayofTime.alchemicalWizardry.api.altarRecipeRegistry.AltarRecipeRegistry.altarRecipes) {
+                    WayofTime.alchemicalWizardry.api.altarRecipeRegistry.AltarRecipe r = (WayofTime.alchemicalWizardry.api.altarRecipeRegistry.AltarRecipe) o;
+                    if (r.result == null || Math.max(2, r.minTier) > tier || r.liquidRequired <= lp || r.requiredItem == null) continue;
+                    for (MoonshadeWork.Brew q : w.all()) if (q.from.equals("altar") && TileMachine.same(q.out[0], r.result)) {
+                        b = q;
+                        rate = r.consumptionRate;
+                        lp = r.liquidRequired;
+                    }
+                }
+                fresh(tier);
+                g.filter[0] = b.out[0].copy();
+                g.slots[0] = DrawerWork.stack(b.in.keySet().iterator().next(), 1);
+                g.fluidIn[0] = new FluidStack(red, b.life);
+                all(0, 9000);
+                double runes = 1 + .2 * new int[] { 0, 0, 8, 28, 64, 140, 200 }[tier], theirs = lp / (rate * runes);
+                SelfTest.log(String.format("RIVAL Crimson Chalice %s %s: %d ticks, %d life essence, %.0f EU; an altar %.0f ticks bare, %.0f all speed runes, %d", ItemVoltageCore.NAME[tier], b.out[0].getDisplayName(), ticks, b.life, eu, lp / (double) rate, theirs, lp));
+                if (ticks > lp / (double) rate) bad += tier + ": " + ticks + " ticks; ";
+            }
+            check(bad.isEmpty(), "Crimson Chalice: quicker than an altar at every tier (" + bad + ")");
+
+            // A core too low, too little life essence
+            MoonshadeWork.Brew high = null;
+            for (MoonshadeWork.Brew q : w.all()) if (high == null || q.tier > high.tier) high = q;
+            fresh(high.tier - 1);
+            g.filter[0] = high.out[0].copy();
+            g.slots[0] = DrawerWork.stack(high.in.keySet().iterator().next(), 1);
+            WayofTime.alchemicalWizardry.api.soulNetwork.SoulNetworkHandler.setCurrentEssence(who, high.life);
+            boolean low = all(0, 60).isEmpty() && g.job == null && life() == high.life;
+            String said = w.note(g);
+            SoloSelfTest.tier(m, high.tier);
+            WayofTime.alchemicalWizardry.api.soulNetwork.SoulNetworkHandler.setCurrentEssence(who, high.life - 1);
+            boolean dry = all(0, 60).isEmpty() && life() == high.life - 1 && w.note(g).contains("life essence");
+            check(low && dry, "Crimson Chalice: waits for a better core and for enough life essence, and takes nothing (" + low + " " + said + ", " + dry + " " + w.note(g) + ")");
+
+            // What is in the tank to its owner's network, never more than the orb holds
+            fresh(3);
+            g.setMode(ChaliceWork.POUR);
+            int cap = ChaliceWork.cap(who);
+            WayofTime.alchemicalWizardry.api.soulNetwork.SoulNetworkHandler.setCurrentEssence(who, cap - 30_000);
+            g.fluidIn[0] = new FluidStack(red, 100_000);
+            all(0, 400);
+            check(cap > 30_000 && life() == cap && Enchanting.poured(g, red) == 70_000, "Crimson Chalice: fills its owner's network to the brim and keeps the rest (" + life() + " of " + cap + ", " + Enchanting.poured(g, red) + " left)");
+            fresh(3);
+            g.setMode(0);
+            ChaliceWork.spill(g, 1000);
+            check(Enchanting.poured(g, red) == 1500, "Crimson Chalice: a Duskbell Arena fills it half as much again (" + Enchanting.poured(g, red) + ")");
+        } finally {
+            SoloThaum.Infuser.tester = null;
+        }
+    }
+
+    private static ItemStack book(Enchantment e, int level) {
+        return Enchanting.book(e, level);
+    }
+
+    private static boolean holds(List<ItemStack> l, Enchantment e, int level) {
+        for (ItemStack s : l) if (Enchanting.on(s).getOrDefault(e, 0) == level) return true;
+        return false;
+    }
+
+    private void lectern() {
+        TileSoloMachine b = solo(SoloKind.LECTERN);
+        m = b;
+        Fluid xp = Enchanting.experience();
+        check(xp != null && b.canFill(ForgeDirection.UP, xp), "Arcane Lectern: takes liquid experience");
+
+        // Every enchantment EnderIO writes, at each level, for half
+        String bad = "";
+        int right = 0, tried = 0;
+        for (Object o : crazypants.enderio.machine.enchanter.EnchanterRecipeManager.getInstance().getRecipes()) {
+            crazypants.enderio.machine.enchanter.EnchanterRecipe r = (crazypants.enderio.machine.enchanter.EnchanterRecipe) o;
+            if (!r.isValid()) continue;
+            ItemStack in = r.getInput().getInput();
+            if (in == null) continue;
+            for (int l = 1; l <= r.getEnchantment().getMaxLevel(); l++) {
+                if (r.getItemsPerLevel() * l > in.getMaxStackSize()) continue;
+                tried++;
+                fresh(2);
+                b.setMode(LecternWork.INSCRIBE);
+                long cost = (long) (Enchanting.points(crazypants.enderio.machine.enchanter.TileEnchanter.getEnchantmentCost(r, l)) * 20 * .5);
+                b.slots[0] = new ItemStack(net.minecraft.init.Items.writable_book);
+                b.slots[1] = many(in.copy(), r.getItemsPerLevel() * l);
+                boolean lets = b.isItemValidForSlot(2, b.slots[1]) && b.isItemValidForSlot(2, b.slots[0]);
+                b.fluidIn[0] = new FluidStack(xp, (int) cost);
+                List<ItemStack> got = all(0, 2000);
+                if (lets && got.size() == 1 && holds(got, r.getEnchantment(), l) && b.slots[0] == null && b.slots[1] == null && Enchanting.poured(b, xp) == 0) right++;
+                else if (bad.length() < 700) bad += r.getEnchantment().getName() + " " + l + ": " + got + " left " + Enchanting.poured(b, xp) + "; ";
+            }
+        }
+        check(right == tried && tried > 40, "Arcane Lectern: " + right + " of " + tried + " of EnderIO's books written for half the experience (" + bad + ")");
+
+        // As a table does at level 30
+        fresh(3);
+        b.setMode(LecternWork.FATE);
+        b.slots[0] = new ItemStack(net.minecraft.init.Items.diamond_sword);
+        b.slots[1] = new ItemStack(net.minecraft.init.Items.book, 3);
+        b.fluidIn[0] = new FluidStack(xp, (int) Enchanting.fate() * 4 - 1);
+        List<ItemStack> got = all(0, 2000);
+        int with = 0;
+        for (ItemStack s : got) if (!Enchanting.on(s).isEmpty()) with++;
+        check(with == 3 && got.size() == 3 && Enchanting.poured(b, xp) == Enchanting.fate() - 1 && b.slots[1].stackSize == 1, "Arcane Lectern: enchants by chance as a table with all its shelves, and stops when the experience is short (" + with + " " + got + " " + Enchanting.poured(b, xp) + ")");
+
+        // Books on a sword: those that don't go together or on it stay
+        fresh(3);
+        b.setMode(LecternWork.BIND);
+        b.slots[0] = new ItemStack(net.minecraft.init.Items.diamond_sword);
+        b.slots[0].setStackDisplayName("Old Friend");
+        b.slots[0].setItemDamage(7);
+        b.slots[1] = book(Enchantment.sharpness, 5);
+        b.slots[2] = book(Enchantment.smite, 5);
+        b.slots[3] = book(Enchantment.looting, 3);
+        b.slots[4] = book(Enchantment.efficiency, 5);
+        b.fluidIn[0] = new FluidStack(xp, 1_000_000);
+        long want = Enchanting.experience(Enchantment.sharpness, 5) / 2 + Enchanting.experience(Enchantment.looting, 3) / 2;
+        got = all(0, 2000);
+        ItemStack sword = got.isEmpty() ? null : got.get(0);
+        check(got.size() == 1 && holds(got, Enchantment.sharpness, 5) && holds(got, Enchantment.looting, 3) && Enchanting.on(sword).size() == 2 && sword.getDisplayName().equals("Old Friend") && sword.getItemDamage() == 7 && b.slots[1] == null && b.slots[2] != null && b.slots[3] == null && b.slots[4] != null && 1_000_000 - Enchanting.poured(b, xp) == want,
+            "Arcane Lectern: binds what goes on it, keeps its name and wear, leaves the other books (" + got + " " + Enchanting.on(sword) + " " + (1_000_000 - Enchanting.poured(b, xp)) + " of " + want + ")");
+
+        // And off again: nothing is lost
+        fresh(3);
+        b.setMode(LecternWork.UNBIND);
+        b.slots[0] = sword.copy();
+        b.slots[1] = new ItemStack(net.minecraft.init.Items.book, 1);
+        boolean waits = all(0, 100).isEmpty() && b.slots[0] != null && b.slots[1].stackSize == 1;
+        b.slots[1].stackSize = 5;
+        got = all(0, 2000);
+        boolean bare = false;
+        for (ItemStack s : got) bare |= s.getItem() == net.minecraft.init.Items.diamond_sword && Enchanting.on(s).isEmpty() && s.getDisplayName().equals("Old Friend") && s.getItemDamage() == 7;
+        check(waits && got.size() == 3 && bare && holds(got, Enchantment.sharpness, 5) && holds(got, Enchantment.looting, 3) && b.slots[1].stackSize == 3, "Arcane Lectern: takes them off into a book each, and waits for books enough (" + waits + bare + got + ")");
+
+        // Two alike make the next; the highest stays as it is
+        fresh(3);
+        b.setMode(LecternWork.BIND);
+        b.slots[0] = book(Enchantment.protection, 3);
+        b.slots[1] = book(Enchantment.protection, 3);
+        b.slots[2] = book(Enchantment.sharpness, 5);
+        b.slots[3] = book(Enchantment.sharpness, 5);
+        b.fluidIn[0] = new FluidStack(xp, 1_000_000);
+        got = all(0, 2000);
+        check(got.size() == 1 && holds(got, Enchantment.protection, 4) && b.slots[2] != null && b.slots[3] != null, "Arcane Lectern: two alike make the next level, never past the highest (" + got + ")");
+
+        // No room: nothing is taken
+        fresh(3);
+        b.setMode(LecternWork.UNBIND);
+        b.slots[0] = sword.copy();
+        b.slots[1] = new ItemStack(net.minecraft.init.Items.book, 5);
+        for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + b.outs(); i++) b.slots[i] = new ItemStack(Blocks.cobblestone, 64);
+        for (int i = 0; i < 60; i++) step(0);
+        check(b.job == null && b.slots[0] != null && b.slots[1].stackSize == 5 && b.status == TileRecipeMachine.FULL, "Arcane Lectern: with no room it takes nothing (" + b.status + ")");
+    }
+
+    private void librarium() {
+        TileGrandMachine g = stand(GrandKind.LIBRARIUM);
+        LibraryWork w = (LibraryWork) GrandWork.of(g.kind());
+        check(g.length > 0, "Arcane Librarium: stands whole");
+        String who = "ValierBrewer";
+        SoloThaum.Infuser.tester = who;
+        pool = null;
+        pool(g);
+        Fluid xp = Enchanting.experience(), red = MoonshadeWork.Blood.fluid();
+        try {
+            fresh(3);
+            pool.recieveMana(-pool.getCurrentMana());
+            // Reads one of each
+            int all = 0;
+            for (Enchantment e : Enchanting.all().values()) {
+                g.slots[0] = book(e, 1);
+                boolean takes = g.isItemValidForSlot(1, g.slots[0]);
+                if (takes) all++;
+                g.changed = true;
+                for (int i = 0; i < 40 && g.slots[0] != null; i++) step(0);
+                g.slots[0] = null;
+            }
+            int first = LibraryWork.known(g);
+            boolean again = g.isItemValidForSlot(1, book(Enchantment.sharpness, 1)), better = g.isItemValidForSlot(1, book(Enchantment.sharpness, 5));
+            check(all == Enchanting.all().size() && first == all && all > 40 && !again && better && g.many == first, "Arcane Librarium: reads every one of " + all + " enchantments, a book it knows it doesn't take, a better one it does (" + first + again + better + g.many + ")");
+            NBTTagCompound known = new NBTTagCompound();
+            for (Enchantment e : Enchanting.all().values()) known.setInteger(e.getName(), e.getMaxLevel());
+
+            // Writes each with each ink, for no more than half of what theirs asks; which of theirs doesn't know it
+            String[] ink = { "mana", "life essence", "essentia", "experience" };
+            for (int k = 0; k < 4; k++) {
+                String bad = "", none = "";
+                int right = 0, tried = 0;
+                for (Enchantment e : Enchanting.all().values()) {
+                    int l = Math.max(1, e.getMaxLevel());
+                    fresh(3);
+                    g.essentia.clear();
+                    g.own.setTag(LibraryWork.BOOKS, known.copy());
+                    g.setMode(LibraryWork.INSCRIBE);
+                    g.filter[0] = book(e, l);
+                    g.slots[0] = new ItemStack(net.minecraft.init.Items.book);
+                    pool.recieveMana(-pool.getCurrentMana());
+                    double theirs = 0;
+                    long price = 0;
+                    if (k == 0) {
+                        price = Enchanting.mana(e, l);
+                        theirs = Enchanting.manaThere(e, l);
+                        if (price <= 0) {
+                            none += LibraryWork.title(e) + ", ";
+                            continue;
+                        }
+                        pool.recieveMana((int) price);
+                        if (pool.getCurrentMana() < price) {
+                            none += LibraryWork.title(e) + " (more than a pool), ";
+                            continue;
+                        }
+                    } else if (k == 1) {
+                        price = Enchanting.life(e, l);
+                        theirs = Enchanting.lifeThere(e, l);
+                        g.fluidIn[0] = new FluidStack(red, (int) price);
+                    } else if (k == 2) {
+                        Map<String, Integer> a = Enchanting.essentia(e, l);
+                        if (a == null) {
+                            none += LibraryWork.title(e) + ", ";
+                            continue;
+                        }
+                        g.essentia.putAll(a);
+                        price = 1;
+                        theirs = 2;
+                    } else {
+                        price = Enchanting.experience(e, l);
+                        theirs = price * 2;
+                        g.fluidIn[0] = new FluidStack(xp, (int) price);
+                    }
+                    tried++;
+                    List<ItemStack> got = all(0, 3000);
+                    int left = pool.getCurrentMana();
+                    for (FluidStack f : g.fluidIn) if (f != null) left += f.amount;
+                    for (int n : g.essentia.values()) left += n;
+                    if (got.size() == 1 && holds(got, e, l) && g.slots[0] == null && left == 0 && price <= theirs * .5 + 1) right++;
+                    else if (bad.length() < 700) bad += LibraryWork.title(e) + " " + l + ": " + got + " left " + left + " " + w.note(g) + "; ";
+                }
+                SelfTest.log("Arcane Librarium with " + ink[k] + ": " + right + " of " + tried + "; not by it: " + none);
+                check(right == tried && tried > 25, "Arcane Librarium: " + right + " of " + tried + " enchantments written with " + ink[k] + " for half of what its own enchanter takes (" + bad + ")");
+            }
+
+            // Past the highest, by its core
+            String said = "";
+            boolean steps = true;
+            for (int tier : new int[] { 3, 4, 5, 6, 7, 8, 12 }) {
+                fresh(tier);
+                g.own.setTag(LibraryWork.BOOKS, known.copy());
+                g.setMode(LibraryWork.EXALT);
+                g.filter[0] = book(Enchantment.sharpness, 1);
+                g.filter[1] = book(Enchantment.silkTouch, 1);
+                g.filter[2] = book(Enchantment.looting, 1);
+                g.slots[0] = new ItemStack(net.minecraft.init.Items.diamond_sword);
+                g.fluidIn[0] = new FluidStack(xp, g.fluidCap());
+                List<ItemStack> got = all(0, 6000);
+                int over = tier >= 8 ? 3 : tier >= 6 ? 2 : tier >= 4 ? 1 : 0;
+                said += tier + ": " + (got.isEmpty() ? w.note(g) : Enchanting.on(got.get(0)).values()) + " " + ticks + " ticks, " + (g.fluidCap() - Enchanting.poured(g, xp)) + " mB; ";
+                steps &= got.size() == 1 && holds(got, Enchantment.sharpness, 5 + over) && holds(got, Enchantment.looting, 3 + over) && Enchanting.on(got.get(0)).size() == 2;
+            }
+            check(steps, "Arcane Librarium: one, two and three levels past the highest with EV, LuV and UV cores (" + said + ")");
+
+            // Many at once; what has it all passes through
+            fresh(5);
+            g.own.setTag(LibraryWork.BOOKS, known.copy());
+            g.setMode(LibraryWork.BIND);
+            g.filter[0] = book(Enchantment.unbreaking, 3);
+            for (int i = 0; i < 6; i++) g.slots[i] = new ItemStack(net.minecraft.init.Items.iron_pickaxe);
+            g.slots[5] = Enchanting.with(g.slots[5], Collections.singletonMap(Enchantment.unbreaking, 3));
+            g.fluidIn[0] = new FluidStack(red, (int) Enchanting.life(Enchantment.unbreaking, 3) * 5);
+            List<ItemStack> got = all(0, 3000);
+            int ok = 0;
+            for (ItemStack s : got) if (Enchanting.on(s).getOrDefault(Enchantment.unbreaking, 0) == 3) ok++;
+            check(got.size() == 6 && ok == 6 && Enchanting.poured(g, red) == 0, "Arcane Librarium: binds many at once, and what has it already passes through for nothing (" + ok + " of " + got.size() + ", " + ticks + " ticks, " + Enchanting.poured(g, red) + " left)");
+
+            // On magic a quarter of the ink comes back as credit
+            fresh(5);
+            g.own.setTag(LibraryWork.BOOKS, known.copy());
+            g.setMode(LibraryWork.INSCRIBE);
+            g.filter[0] = book(Enchantment.fortune, 3);
+            g.fluidIn[0] = new FluidStack(xp, (int) Enchanting.experience(Enchantment.fortune, 3) * 8);
+            g.slots[0] = new ItemStack(net.minecraft.init.Items.book, 64);
+            got = all(3, 6000);
+            int most = 0;
+            for (ItemStack s : got) if (holds(Collections.singletonList(s), Enchantment.fortune, 3)) most++;
+            check(most >= 9 && most <= 10 && got.size() == most && Enchanting.poured(g, xp) == 0 && g.slots[0].stackSize == 64 - most, "Arcane Librarium: at 4x the ink of eight books writes " + most + " (" + w.note(g) + ")");
+
+            // It keeps what it knows, and gives it back when it is broken
+            fresh(4);
+            g.own.setTag(LibraryWork.BOOKS, known.copy());
+            int before = LibraryWork.known(g);
+            reload();
+            int after = LibraryWork.known(g);
+            ItemStack tome = LibraryWork.tome(g);
+            boolean whole = tome != null && Enchanting.on(tome).size() == before && LibraryWork.known(g) == 0;
+            g.setMode(LibraryWork.BIND);
+            g.slots[0] = tome == null ? null : tome.copy();
+            g.changed = true;
+            for (int i = 0; i < 40; i++) step(0);
+            check(before == after && whole && LibraryWork.known(g) == before && g.slots[0] == null, "Arcane Librarium: keeps what it knows when saved, gives a tome with all of it when broken, and reads that again (" + before + " " + after + " " + whole + " " + LibraryWork.known(g) + ")");
+            String none = w.note(g);
+            g.filter[0] = book(Enchantment.sharpness, 5);
+            g.own = new NBTTagCompound();
+            check(none.contains("Make") && w.note(g).contains("not read"), "Arcane Librarium: says what it waits for (" + none + ", " + w.note(g) + ")");
+        } finally {
+            SoloThaum.Infuser.tester = null;
+        }
+    }
+
+    /** A tank to stand beside a machine. */
+    public static final class Tun extends TileEntityChest implements net.minecraftforge.fluids.IFluidHandler {
+
+        final net.minecraftforge.fluids.FluidTank tank = new net.minecraftforge.fluids.FluidTank(64_000);
+
+        @Override
+        public void updateEntity() {}
+
+        @Override
+        public int fill(ForgeDirection d, FluidStack f, boolean go) {
+            return tank.fill(f, go);
+        }
+
+        @Override
+        public FluidStack drain(ForgeDirection d, FluidStack f, boolean go) {
+            return f == null || !f.isFluidEqual(tank.getFluid()) ? null : tank.drain(f.amount, go);
+        }
+
+        @Override
+        public FluidStack drain(ForgeDirection d, int n, boolean go) {
+            return tank.drain(n, go);
+        }
+
+        @Override
+        public boolean canFill(ForgeDirection d, Fluid f) {
+            return true;
+        }
+
+        @Override
+        public boolean canDrain(ForgeDirection d, Fluid f) {
+            return true;
+        }
+
+        @Override
+        public net.minecraftforge.fluids.FluidTankInfo[] getTankInfo(ForgeDirection d) {
+            return new net.minecraftforge.fluids.FluidTankInfo[] { tank.getInfo() };
+        }
+    }
+
+    private TileEntityChest beside(TileMachineIO io, ForgeDirection d, TileEntityChest as) {
+        int x = io.xCoord + d.offsetX, y = io.yCoord + d.offsetY, z = io.zCoord + d.offsetZ;
+        t.world.setBlock(x, y, z, Blocks.chest, 2, 2);
+        if (as != null) t.world.setTileEntity(x, y, z, as);
+        return (TileEntityChest) t.world.getTileEntity(x, y, z);
+    }
+
+    private static int count(net.minecraft.inventory.IInventory c, ItemStack s) {
+        int n = 0;
+        for (int i = 0; i < c.getSizeInventory(); i++) if (c.getStackInSlot(i) != null && (s == null || TileMachine.same(c.getStackInSlot(i), s))) n += c.getStackInSlot(i).stackSize;
+        return n;
+    }
+
+    private void sides() {
+        TileSoloMachine b = solo(SoloKind.BENDER);
+        m = b;
+        // Its own sides are the world's, whichever way it looks
+        String bad = "";
+        for (int f = 2; f < 6; f++) {
+            java.util.Set<Integer> seen = new java.util.HashSet<>();
+            for (int s = 0; s < 6; s++) {
+                seen.add(Sides.of(f, s));
+                if (Sides.way(f, Sides.of(f, s)).ordinal() != s) bad += f + " " + s + "; ";
+            }
+            if (seen.size() != 6 || Sides.of(f, f) != 2 || Sides.of(f, 1) != 1) bad += f + "; ";
+        }
+        // before one that looks north (to -z) a player looks south: their left is east
+        check(bad.isEmpty() && Sides.of(2, 5) == 4 && Sides.of(2, 4) == 5 && Sides.of(5, 3) == 4, "Sides: left is a player's left who stands before it (" + bad + Sides.of(2, 5) + Sides.of(5, 3) + ")");
+
+        // Chest on top, machine, chest below
+        ItemStack iron = gregtech.api.util.GTOreDictUnificator.get(gregtech.api.enums.OrePrefixes.ingot, gregtech.api.enums.Materials.Iron, 1), plate = gregtech.api.util.GTOreDictUnificator.get(gregtech.api.enums.OrePrefixes.plate, gregtech.api.enums.Materials.Iron, 1);
+        fresh(3);
+        b.sides = null;
+        b.setCircuit(1);
+        int high = b.yCoord;
+        t.world.setBlockToAir(b.xCoord, high - 1, b.zCoord);
+        TileEntityChest over = beside(b, ForgeDirection.UP, null), under = beside(b, ForgeDirection.DOWN, null);
+        over.setInventorySlotContents(5, many(iron.copy(), 40));
+        over.setInventorySlotContents(6, new ItemStack(Blocks.dirt, 9));
+        b.changed = true;
+        for (int i = 0; i < 100; i++) step(0);
+        boolean still = count(over, iron) == 40 && b.job == null && b.sides == null;
+        check(still && b.canInsertItem(0, iron, 1) && b.canInsertItem(0, iron, 0), "Sides: until one is set, everything is as it was (" + still + ")");
+        Sides.set(b, 1, Sides.PULL);
+        Sides.set(b, 0, Sides.PUSH);
+        for (int i = 0; i < 3000 && (i < 60 || b.job != null); i++) step(0);
+        for (int i = 0; i < 12; i++) step(0);
+        check(count(over, iron) == 0 && count(over, null) == 9 && count(under, plate) == 40 && count(under, null) == 40, "Sides: it fetches 40 ingots from the chest on top, leaves the dirt, and puts 40 plates in the chest below (" + count(over, null) + " " + count(under, plate) + ")");
+        check(b.canInsertItem(0, iron, 1) && !b.canExtractItem(TileRecipeMachine.IN, plate, 1) && !b.canInsertItem(0, iron, 0) && b.canExtractItem(TileRecipeMachine.IN, plate, 0) && b.canInsertItem(0, iron, 3), "Sides: a side that takes gives nothing, one that gives takes nothing, the others do both");
+        Sides.set(b, 1, Sides.CLOSED);
+        check(b.getAccessibleSlotsFromSide(1).length == 0 && !b.canInsertItem(0, iron, 1) && b.getAccessibleSlotsFromSide(2).length > 0, "Sides: a closed side is shut");
+
+        // A chest of two blocks; what finds no room is not lost
+        Sides.set(b, 1, Sides.PULL);
+        ForgeDirection aside = ForgeDirection.EAST;
+        t.world.setBlockToAir(b.xCoord + 1, high - 1, b.zCoord);
+        t.world.setBlock(b.xCoord + 1, high - 1, b.zCoord, Blocks.chest, 2, 2);
+        TileEntityChest twin = (TileEntityChest) t.world.getTileEntity(b.xCoord + 1, high - 1, b.zCoord);
+        for (int i = 0; i < 27; i++) under.setInventorySlotContents(i, new ItemStack(Blocks.cobblestone, 64));
+        for (int i = 1; i < 27; i++) twin.setInventorySlotContents(i, new ItemStack(Blocks.cobblestone, 64));
+        for (int i = 0; i < 3; i++) over.setInventorySlotContents(i, many(iron.copy(), 64));
+        b.changed = true;
+        for (int i = 0; i < 6000 && (i < 60 || b.job != null || b.holding); i++) step(0);
+        int inside = count(b, iron), done = 0;
+        for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + b.outs(); i++) if (b.slots[i] != null) done += b.slots[i].stackSize;
+        check(count(twin, plate) == 64 && count(over, iron) + inside + done + 64 == 192, "Sides: both halves of a chest are filled, and what has no room waits in the machine (" + count(twin, plate) + " there, " + done + " in it, " + inside + " and " + count(over, iron) + " ingots)");
+        // saved
+        byte[] was = b.sides.clone();
+        NBTTagCompound tag = new NBTTagCompound();
+        b.writeToNBT(tag);
+        b.sides = null;
+        b.readFromNBT(tag);
+        check(Arrays.equals(was, b.sides) && !new NBTTagCompound().hasKey("Sides"), "Sides: saved and loaded");
+        t.world.setBlockToAir(b.xCoord + 1, high - 1, b.zCoord);
+        t.world.setBlockToAir(b.xCoord, high - 1, b.zCoord);
+        t.world.setBlockToAir(b.xCoord, high + 1, b.zCoord);
+
+        // Machine to machine: plates from a bender to a lathe-side neighbour that takes them
+        fresh(3);
+        b.sides = null;
+        b.setCircuit(1);
+        MachineShots.solo(t.world, b.xCoord + 1, high, b.zCoord, SoloKind.BENDER, 2);
+        TileSoloMachine next = (TileSoloMachine) t.world.getTileEntity(b.xCoord + 1, high, b.zCoord);
+        SoloSelfTest.fresh(next);
+        SoloSelfTest.tier(next, 3);
+        next.owner = SoloSelfTest.OWNER;
+        next.sides = null;
+        next.setCircuit(1);
+        ItemStack two = gregtech.api.util.GTOreDictUnificator.get(gregtech.api.enums.OrePrefixes.stick, gregtech.api.enums.Materials.Iron, 1);
+        b.slots[TileRecipeMachine.IN] = many(two.copy(), 5);
+        b.slots[0] = many(iron.copy(), 1); // its own parts stay its own
+        b.redstone = 0;
+        Sides.set(b, Sides.of(b.facing, aside.ordinal()), Sides.PUSH);
+        Sides.set(next, Sides.of(next.facing, aside.getOpposite().ordinal()), Sides.IN);
+        boolean mayIn = next.canInsertItem(0, two, aside.getOpposite().ordinal());
+        for (int i = 0; i < 12; i++) Sides.move(tick(b));
+        int over2 = count(next, two), back = count(b, two), own = count(b, iron);
+        check(mayIn ? over2 == 5 && back == 0 && own == 1 : over2 == 0 && back == 5, "Sides: one machine hands its products to the next, and never its own parts (" + mayIn + " " + over2 + " " + back + " " + own + ")");
+        next.sides = b.sides = null;
+        Arrays.fill(next.slots, 0, TileRecipeMachine.IN, null);
+        next.slots[TileRecipeMachine.IN] = many(iron.copy(), 7);
+        b.slots[0] = b.slots[TileRecipeMachine.IN] = null;
+        Sides.set(b, Sides.of(b.facing, aside.ordinal()), Sides.PULL);
+        for (int i = 0; i < 12; i++) Sides.move(tick(b));
+        check(count(b, iron) == 7 && count(next, iron) == 0, "Sides: or it fetches what the other one made (" + count(b, iron) + ")");
+        t.world.setBlockToAir(b.xCoord + 1, high, b.zCoord);
+
+        // Several barrels in one tag: each output finds the one that holds it, whichever comes first
+        Fluid water = net.minecraftforge.fluids.FluidRegistry.WATER, lava = net.minecraftforge.fluids.FluidRegistry.LAVA;
+        String one = "late empty", other = "late lava", sc = b.scope();
+        ChannelRig.fluid(t.world, b.xCoord + 4, high, b.zCoord, SoloSelfTest.OWNER, one, null);
+        ChannelRig.fluid(t.world, b.xCoord + 5, high, b.zCoord, SoloSelfTest.OWNER, other, new FluidStack(lava, 5));
+        b.setTag(TileRecipeMachine.TAG_FLUID_OUT, one + ", " + other);
+        b.fluidOut[0] = new FluidStack(lava, 100);
+        b.fluidOut[1] = new FluidStack(water, 200);
+        b.giveOut();
+        long lavas = com.valier.tweaks.storage.ChannelAccess.fluidHeld(sc, other), waters = com.valier.tweaks.storage.ChannelAccess.fluidHeld(sc, one);
+        check(lavas == 105 && waters == 200 && b.fluidOut[0] == null && b.fluidOut[1] == null, "Tags: \"" + b.tags[TileRecipeMachine.TAG_FLUID_OUT] + "\" sends each fluid to its own barrel, the empty one takes the new one (" + lavas + " " + waters + ")");
+        b.setTag(TileRecipeMachine.TAG_FLUID_OUT, "");
+
+        // Fluids: one tank to it, one from it
+        TileSoloMachine e = solo(SoloKind.LECTERN);
+        m = e;
+        fresh(3);
+        e.sides = null;
+        Fluid xp = Enchanting.experience();
+        Tun from = (Tun) beside(e, ForgeDirection.WEST, new Tun()), to = (Tun) beside(e, ForgeDirection.SOUTH, new Tun());
+        from.tank.setFluid(new FluidStack(xp, 9000));
+        e.fluidOut[0] = new FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER, 3000);
+        Sides.set(e, 6 + Sides.of(e.facing, ForgeDirection.WEST.ordinal()), Sides.PULL);
+        Sides.set(e, 6 + Sides.of(e.facing, ForgeDirection.SOUTH.ordinal()), Sides.PUSH);
+        for (int i = 0; i < 12; i++) Sides.move(tick(e));
+        check(Enchanting.poured(e, xp) == 9000 && from.tank.getFluidAmount() == 0 && to.tank.getFluidAmount() == 3000 && to.tank.getFluid().getFluid() == net.minecraftforge.fluids.FluidRegistry.WATER && (e.fluidOut[0] == null || e.fluidOut[0].amount == 0),
+            "Sides: fluids too, from one tank and into another (" + Enchanting.poured(e, xp) + " " + to.tank.getFluidAmount() + ")");
+        check(e.fill(ForgeDirection.SOUTH, new FluidStack(xp, 100), false) == 0 && e.fill(ForgeDirection.WEST, new FluidStack(xp, 100), false) == 100 && e.canInsertItem(0, new ItemStack(net.minecraft.init.Items.book), 3), "Sides: fluids and items have sides of their own");
+        e.sides = null;
+
+        // A large one: at its hatches
+        TileGrandMachine g = stand(GrandKind.LIBRARIUM);
+        fresh(3);
+        int[] faces = TileMachine.faces(g.shape(), g.length, g.facing);
+        int doors = 0;
+        TileEntityChest at = null;
+        ForgeDirection way = null;
+        for (int i = 0; i < faces.length; i += 5) {
+            ForgeDirection d = ForgeDirection.getOrientation(faces[i + 3]);
+            TileEntity te = t.world.getTileEntity(g.xCoord + faces[i] - d.offsetX, g.yCoord + faces[i + 1] - d.offsetY, g.zCoord + faces[i + 2] - d.offsetZ);
+            if (!(te instanceof TileMachineIO) || ((TileMachineIO) te).machine() != g) continue;
+            doors++;
+            if (at == null && !(te instanceof TileMachine) && d.offsetY == 0 && ((TileMachineIO) te).lets(TileMachineIO.ITEM_IN) && t.world.isAirBlock(te.xCoord + d.offsetX, te.yCoord, te.zCoord + d.offsetZ)) {
+                way = d;
+                at = beside((TileMachineIO) te, d, null);
+            }
+        }
+        if (at != null) {
+            at.setInventorySlotContents(0, book(Enchantment.sharpness, 5));
+            Sides.set(g, Sides.of(g.facing, way.ordinal()), Sides.PULL);
+            for (int i = 0; i < 40; i++) step(0);
+        }
+        check(at != null && LibraryWork.known(g) == 1 && at.getStackInSlot(0) == null, "Sides: a multiblock fetches through its hatches (" + doors + " doors, " + way + ", knows " + LibraryWork.known(g) + ")");
+
+        // What it costs the server
+        b = solo(SoloKind.BENDER);
+        m = b;
+        fresh(3);
+        double[] each = new double[3];
+        TileEntityChest full = beside(b, ForgeDirection.UP, null);
+        for (int i = 0; i < 27; i++) full.setInventorySlotContents(i, new ItemStack(Blocks.wool, 64, i % 16));
+        for (int round = 0; round < 2; round++) for (int k = 0; k < 3; k++) {
+            b.sides = null;
+            if (k > 0) Sides.set(b, 1, k == 1 ? Sides.IN : Sides.PULL);
+            nanos = steps = 0;
+            for (int i = 0; i < 20_000; i++) step(0);
+            each[k] = nanos / 1000.0 / steps;
+        }
+        SelfTest.log(String.format("TPS Sides: an idle machine %.3f us a tick, with a side set %.3f, fetching from a full chest it wants nothing of %.3f", each[0], each[1], each[2]));
+        check(each[1] < each[0] + .5 && each[2] < each[0] + 5, "Sides: they cost next to nothing");
+        b.sides = null;
+    }
+
+    private static TileMachine tick(TileMachine q) {
+        q.clock++;
+        return q;
     }
 }

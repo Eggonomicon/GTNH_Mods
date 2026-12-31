@@ -7,7 +7,6 @@ import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
 import com.valier.tweaks.LootSpawners;
@@ -22,11 +21,6 @@ import cpw.mods.fml.relauncher.SideOnly;
  * GregTech, AE2 and the like reach what it holds ({@link TileSatchelDock}).
  */
 public class BlockSatchelDock extends BlockContainer {
-
-    @SideOnly(Side.CLIENT)
-    private IIcon side, bottom;
-    @SideOnly(Side.CLIENT)
-    private IIcon[] top;
 
     public BlockSatchelDock() {
         super(Material.iron);
@@ -44,17 +38,33 @@ public class BlockSatchelDock extends BlockContainer {
     @Override
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister r) {
-        side = r.registerIcon(ValierTweaks.MODID + ":satchel_dock_side");
-        bottom = r.registerIcon(ValierTweaks.MODID + ":satchel_dock_bottom");
-        top = new IIcon[] { r.registerIcon(ValierTweaks.MODID + ":satchel_dock_top"),
-            r.registerIcon(ValierTweaks.MODID + ":satchel_dock_top_satchel"), r.registerIcon(ValierTweaks.MODID + ":satchel_dock_top_flask") };
-        blockIcon = side;
+        blockIcon = r.registerIcon(ValierTweaks.MODID + ":pipe_plate"); // as it breaks
+    }
+
+    /** 2.30.0: an altar on players' computers ({@code client.RenderArcaneBlock}); it still bears torches and covers. */
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
     }
 
     @Override
-    @SideOnly(Side.CLIENT)
-    public IIcon getIcon(int s, int meta) {
-        return s == 1 ? top[Math.max(0, Math.min(2, meta))] : s == 0 ? bottom : side;
+    public boolean renderAsNormalBlock() {
+        return false;
+    }
+
+    @Override
+    public boolean isNormalCube(net.minecraft.world.IBlockAccess w, int x, int y, int z) {
+        return true;
+    }
+
+    @Override
+    public boolean isSideSolid(net.minecraft.world.IBlockAccess w, int x, int y, int z, net.minecraftforge.common.util.ForgeDirection side) {
+        return true;
+    }
+
+    @Override
+    public int getRenderType() {
+        return com.valier.tweaks.ModBlocks.arcaneRender;
     }
 
     @Override

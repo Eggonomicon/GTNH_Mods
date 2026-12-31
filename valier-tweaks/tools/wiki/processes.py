@@ -225,6 +225,8 @@ WORK = {
     "thaumic_essentia_smeltery": ([], ["Essentia", "Magical Fuel"], "From whole loads of items and fluids."),
     "starfall_altar": (["Life Essence"], ["Ore"], "It calls the meteors of Blood Magic's ritual."),
     "everbloom_conservatory": (["Water"], [], "Any fertilizer makes it quicker."),
+    "arcane_librarium": (["Enchanted Book", "Mana", "Life Essence", "Essentia", "Liquid XP"], [], "Knows every enchantment it has read, and writes it on anything."),
+    "crimson_chalice": (["Life Essence"], [], "Everything Blood Magic's altar makes, at every tier, and the Ritual of the Binding."),
     "moonshade_distillery": (["Essentia", "Water", "Life Essence", "Mana"], [], "All the alchemy in the pack: crucible recipes, witches' brews, blood alchemy, petals and potions."),
     "waning_vault": ([], ["Radon", "Helium"], "From decaying dusts."),
     "astral_worldheart": (["Plasma"], ["Plasma"], ""), "empyrean_crown": ([], ["Plasma"], "And metals, ingots and molten metals."),
@@ -299,7 +301,7 @@ GROUPS = {
     "Circuits and assembly": "runic_laser_engraver runic_pcb_factory bloom_chamber rime_condenser arcane_circuit_line runelight_chipworks lumen_component_line prismatic_assembler arcane_molecular_assembler astral_pattern_loom parcel_loom aurora_atelier celestial_beam_line aether_wyrm_spire",
     "Research and matter": "astral_material_scanner crystal_data_bank astral_mnemonic_engine astral_research_station arcane_assembly_line astral_procession sable_scriptorium arcane_copier aether_matter_array aether_orrery astral_nanoforge arcane_particle_cyclotron prism_inverter",
     "Space and the last ages": "ascendant_pillar aether_elevator_relay starward_dock starfall_altar astral_prism astral_worldheart celestial_collider stillpoint_forge aether_harmony_feeder stellar_fuel_chalice empyrean_crown",
-    "Around the base": "arcane_cleanroom zephyr_sanctum grout_spire thaumic_essentia_smeltery moonshade_distillery",
+    "Around the base": "arcane_cleanroom zephyr_sanctum grout_spire thaumic_essentia_smeltery moonshade_distillery arcane_librarium crimson_chalice",
 }
 
 # Floor plans, seen from above, one square a block: (name, width, depth, [(number, machine, what it does, x, z, wide, deep)], [words in the aisles: (text, x, z)]).

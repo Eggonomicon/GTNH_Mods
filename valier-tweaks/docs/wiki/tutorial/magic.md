@@ -8,7 +8,7 @@ Every machine of ours can run at two, three or four times its speed. That costs 
 ## Two sources
 
 1. The [Ember Well](ember_well.md) draws Ember Shards out of the ground: one every 20 seconds, four times as fast on steam.
-2. The [Aetheric Condenser](aetheric_condenser.md) makes the Thaumcraft shard you pick: one every 30 seconds, four times as fast on steam. **Order** saves the most ordinary fuel, **Fire** gives the most charge.
+2. The [Aetheric Condenser](aetheric_condenser.md) makes the Thaumcraft shard you pick: one every 30 seconds, and faster on steam. **Order** saves the most ordinary fuel, **Fire** gives the most charge.
 
 ## Lead it to the machines
 

@@ -341,13 +341,13 @@ public class ItemBlockGrand extends ItemBlock {
         }
         if (k == GrandKind.QUANTUM) {
             tip.add(g + "ZPM+ | Computation for your team's wireless network, from the circuits of a computer rack.");
-            tip.add(l + "Twice what each gives in a Quantum Computer. No vents, no heat, nothing wears.");
+            tip.add(l + "No vents, no heat, nothing wears.");
             tip.add(l + "On magic 2, 3 or 4 times the computation for the same EU.");
             return;
         }
         if (k == GrandKind.DECAY) {
             tip.add(g + "EV+ | Neptunium, protactinium and radium dusts decay in loads of 576, in seconds.");
-            tip.add(l + "512 EU a dust, half of what a Decay Warehouse takes, and no store to fill first.");
+            tip.add(l + "512 EU a dust, and no store to fill first.");
             tip.add(l + "Radium leaves 25 mB of helium a dust, and up to 3 times that on magic.");
             return;
         }
@@ -358,7 +358,7 @@ public class ItemBlockGrand extends ItemBlock {
             return;
         }
         if (k == GrandKind.LEYHEART) {
-            tip.add(g + "HV+ | Drinks essentia of any kind for twice the EU of GregTech's Magical Energy Absorber.");
+            tip.add(g + "HV+ | Drinks essentia of any kind and makes EU of it.");
             tip.add(l + "Up to 16 A of its core's voltage, 64 A on magic. Tubes, or essentia barrels by the Magic tag.");
             tip.add(l + "Power leaves by the front, or with a LuV core goes to your wireless network.");
             return;
@@ -382,9 +382,21 @@ public class ItemBlockGrand extends ItemBlock {
             return;
         }
         if (k == GrandKind.EVERBLOOM) {
-            tip.add(g + "MV+ | CropsNH's Industrial Farm with every unit, in one hall. Six beds, each at least twice its best, for less EU.");
+            tip.add(g + "MV+ | CropsNH's Industrial Farm with every unit, in one hall. Six beds.");
             tip.add(l + "A stack of 64 seeds of one strain fills all six beds. Up to six strains share them. The seeds are kept.");
             tip.add(l + "Every strain gets the climate it likes best. Water it, and give it any fertilizer for more.");
+            return;
+        }
+        if (k == GrandKind.LIBRARIUM) {
+            tip.add(g + "HV+ | All the pack's enchanting in one hall. A book it has read is known for good, and written on nine things at once.");
+            tip.add(l + "Its ink is what you give it: mana from a pool beside it, life essence, essentia or liquid experience.");
+            tip.add(l + "Exalt goes past the highest level: one more with an EV core, two with LuV, three with UV.");
+            return;
+        }
+        if (k == GrandKind.CHALICE) {
+            tip.add(g + "MV+ | Blood Magic's altar at every tier and the Ritual of Binding, up to 64 at once.");
+            tip.add(l + "Life essence from its tank, then from your own network. Fill network pours the tank into it, no orb needed.");
+            tip.add(l + "A Duskbell Arena on Altar within 8 blocks fills it with life essence.");
             return;
         }
         if (k == GrandKind.MOONSHADE) {
@@ -394,56 +406,56 @@ public class ItemBlockGrand extends ItemBlock {
             return;
         }
         if (k == GrandKind.STARFALL) {
-            tip.add(g + "IV+ | Calls Blood Magic's meteors by the same focus, for half the life essence. Nothing lands in the world.");
-            tip.add(l + "Two and a half times the ore of the ritual's best meteor, and no stone. Each core above IV doubles how many fall at once.");
+            tip.add(g + "IV+ | Calls Blood Magic's meteors by the same focus. Nothing lands in the world.");
+            tip.add(l + "All ore and no stone. Each core above IV doubles how many fall at once.");
             tip.add(l + "Life essence from its tank, then from your own network. It needs the open sky.");
             return;
         }
         if (k == GrandKind.CROWN) {
             tip.add(g + "UMV+ | The Forge of the Gods and its four modules in one: smelts, melts, makes plasma, quark gluon plasma and magmatter.");
             tip.add(l + "It ascends seven times by what the forge's upgrades ask for. The offerings stay in it and come back when it is broken.");
-            tip.add(l + "No fuel, no shards, no milestones. Half the time, and overclocks cost no more EU.");
+            tip.add(l + "No fuel, no shards, no milestones. Overclocks cost no more EU.");
             return;
         }
         if (k == GrandKind.ECLIPSE) {
-            tip.add(g + "UIV+ | Both antimatter machines in one: twice the growth, half the EU and fluids, and a reserve that never shrinks.");
+            tip.add(g + "UIV+ | Both antimatter machines in one, and a reserve that never shrinks.");
             tip.add(l + "Grow makes antimatter from protomatter. Power turns the growth into EU as it comes and keeps the reserve.");
             tip.add(l + "It pays from and to your team's wireless EU network.");
             return;
         }
         if (k == GrandKind.DAYSTAR) {
-            tip.add(g + "UEV+ | The Dyson Swarm Ground Unit in 9 x 9 blocks, for twice the EU a module.");
-            tip.add(l + "No computer, half the modules lost, half the coolant, and full sun in any dimension.");
+            tip.add(g + "UEV+ | The Dyson Swarm Ground Unit in 9 x 9 blocks.");
+            tip.add(l + "No computer, few modules lost, and full sun in any dimension.");
             tip.add(l + "Power leaves by the front or goes to your wireless network. Recall gives the modules back.");
             return;
         }
         if (k == GrandKind.STARDOCK) {
             tip.add(g + "UV+ | The Space Elevator's Assembler, Mining and Pumping modules in one, and no elevator.");
-            tip.add(l + "At least twice as fast as GregTech's best for its core, for half the EU or less.");
+            tip.add(l + "A better core flies more at once.");
             tip.add(l + "What lies under Make decides: a space part, a cell of a fluid, or an ore.");
             return;
         }
         if (k == GrandKind.STILLPOINT) {
             tip.add(g + "UMV+ | Every recipe of the five Bose-Einstein machines, straight from molten fluids and parts.");
-            tip.add(l + "Twice as fast as those with the same nanites, for half the EU.");
+            tip.add(l + "Nanites set its pace.");
             tip.add(l + "Nanites stay in it. More of them make it faster, up to 30,720. Better ones do every step.");
             return;
         }
         if (k == GrandKind.CHIPWORKS) {
             tip.add(g + "UHV+ | Every circuit of the Nanochip Assembly Complex, straight from its real parts.");
-            tip.add(l + "Half the EU that one takes with all of its bonuses at once, and no modules, conveyors or colours.");
+            tip.add(l + "No modules, conveyors or colours.");
             tip.add(l + "Put the circuit under Make. Its parts go to drawers inside, up to 21 kinds.");
             return;
         }
         if (k == GrandKind.COLLIDER) {
             tip.add(g + "UV+ | The recipes of the Beam Crafter, with the particles of the Large Hadron Collider made on the spot.");
-            tip.add(l + "40% of the EU the particles take in GregTech's at its cheapest, and no beam to aim.");
+            tip.add(l + "No beam to aim.");
             tip.add(l + "64 CMS, ATLAS, ALICE and LHCb casings in the middle tray open the kinds of their detectors. They stay.");
             return;
         }
         if (k == GrandKind.PLASMA) {
-            tip.add(g + "UIV+ | The recipes of the Transcendent Plasma Mixer and the Plasma Forge, for 80% of the EU in 40% of the time.");
-            tip.add(l + "Catalyst at half price from the first recipe on. 16 heating coils go in the middle tray to forge.");
+            tip.add(g + "UIV+ | The recipes of the Transcendent Plasma Mixer and the Plasma Forge.");
+            tip.add(l + "16 heating coils go in the middle tray to forge.");
             tip.add(l + "Pays from your team's wireless EU network if that holds enough, and from cables if not.");
             return;
         }

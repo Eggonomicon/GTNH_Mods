@@ -34,7 +34,7 @@ The whole story, step by step: [Making your first copy](mass.md).
 | --- | --- | --- | --- | --- | --- |
 | At once | 20 | 24 | 28 | 32 | 36 |
 
-One recipe takes 40% of the time and 70% of the EU a tick that GregTech lists.
+One recipe takes 40% of the time and 70% of the EU a tick that NEI shows.
 
 ## When it stops
 

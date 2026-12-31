@@ -54,6 +54,11 @@ abstract class GuiRecipeMachine extends GuiMachine {
         else for (int i = 0; i < out; i++) tanks.add(new Gauge(222 + i % 3 * 10, GAUGE_Y + i / 3 * 14, 8, 12, "Out" + i));
     }
 
+    @Override
+    boolean hasSides() {
+        return true;
+    }
+
     private final String[] modes;
     private final int colour;
 
@@ -101,10 +106,15 @@ abstract class GuiRecipeMachine extends GuiMachine {
         redstone(236, 106);
         Widget circuit = add(215, 106, 18, 18, b -> send(MachineMenu.CIRCUIT, b == 0 ? 1 : b == 1 ? -1 : 0, 0));
         circuit.visible = () -> main() && visibleFilters() > 0;
-        circuit.text = () -> i("Circuit") == 0 ? "-" : String.valueOf(i("Circuit"));
+        // 2.30.0: a real circuit's picture, with its number
+        if (com.valier.tweaks.machine.SoloMenu.circuit(1) != null) {
+            circuit.item = () -> com.valier.tweaks.machine.SoloMenu.circuit(i("Circuit"));
+            circuit.overlay = () -> i("Circuit") == 0 ? "" : String.valueOf(i("Circuit"));
+        } else circuit.text = () -> i("Circuit") == 0 ? "-" : String.valueOf(i("Circuit"));
         circuit.wheel = d -> send(MachineMenu.CIRCUIT, d, 0);
         circuit.tip = () -> lines(EnumChatFormatting.WHITE + (i("Circuit") == 0 ? "No programmed circuit" : "Programmed circuit " + i("Circuit")),
-            "As if that circuit were in it.", EnumChatFormatting.GRAY + "Click or wheel: next. Right-click: back.");
+            "NEI shows the circuit a recipe wants: set its", "number here. It takes no slot and no item.", EnumChatFormatting.GRAY + "Click or wheel: next. Right-click: back. Middle: none.",
+            EnumChatFormatting.GRAY + "Or click with a circuit in your hand.");
         if (modes.length == 0) return;
         Widget mode = add(178, 106, 36, 18, b -> send(MachineMenu.MODE, 0, 0));
         mode.visible = this::main;

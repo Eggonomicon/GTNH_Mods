@@ -11,7 +11,7 @@ import json, os, re, sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, 'src/main/resources/assets/valiertweaks/guidenh/_en_us')
 DUMP = sys.argv[1]
-OWN = {'skywell': 'arcane_skywell', 'foresters_bench': 'foresters_bench', 'splice_bench': 'splice_bench', 'soul_vessel': 'soul_vessel', 'veil_painter': 'veil_painter',
+OWN = {'skywell': 'arcane_skywell', 'foresters_bench': 'foresters_bench', 'splice_bench': 'splice_bench', 'soul_vessel': 'soul_vessel', 'veil_painter': 'veil_painter', 'lectern': 'arcane_lectern',
        'nightward': 'nightward', 'aegis_locker': 'locker', 'dewglass_lab': 'bio', 'echo_sounder': 'survey', 'lumen_bridge': 'transfer', 'caldera': 'geothermal'}
 AMPS = '| | x1 | x2 | x3 | x4 |\n| --- | --- | --- | --- | --- |\n| Amps out of the front | 4 | 8 | 12 | 16 |\n\nThe fuel lasts just as long at x4: the magic pays for the rest. Use wire that carries the amps.'
 CELLS = [('Fluids by pipe', 'Fluids go in and out by pipe, tag or barrel. The one to begin with.'), ('Fluids in cells', 'For recipes with three fluids or more: the extra ones come in cells. Put empty cells in as NEI shows.')]
@@ -383,7 +383,7 @@ def page(n):
 GROUPS = [('Metal and parts', 'bender lathe wiremill extruder material_press press cutter rolling_machine plating_machine unpackager packaging_unit sledgehammer'),
           ('Ore and heat', 'grinder ore_washer thermal_centrifuge electromagnetic_separator sifter electric_furnace alloy_smelter arc_furnace blender compressor polarizer recycler ray_oven void_freezer void_compressor'),
           ('Fluids and chemistry', 'chemical_reactor electrolyzer centrifuge distillery extractor chemical_bath autoclave brewer fermenter fluid_heater fluid_cooler canner dehydrator skywell siphon salt_processor cold_trap'),
-          ('Making things', 'assembler circuit_assembler laser_engraver worktable printer foresters_bench splice_bench soul_vessel veil_painter glyph_carver inlay_bench frost_parlour'),
+          ('Making things', 'assembler circuit_assembler laser_engraver worktable printer foresters_bench splice_bench soul_vessel veil_painter lectern glyph_carver inlay_bench frost_parlour'),
           ('Magic', 'essentia_transposer infuser rune_siphon'),
           ('Bees, crops and algae', 'apiary crop_manager seed_press crossing_basin gene_stylus seed_loom bacterial_vat dewglass_lab algae_reactor'),
           ('Scanning and matter', 'analyzer replicator amplifabricator mass_fabricator prospector echo_sounder rock_breaker'),

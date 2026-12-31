@@ -76,6 +76,8 @@ abstract class SoloWork {
                 return Loader.isModLoaded("Forestry") ? new ForesterWork() : null;
             case SPLICER:
                 return Loader.isModLoaded("EnderIO") ? new SpliceWork() : null;
+            case LECTERN:
+                return new LecternWork();
             case SOUL_VESSEL:
             case PAINTER:
                 return Loader.isModLoaded("EnderIO") ? new SoulWork(k == SoloKind.SOUL_VESSEL) : null;

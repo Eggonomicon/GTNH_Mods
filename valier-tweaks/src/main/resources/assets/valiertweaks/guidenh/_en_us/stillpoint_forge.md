@@ -22,9 +22,9 @@ Builds the parts of the last machines from molten fluids that are held perfectly
 
 ## Why build it
 
-- **Twice as fast** as GregTech's with the same nanites, for **half the EU**.
+- **Nanites set the pace.** More of them work faster.
 - **No condensate to store or guide.** The molten fluids go in as they are, and nothing clogs.
-- **Better nanites are never slower.** In GregTech's, each grade above what a step asks for halves the speed.
+- **Better nanites are never slower**, even where a step asks for less.
 - **567 blocks of space**. GregTech's Observation Array alone is 61 blocks wide.
 
 ## Nanites are its speed

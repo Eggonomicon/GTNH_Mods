@@ -54,6 +54,41 @@ public final class ChannelAccess {
     }
 
     /** Puts s in; returns how many it took. */
+    /** 2.30.0: several names in the order to fill them for this: the barrels that hold it before the empty ones, so that two products never take each other's place. */
+    public static String[] forItem(String scope, String[] names, ItemStack s) {
+        if (names.length < 2) return names;
+        return sort(names, n -> {
+            BarrelStore b = items(scope, n);
+            ItemStack has = b == null || b.item == null || b.available(true) <= 0 && !b.locked ? null : b.item;
+            return b == null ? 1 : has == null ? 2 : has.getItem() == s.getItem() && has.getItemDamage() == s.getItemDamage() && ItemStack.areItemStackTagsEqual(has, s) ? 0 : 1;
+        });
+    }
+
+    public static String[] forFluid(String scope, String[] names, FluidStack f) {
+        if (names.length < 2) return names;
+        return sort(names, n -> {
+            TankStore t = tank(BlockTankBarrel.FLUID, scope, n);
+            return t == null ? 1 : t.what == null ? 2 : TankStore.same(t.what, f) ? 0 : 1;
+        });
+    }
+
+    /** As they are, unless one of them has it: then those that are empty (2) come last. */
+    private static String[] sort(String[] names, java.util.function.ToIntFunction<String> is) {
+        int[] k = new int[names.length];
+        boolean held = false, empty = false;
+        for (int i = 0; i < k.length; i++) {
+            k[i] = is.applyAsInt(names[i]);
+            held |= k[i] == 0;
+            empty |= k[i] == 2;
+        }
+        if (!held || !empty) return names;
+        String[] out = new String[k.length];
+        int n = 0;
+        for (int i = 0; i < k.length; i++) if (k[i] != 2) out[n++] = names[i];
+        for (int i = 0; i < k.length; i++) if (k[i] == 2) out[n++] = names[i];
+        return out;
+    }
+
     public static int putItem(String scope, String name, ItemStack s) {
         BarrelStore b = items(scope, name);
         return b == null || s == null ? 0 : (int) b.insert(s, s.stackSize, false);

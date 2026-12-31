@@ -8,7 +8,7 @@ navigation:
 
 # [Grout Spire](grout_spire.md)
 
-GregTech's Concrete Backfiller, rebuilt: **two and a half times as fast for a third of the EU**, and it needs no mining pipe. It fills old quarries, shafts and caves with concrete, so that nothing spawns down there.
+It fills holes with concrete, as GregTech's Concrete Backfiller does. It needs no mining pipe. It fills old quarries, shafts and caves with concrete, so that nothing spawns down there.
 
 ## Filling a pit
 

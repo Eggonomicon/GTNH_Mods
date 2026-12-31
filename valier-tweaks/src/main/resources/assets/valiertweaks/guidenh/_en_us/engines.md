@@ -8,7 +8,7 @@ navigation:
 
 # Large engines
 
-They burn liquid fuel for a whole base. Each makes twice the EU of GregTech's large engine, gets a tenth more from every mB, and uses the lubricant, oxygen and air of one.
+They burn liquid fuel for a whole base. They burn the same fuels as GregTech's large engines, with lubricant and oxygen or air.
 
 | Engine | Burns | EU a tick | With oxygen | Lowest core |
 | --- | --- | --- | --- | --- |

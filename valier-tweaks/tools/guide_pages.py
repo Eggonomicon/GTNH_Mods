@@ -217,7 +217,7 @@ def grands(out):
         s += '## Running it\n\n' + ''.join('%d. %s\n' % (a + 1, bold(x)) for a, x in enumerate(w[3])) + '\n'
         if each:
             s += '| Core | ' + ' | '.join(['None, LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV']) + ' |\n| --- |' + ' --- |' * 8 + '\n| At once |' + ''.join(' %d |' % (each * (a + 2)) for a in range(8))
-            s += '\n\nOne recipe takes %d%% of the time and %d%% of the EU a tick that GregTech lists.\n\n' % (round(float(time) * 100), round(float(power) * 100))
+            s += '\n\nOne recipe takes %d%% of the time and %d%% of the EU a tick that NEI shows.\n\n' % (round(float(time) * 100), round(float(power) * 100))
         s += '## When it stops\n\n' + ''.join('- %s\n' % bold(x) for x in w[4]) + '\n'
         letters, names = 'BFGKH', 'CFGSH'
         ks = [k for k in range(5) if any(letters[k] in r for h in l for r in h)]

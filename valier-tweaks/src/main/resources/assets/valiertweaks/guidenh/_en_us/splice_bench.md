@@ -12,7 +12,7 @@ navigation:
 
 <ItemImage id="valiertweaks:arcane_machine_8:2"/> <ItemLink id="valiertweaks:arcane_machine_8:2"/>
 
-Four of EnderIO's machines in one block. **Nothing wears out**, every recipe costs **half the energy** or less, and up to **64** are done at once.
+Four of EnderIO's machines in one block. **Nothing wears out**, and up to **64** are done at once.
 
 | Choose | Give it | Good to know |
 | --- | --- | --- |

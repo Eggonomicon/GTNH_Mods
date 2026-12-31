@@ -275,7 +275,7 @@ public abstract class TileRecipeMachine extends TileMachine {
     /** To the barrels for what it makes, at once; how many went. */
     int away(ItemStack s) {
         int went = 0;
-        if (!tags[TAG_OUT].isEmpty()) for (String n : names(tags[TAG_OUT])) if (s.stackSize > went) {
+        if (!tags[TAG_OUT].isEmpty()) for (String n : ChannelAccess.forItem(scope(), names(tags[TAG_OUT]), s)) if (s.stackSize > went) {
             ItemStack left = s.copy();
             left.stackSize -= went;
             went += ChannelAccess.putItem(scope(), n, left);
@@ -335,7 +335,7 @@ public abstract class TileRecipeMachine extends TileMachine {
         if (!tags[TAG_OUT].isEmpty()) for (int i = IN; i < IN + outs(); i++) {
             if (slots[i] == null) continue;
             if (sc == null) sc = scope();
-            for (String n : names(tags[TAG_OUT])) {
+            for (String n : ChannelAccess.forItem(sc, names(tags[TAG_OUT]), slots[i])) {
                 int went = ChannelAccess.putItem(sc, n, slots[i].copy());
                 if (went <= 0) continue;
                 changed = true;
@@ -349,7 +349,7 @@ public abstract class TileRecipeMachine extends TileMachine {
         if (!tags[TAG_FLUID_OUT].isEmpty()) for (int i = 0; i < fluidOut.length; i++) {
             if (fluidOut[i] == null) continue;
             if (sc == null) sc = scope();
-            for (String n : names(tags[TAG_FLUID_OUT])) {
+            for (String n : ChannelAccess.forFluid(sc, names(tags[TAG_FLUID_OUT]), fluidOut[i])) {
                 int went = ChannelAccess.putFluid(sc, n, fluidOut[i].copy());
                 fluidOut[i].amount -= went;
                 if (fluidOut[i].amount > 0) {

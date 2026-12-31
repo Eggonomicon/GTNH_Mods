@@ -8,7 +8,7 @@ navigation:
 
 # [Earthfire Retort](earthfire_retort.md)
 
-GregTech's charcoal pile, in a closed oven. **One Brittle Charcoal per log**, two and a half times as fast as a pile, without digging, fire, fuel or EU.
+GregTech's charcoal pile, in a closed oven. **One Brittle Charcoal per log**, without digging, fire, fuel or EU.
 
 ## Your first charcoal
 

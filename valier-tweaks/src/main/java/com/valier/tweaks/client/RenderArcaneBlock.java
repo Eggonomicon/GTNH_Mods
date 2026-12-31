@@ -22,7 +22,7 @@ import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
 public class RenderArcaneBlock implements ISimpleBlockRenderingHandler {
 
     private static ArtModel model(Block b) {
-        return ArtModel.of(b == ModBlocks.lootSpawner ? "loot_spawner" : b == ModBlocks.arcaneChest ? "arcane_chest" : "xp_crafter");
+        return ArtModel.of(b == ModBlocks.lootSpawner ? "loot_spawner" : b == ModBlocks.arcaneChest ? "arcane_chest" : b == ModBlocks.satchelDock ? "satchel_dock" : "xp_crafter");
     }
 
     @Override
@@ -72,6 +72,37 @@ public class RenderArcaneBlock implements ISimpleBlockRenderingHandler {
             ArtModel m = ArtModel.of("loot_spawner");
             if (m != null) m.live(te.getWorldObj(), te.xCoord, te.yCoord, te.zCoord, x, y, z, partial, ArtModel.facing(2), false, true, 0);
             HallFx.soul(te, x, y, z, partial, 0xB064FF, 2.2 / 16, .3, .95);
+        }
+    }
+
+    /** 2.30.0: what is docked floats and turns over its bed of light. */
+    public static class Dock extends TileEntitySpecialRenderer {
+
+        private final net.minecraft.entity.item.EntityItem item = new net.minecraft.entity.item.EntityItem(null);
+
+        @Override
+        public void renderTileEntityAt(TileEntity te, double x, double y, double z, float partial) {
+            ArtModel m = ArtModel.of("satchel_dock");
+            if (m != null) m.live(te.getWorldObj(), te.xCoord, te.yCoord, te.zCoord, x, y, z, partial, ArtModel.facing(2), false, true, 0);
+            net.minecraft.item.ItemStack s = te instanceof com.valier.tweaks.storage.TileSatchelDock ? ((com.valier.tweaks.storage.TileSatchelDock) te).shown : null;
+            if (s != null && te.getWorldObj() != null) {
+                double time = te.getWorldObj().getTotalWorldTime() % 72_000 + partial;
+                item.setEntityItemStack(s);
+                item.hoverStart = 0;
+                GL11.glPushMatrix();
+                GL11.glTranslated(x + .5, y + .74 + .03 * Math.sin(time * .07), z + .5);
+                GL11.glRotated(time * 1.4 % 360, 0, 1, 0);
+                GL11.glScaled(1.15, 1.15, 1.15);
+                float lx = net.minecraft.client.renderer.OpenGlHelper.lastBrightnessX, ly = net.minecraft.client.renderer.OpenGlHelper.lastBrightnessY;
+                net.minecraft.client.renderer.OpenGlHelper.setLightmapTextureCoords(net.minecraft.client.renderer.OpenGlHelper.lightmapTexUnit, Math.max(lx, 208), ly); // the bed lights it
+                boolean fancy = net.minecraft.client.renderer.entity.RenderItem.renderInFrame;
+                net.minecraft.client.renderer.entity.RenderItem.renderInFrame = true; // it stands still in its own place
+                net.minecraft.client.renderer.entity.RenderManager.instance.renderEntityWithPosYaw(item, 0, 0, 0, 0, 0);
+                net.minecraft.client.renderer.entity.RenderItem.renderInFrame = fancy;
+                net.minecraft.client.renderer.OpenGlHelper.setLightmapTextureCoords(net.minecraft.client.renderer.OpenGlHelper.lightmapTexUnit, lx, ly);
+                GL11.glPopMatrix();
+            }
+            HallFx.soul(te, x, y, z, partial, s == null ? 0x6A22F0 : 0x18A8FF, 8.2 / 16, .3, s == null ? .75 : 1.25);
         }
     }
 

@@ -14,7 +14,7 @@ navigation:
 
 HV. Fit a GT iron fence mast. Leave clear sky above. Load spare fences for thunder.
 
-It catches lightning: 52.5 million EU a strike. It leaks only half as fast as GregTech's Lightning Rod, so more of every strike reaches you, and magic keeps in most of the rest.
+It catches lightning: 52.5 million EU a strike. A strike leaks away slowly while it is stored; magic keeps most of that in.
 
 ## What reaches you of one strike
 

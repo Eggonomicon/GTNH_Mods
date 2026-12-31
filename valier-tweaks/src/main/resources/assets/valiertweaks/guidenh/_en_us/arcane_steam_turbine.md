@@ -14,7 +14,7 @@ navigation:
 
 Steam to EU. Needs a way out for its water.
 
-The first power from steam. It turns four times as much steam into EU as GregTech's LV turbine, a little more from each bucket, and gives back distilled water for the boiler.
+The first power from steam. It turns steam into EU and gives back distilled water for the boiler.
 
 | | |
 | --- | --- |

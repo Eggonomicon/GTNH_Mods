@@ -14,7 +14,7 @@ navigation:
 
 Reactor salt and cells into gas. Circuits 1, 7, 8, 17 and 18, from IV.
 
-Thorium reactors leave a salt full of useful fluorides. This takes six batches of it apart side by side, 2.5 times as much as GregTech's unit in the same time, for two thirds of the EU.
+Thorium reactors leave a salt full of useful fluorides. This takes six batches of it apart side by side.
 
 ## Your first run
 

@@ -18,7 +18,7 @@ Three machines take care of pollution. If their menu says that pollution is off,
 
 ## Zephyr Sanctum
 
-Does what GregTech's Electric Air Filter does, with 5 times the air for the same EU. Every second it takes one of its dirty chunks, in turn.
+Cleans the air, as GregTech's Electric Air Filter does. Every second it takes one of its dirty chunks, in turn.
 
 1. Put a **turbine rotor** in a slot. A better one cleans more. It wears slowly.
 2. Put up to eight **muffler hatches** in another. They count up to the voltage of its core.

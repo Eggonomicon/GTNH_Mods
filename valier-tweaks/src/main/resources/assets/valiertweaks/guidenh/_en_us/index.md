@@ -9,6 +9,8 @@ navigation:
 
 Valier's own machines. They are faster than the ones they replace, they need no hatches, and they run very well on magic.
 
+**New here?** [Sides, tags and circuits](sides.md): how things get in and out, and how to pick a recipe.
+
 The star at a menu's lower left corner gives all Valier menus an arcane look: [the look of the menus](menus.md).
 
 ## Multiblocks
@@ -81,6 +83,7 @@ For EU and magic. [How they all work](grand.md).
 - [Splice Bench](splice_bench.md)
 - [Soul Vessel](soul_vessel.md)
 - [Veil Painter](veil_painter.md)
+- [Lectern](arcane_lectern.md)
 - [Valier Loot Spawner](loot_spawner.md)
 - [Tideglass Fishery](fishing.md)
 - [Prism Inverter](transform.md)

@@ -10,7 +10,7 @@ navigation:
 
 ## LV. Ore without a pipe
 
-Put the **Arcane Prospector** anywhere above natural ore, give it power and keep its output clear. It mines the column under it first, then works outwards ring by ring: 12 blocks each way at LV and 8 more a tier, up to 40. It is four times as fast as a GregTech miner of its tier and uses a fifth of the EU for each ore.
+Put the **Arcane Prospector** anywhere above natural ore, give it power and keep its output clear. It mines the column under it first, then works outwards ring by ring: 12 blocks each way at LV and 8 more a tier, up to 40.
 
 It loads no chunks, so what isn't loaded is passed over. It works on free land and on land of your team and its allies, never on another team's. Ore that spawn protection or a claim holds back is left where it is. When the menu says everything in reach is mined, move it, or give it a better core for a wider reach.
 
@@ -36,4 +36,4 @@ Only the guaranteed first item advances to the next step. It does up to 320 ores
 
 ## Speed
 
-All four take 40% of the time or less, on 80% of the EU, and [magic](magic.md) overclocks them to x2, x3 or x4. The Mill and the Cell overclock perfectly with better cores, as GregTech's do: four times the EU, a quarter of the time.
+All four take 40% of the time or less, on 80% of the EU, and [magic](magic.md) overclocks them to x2, x3 or x4. The Mill and the Cell overclock perfectly with better cores: four times the EU, a quarter of the time.

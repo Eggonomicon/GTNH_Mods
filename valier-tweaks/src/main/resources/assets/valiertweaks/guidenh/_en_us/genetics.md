@@ -17,7 +17,7 @@ Four machines take CropsNH's seeds from a lucky find to the seed you want. All s
 | Gene Stylus | EV | A data orb with one reading | One seed and one blank orb |
 | Seed Loom | EV, 3 amps | A seed from four orbs | UU-Matter |
 
-Each asks for about two thirds of the EU of CropsNH's machine and is a quarter faster. From EV on it works on up to 32 at once.
+They do the work of CropsNH's machines. From EV on it works on up to 32 at once.
 
 ## Arcane Seed Press
 

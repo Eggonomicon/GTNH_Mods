@@ -10,7 +10,7 @@ navigation:
 
 # Echo Sounder
 
-It finds the ore veins and the oil around it and writes them on a data stick, like GregTech's Advanced Seismic Prospector, in **less than half the time**. It digs nothing up and needs no EU.
+It finds the ore veins and the oil around it and writes them on a data stick, like GregTech's Advanced Seismic Prospector. It digs nothing up and needs no EU.
 
 ## A survey
 

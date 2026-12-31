@@ -23,7 +23,7 @@ It uses 10 mB a second, and only while the factory works. The factory uses no mo
 
 ## [Emberfall Exchanger](emberfall_exchanger.md)
 
-It takes everything GregTech's Extreme Heat Exchanger does, in half the time and with a tenth more steam.
+It takes everything GregTech's Extreme Heat Exchanger does.
 
 | | x1 | x2 | x3 | x4 |
 | --- | --- | --- | --- | --- |

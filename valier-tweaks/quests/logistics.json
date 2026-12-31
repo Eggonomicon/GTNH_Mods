@@ -9,8 +9,8 @@
         "id": "valiertweaks:item_pipe",
         "damage": 0
       },
-      "x": 324,
-      "y": 156,
+      "x": 282,
+      "y": 114,
       "main": true,
       "requires": [],
       "tasks": [
@@ -48,7 +48,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 0
       },
-      "x": 282,
+      "x": 198,
       "y": 72,
       "main": true,
       "requires": [
@@ -97,7 +97,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 0
       },
-      "x": 282,
+      "x": 198,
       "y": 30,
       "requires": [
         "logistics.pipes"
@@ -137,7 +137,7 @@
         "id": "valiertweaks:fluid_pipe",
         "damage": 0
       },
-      "x": 282,
+      "x": 198,
       "y": 114,
       "requires": [
         "logistics.pipes"
@@ -183,7 +183,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 1
       },
-      "x": 240,
+      "x": 156,
       "y": 30,
       "requires": [
         "logistics.pipes.faces"
@@ -223,7 +223,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 2
       },
-      "x": 282,
+      "x": 198,
       "y": -12,
       "requires": [
         "logistics.pipes.faces"
@@ -263,7 +263,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 2
       },
-      "x": 240,
+      "x": 156,
       "y": -12,
       "requires": [
         "logistics.pipes.filters"
@@ -303,7 +303,7 @@
         "id": "valiertweaks:pipe_configurator",
         "damage": 0
       },
-      "x": 240,
+      "x": 156,
       "y": 114,
       "requires": [
         "logistics.pipes.fluid"
@@ -349,7 +349,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 1
       },
-      "x": 240,
+      "x": 156,
       "y": 72,
       "requires": [
         "logistics.pipes.request",
@@ -402,7 +402,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 2
       },
-      "x": 198,
+      "x": 114,
       "y": 72,
       "requires": [
         "logistics.pipes.advanced",
@@ -455,7 +455,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 3
       },
-      "x": 156,
+      "x": 72,
       "y": 72,
       "requires": [
         "logistics.pipes.elite"
@@ -507,7 +507,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 4
       },
-      "x": 198,
+      "x": 114,
       "y": 30,
       "requires": [
         "logistics.pipes.elite",
@@ -555,12 +555,12 @@
     {
       "key": "logistics.pipes.ultimate",
       "name": "§8§lUltimate Pipes",
-      "desc": "§eGoal:§r Make an §6Ultimate§r item or fluid pipe.\n\n1. 8 Superior pipes around an EV conveyor or EV pump make 8.\n2. 320 items or 160,000 mB every 5 ticks: 1,280 items or 640,000 L a second for each pulling face. That is more than a Huge Dark Steel GregTech pipe.",
+      "desc": "§eGoal:§r Make an §6Ultimate§r item or fluid pipe.\n\n1. 8 Superior pipes around an EV conveyor or EV pump make 8.\n2. 320 items or 160,000 mB every 5 ticks: 1,280 items or 640,000 L a second for each pulling face.",
       "icon": {
         "id": "valiertweaks:item_pipe",
         "damage": 5
       },
-      "x": 156,
+      "x": 72,
       "y": 30,
       "requires": [
         "logistics.pipes.superior",
@@ -613,7 +613,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 7
       },
-      "x": 156,
+      "x": 72,
       "y": -12,
       "requires": [
         "logistics.pipes.ultimate",
@@ -674,7 +674,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 8
       },
-      "x": 114,
+      "x": 30,
       "y": 30,
       "requires": [
         "logistics.pipes.astral",
@@ -735,7 +735,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 9
       },
-      "x": 72,
+      "x": -12,
       "y": 30,
       "requires": [
         "logistics.pipes.celestial"
@@ -795,7 +795,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 10
       },
-      "x": 72,
+      "x": -12,
       "y": -12,
       "requires": [
         "logistics.pipes.cosmic",
@@ -856,7 +856,7 @@
         "id": "valiertweaks:item_pipe",
         "damage": 11
       },
-      "x": 114,
+      "x": 30,
       "y": -12,
       "requires": [
         "logistics.pipes.astral",
@@ -968,8 +968,8 @@
         "id": "valiertweaks:barrel",
         "damage": 0
       },
-      "x": 366,
-      "y": 156,
+      "x": 324,
+      "y": 114,
       "main": true,
       "requires": [
         "logistics.intro"
@@ -1015,8 +1015,8 @@
         "id": "valiertweaks:barrel",
         "damage": 0
       },
-      "x": 408,
-      "y": 156,
+      "x": 366,
+      "y": 114,
       "requires": [
         "logistics.barrels"
       ],
@@ -1055,8 +1055,8 @@
         "id": "valiertweaks:barrel",
         "damage": 1
       },
-      "x": 408,
-      "y": 114,
+      "x": 366,
+      "y": 72,
       "requires": [
         "logistics.barrels.settings"
       ],
@@ -1095,8 +1095,8 @@
         "id": "valiertweaks:barrel_controller",
         "damage": 0
       },
-      "x": 366,
-      "y": 114,
+      "x": 324,
+      "y": 72,
       "requires": [
         "logistics.barrels"
       ],
@@ -1141,8 +1141,8 @@
         "id": "valiertweaks:barrel_controller",
         "damage": 0
       },
-      "x": 366,
-      "y": 72,
+      "x": 324,
+      "y": 30,
       "requires": [
         "logistics.barrels.controller",
         {
@@ -1185,8 +1185,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 1
       },
-      "x": 408,
-      "y": 72,
+      "x": 366,
+      "y": 30,
       "requires": [
         "logistics.barrels.linked",
         "gtnh:88"
@@ -1232,8 +1232,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 2
       },
-      "x": 450,
-      "y": 72,
+      "x": 408,
+      "y": 30,
       "requires": [
         "logistics.barrels.lv",
         "gtnh:1148"
@@ -1279,8 +1279,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 3
       },
-      "x": 492,
-      "y": 72,
+      "x": 450,
+      "y": 30,
       "requires": [
         "logistics.barrels.mv",
         "gtnh:160"
@@ -1326,8 +1326,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 4
       },
-      "x": 534,
-      "y": 72,
+      "x": 492,
+      "y": 30,
       "requires": [
         "logistics.barrels.hv",
         "gtnh:176"
@@ -1373,8 +1373,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 5
       },
-      "x": 576,
-      "y": 72,
+      "x": 534,
+      "y": 30,
       "requires": [
         "logistics.barrels.ev",
         "gtnh:213"
@@ -1420,8 +1420,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 6
       },
-      "x": 576,
-      "y": 114,
+      "x": 534,
+      "y": 72,
       "requires": [
         "logistics.barrels.iv",
         "gtnh:1493"
@@ -1467,8 +1467,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 8
       },
-      "x": 576,
-      "y": 156,
+      "x": 534,
+      "y": 114,
       "requires": [
         "logistics.barrels.luv",
         "gtnh:2610"
@@ -1514,8 +1514,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 9
       },
-      "x": 534,
-      "y": 156,
+      "x": 492,
+      "y": 114,
       "requires": [
         "logistics.barrels.zpm",
         "gtnh:2613"
@@ -1561,8 +1561,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 10
       },
-      "x": 534,
-      "y": 114,
+      "x": 492,
+      "y": 72,
       "requires": [
         "logistics.barrels.uv",
         "gtnh:2616"
@@ -1608,8 +1608,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 11
       },
-      "x": 492,
-      "y": 114,
+      "x": 450,
+      "y": 72,
       "requires": [
         "logistics.barrels.uhv"
       ],
@@ -1654,8 +1654,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 12
       },
-      "x": 492,
-      "y": 156,
+      "x": 450,
+      "y": 114,
       "requires": [
         "logistics.barrels.uev"
       ],
@@ -1700,8 +1700,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 13
       },
-      "x": 450,
-      "y": 156,
+      "x": 408,
+      "y": 114,
       "requires": [
         "logistics.barrels.uiv",
         "gtnh:3242"
@@ -1747,8 +1747,8 @@
         "id": "valiertweaks:barrel_upgrade",
         "damage": 14
       },
-      "x": 450,
-      "y": 114,
+      "x": 408,
+      "y": 72,
       "requires": [
         "logistics.barrels.umv",
         "gtnh:3244"
@@ -1795,7 +1795,7 @@
         "damage": 0
       },
       "x": 324,
-      "y": 198,
+      "y": 156,
       "main": true,
       "requires": [
         "logistics.intro",
@@ -1847,7 +1847,7 @@
         "damage": 0
       },
       "x": 366,
-      "y": 198,
+      "y": 156,
       "requires": [
         "logistics.grid"
       ],
@@ -1887,7 +1887,7 @@
         "damage": 0
       },
       "x": 282,
-      "y": 198,
+      "y": 156,
       "requires": [
         "logistics.grid"
       ],
@@ -1927,7 +1927,7 @@
         "damage": 0
       },
       "x": 282,
-      "y": 240,
+      "y": 198,
       "requires": [
         "logistics.grid"
       ],
@@ -1973,7 +1973,7 @@
         "damage": 0
       },
       "x": 408,
-      "y": 198,
+      "y": 156,
       "requires": [
         "logistics.grid.networks",
         "gtnh:1148"
@@ -2020,7 +2020,7 @@
         "damage": 1
       },
       "x": 324,
-      "y": 240,
+      "y": 198,
       "requires": [
         "logistics.grid",
         "gtnh:1148"
@@ -2073,7 +2073,7 @@
         "damage": 2
       },
       "x": 324,
-      "y": 282,
+      "y": 240,
       "requires": [
         "logistics.grid.mv",
         "gtnh:160"
@@ -2126,7 +2126,7 @@
         "damage": 3
       },
       "x": 324,
-      "y": 324,
+      "y": 282,
       "requires": [
         "logistics.grid.hv",
         "gtnh:176"
@@ -2179,7 +2179,7 @@
         "damage": 4
       },
       "x": 324,
-      "y": 366,
+      "y": 324,
       "requires": [
         "logistics.grid.ev",
         "gtnh:213"
@@ -2232,7 +2232,7 @@
         "damage": 5
       },
       "x": 366,
-      "y": 366,
+      "y": 324,
       "requires": [
         "logistics.grid.iv",
         "gtnh:1493"
@@ -2285,7 +2285,7 @@
         "damage": 6
       },
       "x": 408,
-      "y": 366,
+      "y": 324,
       "requires": [
         "logistics.grid.luv",
         "gtnh:2610"
@@ -2338,7 +2338,7 @@
         "damage": 7
       },
       "x": 408,
-      "y": 324,
+      "y": 282,
       "requires": [
         "logistics.grid.zpm",
         "gtnh:2613"
@@ -2391,7 +2391,7 @@
         "damage": 8
       },
       "x": 366,
-      "y": 324,
+      "y": 282,
       "requires": [
         "logistics.grid.uv",
         "gtnh:2616"
@@ -2444,7 +2444,7 @@
         "damage": 9
       },
       "x": 366,
-      "y": 282,
+      "y": 240,
       "requires": [
         "logistics.grid.uhv"
       ],
@@ -2496,7 +2496,7 @@
         "damage": 10
       },
       "x": 408,
-      "y": 282,
+      "y": 240,
       "requires": [
         "logistics.grid.uev"
       ],
@@ -2548,7 +2548,7 @@
         "damage": 11
       },
       "x": 408,
-      "y": 240,
+      "y": 198,
       "requires": [
         "logistics.grid.uiv",
         "gtnh:3242"
@@ -2601,7 +2601,7 @@
         "damage": 12
       },
       "x": 366,
-      "y": 240,
+      "y": 198,
       "requires": [
         "logistics.grid.umv",
         "gtnh:3244"
@@ -2653,8 +2653,8 @@
         "id": "valiertweaks:loot_spawner",
         "damage": 0
       },
-      "x": 282,
-      "y": 156,
+      "x": 240,
+      "y": 114,
       "requires": [
         "logistics.intro"
       ],
@@ -2672,8 +2672,8 @@
         "id": "valiertweaks:arcane_chest",
         "damage": 0
       },
-      "x": 324,
-      "y": 114,
+      "x": 282,
+      "y": 72,
       "requires": [
         "logistics.intro",
         "gtnh:160"

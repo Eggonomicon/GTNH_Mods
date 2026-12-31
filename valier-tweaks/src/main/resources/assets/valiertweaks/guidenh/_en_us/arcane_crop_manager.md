@@ -14,7 +14,7 @@ navigation:
 
 Waters, feeds, weeds and harvests every crop stick around it, and never uproots one.
 
-Hand harvests end here. One Manager waters, feeds and harvests a whole field for less power and server time than CropsNH's own.
+Hand harvests end here. One Manager waters, feeds and harvests a whole field, and is light on the server.
 
 | | |
 | --- | --- |

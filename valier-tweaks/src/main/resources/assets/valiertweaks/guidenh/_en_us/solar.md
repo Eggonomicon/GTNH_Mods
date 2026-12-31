@@ -12,7 +12,7 @@ Give all three machines an unobstructed view of daylight. Allow 80 enabled ticks
 
 ## Arcane Sun Boiler
 
-Upgrade the bronze solar boiler. Feed water through a side, keep the roof open and drain into a steam tank. A clean pulse gives 1,200 mB of steam, two and a half times what the solar boiler gave. Ten clear pulses give 12,000 mB. Pipe the steam to a turbine or early workshop.
+Upgrade the bronze solar boiler. Feed water through a side, keep the roof open and drain into a steam tank. A clean pulse gives 1,200 mB of steam. Ten clear pulses give 12,000 mB. Pipe the steam to a turbine or early workshop.
 
 ## Arcane High Sun Boiler
 
@@ -20,7 +20,7 @@ Upgrade the high-pressure solar boiler. Repeat the test with a larger outlet. Ex
 
 ## Arcane Dawn Panel
 
-Connect a ULV battery or load to the front. Leave room in its 4,096 EU store. Each normal pulse adds 200 EU, two and a half times what the solar panel gave. It leaves in 8 V packets, at most two a tick. Stored energy can still leave after sunset.
+Connect a ULV battery or load to the front. Leave room in its 4,096 EU store. Each normal pulse adds 200 EU. It leaves in 8 V packets, at most two a tick. Stored energy can still leave after sunset.
 
 ## Test a boost
 

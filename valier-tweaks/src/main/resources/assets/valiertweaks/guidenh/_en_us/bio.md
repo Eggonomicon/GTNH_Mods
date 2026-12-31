@@ -11,7 +11,7 @@ navigation:
 
 # Dewglass Lab
 
-It grows cultures on empty petri dishes, as the HV Bio Lab does, **two and a half times as fast for a third of the EU**.
+It grows cultures on empty petri dishes, as the HV Bio Lab does.
 
 1. Fit an **HV core** or better and leave the circuit at 0.
 2. Put in empty petri dishes and what NEI's Bio Lab page asks for: dough, rotten flesh, beer.

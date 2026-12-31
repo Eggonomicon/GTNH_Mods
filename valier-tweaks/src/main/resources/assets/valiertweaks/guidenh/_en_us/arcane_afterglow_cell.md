@@ -14,7 +14,7 @@ navigation:
 
 EU from radioactive pellets. The pellet sets the voltage; no core needed.
 
-One pellet, power for days. It needs no pipes and no care: good for a far outpost. It gives four times the power of a Radioisotope Generator and a tenth more from each pellet.
+One pellet, power for days. It needs no pipes and no care: good for a far outpost. It gives 4 A.
 
 ## The pellet sets the voltage
 

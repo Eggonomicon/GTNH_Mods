@@ -105,7 +105,7 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
     @Override
     public int[] getAccessibleSlotsFromSide(int side) {
         TileMachine m = machine();
-        if (m == null) return NONE;
+        if (m == null || Sides.mode(m, side, false) == Sides.CLOSED) return NONE;
         if (m.all == null) {
             m.all = new int[m.slots.length];
             for (int i = 0; i < m.all.length; i++) m.all[i] = i;
@@ -115,13 +115,14 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
 
     @Override
     public boolean canInsertItem(int i, ItemStack s, int side) {
-        return isItemValidForSlot(i, s);
+        TileMachine m = machine();
+        return m != null && Sides.in(m, side, false) && isItemValidForSlot(i, s);
     }
 
     @Override
     public boolean canExtractItem(int i, ItemStack s, int side) {
         TileMachine m = machine(ITEM_OUT);
-        return m != null && s != null && m.gives(i, s);
+        return m != null && s != null && Sides.out(m, side, false) && m.gives(i, s);
     }
 
     // ---- fluids -----------------------------------------------------------------------------------------------------
@@ -129,37 +130,37 @@ public abstract class TileMachineIO extends TileEntity implements ISidedInventor
     @Override
     public int fill(ForgeDirection from, FluidStack f, boolean doFill) {
         TileMachine m = machine(FLUID_IN);
-        return m == null ? 0 : m.pour(f, doFill);
+        return m == null || !Sides.in(m, from.ordinal(), true) ? 0 : m.pour(f, doFill);
     }
 
     @Override
     public FluidStack drain(ForgeDirection from, FluidStack f, boolean doDrain) {
         TileMachine m = machine(FLUID_OUT);
-        return m == null || f == null || f.getFluid() == null || f.amount <= 0 ? null : m.drain(f, f.amount, doDrain);
+        return m == null || f == null || f.getFluid() == null || f.amount <= 0 || !Sides.out(m, from.ordinal(), true) ? null : m.drain(f, f.amount, doDrain);
     }
 
     @Override
     public FluidStack drain(ForgeDirection from, int max, boolean doDrain) {
         TileMachine m = machine(FLUID_OUT);
-        return m == null || max <= 0 ? null : m.drain((FluidStack) null, max, doDrain);
+        return m == null || max <= 0 || !Sides.out(m, from.ordinal(), true) ? null : m.drain((FluidStack) null, max, doDrain);
     }
 
     @Override
     public boolean canFill(ForgeDirection from, Fluid f) {
         TileMachine m = machine(FLUID_IN);
-        return m != null && f != null && m.pours(f);
+        return m != null && f != null && Sides.in(m, from.ordinal(), true) && m.pours(f);
     }
 
     @Override
     public boolean canDrain(ForgeDirection from, Fluid f) {
         TileMachine m = machine(FLUID_OUT);
-        return m != null && m.drains(f);
+        return m != null && Sides.out(m, from.ordinal(), true) && m.drains(f);
     }
 
     @Override
     public FluidTankInfo[] getTankInfo(ForgeDirection from) {
         TileMachine m = lets(FLUID_IN) || lets(FLUID_OUT) ? machine() : null;
-        return m == null ? NO_TANKS : m.tanks();
+        return m == null || Sides.mode(m, from.ordinal(), true) == Sides.CLOSED ? NO_TANKS : m.tanks();
     }
 
     // ---- essentia (tubes; the machine draws it, see TileMachine.Tc) ------------------------------------------------

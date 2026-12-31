@@ -22,7 +22,7 @@ Makes computation for research, like GregTech's Quantum Computer, and sends it t
 
 ## Why build it
 
-- Every circuit gives **twice** what it gives in a computer rack, for a tenth less EU for the same computation.
+- Every circuit gives **twice** what it gives in a computer rack, in one hall.
 - No heat, no vents, no uncertainty hatch, no optical cables. Circuits never burn up.
 - One small shell holds what a full sixteen block long computer holds.
 

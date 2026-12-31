@@ -10,7 +10,7 @@ navigation:
 
 # [Solstice Digester](solstice_digester.md)
 
-GregTech's Digester, rebuilt: **two and a half times as fast for a third of the EU**. It is the first step to the rare earths.
+It runs GregTech's Digester recipes. It is the first step to the rare earths.
 
 ## Building it
 

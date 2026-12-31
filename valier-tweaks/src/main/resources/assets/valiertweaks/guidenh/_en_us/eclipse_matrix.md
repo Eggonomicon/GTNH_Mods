@@ -22,10 +22,10 @@ Grows **Semi-Stable Antimatter** and turns it into EU for your team's wireless n
 
 ## Why build it
 
-- **A reserve that never shrinks.** In GregTech's the sixteen hatches gain and lose by chance, and an error costs a tenth of it. This one grows by the average every second, and loses nothing when something runs out.
+- **A reserve that never shrinks.** Nothing is lost by chance. This one grows by the average every second, and loses nothing when something runs out.
 - **Twice the antimatter** each second from as much in store, for the same protomatter.
-- **Half the EU, half the stabilizers, half the matter.**
-- **A quarter more EU** from what it burns, with nothing to balance.
+- **Light on EU, stabilizers and matter.**
+- **Nothing to balance** when it burns.
 - **567 blocks of space** instead of two halls of 53 and 35 blocks.
 
 ## Use it

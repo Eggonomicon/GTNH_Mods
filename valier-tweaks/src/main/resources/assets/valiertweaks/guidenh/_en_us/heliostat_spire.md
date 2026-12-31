@@ -52,7 +52,7 @@ Each larger radius adds four mirrors to each straight run. Keep the diagonal cut
 
 Supply plain cold solar salt and drain hot solar salt separately. Each mB in gives one mB out. Watch the heat and ring count every 200 ticks. Expect 50 valid cycles to reach full efficiency and at least 30,000 heat for hot salt. Rain in a wet biome halves collection. Check the sun and outlet before adding charge.
 
-Every mirror gives a tenth more heat than on a Solar Tower, and warm-up takes half as long. On magic each cycle counts two, three or four times, for heat, salt and warm-up alike; the violet corona shows it. At EV, x2 costs 1,600 charge, x3 costs 3,200 and x4 costs 6,400 per boosted cycle. Leave spare cold salt and room for the extra hot salt. A dry tower gives no free hot salt.
+Every mirror adds heat. On magic each cycle counts two, three or four times, for heat, salt and warm-up alike; the violet corona shows it. At EV, x2 costs 1,600 charge, x3 costs 3,200 and x4 costs 6,400 per boosted cycle. Leave spare cold salt and room for the extra hot salt. A dry tower gives no free hot salt.
 
 ## Layers
 

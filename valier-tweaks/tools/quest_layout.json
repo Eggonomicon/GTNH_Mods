@@ -136,7 +136,8 @@
         "machines.solo_foresters_bench": [
           "machines.solo_splice_bench",
           "machines.solo_soul_vessel",
-          "machines.solo_veil_painter"
+          "machines.solo_veil_painter",
+          "machines.solo_lectern"
         ],
         "machines.solo_transposer": [
           "machines.solo_regulator"

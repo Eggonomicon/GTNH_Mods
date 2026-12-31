@@ -127,7 +127,9 @@ public enum SoloKind implements MachineKind {
     FORESTER("foresters_bench", "Forester's Bench", 0x9FD66B, 1, true, "Carpenter", "Fabricator", "Squeezer", "Still", "Fermenter", "Moistener"),
     SPLICER("splice_bench", "Splice Bench", 0xFF7A8C, 1, true, "Slice'N'Splice", "Alloy Smelter", "SAG Mill", "Vat"),
     SOUL_VESSEL("soul_vessel", "Soul Vessel", 0x74E0E8, 0, true),
-    PAINTER("veil_painter", "Veil Painter", 0xE79CFF, 0, false);
+    PAINTER("veil_painter", "Veil Painter", 0xE79CFF, 0, false),
+    // 2.30.0
+    LECTERN("lectern", "Lectern", 0x4C7CFF, 3, true, "Write", "Enchant", "Bind", "Unbind");
 
     public static boolean salt(MachineKind k) {
         return k == SALT_PROCESSOR || k == COLD_TRAP;
@@ -224,7 +226,9 @@ public enum SoloKind implements MachineKind {
             case SPLICER:
                 return "EnderIO's Slice'N'Splice, Alloy Smelter, SAG Mill and Vat. No tools or balls wear out.";
             case SOUL_VESSEL:
-                return "EnderIO's Soul Binder on half the liquid experience.";
+                return "Runs the Soul Binder's recipes, with liquid experience.";
+            case LECTERN:
+                return "Writes EnderIO's enchanted books, enchants at level 30, binds books to gear and takes enchantments off.";
             case PAINTER:
                 return "EnderIO's Painter. What it shall look like goes in the last slot, and stays there.";
             case WARD:
@@ -321,7 +325,7 @@ public enum SoloKind implements MachineKind {
             case CROP_SYNTH:
                 return "EV core, 3 amps. Makes a seed from four different orbs and UU-Matter. The orbs stay.";
             case RAY_OVEN:
-                return "GregTech's microwave recipes, 2.5 times as fast. What would burn or blow up it leaves alone.";
+                return "GregTech's microwave recipes. What would burn or blow up it leaves alone.";
             case FROST_PARLOUR:
                 return "Ice cream for two gold credits. It may ask for a repair part first, and sells one to eight a day.";
             case AMPLIFAB:
@@ -443,7 +447,7 @@ public enum SoloKind implements MachineKind {
 
     /** It does its work a few at a time, more with each core; the rest work in their own way. */
     public boolean batches() {
-        return this != FORESTER && this != SPLICER && this != SOUL_VESSEL && this != PAINTER && this != WARD && this != TESSERACT_GENERATOR && this != TESSERACT_TERMINAL && this != BEAM && this != LOCKER && this != OWNER_DETECTOR && this != SIGNAL_LAMP && this != BIO_LAB && this != SEISMIC && this != NAME_REMOVER && this != MODIFICATION_TABLE && this != AUTO_CHISEL && this != DRAWER_FRAMER && this != ITEM_ROUTER && this != RECIPE_FILTER && !genetics(this) && this != RAY_OVEN && this != FROST_PARLOUR && this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
+        return this != LECTERN && this != FORESTER && this != SPLICER && this != SOUL_VESSEL && this != PAINTER && this != WARD && this != TESSERACT_GENERATOR && this != TESSERACT_TERMINAL && this != BEAM && this != LOCKER && this != OWNER_DETECTOR && this != SIGNAL_LAMP && this != BIO_LAB && this != SEISMIC && this != NAME_REMOVER && this != MODIFICATION_TABLE && this != AUTO_CHISEL && this != DRAWER_FRAMER && this != ITEM_ROUTER && this != RECIPE_FILTER && !genetics(this) && this != RAY_OVEN && this != FROST_PARLOUR && this != AMPLIFAB && this != MASSFAB && this != CROP_MANAGER && this != PROSPECTOR && !PowerRules.managed(this) && this != SIPHON && this != REGULATOR && this != CHARGER && this != STATION && this != APIARY;
     }
 
     /** Null when there is none of that number. */

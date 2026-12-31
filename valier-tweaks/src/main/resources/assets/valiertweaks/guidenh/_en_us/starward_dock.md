@@ -22,8 +22,7 @@ Builds the parts that are only made in space, pumps the fluids of other planets 
 
 ## Why build it
 
-- **At least twice as fast** as GregTech's best module for the same core.
-- **Half the EU or less.** A part takes a fifth of what the first Assembler Module takes for it.
+- **A better core flies more at once.**
 - **No computer and no plasma needed** for the drones. With plasma they bring more.
 - **343 blocks of space**, and it stands anywhere: on the ground, in a cave or in your own dimension.
 
@@ -60,12 +59,12 @@ A load is 1,800,000 mB of lava, or 2,800,000 mB of helium-3. So name a **large f
 ## Drones
 
 1. Put a **Mining Drone** in. It is not used up.
-2. Bring **drill heads** and **rods** of the drone's metal. A flight uses two of each, half of what GregTech's uses.
+2. Bring **drill heads** and **rods** of the drone's metal. A flight uses two of each.
 3. Put the ore you want under **Make**.
 
 NEI's Space Mining page shows which drones reach an asteroid. The dock looks at every asteroid that its drones reach and flies to the one that brings the most of your ore. **The other ores of that asteroid come too.**
 
-A flight brings a quarter of the way between the smallest and the largest load that NEI shows. Plasma brings more, and is used in GregTech's amounts:
+A flight brings a quarter of the way between the smallest and the largest load that NEI shows. Plasma brings more:
 
 | Plasma | Load | Time |
 | --- | --- | --- |

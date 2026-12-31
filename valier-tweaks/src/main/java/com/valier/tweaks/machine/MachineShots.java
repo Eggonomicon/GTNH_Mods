@@ -197,8 +197,8 @@ public final class MachineShots {
         if (!(te instanceof TileGrandMachine)) return;
         TileGrandMachine m = (TileGrandMachine) te;
         m.star = since < 0 ? 0 : w.getTotalWorldTime() - since;
-        m.tint = m.kind() == GrandKind.STARFALL ? 0x6FA8FF : m.kind() == GrandKind.LEYHEART ? 0xC58CFF : m.kind() == GrandKind.MOONSHADE ? 0x7CF05A : 0;
-        m.many = m.kind() == GrandKind.STARFALL ? 8 : m.kind() == GrandKind.MOONSHADE ? 15 : 0;
+        m.tint = m.kind() == GrandKind.LIBRARIUM ? 0x18A8FF : m.kind() == GrandKind.STARFALL ? 0x6FA8FF : m.kind() == GrandKind.LEYHEART ? 0xC58CFF : m.kind() == GrandKind.MOONSHADE ? 0x7CF05A : m.kind() == GrandKind.CHALICE ? 0xFF2038 : 0;
+        m.many = m.kind() == GrandKind.STARFALL ? 8 : m.kind() == GrandKind.MOONSHADE || m.kind() == GrandKind.CHALICE ? 15 : m.kind() == GrandKind.LIBRARIUM ? 60 : 0;
         if (m.kind() == GrandKind.EVERBLOOM) m.rows = System.getenv("VALIER_ROWS") == null ? "" : System.getenv("VALIER_ROWS");
         if (since >= 0 || m.tint != 0 || !m.rows.isEmpty()) m.sync();
     }

@@ -39,7 +39,7 @@ Process salt directly from tanks. The Works draws from the cell-free recipe list
 
 Select circuit **1** in the menu. In NEI find the route using unsparged LiFBeF2UF4FP. Feed exactly **1,000 mB** of this fluid and **1,000 mB** of fluorine. Provide separate drains for 1,000 mB impure molten salt base and 1,000 mB UF6F2FP. Leave room for both. No cells go in the tray. Repeat once if you want 2,000 mB UF6F2FP for the alternate [cold trap](salt_processing.md) route.
 
-At IV one order takes 1,800 ticks at 6,144 EU per tick, half the time of the plant it replaces. Look for lit columns, a turning dial and a moving assay crystal. At paid x4 the same trial takes 450 ticks and 40 magic per tick, and products that come by chance come more often. The violet light appears only on paid work. Keep the same number of orders when comparing rates.
+At IV one order takes 1,800 ticks at 6,144 EU per tick. Look for lit columns, a turning dial and a moving assay crystal. At paid x4 the same trial takes 450 ticks and 40 magic per tick, and products that come by chance come more often. The violet light appears only on paid work. Keep the same number of orders when comparing rates.
 
 ## Extend the line
 

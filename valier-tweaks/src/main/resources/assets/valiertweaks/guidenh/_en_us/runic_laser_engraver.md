@@ -33,7 +33,7 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | At once | 16 | 24 | 32 | 40 | 48 | 56 | 64 | 72 |
 
-One recipe takes 28% of the time and 75% of the EU a tick that GregTech lists.
+One recipe takes 28% of the time and 75% of the EU a tick that NEI shows.
 
 ## When it stops
 
@@ -78,7 +78,7 @@ Seen from above, bottom layer first, back row on top. **C** controller, **A** Ar
 
 ## Focus, its second setting
 
-With GregTech's best engraver built in, it does more at once for a tenth less EU. It needs an EV core. Put the parts into the lower input places, and leave them there:
+With GregTech's best engraver built in, it does more at once. It needs an EV core. Put the parts into the lower input places, and leave them there:
 
 | Place | Part |
 | --- | --- |

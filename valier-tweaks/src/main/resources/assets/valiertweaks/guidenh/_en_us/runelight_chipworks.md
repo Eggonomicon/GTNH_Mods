@@ -22,7 +22,7 @@ Builds the last circuits straight from their real parts. It does the work of Gre
 
 ## Why build it
 
-- **Half the EU** that GregTech's complex takes when it has every bonus at once: calibrated, best casings, best lasers and best water. So it is at least **twice as fast** on the same power.
+- **No calibrating.** It needs no special casings, lasers or water.
 - No modules, no vacuum conveyors, no colours to match, no splitters. The steps in between happen inside.
 - **245 blocks of space**. GregTech's hall alone is over 60 blocks wide.
 - A batch of 64 circuits is one job. It costs the server no more than a single one.

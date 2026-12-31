@@ -35,7 +35,7 @@ The whole story, step by step: [Ore and byproducts](ore.md).
 | --- | --- | --- | --- | --- | --- |
 | At once | 320 | 384 | 448 | 512 | 576 |
 
-One recipe takes 20% of the time and 80% of the EU a tick that GregTech lists.
+One recipe takes 20% of the time and 80% of the EU a tick that NEI shows.
 
 ## When it stops
 

@@ -7,7 +7,7 @@
 | Rank | Hall | Replaces | Recipes | Why it is worth it |
 |---|---|---|---:|---|
 | 1 | **Moonshade Distillery** | All the alchemy in the pack: Thaumcraft crucible and Thaumatorium; Witchery kettle, cauldron, distillery, spinning wheel; Blood Magic chemistry set; Botania brewery, petals and catalyst; potions | 1,175 | You asked for it. Most hand work of all, and the best looking |
-| 2 | **Crimson Chalice** | Blood Magic altar, binding ritual | 83 | Feeds the Starfall Altar with life essence, so two halls make one loop |
+| 2 | **Crimson Chalice** (built, 2.30.0) | Blood Magic altar, binding ritual | 83 | Feeds the Starfall Altar with life essence, so two halls make one loop |
 | 3 | **Manaspring Grove** | Botania mana pool, runic altar, elven portal, Pure Daisy | 138 | Mana has no automation of ours at all today |
 | 4 | **Auric Observatory** | Node hunting, node jars, wand recharging | none: it is a system | The only one here that is a game of its own |
 | 5 | **Warded Atelier** | Arcane worktable, Thaumic Energistics' Arcane Assembler | 622 | Very useful, least spectacular |

@@ -26,7 +26,7 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 
 1. Bring a hot fluid: **lava**, hot coolant, molten salt. And **distilled water**, 1 L for each 160 L of steam.
 2. **Steam** gives steam. **Superheated** gives superheated steam, for the turbines that take it.
-3. It uses no EU. It gives a tenth more steam than GregTech's, and up to half more with magic.
+3. It uses no EU. Magic makes up to half more steam of the same heat.
 4. The cooled fluid comes out too. Send coolant back to the reactor. Lava comes out as pahoehoe lava.
 
 ## When it stops

@@ -10,7 +10,7 @@ navigation:
 
 # Lumen Bridge
 
-GregTech's Microwave Energy Transmitters, rebuilt: **one block for HV to UV**, **four times the power** and **half the loss**. It sends EU to one block, however far away, without a cable.
+They send EU like GregTech's Microwave Energy Transmitters: **one block for HV to UV**. It sends EU to one block, however far away, without a cable.
 
 1. Build GregTech's HV Microwave Energy Transmitter. It goes into the recipe.
 2. Look at the block you want to power and press **F3**. Note its x, y and z.

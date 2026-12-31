@@ -12,7 +12,7 @@ GregTech has a new machine for each voltage. Ours has one, and a [Voltage Core](
 3. Set the circuit number in the menu if the recipe has one. You need no programmed circuit.
 4. Put things in from any side, by pipe, hopper or tag.
 
-It does two at once at LV, for less EU than GregTech's machine takes for one.
+It does two at once at LV.
 
 ## MV
 

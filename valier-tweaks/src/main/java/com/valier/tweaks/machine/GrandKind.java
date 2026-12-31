@@ -150,7 +150,10 @@ public enum GrandKind implements MachineKind {
     STARFALL("starfall_altar", "Starfall Altar", 0xFF9A3C, 1, true, 1, 1, 1),
     // 2.27.0
     EVERBLOOM("everbloom_conservatory", "Everbloom Conservatory", 0xFF8FC8, 1, true, 1, 1, 1),
-    MOONSHADE("moonshade_distillery", "Moonshade Distillery", 0x9CF0B4, 1, true, 1, 1, 1);
+    MOONSHADE("moonshade_distillery", "Moonshade Distillery", 0x9CF0B4, 1, true, 1, 1, 1),
+    // 2.30.0
+    LIBRARIUM("arcane_librarium", "Arcane Librarium", 0x4C7CFF, 1, true, 1, 1, 1, "Bind", "Exalt", "Write", "Unbind", "Enchant"),
+    CHALICE("crimson_chalice", "Crimson Chalice", 0xFF3048, 1, true, 1, 1, 1, "Make", "Fill network");
 
     /** The Cinder Manufactory's furnace. */
     static final int SMELT = 3;
@@ -214,7 +217,7 @@ public enum GrandKind implements MachineKind {
 
     @Override
     public boolean makes() {
-        return this == CRAFTER || this == COPIER || this == CHIPWORKS || this == STILLPOINT || this == STARDOCK || this == CROWN || this == MOONSHADE;
+        return this == CRAFTER || this == COPIER || this == CHIPWORKS || this == STILLPOINT || this == STARDOCK || this == CROWN || this == MOONSHADE || this == LIBRARIUM || this == CHALICE;
     }
 
     @Override
@@ -272,9 +275,9 @@ public enum GrandKind implements MachineKind {
             case AIR_FILTER:
                 return "Cleans the pollution out of 3 x 3 chunks and more. It needs a turbine rotor and muffler hatches in its slots.";
             case LARGE_REACTOR:
-                return "EU from liquid naquadah fuels and liquid air, twice as fast as GregTech's reactor.";
+                return "EU from liquid naquadah fuels and liquid air.";
             case NAQUADAH_REFINERY:
-                return "Refines the liquid naquadah fuels, Mk III to Mk VI, twice as fast for half the EU.";
+                return "Refines the liquid naquadah fuels, Mk III to Mk VI.";
             case BIO_CHAMBER:
                 return "Supports BIO recipes on a linked Runic PCB Factory. Same owner, height and facing.";
             case WINDMILL:
@@ -391,10 +394,14 @@ public enum GrandKind implements MachineKind {
                 return "UV+. Step into the light: it carries you up and opens the map of worlds.";
             case EVERBLOOM:
                 return "MV+. Six beds. A stack of 64 analyzed seeds fills them; up to six strains share them. Water, and any fertilizer.";
+            case LIBRARIUM:
+                return "HV+. Read an enchanted book into it once. Then put it under Make, and it writes that on whatever you put in.";
+            case CHALICE:
+                return "MV+. Every blood altar tier and the Ritual of Binding. Put the item under Make.";
             case MOONSHADE:
                 return "MV+. All the pack's alchemy: put the brew under Make. It warms while it keeps making the same thing, and a full moon doubles that.";
             case STARFALL:
-                return "IV+. Put in the focus of a meteor. It takes half the ritual's life essence and gives all of it as ore.";
+                return "IV+. Put in the focus of a meteor. It takes life essence and gives all of the meteor as ore.";
             case ECLIPSE:
                 return "UIV+. Grows antimatter from protomatter and turns it into EU for your wireless network.";
             case DAYSTAR:

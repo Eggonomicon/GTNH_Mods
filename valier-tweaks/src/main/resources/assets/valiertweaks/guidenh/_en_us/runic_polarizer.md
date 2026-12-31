@@ -32,7 +32,7 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | At once | 48 | 72 | 96 | 120 | 144 | 168 | 192 | 216 |
 
-One recipe takes 40% of the time and 60% of the EU a tick that GregTech lists.
+One recipe takes 40% of the time and 60% of the EU a tick that NEI shows.
 
 ## When it stops
 
@@ -76,7 +76,7 @@ Seen from above, bottom layer first, back row on top. **C** controller, **A** Ar
 
 ## The Field settings
 
-With GregTech's Magnetic Flux Exhibitor built in, it does more at once for at least a tenth less EU. It needs an EV core. Put the parts into the lower input places, and leave them there:
+With GregTech's Magnetic Flux Exhibitor built in, it does more at once. It needs an EV core. Put the parts into the lower input places, and leave them there:
 
 | Place | Part |
 | --- | --- |

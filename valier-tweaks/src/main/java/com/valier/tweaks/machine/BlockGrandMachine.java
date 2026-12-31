@@ -146,6 +146,8 @@ public class BlockGrandMachine extends BlockArcaneBoiler {
             && (GrandKind.at(page, i) == null || !GrandKind.at(page, i).ley() || !MachineProfile.loaded() || LeyWork.available())
             && (GrandKind.at(page, i) != GrandKind.PILLAR || !MachineProfile.loaded() || PillarWork.available())
             && (GrandKind.at(page, i) != GrandKind.EVERBLOOM || !MachineProfile.loaded() || EverbloomWork.available())
+            && (GrandKind.at(page, i) != GrandKind.LIBRARIUM || !MachineProfile.loaded() || LibraryWork.available())
+            && (GrandKind.at(page, i) != GrandKind.CHALICE || !MachineProfile.loaded() || ChaliceWork.available())
             && (GrandKind.at(page, i) != GrandKind.MOONSHADE || !MachineProfile.loaded() || MoonshadeWork.available())
             && (GrandKind.at(page, i) != GrandKind.STARFALL || !MachineProfile.loaded() || StarfallWork.available())
             && (GrandKind.at(page, i) != GrandKind.CROWN || !MachineProfile.loaded() || CrownWork.available())

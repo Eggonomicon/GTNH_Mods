@@ -12,7 +12,7 @@ navigation:
 
 # [Astral Fractionator](astral_fractionator.md)
 
-GregTech's Naquadah Fuel Refinery, rebuilt as a cube of nine blocks. It makes the liquid naquadah fuels **Mk III to Mk VI** for the [Celestial Crucible](large_reactor.md), in **half the time for half the EU**. Hold G over it for the building, layer by layer.
+GregTech's Naquadah Fuel Refinery, rebuilt as a cube of nine blocks. It makes the liquid naquadah fuels **Mk III to Mk VI** for the [Celestial Crucible](large_reactor.md). Hold G over it for the building, layer by layer.
 
 ## Making it
 

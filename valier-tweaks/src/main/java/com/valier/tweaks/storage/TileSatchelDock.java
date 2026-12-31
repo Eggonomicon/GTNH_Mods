@@ -58,6 +58,7 @@ public class TileSatchelDock extends TileEntity
         views = new ItemStack[0];
         given = new int[0];
         changed();
+        if (worldObj != null && !worldObj.isRemote) worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
     }
 
     private void changed() {
@@ -310,6 +311,21 @@ public class TileSatchelDock extends TileEntity
         FluidTankInfo[] out = new FluidTankInfo[t.size];
         for (int k = 0; k < t.size; k++) out[k] = new FluidTankInfo(t.fluids[k] == null ? null : t.fluids[k].copy(), t.capacity);
         return out;
+    }
+
+    /** What floats over it, for players' computers: its kind and tier, never what is in it. */
+    public ItemStack shown;
+
+    @Override
+    public net.minecraft.network.Packet getDescriptionPacket() {
+        NBTTagCompound t = new NBTTagCompound();
+        if (docked != null) new ItemStack(docked.getItem(), 1, docked.getItemDamage()).writeToNBT(t);
+        return new net.minecraft.network.play.server.S35PacketUpdateTileEntity(xCoord, yCoord, zCoord, 0, t);
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.NetworkManager net, net.minecraft.network.play.server.S35PacketUpdateTileEntity p) {
+        shown = p.func_148857_g().hasNoTags() ? null : ItemStack.loadItemStackFromNBT(p.func_148857_g());
     }
 
     // ---- saving --------------------------------------------------------------------------------------------------------

@@ -20,7 +20,7 @@ import com.valier.tweaks.machine.TileGrandMachine;
 public final class HallFx {
 
     private static final ResourceLocation SHEET = new ResourceLocation("valiertweaks", "textures/entity/hall_fx.png");
-    private static final int GLOW = 0, STAR = 1, BEAM = 2, STREAK = 3, RUNES = 4, RING = 5, SHOCK = 6, FLAME = 7, RUNE = 8, PETAL = 16, LEAF = 17, BUBBLE = 18, MOON = 19, WISP = 20;
+    private static final int GLOW = 0, STAR = 1, BEAM = 2, STREAK = 3, RUNES = 4, RING = 5, SHOCK = 6, FLAME = 7, RUNE = 8, PETAL = 16, LEAF = 17, BUBBLE = 18, MOON = 19, WISP = 20, VITAE = 21, DROP = 22, PAGE = 23, SPLASH = 24;
     /** Ticks from the call to the star's landing, and of the shockwave after it. */
     public static final int FALL = 60, WAVE = 30;
     private static final double SKY = 96;
@@ -35,6 +35,10 @@ public final class HallFx {
                 return 14;
             case EVERBLOOM:
                 return 9;
+            case LIBRARIUM:
+                return 9;
+            case CHALICE:
+                return 10;
             case MOONSHADE:
                 return 12;
             case STARWELL:
@@ -46,19 +50,26 @@ public final class HallFx {
         }
     }
 
+    /** Those with a light that never quite goes out. */
+    private static boolean rests(GrandKind k) {
+        return k == GrandKind.LIBRARIUM || k == GrandKind.CHALICE;
+    }
+
     static void draw(TileGrandMachine b, double x, double y, double z, float partial) {
         GrandKind k = b.kind();
-        if (height(k) == 0 || !b.shownFire && (b.shownStar == 0 || b.getWorldObj()
+        if (height(k) == 0 || !rests(k) && !b.shownFire && (b.shownStar == 0 || b.getWorldObj()
             .getTotalWorldTime() - b.shownStar > FALL + WAVE)) return;
         double time = b.getWorldObj()
             .getTotalWorldTime() % 72_000 + partial;
         double far = Math.sqrt(x * x + y * y + z * z);
-        int boost = b.shownLevel & 7, detail = far < 48 ? 2 : far < 96 ? 1 : 0;
+        if (rests(k) && !b.shownFire && far > 72) return;
+        int boost = b.shownFire ? b.shownLevel & 7 : 0, detail = far < 48 ? 2 : far < 96 ? 1 : 0;
         ForgeDirection f = ForgeDirection.getOrientation(b.facing());
         double back = k.shape.min() / 2;
         GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_LIGHTING_BIT | GL11.GL_DEPTH_BUFFER_BIT | GL11.GL_CURRENT_BIT);
         GL11.glPushMatrix();
         GL11.glTranslated(x + .5 - f.offsetX * back, y, z + .5 - f.offsetZ * back);
+        if (k == GrandKind.LIBRARIUM) BookFx.draw(b, f, time, detail);
         if (k == GrandKind.EVERBLOOM && far < 72) CropFx.draw(b, f, time);
         GL11.glDisable(GL11.GL_LIGHTING);
         GL11.glDisable(GL11.GL_CULL_FACE);
@@ -98,6 +109,12 @@ public final class HallFx {
                     break;
                 case EVERBLOOM:
                     everbloom(t, time, boost, detail, f);
+                    break;
+                case LIBRARIUM:
+                    librarium(t, time, boost, detail, b, f, b.shownStar == 0 ? -1 : since(b, time, partial));
+                    break;
+                case CHALICE:
+                    chalice(t, time, boost, detail, b, b.shownStar == 0 ? -1 : since(b, time, partial));
                     break;
                 case MOONSHADE:
                     moonshade(t, time, boost, detail, b, f);
@@ -448,6 +465,156 @@ public final class HallFx {
         double back = side * .03;
         double[][] v = { { a0, y0 }, { b0, y0 }, { b1, y1 }, { a1, y1 } };
         for (double[] q : v) t.addVertexWithUV(at(f, q[0] * r, back, true), h + q[1] * r, at(f, q[0] * r, back, false), u(MOON, .5 + q[0] / 2), v(MOON, .5 - q[1] / 2));
+    }
+
+    /** 2.30.0: words that leave the great book and climb to the dome in the colour of the ink, leaves that whirl round it; and when something is bound, every book gives its light at once. */
+    private static void librarium(Tessellator t, double time, int boost, int detail, TileGrandMachine b, ForgeDirection f, double since) {
+        boolean on = b.shownFire;
+        int ink = b.shownTint == 0 ? 0x3C6CFF : b.shownTint, gold = 0xFFAC38;
+        double breath = .5 + .5 * Math.sin(time * .06), h = 3.2, flare = since < 0 || since > 34 ? 0 : 1 - since / 34;
+        flat(t, RUNES, 0, .9, 0, 2.95, time * (on ? .7 : .15), ink, on ? .95 : .5);
+        flat(t, RING, 0, .92, 0, 2.1, -time * .5, gold, on ? .8 : .35);
+        board(t, GLOW, 0, h, 0, 1.9 + .25 * breath + 2.6 * flare, on || flare > 0 ? ink : gold, .26 + .08 * breath + .5 * flare);
+        double[] face = { at(f, 0, -.5, true), at(f, 0, -.5, false) };
+        board(t, GLOW, face[0], h, face[1], 1 + .1 * breath, 0xFFC878, on ? .3 : .2);
+        for (int i = 0; i < BookFx.CANDLES; i++) { // its candles
+            double[] p = BookFx.candle(i, time);
+            board(t, FLAME, p[0], p[1] + .37, p[2], .13 + .02 * Math.sin(time * .5 + i * 2), 0xFFC860, 1);
+            board(t, GLOW, p[0], p[1] + .35, p[2], .5 + .05 * Math.sin(time * .35 + i), 0xFF9C3C, .45);
+        }
+        if (flare > 0) { // something is bound
+            double w = 1 - flare;
+            wave(t, 1, 7.5 * Math.sqrt(w), .7, ink, flare);
+            wave(t, 1.02, 7.5 * Math.sqrt(w), .16, 0xFFFFFF, flare);
+            board(t, STAR, 0, h, 0, 3.4 * flare, 0xFFFFFF, flare);
+            for (int i = 0; i < 16; i++) { // signs thrown out in a ring
+                double a = i * Math.PI / 8 + w, r = .6 + 3 * Math.sqrt(w);
+                board(t, RUNE + i % 8, r * Math.cos(a), h + .5 * Math.sin(i * 1.7) * w, r * Math.sin(a), .36, i % 2 == 0 ? ink : 0xFFFFFF, flare);
+            }
+            beam(t, 0, 6.6, 0, 26, .7 * flare + .1, ink, .9 * flare, time * .04);
+        }
+        int books = BookFx.count(b.shownMany, detail);
+        for (int i = 0; i < books; i++) { // each has a little light, and a thread to the great one while it is asked
+            double[] p = BookFx.at(i, time);
+            board(t, GLOW, p[0], p[1] + .05, p[2], .42 + .3 * flare, i % 3 == 0 ? gold : ink, on ? .34 : .2);
+            double ask = on ? Math.max(0, Math.sin(time * .045 + i * 2.7) * 3 - 2) : 0;
+            if (detail > 0 && i % 4 != 3 && (ask > 0 || flare > 0)) line(t, new double[] { p[0], p[1], p[2] }, new double[] { 0, h, 0 }, .05, ink, Math.max(ask, flare) * .7);
+        }
+        tilted(t, RING, 5.5, 1.75, time * .8, 24, gold, on ? .8 : .4);
+        tilted(t, RING, 5.5, 1.5, -time * 1.1, 66, ink, on ? .8 : .35);
+        if (detail == 0) return;
+        if (on) {
+            beam(t, 0, 5.2, 0, 14, .5 + .1 * breath, ink, .4, time * .02);
+            int words = detail == 2 ? 44 + 14 * boost : 16;
+            for (int i = 0; i < words; i++) { // two ribbons of words that climb from its pages into the eye of the dome
+                double p = (time * (.0045 + .0016 * boost) + i / (double) words) % 1, a = p * 9.5 + (i % 2) * Math.PI, r = .35 + 1.5 * Math.sin(p * Math.PI) * (1 - .35 * p);
+                double lead = Math.max(0, 1 - p * 6);
+                board(t, RUNE + (i * 5 + i / 8) % 8, r * Math.cos(a) + face[0] * lead, h - .3 + 3.9 * p, r * Math.sin(a) + face[1] * lead, .17 + .05 * Math.sin(i), i % 5 == 0 ? 0xFFFFFF : i % 2 == 0 ? ink : gold, Math.min(1, 8 * p) * Math.min(1, 5 * (1 - p)));
+            }
+        }
+        if (detail < 2) return;
+        int leaves = on ? 12 + 4 * boost : 4;
+        for (int i = 0; i < leaves; i++) { // loose leaves in the draught
+            double p = (time * (.0035 + .002 * noise(i * 5)) + noise(i * 11)) % 1, a = i * 2.4 + p * 8, r = 1.1 + 1.5 * noise(i * 3);
+            tumble(t, PAGE, r * Math.cos(a), 1.5 + 4 * p, r * Math.sin(a), .17, time * .05 + i * 2, 0xFFEBC4, .85 * Math.sin(p * Math.PI));
+        }
+        for (int i = 0; i < (on ? 34 : 16); i++) { // dust in the lamplight
+            double p = (time * (.003 + .003 * noise(i * 7)) + noise(i * 13)) % 1, a = i * 2.4 + p * 2, r = .6 + 2.6 * noise(i * 17);
+            board(t, STAR, r * Math.cos(a), 1.1 + 4.6 * p, r * Math.sin(a), .06 + .04 * noise(i), i % 4 == 0 ? ink : gold, .9 * Math.sin(p * Math.PI));
+        }
+    }
+
+    /** Where a horn of the chalice's hall is at that part of its height (tools/art_halls.py, horn): how far out, how high, how thick. */
+    private static double[] horn(double u) {
+        return new double[] { (59 - 33 * Math.pow(u, 2.2) + 3 * Math.sin(u * Math.PI)) / 16, 1 + 4.5 * u, (6.6 - 5 * u) / 16 };
+    }
+
+    /** 2.30.0: blood that winds up the horns, leaps from their tips into a beating heart and pours from it into the cup, as full as the tank is. */
+    private static void chalice(Tessellator t, double time, int boost, int detail, TileGrandMachine b, double since) {
+        boolean on = b.shownFire;
+        int red = 0xFF2038, c = b.shownTint == 0 ? red : b.shownTint, ember = 0xFF7050;
+        double full = Math.max(0, Math.min(1, (b.shownMany - 2) / 13.0)), y = 3.42 + .66 * full, r = 1.29;
+        double phase = time * (on ? .055 + .012 * boost : .025) % 1, beat = Math.exp(-Math.pow((phase - .12) * 14, 2)) + .7 * Math.exp(-Math.pow((phase - .34) * 14, 2));
+        double flare = since < 0 || since > 40 ? 0 : 1 - since / 40;
+        if (b.shownMany > 0) { // its face, turning in on itself
+            flat(t, VITAE, 0, y, 0, r, time * (on ? 2.2 : .5), red, 1);
+            flat(t, VITAE, 0, y + .012, 0, r * .97, -time * (on ? 1.3 : .3), ember, .5);
+            flat(t, GLOW, 0, y + .02, 0, r * 1.05, 0, c, .5 + .3 * beat);
+            board(t, GLOW, 0, y + .25, 0, 1.7 + .25 * beat + 1.6 * flare, red, .3 + .1 * full + .5 * flare);
+        }
+        board(t, GLOW, 0, 5.44, 0, 1 + .75 * beat, c, .5 + .4 * beat); // the heart
+        board(t, STAR, 0, 5.44, 0, .7 + .6 * beat, 0xFFC0B8, .7);
+        flat(t, RUNES, 0, .78, 0, 2.2, time * (on ? .8 : .2), c, on ? .95 : .45);
+        flat(t, RING, 0, 1.12, 0, 1.12 + .05 * beat, -time, red, .7);
+        if (flare > 0) { // something is done: it rises out of the cup and falls back
+            double w = 1 - flare;
+            for (int i = 0; i < 3; i++) flat(t, SHOCK, 0, 4.45 + .02 * i, 0, (1.4 + 3.4 * Math.sqrt(w)) * (1 - .22 * i), 0, i == 1 ? 0xFFFFFF : c, flare);
+            int drops = detail == 2 ? 30 : 12;
+            for (int i = 0; i < drops; i++) {
+                double a = i * 2.4, v = .5 + 1.5 * noise(i * 19), up = 2 + 1.6 * noise(i * 23), h = y + 4 * up * w * (1 - w);
+                board(t, DROP, v * w * Math.cos(a), h, v * w * Math.sin(a), .11 + .07 * noise(i * 3), i % 5 == 0 ? 0xFFD0C0 : red, 1);
+            }
+        }
+        // a drop from the heart, time and again, and its ring in the cup
+        for (int i = 0; i < (on ? 0 : 1); i++) {
+            double p = time * .012 % 1, fall = p / .35;
+            if (fall < 1) board(t, DROP, 0, 5.1 - (5.1 - y) * fall * fall, 0, .12, red, 1);
+            else if (b.shownMany > 0) flat(t, SPLASH, 0, y + .03, 0, .15 + .9 * (p - .35), time, 0xFFB0A0, 1.2 * (1 - p));
+        }
+        if (!on) return;
+        if (detail == 0) {
+            streak(t, 0, y, 0, .25, 5.3 - y, red, .9);
+            return;
+        }
+        int steps = detail == 2 ? 22 : 10;
+        for (int k = 0; k < 4; k++) {
+            double a = (k + .5) * Math.PI / 2, ca = Math.cos(a), sa = Math.sin(a);
+            for (int q = 0; q < (detail == 2 ? 2 : 1); q++) { // two ribbons wind about each horn
+                double[] was = null;
+                for (int i = 0; i <= steps; i++) {
+                    double u = i / (double) steps, w = q * Math.PI + u * 11 - time * .09;
+                    double[] n = horn(u);
+                    double s = n[2] + .13, ox = s * Math.cos(w), oz = s * Math.sin(w);
+                    double[] now = { n[0] * ca + ox, n[1], n[0] * sa + oz };
+                    double run = .45 + .55 * Math.max(0, Math.sin(u * 14 - time * (.3 + .08 * boost) + k * 1.6 + q * 3)); // it runs upward in pulses
+                    if (was != null) line(t, was, now, .055 + .06 * run, q == 0 ? red : c, run);
+                    was = now;
+                }
+            }
+            // from the tip in a bow to the heart
+            double[] tip = horn(1), was = null;
+            for (int i = 0; i <= 8; i++) {
+                double u = i / 8.0, o = tip[0] * (1 - u);
+                double[] now = { o * ca, 5.85 + 1.1 * Math.sin(u * Math.PI) * (1 - .3 * u) - .4 * u, o * sa };
+                double run = .5 + .5 * Math.sin(u * 7 - time * .4 + k);
+                if (was != null) line(t, was, now, .06 + .07 * run, red, .55 + .45 * run);
+                was = now;
+            }
+            board(t, GLOW, tip[0] * ca, 5.8, tip[0] * sa, .45 + .2 * beat, red, .8);
+        }
+        // the stream into the cup: strands that twist about each other
+        for (int q = 0; q < 3; q++) {
+            double[] was = null;
+            for (int i = 0; i <= 10; i++) {
+                double u = i / 10.0, w = q * 2.094 + u * 5 + time * .22, s = .05 + .17 * u * u;
+                double[] now = { s * Math.cos(w), 5.05 - (5.05 - y) * u, s * Math.sin(w) };
+                if (was != null) line(t, was, now, .09 + .03 * Math.sin(u * 12 - time * .7), q == 0 ? 0xFF8070 : red, .9);
+                was = now;
+            }
+        }
+        for (int i = 0; i < 3; i++) { // rings where it falls
+            double p = (time * .03 + i / 3.0) % 1;
+            flat(t, i == 0 ? SPLASH : SHOCK, 0, y + .03 + .004 * i, 0, .2 + 1.05 * p, time * 2, 0xFFA090, 1 - p);
+        }
+        if (detail < 2) return;
+        for (int i = 0; i < 22 + 10 * boost; i++) { // drops that lift from the cup and hang in the air round it
+            double p = (time * (.006 + .005 * noise(i * 5)) + noise(i * 9)) % 1, a = i * 2.4 + p * 2.6, o = 1.1 + 1.3 * noise(i * 7) * Math.sqrt(p);
+            board(t, DROP, o * Math.cos(a), y + .1 + 2.4 * p, o * Math.sin(a), .05 + .07 * noise(i * 11), i % 6 == 0 ? 0xFFC0A8 : c, Math.sin(p * Math.PI));
+        }
+        for (int i = 0; i < 9; i++) { // a red mist runs over the rim
+            double p = (time * .006 + i / 9.0) % 1, a = i * .7 + time * .004, o = 1.65 + .9 * p;
+            board(t, WISP, o * Math.cos(a), 4.35 - 2.6 * p * p, o * Math.sin(a), .4 + .5 * p, red, .34 * Math.sin(p * Math.PI));
+        }
     }
 
     /** A petal or a leaf that turns over as it falls. */

@@ -18,7 +18,7 @@ Finished. Below are the blocks it is built from: place the last one and it turns
   <ImportStructureLib controller="valiertweaks:grand_machine_3:9" />
 </GameScene>
 
-Circuit boards, at least two and a half times as fast as GregTech's factory for a third of the EU.
+It makes circuit boards by the PCB Factory's recipes.
 
 Drag the picture to turn it. The **Layer** slider takes it apart layer by layer. Point at a block to see what goes there.
 

@@ -33,7 +33,7 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | At once | 40 | 60 | 80 | 100 | 120 | 140 | 160 | 180 |
 
-One recipe takes 30% of the time and 75% of the EU a tick that GregTech lists.
+One recipe takes 30% of the time and 75% of the EU a tick that NEI shows.
 
 ## When it stops
 

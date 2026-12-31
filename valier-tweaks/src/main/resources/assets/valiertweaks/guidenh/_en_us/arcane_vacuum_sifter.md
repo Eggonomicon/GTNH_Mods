@@ -18,7 +18,7 @@ Finished. Below are the blocks it is built from: place the last one and it turns
   <ImportStructureLib controller="valiertweaks:grand_machine:0" />
 </GameScene>
 
-Purified ore holds gems that a macerator grinds to dust. A sifter shakes them out whole, exquisite ones included. GregTech's single block does one at a time and takes half a minute over it.
+Purified ore holds gems that a macerator grinds to dust. A sifter shakes them out whole, exquisite ones included. The recipes are long, so it does many at once.
 
 Drag the picture to turn it. The **Layer** slider takes it apart layer by layer. Point at a block to see what goes there.
 
@@ -33,7 +33,7 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | At once | 16 | 24 | 32 | 40 | 48 | 56 | 64 | 72 |
 
-One recipe takes 16% of the time and 70% of the EU a tick that GregTech lists.
+One recipe takes 16% of the time and 70% of the EU a tick that NEI shows.
 
 ## When it stops
 

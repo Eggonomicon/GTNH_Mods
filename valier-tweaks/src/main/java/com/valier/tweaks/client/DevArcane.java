@@ -58,8 +58,8 @@ public final class DevArcane {
     /** {x, y, z, yaw, pitch, night}, looking from there; the names. */
     static final double[][] VIEWS = { { 3, 3.2, 6.5, 215, 20, 0 }, { 2.4, 2.0, 2.9, 165, 27, 0 }, { 9.6, 2.0, 2.8, 170, 32, 0 }, { 16.5, 2.3, 3.4, 180, 24, 0 }, { 21.6, 1.7, 2.3, 150, 24, 0 },
         { 27.5, 2.4, 3.6, 180, 14, 0 }, { 24.8, 1.6, 1.7, 200, 8, 0 }, { 2.4, 2.0, 2.9, 165, 27, 1 }, { 16.5, 2.3, 3.4, 180, 24, 1 }, { 27.5, 2.4, 3.6, 180, 14, 1 }, { 21.6, 1.7, 2.3, 150, 24, 1 },
-        { 34.2, 2.2, 3.2, 180, 28, 0 }, { 33.2, 1.7, 1.9, 170, 30, 0 }, { 35.2, 2.6, 2.0, 180, 45, 0 }, { 34.2, 2.2, 3.2, 180, 28, 1 } };
-    static final String[] NAMES = { "all", "pipes", "conduits", "grid", "spawner", "barrels", "barrels-near", "pipes-night", "grid-night", "barrels-night", "spawner-night", "chest", "chest-near", "chest-open", "chest-night" };
+        { 34.2, 2.2, 3.2, 180, 28, 0 }, { 33.2, 1.7, 1.9, 170, 30, 0 }, { 35.2, 2.6, 2.0, 180, 45, 0 }, { 34.2, 2.2, 3.2, 180, 28, 1 }, { 40, 2.0, 2.7, 180, 24, 0 }, { 40, 2.0, 2.7, 180, 24, 1 } };
+    static final String[] NAMES = { "all", "pipes", "conduits", "grid", "spawner", "barrels", "barrels-near", "pipes-night", "grid-night", "barrels-night", "spawner-night", "chest", "chest-near", "chest-open", "chest-night", "dock", "dock-night" };
 
     private DevArcane() {}
 
@@ -189,6 +189,17 @@ public final class DevArcane {
                 w.setBlock(30, y + 1, 0, ModBlocks.essentiaBarrel, 5, 3);
                 ((TileTankBarrel) w.getTileEntity(30, y + 1, 0)).skin = BarrelSkin.ARCANE;
                 w.markBlockForUpdate(30, y + 1, 0);
+            }
+            // the Satchel Dock: empty, with a Satchel, with a Flask (2.30.0)
+            for (int i = 0; i < 3; i++) {
+                w.setBlock(39 + i, y, 0, ModBlocks.satchelDock, i, 3);
+                if (i == 0) continue;
+                NBTTagCompound n = new NBTTagCompound();
+                TileEntity d = w.getTileEntity(39 + i, y, 0);
+                d.writeToNBT(n);
+                n.setTag("Docked", new ItemStack(i == 1 ? ModBlocks.satchel : ModBlocks.flask, 1, 2 + 2 * i).writeToNBT(new NBTTagCompound()));
+                d.readFromNBT(n);
+                w.markBlockForUpdate(39 + i, y, 0);
             }
             // chests: shut, open and turned
             for (int i = 0; i < 3; i++) {

@@ -23,7 +23,7 @@ Turns whole loads of items and fluids into the essentia in them. It stands in fo
 ## Why build it
 
 - **No aura node.** The Large Essentia Smeltery stops when the node beside it runs low.
-- **500 EU a point**, where that one takes 15,360. At least twice its speed with the same core, even if it had 64 amps.
+- **500 EU a point**, where that one takes 15,360.
 - **All of it, and no more.** No flux, no pollution, nothing lost. Nothing is doubled either, on magic too.
 - Nine kinds of item at once: it takes them as they come.
 

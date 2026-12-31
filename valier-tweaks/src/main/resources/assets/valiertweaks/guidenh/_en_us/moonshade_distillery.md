@@ -30,7 +30,7 @@ A great cauldron under a hanging moon, with four stills around it. It brews what
 ## Why build it
 
 - **One place for all the alchemy in the pack**, over 1,100 recipes. Say what you want and it finds the way.
-- **A quarter less essentia, life essence and mana.**
+- **Sparing** with essentia, life essence and mana.
 - **No altar, no witch's hat, no heat to watch, no flux.**
 - **Up to 64 at once.** The Thaumatorium makes one at a time.
 

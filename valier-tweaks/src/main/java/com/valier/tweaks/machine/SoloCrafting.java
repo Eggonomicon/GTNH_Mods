@@ -206,6 +206,8 @@ final class SoloCrafting {
                 return new Object[] { found("EnderIO", "blockSliceAndSplice", 0), found("EnderIO", "blockSagMill", 0) };
             case SOUL_VESSEL:
                 return new Object[] { emitter, found("EnderIO", "blockSoulBinder", 0) };
+            case LECTERN:
+                return new Object[] { net.minecraft.init.Blocks.enchanting_table, net.minecraft.init.Blocks.bookshelf };
             case PAINTER:
                 return new Object[] { motor, found("EnderIO", "blockPainter", 0) };
             case WARD:

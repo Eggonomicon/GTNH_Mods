@@ -12,7 +12,7 @@ navigation:
 
 <ItemImage id="valiertweaks:arcane_machine_8:1"/> <ItemLink id="valiertweaks:arcane_machine_8:1"/>
 
-Six of Forestry's machines in one block. Every recipe costs **half the energy**, and up to **64** are done at once.
+Six of Forestry's machines in one block. Up to **64** are done at once.
 
 | Choose | Give it | Good to know |
 | --- | --- | --- |

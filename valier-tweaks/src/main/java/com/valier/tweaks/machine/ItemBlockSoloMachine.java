@@ -67,7 +67,7 @@ public class ItemBlockSoloMachine extends ItemBlock {
             return;
         }
         if (k == SoloKind.AUTO_CHISEL || k == SoloKind.DRAWER_FRAMER) {
-            tip.add(l + "Two at once at LV, one more with each better core. 20% less EU than GregTech's.");
+            tip.add(l + "Two at once at LV, one more with each better core.");
             return;
         }
         if (PowerRules.isotope(k)) {
@@ -136,7 +136,7 @@ public class ItemBlockSoloMachine extends ItemBlock {
             tip.add(l + "Use magical fuel for 2x to 4x. Empty returns to 1x.");
             return;
         }
-        if (k.batches()) tip.add(g + "LV: 2 recipes at once, each faster and on less EU.");
+        if (k.batches()) tip.add(g + "LV: 2 recipes at once, and one more with each better core.");
         tip.add(g + "Compatible Voltage Cores reach UXV.");
         tip.add(g + "Takes EU, items and fluids through any side, or by tag.");
         tip.add(l + "Runs on magic alone too: ember, shards, essentia.");

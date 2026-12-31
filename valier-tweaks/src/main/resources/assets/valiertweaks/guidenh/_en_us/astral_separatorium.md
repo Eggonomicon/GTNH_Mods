@@ -22,7 +22,7 @@ Takes things apart and puts them together: spins, electrolyzes, mixes, bathes, w
 
 ## Why build it
 
-- It does what the Industrial Centrifuge, Electrolyzer, Mixing Machine, Chemical Bath, Ore Washing Plant and Autoclave and the Large Thermal Refinery do, at more than twice their speed and for less EU.
+- It does what the Industrial Centrifuge, Electrolyzer, Mixing Machine, Chemical Bath, Ore Washing Plant and Autoclave and the Large Thermal Refinery do.
 - No spin-up, no item pipe casings, no coils.
 - **Six fluids in and twelve out**, by pipe: Trona, Topaz and the other recipes with three gases need no cells here.
 
@@ -37,9 +37,9 @@ Takes things apart and puts them together: spins, electrolyzes, mixes, bathes, w
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | At once | 48 | 72 | 96 | 120 | 144 | 168 | 192 | 216 |
 
-One recipe takes 12% of the time and 80% of the EU a tick that GregTech lists.
+One recipe takes 12% of the time and 80% of the EU a tick that NEI shows.
 
-**Centrifuge** is better still: 65% of the EU, and from a **ZPM core** up three times as many at once. A UIV core doubles the speed as well, and a UMV core makes it eight times. That is more than twice what a Spinmatron-2737 does with the best rotors there are. It needs no rotors, no spin fluid and no coils, and it does the Spinmatron's heavy recipes as well. At that size send its goods to tagged barrels: its nine slots alone pass on 576 items a tick.
+**Centrifuge** is better still: 65% of the EU, and from a **ZPM core** up three times as many at once. A UIV core doubles the speed as well, and a UMV core makes it eight times.It needs no rotors, no spin fluid and no coils, and it does the Spinmatron's heavy recipes as well. At that size send its goods to tagged barrels: its nine slots alone pass on 576 items a tick.
 
 **Items from** and **Fluid from** fill it from barrels you tag, **Items to** and **Fluid to** empty it. The filter says what it may take. Pipes, hoppers and ME interfaces work too.
 

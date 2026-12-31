@@ -444,7 +444,8 @@ final class ArenaWork extends GrandWork {
             Live l = live(m);
             TileEntity t = l.altar;
             if (t == null || t.isInvalid() || t.getWorldObj() != m.getWorldObj()) l.altar = t = find(m, l);
-            if (t != null) ((IBloodAltar) t).sacrificialDaggerCall((int) Math.min(Integer.MAX_VALUE / 16, lp), true);
+            if (t instanceof TileGrandMachine) ChaliceWork.spill((TileGrandMachine) t, lp); // 2.30.0
+            else if (t != null) ((IBloodAltar) t).sacrificialDaggerCall((int) Math.min(Integer.MAX_VALUE / 16, lp), true);
         }
 
         private static TileEntity find(TileGrandMachine m, Live l) {
@@ -454,7 +455,7 @@ final class ArenaWork extends GrandWork {
             World w = m.getWorldObj();
             for (int cx = m.xCoord - 8 >> 4; cx <= m.xCoord + 8 >> 4; cx++) for (int cz = m.zCoord - 8 >> 4; cz <= m.zCoord + 8 >> 4; cz++) {
                 if (!w.getChunkProvider().chunkExists(cx, cz)) continue;
-                for (Object o : w.getChunkFromChunkCoords(cx, cz).chunkTileEntityMap.values()) if (o instanceof IBloodAltar) {
+                for (Object o : w.getChunkFromChunkCoords(cx, cz).chunkTileEntityMap.values()) if (o instanceof IBloodAltar || o instanceof TileGrandMachine && ((TileGrandMachine) o).kind() == GrandKind.CHALICE) {
                     TileEntity t = (TileEntity) o;
                     if (!t.isInvalid() && Math.abs(t.xCoord - m.xCoord) <= 8 && Math.abs(t.yCoord - m.yCoord) <= 8 && Math.abs(t.zCoord - m.zCoord) <= 8) return t;
                 }

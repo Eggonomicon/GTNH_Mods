@@ -10,7 +10,7 @@ navigation:
 
 # [Alembic Court](alembic_court.md)
 
-GregTech's Chemical Plant, rebuilt: **more than twice as fast for a third of the EU** with the same blocks.
+It runs GregTech's Chemical Plant recipes, with the same blocks.
 
 ## Building it
 

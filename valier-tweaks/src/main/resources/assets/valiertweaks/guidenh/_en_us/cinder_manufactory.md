@@ -22,7 +22,6 @@ Assembles, cans, smelts, alloys and insulates by the hundred. One hall for GregT
 
 ## Why build it
 
-- More than twice the speed of those machines, for less EU.
 - The arc furnace needs no electrodes, the smelter no coils.
 - In **Smelt** it takes whatever a furnace smelts, all kinds at once.
 
@@ -37,7 +36,7 @@ Assembles, cans, smelts, alloys and insulates by the hundred. One hall for GregT
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | At once | 64 | 96 | 128 | 160 | 192 | 224 | 256 | 288 |
 
-One recipe takes 16% of the time and 80% of the EU a tick that GregTech lists.
+One recipe takes 16% of the time and 80% of the EU a tick that NEI shows.
 
 **Items from** and **Fluid from** fill it from barrels you tag, **Items to** and **Fluid to** empty it. The filter says what it may take. Pipes, hoppers and ME interfaces work too.
 

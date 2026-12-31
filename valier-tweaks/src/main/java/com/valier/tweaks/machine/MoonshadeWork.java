@@ -141,7 +141,7 @@ final class MoonshadeWork extends DrawerWork {
             return who == null ? 0 : WayofTime.alchemicalWizardry.api.soulNetwork.SoulNetworkHandler.getCurrentMaxOrb(who);
         }
 
-        private static long tank(TileSoloMachine m) {
+        static long tank(TileSoloMachine m) {
             long n = 0;
             for (FluidStack f : m.fluidIn) if (f != null && f.getFluid() == fluid()) n += f.amount;
             return n;
@@ -427,7 +427,7 @@ final class MoonshadeWork extends DrawerWork {
         return 0;
     }
 
-    private static long has(TileSoloMachine m, String a) {
+    static long has(TileSoloMachine m, String a) {
         long n = m.essentia.getOrDefault(a, 0);
         String sc = m.scope();
         for (String b : TileMachine.names(m.tags[TileRecipeMachine.TAG_FLUID_IN])) if (a.equals(ChannelAccess.peekEssentia(sc, b))) n += ChannelAccess.essentia(sc, b);
@@ -435,7 +435,7 @@ final class MoonshadeWork extends DrawerWork {
         return n;
     }
 
-    private static void take(TileSoloMachine m, String a, int n) {
+    static void take(TileSoloMachine m, String a, int n) {
         n -= m.takeEssentia(a, n);
         String sc = m.scope();
         for (String b : TileMachine.names(m.tags[TileRecipeMachine.TAG_FLUID_IN])) if (n > 0 && a.equals(ChannelAccess.peekEssentia(sc, b))) n -= ChannelAccess.takeEssentia(sc, b, n);

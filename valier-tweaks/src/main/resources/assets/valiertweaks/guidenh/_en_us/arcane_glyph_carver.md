@@ -14,7 +14,7 @@ navigation:
 
 Carves blocks into another look: show it the one you want in a ghost slot.
 
-Whole walls in the look you picked, without a click per block. It is over twice as fast as the Auto-Chisel and uses a fifth less EU.
+Whole walls in the look you picked, without a click per block.
 
 | | |
 | --- | --- |

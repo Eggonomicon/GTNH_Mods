@@ -18,7 +18,7 @@ Finished. Below are the blocks it is built from: place the last one and it turns
   <ImportStructureLib controller="valiertweaks:grand_machine_5:7" />
 </GameScene>
 
-Chemical Plant recipes, more than twice as fast for a third of the EU.
+Chemical Plant recipes.
 
 Drag the picture to turn it. The **Layer** slider takes it apart layer by layer. Point at a block to see what goes there.
 

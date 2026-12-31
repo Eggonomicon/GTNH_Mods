@@ -389,6 +389,13 @@ def g_painter(d, n):
     poly(d, n, [(.50, .64), (.62, .74), (.48, .90), (.30, .92), (.40, .82), (.40, .72)])
 
 
+def g_lectern(d, n):
+    """An open book and a spark over it."""
+    poly(d, n, [(.08, .46), (.30, .40), (.48, .50), (.48, .86), (.30, .76), (.08, .82)])
+    poly(d, n, [(.92, .46), (.70, .40), (.52, .50), (.52, .86), (.70, .76), (.92, .82)])
+    poly(d, n, [(.50, .06), (.56, .20), (.68, .24), (.56, .28), (.50, .42), (.44, .28), (.32, .24), (.44, .20)])
+
+
 GLYPH = [('bender', g_bender), ('extruder', g_extruder), ('lathe', g_lathe), ('wiremill', g_wiremill), ('cutter', g_cutter), ('press', g_press),
          ('thermal_centrifuge', g_thermal, FIRE), ('electromagnetic_separator', g_magnet), ('polarizer', g_polarizer), ('chemical_reactor', flask),
          ('arc_furnace', g_arc), ('recycler', recycle, GREEN), ('assembler', gear), ('circuit_assembler', g_circuit), ('laser_engraver', g_engraver),
@@ -401,7 +408,7 @@ GLYPH = [('bender', g_bender), ('extruder', g_extruder), ('lathe', g_lathe), ('w
          ('bacterial_vat', g_vat, GREEN), ('algae_reactor', g_algae, GREEN), ('apiary', g_apiary, FIRE), ('temperature_regulator', g_regulator, FIRE),
          ('essentia_transposer', g_transposer), ('infuser', g_infuser), ('analyzer', g_analyzer, ROSE), ('replicator', g_replicator),
          ('charger', bolt), ('maintenance_station', g_station, ROSE), ('foresters_bench', g_forester, GREEN), ('splice_bench', g_splice, ROSE),
-         ('soul_vessel', g_soul, BLUE), ('veil_painter', g_painter)]
+         ('soul_vessel', g_soul, BLUE), ('veil_painter', g_painter), ('lectern', g_lectern, BLUE)]
 
 
 def bevel(cols, seed, base=.5, stud=False, lines=0):

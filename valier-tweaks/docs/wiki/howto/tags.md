@@ -15,6 +15,8 @@ find: tag channel wireless barrel link
 | Steam from | Runs a steam machine |
 | Magic from | Magical fuel for the overclock |
 
+See also [Sides, tags and circuits](sides.md): a chest or machine right beside it needs no tag.
+
 Several names go in one box with commas between them, and each thing goes to the barrel that holds it. The **Take only** places keep it from taking anything else.
 
 Only barrels of your own team answer. Distance doesn't matter, nor does the dimension.

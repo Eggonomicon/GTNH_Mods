@@ -8,7 +8,7 @@ navigation:
 
 # Fold Anchor and Fold Mirror
 
-GregTech's Tesseracts, rebuilt for **a third of the EU**, and **none at all while nobody uses them**. A mirror stands in for a block somewhere else: what a pipe, a hopper or an ME storage bus does at the mirror, happens at that block.
+They work like GregTech's Tesseracts, and use **no EU while nobody uses them**. A mirror stands in for a block somewhere else: what a pipe, a hopper or an ME storage bus does at the mirror, happens at that block.
 
 ## Open a fold
 

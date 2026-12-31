@@ -23,8 +23,8 @@ An altar that calls stars down out of the sky and takes them apart in its bowl. 
 ## Why build it
 
 - **All of it is ore.** A ritual's meteor is a ball with stone in it. Here every block is what you wanted.
-- **Two and a half times as much** as the ritual's best meteor with every reagent. No Fortune pick, no reagents.
-- **Half the life essence.**
+- **All of it is ore**, with no reagents to add. No Fortune pick, no reagents.
+- **Life essence** from its tank or your own network.
 - **Nothing lands in your world.** No crater, no mountain to dig, no lag. You see the star fall, and its ore goes to your barrels.
 - **It runs by itself.** Every 20 seconds, or every 5 on magic.
 

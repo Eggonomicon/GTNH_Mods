@@ -24,7 +24,7 @@ Not on the server yet. The machines below come with the next update.
 
 - [Everbloom Conservatory](everbloom_conservatory.md): six beds of CropsNH crops under glass.
 - [Moonshade Distillery](moonshade_distillery.md): all the alchemy in the pack in one great cauldron: Thaumcraft's, Witchery's, Blood Magic's, Botania's, and every potion.
-- [Forester's Bench](foresters_bench.md), [Splice Bench](splice_bench.md), [Soul Vessel](soul_vessel.md) and [Veil Painter](veil_painter.md): Forestry's and EnderIO's machines on half the energy.
+- [Forester's Bench](foresters_bench.md), [Splice Bench](splice_bench.md), [Soul Vessel](soul_vessel.md) and [Veil Painter](veil_painter.md): the work of Forestry's and EnderIO's machines.
 
 ## Coming in 2.28.0
 
@@ -35,6 +35,12 @@ Not on the server yet. The machines below come with the next update.
 ## Coming in 2.29.0
 
 - [An arcane look for every menu](menus.md), turned on and off with one click.
+
+## Coming in 2.30.0
+
+- [Arcane Librarium](arcane_librarium.md) and [Arcane Lectern](arcane_lectern.md): all the pack's enchanting.
+- [Crimson Chalice](crimson_chalice.md): the blood altar at every tier, and the binding ritual.
+- [Sides, tags and circuits](sides.md): say which side of a machine takes, gives, fetches or hands on.
 
 ## Multiblocks
 

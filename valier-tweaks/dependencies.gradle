@@ -50,6 +50,7 @@ dependencies {
         "${gtnh}/mods/cropsnh-2.0.142.jar", // 2.24.0: the Crop Manager, the Arcane Farm and the Greenhouse
         "${gtnh}/mods/InfernalMobs-1.10.7-GTNH.jar", // 2.25.0: the Duskbell Arena
         "${gtnh}/mods/BloodMagic-1.9.19.jar",
+        "${gtnh}/mods/ThaumicTinkerer-2.12.35.jar",
         "${gtnh}/mods/Botania-1.13.44-GTNH.jar", // 2.27.0: the Moonshade Distillery (only used when loaded)
         "${gtnh}/mods/mobsinfo-0.6.2.jar"))
     compileOnly("it.unimi.dsi:fastutil:8.5.18") // 2.24.0: GregTech's mechanical armour names its pairs (the pack has it)

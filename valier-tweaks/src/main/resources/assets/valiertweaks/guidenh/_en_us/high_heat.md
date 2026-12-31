@@ -14,7 +14,7 @@ Begin with [Fire and first steel](kilns.md). For these three machines build the 
 
 The furnace needs MV or better. Put **16 identical GT heating coils together in one input stack**. Leave them in the machine. They are reusable. Keep its other inputs free for ore, additives and the selected circuit. No stack of fuel can stand in for a coil.
 
-Cupronickel gives 1801 K at MV. Kanthal gives 2701 K. Each core tier above MV adds 100 K. Compare the heat shown in the menu with the recipe temperature. Too cold means a hotter set of coils or a higher core is needed. Coils hotter than the recipe needs pay off, as in the original furnace: 5% less EU for every 900 K to spare, and one perfect overclock for every 1,800 K. Keep room for every byproduct. Send hot ingots through the matching cooling recipe.
+Cupronickel gives 1801 K at MV. Kanthal gives 2701 K. Each core tier above MV adds 100 K. Compare the heat shown in the menu with the recipe temperature. Too cold means a hotter set of coils or a higher core is needed. Coils hotter than the recipe needs pay off: 5% less EU for every 900 K to spare, and one perfect overclock for every 1,800 K. Keep room for every byproduct. Send hot ingots through the matching cooling recipe.
 
 ## [Arcane Coke Retort](arcane_coke_retort.md)
 

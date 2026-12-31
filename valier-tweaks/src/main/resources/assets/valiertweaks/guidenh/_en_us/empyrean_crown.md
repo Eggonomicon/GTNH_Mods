@@ -23,7 +23,7 @@ A crown over a small sun. It stands in for GregTech's **Forge of the Gods** and 
 ## Why build it
 
 - **One hall for all of it.** What you ask it to make decides what it does. There are no modules to build, no rings and no milestones.
-- **Twice as fast** as a GregTech module with every upgrade it can have at the same step, on **three quarters of the EU** or less.
+- **Grows with you.** Each ascension lets it do more at once.
 - **Nothing to feed.** GregTech's star burns fuel for as long as it runs. This one takes only what it works on.
 - **Your offerings stay yours.** GregTech's upgrades use up what they ask for. The Crown holds it, and gives all of it back if you break it.
 - **567 blocks of space** instead of a forge over a hundred blocks long.
@@ -62,7 +62,7 @@ It melts, and makes plasma, about half to an eighth as many at once.
 
 ## Exotic matter
 
-- **Quark Gluon Plasma:** pipe in any seven plasmas. GregTech's picks seven for you and wants just those. The Crown takes half of what GregTech's asks for on average.
+- **Quark Gluon Plasma:** pipe in any seven plasmas. GregTech's picks seven for you and wants just those.
 - **Magmatter:** 3,600 mB of one heavy plasma, 13 mB of molten Time and 38 mB of molten Space are enough for a whole batch.
 
 ## On magic

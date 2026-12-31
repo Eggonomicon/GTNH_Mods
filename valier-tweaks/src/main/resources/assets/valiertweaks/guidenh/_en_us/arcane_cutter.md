@@ -32,7 +32,7 @@ The times are at x1 with the core named, which is the lowest that does it. NEI h
 
 1. Bring a fluid first: a pipe from your water, or a fluid barrel in **Fluid from**.
 2. Then the logs, rods or boules.
-3. Change to **lubricant** as soon as you have it. It is twice as fast, and a log gives six planks and not four.
+3. Change to **lubricant** as soon as you have it. A log gives six planks and not four.
 4. Wafers from silicon boules need this machine, and there are a lot of wafers ahead of you.
 
 ## Your first run

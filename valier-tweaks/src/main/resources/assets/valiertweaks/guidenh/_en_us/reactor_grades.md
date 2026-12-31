@@ -8,7 +8,7 @@ navigation:
 
 # Resonance Reactors
 
-Five small reactors, one block each. The fuel sets the pace: they need **no core** and no EU to start. Each gives 4 A at its own voltage where GregTech's reactor gives 1 A, and a tenth more EU from each piece of fuel.
+Five small reactors, one block each. The fuel sets the pace: they need **no core** and no EU to start. Each gives 4 A at its own voltage.
 
 | Reactor | Burns | Leaves | Voltage |
 | --- | --- | --- | --- |

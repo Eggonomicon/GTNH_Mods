@@ -685,6 +685,10 @@ public class TileGrandMachine extends TileSoloMachine {
             job = null;
         }
         if ((ComponentSlots.drawers(kind()) || kind() == GrandKind.EVERBLOOM) && MachineProfile.gregTech()) DrawerWork.broken(this, DrawerWork.PARTS, "Nanites", "Haul", CrownWork.OFFER);
+        if (kind() == GrandKind.LIBRARIUM && MachineProfile.gregTech()) { // all it has read, in one book
+            net.minecraft.item.ItemStack tome = LibraryWork.tome(this);
+            if (tome != null) DrawerWork.drop(this, tome);
+        }
         if (own.hasKey("Reserve49") && MachineProfile.gregTech()) CondenserWork.broken(this);
         if (kind() == GrandKind.DAYSTAR && MachineProfile.gregTech()) DaystarWork.broken(this);
         if (kind() == GrandKind.ECLIPSE && MachineProfile.gregTech()) EclipseWork.broken(this);

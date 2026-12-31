@@ -20,7 +20,7 @@ Finished. Below are the blocks it is built from: place the last one and it turns
 
 ## Why build it
 
-GregTech's Bacterial Vat only works at full rate while you keep its outlet half full. The Cistern always works at that full rate, so you can drain it as fast as it fills. The compact Bacterial Vat stays convenient for a small line.
+It works at full rate however full its outlet is. The Cistern always works at that full rate, so you can drain it as fast as it fills. The compact Bacterial Vat stays convenient for a small line.
 
 ## Upgrade and form
 

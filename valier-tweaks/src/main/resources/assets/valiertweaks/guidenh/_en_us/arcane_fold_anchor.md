@@ -14,7 +14,7 @@ navigation:
 
 Lets mirrors of the same name use the block behind it, from anywhere. Name it in Tags.
 
-A store in one place and the workshop in another means a lot of pipe. A Fold Anchor makes the block behind it reachable from anywhere, for a third of the EU of GregTech's tesseract, and for none while nobody uses it.
+A store in one place and the workshop in another means a lot of pipe. A Fold Anchor makes the block behind it reachable from anywhere. It uses no EU while nobody uses it.
 
 ## What it costs
 

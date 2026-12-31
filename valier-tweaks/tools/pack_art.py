@@ -23,7 +23,8 @@ AXES = "xyz"
 
 OURS = ("arcane_envoy", "astral_bridge", "astral_sentinel", "astral_gate", "astral_larder",
         "grid_plug", "grid_point", "grid_cell", "grid_cell_lit_0", "grid_cell_lit_1", "grid_cell_lit_2", "grid_cell_lit_3", "grid_controller",  # 2.28.0, tools/arcane_blocks.py
-        "loot_spawner", "xp_crafter", "arcane_chest", "arcane_chest_lid")
+        "loot_spawner", "xp_crafter", "arcane_chest", "arcane_chest_lid",
+        "satchel_dock")  # 2.30.0
 LIGHTS = {"tier": 1 << 25, "net": 1 << 26}  # ArtModel puts the block's own colour there
 
 

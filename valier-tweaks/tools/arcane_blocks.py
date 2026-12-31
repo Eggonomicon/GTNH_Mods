@@ -286,3 +286,37 @@ m.gem("body", 8, 13.7, 15.7, 8, .8, "#C8FFF6")
 m.box("body", "gold", 7.1, 8, .5, 8.9, 11, 1.3)  # the clasp
 m.gem("body", 8, 8.6, 10.6, .55, .5, S)
 m.save(seal(("poly", diamond(16, 16, 9), S, 0)))
+
+# ---- 2.30.0, the Satchel Dock: a small altar with a round bed of light, over which the Satchel or the Flask floats ----------
+DEEP = "#6A22F0"  # a paler violet turns pink under shaders
+m = Model("satchel_dock", "Satchel Dock")
+m.box("body", "hull", .8, 0, .8, 15.2, 2.2, 15.2)
+for x in (.3, 12.9):  # gilded feet, and a claw on each that holds a gem over the bed
+    for z in (.3, 12.9):
+        m.box("body", "gold", x, 0, z, x + 2.8, 2.8, z + 2.8)
+        m.box("body", "copper", x + .5, 2.8, z + .5, x + 2.3, 8.4, z + 2.3)
+        m.box("body", "gold", x + .2, 8.4, z + .2, x + 2.6, 9.8, z + 2.6)
+        s, t = (1 if x < 8 else -1), (1 if z < 8 else -1)
+        a, b = x + 1.4 + .8 * s, z + 1.4 + .8 * t
+        m.box("body", "gold", a - .6, 9.8, b - .6, a + .6, 11.6, b + .6)
+        m.gem("body", a + .5 * s, 11.4, 13.4, b + .5 * t, .5, DEEP)
+m.box("body", "hull", 2.6, 2.2, 2.6, 13.4, 6.4, 13.4)
+for a, b in ((2.45, 2.65), (13.35, 13.55)):  # a lit panel of runes in each side, framed
+    for k, up in ((5.2, .5), (7.4, 0), (9.6, .5)):
+        m.box("body", "rune", k, 3.2 + up, a, k + 1.2, 5.5 - up, b, DEEP)
+        m.box("body", "rune", a, 3.2 + up, k, b, 5.5 - up, k + 1.2, DEEP)
+for a, b in ((2.2, 2.7), (13.3, 13.8)):
+    for y in (2.4, 5.8):
+        m.box("body", "gold", 4.6, y, a, 11.4, y + .5, b)
+        m.box("body", "gold", a, y, 4.6, b, y + .5, 11.4)
+m.tube("body", "hull", "y", 8, 0, 8, 6.4, 7.8, 5.2, 6.2, n=16)
+m.tube("body", "gold", "y", 8, 0, 8, 7.8, 8.5, 6.4, inner=5.2, n=16)
+m.tube("body", "hull", "y", 8, 0, 8, 7.8, 7.95, 5.2, n=16)
+m.tube("body", "rune", "y", 8, 0, 8, 7.95, 8.05, 5.1, inner=4.1, light=DEEP, n=16)
+m.tube("body", "glow", "y", 8, 0, 8, 7.95, 8.15, 2.6, inner=2.1, light="#18A8FF", n=16)
+m.tube("mover", "gold", "y", 8, 0, 8, 9, 9.35, 4.7, inner=4.35, n=16)
+for i in range(4):
+    a = math.tau * i / 4
+    m.gem("mover", 8 + 4.5 * math.cos(a), 8.5, 9.9, 8 + 4.5 * math.sin(a), .4, "#18A8FF")
+m.motion = {"mover": "spin y 8 0 8 speed .8"}
+m.save(seal(("ring", (16, 15, 9), V, 4), ("line", (7, 27, 25, 27), BRASS, 3)))

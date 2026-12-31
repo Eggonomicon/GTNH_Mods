@@ -38,7 +38,7 @@ Use the [Aether Fuel Refinery](aether_fuel_refinery.md) to prepare fuel. This ge
 
 1. From the first U-235 blend, send **100 mB LFTR Fuel 1**. Keep the rest out until the test finishes. Pipe in **200 mB Lithium Tetrafluoroberyllate** separately.
 2. Leave space for U Salt, T Salt, uranium hexafluoride and the possible trace of uranium-233. Do not wait for a trace to prove completion. Route the salt into the processing line.
-3. Wait **2,500 ticks** for the initial warm-up. The first accepted packet commits the fluids. A receiver that takes 32 A of EV has all 72,089,600 EU after 1,100 more ticks: twice the power of the reactor it replaces, and a tenth more from the same fuel. The side windows glow and the copper rotor turns. The paid violet rings appear when a wider line actually takes boosted output.
+3. Wait **2,500 ticks** for the initial warm-up. The first accepted packet commits the fluids. A receiver that takes 32 A of EV has all 72,089,600 EU after 1,100 more ticks. The side windows glow and the copper rotor turns. The paid violet rings appear when a wider line actually takes boosted output.
 4. Repeat using powered x4 and a line rated to carry 128 A at EV. Full discharge takes 275 ticks after warm-up. Compare **the same total EU** before and after. A restricted receiver slows discharge. Do not raise the packet voltage to compensate.
 
 ## Change fuel

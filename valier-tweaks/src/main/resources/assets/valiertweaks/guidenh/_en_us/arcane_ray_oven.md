@@ -12,9 +12,9 @@ navigation:
 
 <ItemImage id="valiertweaks:arcane_machine_5:8"/> <ItemLink id="valiertweaks:arcane_machine_5:8"/>
 
-GregTech's microwave recipes, 2.5 times as fast. What would burn or blow up it leaves alone.
+GregTech's microwave recipes. What would burn or blow up it leaves alone.
 
-The microwave's recipes, two and a half times as fast. Ordinary smelting stays with the Arcane Furnace, which already does all of the Electric Oven's.
+The microwave's recipes. Ordinary smelting stays with the Arcane Furnace, which already does all of the Electric Oven's.
 
 ## Beside the microwave
 

@@ -83,7 +83,7 @@ class Model:
         (OUT / 'art' / (self.name + '.json')).write_text(json.dumps(o, separators=(',', ':')), encoding='utf-8')
         i = OUT / 'art/index.json'
         index = json.loads(i.read_text(encoding='utf-8'))
-        skins = [k for k in self.n if (OUT / 'textures/blocks/art' / (k + '.png')).exists() and k not in index['skins']]
+        skins = [k for n in self.n for k in (n, n + '_lit') if (OUT / 'textures/blocks/art' / (k + '.png')).exists() and k not in index['skins']]
         if self.name not in index['models'] or skins:
             index['skins'] += skins
             if self.name not in index['models']:
@@ -1832,5 +1832,276 @@ def moonshade():
                    '.##############.', '..############..', '..##+######+##..', '..#+########+#..', '..##+######+##..', '...##########...', '....########....', '...##......##...'])
 
 
-for hall in (everbloom, moonshade):
+def skin(name, f):
+    """2.30.0: a texture of our own for a hall, 32 by 32: f gives the colour of a pixel."""
+    im = Image.new('RGBA', (32, 32))
+    im.putdata([tuple(int(max(0, min(255, v))) for v in f(x, y)) + (255,) for y in range(32) for x in range(32)])
+    im.save(OUT / 'textures/blocks/art' / (name + '.png'))
+
+
+def grain(x, y, k=0):
+    n = (x * 374761393 + y * 668265263 + k * 982451653) & 0xffffffff
+    n = ((n ^ n >> 13) * 1274126177) & 0xffffffff
+    return ((n ^ n >> 16) & 255) / 255 - .5
+
+
+LEATHER = ((122, 34, 48), (38, 58, 110), (40, 92, 70), (92, 48, 126), (120, 78, 40), (30, 34, 56), (150, 104, 44), (70, 30, 84))
+
+
+def spines(x, y):
+    """Two rows of books on a shelf."""
+    row, h = y // 16, y % 16
+    if h >= 14: return (92, 58, 34) if h == 14 else (52, 31, 22)
+    at, k = 0, row * 31
+    while True:
+        k += 1
+        w = 3 + int((grain(k, 7) + .5) * 2.99)
+        if x < at + w or at + w >= 31: break
+        at += w
+    top = int((grain(k, 3) + .5) * 4)
+    if h < top: return (20, 14, 28)
+    c, edge = LEATHER[int((grain(k, 5) + .5) * 7.99)], x == at
+    f = .62 if edge else 1.18 if x == at + 1 else .92
+    if h in (top + 2, 11) and not edge: return (222, 178, 84)
+    if h == top + 5 and not edge and k % 3: return (238, 206, 128)
+    return tuple(v * f + 14 * grain(x, y) for v in c)
+
+
+def paper(x, y):
+    ink = 3 < x < 28 and 3 < y < 29 and y % 3 == 0 and x < 28 - 7 * (y % 9 == 0) and grain(x // 2, y, 2) > -.3
+    v = 1 + .07 * grain(x, y) - .12 * (min(x, y, 31 - x, 31 - y) == 0)
+    return (118, 88, 84) if ink else (240 * v, 224 * v, 190 * v)
+
+
+def leather(x, y):
+    e = min(x, y, 31 - x, 31 - y)
+    if e in (2, 3) or min(x, 31 - x) + min(y, 31 - y) < 7: return (226 + 40 * grain(x, y), 178 + 30 * grain(x, y), 82)
+    r = math.hypot(x - 15.5, y - 15.5)
+    if 5.4 < r < 7 or r < 1.8: return (226, 180, 88)
+    v = 1 + .3 * grain(x, y) - .25 * (e == 0)
+    return (74 * v, 38 * v, 112 * v)
+
+
+def upright(m, skin, x0, z0, x1, z1, y0, y1, thick, light=None):
+    """A board that stands, from one place on the floor to another: a page of an open book."""
+    cx, cz, half = (x0 + x1) / 2, (z0 + z1) / 2, math.hypot(x1 - x0, z1 - z0) / 2 + thick * .3
+    m.box(skin, cx - half, y0, cz - thick / 2, cx + half, y1, cz + thick / 2, light, turn=[Y, cx, 0, cz, -math.degrees(math.atan2(z1 - z0, x1 - x0))])
+
+
+def librarium():
+    """2.30.0: a round reading room under a dome of brass ribs, shelves two floors high, and one great book that stands open in the air."""
+    skin('book_spines', spines)
+    skin('book_page', paper)
+    skin('book_leather', leather)
+    skin('book_page_lit', lambda x, y: (max(paper(x, y)) * 1.05,) * 3)
+    m = Model('arcane_librarium', 9, 7, 9, 0x3C78FF)
+    c, ink, gold = 72, 0x3C78FF, 0xFFB44A
+    m.plate(144, 144)
+    m.panel(c)
+    dais(m, c, ((9, 11.4, 46, 'hull'), (11.4, 13.8, 34, 'hull_dark'), (13.8, 16.4, 17, 'hull')), 40)
+    for k in range(12): # the hours, set in the floor
+        a = k * math.pi / 6
+        m.box('rune' if k % 3 else 'glow', c + 40 * math.cos(a) - 1.6, 11.2, c + 40 * math.sin(a) - 1.6, c + 40 * math.cos(a) + 1.6, 11.9, c + 40 * math.sin(a) + 1.6, None if k % 3 else gold)
+    # the shelves: left, right and behind
+    for side in range(3):
+        for k in range(5):
+            p = 32 + 16 * k
+            def put(s, a0, y0, d0, a1, y1, d1, light=None):
+                if side == 0: m.box(s, d0, y0, a0, d1, y1, a1, light)
+                elif side == 1: m.box(s, 144 - d1, y0, a0, 144 - d0, y1, a1, light)
+                else: m.box(s, a0, y0, 144 - d1, a1, y1, 144 - d0, light)
+            put('hull_dark', p, 9, 1, p + 16, 47, 4)
+            for y in (12, 28.6): # two shelves a floor
+                put('book_spines', p + 1.4, y, 4, p + 14.6, y + 15, 12.4)
+            for y in (9, 27, 43.6):
+                put('timber', p, y, 3, p + 16, y + 1.6 + 1.4 * (y == 9), 14)
+            for q in (p - .9, p + 15.1):
+                put('timber', q, 9, 3, q + 1.8, 46, 14.4)
+                put('gold', q - .2, 25.8, 13.4, q + 2, 29.2, 14.9)
+            put('gold', p, 45.2, 1, p + 16, 47, 15)
+            # above them a window of night glass
+            put('hull_dark', p, 47, 1, p + 2.2, 74, 8)
+            put('hull_dark', p + 13.8, 47, 1, p + 16, 74, 8)
+            put('chamber_violet' if k % 2 else 'chamber_blue', p + 2.2, 47, 3.4, p + 13.8, 70, 5)
+            put('gold', p + 7.5, 47, 2.8, p + 8.5, 70, 5.8)
+            put('gold', p + 2.2, 58, 2.8, p + 13.8, 59, 5.8)
+            put('hull_dark', p, 69, 1, p + 16, 75, 8)
+            m.part = 3
+            put('glow', p + 6.4, 60.6, 5.1, p + 9.6, 63.8, 5.5, gold if k % 2 else ink)
+            m.part = 0
+            m.part = 4
+            put('glow', p + 3, 47.4, 5.1, p + 13, 48.4, 5.6, VIOLET)
+            m.part = 0
+            # a rail to lean on
+            put('gold', p, 52, 13.6, p + 16, 53, 14.6)
+            for q in (p + 2, p + 8, p + 14):
+                put('steel', q - .4, 47, 13.7, q + .4, 52, 14.5)
+    for x in (4, 140): # a ladder on each side
+        d = 1 if x < c else -1
+        for z in (59, 68):
+            m.box('timber', x + d * 14 - .8, 9, z - .8, x + d * 14 + .8, 54, z + .8, turn=[Z, x + d * 14, 9, 0, d * 9])
+        for k in range(8):
+            m.box('timber', x + d * 14 - .6, 13 + 5 * k, 59, x + d * 14 + .6, 14.2 + 5 * k, 68, turn=[Z, x + d * 14, 9, 0, d * 9])
+    # four pillars, and the ring they carry
+    for x in (24, 120):
+        for z in (24, 120):
+            m.box('hull_dark', x - 7.5, 9, z - 7.5, x + 7.5, 15, z + 7.5)
+            m.box('gold', x - 7.9, 14, z - 7.9, x + 7.9, 15.6, z + 7.9)
+            m.tube('hull', Y, x, 0, z, 15, 70, 5, 4.2, sides=12)
+            for y in (22, 43, 62):
+                m.tube('gold', Y, x, 0, z, y, y + 1.8, 5.7, sides=12)
+            m.tube('gold', Y, x, 0, z, 67, 74, 5, 8, sides=12)
+            m.box('rune', x - 2, 28, z - 5.4, x + 2, 38, z + 5.4)
+            m.box('drape_navy', x - 3.4, 44.6, z - 5.4, x + 3.4, 61, z + 5.4)
+    m.tube('hull_dark', Y, c, 0, c, 74, 80, 71, inner=61, sides=40)
+    m.tube('gold', Y, c, 0, c, 73.2, 75, 71.4, inner=60.4, sides=40)
+    m.tube('gold', Y, c, 0, c, 79.4, 81, 71.4, inner=62, sides=40)
+    # the ribs of the dome, and the eye at its top
+    for k in range(8):
+        a = (k + .5) * math.pi / 4
+        for q in range(14):
+            u, v = q / 14, (q + 1) / 14
+            r0, y0, y1 = 15 + 51 * math.cos(u * math.pi / 2) ** .9, 80 + 26 * math.sin(u * math.pi / 2), 80 + 26 * math.sin(v * math.pi / 2)
+            m.tube('gold' if q in (4, 9) else 'hull', Y, c + r0 * math.cos(a), 0, c + r0 * math.sin(a), y0 - 1.6, y1 + 1.2, 2.9 - .06 * q + .5 * (q in (4, 9)), sides=8)
+    for u, w in ((.36, 1.6), (.7, 1.4)):
+        r, y = 15 + 51 * math.cos(u * math.pi / 2) ** .9, 80 + 26 * math.sin(u * math.pi / 2)
+        m.tube('gold', Y, c, 0, c, y - w / 2, y + w / 2, r + 1, inner=r - 1, sides=40)
+    m.tube('hull_dark', Y, c, 0, c, 103, 108, 18, 16, inner=11, sides=24)
+    m.tube('gold', Y, c, 0, c, 107, 109, 17, inner=11, sides=24)
+    # the stand under the book
+    m.tube('gold', Y, c, 0, c, 16, 18, 9, 6, sides=16)
+    m.tube('hull_dark', Y, c, 0, c, 18, 27, 4.6, 3, sides=12)
+    m.tube('gold', Y, c, 0, c, 22, 23.4, 4.8, sides=12)
+    m.tube('gold', Y, c, 0, c, 27, 30, 3.4, 9, inner=0, sides=16)
+    m.part = 3
+    m.tube('glow', Y, c, 0, c, 30, 30.5, 7.6, sides=16)
+    m.part = 0
+    # an astrolabe that turns under the dome
+    m.part = 1
+    m.m[1] = [0, Y, c, 0, c, .8]
+    m.tube('gold', X, 0, 88, c, c - 1.2, c + 1.2, 13, inner=11.2, sides=32)
+    m.tube('steel', Z, c, 88, 0, c - .8, c + .8, 10.4, inner=9, sides=28)
+    m.tube('gold', Y, c, 0, c, 87.2, 88.8, 26, inner=24.4, sides=36)
+    for k in range(6):
+        a = k * math.pi / 3
+        m.crystal('glow', c + 25.2 * math.cos(a), 85.4, 90.6, c + 25.2 * math.sin(a), 1.5, gold if k % 2 else ink)
+        m.box('steel', c + 11, 87.7, c - .4, c + 25, 88.3, c + .4, turn=[Y, c, 0, c, 60 * k])
+    m.crystal('lens', c, 82.5, 93.5, c, 4.4)
+    # the great book, open to the front, rising and sinking
+    m.part = 2
+    m.m[2] = [1, Y, 0, 0, 0, 1.6]
+    y0, y1, z = 36, 66, 74
+    for s in (-1, 1):
+        upright(m, 'book_leather', c + s * 1, z + 3, c + s * 25, z - 7, y0, y1, 1.6)
+        leaf = [(0, z + .6), (4, z - 3.8), (9, z - 5.8), (16, z - 7.2), (23.4, z - 8.8)]
+        for (ax, az), (bx, bz) in zip(leaf, leaf[1:]):
+            for d in (0, 1.5, 3):
+                upright(m, 'book_page', c + s * ax, az + d, c + s * bx, bz + d, y0 + 1.6, y1 - 1.6, .7, 0xC49A62 if d == 0 else None)
+        for y in (y0 + 3.6, y1 - 6): # clasps
+            upright(m, 'gold', c + s * 22.6, z - 6, c + s * 26, z - 7.4, y, y + 2.4, 2.4)
+    m.tube('gold', Y, c, 0, z + 3.4, y0 - .4, y1 + .4, 1.9, sides=10)
+    m.part = 0
+    m.crown([(x, 74, z, 1.5) for x in (24, 120) for z in (24, 120)])
+    m.save()
+    glyph(m.name, ['................', '.......##.......', '......####......', '.......##.......', '..####....####..', '.######..######.', '.#++++####++++#.', '.#++++####++++#.',
+                   '.#++++####++++#.', '.#++++####++++#.', '.#++++####++++#.', '.######..######.', '...####..####...', '......####......', '.......##.......', '................'])
+
+
+def horn(u):
+    """How far a spire's middle is from the hall's, and how thick it is there."""
+    return 59 - 33 * u ** 2.2 + 3 * math.sin(u * math.pi), 6.6 - 5 * u
+
+
+def chalice():
+    """2.30.0: a great cup of brass and night stone, held in a crown of dark horns under a heart that beats."""
+    m = Model('crimson_chalice', 7, 6, 7, 0xFF3048)
+    c, red, gold = 56, 0xFF3048, 0xFFD98A
+    m.plate(112, 112)
+    m.panel(c)
+    dais(m, c, ((9, 12, 38, 'hull_dark'), (12, 15, 28, 'hull'), (15, 17.4, 18, 'hull_dark')), 32)
+    for k in range(4): # runnels from the horns to the cup
+        t = [Y, c, 0, c, 45 + 90 * k]
+        m.box('chamber_void', c + 18, 11.9, c - 2.4, c + 50, 12.5, c + 2.4, turn=t)
+        m.box('gold', c + 18, 11.9, c - 3.4, c + 50, 13, c - 2.4, turn=t)
+        m.box('gold', c + 18, 11.9, c + 2.4, c + 50, 13, c + 3.4, turn=t)
+        m.part = 3
+        m.box('glow', c + 18, 12.4, c - 1.7, c + 50, 12.8, c + 1.7, red, turn=t)
+        m.part = 0
+    for k in range(8): # signs in the step
+        a = k * math.pi / 4
+        m.box('rune', c + 32.8 * math.cos(a) - 1.8, 11.8, c + 32.8 * math.sin(a) - 1.8, c + 32.8 * math.cos(a) + 1.8, 12.6, c + 32.8 * math.sin(a) + 1.8)
+    # the great horns
+    for k in range(4):
+        a = (k + .5) * math.pi / 2
+        x, z = c + 60 * math.cos(a), c + 60 * math.sin(a)
+        m.box('hull_dark', x - 8.5, 9, z - 8.5, x + 8.5, 16, z + 8.5)
+        m.box('gold', x - 8.9, 15, z - 8.9, x + 8.9, 17, z + 8.9)
+        n = 30
+        for q in range(n):
+            (o, r), (_, r1) = horn(q / n), horn((q + 1) / n)
+            y0, y1 = 16 + 72 * q / n, 16 + 72 * (q + 1) / n
+            band = q % 8 == 7
+            m.tube('gold' if band else 'hull_dark' if q % 2 else 'hull', Y, c + o * math.cos(a), 0, c + o * math.sin(a), y0 - .4, y1 + .5, r + .7 * band, r1 + .7 * band, sides=10)
+        o, _ = horn(1)
+        m.part = 3
+        m.crystal('glow', c + o * math.cos(a), 86, 95, c + o * math.sin(a), 1.7, red)
+        m.part = 0
+        for q in (6, 14, 22): # thorns, and a drop of glass between
+            o, r = horn(q / n)
+            y = 16 + 72 * q / n
+            m.crystal('gold', c + (o + r) * math.cos(a), y - 1, y + 7, c + (o + r) * math.sin(a), 1.3)
+            m.crystal('glow', c + (o - r) * math.cos(a), y - 2, y + 3.6, c + (o - r) * math.sin(a), 1.2, red)
+    # small horns left, right and behind
+    for a in (0, math.pi, math.pi / 2):
+        for q in range(12):
+            o, r = 47 - 9 * (q / 12) ** 2, 4 - 3.2 * q / 12
+            m.tube('gold' if q == 5 else 'hull_dark', Y, c + o * math.cos(a), 0, c + o * math.sin(a), 9 + 3.2 * q, 12.6 + 3.2 * q, r + .5 * (q == 5), r - .25 + .5 * (q == 5), sides=8)
+    # the cup: foot, stem with a knot, bowl
+    m.tube('gold', Y, c, 0, c, 17.4, 19.4, 15, 14, sides=28)
+    m.tube('hull_dark', Y, c, 0, c, 19.4, 24, 13, 6, sides=28)
+    m.tube('gold', Y, c, 0, c, 24, 25.6, 6.6, 5.4, sides=20)
+    m.tube('hull', Y, c, 0, c, 25.6, 31, 4, 3.6, sides=16)
+    ball(m, 'gold', c, 34, c, 6.4, n=6, sides=16)
+    for k in range(6):
+        a = k * math.pi / 3
+        m.crystal('glow', c + 6.4 * math.cos(a), 31.6, 36.4, c + 6.4 * math.sin(a), 1.2, red)
+    m.tube('hull', Y, c, 0, c, 38, 43, 3.6, 5, sides=16)
+    cup = [(43, 5.4), (45.4, 13), (48.6, 18.6), (53, 22.6), (58, 25), (63.4, 26), (68, 26.4)]
+    for (y0, r0), (y1, r1) in zip(cup, cup[1:]):
+        m.tube('hull_dark', Y, c, 0, c, y0, y1, r0, r1, inner=0 if y1 < 54 else 21, sides=32)
+    for k in range(8): # leaves of brass hold it
+        a = k * math.pi / 4
+        for (y0, r0), (y1, r1) in zip(cup[:4], cup[1:5]):
+            r = (r0 + r1) / 2 + .5
+            m.tube('gold', Y, c + r * math.cos(a), 0, c + r * math.sin(a), y0, y1, 1.7, 1.3, sides=6)
+        m.crystal('gold', c + 26 * math.cos(a), 55, 63, c + 26 * math.sin(a), 1.4)
+        a += math.pi / 8
+        m.box('rune', c + 25.2 * math.cos(a) - 1.6, 57.4, c + 25.2 * math.sin(a) - 1.6, c + 25.2 * math.cos(a) + 1.6, 61.4, c + 25.2 * math.sin(a) + 1.6)
+    m.tube('gold', Y, c, 0, c, 66.4, 69.6, 27.6, 28.6, inner=22, sides=32)
+    m.tube('gold', Y, c, 0, c, 52, 53.4, 23.6, inner=20, sides=32)
+    m.tube('chamber_void', Y, c, 0, c, 52.4, 53.6, 21.4, sides=32)
+    # the heart, in a cage that turns
+    m.part = 1
+    m.m[1] = [0, Y, c, 0, c, 1.4]
+    m.crystal('glow', c, 80.5, 94, c, 4.6, red)
+    for k in range(3):
+        a = k * 2 * math.pi / 3
+        for q in range(7):
+            w = (q + .5) / 7 * math.pi
+            m.tube('gold', Y, c + 7.6 * math.sin(w) * math.cos(a + q * .22), 0, c + 7.6 * math.sin(w) * math.sin(a + q * .22), 87 - 8.6 * math.cos(w) - 1.5, 87 - 8.6 * math.cos(w) + 1.5, .9, sides=6)
+    m.tube('gold', Y, c, 0, c, 86.4, 87.6, 8.8, inner=7.4, sides=20)
+    # drops of glass that go round the cup the other way
+    m.part = 2
+    m.m[2] = [0, Y, c, 0, c, -.9]
+    for k in range(10):
+        a = k * math.pi / 5
+        m.crystal('glow', c + 34 * math.cos(a), 57 + 3 * (k % 2), 62 + 4 * (k % 2), c + 34 * math.sin(a), 1.1 + .4 * (k % 2), gold if k % 5 == 0 else red)
+    m.part = 0
+    m.crown([(c + 60 * math.cos((k + .5) * math.pi / 2), 17, c + 60 * math.sin((k + .5) * math.pi / 2) - 6, 1.1) for k in range(4)])
+    m.save()
+    glyph(m.name, ['.......#........', '......###.......', '......###.......', '.......#........', '..############..', '..#++++++++++#..', '..############..', '...##########...',
+                   '....########....', '.....######.....', '.......##.......', '......####......', '.......##.......', '.......##.......', '.....######.....', '....########....'])
+
+
+for hall in (librarium, chalice):
     hall()

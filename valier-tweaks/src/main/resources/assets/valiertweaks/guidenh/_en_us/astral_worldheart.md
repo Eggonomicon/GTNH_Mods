@@ -49,7 +49,7 @@ It looks at your team's **wireless EU network** first. If that holds enough for 
 
 ## Converge
 
-Extra catalyst turns ordinary overclocks into perfect ones, by the same sum GregTech's forge uses, at half the price. The residue in **Dimensionally Transcendent Residue** grows with it. How many overclocks there are depends on your core and energy hatches.
+Extra catalyst turns ordinary overclocks into perfect ones. The residue in **Dimensionally Transcendent Residue** grows with it. How many overclocks there are depends on your core and energy hatches.
 
 ## On magic
 

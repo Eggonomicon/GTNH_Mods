@@ -16,6 +16,7 @@ import com.valier.tweaks.ModBlocks;
 import com.valier.tweaks.ValierTweaks;
 import com.valier.tweaks.machine.MachineMenu;
 import com.valier.tweaks.machine.Shape;
+import com.valier.tweaks.machine.Sides;
 import com.valier.tweaks.machine.TileMachine;
 import com.valier.tweaks.pipe.PipeActionMessage;
 
@@ -36,7 +37,9 @@ abstract class GuiMachine extends ValierScreen {
     private final int own, filterX, filterY;
     private final GuiTextField[] fields;
     private final String[] known;
-    boolean tagPage;
+    boolean tagPage, sidePage;
+    /** For its pictures (DevProgress): 1 the sides, 2 the tags. */
+    static volatile int devPage;
     int size = 5;
 
     /** own: its slots; back: the page button's name for its own page; the filter's 6 places start at filterX, filterY. */
@@ -94,7 +97,7 @@ abstract class GuiMachine extends ValierScreen {
     }
 
     boolean main() {
-        return formed() && !tagPage;
+        return formed() && !tagPage && !sidePage;
     }
 
     @Override
@@ -113,6 +116,62 @@ abstract class GuiMachine extends ValierScreen {
     ItemStack filter(int n) {
         NBTTagCompound t = c.s;
         return t.hasKey("Filter" + n) ? ItemStack.loadItemStackFromNBT(t.getCompoundTag("Filter" + n)) : null;
+    }
+
+    /** Whether a finished one can get longer. */
+    boolean grows() {
+        return true;
+    }
+
+    /** 2.30.0: whether its sides can be set. */
+    boolean hasSides() {
+        return false;
+    }
+
+    private int side(int i) {
+        byte[] l = c.s.getByteArray("Sides");
+        return i < l.length ? l[i] : 0;
+    }
+
+    private static final int[] SIDE_COLOUR = { 0xFFFFFFFF, 0xFF8FD0FF, 0xFFFFC070, 0xFF6CF0FF, 0xFFFFA040, 0xFFA8A0A8 };
+    private static final String[] SIDE_TIP = { "Pipes and hoppers may bring and take.", "Pipes and hoppers may only bring.", "Pipes and hoppers may only take.",
+        "It fetches what it can use from the block there.", "It hands what it made to the block there.", "Nothing goes through." };
+
+    /** A row for each side: what stands there, and what goes through it. */
+    private void sides() {
+        Widget page = add(xSize - 82, 4, 38, 13, b -> {
+            leaveFields();
+            sidePage = !sidePage;
+            tagPage = false;
+        });
+        page.visible = this::formed;
+        page.text = () -> sidePage ? back : "Sides";
+        page.tip = () -> sidePage ? lines("Back to the machine")
+            : lines(EnumChatFormatting.WHITE + "Sides", "Which side takes and which gives, for items", "and for fluids. It can also fetch from a chest,", "barrel, tank or machine beside it, or fill it.");
+        for (int n = 0; n < Sides.ALL; n++) {
+            int k = n;
+            Widget w = add(n < 6 ? 86 : 170, 36 + 17 * (n % 6), 80, 15, b -> send(MachineMenu.SIDE, k, b));
+            w.visible = () -> formed() && sidePage;
+            w.text = () -> Sides.MODE[side(k)];
+            w.colour = () -> SIDE_COLOUR[side(k)];
+            w.wheel = d -> send(MachineMenu.SIDE, k, d > 0 ? 0 : 1);
+            w.tip = () -> lines(EnumChatFormatting.WHITE + Sides.SIDE[k % 6] + ", " + (k < 6 ? "items: " : "fluids: ") + Sides.MODE[side(k)], SIDE_TIP[side(k)],
+                EnumChatFormatting.GRAY + "Click or wheel: next. Right-click: back.");
+        }
+    }
+
+    /** What stands before one of its sides; for a multiblock that is its hatches' own business. */
+    private ItemStack beside(int side) {
+        net.minecraft.world.World w = mc.theWorld;
+        net.minecraft.tileentity.TileEntity te = w == null ? null : w.getTileEntity(c.x, c.y, c.z);
+        if (grows() || !(te instanceof TileMachine)) return null;
+        net.minecraftforge.common.util.ForgeDirection d = Sides.way(((TileMachine) te).facing(), side);
+        int x = c.x + d.offsetX, y = c.y + d.offsetY, z = c.z + d.offsetZ;
+        try {
+            return w.isAirBlock(x, y, z) ? null : w.getBlock(x, y, z).getPickBlock(new net.minecraft.util.MovingObjectPosition(x, y, z, d.getOpposite().ordinal(), net.minecraft.util.Vec3.createVectorHelper(x + .5, y + .5, z + .5)), w, x, y, z, mc.thePlayer);
+        } catch (RuntimeException none) {
+            return null;
+        }
     }
 
     /** It comes in one size. */
@@ -151,6 +210,10 @@ abstract class GuiMachine extends ValierScreen {
     public void initGui() {
         super.initGui();
         widgets.clear();
+        if (devPage > 0) {
+            sidePage = devPage == 1;
+            tagPage = devPage == 2;
+        }
         Keyboard.enableRepeatEvents(true);
         int gap = tag.length > 4 ? 19 : 24;
         int from = 72; // beside the longest name
@@ -164,10 +227,12 @@ abstract class GuiMachine extends ValierScreen {
         Widget page = add(xSize - 42, 4, 36, 13, b -> {
             leaveFields();
             tagPage = !tagPage;
+            sidePage = false;
         });
         page.visible = this::formed;
         page.text = () -> tagPage ? back : "Tags";
         page.tip = () -> tagPage ? lines("Back to the machine") : pageTip();
+        if (hasSides()) sides();
         for (int n = 0; n < visibleFilters(); n++) {
             int k = n;
             Widget w = add(filterX + 19 * n, filterY, 18, 18, b -> send(MachineMenu.FILTER, k, b));
@@ -182,7 +247,7 @@ abstract class GuiMachine extends ValierScreen {
         more.text = () -> "+";
         less.visible = more.visible = () -> !formed() && !fixed();
         Widget longer = add(xSize - 92, 140, 84, 12, b -> send(MachineMenu.BUILD, i("Length") + 1, 0)); // 2.24.3
-        longer.visible = () -> main() && !fixed() && !(shape instanceof com.valier.tweaks.machine.GrandShape) && i("Length") < shape.max();
+        longer.visible = () -> main() && grows() && !fixed() && !(shape instanceof com.valier.tweaks.machine.GrandShape) && i("Length") < shape.max();
         longer.text = () -> "Make it longer";
         longer.tip = this::longerTip;
         Widget build = add(xSize - 92, 122, 84, 16, b -> send(MachineMenu.BUILD, size, 0));
@@ -271,6 +336,7 @@ abstract class GuiMachine extends ValierScreen {
                 item(filter(n), guiLeft + filterX + 1 + 19 * n, guiTop + filterY + 1);
             }
         }
+        if (formed() && sidePage) for (int n = 0; n < 6; n++) item(beside(n), guiLeft + 56, guiTop + 35 + 17 * n);
         drawWidgets(mx, my);
         if (formed() && tagPage) for (GuiTextField f : fields) field(f);
         if (!formed()) {
@@ -281,7 +347,8 @@ abstract class GuiMachine extends ValierScreen {
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
-        write(title, 8, 7, TEXT);
+        int most = xSize - 12 - (formed() ? hasSides() ? 84 : 44 : 0); // up to its first button
+        write(fontRendererObj.getStringWidth(title) <= most ? title : fontRendererObj.trimStringToWidth(title, most - 6) + "...", 8, 7, TEXT);
         write("Inventory", (xSize - 160) / 2, 143, TEXT);
         if (!formed()) {
             if (!fixed()) {
@@ -300,9 +367,13 @@ abstract class GuiMachine extends ValierScreen {
                 write("Use x,y,z or x,y,z,dimension.", 8, 121, 0x606060);
                 write("The machine works out the voltage.", 8, 131, 0x606060);
             } else if (tag.length <= 4) {
-                write("Names of your team's barrel channels;", 8, 121, 0x606060);
-                write("commas between several.", 8, 131, 0x606060);
+                write("Several barrels: commas between, like", 8, 121, 0x606060);
+                write("oxygen, hydrogen", 8, 131, 0x606060);
             }
+        } else if (sidePage) {
+            write("Items", 126 - fontRendererObj.getStringWidth("Items") / 2, 25, TEXT);
+            write("Fluids", 210 - fontRendererObj.getStringWidth("Fluids") / 2, 25, TEXT);
+            for (int n = 0; n < 6; n++) write(Sides.SIDE[n], 8, 40 + 17 * n, TEXT);
         } else drawMainText();
     }
 
@@ -312,7 +383,7 @@ abstract class GuiMachine extends ValierScreen {
         int gx = mx - guiLeft, gy = my - guiTop, gap = tag.length > 4 ? 19 : 24;
         List<String> tip = null;
         if (main()) tip = mainTip(gx, gy);
-        else if (formed()) for (int n = 0; n < tag.length; n++) if (gx >= 6 && gx < xSize - 8 && gy >= 23 + gap * n && gy < 23 + gap * n + 17) {
+        else if (formed() && tagPage) for (int n = 0; n < tag.length; n++) if (gx >= 6 && gx < xSize - 8 && gy >= 23 + gap * n && gy < 23 + gap * n + 17) {
             tip = new java.util.ArrayList<>(java.util.Arrays.asList(tagTip[n]));
             tip.add(0, EnumChatFormatting.WHITE + tag[n] + "...");
             if (!targetAddress() || n != 0) tip.add(EnumChatFormatting.GRAY + "Names of your team's barrel channels, with commas between.");

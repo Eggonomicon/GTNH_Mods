@@ -14,7 +14,7 @@ navigation:
 
 Burns enriched naquadah or tiberium bolts and gives EV. It needs no core.
 
-One bolt of enriched naquadah holds as much EU as eighty buckets of diesel. This block takes it out four times as fast as GregTech's reactor, and a tenth more of it.
+One bolt of enriched naquadah holds as much EU as eighty buckets of diesel. This block takes it out as EU.
 
 | | |
 | --- | --- |

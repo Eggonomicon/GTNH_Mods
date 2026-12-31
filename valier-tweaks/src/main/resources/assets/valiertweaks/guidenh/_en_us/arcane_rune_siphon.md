@@ -14,7 +14,7 @@ navigation:
 
 LV. Spend an enchantment for energy. Use expendable books or tools.
 
-Dungeon loot turns into power. It pulls the enchantments off books and plain gear, for a tenth more EU than GregTech's Magic Energy Absorber and at twice the amps.
+Dungeon loot turns into power. It pulls the enchantments off books and plain gear and turns them into EU.
 
 ## What an enchantment is worth
 

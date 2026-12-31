@@ -3,7 +3,7 @@ title: Your first large machine
 order: 9
 text: Shells, cores, hatches and the tray, on one example.
 ---
-From HV on the large machines pay off: dozens of recipes at once, in less than half the time. We take the [Infernal Furnace](infernal_furnace.md), which runs GregTech's blast furnace recipes from MV on.
+From HV on the large machines pay off: dozens of recipes at once. We take the [Infernal Furnace](infernal_furnace.md), which runs GregTech's blast furnace recipes from MV on.
 
 ## Build it
 

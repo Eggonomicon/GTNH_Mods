@@ -326,6 +326,7 @@ public final class DevProgress {
                 view(FEW[k].id() + "-near", fx(k) + 6, 2, fz(k) - 1.5, 0, 14, 5000, 0);
                 view(FEW[k].id() + "-near-night", fx(k) + 12, 2, fz(k) - 1.5, 0, 14, 13400, 0);
                 view("menu-" + FEW[k].id(), fx(k) + 6, 3, fz(k) - 5, 0, 10, 5000, 1 + k);
+                if (k == FEW.length - 1) for (int n = 1; n < 3; n++) view("menu-" + FEW[k].id() + (n == 1 ? "-sides" : "-tags"), fx(k) + 6, 3, fz(k) - 5, 0, 10, 5000, 1 + k + 100 * n); // 2.30.0
             }
             return;
         }
@@ -380,7 +381,8 @@ public final class DevProgress {
         if (SMALLS) {
             for (int k = 0; k < FEW.length; k++) for (int n = 1; n < 5; n++) MachineShots.keepSolo(w, fx(k) + n * 3, y0 + 1, fz(k), 4, n - 1);
             int a = ask;
-            if (a != done && a >= 1 && a <= FEW.length) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, fx(a - 1) + 6, y0 + 1, fz(a - 1));
+            GuiMachine.devPage = a / 100;
+            if (a != done && a >= 1 && a % 100 <= FEW.length) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, fx(a % 100 - 1) + 6, y0 + 1, fz(a % 100 - 1));
             done = a;
             return;
         }
@@ -700,9 +702,9 @@ public final class DevProgress {
         if (want == 0 && mc.currentScreen != null) mc.displayGuiScreen(null);
         if (in < 0) return;
         boolean tab = ADN && want >= 20;
-        if (in == (want < 5 ? 2 : 8) && want > 0 && (want < 10 || ADN)) ask = tab ? 1 : want;
+        if (in == (want < 5 ? 2 : 8) && want > 0 && (want < 10 || ADN || want > 100)) ask = tab ? 1 : want;
         if (tab && in == 24 && mc.currentScreen instanceof GuiGlass) ((GuiGlass) mc.currentScreen).pictureTab(want - 20);
-        if (in == 2 && want >= 10 && !ADN) mc.displayGuiScreen(new Items(want - 10));
+        if (in == 2 && want >= 10 && want < 100 && !ADN) mc.displayGuiScreen(new Items(want - 10));
         if (want > 0 && in > 4) org.lwjgl.input.Mouse.setCursorPosition(mc.displayWidth - 20, 20);
         if (want >= 6 && want < 9 && mc.currentScreen instanceof GuiGlass) {
             if (in == 20) ((GuiGlass) mc.currentScreen).picture(1, want == 8 ? net.minecraft.item.Item.getItemFromBlock(Blocks.stained_hardened_clay) : net.minecraft.item.Item.getItemFromBlock(Blocks.ladder));

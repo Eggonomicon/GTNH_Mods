@@ -14,7 +14,7 @@ navigation:
 
 Steam from water and sunlight. Distilled water keeps it clean.
 
-Three times the steam of the Sun Boiler on the same one block of roof. A row of them runs a workshop.
+A stronger Sun Boiler on the same one block of roof. A row of them runs a workshop.
 
 | | |
 | --- | --- |

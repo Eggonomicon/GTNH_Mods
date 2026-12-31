@@ -8,7 +8,7 @@ navigation:
 
 # Rune Siphon
 
-GregTech's Magic Energy Absorber, rebuilt. It pulls the enchantments off **books** and plain Minecraft gear and makes EU of them: a tenth more, at twice the amps.
+GregTech's Magic Energy Absorber, rebuilt. It pulls the enchantments off **books** and plain Minecraft gear and makes EU of them.
 
 1. Craft it with the LV Magic Energy Absorber. It takes no voltage core.
 2. Put an LV battery buffer or cable at its **front**.

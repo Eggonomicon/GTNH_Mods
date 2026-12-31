@@ -22,7 +22,7 @@ Bends, turns, draws, cuts, presses, hammers and grinds metal, by the hundred. On
 
 ## Why build it
 
-- It does what the Industrial Bending Machine, Precision Lathe, Wire Factory, Cutting Factory, Forming Press, Sledgehammer and Maceration Stack do, at more than twice their speed and for less EU.
+- It does what the Industrial Bending Machine, Precision Lathe, Wire Factory, Cutting Factory, Forming Press, Sledgehammer and Maceration Stack do.
 - No item pipe casings, saw blades, solenoids or upgrade chips to find: it is as good as it gets from the first day, and a better core makes it better.
 - Up to six fluids of four million litres each, for what the single machines have no room for.
 
@@ -37,7 +37,7 @@ Bends, turns, draws, cuts, presses, hammers and grinds metal, by the hundred. On
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | At once | 64 | 96 | 128 | 160 | 192 | 224 | 256 | 288 |
 
-One recipe takes 16% of the time and 80% of the EU a tick that GregTech lists.
+One recipe takes 16% of the time and 80% of the EU a tick that NEI shows.
 
 **Items from** and **Fluid from** fill it from barrels you tag, **Items to** and **Fluid to** empty it. The filter says what it may take. Pipes, hoppers and ME interfaces work too.
 

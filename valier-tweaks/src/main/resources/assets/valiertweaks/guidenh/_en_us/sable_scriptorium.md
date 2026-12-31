@@ -23,7 +23,7 @@ Finishes research notes with the vis of aura nodes, like GregTech's Research Com
 ## Why build it
 
 - Nodes stay out of the machine room: jar the spare ones where you find them.
-- It takes a tenth less vis, and is two and a half times as fast on an MV core. Every better core is faster still.
+- Every better core is faster.
 - Up to four notes and five jars wait inside, and jars add up.
 
 ## Running it

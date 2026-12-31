@@ -8,7 +8,7 @@ navigation:
 
 # Finishing blocks
 
-Two small workshops for builders. Both start with an **LV** [Voltage Core](voltage_cores.md) and make two at once, one more with each better core. They are over twice as fast as GregTech's and use a fifth less EU. Leave the circuit at 0.
+Two small workshops for builders. Both start with an **LV** [Voltage Core](voltage_cores.md) and make two at once, one more with each better core. Leave the circuit at 0.
 
 ## Glyph Carver
 

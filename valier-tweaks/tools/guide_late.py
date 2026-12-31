@@ -62,7 +62,7 @@ def page(i, lay, kind):
     s += ''.join('%d. %s\n' % (a + 1, x) for a, x in enumerate(steps)) + '\n'
     cores = ['None, LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV'][first:]
     s += '| Core | ' + ' | '.join(cores) + ' |\n| --- |' + ' --- |' * len(cores) + '\n| At once |' + ''.join(' %d |' % (each * (a + 2)) for a in range(first, 8))
-    s += '\n\nOne recipe takes %d%% of the time' % round(time * 100) + ('.\n\n' if kiln else ' and %d%% of the EU a tick that GregTech lists.\n\n' % round(power * 100))
+    s += '\n\nOne recipe takes %d%% of the time' % round(time * 100) + ('.\n\n' if kiln else ' and %d%% of the EU a tick that NEI shows.\n\n' % round(power * 100))
     if i == 'infernal_furnace':
         s += HOT
     s += '## When it stops\n\n' + ''.join('- %s\n' % x for x in wrong) + '\n'

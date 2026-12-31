@@ -18,7 +18,7 @@ Finished. Below are the blocks it is built from: place the last one and it turns
   <ImportStructureLib controller="valiertweaks:grand_machine_5:4" />
 </GameScene>
 
-One thing into another, two and a half times as fast as GregTech's Molecular Transformer.
+Turns one thing into another, by the Molecular Transformer's recipes.
 
 Drag the picture to turn it. The **Layer** slider takes it apart layer by layer. Point at a block to see what goes there.
 

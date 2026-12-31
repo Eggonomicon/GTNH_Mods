@@ -10,7 +10,7 @@ navigation:
 
 # [Prism Inverter](prism_inverter.md)
 
-GregTech's Molecular Transformer, rebuilt: **two and a half times as fast for a third of the EU**. It turns one thing into another.
+It runs GregTech's Molecular Transformer recipes. It turns one thing into another.
 
 ## Building it
 

@@ -49,6 +49,7 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerBlockHandler(new RenderArcaneBlock());
         cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.LootSpawnerClientTile.class, new RenderArcaneBlock.Spawner());
         cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.TileXpCrafter.class, new RenderArcaneBlock.Crafter());
+        cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.storage.TileSatchelDock.class, new RenderArcaneBlock.Dock());
         cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.valier.tweaks.storage.TileArcaneChest.class, new RenderArcaneBlock.Chest());
         com.valier.tweaks.ModBlocks.barrelRender = RenderingRegistry.getNextAvailableRenderId(); // the seals of the Arcane barrel look
         RenderingRegistry.registerBlockHandler(new RenderBarrelBlock());

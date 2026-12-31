@@ -10,7 +10,7 @@ navigation:
 
 # Aegis Locker
 
-GregTech's Lockers, rebuilt: **one locker for every voltage**, and **four times as fast**. It keeps your suit safe and charges it while you wear another.
+**One locker for every voltage.** It keeps your suit safe and charges it while you wear another.
 
 1. Build GregTech's ULV Locker. It goes into the recipe.
 2. Stand in front of it in your armour and **click its front with an empty hand**. The suit goes in, all four pieces.

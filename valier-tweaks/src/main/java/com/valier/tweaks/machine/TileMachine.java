@@ -66,6 +66,10 @@ public abstract class TileMachine extends TileMachineIO {
     // The player's side, from the server.
     public int shownCharge, shownLevel, shownStatus;
     public boolean shownFire;
+    /** 2.30.0: what each side is for ({@link Sides}); null: all of them for everything. */
+    byte[] sides;
+    java.util.List<Sides.Door> doors;
+    int doorsAt;
     @SideOnly(Side.CLIENT)
     public Object look;
 
@@ -475,7 +479,7 @@ public abstract class TileMachine extends TileMachineIO {
     /** 2.24.0: the faces that look out of a machine, by shape, length and facing: x, y, z, side, layer. */
     private static final java.util.Map<Shape, java.util.Map<Integer, int[]>> FACES = new java.util.IdentityHashMap<>();
 
-    private static int[] faces(Shape shape, int l, int facing) {
+    static int[] faces(Shape shape, int l, int facing) {
         return FACES.computeIfAbsent(shape, k -> new java.util.HashMap<>()).computeIfAbsent(l * 8 + facing, k -> {
             java.util.Set<Long> own = new java.util.HashSet<>();
             for (int pass = 0;; pass++) {
@@ -567,6 +571,7 @@ public abstract class TileMachine extends TileMachineIO {
             if (--scanIn <= 0) {
                 scanIn = scan() ? 300 : 100; // a neighbour that changes brings it forward
             }
+            if (sides != null) Sides.move(this);
             if (clock % 10 == 0) {
                 pullTags();
                 eatMagicNow();
@@ -725,6 +730,7 @@ public abstract class TileMachine extends TileMachineIO {
         t.setTag("Items", stacks(slots));
         t.setTag("Filter", stacks(filter));
         for (int i = 0; i < tags.length; i++) if (!tags[i].isEmpty()) t.setString("Tag" + i, tags[i]);
+        if (sides != null) t.setByteArray("Sides", sides);
         t.setDouble("Charge", charge);
         t.setDouble("Saving", saving);
         t.setByte("Redstone", (byte) redstone);
@@ -741,6 +747,8 @@ public abstract class TileMachine extends TileMachineIO {
         stacks(t.getTagList("Items", 10), slots);
         stacks(t.getTagList("Filter", 10), filter);
         for (int i = 0; i < tags.length; i++) tags[i] = t.getString("Tag" + i);
+        sides = Sides.read(t.getByteArray("Sides"));
+        doors = null;
         charge = Math.max(0, Math.min(chargeCap(), t.getDouble("Charge")));
         saving = Math.max(0, Math.min(0.5, t.getDouble("Saving")));
         redstone = t.getByte("Redstone");

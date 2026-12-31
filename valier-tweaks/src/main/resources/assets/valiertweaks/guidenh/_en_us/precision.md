@@ -12,8 +12,8 @@ GregTech's Precise Auto-Assembler, rebuilt. It has two jobs, and the button on i
 
 | Job | Makes | At once | Beside GregTech's |
 | --- | --- | --- | --- |
-| Precision | Precise Assembler recipes | 1 | 2.5 times as fast, a third of the EU |
-| Assembler | Ordinary assembler recipes | 16 to 256 | 2.5 times as fast, a third of the EU |
+| Precision | Precise Assembler recipes | 1 | At its core's voltage |
+| Assembler | Ordinary assembler recipes | 16 to 256 | At its core's voltage |
 
 ## Fitting it out
 

@@ -442,6 +442,10 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
                 if (p == SoloMesh.MOVER) spin(8, 0, 6.4, t * 3, 0, 1, 0);
                 if (p == SoloMesh.MOVER2) move(.35 * Math.sin(t * .06), .5 * wave, 0);
                 break;
+            case LECTERN: // words that rise, and the quill
+                if (p == SoloMesh.MOVER) move(0, .9 * (t / 40 % 1) - .3, 0);
+                if (p == SoloMesh.MOVER2) move(1.3 * Math.sin(t * .09), .25 * Math.sin(t * .37), 0);
+                break;
             case PAINTER:
                 if (p == SoloMesh.MOVER) move(2.1 * wave, .4 * Math.sin(t * .23), 0);
                 break;

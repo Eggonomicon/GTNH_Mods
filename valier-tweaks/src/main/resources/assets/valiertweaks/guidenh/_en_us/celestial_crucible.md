@@ -18,7 +18,7 @@ Finished. Below are the blocks it is built from: place the last one and it turns
   <ImportStructureLib controller="valiertweaks:grand_machine_4:14" />
 </GameScene>
 
-EU by the million from liquid naquadah fuels, twice as fast as GregTech's large reactor.
+EU by the million from liquid naquadah fuels.
 
 Drag the picture to turn it. The **Layer** slider takes it apart layer by layer. Point at a block to see what goes there.
 

@@ -97,6 +97,11 @@ final class SteamRecipes {
         return GTUtility.getIntegratedCircuit(n);
     }
 
+    /** A programmed circuit's number; -1: it isn't one. */
+    static int circuit(ItemStack s) {
+        return s != null && s.getItem() == gregtech.api.enums.ItemList.Circuit_Integrated.getItem() && s.getItemDamage() <= 24 ? s.getItemDamage() : -1;
+    }
+
     /** What is in the machine, as GregTech wants it: no empty entries, the circuit last. */
     static ItemStack[] items(TileRecipeMachine m) {
         List<ItemStack> l = new ArrayList<>(TileRecipeMachine.IN + 1);

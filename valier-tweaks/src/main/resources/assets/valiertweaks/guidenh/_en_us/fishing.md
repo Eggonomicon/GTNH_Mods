@@ -10,7 +10,7 @@ navigation:
 
 # [Tideglass Fishery](tideglass_fishery.md)
 
-GregTech's Fishing Port, rebuilt: **two and a half times as fast for a third of the EU**, from the same list of catches. No rod and no bait.
+It fishes from the same list of catches as GregTech's Fishing Port. No rod and no bait.
 
 ## Building it
 
