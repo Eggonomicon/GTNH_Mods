@@ -411,16 +411,16 @@ public class GuiPipeFace extends ValierScreen {
     void laneTab(int k, boolean on) {
         int x = guiLeft + xSize - 2, y = laneY(k);
         TilePipe l = lane(k);
-        drawRect(x, y, x + 24, y + 22, 0xFF000000);
-        drawRect(x, y + 1, x + 23, y + 21, on ? 0xFFC6C6C6 : 0xFFA4A4A4);
-        drawRect(x, y + 1, x + 23, y + 2, 0xFFFFFFFF);
-        if (on) drawRect(x - 1, y + 1, x + 2, y + 21, 0xFFC6C6C6); // joins the panel
+        rect(x, y, x + 24, y + 22, 0xFF000000);
+        rect(x, y + 1, x + 23, y + 21, on ? 0xFFC6C6C6 : 0xFFA4A4A4);
+        rect(x, y + 1, x + 23, y + 2, 0xFFFFFFFF);
+        if (on) rect(x - 1, y + 1, x + 2, y + 21, 0xFFC6C6C6); // joins the panel
         int bar = 0x505050;
         if (l.blockOn(c.side)) {
             FaceMode m = FaceMode.of(l.renderState >> (12 + 3 * c.side) & 7);
             bar = m == FaceMode.OFF ? 0x707070 : m.colour;
         }
-        drawRect(x + 2, y + 18, x + 21, y + 20, 0xFF000000 | bar);
+        rect(x + 2, y + 18, x + 21, y + 20, 0xFF000000 | bar);
         item(laneItem(k), x + 3, y + 2);
     }
 
@@ -436,7 +436,7 @@ public class GuiPipeFace extends ValierScreen {
         int tx = guiLeft - 24, ty = guiTop + 6, th = faces().size() * 24;
         if (conduit() && x < guiLeft + xSize + 22 && x + w > guiLeft + xSize - 2 && y < laneY(TileConduit.LANES.length) && y + h > guiTop + 6)
             return true; // 2.16.0: the lane tabs
-        return x < tx + 24 && x + w > tx && y < ty + th && y + h > ty;
+        return super.overTabs(x, y, w, h) || x < tx + 24 && x + w > tx && y < ty + th && y + h > ty;
     }
 
     // ---- drawing ------------------------------------------------------------------------------------------------------
@@ -455,18 +455,18 @@ public class GuiPipeFace extends ValierScreen {
         filterArea(guiLeft + 5, guiTop + 84, guiLeft + xSize - 5, guiTop + 143);
         drawSlots();
         drawWidgets(mx, my);
-        tag.drawTextBox();
+        field(tag);
     }
 
     void tab(int k, int s, boolean on) {
         int x = guiLeft - 22, y = tabY(k);
-        drawRect(x, y, x + 24, y + 22, 0xFF000000);
-        drawRect(x + 1, y + 1, x + 24, y + 21, on ? 0xFFC6C6C6 : 0xFFA4A4A4);
-        drawRect(x + 1, y + 1, x + 24, y + 2, 0xFFFFFFFF);
-        drawRect(x + 1, y + 1, x + 2, y + 21, 0xFFFFFFFF);
-        if (on) drawRect(x + 22, y + 1, x + 25, y + 21, 0xFFC6C6C6); // joins the panel
+        rect(x, y, x + 24, y + 22, 0xFF000000);
+        rect(x + 1, y + 1, x + 24, y + 21, on ? 0xFFC6C6C6 : 0xFFA4A4A4);
+        rect(x + 1, y + 1, x + 24, y + 2, 0xFFFFFFFF);
+        rect(x + 1, y + 1, x + 2, y + 21, 0xFFFFFFFF);
+        if (on) rect(x + 22, y + 1, x + 25, y + 21, 0xFFC6C6C6); // joins the panel
         FaceMode m = modeOf(s);
-        drawRect(x + 2, y + 18, x + 21, y + 20, 0xFF000000 | (m == FaceMode.OFF ? 0x707070 : m.colour));
+        rect(x + 2, y + 18, x + 21, y + 20, 0xFF000000 | (m == FaceMode.OFF ? 0x707070 : m.colour));
         item(blockIcon(s), x + 4, y + 2);
     }
 
@@ -474,15 +474,15 @@ public class GuiPipeFace extends ValierScreen {
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
         String title = conduit() ? (PipeTier.wireless(c.pipe.tier()) ? com.valier.tweaks.pipe.BlockConduit.name(c.pipe.tier()) : PipeTier.NAMES[c.pipe.tier()] + " Conduit")
             : PipeTier.NAMES[c.pipe.tier()] + (c.fluid() ? " Fluid Pipe" : c.essentia() ? " Essentia Tube" : " Item Pipe");
-        fontRendererObj.drawString(title, 8, 5, TEXT);
+        write(title, 8, 5, TEXT);
         String face = c.source() ? "Source (endless)" : SIDES[c.side] + " face";
-        fontRendererObj.drawString(face, xSize - 8 - fontRendererObj.getStringWidth(face), 5, 0x707070);
-        fontRendererObj.drawString(c.fluid() ? "mB" : "Move", 8, 42, TEXT);
-        fontRendererObj.drawString("Every", 87, 42, TEXT);
+        write(face, xSize - 8 - fontRendererObj.getStringWidth(face), 5, 0x707070);
+        write(c.fluid() ? "mB" : "Move", 8, 42, TEXT);
+        write("Every", 87, 42, TEXT);
         if (amountRow()) { // the stepper says the number (its tooltip says it in full)
-            fontRendererObj.drawString(FaceConfig.base(c.list) == FaceConfig.VOID ? "Void >" : "Keep", 8, 147, TEXT);
+            write(FaceConfig.base(c.list) == FaceConfig.VOID ? "Void >" : "Keep", 8, 147, TEXT);
         } else {
-            fontRendererObj.drawString(fit(shortStatus(), statusWidth()), 8, 147,
+            write(fit(shortStatus(), statusWidth()), 8, 147,
                 !listUsed(c.list) ? 0x806060 : 0x606060);
         }
         // Amounts on the filter slots (the page shown), as stack sizes are drawn.

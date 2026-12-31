@@ -1,6 +1,6 @@
 # Arcane Dimensional Network beside AE2 and its add-ons
 
-State of 2.26.0, 31 December 2026. **Nearly.** Storing, looking (also from the hand, with a magnet), crafting on demand, keeping in stock, feeding other mods' machines, redstone, planes, priorities and essentia are there. Only small things are not. AE2 and all its add-ons stay in the pack, and an Astral Bridge joins both networks, so whatever is missing here can still be done by AE2.
+State of 2.29.0, 31 December 2026. **Nearly.** Storing, looking (also from the hand, with a magnet), crafting on demand, keeping in stock, feeding other mods' machines, redstone, planes, priorities and essentia are there. Only small things are not. AE2 and all its add-ons stay in the pack, and an Astral Bridge joins both networks, so whatever is missing here can still be done by AE2.
 
 Compared with Applied Energistics 2 rv3-beta-1104, AE2 Fluid Crafting 1.6.0, Thaumic Energistics 1.8.0, Wireless Crafting Terminal 1.12.17, Better P2P 1.5.0 and Not Enough Energistics 1.8.0. Blocks and parts were compared by what they do, from their code and item lists.
 

@@ -114,7 +114,7 @@ public class GuiTankBarrel extends GuiLinkedBarrel {
         else {
             Object[] icon = aspectIcon();
             int col = icon == null ? 0x9060C0 : (Integer) icon[1];
-            drawRect(x0, y0, x0 + w, y1, 0xFF000000 | col);
+            rect(x0, y0, x0 + w, y1, 0xFF000000 | col);
         }
     }
 
@@ -128,38 +128,39 @@ public class GuiTankBarrel extends GuiLinkedBarrel {
         else if (!fluid() && !c.aspect.isEmpty()) TankArt.aspect(aspectIcon(), sx, sy, sx + 16, sy + 16, false, zLevel);
         // How full: the thin bar under the count, as an item barrel's.
         int x0 = guiLeft + 8, x1 = guiLeft + xSize - 8, y0 = guiTop + 38;
-        drawRect(x0, y0, x1, y0 + 5, 0xFF373737);
+        rect(x0, y0, x1, y0 + 5, 0xFF373737);
         if (c.capacity > 0) {
             int w = (int) Math.min(x1 - x0 - 2, (x1 - x0 - 2) * full());
-            drawRect(x0 + 1, y0 + 1, x0 + 1 + w, y0 + 4, c.voidOverflow ? 0xFFB070E0 : fluid() ? 0xFF5A9AE6 : 0xFFB070E0);
+            rect(x0 + 1, y0 + 1, x0 + 1 + w, y0 + 4, c.voidOverflow ? 0xFFB070E0 : fluid() ? 0xFF5A9AE6 : 0xFFB070E0);
         }
         // The gauge: a sunk window, filled as far as the barrel is full, with tick marks every tenth.
         int gx0 = guiLeft + GAUGE_X0, gy0 = guiTop + GAUGE_Y0, gx1 = guiLeft + GAUGE_X1, gy1 = guiTop + GAUGE_Y1;
-        drawRect(gx0 - 1, gy0 - 1, gx1 + 1, gy1 + 1, 0xFF373737);
-        drawRect(gx0, gy0, gx1 + 1, gy1 + 1, 0xFFFFFFFF);
-        drawRect(gx0, gy0, gx1, gy1, 0xFF1E1E24);
+        rect(gx0 - 1, gy0 - 1, gx1 + 1, gy1 + 1, 0xFF373737);
+        rect(gx0, gy0, gx1 + 1, gy1 + 1, 0xFFFFFFFF);
+        rect(gx0, gy0, gx1, gy1, 0xFF1E1E24);
         fill(gx0, gy0, gx1, gy1);
         for (int i = 1; i < 10; i++) {
             int tx = gx0 + (gx1 - gx0) * i / 10;
-            drawRect(tx, gy1 - (i == 5 ? 5 : 3), tx + 1, gy1, 0x80FFFFFF);
+            rect(tx, gy1 - (i == 5 ? 5 : 3), tx + 1, gy1, 0x80FFFFFF);
         }
         for (Object o : inventorySlots.inventorySlots) {
             net.minecraft.inventory.Slot s = (net.minecraft.inventory.Slot) o;
             slot(guiLeft + s.xDisplayPosition, guiTop + s.yDisplayPosition, false, false);
         }
         drawWidgets(mx, my);
-        name.drawTextBox();
+        field(name);
     }
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
         String title = "Valier " + (fluid() ? "Fluid" : "Essentia") + " Barrel (" + BarrelTier.NAMES[com.valier.tweaks.storage.BlockTankBarrel.tier(c.tier)]
             + ")";
-        fontRendererObj.drawString(title, 8, 5, TEXT);
+        write(title, 8, 5, TEXT);
         String n = name();
         String what = n.isEmpty() ? (c.locked ? "Locked, empty" : "Empty") : n;
-        fontRendererObj.drawString(trimTo(what, 140), 28, 18, 0x303030);
-        fontRendererObj.drawString(String.format("%,d / ", c.amount) + TankBarrelClicks.amountText(c.kind, c.capacity), 28, 28, 0x505050);
+        write(trimTo(what, 140), 28, 18, 0x303030);
+        String held = String.format("%,d / ", c.amount), all = held + TankBarrelClicks.amountText(c.kind, c.capacity);
+        write(fontRendererObj.getStringWidth(all) <= 140 ? all : held + number(c.capacity) + (fluid() ? " mB" : ""), 28, 28, 0x505050);
         String pct = c.capacity <= 0 ? "" : String.format("%.1f%% full", 100 * full());
         int w = fontRendererObj.getStringWidth(pct);
         int gy = (GAUGE_Y0 + GAUGE_Y1) / 2 - 4;

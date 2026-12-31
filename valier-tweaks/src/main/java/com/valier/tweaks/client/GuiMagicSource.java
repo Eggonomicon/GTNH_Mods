@@ -89,30 +89,30 @@ public class GuiMagicSource extends ValierScreen {
         panel(guiLeft, guiTop, xSize, ySize);
         drawSlots();
         int x0 = guiLeft + 8, y0 = guiTop + 20, y1 = y0 + 40;
-        drawRect(x0 - 1, y0 - 1, x0 + 15, y1 + 1, 0xFF373737);
-        drawRect(x0, y0, x0 + 14, y1, 0xFF1E1A26);
+        rect(x0 - 1, y0 - 1, x0 + 15, y1 + 1, 0xFF373737);
+        rect(x0, y0, x0 + 14, y1, 0xFF1E1A26);
         int h = 40 * c.s.getInteger("Steam") / TileMagicSource.STEAM_CAP;
         Fluid f = com.valier.tweaks.machine.MachineProfile.steam();
         if (h > 0 && f != null && f.getStillIcon() != null) TankArt.fluid(new FluidStack(f, 1000), x0, y1 - h, x0 + 14, y1, 16, false, zLevel);
-        else if (h > 0) drawRect(x0, y1 - h, x0 + 14, y1, 0xFFD8D8E4);
+        else if (h > 0) rect(x0, y1 - h, x0 + 14, y1, 0xFFD8D8E4);
         GL11.glColor4f(1, 1, 1, 1);
         int bx = guiLeft + 51, by = guiTop + 27, w = 40 * Math.min(100, c.s.getInteger("Progress")) / 100;
-        drawRect(bx - 1, by - 1, bx + 41, by + 7, 0xFF373737);
-        drawRect(bx, by, bx + 40, by + 6, 0xFF1E1A26);
+        rect(bx - 1, by - 1, bx + 41, by + 7, 0xFF373737);
+        rect(bx, by, bx + 40, by + 6, 0xFF1E1A26);
         if (w > 0) drawGradientRect(bx, by, bx + w, by + 6, kind() == 0 ? 0xFFFFB040 : 0xFFD890FF, kind() == 0 ? 0xFFE05A10 : 0xFF8030C0);
         drawWidgets(mx, my);
-        for (GuiTextField t : fields) t.drawTextBox();
+        for (GuiTextField t : fields) field(t);
     }
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
-        fontRendererObj.drawString(BlockMagicSource.TITLES[kind()], 8, 7, TEXT);
+        write(BlockMagicSource.TITLES[kind()], 8, 7, TEXT);
         boolean fast = c.s.getBoolean("Fast");
         double sec = TileMagicSource.PERIOD[kind()] / 20.0 / (fast ? TileMagicSource.BOOST : 1);
-        fontRendererObj.drawString(c.s.getBoolean("Blocked") ? "No room for more" : String.format("One every %.1f s%s", sec, fast ? " (on steam)" : ""),
+        write(c.s.getBoolean("Blocked") ? "No room for more" : String.format("One every %.1f s%s", sec, fast ? " (on steam)" : ""),
             28, 46, c.s.getBoolean("Blocked") ? 0x9A1A1A : fast ? 0x1E7A1E : 0x505050);
-        for (int n = 0; n < TAG.length; n++) fontRendererObj.drawString(TAG[n], 8, 70 + 18 * n, TEXT);
-        fontRendererObj.drawString("Inventory", 8, 105, TEXT);
+        for (int n = 0; n < TAG.length; n++) write(TAG[n], 8, 70 + 18 * n, TEXT);
+        write("Inventory", 8, 105, TEXT);
     }
 
     @Override

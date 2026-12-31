@@ -4,7 +4,7 @@
     {
       "key": "logistics.intro",
       "name": "§c§lValier Logistics",
-      "desc": "§eGoal:§r Learn what Valier's own logistics blocks do. They are made for this server.\n\n1. §6Valier Pipes§r move items and fluids straight from block to block. Nothing travels inside them and idle pipes cost the server nothing, so build as many as you like.\n2. §6Valier Barrels§r hold lots of one item. Barrels on one channel share their contents anywhere in the world, and a §6Barrel Controller§r sorts whatever goes in into the right barrel.\n3. The §6Valier Grid§r sends EU (and RF) wirelessly, LV to UXV, and never overvolts a GregTech machine.\n\nEverything here has a crafting-table recipe and a cheaper assembler recipe. NEI shows both. WAILA shows what every pipe face, barrel and Grid block is doing.",
+      "desc": "§eGoal:§r Learn what Valier's own logistics blocks do. They are made for this server.\n\n1. §6Valier Pipes§r move items and fluids straight from block to block. Nothing travels inside them and idle pipes cost the server nothing, so build as many as you like.\n2. §6Valier Barrels§r hold lots of one item. Barrels on one channel share their contents anywhere in the world, and a §6Barrel Controller§r sorts whatever goes in into the right barrel.\n3. The §6Valier Grid§r sends EU (and RF) wirelessly, LV to UXV, and never overvolts a GregTech machine.\n\nEverything here has a crafting-table recipe and a cheaper assembler recipe. NEI shows both. WAILA shows what every pipe face, barrel and Grid block is doing.\n\n§eThe look:§r the small star at the lower left corner of any Valier menu turns all of them §6Arcane§r, and back. It is your own choice: other players keep theirs.",
       "icon": {
         "id": "valiertweaks:item_pipe",
         "damage": 0

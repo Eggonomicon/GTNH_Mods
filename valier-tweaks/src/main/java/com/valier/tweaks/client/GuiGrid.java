@@ -176,7 +176,7 @@ public class GuiGrid extends ValierScreen {
 
     /** The network page, in place of this block's numbers. */
     void drawList(NBTTagCompound s) {
-        fontRendererObj.drawString(String.format("Last minute: in %s, out %s EU", number(s.getLong("MinuteIn")), number(s.getLong("MinuteOut"))),
+        write(String.format("Last minute: in %s, out %s EU", number(s.getLong("MinuteIn")), number(s.getLong("MinuteOut"))),
             8, 126, 0x2E5D8A);
         scroll(0);
         int dim = mc.theWorld == null ? 0 : mc.theWorld.provider.dimensionId;
@@ -185,17 +185,17 @@ public class GuiGrid extends ValierScreen {
             int y = 138 + 10 * i;
             int k = Math.max(0, Math.min(3, e.getByte("K")));
             int colour = e.getBoolean("Here") ? 0x7A3FA0 : e.getBoolean("Off") ? 0x9A9A9A : 0x303030;
-            fontRendererObj.drawString(SHORT[k] + (k == TileGrid.CONTROLLER ? "" : " " + GridTier.NAMES[GridTier.clamp(e.getByte("T"))]), 8, y,
+            write(SHORT[k] + (k == TileGrid.CONTROLLER ? "" : " " + GridTier.NAMES[GridTier.clamp(e.getByte("T"))]), 8, y,
                 colour);
             String at = e.getInteger("X") + " " + e.getInteger("Y") + " " + e.getInteger("Z") + (e.getInteger("D") != dim ? "*" : "");
-            fontRendererObj.drawString(at, 62, y, colour);
+            write(at, 62, y, colour);
             String m = number(e.getLong("M"));
-            fontRendererObj.drawString(m, 168 - fontRendererObj.getStringWidth(m), y, colour);
+            write(m, 168 - fontRendererObj.getStringWidth(m), y, colour);
         }
         int total = s.getInteger("BlockCount");
         if (c.blocks.size() > ROWS || total > c.blocks.size()) {
             String more = (listTop + 1) + "-" + Math.min(c.blocks.size(), listTop + ROWS) + " of " + total;
-            fontRendererObj.drawString(more, 168 - fontRendererObj.getStringWidth(more), 126 + 62, 0x707070);
+            write(more, 168 - fontRendererObj.getStringWidth(more), 126 + 62, 0x707070);
         }
     }
 
@@ -220,14 +220,14 @@ public class GuiGrid extends ValierScreen {
             }
             swatch(guiLeft + 160, guiTop + 48 + 10 * i, 6, 6, rgb);
         }
-        name.drawTextBox();
+        field(name);
     }
 
     /** A colour patch with a dark edge. */
     void swatch(int x, int y, int w, int h, int rgb) {
         if (rgb < 0) return;
-        drawRect(x - 1, y - 1, x + w + 1, y + h + 1, 0xFF202020);
-        drawRect(x, y, x + w, y + h, 0xFF000000 | rgb);
+        rect(x - 1, y - 1, x + w + 1, y + h + 1, 0xFF202020);
+        rect(x, y, x + w, y + h, 0xFF000000 | rgb);
     }
 
     @Override
@@ -235,44 +235,44 @@ public class GuiGrid extends ValierScreen {
         NBTTagCompound s = s();
         int k = Math.max(0, Math.min(3, kind()));
         String title = KINDS[k] + (k == TileGrid.CONTROLLER ? "" : " (" + GridTier.NAMES[GridTier.clamp(s.getInteger("Tier"))] + ")");
-        fontRendererObj.drawString(title, 8, 5, TEXT);
-        fontRendererObj.drawString("Network", 8, 18, TEXT);
-        if (c.networks.isEmpty()) fontRendererObj.drawString("Your team has no networks loaded.", 8, 48, 0x707070);
-        fontRendererObj.drawString("EU/t", 95, 108, 0x606060);
+        write(title, 8, 5, TEXT);
+        write("Network", 8, 18, TEXT);
+        if (c.networks.isEmpty()) write("Your team has no networks loaded.", 8, 48, 0x707070);
+        write("EU/t", 95, 108, 0x606060);
         if (listing()) {
             drawList(s);
             return;
         }
         int y = 126;
-        fontRendererObj.drawString(String.format("This block: %,d EU/s", s.getLong("Moved")), 8, y, 0x303030);
+        write(String.format("This block: %,d EU/s", s.getLong("Moved")), 8, y, 0x303030);
         y += 10;
         if (s.hasKey("Capacity")) {
-            fontRendererObj.drawString(String.format("Stored %s / %s EU", number(s.getLong("Stored")), number(s.getLong("Capacity"))), 8, y,
+            write(String.format("Stored %s / %s EU", number(s.getLong("Stored")), number(s.getLong("Capacity"))), 8, y,
                 0x303030);
             y += 10;
         }
         if (s.getString("Net")
             .isEmpty()) {
-            fontRendererObj.drawString("Not on a network: it does nothing.", 8, y, 0x9A4A1A);
+            write("Not on a network: it does nothing.", 8, y, 0x9A4A1A);
             return;
         }
-        fontRendererObj.drawString(String.format("Network: in %s, out %s EU/s", number(s.getLong("In")), number(s.getLong("Out"))), 8, y,
+        write(String.format("Network: in %s, out %s EU/s", number(s.getLong("In")), number(s.getLong("Out"))), 8, y,
             0x2E5D8A);
         y += 10;
         if (s.getInteger("Loss") > 0) {
-            fontRendererObj.drawString(String.format("Lost on the way: %s EU/s (%d%%)", number(s.getLong("Lost")), s.getInteger("Loss")), 8,
+            write(String.format("Lost on the way: %s EU/s (%d%%)", number(s.getLong("Lost")), s.getInteger("Loss")), 8,
                 y, 0x9A4A1A);
             y += 10;
         }
         if (s.getLong("NetCapacity") > 0) {
-            fontRendererObj.drawString(String.format("Stored %s / %s EU", number(s.getLong("NetStored")), number(s.getLong("NetCapacity"))), 8,
+            write(String.format("Stored %s / %s EU", number(s.getLong("NetStored")), number(s.getLong("NetCapacity"))), 8,
                 y, 0x2E5D8A);
             y += 10;
         }
-        fontRendererObj.drawString(s.getInteger("Plugs") + " plugs, " + s.getInteger("Points") + " points, " + s.getInteger("Cells")
+        write(s.getInteger("Plugs") + " plugs, " + s.getInteger("Points") + " points, " + s.getInteger("Cells")
             + " cells, " + s.getInteger("Controllers") + " ctrl", 8, y, 0x606060);
         if (s.getInteger("Points") == 0 && s.getInteger("Plugs") > 0) // 2.4.5: plugs only take power in
-            fontRendererObj.drawString(fontRendererObj.trimStringToWidth(GridHud.NO_POINT, xSize - 16), 8, y + 10, 0x9A4A1A);
+            write(fontRendererObj.trimStringToWidth(GridHud.NO_POINT, xSize - 16), 8, y + 10, 0x9A4A1A);
     }
 
     @Override

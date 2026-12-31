@@ -381,14 +381,14 @@ public class GuiSoloMachine extends GuiRecipeMachine {
     void drawMainText() {
         super.drawMainText();
         if (targetAddress()) {
-            fontRendererObj.drawString("Fixed HV", 181, 133, TEXT);
+            write("Fixed HV", 181, 133, TEXT);
             return;
         }
         if (routing()) {
-            fontRendererObj.drawString("No core", 191, 133, TEXT);
+            write("No core", 191, 133, TEXT);
             return;
         }
-        fontRendererObj.drawString("Core " + tierName(), 233 - fontRendererObj.getStringWidth("Core " + tierName()), 133, TEXT);
+        write("Core " + tierName(), 233 - fontRendererObj.getStringWidth("Core " + tierName()), 133, TEXT);
     }
 
     @Override

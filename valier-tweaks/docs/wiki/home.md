@@ -32,6 +32,10 @@ Not on the server yet. The machines below come with the next update.
 - [Arcane Compressed Chest](compressed-chest.md): 243 kinds of item, 16,384 of each.
 - A soul vial gives a [Loot Spawner](loot-spawner.md) another mob.
 
+## Coming in 2.29.0
+
+- [An arcane look for every menu](menus.md), turned on and off with one click.
+
 ## Multiblocks
 
 GROUPS

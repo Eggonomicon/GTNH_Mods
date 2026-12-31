@@ -8,6 +8,7 @@ import java.util.function.IntConsumer;
 import java.util.function.Supplier;
 
 import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.GuiTextField;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.init.Blocks;
@@ -314,7 +315,41 @@ public abstract class ValierScreen extends GuiContainer {
 
     // ---- drawing ------------------------------------------------------------------------------------------------------
 
-    static void panel(int x, int y, int w, int h) {
+    /** 2.29.0: whether this menu is in the arcane look now ({@link MenuLook}). */
+    boolean arcane() {
+        return MenuLook.arcane();
+    }
+
+    /** Text on the panel, its colour given for the grey one. */
+    void write(String s, int x, int y, int rgb) {
+        fontRendererObj.drawString(s, x, y, arcane() ? MenuLook.ink(rgb) : rgb);
+    }
+
+    void writeSplit(String s, int x, int y, int w, int rgb) {
+        fontRendererObj.drawSplitString(s, x, y, w, arcane() ? MenuLook.ink(rgb) : rgb);
+    }
+
+    /** A part of the panel: the greys it is made of follow the look, other colours stay. */
+    void rect(int x0, int y0, int x1, int y1, int argb) {
+        drawRect(x0, y0, x1, y1, arcane() ? MenuLook.fill(argb) : argb);
+    }
+
+    /** A text field, in a gold rim in the arcane look. */
+    void field(GuiTextField f) {
+        f.drawTextBox();
+        if (!arcane() || !f.getVisible()) return;
+        int x0 = f.xPosition - 1, y0 = f.yPosition - 1, x1 = f.xPosition + f.width + 1, y1 = f.yPosition + f.height + 1, c = f.isFocused() ? MenuLook.BRIGHT : MenuLook.DARK;
+        drawRect(x0, y0, x1, y0 + 1, c);
+        drawRect(x0, y1 - 1, x1, y1, c);
+        drawRect(x0, y0 + 1, x0 + 1, y1 - 1, c);
+        drawRect(x1 - 1, y0 + 1, x1, y1 - 1, c);
+    }
+
+    void panel(int x, int y, int w, int h) {
+        if (arcane()) {
+            MenuLook.panel(x, y, w, h);
+            return;
+        }
         drawRect(x + 1, y, x + w - 1, y + h, 0xFF000000);
         drawRect(x, y + 1, x + w, y + h - 1, 0xFF000000);
         drawRect(x + 1, y + 1, x + w - 1, y + h - 1, 0xFFC6C6C6);
@@ -325,14 +360,25 @@ public abstract class ValierScreen extends GuiContainer {
     }
 
     /** A vanilla slot; filter (ghost) slots are a cooler grey, so they don't read as inventory. */
-    static void slot(int x, int y, boolean on, boolean ghost) {
+    void slot(int x, int y, boolean on, boolean ghost) {
+        if (arcane()) {
+            drawRect(x - 1, y - 1, x + 17, y + 17, MenuLook.LINE);
+            drawRect(x, y, x + 16, y + 16, on ? MenuLook.LIT : ghost ? 0xFF2C3654 : MenuLook.CELL);
+            drawRect(x, y + 15, x + 16, y + 16, on ? MenuLook.LIGHT : ghost ? 0xFF43548A : MenuLook.EDGE);
+            return;
+        }
         drawRect(x - 1, y - 1, x + 17, y + 17, 0xFF373737);
         drawRect(x, y, x + 17, y + 17, 0xFFFFFFFF);
         drawRect(x, y, x + 16, y + 16, on ? 0xFF9DA8CC : ghost ? 0xFF7C8698 : 0xFF8B8B8B);
     }
 
     /** The filter's own area: a sunk, blue-grey tinted frame round its buttons and slots. */
-    static void filterArea(int x0, int y0, int x1, int y1) {
+    void filterArea(int x0, int y0, int x1, int y1) {
+        if (arcane()) {
+            drawRect(x0, y0, x1, y1, MenuLook.DARK);
+            drawRect(x0 + 1, y0 + 1, x1 - 1, y1 - 1, MenuLook.PIT);
+            return;
+        }
         drawRect(x0, y0, x1, y1, 0xFF505A6E);
         drawRect(x0 + 1, y0 + 1, x1, y1, 0xFFFFFFFF);
         drawRect(x0 + 1, y0 + 1, x1 - 1, y1 - 1, 0xFFAEB7C8);
@@ -370,12 +416,69 @@ public abstract class ValierScreen extends GuiContainer {
         func_146110_a(x, y, n * 16, 0, 16, 16, 512, 16);
     }
 
+    int left() {
+        return guiLeft;
+    }
+
+    int top() {
+        return guiTop;
+    }
+
+    // ---- 2.29.0: the look button -------------------------------------------------------------------------------------------
+
+    private Widget lookButton;
+    private boolean lookPressed;
+
+    /** The tab at the panel's lower left corner that turns the look, or null for a menu with one look only. */
+    Widget lookButton() {
+        if (lookButton == null || lookButton.y != ySize - 20) {
+            lookButton = new Widget(-13, ySize - 20, 14, 14, b -> MenuLook.turn());
+            lookButton.tip = () -> lines(EnumChatFormatting.WHITE + "Menu look: " + (arcane() ? "Arcane" : "Light"),
+                "Click for the " + (arcane() ? "light" : "arcane") + " one.", EnumChatFormatting.GRAY + "For all Valier menus, on your own screen only.");
+        }
+        return lookButton;
+    }
+
+    private void drawLook(int mx, int my) {
+        Widget w = lookButton();
+        if (w == null) return;
+        w.draw(mx, my);
+        int x = guiLeft + w.x + 7, y = guiTop + w.y + 7, c = arcane() ? MenuLook.glow(MenuLook.breath()) : 0xFF5A3E86; // a four-pointed star
+        for (int i = 0; i < 5; i++) {
+            int r = i < 2 ? 0 : i < 4 ? 1 : 4;
+            drawRect(x - r, y - 4 + i, x + r + 1, y - 3 + i, c);
+            if (i < 4) drawRect(x - r, y + 4 - i, x + r + 1, y + 5 - i, c);
+        }
+    }
+
+    @Override
+    public void initGui() {
+        MenuLook.refresh();
+        super.initGui();
+    }
+
+    /** The button came up over the tab it was pressed on: not a click beside the panel, which would throw what the mouse holds. */
+    @Override
+    protected void mouseMovedOrUp(int mx, int my, int button) {
+        if (lookPressed && button >= 0) {
+            lookPressed = false;
+            return;
+        }
+        super.mouseMovedOrUp(mx, my, button);
+    }
+
     void drawWidgets(int mx, int my) {
+        drawLook(mx, my);
         for (Widget w : widgets) if (w.shown()) w.draw(mx, my);
     }
 
     /** The tooltip of the widget under the mouse, if any (true: drawn). */
     boolean widgetTip(int mx, int my) {
+        Widget look = lookButton();
+        if (look != null && look.over(mx, my)) {
+            drawHoveringText(look.tip.get(), mx, my, fontRendererObj);
+            return true;
+        }
         for (Widget w : widgets) {
             if (w.shown() && w.over(mx, my) && w.tip != null) {
                 drawHoveringText(w.tip.get(), mx, my, fontRendererObj);
@@ -435,6 +538,14 @@ public abstract class ValierScreen extends GuiContainer {
 
     /** A click on a widget (true: taken). */
     boolean widgetClick(int mx, int my, int button) {
+        Widget look = lookButton();
+        if (look != null && look.over(mx, my)) {
+            mc.getSoundHandler()
+                .playSound(net.minecraft.client.audio.PositionedSoundRecord.func_147674_a(new ResourceLocation("gui.button.press"), 1.0F));
+            look.click.accept(button);
+            lookPressed = true;
+            return true;
+        }
         for (Widget w : widgets) {
             if (w.shown() && w.over(mx, my) && w.click != null) {
                 mc.getSoundHandler()
@@ -486,7 +597,8 @@ public abstract class ValierScreen extends GuiContainer {
 
     /** Whether NEI's item panel should keep clear of this area (tabs outside the panel). */
     public boolean overTabs(int x, int y, int w, int h) {
-        return false;
+        Widget l = lookButton(); // 2.29.0
+        return l != null && x < guiLeft + l.x + l.w && x + w > guiLeft + l.x && y < guiTop + l.y + l.h && y + h > guiTop + l.y;
     }
 
     @Override
@@ -530,7 +642,19 @@ public abstract class ValierScreen extends GuiContainer {
         void draw(int mx, int my) {
             int ax = guiLeft + x, ay = guiTop + y;
             boolean hover = over(mx, my) && click != null, pressed = on != null && on.getAsBoolean();
-            if (flat) {
+            if (arcane()) {
+                if (!flat) {
+                    int edge = pressed ? MenuLook.LIGHT : hover ? MenuLook.BRIGHT : 0xFF6E5E94;
+                    drawRect(ax, ay, ax + w, ay + h, MenuLook.LINE);
+                    drawRect(ax + 1, ay + 1, ax + w - 1, ay + h - 1, edge);
+                    drawRect(ax + 2, ay + 2, ax + w - 1, ay + h - 1, pressed ? 0xFF1E8C88 : hover ? MenuLook.GOLD : 0xFF2C2440);
+                    drawRect(ax + 2, ay + 2, ax + w - 2, ay + h - 2, pressed ? 0xFF1B4652 : hover ? 0xFF64548A : 0xFF4A3E66);
+                } else if (text != null) {
+                    drawRect(ax, ay, ax + w, ay + h, MenuLook.LINE);
+                    drawRect(ax + 1, ay + h - 1, ax + w, ay + h, MenuLook.EDGE);
+                    drawRect(ax + 1, ay + 1, ax + w - 1, ay + h - 1, MenuLook.PIT);
+                }
+            } else if (flat) {
                 if (text != null) { // a number box, sunk like a slot
                     drawRect(ax, ay, ax + w, ay + h, 0xFF8B8B8B);
                     drawRect(ax, ay, ax + w, ay + 1, 0xFF373737);

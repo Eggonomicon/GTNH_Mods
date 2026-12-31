@@ -71,18 +71,18 @@ public class GuiBarrelController extends ValierScreen {
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
-        fontRendererObj.drawString("Valier Barrel Controller", 8, 5, TEXT);
+        write("Valier Barrel Controller", 8, 5, TEXT);
         String barrels = String.format("%,d barrel%s", c.barrels, c.barrels == 1 ? "" : "s");
         if (c.stores != c.barrels) barrels += String.format(" (%,d stores: linked ones share)", c.stores);
-        fontRendererObj.drawString(barrels, 8, 18, 0x303030);
-        fontRendererObj.drawString(String.format("%,d kinds of item, %,d empty", c.kinds, c.empties), 8, 29, 0x505050);
-        fontRendererObj.drawString("Fill empty barrels: " + (c.fillEmpty ? "on" : "off"), 30, 49, TEXT);
-        if (c.capped) fontRendererObj.drawString(fontRendererObj.trimStringToWidth(String.format("At its most: %,d barrels.", c.max),
+        write(barrels, 8, 18, 0x303030);
+        write(String.format("%,d kinds of item, %,d empty", c.kinds, c.empties), 8, 29, 0x505050);
+        write("Fill empty barrels: " + (c.fillEmpty ? "on" : "off"), 30, 49, TEXT);
+        if (c.capped) write(fontRendererObj.trimStringToWidth(String.format("At its most: %,d barrels.", c.max),
             160), 8, 68, 0x9A1A1A);
-        else if (c.barrels == 0) fontRendererObj.drawString("Place Valier Barrels against it.", 8, 68, 0x707070);
-        else fontRendererObj.drawString(String.format("Reaches barrels in a chain, %d blocks out.", c.range), 8, 68, 0x707070);
-        fontRendererObj.drawString(c.top.isEmpty() ? "Holds nothing yet." : "Holds most of:", 8, 80, TEXT);
-        fontRendererObj.drawString("Right-click with an item: in it goes.", 8, 113, 0x707070);
+        else if (c.barrels == 0) write("Place Valier Barrels against it.", 8, 68, 0x707070);
+        else write(String.format("Reaches %d blocks, chained.", c.range), 8, 68, 0x707070);
+        write(c.top.isEmpty() ? "Holds nothing yet." : "Holds most of:", 8, 80, TEXT);
+        write("Right-click puts an item in.", 8, 113, 0x707070);
     }
 
     @Override

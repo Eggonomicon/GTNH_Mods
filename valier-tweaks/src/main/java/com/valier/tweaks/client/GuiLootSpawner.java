@@ -259,14 +259,14 @@ public class GuiLootSpawner extends ValierScreen {
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
-        fontRendererObj.drawString("Valier Loot Spawner", 8, 5, TEXT);
-        fontRendererObj.drawString(trim(c.line1), 8, 16, 0x303030);
-        fontRendererObj.drawString(trim(c.line2), 8, 26, c.line2.startsWith("Working") ? 0x2E7D32 : 0x9A4A1A);
-        fontRendererObj.drawString(upgradeLabel(LootMenu.LOOTING), 8, 39, c.looting > 0 ? 0x303030 : 0x808080);
-        fontRendererObj.drawString(upgradeLabel(LootMenu.SPEED), 92, 39, c.speed > 0 ? 0x303030 : 0x808080);
-        fontRendererObj.drawString("XP bottles", 8, 53, 0x303030);
-        fontRendererObj.drawString("Damaged", 92, 53, 0x303030);
-        fontRendererObj.drawString(fit(shortInfo(), infoWidth()), 8, 142,
+        write("Valier Loot Spawner", 8, 5, TEXT);
+        write(trim(c.line1), 8, 16, 0x303030);
+        write(trim(c.line2), 8, 26, c.line2.startsWith("Working") ? 0x2E7D32 : 0x9A4A1A);
+        write(upgradeLabel(LootMenu.LOOTING), 8, 39, c.looting > 0 ? 0x303030 : 0x808080);
+        write(upgradeLabel(LootMenu.SPEED), 92, 39, c.speed > 0 ? 0x303030 : 0x808080);
+        write("XP bottles", 8, 53, 0x303030);
+        write("Damaged", 92, 53, 0x303030);
+        write(fit(shortInfo(), infoWidth()), 8, 142,
             !c.store && !c.note.isEmpty() ? 0x9A1A1A : 0x606060);
     }
 

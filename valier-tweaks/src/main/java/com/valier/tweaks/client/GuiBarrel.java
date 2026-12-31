@@ -83,28 +83,28 @@ public class GuiBarrel extends GuiLinkedBarrel {
         slot(guiLeft + 8, guiTop + 18, false, false);
         // How full: a bar under the count.
         int x0 = guiLeft + 8, x1 = guiLeft + xSize - 8, y0 = guiTop + 38;
-        drawRect(x0, y0, x1, y0 + 5, 0xFF373737);
+        rect(x0, y0, x1, y0 + 5, 0xFF373737);
         if (c.capacity > 0) {
             int w = (int) Math.min(x1 - x0 - 2, (x1 - x0 - 2) * c.count / c.capacity);
-            drawRect(x0 + 1, y0 + 1, x0 + 1 + w, y0 + 4, c.voidOverflow ? 0xFFB070E0 : 0xFF6AC46A);
+            rect(x0 + 1, y0 + 1, x0 + 1 + w, y0 + 4, c.voidOverflow ? 0xFFB070E0 : 0xFF6AC46A);
         }
         for (Object o : inventorySlots.inventorySlots) {
             net.minecraft.inventory.Slot s = (net.minecraft.inventory.Slot) o;
             slot(guiLeft + s.xDisplayPosition, guiTop + s.yDisplayPosition, false, false);
         }
         drawWidgets(mx, my);
-        name.drawTextBox();
+        field(name);
         item(c.item, guiLeft + 8, guiTop + 18);
     }
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
-        fontRendererObj.drawString("Valier Barrel (" + BarrelTier.NAMES[BarrelTier.clamp(c.tier)] + ")", 8, 5, TEXT);
+        write("Valier Barrel (" + BarrelTier.NAMES[BarrelTier.clamp(c.tier)] + ")", 8, 5, TEXT);
         String what = c.item == null ? (c.locked ? "Locked, empty" : "Empty") : com.valier.tweaks.storage.Essence.name(c.item);
-        fontRendererObj.drawString(trimTo(what, 140), 28, 18, 0x303030);
-        fontRendererObj.drawString(c.tier == BarrelTier.CREATIVE ? (c.item == null ? "Right-click it with an item" : "Endless")
+        write(trimTo(what, 140), 28, 18, 0x303030);
+        write(c.tier == BarrelTier.CREATIVE ? (c.item == null ? "Right-click it with an item" : "Endless")
             : String.format("%,d / %,d", c.count, c.capacity), 28, 28, 0x505050);
-        fontRendererObj.drawString("Keep", 89, 53, TEXT);
+        write("Keep", 89, 53, TEXT);
         drawChannel();
     }
 

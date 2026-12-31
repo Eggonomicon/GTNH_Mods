@@ -85,14 +85,14 @@ public class GuiArcaneBoiler extends GuiMachine {
     @Override
     void drawMainText() {
         int st = Math.max(0, Math.min(STATUS.length - 1, i("Status")));
-        fontRendererObj.drawString("Fuel", 116, 10, 0x505050);
-        fontRendererObj.drawString("Magic", 139, 10, 0x7A2AA0);
-        fontRendererObj.drawString(STATUS[st], 106, 62, STATUS_COLOUR[st]);
-        fontRendererObj.drawString(String.format("%,d mB/t", (int) c.s.getDouble("Made")), 106, 73, 0x303030);
-        fontRendererObj.drawString("Overclock", 8, 89, TEXT);
-        fontRendererObj.drawString("Burn only", 8, 111, TEXT);
-        if (i("Overclock") > i("Level")) fontRendererObj.drawString("No magic left: running at x" + TileArcaneBoiler.MULT[i("Level")], 8, 130, 0x9A1A1A);
-        else fontRendererObj.drawString(String.format("Up to %,d mB/t for %.1f burn ticks/t", i("Rate"), i("Fuel") / 100.0), 8, 130, 0x606060);
+        write("Fuel", 116, 10, 0x505050);
+        write("Magic", 139, 10, 0x7A2AA0);
+        write(STATUS[st], 106, 62, STATUS_COLOUR[st]);
+        write(String.format("%,d mB/t", (int) c.s.getDouble("Made")), 106, 73, 0x303030);
+        write("Overclock", 8, 89, TEXT);
+        write("Burn only", 8, 111, TEXT);
+        if (i("Overclock") > i("Level")) write("No magic left: running at x" + TileArcaneBoiler.MULT[i("Level")], 8, 130, 0x9A1A1A);
+        else write(String.format("Up to %,d mB/t for %.1f burn ticks/t", i("Rate"), i("Fuel") / 100.0), 8, 130, 0x606060);
     }
 
     @Override

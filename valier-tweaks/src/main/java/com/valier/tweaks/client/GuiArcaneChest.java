@@ -25,8 +25,8 @@ import com.valier.tweaks.storage.TileArcaneChest;
  */
 public class GuiArcaneChest extends ValierScreen {
 
-    private static final int HULL = 0xFF2A2338, LINE = 0xFF15101E, GOLD = 0xFFD08E29, BRIGHT = 0xFFF1BC4D, DARK = 0xFF8E5518, PIT = 0xFF1A1426, CELL = 0xFF3A314C,
-        LIGHT = 0xFF34E6D2, INK = 0xE8DCF8, FAINT = 0xA79ABF;
+    private static final int LINE = MenuLook.LINE, GOLD = MenuLook.GOLD, DARK = MenuLook.DARK, PIT = MenuLook.PIT, CELL = MenuLook.CELL, LIGHT = MenuLook.LIGHT,
+        INK = 0xE8DCF8, FAINT = 0xA79ABF;
     private static final String[] SORTS = { "#", "A", "M" }, SORT_NAMES = { "amount", "name", "mod" };
     /** Kept between openings. */
     private static int sort;
@@ -148,29 +148,22 @@ public class GuiArcaneChest extends ValierScreen {
         drawRect(x, y + 15, x + 16, y + 16, on ? LIGHT : 0xFF4A3F60);
     }
 
-    private void frame(int x, int y, int w, int h) {
-        drawRect(x + 1, y, x + w - 1, y + h, LINE);
-        drawRect(x, y + 1, x + w, y + h - 1, LINE);
-        drawRect(x + 1, y + 1, x + w - 1, y + h - 1, GOLD);
-        drawRect(x + 1, y + 1, x + w - 2, y + 2, BRIGHT);
-        drawRect(x + 1, y + 1, x + 2, y + h - 2, BRIGHT);
-        drawRect(x + 2, y + h - 2, x + w - 1, y + h - 1, DARK);
-        drawRect(x + w - 2, y + 2, x + w - 1, y + h - 1, DARK);
-        drawRect(x + 3, y + 3, x + w - 3, y + h - 3, LINE);
-        drawGradientRect(x + 4, y + 4, x + w - 4, y + h - 4, 0xFF3A3050, HULL);
-        for (int i = 0; i < 4; i++) { // gold corners with a spark of light
-            int cx = i % 2 == 0 ? x : x + w - 6, cy = i < 2 ? y : y + h - 6;
-            drawRect(cx, cy, cx + 6, cy + 6, LINE);
-            drawRect(cx + 1, cy + 1, cx + 5, cy + 5, BRIGHT);
-            drawRect(cx + 2, cy + 2, cx + 4, cy + 4, LIGHT);
-        }
+    /** Always violet and gold, as the chest is: no other look, so no button for one. */
+    @Override
+    boolean arcane() {
+        return true;
+    }
+
+    @Override
+    Widget lookButton() {
+        return null;
     }
 
     @Override
     protected void drawGuiContainerBackgroundLayer(float partial, int mx, int my) {
         refresh();
         GL11.glColor4f(1, 1, 1, 1);
-        frame(guiLeft, guiTop, xSize, ySize);
+        panel(guiLeft, guiTop, xSize, ySize);
         int x0 = guiLeft + 8, y0 = guiTop + ChestMenu.TOP + 1, hover = cell(mx, my);
         drawRect(x0 - 3, y0 - 3, guiLeft + 187, y0 + rows * 18 + 1, DARK);
         drawRect(x0 - 2, y0 - 2, guiLeft + 186, y0 + rows * 18, PIT);
@@ -200,7 +193,7 @@ public class GuiArcaneChest extends ValierScreen {
             cell(guiLeft + s.xDisplayPosition, guiTop + s.yDisplayPosition, false);
         }
         drawWidgets(mx, my);
-        search.drawTextBox();
+        field(search);
         if (search.getText()
             .isEmpty() && !search.isFocused()) fontRendererObj.drawString("Search, @mod", guiLeft + 12, guiTop + 9, 0x707070);
     }

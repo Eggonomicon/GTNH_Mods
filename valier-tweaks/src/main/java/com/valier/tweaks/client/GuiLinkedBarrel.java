@@ -92,10 +92,10 @@ abstract class GuiLinkedBarrel extends ValierScreen {
 
     /** The channel's line, and under the list the note, or that there are no channels yet. */
     void drawChannel() {
-        fontRendererObj.drawString(channel().isEmpty() ? "Channel: not linked"
+        write(channel().isEmpty() ? "Channel: not linked"
             : "Channel: " + channel() + " (" + barrels() + (barrels() == 1 ? " barrel)" : " barrels)"), 8, 73, TEXT);
-        if (!note().isEmpty()) fontRendererObj.drawString(trimTo(note(), 160), 8, 132, 0x9A1A1A);
-        else if (channels().isEmpty()) fontRendererObj.drawString("Your team has no channels yet.", 8, 104, 0x707070);
+        if (!note().isEmpty()) write(trimTo(note(), 160), 8, 132, 0x9A1A1A);
+        else if (channels().isEmpty()) write("Your team has no channels yet.", 8, 104, 0x707070);
     }
 
     @Override

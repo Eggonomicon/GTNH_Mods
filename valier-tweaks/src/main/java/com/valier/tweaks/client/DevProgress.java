@@ -100,7 +100,7 @@ public final class DevProgress {
     }
 
     /** A network at work (z 0) and one without a Loom (z 8), and the same blocks turned (x 14 on). */
-    private static void network(WorldServer w, EntityPlayerMP p) {
+    static void network(WorldServer w, EntityPlayerMP p) {
         int[] kind = { 1, 1, 0, 2, 1 };
         for (int row = 0; row < 2; row++) for (int i = 0; i < 5; i++) if (row == 0 || i != 2) adn(w, p, i * 2, row * 8, kind[i], 2, row);
         for (int f = 3; f < 6; f++) for (int i = 0; i < 3; i++) if (i != 0) adn(w, p, 14 + f * 4 + i, 0, i, f, 0);

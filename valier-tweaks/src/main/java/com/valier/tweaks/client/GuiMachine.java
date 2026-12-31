@@ -234,15 +234,15 @@ abstract class GuiMachine extends ValierScreen {
 
     void gauge(int x, int y, int wide, int high, double full, Fluid f, int colour) {
         int x0 = guiLeft + x, y0 = guiTop + y, y1 = y0 + high;
-        drawRect(x0 - 1, y0 - 1, x0 + wide + 1, y1 + 1, 0xFF373737);
-        drawRect(x0, y0, x0 + wide + 1, y1 + 1, 0xFFFFFFFF);
-        drawRect(x0, y0, x0 + wide, y1, 0xFF1E1A26);
+        rect(x0 - 1, y0 - 1, x0 + wide + 1, y1 + 1, 0xFF373737);
+        rect(x0, y0, x0 + wide + 1, y1 + 1, 0xFFFFFFFF);
+        rect(x0, y0, x0 + wide, y1, 0xFF1E1A26);
         int h = (int) Math.round(high * Math.max(0, Math.min(1, full)));
         if (h > 0) {
             if (f != null && f.getStillIcon() != null) TankArt.fluid(new FluidStack(f, 1000), x0, y1 - h, x0 + wide, y1, 16, false, zLevel);
             else drawGradientRect(x0, y1 - h, x0 + wide, y1, colour, 0xFF000000 | (colour & 0xFEFEFE) >> 1);
         }
-        if (high >= 40) for (int q = 1; q < 4; q++) drawRect(x0, y1 - high * q / 4, x0 + Math.min(4, wide / 2), y1 - high * q / 4 + 1, 0x90FFFFFF);
+        if (high >= 40) for (int q = 1; q < 4; q++) rect(x0, y1 - high * q / 4, x0 + Math.min(4, wide / 2), y1 - high * q / 4 + 1, 0x90FFFFFF);
         GL11.glColor4f(1, 1, 1, 1);
     }
 
@@ -272,7 +272,7 @@ abstract class GuiMachine extends ValierScreen {
             }
         }
         drawWidgets(mx, my);
-        if (formed() && tagPage) for (GuiTextField f : fields) f.drawTextBox();
+        if (formed() && tagPage) for (GuiTextField f : fields) field(f);
         if (!formed()) {
             int[] miss = c.s.getIntArray("Missing" + size), all = needs();
             for (int k = 0, row = 0; k < miss.length; k++) if (all[k] > 0) item(shape.item(k), guiLeft + 10, guiTop + listY() + 18 * row++);
@@ -281,27 +281,27 @@ abstract class GuiMachine extends ValierScreen {
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
-        fontRendererObj.drawString(title, 8, 7, TEXT);
-        fontRendererObj.drawString("Inventory", (xSize - 160) / 2, 143, TEXT);
+        write(title, 8, 7, TEXT);
+        write("Inventory", (xSize - 160) / 2, 143, TEXT);
         if (!formed()) {
             if (!fixed()) {
-                fontRendererObj.drawString("Length, " + shape.min() + " to " + shape.max(), 10, 28, 0x303030);
-                fontRendererObj.drawString(String.valueOf(size), 145, 28, TEXT);
+                write("Length, " + shape.min() + " to " + shape.max(), 10, 28, 0x303030);
+                write(String.valueOf(size), 145, 28, TEXT);
             }
             int[] miss = c.s.getIntArray("Missing" + size), all = needs();
             for (int k = 0, row = 0; k < miss.length; k++) if (all[k] > 0)
-                fontRendererObj.drawString((miss[k] == 0 ? all[k] + ", all there" : miss[k] + " of " + all[k] + " missing") + also(k), 32, listY() + 4 + 18 * row++,
+                write((miss[k] == 0 ? all[k] + ", all there" : miss[k] + " of " + all[k] + " missing") + also(k), 32, listY() + 4 + 18 * row++,
                     miss[k] == 0 ? 0x1E7A1E : 0x9A1A1A);
-            fontRendererObj.drawString(promise(size), 10, 127, 0x505050);
+            write(promise(size), 10, 127, 0x505050);
         } else if (tagPage) {
             int gap = tag.length > 4 ? 19 : 24;
-            for (int n = 0; n < tag.length; n++) fontRendererObj.drawString(tag[n], 8, 27 + gap * n, TEXT);
+            for (int n = 0; n < tag.length; n++) write(tag[n], 8, 27 + gap * n, TEXT);
             if (targetAddress()) {
-                fontRendererObj.drawString("Use x,y,z or x,y,z,dimension.", 8, 121, 0x606060);
-                fontRendererObj.drawString("The machine works out the voltage.", 8, 131, 0x606060);
+                write("Use x,y,z or x,y,z,dimension.", 8, 121, 0x606060);
+                write("The machine works out the voltage.", 8, 131, 0x606060);
             } else if (tag.length <= 4) {
-                fontRendererObj.drawString("Names of your team's barrel channels;", 8, 121, 0x606060);
-                fontRendererObj.drawString("commas between several.", 8, 131, 0x606060);
+                write("Names of your team's barrel channels;", 8, 121, 0x606060);
+                write("commas between several.", 8, 131, 0x606060);
             }
         } else drawMainText();
     }

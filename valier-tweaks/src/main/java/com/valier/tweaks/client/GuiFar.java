@@ -97,10 +97,10 @@ public class GuiFar extends ValierScreen {
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
-        fontRendererObj.drawString("Far Glass", 8, 7, TEXT);
+        write("Far Glass", 8, 7, TEXT);
         boolean on = c.state.getBoolean("On");
-        fontRendererObj.drawString(on ? "Network: " + c.state.getString("Net") : "No Astral Loom on network " + c.state.getString("Net"), 8, 22, on ? 0x2E5D8A : 0x9A4A1A);
-        fontRendererObj.drawString("Magnet takes", 8, 58, TEXT);
-        fontRendererObj.drawString("Inventory", 8, 112, TEXT);
+        write(on ? "Network: " + c.state.getString("Net") : "No Astral Loom on network " + c.state.getString("Net"), 8, 22, on ? 0x2E5D8A : 0x9A4A1A);
+        write("Magnet takes", 8, 58, TEXT);
+        write("Inventory", 8, 112, TEXT);
     }
 }

@@ -9,6 +9,8 @@ navigation:
 
 Valier's own machines. They are faster than the ones they replace, they need no hatches, and they run very well on magic.
 
+The star at a menu's lower left corner gives all Valier menus an arcane look: [the look of the menus](menus.md).
+
 ## Multiblocks
 
 - [Arcane Boiler](arcane_boiler.md)

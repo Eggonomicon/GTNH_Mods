@@ -177,7 +177,7 @@ public class GuiGlass extends ValierScreen {
     /** NEI keeps clear of the tabs. */
     @Override
     public boolean overTabs(int x, int y, int w, int h) {
-        return x + w > guiLeft - TAB && x < guiLeft && y + h > guiTop && y < guiTop + 4 + (VIEWS.length + 2) * 23;
+        return super.overTabs(x, y, w, h) || x + w > guiLeft - TAB && x < guiLeft && y + h > guiTop && y < guiTop + 4 + (VIEWS.length + 2) * 23;
     }
 
     /** For the dev client's pictures: one of the tabs. */
@@ -266,14 +266,14 @@ public class GuiGlass extends ValierScreen {
 
     private void drawOver(int mx, int my) {
         int x0 = guiLeft + 7, y0 = guiTop + GlassMenu.TOP;
-        drawRect(x0, y0, x0 + 162, y0 + rows * 18, 0xFF2B2B33);
+        rect(x0, y0, x0 + 162, y0 + rows * 18, 0xFF2B2B33);
         if (mode == ASK) {
             if (asked == null) return;
             fontRendererObj.drawStringWithShadow(fontRendererObj.trimStringToWidth(asked.title(), 98) + ": how many?", x0 + 4, y0 + 5, 0xFFFFFF);
             GuiEnvoy.draw(this, asked.item != null ? asked.item : asked.fluid != null ? asked.fluid : asked.aspect, x0 + 4, y0 + 17);
             GL11.glDisable(GL11.GL_LIGHTING);
-            many.drawTextBox();
-            fontRendererObj.drawString(asked.fluid != null ? "mB (k, m)" : "(k, m)", x0 + 90, y0 + 21, 0xA0A0A0);
+            field(many);
+            write(asked.fluid != null ? "mB (k, m)" : "(k, m)", x0 + 90, y0 + 21, 0xA0A0A0);
             return;
         }
         net.minecraft.nbt.NBTTagList l = cells();
@@ -293,7 +293,7 @@ public class GuiGlass extends ValierScreen {
             fontRendererObj.drawStringWithShadow(fontRendererObj.trimStringToWidth(number(have) + "/" + number(t.getLong("N")) + unit(t) + " " + com.valier.tweaks.adn.EnvoyMenu.title(t), 126), x + 20, y, mode == STOCK && have < t.getLong("N") ? 0xFFE090 : 0xFFFFFF);
             GL11.glPushMatrix();
             GL11.glScalef(.5F, .5F, 1);
-            fontRendererObj.drawString(fontRendererObj.trimStringToWidth(t.getString("Why"), 250), (x + 20) * 2, (y + 10) * 2, 0xC0C0C0);
+            write(fontRendererObj.trimStringToWidth(t.getString("Why"), 250), (x + 20) * 2, (y + 10) * 2, 0xC0C0C0);
             GL11.glPopMatrix();
             fontRendererObj.drawStringWithShadow("x", x + 151, y + 3, mx >= x + 146 && cellAt(mx, my) != null && my >= y && my < y + 17 ? 0xFF6060 : 0xC06060);
         }
@@ -382,17 +382,17 @@ public class GuiGlass extends ValierScreen {
         // The bar on the right
         int count = mode == LIST ? lines() : mode == ASK ? 0 : (cells().tagCount() + columns() - 1) / columns(), from = mode == LIST ? first : line;
         int h = rows * 18, all = Math.max(rows, count), size = Math.max(10, h * rows / all), at = all == rows ? 0 : (h - size) * from / (all - rows);
-        drawRect(guiLeft + 173, y0 - 1, guiLeft + 185, y0 - 1 + h, 0xFF373737);
-        drawRect(guiLeft + 174, y0 + at, guiLeft + 184, y0 - 2 + at + size, all == rows ? 0xFF6A6A6A : 0xFFC6C6C6);
+        rect(guiLeft + 173, y0 - 1, guiLeft + 185, y0 - 1 + h, 0xFF373737);
+        rect(guiLeft + 174, y0 + at, guiLeft + 184, y0 - 2 + at + size, all == rows ? arcane() ? MenuLook.EDGE : 0xFF6A6A6A : arcane() ? MenuLook.GOLD : 0xFFC6C6C6);
         drawSlots();
         drawWidgets(mx, my);
-        search.drawTextBox();
+        field(search);
         if (search.getText()
-            .isEmpty() && !search.isFocused()) fontRendererObj.drawString("Search, @mod", guiLeft + 12, guiTop + 8, 0x707070);
-        if (!s().getBoolean("Folio")) name.drawTextBox();
+            .isEmpty() && !search.isFocused()) write("Search, @mod", guiLeft + 12, guiTop + 8, 0x707070);
+        if (!s().getBoolean("Folio")) field(name);
         int ax = guiLeft + 88, ay = guiTop + GlassMenu.craftY(rows) + 22; // the arrow to what the grid makes
-        drawRect(ax, ay + 2, ax + 14, ay + 6, 0xFF6A6A6A);
-        for (int i = 0; i < 6; i++) drawRect(ax + 14 + i, ay - 2 + i, ax + 15 + i, ay + 10 - i, 0xFF6A6A6A);
+        rect(ax, ay + 2, ax + 14, ay + 6, 0xFF6A6A6A);
+        for (int i = 0; i < 6; i++) rect(ax + 14 + i, ay - 2 + i, ax + 15 + i, ay + 10 - i, 0xFF6A6A6A);
     }
 
     private void drawList(int x0, int y0, int hover) {
@@ -425,14 +425,14 @@ public class GuiGlass extends ValierScreen {
     @Override
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
         int y = GlassMenu.craftY(rows) + 58;
-        if (mode != LIST) fontRendererObj.drawString(fit(said(), 176), 8, y, 0x505050);
-        else if (!s().getBoolean("On")) fontRendererObj.drawString("No Astral Loom on this network yet.", 8, y, 0x9A4A1A);
+        if (mode != LIST) write(fit(said(), 176), 8, y, 0x505050);
+        else if (!s().getBoolean("On")) write("No Astral Loom on this network yet.", 8, y, 0x9A4A1A);
         else if (view == FLUIDS || view == ESSENTIA) {
             long all = 0;
             for (GlassMenu.Shown e : list) all += e.count;
-            fontRendererObj.drawString(view == FLUIDS ? String.format("%,d fluids, %s buckets", list.size(), number(all / 1000)) : String.format("%,d aspects, %s essentia", list.size(), number(all)), 8, y, 0x505050);
-        } else if (view == MAKE) fontRendererObj.drawString(list.isEmpty() ? "Nothing yet: teach an Envoy recipes." : fit(String.format("%,d things can be made. Click one.", list.size()), 176), 8, y, 0x505050);
-        else fontRendererObj.drawString(String.format("%s of %s items, %,d kinds", number(s().getLong("Items")), number(s().getLong("Most")), s().getInteger("Kinds")), 8,
+            write(view == FLUIDS ? String.format("%,d fluids, %s buckets", list.size(), number(all / 1000)) : String.format("%,d aspects, %s essentia", list.size(), number(all)), 8, y, 0x505050);
+        } else if (view == MAKE) write(list.isEmpty() ? "Nothing yet: teach an Envoy recipes." : fit(String.format("%,d things can be made. Click one.", list.size()), 176), 8, y, 0x505050);
+        else write(String.format("%s of %s items, %,d kinds", number(s().getLong("Items")), number(s().getLong("Most")), s().getInteger("Kinds")), 8,
             y, 0x505050);
     }
 

@@ -130,19 +130,19 @@ public class GuiEnvoy extends ValierScreen {
         }
         drawSlots();
         drawWidgets(mx, my);
-        name.drawTextBox();
+        field(name);
     }
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
-        fontRendererObj.drawString("Arcane Envoy", 8, 6, TEXT);
-        fontRendererObj.drawString("Network", 8, 20, TEXT);
+        write("Arcane Envoy", 8, 6, TEXT);
+        write("Network", 8, 20, TEXT);
         int n = c.rites.tagCount();
-        fontRendererObj.drawString(n == 0 ? "No recipe yet: use NEI's + button" : n + (n == 1 ? " recipe" : " recipes")
+        write(n == 0 ? "No recipe yet: use NEI's + button" : n + (n == 1 ? " recipe" : " recipes")
             + (n > ROWS * COLS ? " (wheel: more)" : ""), 8, 48, TEXT);
         String said = s().getString("Said");
         boolean on = s().getBoolean("On");
-        fontRendererObj.drawString(fit(!said.isEmpty() ? said : on ? "Shift + right-click: forget" : "No Astral Loom on this network yet.", 160), 8, 138, !said.isEmpty() || !on ? 0x9A4A1A : 0x505050);
+        write(fit(!said.isEmpty() ? said : on ? "Shift + right-click: forget" : "No Astral Loom on this network yet.", 160), 8, 138, !said.isEmpty() || !on ? 0x9A4A1A : 0x505050);
     }
 
     private static void list(List<String> tip, String head, NBTTagList l) {

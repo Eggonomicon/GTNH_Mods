@@ -7,3 +7,4 @@ veil_painter 2.27.0
 howto-brew 2.27.0
 arcane_chest 2.28.0
 compressed-chest 2.28.0
+menus 2.29.0

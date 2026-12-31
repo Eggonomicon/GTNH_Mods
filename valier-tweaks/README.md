@@ -1406,6 +1406,16 @@ By tag a machine still brings only what it can use soon, so it doesn't empty you
 
 **Boiler and pump (2.26.0).** By tag the Arcane Boiler fills its whole water tank, a quarter of the barrel at a time so that several share it. Its water gauge says what it uses. A 5 long boiler at x4 uses 54 mB of water a tick for 8,640 mB of steam, so one 7 long pump at x4 (6,000 mB a tick) waters over a hundred of them. A boiler whose steam has nowhere to go stops and takes no water.
 
+## The arcane look for menus (2.29.0: only for players who want it; the server needs nothing)
+
+![Four menus in the arcane look](docs/screenshots-2290/menus.png)
+
+- **Every Valier menu has two looks**: Light, the game's grey, and Arcane, violet stone in a gold rim with teal light. The small star at a menu's lower left corner turns all of them, for that player only.
+- Kept in the player's `config/valier-ui.cfg` (`uiTheme`: `light` or `dark`, which is Arcane), the file Valier Magic's fairy menus read too, so both mods change together. The start is Light. The Arcane Compressed Chest is always Arcane.
+- `client/MenuLook.java` has the setting, the colours and the panel. Menus draw with `panel`, `slot`, `rect`, `write` and `field` of `ValierScreen`, given the light look's colours; the arcane ones follow from them. A new menu that does so has both looks.
+- Both looks take nearly the same time to draw (30 menus measured: 0.74 ms light, 0.83 ms arcane on average with a shader pack; the same without). Pictures of every menu in both: `-PvalierDevClient=menus`.
+- Two lines that ran out of their panels are shorter: the Barrel Controller's reach, and the amount in a big Fluid Barrel.
+
 ## The arcane look, soul vials and the Arcane Compressed Chest (2.28.0: every player needs it)
 
 ![Pipes, conduits, the Grid and barrels](docs/screenshots-2280/look.png)

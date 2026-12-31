@@ -166,7 +166,8 @@ public class GuiSatchel extends ValierScreen {
     protected void drawGuiContainerBackgroundLayer(float partial, int mx, int my) {
         GL11.glColor4f(1, 1, 1, 1);
         panel(guiLeft, guiTop, 176, ySize);
-        panel(guiLeft + SIDE, guiTop, SIDE_W, sideH());
+        if (arcane()) panel(guiLeft + SIDE - 2, guiTop, SIDE_W + 2, sideH()); // its rim is broader
+        else panel(guiLeft + SIDE, guiTop, SIDE_W, sideH());
         SatchelInventory inv = inv();
         if (inv != null) {
             for (int i = 0; i < inv.size; i++) {
@@ -210,17 +211,17 @@ public class GuiSatchel extends ValierScreen {
         SatchelInventory inv = inv();
         if (inv == null) return;
         String name = (inv.fluid ? "Valier Flask (" : "Valier Satchel (") + SatchelTier.NAMES[inv.tier] + ")";
-        fontRendererObj.drawString(name, 8, 5, TEXT);
+        write(name, 8, 5, TEXT);
         String each = inv.creative ? "endless" : number(inv.capacity) + (inv.fluid ? " mB" : "") + " each";
-        fontRendererObj.drawString(each, 176 - 8 - fontRendererObj.getStringWidth(each), 5, 0x707070);
+        write(each, 176 - 8 - fontRendererObj.getStringWidth(each), 5, 0x707070);
         // The settings panel: the selected slot's, then (a Satchel) the whole Satchel's.
         String sel = (inv.fluid ? "Tank " : "Slot ") + (inv.selected + 1) + (inv.isEmpty(inv.selected) ? ""
             : ": " + (inv.fluid ? inv.fluids[inv.selected].getLocalizedName() : inv.items[inv.selected].getDisplayName()));
-        fontRendererObj.drawString(fontRendererObj.trimStringToWidth(sel, SIDE_W - 8), SIDE + 4, 5, TEXT);
-        fontRendererObj.drawString("Keep", SIDE + 4, 21, 0x606060);
+        write(fontRendererObj.trimStringToWidth(sel, SIDE_W - 8), SIDE + 4, 5, TEXT);
+        write("Keep", SIDE + 4, 21, 0x606060);
         if (!inv.fluid) {
-            fontRendererObj.drawString("Refill", SIDE + 4, 41, 0x606060);
-            fontRendererObj.drawString("Satchel", SIDE + 4, 80, TEXT);
+            write("Refill", SIDE + 4, 41, 0x606060);
+            write("Satchel", SIDE + 4, 80, TEXT);
         }
         GL11.glDisable(GL11.GL_LIGHTING);
         GL11.glDisable(GL11.GL_DEPTH_TEST);

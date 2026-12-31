@@ -160,21 +160,21 @@ abstract class GuiRecipeMachine extends GuiMachine {
             gauge(g.x, g.y, g.w, g.h, f == null ? 0 : f.amount / (double) Math.max(1, i("FluidCap")), f == null ? null : f.getFluid(), 0xFF3A6AE0);
         }
         if (componentGrid) {
-            drawRect(guiLeft + 60, guiTop + 74, guiLeft + 220, guiTop + 76, 0xFF443942);
-            drawRect(guiLeft + 60, guiTop + 74, guiLeft + 60 + i("Done") * 160 / 1000, guiTop + 76, 0xFF000000 | colour);
+            rect(guiLeft + 60, guiTop + 74, guiLeft + 220, guiTop + 76, 0xFF443942);
+            rect(guiLeft + 60, guiTop + 74, guiLeft + 60 + i("Done") * 160 / 1000, guiTop + 76, 0xFF000000 | colour);
             return;
         }
         if (!arrow()) { // a bar under what comes out
-            drawRect(guiLeft + 198, guiTop + 59, guiLeft + 214, guiTop + 62, 0xFF8B8B8B);
-            drawRect(guiLeft + 198, guiTop + 59, guiLeft + 198 + i("Done") * 16 / 1000, guiTop + 62, 0xFF000000 | colour);
+            rect(guiLeft + 198, guiTop + 59, guiLeft + 214, guiTop + 62, 0xFF8B8B8B);
+            rect(guiLeft + 198, guiTop + 59, guiLeft + 198 + i("Done") * 16 / 1000, guiTop + 62, 0xFF000000 | colour);
             return;
         }
         // How far it is: an arrow from what goes in to what comes out
         int x = guiLeft + 137, y = guiTop + 44, done = i("Done") * 21 / 1000;
         for (int pass = 0; pass < 2; pass++) {
             int to = pass == 0 ? 21 : done, col = pass == 0 ? 0xFF8B8B8B : 0xFF000000 | colour;
-            drawRect(x, y, x + Math.min(to, 13), y + 6, col);
-            for (int k = 0; k < 8; k++) if (13 + k < to) drawRect(x + 13 + k, y - 5 + k * 8 / 8, x + 14 + k, y + 11 - k, col);
+            rect(x, y, x + Math.min(to, 13), y + 6, col);
+            for (int k = 0; k < 8; k++) if (13 + k < to) rect(x + 13 + k, y - 5 + k * 8 / 8, x + 14 + k, y + 11 - k, col);
         }
     }
 
@@ -183,17 +183,17 @@ abstract class GuiRecipeMachine extends GuiMachine {
         String[] names = statusNames();
         int st = Math.max(0, Math.min(names.length - 1, i("Status")));
         String s = names[st] + (st == TileRecipeMachine.RUNNING && !c.s.getBoolean("Pump") && !c.s.getBoolean("PowerFlow") ? ", " + i("At") + " of " + i("Max") + " at once" : "");
-        fontRendererObj.drawString("Magic", 219, 76, 0x7A2AA0);
-        fontRendererObj.drawString(s, Math.min(80, 214 - fontRendererObj.getStringWidth(s)), 77, statusColour(st));
-        fontRendererObj.drawString("Overclock", 8, 89, TEXT);
-        fontRendererObj.drawString(filterName(), 8, 111, TEXT);
+        write("Magic", 219, 76, 0x7A2AA0);
+        write(s, Math.min(80, 214 - fontRendererObj.getStringWidth(s)), 77, statusColour(st));
+        write("Overclock", 8, 89, TEXT);
+        write(filterName(), 8, 111, TEXT);
         if (!c.s.getBoolean("PowerFlow") && !c.s.getBoolean("ArcaneProcess") && i("Overclock") > i("Level") && st == TileRecipeMachine.RUNNING)
-            fontRendererObj.drawString("No magic left: running at x" + TileRecipeMachine.MULT[i("Level")], 8, 130, 0x9A1A1A);
+            write("No magic left: running at x" + TileRecipeMachine.MULT[i("Level")], 8, 130, 0x9A1A1A);
         else if (st == TileRecipeMachine.RUNNING)
-            fontRendererObj.drawString(using(), 8, 130, 0x606060);
+            write(using(), 8, 130, 0x606060);
         else {
             String note = c.s.getString("Note");
-            fontRendererObj.drawString(note.isEmpty() ? "Up to " + i("Max") + " recipes at once" : note, 8, 130, 0x606060);
+            write(note.isEmpty() ? "Up to " + i("Max") + " recipes at once" : note, 8, 130, 0x606060);
         }
     }
 
