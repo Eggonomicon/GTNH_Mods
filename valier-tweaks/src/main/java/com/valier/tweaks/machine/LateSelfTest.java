@@ -62,7 +62,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar, l::eclipse, l::crown, l::leyheart, l::starwell, l::maelstrom, l::pillar, l::starfall, l::everbloom, l::moonshade, l::benches, l::souls };
+        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar, l::eclipse, l::crown, l::leyheart, l::starwell, l::maelstrom, l::pillar, l::starfall, l::everbloom, l::moonshade, l::benches, l::souls, l::lines };
         for (Part q : LAST > 0 ? java.util.Arrays.copyOfRange(all, all.length - LAST, all.length) : all) {
             l.nanos = l.steps = 0;
             try {
@@ -4410,6 +4410,173 @@ final class LateSelfTest {
 
     private static int life() {
         return WayofTime.alchemicalWizardry.api.soulNetwork.SoulNetworkHandler.getCurrentEssence("ValierBrewer");
+    }
+
+    private static final java.util.Map<String, ItemStack> BY_NAME = new java.util.HashMap<>();
+    private static final java.util.Map<String, FluidStack> FLUID_BY_NAME = new java.util.HashMap<>();
+
+    /** Runs one machine of a sample line with everything it is to be fed, n times the amounts, and looks at all it gives. */
+    private void line(String what, TileSoloMachine b, int tier, int circuit, int mode, String in, String out, int n) {
+        if (BY_NAME.isEmpty()) for (gregtech.api.recipe.RecipeMap<?> map : new gregtech.api.recipe.RecipeMap<?>[] { gregtech.api.recipe.RecipeMaps.multiblockChemicalReactorRecipes, gregtech.api.recipe.RecipeMaps.blastFurnaceRecipes,
+            gregtech.api.recipe.RecipeMaps.distillationTowerRecipes, gregtech.api.recipe.RecipeMaps.mixerNonCellRecipes, gregtech.api.recipe.RecipeMaps.sifterRecipes }) for (GTRecipe r : map.getAllRecipes()) {
+                for (ItemStack[] l : new ItemStack[][] { r.mInputs, r.mOutputs }) for (ItemStack s : l) if (s != null) BY_NAME.putIfAbsent(WikiFlows.named(s), s);
+                for (FluidStack[] l : new FluidStack[][] { r.mFluidInputs, r.mFluidOutputs }) for (FluidStack f : l) if (f != null) FLUID_BY_NAME.putIfAbsent(com.valier.tweaks.wiki.WikiExport.plain(f.getLocalizedName()), f);
+            }
+        m = b;
+        fresh(tier);
+        m.mode = mode;
+        m.circuit = circuit;
+        String bad = "";
+        java.util.Map<net.minecraftforge.fluids.Fluid, Integer> tank = new java.util.LinkedHashMap<>();
+        int slot = 0;
+        for (String x : in.split(",")) {
+            int c = Math.max(x.indexOf('~'), x.indexOf(' '));
+            if (x.indexOf('~') > 0) c = x.indexOf('~');
+            String name = x.substring(c + 1);
+            if (x.charAt(c) == '~') {
+                FluidStack f = FLUID_BY_NAME.get(name);
+                if (f == null) bad += "no fluid " + name + "; ";
+                else tank.merge(f.getFluid(), Integer.parseInt(x.substring(0, c)) * n, Integer::sum);
+                continue;
+            }
+            boolean coil = x.charAt(c - 1) == '!';
+            ItemStack s = coil ? new ItemStack(gregtech.api.GregTechAPI.sBlockCasings5, 16, 0) : BY_NAME.get(name);
+            if (s == null) {
+                bad += "no item " + name + "; ";
+                continue;
+            }
+            s = s.copy();
+            for (int left = coil ? 16 : Integer.parseInt(x.substring(0, c)) * n; left > 0; left -= 64) {
+                if (slot >= TileRecipeMachine.IN) {
+                    bad += "no slot for " + name + "; ";
+                    break;
+                }
+                m.slots[slot] = s.copy();
+                m.slots[slot++].stackSize = Math.min(64, left);
+            }
+        }
+        int k = 0;
+        for (java.util.Map.Entry<net.minecraftforge.fluids.Fluid, Integer> e : tank.entrySet()) {
+            if (k >= m.fluidIn.length) {
+                bad += "no tank for " + e.getKey().getName() + "; ";
+                break;
+            }
+            if (e.getValue() > m.fluidCap()) bad += "tank too small: " + e.getValue() + " of " + m.fluidCap() + "; ";
+            m.fluidIn[k++] = new FluidStack(e.getKey(), e.getValue());
+        }
+        m.changed = true;
+        java.util.Map<String, Integer> got = new java.util.TreeMap<>();
+        int t = 0, idle = 0, jobs = 0;
+        double busy = 0;
+        while (t < 60_000 && idle < 60) {
+            boolean before = m.job != null;
+            step(0);
+            t++;
+            if (!before && m.job != null) {
+                jobs++;
+                SelfTest.log("LINE " + what + ": " + m.job.parallel + " at once in " + String.format("%.0f", m.job.total) + " ticks at " + String.format("%.0f", m.job.power) + " EU a tick");
+            }
+            for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + m.outs(); i++) if (m.slots[i] != null) {
+                got.merge(WikiFlows.named(m.slots[i]), m.slots[i].stackSize, Integer::sum);
+                m.slots[i] = null;
+                m.changed = true;
+            }
+            for (int i = 0; i < m.fluidOut.length; i++) if (m.fluidOut[i] != null) {
+                got.merge(com.valier.tweaks.wiki.WikiExport.plain(m.fluidOut[i].getLocalizedName()), m.fluidOut[i].amount, Integer::sum);
+                m.fluidOut[i] = null;
+                m.changed = true;
+            }
+            if (m.job != null || m.holding) idle = 0;
+            else idle++;
+        }
+        for (String x : out.split(",")) {
+            int c = x.indexOf('~') > 0 ? x.indexOf('~') : x.indexOf(' ');
+            String name = x.substring(c + 1);
+            boolean about = x.charAt(c - 1) == '?';
+            int want = Integer.parseInt(x.substring(0, about ? c - 1 : c)) * n, has = got.getOrDefault(name, 0);
+            if (about ? has < want * .85 || has > want * 1.15 : has != want) bad += has + " of " + want + " " + name + "; ";
+        }
+        String left = "";
+        for (int i = 0; i < TileRecipeMachine.IN; i++) if (m.slots[i] != null && m.slots[i].getItem() != net.minecraft.item.Item.getItemFromBlock(gregtech.api.GregTechAPI.sBlockCasings5)) left += m.slots[i].stackSize + " " + WikiFlows.named(m.slots[i]) + ", ";
+        for (FluidStack f : m.fluidIn) if (f != null) left += f.amount + " " + f.getLocalizedName() + ", ";
+        check(bad.isEmpty() && left.isEmpty(), "platinum line, " + what + ": all of it in " + jobs + " jobs, " + t + " ticks, gave " + got + (bad.isEmpty() && left.isEmpty() ? "" : " WRONG " + bad + " LEFT " + left));
+    }
+
+    /** The wiki's sample lines (howto-ore-line, howto-platinum): their recipes, and what the Lapidary Works really gives for ores. */
+    private void lines() throws Exception {
+        com.google.gson.JsonObject all = new com.google.gson.JsonObject();
+        all.add("recipes", WikiFlows.lines("Platin|Pallad|Rhodi|Ruthen|Iridi|Osmi|Leach Residue|Metallic Sludge|Aqua Regia|Formic Acid|Ammonium Chloride|Potassium Disulfate|Sodium Formate|Calcium Chloride|Sodium Nitrate|Zinc Sulfate|~Ammonia\"|Hydrochloric Acid\"|Nitric Acid\"",
+            gregtech.api.recipe.RecipeMaps.multiblockChemicalReactorRecipes, gregtech.api.recipe.RecipeMaps.blastFurnaceRecipes, gregtech.api.recipe.RecipeMaps.sifterRecipes, gregtech.api.recipe.RecipeMaps.centrifugeNonCellRecipes,
+            gregtech.api.recipe.RecipeMaps.electrolyzerNonCellRecipes, gregtech.api.recipe.RecipeMaps.mixerNonCellRecipes, gregtech.api.recipe.RecipeMaps.distillationTowerRecipes, gregtech.api.recipe.RecipeMaps.vacuumFreezerRecipes,
+            gregtech.api.recipe.RecipeMaps.chemicalBathRecipes, gregtech.api.recipe.RecipeMaps.fluidHeaterRecipes, gregtech.api.recipe.RecipeMaps.fluidExtractionRecipes, gregtech.api.recipe.RecipeMaps.autoclaveRecipes));
+        stand(GrandKind.LAPIDARY);
+        com.google.gson.JsonArray ores = new com.google.gson.JsonArray();
+        FluidStack water = new FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER, 64_000), mercury = gregtech.api.enums.Materials.Mercury.getFluid(64_000), sodium = gregtech.api.enums.Materials.SodiumPersulfate.getFluid(64_000);
+        for (String name : "Nickel,Cooperite,Pentlandite,Garnierite,Chalcopyrite,Tetrahedrite,Gold,Silver,Iron,Magnetite,Tin,Cassiterite,Galena,Sphalerite,Bauxite,Ilmenite,Redstone,Lapis,Diamond,Emerald,Ruby,Sapphire,CertusQuartz,Platinum,Palladium,Iridium,Osmium,Naquadah,Uraninite,Copper,Zinc,Lead,Cobalt,Molybdenite,Tungstate,Scheelite,Pyrolusite,Monazite,Bastnasite".split(","))
+            for (gregtech.api.enums.OrePrefixes p : new gregtech.api.enums.OrePrefixes[] { gregtech.api.enums.OrePrefixes.rawOre, gregtech.api.enums.OrePrefixes.ore }) {
+                ItemStack ore = gregtech.api.util.GTOreDictUnificator.get(p, gregtech.api.enums.Materials.get(name), 1);
+                if (ore == null) continue;
+                boolean any = false;
+                for (int mode = 0; mode < 7; mode++) for (FluidStack wash : new FluidStack[] { water, mercury, sodium }) {
+                    if (wash != water && mode != 4 && mode != 5) continue;
+                    fresh(4);
+                    m.mode = mode;
+                    m.slots[0] = ore.copy();
+                    m.slots[0].stackSize = 64;
+                    m.fluidIn[0] = water.copy();
+                    if (wash != water) m.fluidIn[0] = wash.copy();
+                    m.eu = m.euCap();
+                    TileRecipeMachine.Job j = GrandWork.of(GrandKind.LAPIDARY).start(m);
+                    if (j == null) continue;
+                    java.util.Map<String, Double> gives = new java.util.TreeMap<>();
+                    for (int i = 0; i < j.out.length; i++) if (j.out[i] != null) gives.merge(WikiFlows.named(j.out[i]), j.out[i].stackSize * (j.chance == null ? 1 : j.chance[i] / 10000.0), Double::sum);
+                    com.google.gson.JsonObject o = new com.google.gson.JsonObject();
+                    o.addProperty("ore", WikiFlows.named(ore));
+                    o.addProperty("mode", GrandKind.LAPIDARY.modes()[mode]);
+                    o.addProperty("wash", wash.getLocalizedName());
+                    o.addProperty("mB", (64_000 - (m.fluidIn[0] == null ? 0 : m.fluidIn[0].amount)) / Math.max(1, j.parallel));
+                    o.addProperty("at once", j.parallel);
+                    com.google.gson.JsonObject g = new com.google.gson.JsonObject();
+                    for (java.util.Map.Entry<String, Double> e : gives.entrySet()) g.addProperty(e.getKey(), Math.round(e.getValue() * 1000) / 1000.0);
+                    o.add("gives", g);
+                    ores.add(o);
+                    any = true;
+                }
+                if (any) break;
+            }
+        all.add("ores", ores);
+        java.nio.file.Files.write(java.nio.file.Paths.get("wiki-lines.json"), new com.google.gson.Gson().toJson(all).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        // The platinum line of the wiki, machine by machine: core, circuit, mode, everything in it at once, and all its products
+        line("Separatorium, mix", stand(GrandKind.SEPARATORIUM), 3, 1, 2, "3000~Hydrochloric Acid,1000~Nitric Acid", "4000~Aqua Regia", 8);
+        line("Basin A", stand(GrandKind.BASIN), 3, 9, 0, "9 Platinum Metallic Powder Dust,18000~Aqua Regia", "1 Platinum Residue Dust,18000~Platinum Concentrate", 2);
+        line("Basin B", stand(GrandKind.BASIN), 3, 3, 0, "36000~Platinum Concentrate,3600~Ammonium Chloride,36000~Water,39600~Rhodium Sulfate",
+            "16 Platinum Salt Dust,4 Reprecipitated Platinum Dust,3600~Palladium Enriched Ammonia,9000~Nitrogen Dioxide,27000~Hydrochloric Acid,4 Leach Residue Dust,39600~Rhodium Sulfate Solution", 1);
+        line("Basin C", stand(GrandKind.BASIN), 3, 1, 0, "1000~Hydrochloric Acid,1000~Ammonia,1 Palladium Metallic Powder Dust,1000~Ammonia,5 Sodium Nitrate Dust,1000~Rhodium Salt Solution",
+            "1000~Ammonium Chloride,1000~Palladium Enriched Ammonia,1 Rhodium Nitrate Dust,2 Salt", 4);
+        line("Basin D", stand(GrandKind.BASIN), 3, 24, 0, "2000~Nitrogen Dioxide,1000~Oxygen,1000~Water", "2000~Nitric Acid", 8);
+        line("Basin E", stand(GrandKind.BASIN), 3, 0, 0, "4 Reprecipitated Platinum Dust,1 Calcium Dust,4 Reprecipitated Palladium Dust,4000~Formic Acid", "2 Platinum Dust,3 Calcium Chloride Dust,2 Palladium Dust,4000~Ammonia,1000~Ethylene", 4);
+        line("Basin F", stand(GrandKind.BASIN), 3, 9, 0, "9 Palladium Metallic Powder Dust,9000~Palladium Enriched Ammonia", "16 Palladium Salt Dust,2 Reprecipitated Palladium Dust", 4);
+        line("Basin G", stand(GrandKind.BASIN), 3, 0, 0, "1 Zinc Dust,1000~Rhodium Sulfate Solution,1000~Rhodium Filter Cake Solution,1 Reprecipitated Rhodium Dust,1000~Hydrochloric Acid",
+            "6 Zinc Sulfate Dust,1 Crude Rhodium Metal Dust,1 Reprecipitated Rhodium Dust,1 Rhodium Dust,1000~Chlorine,1000~Ammonia", 4);
+        line("Basin H", stand(GrandKind.BASIN), 3, 0, 0, "6 Sodium Ruthenate Dust,3000~Chlorine,1 Ruthenium Tetroxide Dust,6000~Hydrochloric Acid,6000~Hydrochloric Acid,1000~Osmium Solution",
+            "9000~Ruthenium Tetroxide Solution,1 Ruthenium Dust,1 Osmium Dust,13000~Chlorine", 2);
+        line("Basin I", stand(GrandKind.BASIN), 4, 0, 0, "1 Iridium Dioxide Dust,1000~Hydrochloric Acid,3000~Ammonium Chloride,1000~Acidic Iridium Solution,1 Iridium Chloride Dust,1 Calcium Dust",
+            "1000~Acidic Iridium Solution,1 Iridium Chloride Dust,3000~Ammonia,1 Iridium Dust,3000~Calcium Chloride", 4);
+        line("Sifter 1", stand(GrandKind.SIFTER), 3, 0, 0, "64 Platinum Salt Dust", "61? Refined Platinum Salt Dust", 8);
+        line("Sifter 2", stand(GrandKind.SIFTER), 3, 0, 0, "64 Palladium Salt Dust,64 Rhodium Nitrate Dust", "61? Palladium Metallic Powder Dust,61? Rhodium Filter Cake Dust", 4);
+        line("Furnace 1", stand(GrandKind.INFERNAL), 3, 1, 0, "16! Cupronickel,1 Refined Platinum Salt Dust,1 Iridium Metal Residue Dust", "1 Platinum Metallic Powder Dust,87~Chlorine,1 Iridium Dioxide Dust,1 Sludge Dust Residue Dust", 32);
+        line("Furnace 2", stand(GrandKind.INFERNAL), 3, 11, 0, "16! Cupronickel,1 Platinum Residue Dust,360~Molten Potassium Disulfate,2 Rarest Metal Residue Dust,500~Hydrochloric Acid",
+            "1 Leach Residue Dust,360~Rhodium Sulfate,1 Iridium Metal Residue Dust,1000~Acidic Osmium Solution", 16);
+        line("Furnace 3", stand(GrandKind.INFERNAL), 3, 0, 0, "16! Cupronickel,10 Leach Residue Dust,10 Saltpeter Dust,1000~Salt Water,1 Crude Rhodium Metal Dust,1 Salt,1000~Chlorine",
+            "3 Sodium Ruthenate Dust,6 Rarest Metal Residue Dust,3 Rhodium Salt Dust", 4);
+        line("Tower", stand(GrandKind.FRACTIONATOR), 5, 0, 0, "9000~Hot Ruthenium Tetroxide Solution,1000~Acidic Osmium Solution", "6 Salt,7200~Ruthenium Tetroxide,100~Osmium Solution,2700~Water", 2);
+        line("Mixer", solo(SoloKind.MIXER), 1, 0, 0, "1 Rhodium Salt Dust,200~Water,1 Rhodium Filter Cake Dust,1000~Water", "200~Rhodium Salt Solution,1000~Rhodium Filter Cake Solution", 4);
+        line("Electrolyzer", solo(SoloKind.ELECTROLYZER), 2, 0, 0, "3 Calcium Chloride Dust", "1 Calcium Dust,2000~Chlorine", 4);
+        line("Electrolyzer, liquid", solo(SoloKind.ELECTROLYZER), 2, 0, 0, "3000~Calcium Chloride", "1 Calcium Dust,2000~Chlorine", 4);
+        line("Extractor", solo(SoloKind.EXTRACTOR), 1, 0, 1, "1 Potassium Disulfate Dust", "144~Molten Potassium Disulfate", 8);
+        line("Heater", solo(SoloKind.HEATER), 3, 0, 0, "1000~Ruthenium Tetroxide Solution", "2000~Hot Ruthenium Tetroxide Solution", 4);
+        line("Cooler", solo(SoloKind.COOLER), 2, 1, 0, "1000~Ruthenium Tetroxide", "1 Ruthenium Tetroxide Dust", 4);
+        check(ores.size() > 50 && all.getAsJsonArray("recipes").size() > 50, "sample lines: " + all.getAsJsonArray("recipes").size() + " recipes, " + ores.size() + " ore routes");
     }
 
     private void moonshade() throws Exception {

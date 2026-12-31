@@ -126,6 +126,34 @@ public final class WikiFlows {
         to.add(o);
     }
 
+    /** Every recipe of these pages that has to do with these things, for the wiki's sample lines. */
+    static JsonArray lines(String pattern, RecipeMap<?>... maps) {
+        java.util.regex.Pattern p = java.util.regex.Pattern.compile(pattern);
+        JsonArray a = new JsonArray();
+        for (RecipeMap<?> map : maps) for (GTRecipe r : map.getAllRecipes()) {
+            if (r == null || !r.mEnabled || r.mHidden || r.mFakeRecipe) continue;
+            JsonArray in = new JsonArray(), out = new JsonArray();
+            for (ItemStack s : r.mInputs) if (s != null) in.add(new JsonPrimitive(s.stackSize + "|" + name(s) + (s.getItem() == SteamRecipes.circuit(1).getItem() ? " " + s.getItemDamage() : "")));
+            for (FluidStack f : r.mFluidInputs) if (f != null) in.add(new JsonPrimitive(f.amount + "|~" + name(f)));
+            for (int i = 0; i < r.mOutputs.length; i++) if (r.mOutputs[i] != null) out.add(new JsonPrimitive(r.mOutputs[i].stackSize * r.getOutputChance(i) / 10000.0 + "|" + name(r.mOutputs[i])));
+            for (FluidStack f : r.mFluidOutputs) if (f != null) out.add(new JsonPrimitive(f.amount + "|~" + name(f)));
+            if (!p.matcher(in + " " + out).find()) continue;
+            JsonObject o = new JsonObject();
+            o.addProperty("map", map.unlocalizedName);
+            o.addProperty("eu", r.mEUt);
+            o.addProperty("ticks", r.mDuration);
+            o.addProperty("special", r.mSpecialValue);
+            o.add("in", in);
+            o.add("out", out);
+            a.add(o);
+        }
+        return a;
+    }
+
+    static String named(ItemStack s) {
+        return name(s);
+    }
+
     private static JsonObject counts(Map<String, Integer> m) {
         JsonObject o = new JsonObject();
         for (Map.Entry<String, Integer> e : m.entrySet()) o.addProperty(e.getKey(), e.getValue());
