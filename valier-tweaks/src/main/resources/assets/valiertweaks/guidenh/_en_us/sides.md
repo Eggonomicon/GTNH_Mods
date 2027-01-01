@@ -68,6 +68,14 @@ A Macerator hands its dust to an Ore Washer, and that to a Thermal Centrifuge: a
 
 So a [Skywell](arcane_skywell.md) in W-O2 mode with `oxygen, hydrogen` in **Fluid to** fills two fluid barrels, wherever they stand.
 
+**How much comes through?** As much as the machine can use.
+
+- Most machines start a whole batch straight from the barrel and hold back nothing. Their slots and tanks can look empty while they run.
+- Steam, gas and plasma turbines fill their tank in one go, and look again when it is half empty.
+- Products go out as soon as a batch ends.
+
+If a tagged machine still stands idle, look at the barrel's name, its filter and whether it holds enough for one recipe.
+
 ## Power from afar: the power tag
 
 The last box on the Tags page takes **one** name. It is the name of a Valier Grid network of your team, and needs no plug, no point and no cable.

@@ -125,7 +125,18 @@ final class SteamRecipes {
         if (m instanceof TileGrandMachine && ((TileGrandMachine) m).kind().focus58(m.mode))
             return FocusWork.start((TileGrandMachine) m);
         SoloWork w = m instanceof TileSoloMachine ? SoloWork.of(((TileSoloMachine) m).kind()) : null;
-        if (w != null) return w.start((TileSoloMachine) m);
+        if (w != null && !w.draws()) return w.start((TileSoloMachine) m);
+        // a potion is brewed from what one tank holds
+        Draw d = m instanceof TileSoloMachine && ((TileSoloMachine) m).kind() == SoloKind.BREWER ? Draw.open(m, m.fluidCap()) : Draw.open(m);
+        if (d == null) return w != null ? w.start((TileSoloMachine) m) : begin(m);
+        try {
+            return w != null ? w.start((TileSoloMachine) m) : begin(m);
+        } finally {
+            d.close();
+        }
+    }
+
+    private static TileRecipeMachine.Job begin(TileRecipeMachine m) {
         RecipeMap<?> map = map(m);
         ItemStack[] in = items(m);
         FluidStack[] fl = fluids(m);

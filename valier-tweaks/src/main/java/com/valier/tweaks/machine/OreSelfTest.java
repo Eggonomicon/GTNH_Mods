@@ -77,7 +77,7 @@ final class OreSelfTest {
         b.eu = b.euCap();
     }
 
-    private static ItemStack natural(String name) {
+    static ItemStack natural(String name) {
         for (ItemStack s : OreDictionary.getOres(name)) {
             Block b = Block.getBlockFromItem(s.getItem());
             if (b == null || b == Blocks.air) continue;

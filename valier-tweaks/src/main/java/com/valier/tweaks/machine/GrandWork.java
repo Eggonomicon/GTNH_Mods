@@ -376,6 +376,11 @@ abstract class GrandWork extends SoloWork {
         }
 
         @Override
+        boolean draws() {
+            return true;
+        }
+
+        @Override
         TileRecipeMachine.Job start(TileSoloMachine m) {
             ItemStack[] in = SteamRecipes.items(m);
             FluidStack[] fl = SteamRecipes.fluids(m);

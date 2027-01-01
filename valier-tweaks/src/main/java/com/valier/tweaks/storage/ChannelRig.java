@@ -59,6 +59,22 @@ public final class ChannelRig {
         }
     }
 
+    /** 2.30.0: so much in a channel, whatever its barrels hold (what it has must be known); 0 empties it. */
+    public static void set(String scope, String name, boolean fluid, long n) {
+        BarrelChannels.Channel b = fluid ? null : BarrelChannels.get()
+            .find(scope, name);
+        TankChannels.Channel t = fluid ? TankChannels.get()
+            .find(BlockTankBarrel.FLUID, scope, name) : null;
+        if (b != null) {
+            b.store.count = b.store.item == null ? 0 : n;
+            if (n == 0) b.store.item = null;
+        }
+        if (t != null) {
+            t.store.amount = t.store.what == null ? 0 : n;
+            if (n == 0) t.store.what = null;
+        }
+    }
+
     public static long items(String scope, String name) {
         BarrelChannels.Channel c = BarrelChannels.get()
             .find(scope, name);

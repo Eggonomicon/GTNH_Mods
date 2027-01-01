@@ -80,6 +80,11 @@ final class GrandThermal extends SoloWork {
     }
 
     @Override
+    boolean draws() {
+        return true;
+    }
+
+    @Override
     TileRecipeMachine.Job start(TileSoloMachine m) {
         int slot = bank(m);
         m.why = gate(m, slot, floor, 0, 0);

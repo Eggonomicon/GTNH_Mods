@@ -604,6 +604,7 @@ public abstract class TileMachine extends TileMachineIO {
                 eatMagicNow();
                 if (burnsEssentia() && (wantsCharge(50) || thirst() > 0) && Loader.isModLoaded("Thaumcraft")) Tc.draw(this);
             }
+            else if (clock % 5 == 0 && gulps()) pullTags();
             if (!dozes()) work();
         } else idle();
         if (clock % 20 == 0) {
@@ -615,6 +616,11 @@ public abstract class TileMachine extends TileMachineIO {
                 worldObj.func_147453_f(xCoord, yCoord, zCoord, getBlockType());
             }
         }
+    }
+
+    /** It looks at its tags twice as often. */
+    boolean gulps() {
+        return false;
     }
 
     /** 2.24.0: nothing to do and nothing new since the last look: this tick is let go. */

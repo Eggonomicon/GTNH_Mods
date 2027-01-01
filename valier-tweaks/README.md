@@ -1458,6 +1458,7 @@ By tag a machine still brings only what it can use soon, so it doesn't empty you
 
 - **Programmed circuits**: the button shows the real circuit with its number, and copies one from your hand.
 - **Tags**: several barrels in one box, with commas. A barrel that holds the product comes before an empty one.
+- **Tagged barrels keep up**: a recipe machine starts a whole batch straight from the barrel, a turbine fills its tank in one visit and looks again at half. An IV steam turbine on x4 went from 12,800 to 131,072 EU/t. A look at half costs 14 to 28% less server time than a look every half second (`selftest intake`: 1,326 cases, and 414 recipes counted to the last item).
 - **Satchel Dock**: an altar with the Satchel or Flask floating over it.
 - **Build it** swaps a wrong casing for the right one, hands the wrong one back, and says what else is in the way and where.
 - No **Make it longer** button on single blocks any more.

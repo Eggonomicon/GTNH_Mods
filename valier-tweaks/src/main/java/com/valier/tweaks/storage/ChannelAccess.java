@@ -105,6 +105,17 @@ public final class ChannelAccess {
         return out;
     }
 
+    /** What fluid the channel holds, or null; not to be changed. */
+    public static FluidStack peekFluid(String scope, String name) {
+        TankStore t = tank(BlockTankBarrel.FLUID, scope, name);
+        return t == null || t.isEmpty() ? null : (FluidStack) t.what;
+    }
+
+    /** 2.30.0: the contents behind a name, to tell whether two names are one barrel. */
+    public static Object store(String scope, String name, boolean fluid) {
+        return fluid ? tank(BlockTankBarrel.FLUID, scope, name) : items(scope, name);
+    }
+
     /** 2.26.0: how much of its fluid a barrel holds. */
     public static long fluidHeld(String scope, String name) {
         TankStore t = tank(BlockTankBarrel.FLUID, scope, name);

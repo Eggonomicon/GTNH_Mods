@@ -68,6 +68,11 @@ final class GrandBeam extends SoloWork {
     }
 
     @Override
+    boolean draws() {
+        return true;
+    }
+
+    @Override
     TileRecipeMachine.Job start(TileSoloMachine m) {
         NBTTagCompound left = ((TileGrandMachine) m).own;
         boolean wafers = false;

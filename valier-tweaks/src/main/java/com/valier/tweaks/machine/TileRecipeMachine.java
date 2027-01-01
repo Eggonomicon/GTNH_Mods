@@ -228,23 +228,73 @@ public abstract class TileRecipeMachine extends TileMachine {
 
     /** Items and fluids from its tags; returns the team's scope when it had to be looked up. */
     String pullGoods() {
+        if (!EAGER && stocked()) {
+            misses = 0;
+            return null;
+        }
+        if (misses >= 60 && clock % 40 != 0) return null; // nothing for half a minute: a look every two seconds will do
         String sc = null;
+        boolean was = changed;
+        changed = false;
         if (!tags[TAG_IN].isEmpty() && MachineProfile.canRun(this)) {
             sc = scope();
             for (String n : names(tags[TAG_IN])) pullItem(sc, n);
         }
         if (!tags[TAG_FLUID_IN].isEmpty() && wet()) {
             if (sc == null) sc = scope();
-            int cap = fluidCap(), soft = pullCap();
-            boolean plenty = false; // a full load and still nothing to do: a recipe for the whole tank, then
-            for (FluidStack f : fluidIn) plenty |= f != null && f.amount > soft / 4 * 3;
-            int upTo = soft < cap && (!plenty || job != null || status != IDLE) ? soft : cap, n4 = upTo / 4;
+            int cap = fluidCap(), soft = pullCap(), want = draws() ? Math.min(cap, soft) : cap;
             for (String n : names(tags[TAG_FLUID_IN])) {
-                FluidStack f = ChannelAccess.takeFluid(sc, n, x -> (x.getFluid() != TileArcaneBoiler.steam() || drawsSteam()) && pour(full(x), false) >= cap - upTo + n4, n4);
+                FluidStack is = ChannelAccess.peekFluid(sc, n);
+                if (is == null || is.getFluid() == TileArcaneBoiler.steam() && !drawsSteam()) continue;
+                int room = pour(full(is), false), has = cap - room;
+                if (room <= 0 || has >= want / 2) continue;
+                // all it has room for, but of a barrel that runs low only a quarter: the others that share it want some too
+                long most = Math.max(soft / 4, ChannelAccess.fluidHeld(sc, n) / 4);
+                FluidStack f = ChannelAccess.takeFluid(sc, n, x -> true, (int) Math.min(want - has, most));
                 if (f != null) pour(f, true);
             }
         }
+        misses = changed ? 0 : Math.min(60, misses + 1);
+        changed |= was;
         return sc;
+    }
+
+    /** For the test that compares: a look every half second, however full it is. */
+    static boolean EAGER;
+
+    private int misses;
+
+    /** 2.30.0: its jobs start from its tagged barrels themselves ({@link Draw}); its slots and tanks only show it what there is. */
+    boolean draws() {
+        return true;
+    }
+
+    /** All its tags name is there and none below half: no look at the barrels is needed. */
+    private boolean stocked() {
+        if (!tags[TAG_IN].isEmpty()) {
+            if (!draws()) return false;
+            int n = 0;
+            for (int i = 0; i < IN; i++) if (slots[i] != null) {
+                if (slots[i].stackSize * 2 < Math.min(64, slots[i].getMaxStackSize())) return false;
+                n++;
+            }
+            if (n < count(tags[TAG_IN])) return false;
+        }
+        if (!tags[TAG_FLUID_IN].isEmpty() && wet()) {
+            int half = (draws() ? Math.min(fluidCap(), pullCap()) : fluidCap()) / 2, n = 0;
+            for (FluidStack f : fluidIn) if (f != null) {
+                if (f.amount < half) return false;
+                n++;
+            }
+            if (n < Math.min(fluidIn.length, count(tags[TAG_FLUID_IN]))) return false;
+        }
+        return true;
+    }
+
+    private static int count(String names) {
+        int n = 1;
+        for (int i = names.indexOf(','); i >= 0; i = names.indexOf(',', i + 1)) n++;
+        return n;
     }
 
     boolean drawsSteam() {
@@ -295,7 +345,7 @@ public abstract class TileRecipeMachine extends TileMachine {
             return;
         }
         if (p == null || !passes(p) || !MachineProfile.accepts(this, p)) return;
-        int max = Math.min(64, p.getMaxStackSize()), may = Math.min(4, most(p)), seen = 0;
+        int max = Math.min(64, p.getMaxStackSize()), may = draws() ? 1 : Math.min(4, most(p)), seen = 0;
         for (int i = 0; i < IN && seen < may; i++) if (slots[i] != null && same(slots[i], p)) {
             seen++;
             pullTo(i, sc, name, max - slots[i].stackSize);
@@ -385,16 +435,7 @@ public abstract class TileRecipeMachine extends TileMachine {
         // Retry a blocked 64-stack spill on the normal output cadence.
         // An extraction or inventory change wakes it on the next tick.
         if (clock % 5 == 0 || flows && holding) {
-            giveOut();
-            boolean was = changed;
-            changed |= holding;
-            for (int i = 0; holding && changed && i <= HOLD / OUT; i++) { // 2.25.0: what waits follows at once while the barrels take it
-                changed = false;
-                unload();
-                giveOut();
-            }
-            changed |= was;
-            flows = !holding && !tags[TAG_OUT].isEmpty(); // its barrels took it all: the next load goes at once too
+            handOut();
         }
         spill();
         boolean on = MachineProfile.canRun(this) && allowed();
@@ -602,7 +643,22 @@ public abstract class TileRecipeMachine extends TileMachine {
         if (job.done < job.total) return;
         carry = Math.min(MULT[lvl], job.done - job.total);
         finish();
+        if (!tags[TAG_OUT].isEmpty() || !tags[TAG_FLUID_OUT].isEmpty()) handOut(); // so the next job has all the room
+        if (!draws() && (!tags[TAG_IN].isEmpty() || !tags[TAG_FLUID_IN].isEmpty())) pullGoods(); // 2.30.0: short jobs don't wait for the next look
         next();
+    }
+
+    private void handOut() {
+        giveOut();
+        boolean was = changed;
+        changed |= holding;
+        for (int i = 0; holding && changed && i <= HOLD / OUT; i++) { // 2.25.0: what waits follows at once while the barrels take it
+            changed = false;
+            unload();
+            giveOut();
+        }
+        changed |= was;
+        flows = !holding && !tags[TAG_OUT].isEmpty(); // its barrels took it all: the next load goes at once too
     }
 
     /** 2.21.0, a Temperature Regulator beside it: so much faster, for so many ticks. */

@@ -31,4 +31,4 @@ tempest_steam_turbine 2.30.0 the power tag and a store of millions.
 wyrmheart_engine 2.30.0 the power tag and a store of millions.
 arcane_battery_buffer 2.30.0 the power tag and a store of millions.
 howto-power 2.30.0 the power tag.
-howto-tags 2.30.0 the power tag.
+howto-tags 2.30.0 the power tag and the unlimited intake.

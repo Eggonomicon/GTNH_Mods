@@ -43,6 +43,7 @@ Not on the server yet. The machines below come with the next update.
 - [Sides, tags and circuits](sides.md): say which side of a machine takes, gives, fetches or hands on. **Power tags** bring EU from a generator to a machine by name.
 - Generators hold millions of EU and feed any side. A wrench turns a machine.
 - Every multiblock has a light of its own when magic drives it.
+- Tagged barrels keep up with every machine, a big turbine on full overclock too.
 
 ## Multiblocks
 

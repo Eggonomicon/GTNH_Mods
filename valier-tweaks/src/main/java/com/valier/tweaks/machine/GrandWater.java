@@ -241,6 +241,11 @@ final class GrandWater {
         }
 
         @Override
+        boolean draws() {
+            return true;
+        }
+
+        @Override
         TileRecipeMachine.Job start(TileSoloMachine m) {
             if (m.mode == 1) return GrandWater.start(m, 3);
             ItemStack[] in = SteamRecipes.items(m);

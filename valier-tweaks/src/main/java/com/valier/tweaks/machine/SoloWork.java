@@ -175,6 +175,11 @@ abstract class SoloWork {
         return null;
     }
 
+    /** 2.30.0: its jobs start from its tagged barrels as well ({@link Draw}), however many items or mB it is shown. */
+    boolean draws() {
+        return false;
+    }
+
     /** It has no jobs: {@link #tick} is all it does. */
     boolean ticks() {
         return false;

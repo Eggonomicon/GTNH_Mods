@@ -49,6 +49,11 @@ final class OreLine extends SoloWork {
     }
 
     @Override
+    boolean draws() {
+        return true;
+    }
+
+    @Override
     TileRecipeMachine.Job start(TileSoloMachine m) {
         if (m.tier() < 4) {
             m.why = TileSoloMachine.BETTER_CORE;
@@ -135,7 +140,16 @@ final class OreLine extends SoloWork {
         p = Math.min(p, Math.max(m.parallel(), (int) Math.ceil(TileSoloMachine.BATCH * rate / one)));
         ItemStack[] out = items.toArray(new ItemStack[0]);
         FluidStack[] wet = liquids.toArray(new FluidStack[0]);
-        while (p > 0 && !m.fits(out, wet, p)) p = p * 3 / 4;
+        int over = 0;
+        while (p > 0 && !m.fits(out, wet, p)) {
+            over = p;
+            p = p * 3 / 4;
+        }
+        for (int i = 0; i < 4 && p > 0 && over - p > 1; i++) { // and closer to what there is room for
+            int mid = (p + over) / 2;
+            if (m.fits(out, wet, mid)) p = mid;
+            else over = mid;
+        }
         if (p < 1) {
             m.why = TileRecipeMachine.FULL;
             return null;

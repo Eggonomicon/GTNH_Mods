@@ -20,6 +20,8 @@ See also [Sides, tags and circuits](sides.md): a chest or machine right beside i
 
 Several names go in one box with commas between them, and each thing goes to the barrel that holds it. The **Take only** places keep it from taking anything else.
 
+A tag has no speed limit to think of (from 2.30.0): a machine takes a whole batch at once, and a turbine fills its tank in one go.
+
 Only barrels of your own team answer. Distance doesn't matter, nor does the dimension.
 
 Fluid and essentia barrels work the same way. A **Wireless fluid pipe** face on Push with the same tag takes steam straight from a boiler.

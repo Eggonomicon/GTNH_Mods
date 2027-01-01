@@ -592,6 +592,7 @@ public class TileGrandMachine extends TileSoloMachine {
 
     @Override
     int fluidCap() {
+        if (PowerRules.source(kind())) return room(320);
         if (kind() == GrandKind.FRACTIONATOR) return 128_000_000; // liquid air comes by the hundred million
         if (kind() == GrandKind.CONDENSER) return Integer.MAX_VALUE; // and water for its singularity by two thousand
         if (kind() == GrandKind.STARDOCK || kind() == GrandKind.CROWN) return 2_000_000_000;

@@ -53,6 +53,11 @@ final class OreFinishing extends SoloWork {
     }
 
     @Override
+    boolean draws() {
+        return true;
+    }
+
+    @Override
     TileRecipeMachine.Job start(TileSoloMachine m) {
         if (m.tier() < 4) {
             m.why = TileSoloMachine.BETTER_CORE;

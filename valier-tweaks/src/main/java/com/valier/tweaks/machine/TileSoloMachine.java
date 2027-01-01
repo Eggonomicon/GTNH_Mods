@@ -150,7 +150,8 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     boolean drawsSteam() {
-        return kind() == SoloKind.STEAM_TURBINE || kind() == GrandKind.TEMPEST || kind() == GrandKind.OIL || kind() == GrandKind.RAIN;
+        return kind() == SoloKind.STEAM_TURBINE || kind() == GrandKind.TEMPEST || kind() == GrandKind.OIL || kind() == GrandKind.RAIN
+            || SoloWork.of(kind()) == null && SteamRecipes.takes(this, TileArcaneBoiler.steam()); // 2.30.0: a recipe's own
     }
 
     @Override
@@ -459,7 +460,26 @@ public class TileSoloMachine extends TileRecipeMachine
     /** 2.25.0: room for the thirstiest recipe of each core's voltage, and plenty for the small ones. */
     @Override
     int fluidCap() {
+        if (PowerRules.source(kind())) return room(80);
         return tier() < 12 ? FLUID_CAP : 1_024_000_000;
+    }
+
+    /** 2.30.0: a generator holds what it burns in a second: so many mB for each volt (steam is the thinnest, 2 mB an EU). */
+    final int room(int each) {
+        return (int) Math.max(this instanceof TileGrandMachine ? TileGrandMachine.FLUID_CAP : FLUID_CAP, Math.min(2_000_000_000, volts() * 4 * each));
+    }
+
+    /** Not those with a work of their own, which use what is in their slots and tanks; nor the Brewery: it brews what a tank holds. */
+    @Override
+    boolean draws() {
+        SoloWork w = SoloWork.of(kind());
+        return w != null ? w.draws() : kind() != SoloKind.BREWER && !(kind() instanceof GrandKind && ((GrandKind) kind()).focus58(mode));
+    }
+
+    /** The greatest generators empty a tank in half a second. */
+    @Override
+    boolean gulps() {
+        return PowerRules.source(kind()) && tier() >= 11;
     }
 
     /** By tag it brings no more than its voltage needs, so it doesn't empty your barrels. */
