@@ -141,6 +141,23 @@ public final class BarrelChannels extends WorldSavedData {
         return n.length() > MAX_NAME ? n.substring(0, MAX_NAME) : n;
     }
 
+    /**
+     * 2.32.4: a channel name made from what a barrel holds: "Iron Dust" gives "Iron_Dust". A comma parts two names in a machine's
+     * tags, so like a space, a bracket or an apostrophe it becomes one "_".
+     */
+    public static String tag(String name) {
+        if (name == null) return "";
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < name.length() && b.length() < MAX_NAME; i++) {
+            char ch = name.charAt(i);
+            if (ch == '§') i++; // a colour
+            else if (Character.isLetterOrDigit(ch) || ch == '-' || ch == '.') b.append(ch);
+            else if (b.length() > 0 && b.charAt(b.length() - 1) != '_') b.append('_');
+        }
+        while (b.length() > 0 && b.charAt(b.length() - 1) == '_') b.setLength(b.length() - 1);
+        return b.toString();
+    }
+
     static String key(String scope, String name) {
         return scope + "|" + name.toLowerCase(java.util.Locale.ROOT);
     }

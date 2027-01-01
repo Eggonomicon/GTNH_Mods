@@ -17,7 +17,7 @@ Fluids and essentia have barrels and controllers of their own.
 ## Names instead of pipes
 
 1. Sneak and right-click a barrel with an empty hand.
-2. Type a **channel** name and press **Link**.
+2. Type a **channel** name and press **Link**. Or drop an item on the square at the top left: it goes in, and the name fills itself in, like `Iron_Dust` (from 2.32.4).
 3. Any machine of ours that has this name in its **Tags** page uses the barrel, however far away it is.
 
 Two barrels with one name are one barrel in two places.

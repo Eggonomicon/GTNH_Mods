@@ -107,7 +107,7 @@ if (project.findProperty("valierDevClient") == "bosses") {
 }
 
 // -PvalierDevClient=station (2.32.2) and stationbarrels (2.32.3): the dev client runs with Tinkers' and NEI.
-if (project.findProperty("valierDevClient") in ["station", "stationbarrels"]) dependencies {
+if (project.findProperty("valierDevClient") in ["station", "stationbarrels", "square"]) dependencies {
     runtimeOnlyNonPublishable(files("${gtnh}/mods/+unimixins-all-1.7.10-0.3.1.jar"))
     for (j in ["CodeChickenCore-1.4.24", "NotEnoughItems-2.8.176-GTNH", "Mantle-0.5.4", "TConstruct-1.14.124-GTNH"])
         runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/${j}.jar")))

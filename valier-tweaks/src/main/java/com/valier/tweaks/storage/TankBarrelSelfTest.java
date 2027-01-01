@@ -184,6 +184,16 @@ public final class TankBarrelSelfTest { // public: Forge calls its tick handler 
         boolean full = player.getHeldItem() != null && player.getHeldItem()
             .getItem() == Items.water_bucket;
         SelfTest.check(f.amount() == 5000 && full, "right-click with an empty bucket fills it from the barrel (" + f.amount() + " left)");
+        ItemStack inHand = player.getHeldItem(); // 2.32.4: the same from the mouse, on the menu's square
+        TankBarrelMenu sq = (TankBarrelMenu) TankBarrelMenu.server(player, world, f.xCoord, f.yCoord, f.zCoord);
+        player.inventory.setItemStack(new ItemStack(Items.water_bucket));
+        sq.apply(player, BarrelMenu.DROP, 0, 0, null, null);
+        boolean in = f.amount() == 6000 && player.inventory.getItemStack()
+            .getItem() == Items.bucket;
+        sq.apply(player, BarrelMenu.DROP, 0, 0, null, null);
+        SelfTest.check(in && f.amount() == 5000 && player.inventory.getItemStack()
+            .getItem() == Items.water_bucket && player.getHeldItem() == inHand, "a bucket on the mouse empties and fills on the menu's square, the hand stays as it is");
+        player.inventory.setItemStack(null);
         if (Loader.isModLoaded("gregtech")) {
             ItemStack cell = gregtech.api.enums.ItemList.Large_Fluid_Cell_Steel.get(1);
             if (cell != null && cell.getItem() instanceof IFluidContainerItem) {
@@ -485,6 +495,15 @@ public final class TankBarrelSelfTest { // public: Forge calls its tick handler 
             TankBarrelClicks.rightClick(player, e);
             SelfTest.check(player.getHeldItem() != null && player.getHeldItem()
                 .getItemDamage() == 0 && e.amount() == 485, "and with the full phial puts the 8 back");
+            TankBarrelMenu sq = (TankBarrelMenu) TankBarrelMenu.server(player, world, e.xCoord, e.yCoord, e.zCoord);
+            player.inventory.setItemStack(new ItemStack(thaumcraft.common.config.ConfigItems.itemEssence, 1, 0));
+            sq.apply(player, BarrelMenu.DROP, 0, 0, null, null);
+            ItemStack filled = player.inventory.getItemStack();
+            boolean named = filled != null && filled.getItemDamage() == 1 && "ignis".equals(Essence.tag(filled)) && e.amount() == 477;
+            sq.apply(player, BarrelMenu.DROP, 0, 0, null, null);
+            SelfTest.check(named && player.inventory.getItemStack()
+                .getItemDamage() == 0 && e.amount() == 485, "a phial on the mouse fills and empties on the menu's square");
+            player.inventory.setItemStack(null);
             hold(null);
             // The infusion matrix draws from it, as from the jars round an altar.
             int[] mp = at(4, 10);

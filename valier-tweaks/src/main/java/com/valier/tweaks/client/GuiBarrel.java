@@ -72,6 +72,16 @@ public class GuiBarrel extends GuiLinkedBarrel {
     }
 
     @Override
+    String held() {
+        return c.item == null ? "" : com.valier.tweaks.storage.Essence.name(c.item);
+    }
+
+    @Override
+    String held(ItemStack s) {
+        return com.valier.tweaks.storage.Essence.name(s);
+    }
+
+    @Override
     String note() {
         return c.note;
     }
@@ -111,6 +121,7 @@ public class GuiBarrel extends GuiLinkedBarrel {
     @Override
     public void drawScreen(int mx, int my, float partial) {
         super.drawScreen(mx, my, partial);
-        widgetTip(mx, my);
+        if (!widgetTip(mx, my) && overSquare(mx, my)) drawHoveringText(squareTip(c.item == null ? "Empty" : held(),
+            String.format("%,d of %,d", c.count, c.capacity), "an item"), mx, my, fontRendererObj);
     }
 }

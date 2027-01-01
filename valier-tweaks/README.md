@@ -1436,6 +1436,19 @@ By tag a machine still brings only what it can use soon, so it doesn't empty you
 - By hand: 2 nichrome rods, an HV piston, 2 thaumium plates, an Obsidian and a Dark Steel Chest, wrench and screwdriver. Assembler: one rod and one plate, 15 s at HV.
 - **The guide has a page for every single block** (hold G): recipes to begin with and their circuit numbers, a first run step by step, what its button does and why it stops. `tools/guide_singles.py` writes them from the lessons and looks every recipe up in the game's own lists. The tooltips say what each machine does.
 
+## A barrel's channel named by its item (2.32.4: every player needs it)
+
+![A barrel's menu after iron blocks were dropped on its square](docs/screenshots-2324/square.png)
+
+- **Click the square** in a barrel's menu with something on the mouse: it goes in (right-click: one) and the channel's name fills itself
+  in, Iron Dust as `Iron_Dust`. Link is still the player's to press.
+- **Drag from NEI** onto the square: only the name. An empty hand: the name of what the barrel holds.
+- **Fluid and essentia barrels** take buckets, cells and phials the same way.
+- `BarrelChannels.tag`: letters, digits, `-` and `.` stay, all else becomes one `_` (a comma would part two names in a machine's
+  tags), at most 32 letters.
+- A typed name, and that of a linked barrel, stay when something is put in. Nothing is voided from the menu.
+- **Tested**: `selftest barrels` and `tankbarrels`, and `-PvalierDevClient=square`, a survival player's clicks and NEI's own drags.
+
 ## Crafting stations see barrels and controllers (2.32.3: every player needs it)
 
 ![A crafting station beside a Barrel Controller](docs/screenshots-2323/station.png)

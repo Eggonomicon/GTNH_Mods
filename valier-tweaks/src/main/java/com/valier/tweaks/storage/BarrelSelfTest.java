@@ -83,6 +83,7 @@ public final class BarrelSelfTest {
             channels();
             menu();
             fixes();
+            square();
             creative();
             ae2();
         } catch (Throwable t) {
@@ -486,6 +487,42 @@ public final class BarrelSelfTest {
     // ---- helpers -------------------------------------------------------------------------------------------------------
 
     // ---- the Creative barrel (2.3.1) -----------------------------------------------------------------------------------
+
+    /** 2.32.4: the menu's square, and the channel name made from a thing. */
+    void square() {
+        String[][] names = { { "Iron Dust", "Iron_Dust" }, { "1,2-Dimethylbenzene", "1_2-Dimethylbenzene" }, { "Ethereal Essence (Aer)", "Ethereal_Essence_Aer" },
+            { "\u00a7aTinkers' Alloy\u00a7r", "Tinkers_Alloy" }, { "  A  (b) ", "A_b" }, { "", "" }, { "Enriched Naquadah Oxide Mixture Dust", "Enriched_Naquadah_Oxide_Mixture" } };
+        String bad = "";
+        for (String[] n : names) if (!BarrelChannels.tag(n[0])
+            .equals(n[1]) || !BarrelChannels.clean(n[1])
+                .equals(n[1])) bad += " " + BarrelChannels.tag(n[0]);
+        SelfTest.check(bad.isEmpty(), "a channel's name from a thing's: Iron Dust gives Iron_Dust, no commas, at most 32 letters (" + bad + ")");
+        TileBarrel t = barrel(world, bx + 12, y + 2, bz + 12, BarrelTier.BASIC, OWNER);
+        BarrelStore st = t.store();
+        BarrelMenu m = (BarrelMenu) BarrelMenu.server(player, world, t.xCoord, t.yCoord, t.zCoord);
+        player.inventory.setItemStack(new ItemStack(Items.iron_ingot, 64));
+        m.apply(player, BarrelMenu.DROP, 1, 0, null, null);
+        boolean one = st.count == 1 && player.inventory.getItemStack().stackSize == 63;
+        m.apply(player, BarrelMenu.DROP, 0, 0, null, null);
+        SelfTest.check(one && st.count == 64 && player.inventory.getItemStack() == null, "a right-click on the menu's square puts one in, a click the rest");
+        player.inventory.setItemStack(new ItemStack(Items.gold_ingot, 5));
+        m.apply(player, BarrelMenu.DROP, 0, 0, null, null);
+        SelfTest.check(st.count == 64 && player.inventory.getItemStack().stackSize == 5 && m.note.startsWith("It holds"), "gold stays on the mouse (" + m.note + ")");
+        st.insert(new ItemStack(Items.iron_ingot), st.capacity() - 64 - 10, false);
+        st.voidOverflow = true;
+        player.inventory.setItemStack(new ItemStack(Items.iron_ingot, 30));
+        m.apply(player, BarrelMenu.DROP, 0, 0, null, null);
+        int left = player.inventory.getItemStack().stackSize;
+        m.apply(player, BarrelMenu.DROP, 0, 0, null, null);
+        SelfTest.check(left == 20 && player.inventory.getItemStack().stackSize == 20 && st.count == st.capacity() && m.note.equals("It is full."),
+            "almost full it takes 10 of 30 and destroys none, void overflow or not (" + left + ", " + m.note + ")");
+        player.inventory.setItemStack(new ItemStack(ModBlocks.satchel));
+        m.apply(player, BarrelMenu.DROP, 0, 0, null, null);
+        SelfTest.check(player.inventory.getItemStack() != null, "a Satchel stays on the mouse (" + m.note + ")");
+        player.inventory.setItemStack(null);
+        m.apply(player, BarrelMenu.DROP, 0, 0, null, null);
+        SelfTest.check(st.count == st.capacity(), "an empty hand changes nothing in the barrel");
+    }
 
     void creative() {
         int[] at = { bx + 6, y, bz + 14 };

@@ -92,6 +92,10 @@ public final class TankBarrelClicks {
     /** One of the held stack becomes another item (null: used up); it goes in the hand if it was the only one. */
     static void swapOne(EntityPlayer p, ItemStack held, ItemStack result) {
         int slot = p.inventory.currentItem;
+        if (held.stackSize <= 1 && held == p.inventory.getItemStack()) { // on the mouse (2.32.4)
+            p.inventory.setItemStack(result);
+            return;
+        }
         if (held.stackSize <= 1) {
             p.inventory.setInventorySlotContents(slot, result);
             return;

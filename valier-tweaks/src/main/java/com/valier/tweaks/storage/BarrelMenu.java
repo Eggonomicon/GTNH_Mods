@@ -31,6 +31,8 @@ public class BarrelMenu extends Container implements ValierMenu {
 
     /** SKIN (2.4.4): a = 1 for the next look, -1 for the one before. */
     public static final int LOCK = 30, VOID = 31, KEEP = 32, LINK = 33, UNLINK = 34, ORE = 35, SKIN = 36;
+    /** 2.32.4: what the player holds on the mouse goes in, by a click on the menu's square: all of it, or one (a = 1). */
+    public static final int DROP = 37;
     public static final int INV_Y = 140, HOTBAR_Y = 198;
 
     final TileBarrel tile;
@@ -112,6 +114,9 @@ public class BarrelMenu extends Container implements ValierMenu {
                     .isEmpty()) d.leave(tile);
                 break;
             }
+            case DROP:
+                drop(player, st, a == 1);
+                break;
             case SKIN:
                 tile.setSkin(BarrelSkin.step(tile.skin, a < 0 ? -1 : 1));
                 break;
@@ -120,6 +125,39 @@ public class BarrelMenu extends Container implements ValierMenu {
         }
         tile.markDirty();
         detectAndSendChanges();
+    }
+
+    /** As a right-click on the barrel does it, but nothing is destroyed: what doesn't fit stays on the mouse. */
+    private void drop(EntityPlayer player, BarrelStore st, boolean one) {
+        ItemStack held = player.inventory.getItemStack();
+        if (held == null || held.stackSize <= 0) return;
+        if (held.getItem() instanceof com.valier.tweaks.storage.ItemSatchel) {
+            note = "Satchels don't go into barrels.";
+            return;
+        }
+        if (st.creative) {
+            if (!st.matches(held)) st.set(held);
+            return;
+        }
+        if (!st.takes(held)) {
+            note = st.item == null ? "It is locked." : "It holds " + st.item.getDisplayName() + ".";
+            return;
+        }
+        long n = one ? 1 : held.stackSize;
+        if (st.item != null) n = Math.min(n, st.capacity() - st.count);
+        n = n <= 0 ? 0 : st.insert(held, n, false);
+        if (n <= 0) {
+            note = "It is full.";
+            return;
+        }
+        held.stackSize -= (int) n;
+        if (held.stackSize <= 0) player.inventory.setItemStack(null);
+        mouse(player);
+    }
+
+    /** Tells the player's computer what is on the mouse now. */
+    static void mouse(EntityPlayer player) {
+        if (player instanceof EntityPlayerMP && ((EntityPlayerMP) player).playerNetServerHandler != null) ((EntityPlayerMP) player).updateHeldItem();
     }
 
     @Override

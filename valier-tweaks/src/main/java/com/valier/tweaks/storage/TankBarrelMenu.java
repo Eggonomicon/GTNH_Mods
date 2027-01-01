@@ -100,6 +100,15 @@ public class TankBarrelMenu extends Container implements ValierMenu {
                     .isEmpty()) d.leave(tile);
                 break;
             }
+            case BarrelMenu.DROP: { // 2.32.4: a bucket, cell or phial on the mouse, as by a right-click on the barrel
+                ItemStack held = player.inventory.getItemStack();
+                if (held == null) return;
+                if (tile instanceof TileFluidBarrel) TankBarrelClicks.useFluidItem(player, (TileFluidBarrel) tile, held);
+                else tile.use(player, held);
+                player.inventory.markDirty();
+                BarrelMenu.mouse(player);
+                break;
+            }
             case BarrelMenu.SKIN:
                 tile.setSkin(BarrelSkin.step(tile.skin, a < 0 ? -1 : 1));
                 break;

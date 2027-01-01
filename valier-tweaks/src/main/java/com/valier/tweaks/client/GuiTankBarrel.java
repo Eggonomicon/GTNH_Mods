@@ -50,6 +50,18 @@ public class GuiTankBarrel extends GuiLinkedBarrel {
     }
 
     @Override
+    String held() {
+        return name();
+    }
+
+    @Override
+    String held(ItemStack s) {
+        if (!fluid()) return Essence.aspectName(Essence.tag(s));
+        net.minecraftforge.fluids.FluidStack f = com.valier.tweaks.pipe.Fluids.of(s);
+        return f == null ? "" : f.getLocalizedName();
+    }
+
+    @Override
     String note() {
         return c.note;
     }
@@ -175,7 +187,9 @@ public class GuiTankBarrel extends GuiLinkedBarrel {
         int gx = mx - guiLeft, gy = my - guiTop;
         if (gx >= GAUGE_X0 && gx < GAUGE_X1 && gy >= GAUGE_Y0 && gy < GAUGE_Y1 || gx >= 8 && gx < 24 && gy >= 18 && gy < 34) {
             String n = name();
-            drawHoveringText(lines(EnumChatFormatting.WHITE + (n.isEmpty() ? "Empty" : n),
+            if (overSquare(mx, my)) drawHoveringText(squareTip(n.isEmpty() ? "Empty" : n, String.format("%,d", c.amount) + " of "
+                + TankBarrelClicks.amountText(c.kind, c.capacity), fluid() ? "a bucket or cell" : "a phial"), mx, my, fontRendererObj);
+            else drawHoveringText(lines(EnumChatFormatting.WHITE + (n.isEmpty() ? "Empty" : n),
                 String.format("%,d", c.amount) + " of " + TankBarrelClicks.amountText(c.kind, c.capacity),
                 EnumChatFormatting.GRAY + (fluid() ? "Buckets and cells: right-click the barrel." : "Phials: right-click the barrel.")), mx, my,
                 fontRendererObj);

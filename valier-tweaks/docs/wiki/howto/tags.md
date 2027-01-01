@@ -4,7 +4,7 @@ order: 2
 text: Barrel channels and the Tags page.
 find: tag channel wireless barrel link
 ---
-1. Sneak and right-click a barrel with an empty hand. Type a **channel** name and press **Link**.
+1. Sneak and right-click a barrel with an empty hand. Type a **channel** name and press **Link**. Or click the item square with an item in hand, or drag one there from NEI: the name fills itself in, like `Iron_Dust` (from 2.32.4).
 2. Open the machine's **Tags** page.
 3. Write the name where it belongs.
 

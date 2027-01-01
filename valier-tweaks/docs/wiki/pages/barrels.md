@@ -20,6 +20,17 @@ One item, fluid or essentia in each, a great deal of it, and readable from acros
 
 {{readme Valier Barrel Controller}}
 
+## A name from the item
+
+Click the square at the top left of a barrel's menu with an item in hand (from 2.32.4). The item goes in, and the channel name fills itself in: Iron Dust gives `Iron_Dust`. Then press **Link**.
+
+- **Right-click** puts in one.
+- **Drag an item from NEI** onto the square to fill in the name alone. You don't need to own it.
+- **An empty hand** on the square names the channel after what the barrel holds.
+- **Fluid and essentia barrels** do the same with a bucket, a cell or a phial.
+
+A name you typed yourself stays when you put something in, and so does the name of a barrel that is linked already. What doesn't fit stays in your hand.
+
 ## Crafting from barrels
 
 Set a Tinkers' Crafting Station right beside a Barrel Controller (from 2.32.3). It shows what all the barrels hold, each kind in one slot with its full number. Beside a single barrel it shows that barrel.

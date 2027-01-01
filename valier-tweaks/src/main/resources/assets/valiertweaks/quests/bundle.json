@@ -5550,7 +5550,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eGoal:§r Link barrels on a channel.\n\n1. In the barrel menu, type a channel name (or click one of your team's) and press Link.\n2. Every barrel on a channel shares one store, anywhere, in any dimension, loaded or not. Take one item out of any of them and it is gone from all of them.\n3. A channel holds the sum of its barrels' capacities.\n4. A barrel that already holds something can join only an empty channel or one with the same item.\n5. A barrel that leaves (Unlink, broken or picked up) takes away what the rest can't hold, so nothing is lost. Placed again, it rejoins its channel.\n6. Channels belong to your team (or to you alone).\n\n[note]A Valier Satchel can send items you pick up home to a barrel channel.[/note]",
+     "desc:8": "§eGoal:§r Link barrels on a channel.\n\n1. In the barrel menu, type a channel name (or click one of your team's) and press Link. Quicker: click the item square with an item, or drag one there from NEI, and the name fills itself in: Iron Dust gives Iron_Dust.\n2. Every barrel on a channel shares one store, anywhere, in any dimension, loaded or not. Take one item out of any of them and it is gone from all of them.\n3. A channel holds the sum of its barrels' capacities.\n4. A barrel that already holds something can join only an empty channel or one with the same item.\n5. A barrel that leaves (Unlink, broken or picked up) takes away what the rest can't hold, so nothing is lost. Placed again, it rejoins its channel.\n6. Channels belong to your team (or to you alone).\n\n[note]A Valier Satchel can send items you pick up home to a barrel channel.[/note]",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -44422,5 +44422,5 @@
    }
   }
  ],
- "version": "f4f3b8cf6e64577d"
+ "version": "93590e2f83cf1c60"
 }

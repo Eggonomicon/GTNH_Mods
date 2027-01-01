@@ -21,6 +21,9 @@ abstract class GuiLinkedBarrel extends ValierScreen {
 
     GuiTextField name;
     private String filled = "";
+    /** 2.32.4: the name the square put in the field ("": none, or the player typed since). */
+    private String made = "";
+    private int drops;
 
     GuiLinkedBarrel(Container c) {
         super(c);
@@ -68,6 +71,53 @@ abstract class GuiLinkedBarrel extends ValierScreen {
         Keyboard.enableRepeatEvents(true);
     }
 
+    /** What the barrel holds ("": nothing), and what that item would put in it. */
+    abstract String held();
+
+    abstract String held(net.minecraft.item.ItemStack s);
+
+    boolean overSquare(int mx, int my) {
+        return mx >= guiLeft + 7 && mx < guiLeft + 25 && my >= guiTop + 17 && my < guiTop + 35;
+    }
+
+    /** The field gets that thing's name as a channel name. By a drop only if nobody typed there and it isn't linked yet. */
+    void nameAfter(String what, boolean always) {
+        String tag = BarrelChannels.tag(what), now = name.getText()
+            .trim();
+        if (tag.isEmpty() || !always && (!channel().isEmpty() || !now.isEmpty() && !now.equals(made))) return;
+        name.setText(made = tag);
+    }
+
+    /** 2.32.4: a click on the square: what is on the mouse goes in and names the channel; an empty hand only names it. */
+    private void square(int button) {
+        net.minecraft.item.ItemStack s = mc.thePlayer.inventory.getItemStack();
+        String in = held();
+        if (s == null) {
+            nameAfter(in, true);
+            return;
+        }
+        nameAfter(in.isEmpty() ? held(s) : in, false);
+        send(BarrelMenu.DROP, button == 1 ? 1 : 0, 0);
+    }
+
+    /** Dragged from NEI: only the name. */
+    @Override
+    public boolean dropped(int mx, int my, net.minecraft.item.ItemStack stack) {
+        if (stack == null || !overSquare(mx, my)) return super.dropped(mx, my, stack);
+        if (mc.thePlayer.inventory.getItemStack() != null) return false; // NEI asks for what is on the mouse too: that is the square's
+        drops++;
+        nameAfter(held(stack), true);
+        stack.stackSize = 0; // so NEI lets go of it
+        return true;
+    }
+
+    /** What the square says under the mouse. */
+    List<String> squareTip(String first, String second, String with) {
+        return lines(EnumChatFormatting.WHITE + first, second, EnumChatFormatting.GRAY + "Click with " + with + ": it goes in, and its",
+            EnumChatFormatting.GRAY + "name becomes the channel's, like Iron_Dust.", EnumChatFormatting.GRAY + "Empty hand, or dragged from NEI: only the name.",
+            EnumChatFormatting.GRAY + "Then press Link.");
+    }
+
     boolean linkedToTyped() {
         return !channel().isEmpty() && channel().equalsIgnoreCase(name.getText()
             .trim());
@@ -104,7 +154,9 @@ abstract class GuiLinkedBarrel extends ValierScreen {
     @Override
     protected void mouseClicked(int mx, int my, int button) {
         name.mouseClicked(mx, my, button);
-        super.mouseClicked(mx, my, button);
+        int was = drops;
+        super.mouseClicked(mx, my, button); // NEI first: it lets go of what it drags by this same click
+        if (was == drops && overSquare(mx, my) && button < 2) square(button);
     }
 
     @Override
