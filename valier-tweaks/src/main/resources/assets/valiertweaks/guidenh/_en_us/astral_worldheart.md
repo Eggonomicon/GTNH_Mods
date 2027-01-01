@@ -22,7 +22,7 @@ Mixes plasmas and forges with them. One small star for the work of GregTech's Tr
 
 ## Why build it
 
-- A forge recipe takes **40% of the time and 80% of the EU**, and half its catalyst. Below the tier of its power it goes faster still, for no more EU. GregTech's forge must run for eight hours without a break before its catalyst is that cheap.
+- A forge recipe takes **40% of the time and 80% of the EU**, and half its catalyst. Below the tier of its power it goes faster still, for no more EU.
 - **343 blocks of space**, where the forge alone is 33 wide and 33 deep.
 - Twenty fluids fit in it at once, so the biggest mix needs no second machine.
 - A batch is one job, whatever its size. It costs the server next to nothing.

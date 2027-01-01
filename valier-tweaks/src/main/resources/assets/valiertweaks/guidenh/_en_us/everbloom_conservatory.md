@@ -22,9 +22,8 @@ A glass house with six beds of CropsNH crops around a tree in blossom. It stands
 
 ## Why build it
 
-- **Six farms in one.** Six beds, each with a crop of its own. The whole hall gives 13 times as much.
+- **Six farms in one.** Six beds, each with a crop of its own.
 - **Up to six crops at once**, each in the climate it likes best.
-- **Less EU for each item** than the Industrial Farm.
 - **No plants in the world.** Nothing to walk through, nothing to tick. Your own crops grow in the beds for you to see.
 
 ## Use it

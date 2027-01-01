@@ -28,7 +28,7 @@ Use the sparging tower to separate gases from a salt stream. Unlike a distillati
 
 ## Balance a batch
 
-Supply 1,000 mB helium and 50 mB LiFBeF2UF4FP. At IV, expect 200 ordinary ticks at 6,144 EU per tick, where a Sparge Tower takes 500 at 7,680. Watch the two moving bubble columns and the row of lit return taps. The violet rings signal a paid boost. At x4 the trial takes 50 ticks at the same EU rate plus 40 charge per tick.
+Supply 1,000 mB helium and 50 mB LiFBeF2UF4FP. At IV, expect 200 ordinary ticks at 6,144 EU per tick. Watch the two moving bubble columns and the row of lit return taps. The violet rings signal a paid boost. At x4 the trial takes 50 ticks at the same EU rate plus 40 charge per tick.
 
 Collect 50 mB sparged salt. Add the volumes of xenon, neon, argon, krypton and radon to the returning helium. Expect 1,000 mB total. Individual fractions vary. A reload must keep the original split. Store the salt separately from the gas returns.
 

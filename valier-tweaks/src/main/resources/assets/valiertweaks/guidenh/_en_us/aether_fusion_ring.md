@@ -58,7 +58,7 @@ The **-** places take **fusion casings** and **fusion coils** of the mark: a ful
 
 Put a **Compact Fusion Computer** in place one instead of the plain one, of the same mark as the casings and coils inside. It stays.
 
-- It runs at least **96 fusions at once**. GregTech's own does 64. Both do more of those that light far below their mark: up to 480 in here.
+- It runs at least **96 fusions at once**, and more of those that light far below their mark: up to 480.
 - Each takes the time and the EU of a single one.
 - It draws that many times the power. All its energy hatches feed it, at the voltage of the core. With less than it needs, it runs fewer at once.
 - The menu shows how many are running.

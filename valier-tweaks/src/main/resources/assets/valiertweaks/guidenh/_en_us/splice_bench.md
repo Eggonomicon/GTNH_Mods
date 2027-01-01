@@ -18,7 +18,7 @@ Four of EnderIO's machines in one block. **Nothing wears out**, and up to **64**
 | --- | --- | --- |
 | Slice'N'Splice | The parts | No axe and no shears |
 | Alloy Smelter | The parts | EnderIO's own alloys |
-| SAG Mill | Ore and other things to grind | More than with its best grinding ball, and it eats none: 1.8 times the main product, twice the chance of the others |
+| SAG Mill | Ore and other things to grind | Needs no grinding ball. Gives extra main product and better chances of the others |
 | Vat | The two parts and the fluid | Better parts give more, as in the Vat |
 
 ## Running it

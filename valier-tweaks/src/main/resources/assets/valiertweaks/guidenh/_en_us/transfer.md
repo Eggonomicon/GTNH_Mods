@@ -23,7 +23,6 @@ The receiver may be any GregTech machine, energy hatch or battery buffer that ta
 
 | | Packets a tick | Lost at 100 blocks |
 | --- | --- | --- |
-| GregTech's | 1 | 10% |
 | Lumen Bridge | 4 | 5% |
 | At x4, on magic | 16 | 1.25% |
 

@@ -18,7 +18,7 @@ Finished. Below are the blocks it is built from: place the last one and it turns
   <ImportStructureLib controller="valiertweaks:grand_machine_2:6" />
 </GameScene>
 
-The best wafers are washed with water purer than anything in nature. GregTech's plant has eight units, and each asks you a riddle every two minutes. Get it wrong and the batch is gone.
+The best wafers are washed with water purer than anything in nature.
 
 Drag the picture to turn it. The **Layer** slider takes it apart layer by layer. Point at a block to see what goes there.
 
