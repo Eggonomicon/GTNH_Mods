@@ -29,6 +29,7 @@ Click for a stack, right-click for half. Shift-click moves a stack to you, or fr
 
 - **Hoppers and pipes** put in and take out on every side. A Valier pipe asks for a kind by name.
 - **AE2:** set a storage bus on it. The network sees every kind at its full number.
+- **Crafting:** set a Tinkers' Crafting Station right beside it. The station shows all that is in the chest, and NEI's **?** button fills a recipe from it.
 - **Full?** A kind it holds goes in until there are 16,384. A new kind goes in while there are fewer than 243.
 
 ## Taking it with you

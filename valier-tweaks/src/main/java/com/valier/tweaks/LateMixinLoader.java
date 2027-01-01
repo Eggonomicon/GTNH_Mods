@@ -47,6 +47,10 @@ public class LateMixinLoader implements ILateMixinLoader {
             if (cpw.mods.fml.relauncher.FMLLaunchHandler.side().isClient()) mixins.add("MixinGuiVat");
         }
         if (loadedMods.contains("hodgepodge") && cpw.mods.fml.relauncher.FMLLaunchHandler.side().isServer()) mixins.add("MixinPlayerManager"); // 2.25.0: land comes in without a hitch
+        if (loadedMods.contains("TConstruct")) { // 2.32.2: crafting stations see the Arcane Compressed Chest
+            mixins.addAll(Arrays.asList("MixinCraftingStationLogic", "MixinCraftingStationContainer"));
+            if (loadedMods.contains("bogosorter")) mixins.addAll(Arrays.asList("MixinSortHandler", "MixinShortcutHandler"));
+        }
         return mixins;
     }
 }

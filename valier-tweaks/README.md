@@ -1436,6 +1436,23 @@ By tag a machine still brings only what it can use soon, so it doesn't empty you
 - By hand: 2 nichrome rods, an HV piston, 2 thaumium plates, an Obsidian and a Dark Steel Chest, wrench and screwdriver. Assembler: one rod and one plate, 15 s at HV.
 - **The guide has a page for every single block** (hold G): recipes to begin with and their circuit numbers, a first run step by step, what its button does and why it stops. `tools/guide_singles.py` writes them from the lessons and looks every recipe up in the game's own lists. The tooltips say what each machine does.
 
+## Crafting stations see the Arcane Compressed Chest (2.32.2: every player needs it)
+
+![A crafting station beside the chest](docs/screenshots-2322/station.png)
+
+- **A Tinkers' Crafting Station beside the chest** shows all of it: each kind in one slot at its full number. It asked the chest
+  whether a player may use it, and the chest always said no. Now it asks the claim, as the chest's own menu does.
+- **Slots of its own** (`TileArcaneChest.STATION` and up), so hoppers and pipes see what they always saw. What the station writes
+  is exact, and a kind has one place. It is told so through Tinkers' `IExtendedStackLimitProvider`.
+- **Clicks** (`MixinCraftingStationContainer`): a shift-click takes one stack, not all 16,384. A drag fills every slot it went
+  over; Tinkers' own leaves one out beside storage with big stacks.
+- **Pipes at work meanwhile**: a click made while something else changes the chest is followed by everything the menu holds, so the
+  screen can't stay behind.
+- **The pack's sorter** (`MixinSortHandler`, `MixinShortcutHandler`) would write the slots anew in stacks of 64 and throw the rest
+  out. The chest puts its kinds in order itself, and "drop all" drops one stack.
+- **Tested**: 30,000 random clicks, sorts, hoppers and pipes with every item counted after each (`selftest arcanechest`), and 3,200
+  on a real client, its screen compared with the server (`-PvalierDevClient=station`). An open station costs 5 µs a tick, a closed one nothing.
+
 ## The circuit slot, every log, and lines that fit (2.32.1)
 
 - **The circuit slot** of every machine's menu works as GregTech's: with no circuit it shows only the outline of one, and a

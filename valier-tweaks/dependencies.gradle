@@ -14,6 +14,7 @@ def gtnh = project.findProperty("gtnhInstance") ?: "${projectDir}/../../GTNH_Ins
 dependencies {
     compileOnly(files(
         "${gtnh}/mods/TConstruct-1.14.124-GTNH.jar",
+        "${gtnh}/mods/Mantle-0.5.4.jar", // 2.32.2: the crafting station's classes name it
         "${gtnh}/mods/+unimixins-all-1.7.10-0.3.1.jar",
         "${gtnh}/mods/gregtech-5.09.54.277.jar",
         "${gtnh}/mods/gtnhlib-0.11.58.jar",
@@ -52,7 +53,8 @@ dependencies {
         "${gtnh}/mods/BloodMagic-1.9.19.jar",
         "${gtnh}/mods/ThaumicTinkerer-2.12.35.jar",
         "${gtnh}/mods/Botania-1.13.44-GTNH.jar", // 2.27.0: the Moonshade Distillery (only used when loaded)
-        "${gtnh}/mods/mobsinfo-0.6.2.jar"))
+        "${gtnh}/mods/mobsinfo-0.6.2.jar",
+        "${gtnh}/mods/bogosorter-1.3.55-GTNH.jar")) // 2.32.2: its sort button in a crafting station
     compileOnly("it.unimi.dsi:fastutil:8.5.18") // 2.24.0: GregTech's mechanical armour names its pairs (the pack has it)
     // 2.6.0: Moon biomes extend Galacticraft's Moon generator (only used when Galacticraft is loaded). Deobfuscated,
     // because its chunk provider extends Minecraft's and overrides its methods.
@@ -102,6 +104,13 @@ if (project.findProperty("valierDevClient") == "bosses") {
         runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/Galacticraft-3.4.39-GTNH.jar")))
         runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/BaublesExpanded-2.2.29-GTNH.jar")))
     }
+}
+
+// -PvalierDevClient=station (2.32.2): the dev client runs with Tinkers' and NEI.
+if (project.findProperty("valierDevClient") == "station") dependencies {
+    runtimeOnlyNonPublishable(files("${gtnh}/mods/+unimixins-all-1.7.10-0.3.1.jar"))
+    for (j in ["CodeChickenCore-1.4.24", "NotEnoughItems-2.8.176-GTNH", "Mantle-0.5.4", "TConstruct-1.14.124-GTNH"])
+        runtimeOnlyNonPublishable(rfg.deobf(files("${gtnh}/mods/${j}.jar")))
 }
 
 // -PvalierDevClient=alone (2.22.0): no GregTech; -PvalierWith adds NEI, BetterQuesting or Railcraft (with the CoFH Core it needs).

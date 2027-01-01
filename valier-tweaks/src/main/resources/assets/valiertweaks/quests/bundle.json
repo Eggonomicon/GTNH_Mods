@@ -9338,7 +9338,7 @@
       "id:8": "minecraft:stick"
      },
      "countAsQuest:1": 1,
-     "desc:8": "§eWhy§r\nParts, seeds, drops and tools: a few of each, and hundreds of kinds. A barrel for each would fill a hall. This one chest holds §6243 kinds§r, §616,384§r of each, and never ticks.\n\n§eMake it§r\nIn an assembler at HV, or by hand: an Obsidian Chest and a Dark Steel Chest from Iron Chests, an HV piston, thaumium plates and nichrome rods. NEI shows both ways.\n\n§eUse it§r\n1. Set it down and right-click it. Shift-click things in.\n2. §6Fill§r puts in everything you carry that it holds already. Your hotbar stays.\n3. Type in the search field, or @ and a mod's name. The two small buttons sort.\n4. Pipes and hoppers work on every side. With AE2, set a §6Storage Bus§r on it: the network sees every kind at its full number.\n\n§eCheck the result§r\nPut in two different things, break the chest and pick it up. Its text names what is in it. Set it down again: everything is still there.\n\n§eIf it stalls§r\nA new kind is refused when there are 243 already, and a kind it holds at 16,384. Give what you have most of a barrel of its own.",
+     "desc:8": "§eWhy§r\nParts, seeds, drops and tools: a few of each, and hundreds of kinds. A barrel for each would fill a hall. This one chest holds §6243 kinds§r, §616,384§r of each, and never ticks.\n\n§eMake it§r\nIn an assembler at HV, or by hand: an Obsidian Chest and a Dark Steel Chest from Iron Chests, an HV piston, thaumium plates and nichrome rods. NEI shows both ways.\n\n§eUse it§r\n1. Set it down and right-click it. Shift-click things in.\n2. §6Fill§r puts in everything you carry that it holds already. Your hotbar stays.\n3. Type in the search field, or @ and a mod's name. The two small buttons sort.\n4. Pipes and hoppers work on every side. With AE2, set a §6Storage Bus§r on it: the network sees every kind at its full number.\n5. Set a Tinkers' §6Crafting Station§r right beside it to craft from it. NEI's ? button takes what a recipe needs out of the chest.\n\n§eCheck the result§r\nPut in two different things, break the chest and pick it up. Its text names what is in it. Set it down again: everything is still there.\n\n§eIf it stalls§r\nA new kind is refused when there are 243 already, and a kind it holds at 16,384. Give what you have most of a barrel of its own.",
      "globalShare:1": 1,
      "icon:10": {
       "Count:3": 1,
@@ -44422,5 +44422,5 @@
    }
   }
  ],
- "version": "30abdd0c78a09cbc"
+ "version": "f4a57ce68c044160"
 }

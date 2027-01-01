@@ -10,6 +10,17 @@ items: valiertweaks:arcane_chest:0
 
 {{lessons *}}
 
+## Crafting from it
+
+Set a Tinkers' Crafting Station right beside the chest (from 2.32.2). Everything in the chest shows next to the grid, every kind in one slot with its full number.
+
+- **NEI's ? button** fills a recipe from the chest.
+- **Click** for a stack, right-click for half, shift-click for a stack straight to you. Shift-click in your inventory puts things in.
+- **A shift-click on the result** puts it into the chest if the chest has that kind already, else into your inventory.
+- **The sort button** puts the kinds in order.
+
+The station looks at one chest only. If another stands beside it too, move one of them away.
+
 ## Beside the Compressed Chest
 
 | | Compressed Chest | Arcane Compressed Chest |

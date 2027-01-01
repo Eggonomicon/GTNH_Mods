@@ -102,6 +102,7 @@ public class ClientProxy extends CommonProxy {
         else if (DevArcane.ENABLED) DevArcane.register(); // 2.28.0
         else if (DevMenus.ENABLED) DevMenus.register(); // 2.29.0: -PvalierDevClient=menus
         else if (DevGuide.ENABLED) DevGuide.register(); // 2.20.0: -PvalierDevClient=guide
+        else if (DevStation.ENABLED) DevStation.register(); // 2.32.2: -PvalierDevClient=station (Tinkers', NEI)
         else if (DevAlone.ENABLED) DevAlone.register(); // 2.22.0: -PvalierDevClient=alone (no GregTech, on a server)
         else if (DevProgress.ENABLED) DevProgress.register(); // 2.23.0: -PvalierDevClient=progress
         else if (DevWiki.ENABLED) DevWiki.register(); // 2.26.0: -PvalierDevClient=wiki

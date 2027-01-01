@@ -26,13 +26,20 @@ import net.minecraftforge.common.util.ForgeDirection;
  * <ul>
  * <li>Hoppers and machines see a slot for each kind (up to a stack of it) and one more, always empty, that takes
  * everything.</li>
+ * <li>A Tinkers' crafting station beside it gets slots of its own, {@link #STATION} and up (2.32.2): one for each kind, with all
+ * there is of it, and empty ones.</li>
  * <li>Valier pipes ask for a kind and get whole amounts ({@link ManyStorage}); AE2 sees all of it ({@link ChestAe}).</li>
  * </ul>
  */
-@cpw.mods.fml.common.Optional.Interface(iface = "appeng.api.implementations.tiles.ITileStorageMonitorable", modid = "appliedenergistics2")
-public class TileArcaneChest extends TileEntity implements ISidedInventory, ManyStorage, appeng.api.implementations.tiles.ITileStorageMonitorable {
+@cpw.mods.fml.common.Optional.InterfaceList({
+    @cpw.mods.fml.common.Optional.Interface(iface = "appeng.api.implementations.tiles.ITileStorageMonitorable", modid = "appliedenergistics2"),
+    @cpw.mods.fml.common.Optional.Interface(iface = "tconstruct.api.IExtendedStackLimitProvider", modid = "TConstruct") })
+public class TileArcaneChest extends TileEntity
+    implements ISidedInventory, ManyStorage, appeng.api.implementations.tiles.ITileStorageMonitorable, tconstruct.api.IExtendedStackLimitProvider {
 
     public static final int KINDS = 243, EACH = 16_384, IN = KINDS;
+    /** The first of a crafting station's slots: place k is slot STATION + k. */
+    public static final int STATION = 1000;
 
     /** One kind it holds. */
     static final class Cell {
@@ -139,14 +146,7 @@ public class TileArcaneChest extends TileEntity implements ISidedInventory, Many
             if (simulate) return fits;
             int k = 0;
             while (cells[k] != null) k++;
-            Cell c = cells[k] = new Cell(++ids, s, fits);
-            where.put(c.key, k);
-            views[k] = null;
-            given[k] = -1;
-            top = Math.max(top, k + 1);
-            kinds++;
-            items += fits;
-            changed();
+            begin(k, s, fits);
             return fits;
         }
         Cell c = cells[at];
@@ -158,6 +158,18 @@ public class TileArcaneChest extends TileEntity implements ISidedInventory, Many
         given[at] = -1;
         changed();
         return fits;
+    }
+
+    /** A new kind, in the empty place k. */
+    private void begin(int k, ItemStack s, int n) {
+        Cell c = cells[k] = new Cell(++ids, s, n);
+        where.put(c.key, k);
+        views[k] = null;
+        given[k] = -1;
+        top = Math.max(top, k + 1);
+        kinds++;
+        items += n;
+        changed();
     }
 
     /** Takes up to n of the kind in place k; returns how many. */
@@ -365,6 +377,7 @@ public class TileArcaneChest extends TileEntity implements ISidedInventory, Many
 
     @Override
     public ItemStack getStackInSlot(int k) {
+        if (k >= STATION) return handGet(k - STATION);
         ready();
         if (k < 0 || k >= KINDS) return null;
         reconcile(k);
@@ -379,6 +392,7 @@ public class TileArcaneChest extends TileEntity implements ISidedInventory, Many
 
     @Override
     public ItemStack decrStackSize(int k, int n) {
+        if (k >= STATION) return handTake(k - STATION, n);
         ItemStack v = getStackInSlot(k);
         if (v == null || n <= 0) return null;
         int shown = v.stackSize;
@@ -395,6 +409,10 @@ public class TileArcaneChest extends TileEntity implements ISidedInventory, Many
 
     @Override
     public void setInventorySlotContents(int k, ItemStack s) {
+        if (k >= STATION) {
+            handSet(k - STATION, s);
+            return;
+        }
         ready();
         if (k < 0 || k > KINDS) return;
         int now = s == null ? 0 : s.stackSize, had = 0;
@@ -414,23 +432,163 @@ public class TileArcaneChest extends TileEntity implements ISidedInventory, Many
         else if (now > had) {
             int more = now - had, in = put(s, more, false);
             // Who writes without asking first: what doesn't fit lies before it, not nowhere
-            if (in < more && worldObj != null && !worldObj.isRemote) {
-                ItemStack rest = s.copy();
-                rest.stackSize = more - in;
-                com.valier.tweaks.LootSpawners.dropAt(worldObj, xCoord, yCoord + 1, zCoord, rest);
-            }
+            spill(s, more - in);
         }
+    }
+
+    private void spill(ItemStack s, int n) {
+        if (worldObj == null || worldObj.isRemote) return;
+        while (n > 0) {
+            ItemStack rest = s.copy();
+            n -= rest.stackSize = Math.min(n, Math.max(1, s.getMaxStackSize())); // a bigger one on the ground isn't saved whole
+            com.valier.tweaks.LootSpawners.dropAt(worldObj, xCoord, yCoord + 1, zCoord, rest);
+        }
+    }
+
+    // ---- a crafting station's slots (2.32.2) ---------------------------------------------------------------------------------
+    // Each shows all there is of its kind, so writing one is exact: what is written is what there is. A kind has one place.
+
+    /** What the station was handed; on players' computers, all the station knows. */
+    private ItemStack[] hand;
+    private int[] handed, handId;
+
+    private boolean remote() {
+        return worldObj != null && worldObj.isRemote;
+    }
+
+    private static boolean same(ItemStack a, ItemStack b) {
+        return a != null && b != null && a.stackSize > 0 && a.getItem() == b.getItem() && a.getItemDamage() == b.getItemDamage() && ItemStack.areItemStackTagsEqual(a, b);
+    }
+
+    /** The slots for a station that opens now: every kind, and empty ones while another kind fits. */
+    public int[] stationSlots() {
+        ready();
+        int most = Math.min(KINDS, Math.max(54, top + 27)), free = KINDS - used(), n = 0;
+        int[] out = new int[most];
+        for (int k = 0; k < most; k++) if (cells[k] != null || free-- > 0) out[n++] = STATION + k;
+        return java.util.Arrays.copyOf(out, n);
+    }
+
+    private ItemStack handGet(int k) {
+        if (k >= KINDS) return null;
+        if (hand == null) {
+            hand = new ItemStack[KINDS];
+            handed = new int[KINDS];
+            handId = new int[KINDS];
+        }
+        if (remote()) return hand[k];
+        if (isInvalid()) return null;
+        ready();
+        handChanged(k);
+        Cell c = cells[k];
+        if (c == null) return hand[k] = null;
+        if (hand[k] == null || handId[k] != c.id) hand[k] = c.stack(c.count);
+        handId[k] = c.id;
+        hand[k].stackSize = handed[k] = c.count;
+        return hand[k];
+    }
+
+    /** The station changed a stack in place: the chest follows. */
+    private void handChanged(int k) {
+        ItemStack v = hand[k];
+        if (v == null || v.stackSize == handed[k]) return;
+        int delta = v.stackSize - handed[k];
+        handed[k] = v.stackSize;
+        if (cells[k] == null || cells[k].id != handId[k]) hand[k] = null;
+        else if (delta < 0) take(k, -delta);
+        else spill(v, delta - put(v, delta, false));
+    }
+
+    private ItemStack handTake(int k, int n) {
+        ItemStack v = handGet(k);
+        if (v == null || n <= 0) return null;
+        ItemStack out = v.copy();
+        out.stackSize = remote() ? Math.min(n, v.stackSize) : take(k, n);
+        handed[k] = v.stackSize -= out.stackSize;
+        if (v.stackSize <= 0) hand[k] = null;
+        return out;
+    }
+
+    private void handSet(int k, ItemStack s) {
+        ItemStack was = handGet(k);
+        int n = s == null || s.getItem() == null ? 0 : Math.max(0, s.stackSize);
+        if (remote()) {
+            if (k < KINDS) hand[k] = s;
+            return;
+        }
+        if (isInvalid() || k >= KINDS) {
+            if (n > 0) spill(s, n);
+            return;
+        }
+        // was may be s itself, changed by the station: handGet has followed it already, and s says the same still
+        hand[k] = null;
+        if (was != null && n > 0 && new TileBarrelController.Key(s).equals(cells[k].key)) {
+            int more = n - cells[k].count;
+            if (more < 0) take(k, -more);
+            else if (more > 0) spill(s, more - put(s, more, false));
+            return;
+        }
+        if (was != null) take(k, cells[k].count);
+        if (n == 0) return;
+        int in = Math.min(n, EACH);
+        if (find(s) >= 0 || used() >= KINDS) in = put(s, n, false);
+        else begin(k, s, in);
+        spill(s, n - in);
+    }
+
+    private boolean handTakes(int k, ItemStack s) {
+        if (k >= KINDS || s == null || s.getItem() == null || isInvalid()) return false;
+        ItemStack v = handGet(k);
+        if (v != null && v.stackSize > 0) return same(v, s) && v.stackSize < EACH;
+        if (!remote()) return used() < KINDS && find(s) < 0;
+        for (ItemStack o : hand) if (same(o, s)) return false;
+        return true;
+    }
+
+    /** In the order of the kinds in that list, then the rest: nothing is taken out for it. */
+    public void arrange(List<ItemStack> order) {
+        ready();
+        java.util.LinkedHashSet<Cell> all = new java.util.LinkedHashSet<>();
+        for (ItemStack s : order) if (find(s) >= 0) all.add(cells[find(s)]);
+        for (int k = 0; k < top; k++) if (cells[k] != null) all.add(cells[k]);
+        java.util.Arrays.fill(cells, null);
+        java.util.Arrays.fill(views, null);
+        hand = null;
+        where.clear();
+        top = 0;
+        for (Cell c : all) { // new numbers: an open menu knows a kind by its number, not its place
+            cells[top] = new Cell(++ids, c.one, c.count);
+            where.put(cells[top].key, top++);
+        }
+        changed();
+    }
+
+    /** Another number after every change. */
+    public int version() {
+        return version;
+    }
+
+    /** One of a station's slots on this chest. */
+    public static boolean isStation(net.minecraft.inventory.Slot s) {
+        return s != null && s.inventory instanceof TileArcaneChest && s.getSlotIndex() >= STATION;
+    }
+
+    @Override
+    @cpw.mods.fml.common.Optional.Method(modid = "TConstruct")
+    public int getExtendedStackLimit(int k, ItemStack s) {
+        return k >= STATION ? EACH : Math.min(64, s.getMaxStackSize());
     }
 
     @Override
     public void markDirty() {
         for (int k = 0; k < KINDS; k++) if (views[k] != null) reconcile(k);
+        if (hand != null && !remote() && !isInvalid()) for (int k = 0; k < KINDS; k++) if (hand[k] != null) handChanged(k);
         if (worldObj != null && !worldObj.isRemote) worldObj.markTileEntityChunkModified(xCoord, yCoord, zCoord, this);
     }
 
     @Override
     public String getInventoryName() {
-        return "Arcane Compressed Chest";
+        return "Arcane Chest"; // all that fits over it in a crafting station
     }
 
     @Override
@@ -443,9 +601,22 @@ public class TileArcaneChest extends TileEntity implements ISidedInventory, Many
         return 64;
     }
 
+    /** Who may open it, and until when (in world time) that needn't be asked again. */
+    private final Map<UUID, Long> may = new HashMap<>();
+
+    /** Asked by a crafting station beside it, every tick while it is open. */
     @Override
     public boolean isUseableByPlayer(EntityPlayer p) {
-        return false;
+        if (remote()) return true;
+        if (worldObj == null || isInvalid() || worldObj.getTileEntity(xCoord, yCoord, zCoord) != this) return false;
+        long now = worldObj.getTotalWorldTime();
+        Long until = may.get(p.getUniqueID());
+        if (until != null && until >= now && until <= now + 100) return true;
+        may.values()
+            .removeIf(t -> t < now || t > now + 100);
+        if (!com.valier.tweaks.LootSpawners.mayChange(p, worldObj, xCoord, yCoord, zCoord)) return false;
+        may.put(p.getUniqueID(), now + 100);
+        return true;
     }
 
     @Override
@@ -456,6 +627,7 @@ public class TileArcaneChest extends TileEntity implements ISidedInventory, Many
 
     @Override
     public boolean isItemValidForSlot(int k, ItemStack s) {
+        if (k >= STATION) return handTakes(k - STATION, s);
         return k == IN && s != null && put(s, s.stackSize, true) >= s.stackSize;
     }
 
@@ -478,7 +650,7 @@ public class TileArcaneChest extends TileEntity implements ISidedInventory, Many
 
     @Override
     public boolean canExtractItem(int k, ItemStack s, int side) {
-        return k < KINDS;
+        return k != IN;
     }
 
     // ---- Valier pipes ------------------------------------------------------------------------------------------------------
