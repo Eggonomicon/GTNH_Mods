@@ -171,15 +171,31 @@ final class PowerWork extends SoloWork {
         return -1;
     }
 
-    /** Offer one face, once, and debit exactly the returned EU. Never fetch an unloaded tile. */
+    /**
+     * Offer one face, once, and debit exactly the returned EU. Never fetch an unloaded tile. A small generator gives on any
+     * side: the last that took it first, the others when that one takes nothing (every ten ticks while nobody does).
+     */
     private long push(TileSoloMachine m, int level) {
         long v = PowerRules.voltage(k, m.mode, m.volts(), false);
-        if (m.eu < v || !PowerRules.output(k, m.mode, m.facing, m.facing)) return 0;
-        ForgeDirection d = ForgeDirection.getOrientation(m.facing);
+        if (m.eu < v || m.facing < 2) return 0;
+        boolean any = PowerRules.anySide(k) && (m.link() == null || !m.link().gives());
+        int first = any && m.gaveTo >= 0 ? m.gaveTo : m.facing;
+        long sent = push(m, level, first, v);
+        if (sent > 0 || !any || m.clock % 10 != 0) return sent;
+        for (int s = 0; s < 6; s++) if (s != first && (sent = push(m, level, s, v)) > 0) {
+            m.gaveTo = s;
+            return sent;
+        }
+        return 0;
+    }
+
+    private long push(TileSoloMachine m, int level, int side, long v) {
+        if (!PowerRules.output(k, m.mode, m.facing, side)) return 0;
+        ForgeDirection d = ForgeDirection.getOrientation(side);
         World w = m.getWorldObj();
-        int x = m.xCoord + d.offsetX, y = m.yCoord, z = m.zCoord + d.offsetZ;
-        if (!w.blockExists(x, y, z)) return 0;
-        TileEntity te = w.getTileEntity(x, y, z);
+        int x = m.xCoord + d.offsetX, y = m.yCoord + d.offsetY, z = m.zCoord + d.offsetZ;
+        if (y < 0 || y > 255 || !w.blockExists(x, y, z)) return 0;
+        TileEntity te = com.valier.tweaks.grid.PowerTag.front(m, w, x, y, z);
         if (te == null || te == m || TileSoloMachine.of(te) == m) return 0;
         long sent = GridEnergy.pushRated(te, d, (long) m.eu, v, PowerRules.packets(k, m.mode, false) * (1L + level));
         m.eu -= sent;
@@ -196,7 +212,7 @@ final class PowerWork extends SoloWork {
         long made = 0;
         l.rotorLimit = base;
         int held = TileRecipeMachine.IDLE;
-        if (goal > 0) {
+        if (goal > level) { // less than that is no EU at all of the fuel's
             int tank = -1;
             for (int i = 0; i < m.fluidIn.length; i++) {
                 FluidStack f = m.fluidIn[i];

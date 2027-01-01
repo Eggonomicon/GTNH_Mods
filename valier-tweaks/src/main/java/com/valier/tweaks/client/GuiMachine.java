@@ -138,7 +138,20 @@ abstract class GuiMachine extends ValierScreen {
         "It fetches what it can use from the block there.", "It hands what it made to the block there.", "Nothing goes through." };
 
     /** A row for each side: what stands there, and what goes through it. */
+    /** Between two tags; six of them, and the hint below, take less. */
+    private int gap() {
+        return tag.length > 5 ? 16 : tag.length > 4 ? 19 : 24;
+    }
+
+    private static List<String> turnTip() {
+        return lines(EnumChatFormatting.WHITE + "Turn", "Its front a quarter round.", EnumChatFormatting.GRAY + "Or right-click a side with a wrench:", EnumChatFormatting.GRAY + "that one is the front then.");
+    }
+
     private void sides() {
+        Widget turn = add(8, 22, 40, 13, b -> send(MachineMenu.TURN, 0, b)); // 2.30.0
+        turn.visible = () -> formed() && sidePage && !grows();
+        turn.text = () -> "Turn";
+        turn.tip = GuiMachine::turnTip;
         Widget page = add(xSize - 82, 4, 38, 13, b -> {
             leaveFields();
             sidePage = !sidePage;
@@ -215,7 +228,7 @@ abstract class GuiMachine extends ValierScreen {
             tagPage = devPage == 2;
         }
         Keyboard.enableRepeatEvents(true);
-        int gap = tag.length > 4 ? 19 : 24;
+        int gap = gap();
         int from = 72; // beside the longest name
         for (String t : tag) from = Math.max(from, 8 + fontRendererObj.getStringWidth(t) + 4);
         for (int n = 0; n < fields.length; n++) {
@@ -250,6 +263,10 @@ abstract class GuiMachine extends ValierScreen {
         longer.visible = () -> main() && grows() && !fixed() && !(shape instanceof com.valier.tweaks.machine.GrandShape) && i("Length") < shape.max();
         longer.text = () -> "Make it longer";
         longer.tip = this::longerTip;
+        Widget turn = add(xSize - 42, 4, 36, 13, b -> send(MachineMenu.TURN, 0, b)); // 2.30.0
+        turn.visible = () -> !formed();
+        turn.text = () -> "Turn";
+        turn.tip = GuiMachine::turnTip;
         Widget build = add(xSize - 92, 122, 84, 16, b -> send(MachineMenu.BUILD, size, 0));
         build.visible = () -> !formed();
         build.text = () -> "Build it";
@@ -361,7 +378,7 @@ abstract class GuiMachine extends ValierScreen {
                     miss[k] == 0 ? 0x1E7A1E : 0x9A1A1A);
             write(promise(size), 10, 127, 0x505050);
         } else if (tagPage) {
-            int gap = tag.length > 4 ? 19 : 24;
+            int gap = gap();
             for (int n = 0; n < tag.length; n++) write(tag[n], 8, 27 + gap * n, TEXT);
             if (targetAddress()) {
                 write("Use x,y,z or x,y,z,dimension.", 8, 121, 0x606060);
@@ -380,13 +397,14 @@ abstract class GuiMachine extends ValierScreen {
     @Override
     public void drawScreen(int mx, int my, float partial) {
         super.drawScreen(mx, my, partial);
-        int gx = mx - guiLeft, gy = my - guiTop, gap = tag.length > 4 ? 19 : 24;
+        int gx = mx - guiLeft, gy = my - guiTop, gap = gap();
         List<String> tip = null;
         if (main()) tip = mainTip(gx, gy);
         else if (formed() && tagPage) for (int n = 0; n < tag.length; n++) if (gx >= 6 && gx < xSize - 8 && gy >= 23 + gap * n && gy < 23 + gap * n + 17) {
             tip = new java.util.ArrayList<>(java.util.Arrays.asList(tagTip[n]));
             tip.add(0, EnumChatFormatting.WHITE + tag[n] + "...");
-            if (!targetAddress() || n != 0) tip.add(EnumChatFormatting.GRAY + "Names of your team's barrel channels, with commas between.");
+            if (tag[n].startsWith("Power")) tip.add(EnumChatFormatting.GRAY + "One name. A Grid network of your team.");
+            else if (!targetAddress() || n != 0) tip.add(EnumChatFormatting.GRAY + "Names of your team's barrel channels, with commas between.");
         }
         if (tip != null) drawHoveringText(tip, mx, my, fontRendererObj);
         else widgetTip(mx, my);

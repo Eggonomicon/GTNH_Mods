@@ -47,7 +47,7 @@ final class PowerSelfTest {
 
     static void run(SoloWorkSelfTest t) {
         PowerSelfTest p = new PowerSelfTest(t);
-        for (Part q : new Part[] { p::generators, p::fuelled, p::isotopes, p::turbines, p::trains, p::engines, p::crucible, p::rotors, p::kept, p::water, p::cables, p::transformer, p::transformerHalf, p::cells, p::air, p::cost }) {
+        for (Part q : new Part[] { p::generators, p::fuelled, p::isotopes, p::turbines, p::trains, p::engines, p::crucible, p::rotors, p::kept, p::water, p::cables, p::transformer, p::transformerHalf, p::cells, p::stores, p::anySide, p::tagged, p::turned, p::air, p::cost }) {
             try {
                 q.go();
             } catch (Throwable e) {
@@ -472,6 +472,7 @@ final class PowerSelfTest {
         GrandWork.of(b.kind()).tick(b);
         boolean smoke = b.status == TileSoloMachine.LACKS && b.fluidIn[0].amount == 100_000;
         w.setBlockToAir(x, y + 3, z + 6);
+        b.eu = b.euCap() - 200_000;
         for (int i = 0; i < 5000; i++) {
             b.changed = true;
             GrandWork.of(b.kind()).tick(b);
@@ -629,6 +630,199 @@ final class PowerSelfTest {
         b.work();
         check(back == 0 && front == 2 && again == 0 && b.eu == 0 && sink.eu == 1024,
             "Half front in keeps the 2:8 limit through reload and outputs to a side");
+    }
+
+    /** 2.30.0: with nobody to take it, they fill a store of millions, say so, and hand it on once the steam is gone. */
+    private void stores() {
+        String s = "";
+        Object[][] all = { { SoloKind.STEAM_TURBINE, 8192, 1 }, { SoloKind.COMBUSTION, 8192, 3 }, { SoloKind.GAS_TURBINE, 8192, 3 }, { SoloKind.SEMIFLUID, 8192, 3 }, { SoloKind.ACCUMULATOR, 32768, 3 }, { SoloKind.PLASMA_GENERATOR, 8192, 5 } };
+        for (Object[] a : all) {
+            TileSoloMachine b = solo((SoloKind) a[0], (Integer) a[2]);
+            if (b.euCap() != (double) b.volts() * (Integer) a[1]) s += a[0] + " holds " + b.euCap() + "; ";
+        }
+        for (int level = 0; level < 4; level += 3) {
+            TileSoloMachine b = solo(SoloKind.STEAM_TURBINE, 3);
+            Fluid steam = TileArcaneBoiler.steam();
+            long ticks = 0, mb = 0;
+            b.status = TileRecipeMachine.IDLE; // the same tile as before
+            for (; ticks < 5000 && b.status != TileRecipeMachine.FULL; ticks++) {
+                b.fluidIn[0] = new FluidStack(steam, b.fluidCap());
+                Arrays.fill(b.fluidOut, null);
+                b.overclock = level;
+                b.charge = level > 0 ? 1000 : 0;
+                b.work();
+                mb += b.fluidCap() - (b.fluidIn[0] == null ? 0 : b.fluidIn[0].amount);
+            }
+            double due = mb * .5 * (1 + level);
+            if (b.euCap() - b.eu > 8 || b.eu > b.euCap() || Math.abs(due - b.eu) > b.volts() * 16 || !PowerRules.brimming(b.kind(), b.status, b.eu, b.euCap()))
+                s += "x" + (level + 1) + ": " + (long) b.eu + " of " + (long) b.euCap() + " from " + mb + " mB in " + ticks + " ticks, status " + b.status + "; ";
+            // Nothing burns now
+            b.fluidIn[0] = new FluidStack(steam, 64_000);
+            double magic = b.charge;
+            for (int i = 0; i < 100; i++) b.work();
+            if (b.fluidIn[0].amount != 64_000 || b.charge != magic) s += "x" + (level + 1) + " burns on when full; ";
+            // Saved, and as it was
+            NBTTagCompound n = new NBTTagCompound();
+            b.writeToNBT(n);
+            TileSoloMachine c = new TileSoloMachine();
+            c.readFromNBT(n);
+            if (c.eu != b.eu) s += "saved " + c.eu + "; ";
+        }
+        check(s.isEmpty(), "generators and the Battery Buffer hold thousands of ticks of power, burn nothing once full, and say Power full (" + s + ")");
+    }
+
+    /** 2.30.0: a small generator's power leaves on the side where something takes it. */
+    private void anySide() {
+        String s = "";
+        TileSoloMachine b = solo(SoloKind.STEAM_TURBINE, 3);
+        for (ForgeDirection d : ForgeDirection.VALID_DIRECTIONS) {
+            int px = x + d.offsetX, py = b.yCoord + d.offsetY, pz = z + d.offsetZ;
+            net.minecraft.block.Block was = w.getBlock(px, py, pz);
+            w.setBlock(px, py, pz, com.valier.tweaks.ModBlocks.gridPlug, 2, 3);
+            net.minecraft.tileentity.TileEntity plug = w.getTileEntity(px, py, pz);
+            com.valier.tweaks.grid.PowerTag.plugged(plug, "selftest", "any side");
+            b.eu = 100_000;
+            for (int i = 0; i < 25; i++) {
+                b.clock++;
+                b.work();
+            }
+            long in = com.valier.tweaks.grid.PowerTag.plugged(plug, "selftest", "any side");
+            if (in <= 0 || in + (long) b.eu != 100_000 || !b.outputsEnergyTo(d)) s += d + ": " + in + " and " + (long) b.eu + "; ";
+            w.setBlock(px, py, pz, was, 0, 3);
+        }
+        // A low plug takes nothing of high voltage, and nothing is lost
+        w.setBlock(x + 1, b.yCoord, z, com.valier.tweaks.ModBlocks.gridPlug, 0, 3);
+        net.minecraft.tileentity.TileEntity low = w.getTileEntity(x + 1, b.yCoord, z);
+        com.valier.tweaks.grid.PowerTag.plugged(low, "selftest", "any side");
+        b.eu = 100_000;
+        for (int i = 0; i < 25; i++) {
+            b.clock++;
+            b.work();
+        }
+        if (b.eu != 100_000) s += "an LV plug took from HV; ";
+        w.setBlockToAir(x + 1, b.yCoord, z);
+        check(s.isEmpty(), "a small generator feeds a Grid plug on any of its six sides, every EU counted (" + s + ")");
+    }
+
+    private void tick(TileSoloMachine... all) {
+        for (TileSoloMachine b : all) {
+            b.clock++;
+            b.ampTick = Long.MIN_VALUE;
+            b.work();
+        }
+        com.valier.tweaks.grid.PowerTag.run(all[0].scope(), "st hall");
+    }
+
+    /** 2.30.0: power from tag to tag with no Grid block anywhere. */
+    private void tagged() {
+        java.util.UUID mine = new java.util.UUID(9, 230), other = new java.util.UUID(9, 231);
+        TileSoloMachine gives = solo(SoloKind.STEAM_TURBINE, 3), takes = ready(t.machine(SoloKind.BENDER, x + 4, z), 2), theirs = ready(t.machine(SoloKind.BENDER, x + 8, z), 2);
+        gives.owner = takes.owner = mine;
+        theirs.owner = other;
+        gives.eu = 1_000_000;
+        for (TileSoloMachine b : new TileSoloMachine[] { gives, takes, theirs }) b.setTag(TileSoloMachine.TAG_POWER, "st hall");
+        tick(gives);
+        double first = takes.eu;
+        long most = takes.wantedAmps() * takes.volts();
+        for (int i = 0; i < 400; i++) tick(gives, takes);
+        double paid = 1_000_000 - gives.eu, lost = paid - takes.eu - gives.link().kept();
+        double loss = com.valier.tweaks.TweaksConfig.gridLossPercent / 100.0 * takes.eu;
+        check(first > 0 && first <= most && takes.eu > takes.euCap() - takes.volts() && Math.abs(lost - loss) <= 401 && theirs.eu == 0, "power tags: a turbine fills a machine of its team with the same name and no Grid block, its amps at most, no other team's ("
+            + (long) first + " of " + most + " at first, " + (long) takes.eu + " in the end, " + (long) paid + " paid, " + (long) lost + " lost, theirs " + (long) theirs.eu + ")");
+
+        // Nobody takes: it stops at two ticks' worth, and that is kept
+        takes.setTag(TileSoloMachine.TAG_POWER, "");
+        double before = gives.eu + gives.link().kept();
+        takes.eu = 0;
+        for (int i = 0; i < 200; i++) tick(gives);
+        long on = gives.link().kept();
+        double held = gives.eu;
+        for (int i = 0; i < 50; i++) tick(gives);
+        boolean still = gives.eu == held && takes.eu == 0 && on > 0 && gives.eu + on == before;
+        gives.setTag(TileSoloMachine.TAG_POWER, "");
+        still &= gives.eu == before && gives.link().kept() == 0;
+        gives.setTag(TileSoloMachine.TAG_POWER, "st hall");
+        for (int i = 0; i < 10; i++) tick(gives);
+        gives.unplug();
+        NBTTagCompound n = new NBTTagCompound();
+        gives.writeToNBT(n);
+        TileSoloMachine again = new TileSoloMachine();
+        again.readFromNBT(n);
+        check(still && again.eu + again.link().kept() == before && again.tags[TileSoloMachine.TAG_POWER].equals("st hall"), "power tags: with nobody there it stops, and what is on its way is saved with it (" + on + ")");
+
+        // The bank gives on Supply and takes else
+        TileSoloMachine bank = ready(t.machine(SoloKind.ACCUMULATOR, x + 4, z), 3);
+        bank.owner = mine;
+        bank.setTag(TileSoloMachine.TAG_POWER, "st hall");
+        gives.plug();
+        for (int i = 0; i < 100; i++) tick(gives, bank);
+        boolean filled = bank.eu > 0;
+        gives.unplug();
+        bank.mode = 2;
+        bank.plug();
+        bank.eu = 500_000;
+        takes = ready(t.machine(SoloKind.BENDER, x, z), 2);
+        takes.owner = mine;
+        takes.setTag(TileSoloMachine.TAG_POWER, "st hall");
+        for (int i = 0; i < 100; i++) tick(bank, takes);
+        check(filled && takes.eu > 0 && bank.eu < 500_000, "power tags: a Battery Buffer is filled by its tag, and gives by it on Supply (" + filled + ", " + (long) takes.eu + ")");
+
+        // What a tag costs: twenty full machines on one name
+        com.valier.tweaks.grid.PowerTag[] l = new com.valier.tweaks.grid.PowerTag[20];
+        for (int i = 0; i < l.length; i++) (l[i] = new com.valier.tweaks.grid.PowerTag(takes)).look();
+        takes.eu = takes.euCap();
+        long best = Long.MAX_VALUE;
+        for (int r = 0; r < 60; r++) {
+            long t0 = System.nanoTime();
+            for (int i = 0; i < 200; i++) com.valier.tweaks.grid.PowerTag.run(takes.scope(), "st hall");
+            best = Math.min(best, System.nanoTime() - t0);
+        }
+        for (com.valier.tweaks.grid.PowerTag p : l) p.drop();
+        double each = best / 200.0 / 21 / 1000;
+        check(each < .5, String.format("power tags: a full machine's costs %.3f us a tick", each));
+        bank.unplug();
+        takes.unplug();
+        theirs.unplug();
+
+        // Every kind that takes by a tag can, and none that could is left out
+        String bad = "";
+        for (SoloKind k : SoloKind.ALL) {
+            int does = PowerRules.tagged(k, 0);
+            TileSoloMachine b = ready(t.machine(k, x, z), 3);
+            boolean in = false;
+            for (ForgeDirection d : ForgeDirection.VALID_DIRECTIONS) in |= b.inputEnergyFrom(d);
+            boolean can = in && b.euCap() > 0;
+            if (does == 1 && !can || does == 0 && can && !GridWork.managed(k) && !java.util.EnumSet.of(SoloKind.LOCKER, SoloKind.BEAM, SoloKind.TRANSFORMER, SoloKind.TESSERACT_GENERATOR).contains(k)) bad += k + " " + does + "; ";
+        }
+        for (GrandKind k : GrandKind.ALL) {
+            int does = PowerRules.tagged(k, 0);
+            w.setBlock(x, y, z, com.valier.tweaks.ModBlocks.grandMachines[k.ordinal() / GrandKind.PAGE], k.ordinal() % GrandKind.PAGE, 3);
+            TileSoloMachine b = (TileSoloMachine) w.getTileEntity(x, y, z);
+            if (does == 1 && k != GrandKind.LAPOTRONIC && !b.inputEnergyFrom(ForgeDirection.UP)) bad += k + " takes none; ";
+        }
+        check(bad.isEmpty(), "power tags: every machine that runs on EU has one that works (" + bad + ")");
+    }
+
+    /** 2.30.0: a wrench or the menu turns them; what is built stays. */
+    private void turned() {
+        TileSoloMachine b = solo(SoloKind.BENDER, 1);
+        String s = "";
+        b.facing = 2;
+        for (int f : new int[] { 5, 3, 4, 2 }) if (!b.turn(-1) || b.facing != f) s += "round to " + b.facing + "; ";
+        if (!b.turn(4) || b.facing != 4 || b.turn(4)) s += "to the west; ";
+        if (!b.getBlockType().rotateBlock(w, x, b.yCoord, z, ForgeDirection.SOUTH) || b.facing != 3) s += "by rotateBlock; ";
+        if (!"Front".equals(plain(MachineWaila.looked(3, 3))) || !"Back, front faces south".equals(plain(MachineWaila.looked(3, 2))) || !"Left side, front faces north".equals(plain(MachineWaila.looked(2, 5)))
+            || MachineWaila.looked(0, 2) != null) s += plain(MachineWaila.looked(3, 3)) + ", " + plain(MachineWaila.looked(3, 2)) + ", " + plain(MachineWaila.looked(2, 5)) + "; ";
+        TileSoloMachine hall = large(GrandKind.ALL[0], 3);
+        hall.length = Math.max(1, hall.length);
+        if (hall.turn(-1)) s += "a finished hall turned; ";
+        hall.length = 0;
+        if (!hall.turn(-1)) s += "an unfinished one did not; ";
+        check(s.isEmpty(), "machines turn by wrench and by menu, and say which side one looks at (" + s + ")");
+    }
+
+    private static String plain(String s) {
+        return s == null ? null : s.replaceAll("\u00a7.", "");
     }
 
     private void cells() {

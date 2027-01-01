@@ -237,7 +237,7 @@ final class IsotopeWork extends SoloWork {
         ForgeDirection front = ForgeDirection.getOrientation(m.facing);
         int x = m.xCoord + front.offsetX, y = m.yCoord, z = m.zCoord + front.offsetZ;
         if (!w.blockExists(x, y, z)) return;
-        TileEntity te = w.getTileEntity(x, y, z);
+        TileEntity te = com.valier.tweaks.grid.PowerTag.front(m, w, x, y, z);
         if (te == null || te == m || te.isInvalid() || TileSoloMachine.of(te) == m) return;
         int level = PowerRules.boost(m.overclock, m.charge, m.drain(m.overclock));
         long packets = ampLimit(te, Math.min(AMPS, bank / (v * 1000)) * (1L + level));

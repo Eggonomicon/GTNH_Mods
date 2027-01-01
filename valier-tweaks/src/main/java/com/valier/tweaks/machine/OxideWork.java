@@ -329,7 +329,7 @@ final class OxideWork extends SoloWork {
         ForgeDirection d = ForgeDirection.getOrientation(m.facing);
         int x = m.xCoord + d.offsetX, y = m.yCoord, z = m.zCoord + d.offsetZ;
         if (y < 0 || y > 255 || !w.blockExists(x, y, z)) return;
-        TileEntity te = w.getTileEntity(x, y, z);
+        TileEntity te = com.valier.tweaks.grid.PowerTag.front(m, w, x, y, z);
         if (te == null || te == m || te.isInvalid() || te.getWorldObj() != w || te.xCoord != x
             || te.yCoord != y || te.zCoord != z || TileSoloMachine.of(te) == m) return;
         long ordinary = Math.min(16L, (long)m.eu / v);

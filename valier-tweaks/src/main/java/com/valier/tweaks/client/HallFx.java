@@ -20,7 +20,7 @@ import com.valier.tweaks.machine.TileGrandMachine;
 public final class HallFx {
 
     private static final ResourceLocation SHEET = new ResourceLocation("valiertweaks", "textures/entity/hall_fx.png");
-    private static final int GLOW = 0, STAR = 1, BEAM = 2, STREAK = 3, RUNES = 4, RING = 5, SHOCK = 6, FLAME = 7, RUNE = 8, PETAL = 16, LEAF = 17, BUBBLE = 18, MOON = 19, WISP = 20, VITAE = 21, DROP = 22, PAGE = 23, SPLASH = 24;
+    static final int GLOW = 0, STAR = 1, BEAM = 2, STREAK = 3, RUNES = 4, RING = 5, SHOCK = 6, FLAME = 7, RUNE = 8, PETAL = 16, LEAF = 17, BUBBLE = 18, MOON = 19, WISP = 20, VITAE = 21, DROP = 22, PAGE = 23, SPLASH = 24;
     /** Ticks from the call to the star's landing, and of the shockwave after it. */
     public static final int FALL = 60, WAVE = 30;
     private static final double SKY = 96;
@@ -46,8 +46,12 @@ public final class HallFx {
             case STARFALL:
                 return 112;
             default:
-                return 0;
+                return 8; // 2.30.0: HallAura
         }
+    }
+
+    private static boolean own(GrandKind k) {
+        return k.ordinal() >= GrandKind.LEYHEART.ordinal();
     }
 
     /** Those with a light that never quite goes out. */
@@ -57,7 +61,12 @@ public final class HallFx {
 
     static void draw(TileGrandMachine b, double x, double y, double z, float partial) {
         GrandKind k = b.kind();
-        if (height(k) == 0 || !rests(k) && !b.shownFire && (b.shownStar == 0 || b.getWorldObj()
+        if (!own(k)) {
+            HallAura.draw(b, x, y, z, b.getWorldObj()
+                .getTotalWorldTime() % 72_000 + partial);
+            return;
+        }
+        if (!rests(k) && !b.shownFire && (b.shownStar == 0 || b.getWorldObj()
             .getTotalWorldTime() - b.shownStar > FALL + WAVE)) return;
         double time = b.getWorldObj()
             .getTotalWorldTime() % 72_000 + partial;
@@ -122,6 +131,46 @@ public final class HallFx {
                 default:
                     starfall(t, time, boost, detail, b.shownFire, b.shownStar == 0 ? -1 : since(b, time, partial), b.shownTint, b.shownMany);
             }
+            t.draw();
+        }
+        deep = false;
+        GL11.glColorMask(true, true, true, true);
+        GL11.glDepthMask(false);
+        GL11.glAlphaFunc(GL11.GL_GREATER, .1F);
+        OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, bx, by);
+        GL11.glPopMatrix();
+        GL11.glPopAttrib();
+        GL11.glColor4f(1, 1, 1, 1);
+    }
+
+    /** 2.30.0: draws light twice over, as {@link #draw} does, from that place. */
+    static void light(double x, double y, double z, java.util.function.Consumer<Tessellator> what) {
+        GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_LIGHTING_BIT | GL11.GL_DEPTH_BUFFER_BIT | GL11.GL_CURRENT_BIT);
+        GL11.glPushMatrix();
+        GL11.glTranslated(x, y, z);
+        GL11.glDisable(GL11.GL_LIGHTING);
+        GL11.glDisable(GL11.GL_CULL_FACE);
+        GL11.glDisable(GL11.GL_ALPHA_TEST);
+        GL11.glEnable(GL11.GL_BLEND);
+        OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE, 1, 0);
+        GL11.glDepthMask(false);
+        float bx = OpenGlHelper.lastBrightnessX, by = OpenGlHelper.lastBrightnessY;
+        OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240, 240);
+        Minecraft.getMinecraft().renderEngine.bindTexture(SHEET);
+        GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_LINEAR);
+        for (int pass = 0; pass < 2; pass++) {
+            deep = pass == 1;
+            if (deep) {
+                GL11.glColorMask(false, false, false, false);
+                GL11.glDepthMask(true);
+                GL11.glEnable(GL11.GL_ALPHA_TEST);
+                GL11.glAlphaFunc(GL11.GL_GREATER, .3F);
+            }
+            Tessellator t = Tessellator.instance; // for this call only
+            t.startDrawingQuads();
+            t.setNormal(0, 1, 0);
+            t.setBrightness(0xF000F0);
+            what.accept(t);
             t.draw();
         }
         deep = false;
@@ -618,7 +667,7 @@ public final class HallFx {
     }
 
     /** A petal or a leaf that turns over as it falls. */
-    private static void tumble(Tessellator t, int cell, double x, double y, double z, double r, double w, int c, double a) {
+    static void tumble(Tessellator t, int cell, double x, double y, double z, double r, double w, int c, double a) {
         if (a <= .01) return;
         colour(t, c, a);
         double cw = Math.cos(w), sw = Math.sin(w), cv = Math.cos(w * 1.7 + 1), sv = Math.sin(w * 1.7 + 1);
@@ -632,7 +681,7 @@ public final class HallFx {
     // ---- shapes of light ---------------------------------------------------------------------------------------------------------
 
     /** 0 to 1, always the same for the same number. */
-    private static double noise(long n) {
+    static double noise(long n) {
         n = n * 0x5DEECE66DL + 0xBL;
         n ^= n >>> 17;
         n *= 0x9E3779B97F4A7C15L;
@@ -652,7 +701,7 @@ public final class HallFx {
     }
 
     /** Lies on the ground at that height, turned by so many degrees. */
-    private static void flat(Tessellator t, int cell, double x, double y, double z, double r, double turn, int c, double a) {
+    static void flat(Tessellator t, int cell, double x, double y, double z, double r, double turn, int c, double a) {
         if (r <= 0 || a <= .01) return;
         colour(t, c, a);
         double w = Math.toRadians(turn % 360), p = r * Math.cos(w), q = r * Math.sin(w);
@@ -663,7 +712,7 @@ public final class HallFx {
     }
 
     /** A band of light on the ground, round and smooth at any size. */
-    private static void wave(Tessellator t, double y, double r, double wide, int c, double a) {
+    static void wave(Tessellator t, double y, double r, double wide, int c, double a) {
         if (r <= 0 || a <= .01) return;
         colour(t, c, a);
         double in = Math.max(0, r - wide), out = r + wide;
@@ -677,7 +726,7 @@ public final class HallFx {
     }
 
     /** A ring about the point at height y, leaning by so many degrees, its lean going round. */
-    private static void tilted(Tessellator t, int cell, double y, double r, double round, double lean, int c, double a) {
+    static void tilted(Tessellator t, int cell, double y, double r, double round, double lean, int c, double a) {
         colour(t, c, a);
         double w = Math.toRadians(round % 360), l = Math.toRadians(lean), cw = Math.cos(w), sw = Math.sin(w), cl = Math.cos(l), sl = Math.sin(l);
         for (int i = 0; i < 4; i++) {
@@ -688,7 +737,7 @@ public final class HallFx {
     }
 
     /** Always faces the player. */
-    private static void board(Tessellator t, int cell, double x, double y, double z, double r, int c, double a) {
+    static void board(Tessellator t, int cell, double x, double y, double z, double r, int c, double a) {
         if (r <= 0 || a <= .01 || deep && cell == GLOW) return;
         colour(t, c, a);
         double w = Math.toRadians(RenderManager.instance.playerViewY), l = Math.toRadians(RenderManager.instance.playerViewX);
@@ -700,7 +749,7 @@ public final class HallFx {
     }
 
     /** An upright pillar of light: three crossed sheets that turn slowly, fading out at the top. */
-    private static void beam(Tessellator t, double x, double y, double z, double high, double r, int c, double a, double turn) {
+    static void beam(Tessellator t, double x, double y, double z, double high, double r, int c, double a, double turn) {
         if (r <= 0 || a <= .01) return;
         for (int i = 0; i < 3; i++) {
             double w = turn + i * Math.PI / 3, p = r * Math.cos(w), q = r * Math.sin(w);
@@ -717,7 +766,7 @@ public final class HallFx {
     }
 
     /** An upright dash, turned to the player. */
-    private static void streak(Tessellator t, double x, double y, double z, double r, double high, int c, double a) {
+    static void streak(Tessellator t, double x, double y, double z, double r, double high, int c, double a) {
         if (a <= .01) return;
         colour(t, c, a);
         double w = Math.toRadians(RenderManager.instance.playerViewY), p = r * Math.cos(w), q = r * Math.sin(w);
@@ -728,7 +777,7 @@ public final class HallFx {
     }
 
     /** A thin line of light: two crossed sheets. */
-    private static void line(Tessellator t, double[] a, double[] b, double r, int c, double alpha) {
+    static void line(Tessellator t, double[] a, double[] b, double r, int c, double alpha) {
         colour(t, c, alpha);
         double dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], l = Math.sqrt(dx * dx + dy * dy + dz * dz);
         if (l < .001) return;
@@ -752,7 +801,7 @@ public final class HallFx {
     }
 
     /** Lightning between two places; another one for another seed. */
-    private static void bolt(Tessellator t, double x0, double y0, double z0, double x1, double y1, double z1, long seed, double r, int c) {
+    static void bolt(Tessellator t, double x0, double y0, double z0, double x1, double y1, double z1, long seed, double r, int c) {
         int n = 7;
         double[] was = { x0, y0, z0 };
         for (int i = 1; i <= n; i++) {

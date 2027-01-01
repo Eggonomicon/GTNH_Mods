@@ -26,7 +26,7 @@ GregTech's Large Naquadah Reactor, rebuilt. It burns the **liquid naquadah fuels
 3. Give the spent fuel a way out: a pipe, or a tag.
 4. Connect the **front** of the controller to something that takes at least 5 A of UV.
 
-In a second and a half it gives 64 million EU and then 1 mB of depleted fuel. GregTech's gives 58.5 million in three seconds.
+In a second and a half it gives 64 million EU and then 1 mB of depleted fuel.
 
 ## Coolant and exciter
 

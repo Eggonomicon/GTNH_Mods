@@ -166,6 +166,20 @@ public final class MachineShots {
         }
     }
 
+    /** A generator whose power nobody takes. */
+    public static void keepFull(World w, int x, int y, int z) {
+        TileEntity te = w.getTileEntity(x, y, z);
+        if (!(te instanceof TileSoloMachine)) return;
+        TileSoloMachine b = (TileSoloMachine) te;
+        if (b.slots[TileSoloMachine.CORE] == null) {
+            b.slots[TileSoloMachine.CORE] = new net.minecraft.item.ItemStack(ModBlocks.voltageCore, 1, 3);
+            b.tags[TileSoloMachine.TAG_POWER] = "power";
+        }
+        if (b.fluidIn.length > 0) b.fluidIn[0] = new net.minecraftforge.fluids.FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER, 40_000);
+        b.eu = b.euCap();
+        b.status = TileRecipeMachine.FULL;
+    }
+
     /** Steam, and room for the water. */
     public static void keepPump(World w, int x, int y, int z, double charge) {
         TileEntity te = w.getTileEntity(x, y + 1, z);

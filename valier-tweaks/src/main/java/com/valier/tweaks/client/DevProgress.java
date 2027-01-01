@@ -51,7 +51,16 @@ public final class DevProgress {
     private static final boolean SMALLS = "small".equals(System.getenv("VALIER_PICTURES"));
     /** 2.27.0, env VALIER_FROM: the first hall of them, by its number; five at most. */
     private static final int FROM = System.getenv("VALIER_FROM") == null ? GrandKind.LEYHEART.ordinal() : Integer.parseInt(System.getenv("VALIER_FROM"));
-    private static final int COUNT = HALLS ? Math.min(5, GrandKind.values().length - FROM) : 5;
+    /** 2.30.0, env VALIER_KINDS: these halls instead, by their ids. */
+    private static final String[] PICKED = System.getenv("VALIER_KINDS") == null ? null : System.getenv("VALIER_KINDS").split(",");
+    private static final int COUNT = PICKED != null ? PICKED.length : HALLS ? Math.min(5, GrandKind.values().length - FROM) : 5;
+
+    private static GrandKind hall(int k) {
+        if (PICKED == null) return GrandKind.values()[FROM + k];
+        for (GrandKind g : GrandKind.values()) if (g.id.equals(PICKED[k])) return g;
+        throw new IllegalArgumentException(PICKED[k]);
+    }
+
     private static final int HALL = 44, WORKS = 60;
     /** Of the view being taken: the overclock level, and how long ago the star was called (-1: none). */
     private static volatile int hallLevel, hallSince = -1;
@@ -300,7 +309,7 @@ public final class DevProgress {
         }
         if (HALLS) {
             for (int k = 0; k < COUNT; k++) {
-                GrandKind g = GrandKind.values()[FROM + k];
+                GrandKind g = hall(k);
                 double x = k * HALL, back = g.shape.min() > 8 ? 8.6 : 7;
                 hall(g.id() + "-0-idle", x - back, 6.2, -back, -42, 20, 5000, 0, -1);
                 hall(g.id() + "-1-day", x - back, 6.2, WORKS - back, -42, 14, 5000, 0, -1);
@@ -312,7 +321,7 @@ public final class DevProgress {
                 }
                 hall(g.id() + "-4-far", x - 20, 9, WORKS - 20, -42, -8, 17000, 3, g == GrandKind.PILLAR ? 8 : g == GrandKind.STARFALL ? 38 : -1);
             }
-            for (int k = 0; k < COUNT; k++) view("menu-" + GrandKind.values()[FROM + k].id(), k * HALL, 4, WORKS - 6, 0, 10, 5000, 1 + k);
+            for (int k = 0; k < COUNT; k++) view("menu-" + hall(k).id(), k * HALL, 4, WORKS - 6, 0, 10, 5000, 1 + k);
             if (FROM != GrandKind.LEYHEART.ordinal()) return;
             double x = 4 * HALL;
             for (int since : new int[] { 14, 30, 50, 57, 64, 72, 82 }) hall("starfall_altar-5-" + since, x - 26, 10, WORKS - 26, -42, -14, since == 30 ? 5000 : 17000, 3, since);
@@ -435,7 +444,7 @@ public final class DevProgress {
         if (laid == 0) {
             y0 = w.getHeightValue(0, 0);
             if (TIERS) tiers(w);
-            if (HALLS) for (int k = 0; k < COUNT; k++) for (int n = 0; n < 2; n++) MachineShots.grand(w, k * HALL, y0, n * WORKS, GrandKind.values()[FROM + k], 2, true);
+            if (HALLS) for (int k = 0; k < COUNT; k++) for (int n = 0; n < 2; n++) MachineShots.grand(w, k * HALL, y0, n * WORKS, hall(k), 2, true);
             w.getGameRules().setOrCreateGameRule("doDaylightCycle", "false");
             w.getGameRules().setOrCreateGameRule("doMobSpawning", "false");
             for (int k = 0; k < FEW.length; k++) for (int n = 0; n < 5; n++) {

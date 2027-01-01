@@ -1433,8 +1433,46 @@ final class LateSelfTest {
             int a = level == 0 ? 16 : 64;
             if (out.got != 400L * 2048 * a || in != 200L * 2048 * a || lost < 400 || lost > 800 || (magic > 0) != (level > 0)) s += "x" + (level + 1) + " " + out.got + " out, " + in + " in, " + lost + " lost, " + magic + " magic, status " + g.status + " " + GrandWork.of(GrandKind.LAPOTRONIC).note(g) + "; ";
         }
-        double had = g.eu;
+        // 2.30.0: by its power tag: a turbine fills it, and on Supply it fills a bender; not a block of the Grid between them
+        TileSoloMachine[] far = new TileSoloMachine[2];
+        for (int i = 0; i < 2; i++) {
+            SoloKind k = i == 0 ? SoloKind.STEAM_TURBINE : SoloKind.BENDER;
+            t.world.setBlock(g.xCoord + 3 * i, g.yCoord + 40, g.zCoord, com.valier.tweaks.ModBlocks.soloMachines[k.ordinal() / SoloKind.PAGE], k.ordinal() % SoloKind.PAGE, 3);
+            far[i] = (TileSoloMachine) t.world.getTileEntity(g.xCoord + 3 * i, g.yCoord + 40, g.zCoord);
+            SoloSelfTest.fresh(far[i]);
+            SoloSelfTest.tier(far[i], 4);
+            far[i].check();
+            far[i].owner = g.owner;
+            far[i].setTag(TileSoloMachine.TAG_POWER, "st bank");
+        }
+        far[1].eu = far[1].euCap(); // full: all of it is the bank's
+        g.overclock = 0;
         out.amps = 0;
+        g.eu = 100_000_000;
+        g.setTag(TileSoloMachine.TAG_POWER, "st bank");
+        double turbine = far[0].eu = 2_000_000;
+        for (int i = 0; i < 100; i++) {
+            far[0].clock++;
+            far[0].work();
+            time();
+            com.valier.tweaks.grid.PowerTag.run(g.scope(), "st bank");
+        }
+        double filled = g.eu - 100_000_000;
+        far[0].unplug();
+        g.mode = 2;
+        g.plug();
+        far[1].eu = 0;
+        for (int i = 0; i < 100; i++) {
+            time();
+            com.valier.tweaks.grid.PowerTag.run(g.scope(), "st bank");
+        }
+        check(filled > 100_000 && filled <= turbine - far[0].eu && far[1].eu >= 200_000, "Aether Lapotronic Bank: a turbine fills it by power tag, and it fills a machine on Supply (" + (long) filled + " of " + (long) (turbine - far[0].eu) + ", " + (long) far[1].eu + ")");
+        far[1].unplug();
+        g.setTag(TileSoloMachine.TAG_POWER, "");
+        g.mode = 0;
+        for (TileSoloMachine b : far) t.world.setBlockToAir(b.xCoord, b.yCoord, b.zCoord);
+        g.eu = 100_000_000;
+        double had = g.eu;
         reload();
         g.live = null;
         g.check();
@@ -4611,7 +4649,7 @@ final class LateSelfTest {
         Map<String, ArrayList<String>> done = thaumcraft.common.Thaumcraft.proxy.getCompletedResearch();
         ArrayList<String> knows = new ArrayList<>();
         done.put(who, knows);
-        WayofTime.alchemicalWizardry.api.soulNetwork.SoulNetworkHandler.setMaxOrbToMax(who, 9);
+        WayofTime.alchemicalWizardry.api.soulNetwork.SoulNetworkHandler.setMaxOrbToMax(who, 6);
         long night = t.world.getWorldTime();
         t.world.setWorldTime(4 * 24000L); // no moon
         try {

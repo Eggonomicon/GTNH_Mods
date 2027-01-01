@@ -23,7 +23,7 @@ A well that draws starlight down into a bowl of lenses. It makes EU from the sky
 ## Why build it
 
 - **Free.** No fuel, no fluid, no upkeep.
-- **It works at night.** GregTech's solar panels give 1 A by day and nothing at night or in rain. This gives **4 A** at night, 2 A by day, and still half of that in rain.
+- **It works at night.** It gives **4 A** at night, 2 A by day, and still half of that in rain.
 - **Space is always night.** In space and in the End it gives all it has, all the time.
 - **Four times as much on magic.**
 

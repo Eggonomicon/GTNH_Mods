@@ -14,6 +14,7 @@ find: tag channel wireless barrel link
 | Items to, Fluid to | Puts what it makes there |
 | Steam from | Runs a steam machine |
 | Magic from | Magical fuel for the overclock |
+| Power to, Power from | EU from generators to machines, by the name of a Grid network (from 2.30.0) |
 
 See also [Sides, tags and circuits](sides.md): a chest or machine right beside it needs no tag.
 

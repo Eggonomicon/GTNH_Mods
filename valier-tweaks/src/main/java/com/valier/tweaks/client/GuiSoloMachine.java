@@ -150,7 +150,15 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         String[] t = TAG.clone();
         if (uses(k)) t[2] = "Essentia from";
         if (k == SoloKind.TRANSPOSER || k == com.valier.tweaks.machine.GrandKind.SMELTERY) t[3] = "Essentia to";
+        int power = com.valier.tweaks.machine.PowerRules.tagged(k, 0); // 2.30.0
+        if (power == 0) return t;
+        t = java.util.Arrays.copyOf(t, 6);
+        t[5] = bank(k) ? "Power tag" : power == 2 ? "Power to" : "Power from";
         return t;
+    }
+
+    private static boolean bank(MachineKind k) {
+        return k == SoloKind.ACCUMULATOR || k == GrandKind.LAPOTRONIC;
     }
 
     private static String[][] tips(MachineKind k) {
@@ -162,6 +170,12 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         if (uses(k)) t[2] = new String[] { "Essentia barrels, one for each aspect:", "\"ignis, ordo, vitreus\"." };
         if (uses(k)) t[0] = new String[] { "Barrels its parts are in. It takes them straight", "from there, so an infusion may have any number." };
         if (k == SoloKind.TRANSPOSER || k == com.valier.tweaks.machine.GrandKind.SMELTERY) t[3] = new String[] { "Essentia barrels: each aspect goes to the one", "holding it, or to an empty one." };
+        int power = com.valier.tweaks.machine.PowerRules.tagged(k, 0);
+        if (power == 0) return t;
+        t = java.util.Arrays.copyOf(t, 6);
+        t[5] = bank(k) ? new String[] { "On Supply it gives its power to the machines", "with this name, else it is filled by them." }
+            : power == 2 ? new String[] { "Every machine with this name gets its power,", "however far, with no plug and no wire.", "It leaves by the tag then, not by its sides." }
+            : new String[] { "Power from the generators with this name, and", "from plugs of a Grid network called that.", "No point and no wire." };
         return t;
     }
 
@@ -291,12 +305,21 @@ public class GuiSoloMachine extends GuiRecipeMachine {
             state[5] = "Inactive";
             return state;
         }
+        if (brimming()) {
+            String[] state = STATUS.clone();
+            state[4] = "Power full";
+            return state;
+        }
         return STATUS;
+    }
+
+    private boolean brimming() {
+        return com.valier.tweaks.machine.PowerRules.brimming(((SoloMenu) c).kind, i("Status"), c.s.getDouble("EU"), c.s.getDouble("Cap"));
     }
 
     @Override
     int statusColour(int st) {
-        return st == TileSoloMachine.RUNNING ? 0x1E7A1E : TileSoloMachine.trouble(st) ? 0x9A1A1A : 0x606060;
+        return st == TileSoloMachine.RUNNING || brimming() ? 0x1E7A1E : TileSoloMachine.trouble(st) ? 0x9A1A1A : 0x606060;
     }
 
     @Override

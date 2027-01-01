@@ -149,6 +149,11 @@ public final class GrandShape extends Shape {
         return at.length;
     }
 
+    /** How many blocks high it stands at that length, where its corners give the tallest it can be. */
+    public int tall(int length) {
+        return battery ? length - 1 : stepTower ? length + 1 : tower ? at.length + sections(length) : top() - bottom() + 1;
+    }
+
     @Override
     public int[] corners(int facing, int length) {
         return super.corners(facing, battery || tower || stepTower ? depth : length);

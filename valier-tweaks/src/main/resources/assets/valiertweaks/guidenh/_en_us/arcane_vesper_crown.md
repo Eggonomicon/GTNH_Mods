@@ -26,7 +26,7 @@ HV. Separate the high-voltage output from lower tiers.
 
 | | x1 | x2 | x3 | x4 |
 | --- | --- | --- | --- | --- |
-| Amps out of the front | 4 | 8 | 12 | 16 |
+| Amps out | 4 | 8 | 12 | 16 |
 
 The fuel lasts just as long at x4: the magic pays for the rest. Use wire that carries the amps.
 

@@ -263,7 +263,7 @@ final class MagicConverterWork extends SoloWork {
         int x = m.xCoord + face.offsetX, y = m.yCoord, z = m.zCoord + face.offsetZ;
         if (!w.blockExists(x, y, z) || !TeamScope.mayMine(m.owner, w, m.xCoord, m.zCoord)
             || !TeamScope.mayMine(m.owner, w, x, z)) return;
-        TileEntity te = w.getTileEntity(x, y, z);
+        TileEntity te = com.valier.tweaks.grid.PowerTag.front(m, w, x, y, z);
         if (te == null || te == m || te.isInvalid() || te.getWorldObj() != w || TileSoloMachine.of(te) == m) return;
         int request = m.overclock >= 1 && m.overclock <= 3 ? m.overclock : 0;
         int level = PowerRules.boost(request, m.charge, m.drain(request));

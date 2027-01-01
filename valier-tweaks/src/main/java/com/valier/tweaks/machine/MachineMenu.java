@@ -20,7 +20,7 @@ import com.valier.tweaks.pipe.ValierMenu;
 /** 2.18.0: a Valier machine's menu: its slots, the player's, and its state sent twice a second while it is open. */
 public abstract class MachineMenu extends Container implements ValierMenu {
 
-    public static final int OVERCLOCK = 40, REDSTONE = 41, FILTER = 42, TAG = 43, BUILD = 44, ASPECT = 45, CIRCUIT = 46, MODE = 47, SIDE = 48;
+    public static final int OVERCLOCK = 40, REDSTONE = 41, FILTER = 42, TAG = 43, BUILD = 44, ASPECT = 45, CIRCUIT = 46, MODE = 47, SIDE = 48, TURN = 49;
 
     final World world;
     public final int x, y, z;
@@ -119,6 +119,8 @@ public abstract class MachineMenu extends Container implements ValierMenu {
                 if (a < 0 || a >= Sides.ALL) return false;
                 Sides.set(b, a, button == 2 ? 0 : (b.sides == null ? 0 : b.sides[a]) + (button == 1 ? -1 : 1));
                 return true;
+            case TURN:
+                return b.turn(-1);
             case BUILD:
                 if (b.length > 0 && a == b.length + 1) { // 2.24.3: the button on a finished one
                     String no = b.extend(p, a);

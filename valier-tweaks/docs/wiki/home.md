@@ -40,7 +40,9 @@ Not on the server yet. The machines below come with the next update.
 
 - [Arcane Librarium](arcane_librarium.md) and [Arcane Lectern](arcane_lectern.md): all the pack's enchanting.
 - [Crimson Chalice](crimson_chalice.md): the blood altar at every tier, and the binding ritual.
-- [Sides, tags and circuits](sides.md): say which side of a machine takes, gives, fetches or hands on.
+- [Sides, tags and circuits](sides.md): say which side of a machine takes, gives, fetches or hands on. **Power tags** bring EU from a generator to a machine by name.
+- Generators hold millions of EU and feed any side. A wrench turns a machine.
+- Every multiblock has a light of its own when magic drives it.
 
 ## Multiblocks
 

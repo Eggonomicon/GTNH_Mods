@@ -19,6 +19,7 @@ Generators are steady, machines are not. A buffer between them carries a heavy j
 | | |
 | --- | --- |
 | **Moves** | 16 A in, 16 A out of the front |
+| **Holds by itself** | 1 million EU with an LV core, 4.2 million at MV, 16.8 million at HV, four times that for each core above |
 | **Cells** | Up to nine, of its core's tier or lower |
 | **Comparator** | How full it is |
 

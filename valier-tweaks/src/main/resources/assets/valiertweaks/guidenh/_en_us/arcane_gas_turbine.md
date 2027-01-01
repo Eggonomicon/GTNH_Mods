@@ -20,18 +20,19 @@ Gas is what oil and the Pyrolyser leave over. Burn it here and nothing from the 
 | --- | --- |
 | **Burns** | Everything on NEI's gas turbine page, for all the EU listed |
 | **Gives** | 4 A of its core's voltage |
+| **Holds** | 262,144 EU with an LV core, 1 million at MV, 4.2 million at HV, four times that for each core above. It burns nothing once it is full. |
 
 ## On magic
 
 | | x1 | x2 | x3 | x4 |
 | --- | --- | --- | --- | --- |
-| Amps out of the front | 4 | 8 | 12 | 16 |
+| Amps out | 4 | 8 | 12 | 16 |
 
 The fuel lasts just as long at x4: the magic pays for the rest. Use wire that carries the amps.
 
 ## Your first run
 
-Pick a gas from the turbine fuel list and pipe it to the compact turbine. Point its front at a rated consumer.
+Pick a gas from the turbine fuel list and pipe it to the compact turbine. Put a rated consumer on any side.
 
 Observe the gas and EU gauges together. A charged boost raises the available delivery rate when there is demand.
 

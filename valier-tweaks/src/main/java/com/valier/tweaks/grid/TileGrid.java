@@ -77,6 +77,11 @@ public abstract class TileGrid extends TileEntity {
         return String.valueOf(TeamScope.of(owner != null ? owner : fallback));
     }
 
+    /** Packets a tick at most. */
+    int amps() {
+        return GridTier.amps(tier);
+    }
+
     /** EU a tick it moves at most. */
     public long maxPerTick() {
         long m = GridTier.perTick(tier);

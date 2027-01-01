@@ -8,11 +8,11 @@ navigation:
 
 # Power and clean air
 
-Start with the **Arcane Steam Turbine**. Look it up in NEI, point its front at a correctly rated cable or battery buffer, pipe in ordinary steam and collect the distilled water. Each 160 mB of steam returns 1 mB of distilled water. Keep the outlet clear. If nothing takes the EU, the machine fills its reserve and waits. Small amounts of EU wait for a whole packet.
+Start with the **Arcane Steam Turbine**. Look it up in NEI, put a correctly rated cable, battery buffer or Grid Plug on any side, pipe in ordinary steam and collect the distilled water. Each 160 mB of steam returns 1 mB of distilled water. Keep the outlet clear. If nothing takes the EU, the machine fills its store of 262,144 EU with an LV core and four times that for each better one, says **Power full** and waits. Small amounts of EU wait for a whole packet.
 
 ## Generators
 
-A single block delivers up to **four amps** at its [core's](voltage_cores.md) voltage before boosts, where GregTech's give one. It wastes nothing: a fuel gives the full value NEI lists, at every tier.
+A single block delivers up to **four amps** at its [core's](voltage_cores.md) voltage before boosts. It wastes nothing: a fuel gives the full value NEI lists, at every tier.
 
 | Machine | Fuel | EU |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ A single block delivers up to **four amps** at its [core's](voltage_cores.md) vo
 | Arcane Gas Turbine | the gas list | 100% |
 | Arcane Semifluid Generator | the semifluid list | 100% |
 
-Pipe the fluid in at any side but the front. They only send what the cable in front can carry: use a 4x cable for four amps. The three that burn fuel make exhaust when pollution is on.
+Pipe the fluid in at any side. The power leaves on **any side** where something takes it, or by [power tag](sides.md) with no cable at all. What stands there must be rated for the core's voltage: an LV Grid Plug takes nothing from an HV core. They only send what the cable can carry: use a 4x cable for four amps. The three that burn fuel make exhaust when pollution is on.
 
 ## Distribution
 
@@ -30,7 +30,7 @@ Pipe the fluid in at any side but the front. They only send what the cable in fr
 For a high-voltage input at the front, use **Front in** (four high amps for sixteen low) or **Half front in** (two high amps for eight low). All remaining faces share one low-voltage output budget. Step up and Half up already give a high-voltage output at the front.
 
 Test with an HV core on Half down. Two 512 V packets become eight 128 V packets, 1,024 EU in each direction. Use a receiver rated for 128 V and enough cable capacity for all eight packets. An overclock can increase the packet count. You may change the setting at any time. What it holds goes out at the new voltage, so check first that the cables and machines on that side can take it.
-- **Arcane Battery Buffer** holds 2048 packets internally plus up to nine rechargeable cells rated for its tier or lower. It moves up to 16 amps in and 16 out. Auto charges cells above 75% and draws from cells when the reserve drops below one output tick. Store disables front output. Supply disables grid input. Comparator strength shows the internal reserve.
+- **Arcane Battery Buffer** holds a million EU with an LV core and four times that for each better one, plus up to nine rechargeable cells rated for its tier or lower. It moves up to 16 amps in and 16 out. Auto charges cells above 75% and draws from cells when the reserve drops below one output tick. Store disables front output. Supply disables grid input. Comparator strength shows the internal reserve.
 - For both machines connect inputs to the other faces. Check cable amps as well as voltage before overclocking.
 
 ## Air

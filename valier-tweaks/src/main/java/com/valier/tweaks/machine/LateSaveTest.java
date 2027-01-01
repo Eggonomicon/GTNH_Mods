@@ -97,7 +97,7 @@ final class LateSaveTest {
 
     private void save() throws Exception {
         List<String> lines = new ArrayList<>();
-        int n = 0, whole = 0;
+        int n = 0, whole = 0, sending = 0;
         String s = "";
         for (TileSoloMachine b : build()) {
             n++;
@@ -117,6 +117,14 @@ final class LateSaveTest {
             }
             if (b.fluidIn.length > 0) b.fluidIn[0] = new FluidStack(FluidRegistry.WATER, 100 + n);
             b.setTag(TileRecipeMachine.TAG_IN, "late " + n);
+            if (PowerRules.tagged(b.kind(), 0) != 0) {
+                b.setTag(TileSoloMachine.TAG_POWER, "late power");
+                if (b.link() != null && b.link().gives()) { // some of its power is on its way
+                    TileEntity out = com.valier.tweaks.grid.PowerTag.front(b, w, b.xCoord, b.yCoord, b.zCoord);
+                    if (((gregtech.api.interfaces.tileentity.IEnergyConnected) out).injectEnergyUnits(net.minecraftforge.common.util.ForgeDirection.UP, b.volts(), 1) != 1 || !text(b).contains("TagEU")) s += b.kind().id() + " sends nothing by its tag; ";
+                    sending++;
+                }
+            }
             if (b instanceof TileGrandMachine) ((TileGrandMachine) b).own.setLong("LateTest", 7_000_000_000L + n);
             for (int i = TileRecipeMachine.IN; i < TileRecipeMachine.IN + TileRecipeMachine.OUT; i++) b.slots[i] = new ItemStack(Items.gold_ingot, 64); // no room, so it stays held back
             if (b.kind() == SoloKind.LOCKER) { // a suit is in it over the restart
@@ -133,7 +141,7 @@ final class LateSaveTest {
             lines.add(b.xCoord + " " + b.zCoord + " " + text(b));
         }
         Files.write(file().toPath(), lines, StandardCharsets.UTF_8);
-        SelfTest.check(whole == n, n + " machines left in the world, whole and with outputs held back (" + whole + ") (" + s + ")");
+        SelfTest.check(whole == n && sending > 15 && !s.contains("sends nothing"), n + " machines left in the world, whole and with outputs held back (" + whole + "), " + sending + " with power on its way by tag (" + s + ")");
     }
 
     private void load() throws Exception {

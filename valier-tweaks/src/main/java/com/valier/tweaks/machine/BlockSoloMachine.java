@@ -158,10 +158,7 @@ public class BlockSoloMachine extends BlockArcaneBoiler {
         TileMachine b = at(w, x, y, z);
         if (b == null || w.isRemote) return false;
         if (b instanceof TileSoloMachine && ((TileSoloMachine) b).lockerGuarded()) return false;
-        b.facing = axis.offsetY == 0 && axis != ForgeDirection.UNKNOWN && axis.ordinal() != b.facing ? axis.ordinal() : new int[] { 0, 0, 5, 4, 2, 3 }[b.facing];
-        b.saveSoon();
-        w.markBlockForUpdate(x, y, z);
-        return true;
+        return b.turn(axis.offsetY == 0 && axis != ForgeDirection.UNKNOWN && axis.ordinal() != b.facing ? axis.ordinal() : -1);
     }
 
     @Override

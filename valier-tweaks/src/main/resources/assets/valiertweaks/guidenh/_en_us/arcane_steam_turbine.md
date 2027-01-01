@@ -20,27 +20,28 @@ The first power from steam. It turns steam into EU and gives back distilled wate
 | --- | --- |
 | **Burns** | Ordinary steam, 160 mB for 80 EU |
 | **Gives** | 4 A of its core's voltage, and 1 mB distilled water for each 160 mB of steam |
+| **Holds** | 262,144 EU with an LV core, 1 million at MV, 4.2 million at HV, four times that for each core above. It burns nothing once it is full. |
 
 ## On magic
 
 | | x1 | x2 | x3 | x4 |
 | --- | --- | --- | --- | --- |
-| Amps out of the front | 4 | 8 | 12 | 16 |
+| Amps out | 4 | 8 | 12 | 16 |
 
 The fuel lasts just as long at x4: the magic pays for the rest. Use wire that carries the amps.
 
 ## Your first run
 
-Point the front at a correctly rated battery or cable. Supply ordinary steam from the boiler and attach a separate distilled-water receiver.
+Put a correctly rated battery, cable or Grid Plug on any side. Supply ordinary steam from the boiler and attach a separate distilled-water receiver.
 
 The electrical reserve rises under steam and condensate collects. Try a charged 2x setting with a consumer drawing power.
 
 ## When it stops
 
 - **Output full**: the distilled water has nowhere to go. Send it back to the boiler.
-- Nothing takes the EU: it fills up and waits.
+- **Power full**: nothing takes the EU. Put a cable, buffer or Grid Plug of its voltage on any side, or write a [power tag](sides.md).
 
-Check condensate space and electrical demand. A full reserve or less than a full electrical packet can pause delivery.
+Check condensate space and electrical demand. **Power full** means that nobody takes the EU: its store is full and it burns no more steam.
 
 ## Goes with
 

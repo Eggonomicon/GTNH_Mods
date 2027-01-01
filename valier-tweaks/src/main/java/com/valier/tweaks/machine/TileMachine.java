@@ -683,11 +683,12 @@ public abstract class TileMachine extends TileMachineIO {
     @Override
     public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
         NBTTagCompound t = pkt.func_148857_g();
+        int looked = facing;
         facing = t.getByte("F");
         int was = length;
         length = t.getByte("L");
         // 2.24.3: its own block is part of the chunk's mesh until it is finished; nothing else redraws that
-        if (was != length && worldObj != null) worldObj.func_147479_m(xCoord, yCoord, zCoord);
+        if ((was != length || looked != facing) && worldObj != null) worldObj.func_147479_m(xCoord, yCoord, zCoord);
         shownStatus = t.getByte("S");
         shownLevel = t.getByte("O");
         shownFire = t.getBoolean("B");
@@ -698,6 +699,29 @@ public abstract class TileMachine extends TileMachineIO {
     public int facing() {
         return facing;
     }
+
+    /** 2.30.0: its front to that side, or a quarter round (-1). A finished multiblock stays as it is built. */
+    public boolean turn(int to) {
+        if (length > 0 && !single()) return false;
+        if (to < 2 || to > 5) to = new int[] { 0, 0, 5, 4, 2, 3 }[facing];
+        if (to == facing) return false;
+        facing = to;
+        doors = null;
+        turned();
+        lookAround();
+        worldObj.notifyBlocksOfNeighborChange(xCoord, yCoord, zCoord, getBlockType());
+        saveSoon();
+        sync();
+        return true;
+    }
+
+    /** One block. */
+    boolean single() {
+        return false;
+    }
+
+    /** Its front is another side now. */
+    void turned() {}
 
     public int length() {
         return length;

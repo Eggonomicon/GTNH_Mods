@@ -30,12 +30,14 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 4. Take the EU from the **front** of the controller.
 5. Leave the block over its chimney empty. That is in the middle, in the second row from the back.
 
+**It keeps what nobody takes:** 67 million EU with an EV core, four times that for each core above. Once full it says **Power full** and burns nothing.
+
 The whole story, step by step: [Large engines](engines.md).
 
 ## When it stops
 
 - No lubricant, or something on the chimney.
-- Nothing takes the EU.
+- **Power full**: nothing takes the EU.
 - It warms up for half a minute before it gives full power.
 
 ## Blocks

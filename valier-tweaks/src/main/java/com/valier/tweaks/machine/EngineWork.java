@@ -143,7 +143,7 @@ final class EngineWork extends SoloWork {
         if (m.eu < voltage) return;
         int x = m.xCoord + dir.offsetX, z = m.zCoord + dir.offsetZ;
         if (!world.blockExists(x, m.yCoord, z)) return;
-        TileEntity te = world.getTileEntity(x, m.yCoord, z);
+        TileEntity te = com.valier.tweaks.grid.PowerTag.front(m, world, x, m.yCoord, z);
         if (te == null || te == m || te.isInvalid() || te.getWorldObj() != world || TileSoloMachine.of(te) == m) return;
         long budget = Math.min((long)m.eu, 16L * speed * voltage);
         long sent = GridEnergy.pushRated(te, dir, budget, voltage, 16L * speed);
@@ -258,7 +258,7 @@ final class EngineWork extends SoloWork {
         m.onMagic = false;
         if (m.length != depth || !m.allowed() || m.facing < 2 || m.facing > 5
             || m.mode != 0 || m.job != null || !MachineProfile.gregTech() || !Double.isFinite(m.eu) || m.eu < 0
-            || m.eu > m.euCap() || !Double.isFinite(m.charge) || m.charge < 0) {
+            || !Double.isFinite(m.charge) || m.charge < 0) {
             m.status = TileRecipeMachine.STOPPED;
             return;
         }

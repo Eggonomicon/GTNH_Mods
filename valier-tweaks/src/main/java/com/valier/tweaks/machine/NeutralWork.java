@@ -56,6 +56,7 @@ final class NeutralWork extends SoloWork {
             return clean(prototype) && s.getItem() == prototype.getItem() && s.getItemDamage() == prototype.getItemDamage();
         }
         static boolean accepts(TileEntity target, ForgeDirection face, long v) {
+            if (com.valier.tweaks.grid.PowerTag.plug(target, v)) return true; // 2.30.0
             if (!(target instanceof IEnergyConnected) || !GridEnergy.connects(target,face)) return false;
             if (target instanceof IGregTechTileEntity) {
                 Object meta = ((IGregTechTileEntity)target).getMetaTileEntity();
@@ -322,7 +323,7 @@ final class NeutralWork extends SoloWork {
         ForgeDirection d = ForgeDirection.getOrientation(m.facing);
         int x = m.xCoord + d.offsetX, y = m.yCoord, z = m.zCoord + d.offsetZ;
         if (!w.blockExists(x,y,z) || !TeamScope.mayMine(m.owner,w,x,z)) return -1;
-        TileEntity target = w.getTileEntity(x,y,z);
+        TileEntity target = com.valier.tweaks.grid.PowerTag.front(m,w,x,y,z);
         if (target == null || target == m || target.isInvalid() || target.getWorldObj() != w
             || target.xCoord != x || target.yCoord != y || target.zCoord != z
             || target instanceof TileMachinePart && ((TileMachinePart)target).owner == m) return -1;

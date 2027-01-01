@@ -24,7 +24,7 @@ A floating crystal heart that drinks essentia and beats out EU. It stands in for
 
 - **Every essentia** gives EU.
 - **Any essentia works.** The ones you never know what to do with are fuel.
-- **16 A of its core's voltage**, 64 A on magic. GregTech's gives 1 A.
+- **16 A of its core's voltage**, 64 A on magic.
 - **Nothing is wasted.** If nobody takes the EU, it uses nothing up.
 - **Room for 1,000,000 essentia**, of all kinds together.
 

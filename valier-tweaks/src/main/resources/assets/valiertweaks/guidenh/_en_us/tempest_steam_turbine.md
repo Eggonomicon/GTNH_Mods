@@ -27,13 +27,16 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 1. Fit an **HV** [Voltage Core](voltage_cores.md) or better.
 2. Put a turbine rotor in. Spare ones wait in the other slots and take over when it breaks.
 3. Pipe in ordinary steam. Pipe distilled water out: 1 mB for every 160 mB of steam.
-4. Take the EU from the **front** of the controller.
+4. Take the EU from the **front** of the controller, or write a Grid network's name in **Power to** on its [Tags page](sides.md).
+
+**It keeps what nobody takes:** 16.8 million EU with an HV core, 67 million at EV, four times that for each core above. Once full it says **Power full** and burns nothing.
 
 The whole story, step by step: [Power and clean air](power.md).
 
 ## When it stops
 
-- **Full**: the distilled water has nowhere to go, or nothing takes the EU.
+- **Output full**: the distilled water has nowhere to go.
+- **Power full**: nothing takes the EU.
 - No rotor, no power. It wears one point a second at work.
 
 ## Blocks

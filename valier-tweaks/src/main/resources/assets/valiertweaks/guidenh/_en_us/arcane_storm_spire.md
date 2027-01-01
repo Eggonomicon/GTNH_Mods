@@ -20,7 +20,6 @@ It catches lightning: 52.5 million EU a strike. A strike leaks away slowly while
 
 | | EU |
 | --- | --- |
-| GregTech's Lightning Rod | 27.8 million |
 | Storm Spire | 36 million |
 | Storm Spire at x4 | 47 million |
 

@@ -55,17 +55,30 @@ public class TileGrandMachine extends TileSoloMachine {
         super(TANKS_IN, TANKS_OUT);
     }
 
+    /** Slots and tanks it had when its kind was last looked up: older saves get theirs then. */
+    private int knownSlots, knownTanks;
+
     @Override
     public GrandKind kind() {
+        if (known != null && slots.length == knownSlots && fluidIn.length == knownTanks) return kind;
+        boolean found = false;
         if (worldObj != null) {
             Block b = getBlockType();
             GrandKind k = b instanceof BlockGrandMachine ? GrandKind.at(((BlockGrandMachine) b).page, getBlockMetadata()) : null;
-            if (k != null) kind = k;
+            if (k != null) {
+                kind = k;
+                found = true;
+            }
         }
         if (kind == GrandKind.PROCESSION && slots.length == TileSoloMachine.SLOTS) ComponentSlots.procession(this);
         // Older tile data has no extension marker. Grow in place once its actual block is known.
         if ((kind == GrandKind.ORRERY || kind == GrandKind.COMPONENT || kind == GrandKind.EXOTHERMIC_HEARTH || kind == GrandKind.SOLAR_FACTORY || kind == GrandKind.MEGA_ALLOY || kind == GrandKind.NANO_FORGE || kind == GrandKind.MEGA_CRACKER || kind == GrandKind.PRISM || kind == GrandKind.WYRM || kind == GrandKind.VACUUM || kind == GrandKind.HTGR || kind == GrandKind.COLLIDER || PowerRules.xl(kind) > 0) && slots.length == ComponentSlots.FIRST) ComponentSlots.prepare(this);
         if (ComponentSlots.wide(kind) && fluidIn.length < ComponentSlots.WIDE_TANKS) ComponentSlots.wide(this);
+        if (found) {
+            known = kind;
+            knownSlots = slots.length;
+            knownTanks = fluidIn.length;
+        }
         return kind == null ? GrandKind.SIFTER : kind;
     }
 
@@ -558,7 +571,7 @@ public class TileGrandMachine extends TileSoloMachine {
         if (kind() == GrandKind.XL_EXCHANGER) return 0;
         if (kind() == GrandKind.SOLAR_TOWER) return 0;
         if (kind() == GrandKind.MANUAL) return MachineProfile.gregTech() ? ManualWork.capacity(this) : 0;
-        if (PowerRules.engine(kind())) return volts() * 130.0; // two ticks at x4
+        if (PowerRules.store(kind()) > 0) return volts() * (double) PowerRules.store(kind());
         if (PowerRules.source(kind())) return volts() * 256.0;
         if (kind()==GrandKind.PILE || kind()==GrandKind.WINDMILL || kind().kiln() || kind() == GrandKind.THERMAL_BOILER || kind() == GrandKind.BIO_CHAMBER || kind() == GrandKind.COOLING || kind() == GrandKind.EXTREME || kind() == GrandKind.RAIN) return 0;
         if (kind() == GrandKind.STILLPOINT || kind() == GrandKind.STARDOCK || kind() == GrandKind.CROWN || kind() == GrandKind.EVERBLOOM) return volts() * 32.0 * amps(); // eight ticks at x4

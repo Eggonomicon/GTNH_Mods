@@ -22,6 +22,10 @@ The number stays until you change it.
 
 ## Which side: the Sides page
 
+**Look at the machine:** the tooltip at the top of the screen says which side you are looking at, "Front" or "Left side, front faces north".
+
+**Turn it:** right-click a side with a wrench and that side is the front. Right-click the front to turn it a quarter round. **Turn** on the Sides page does the same. A finished multiblock stays as it is built: turn its controller before you build the rest.
+
 Press **Sides** in the menu. Each side has one button for items and one for fluids. **Front** is the side with the machine's face. The little picture is what stands there now.
 
 | A side set to | Does |
@@ -63,3 +67,18 @@ A Macerator hands its dust to an Ore Washer, and that to a Thermal Centrifuge: a
 - Give each barrel a **filter** or lock it, and nothing can end up in the wrong one.
 
 So a [Skywell](arcane_skywell.md) in W-O2 mode with `oxygen, hydrogen` in **Fluid to** fills two fluid barrels, wherever they stand.
+
+## Power from afar: the power tag
+
+The last box on the Tags page takes **one** name. It is the name of a Valier Grid network of your team, and needs no plug, no point and no cable.
+
+| Box | On | Does |
+| --- | --- | --- |
+| **Power to** | Generators | Gives its power to that name |
+| **Power from** | Machines that run on EU | Takes what it needs from that name |
+| **Power tag** | Battery Buffer and Lapotronic Bank | Gives on **Supply**, is filled on the other settings |
+
+1. Open the steam turbine, **Tags**, and write `power` in **Power to**.
+2. Write `power` in **Power from** on every machine that should run on it.
+
+Grid Cells, plugs and points with the same network name work along with them. A generator with a power tag sends nothing out of its sides. The Grid's loss counts here too, and a machine takes no more amps than by cable.

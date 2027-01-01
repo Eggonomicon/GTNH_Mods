@@ -290,7 +290,7 @@ final class LargeReactorWork extends GrandWork {
             m.status = TileRecipeMachine.UNFINISHED;
             return;
         }
-        TileEntity te = w.getTileEntity(x, y, z);
+        TileEntity te = com.valier.tweaks.grid.PowerTag.front(m, w, x, y, z);
         if (te == null || te == m || te.isInvalid() || te.getWorldObj() != w
             || te.xCoord != x || te.yCoord != y || te.zCoord != z || TileSoloMachine.of(te) == m) return;
         long limit = Math.min((long) (rate * PowerWork.RUSH), m.volts() * AMPS); // the same fuel in half the time

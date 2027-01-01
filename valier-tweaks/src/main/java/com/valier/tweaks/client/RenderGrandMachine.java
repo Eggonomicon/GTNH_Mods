@@ -41,6 +41,7 @@ public class RenderGrandMachine extends TileEntitySpecialRenderer implements ISi
                 if (piece != null) piece.live(b.getWorldObj(), b.xCoord, b.yCoord + dy, b.zCoord, x, y + dy, z, partial,
                     ArtModel.facing(b.facing()), true, b.shownFire, paid, b.xCoord, b.yCoord, b.zCoord);
             }
+            HallFx.draw(b, x, y, z, partial);
             return;
         }
         if (m != null) m.live(b.getWorldObj(), b.xCoord, b.yCoord, b.zCoord, x, y, z, partial, ArtModel.facing(b.facing()), true, b.shownFire, b.shownFire ? b.shownLevel & 7 : 0);

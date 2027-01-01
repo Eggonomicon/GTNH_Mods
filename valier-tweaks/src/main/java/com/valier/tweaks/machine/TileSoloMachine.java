@@ -43,7 +43,7 @@ public class TileSoloMachine extends TileRecipeMachine
 
     RoutingWork.Plan routing;
 
-    public static final int CORE = IN + OUT + MAGIC, SLOTS = CORE + 1, TAG_MAGIC = 4, TAGS = 5;
+    public static final int CORE = IN + OUT + MAGIC, SLOTS = CORE + 1, TAG_MAGIC = 4, TAG_POWER = 5, TAGS = 6;
     public static final int NO_CLEANROOM = 6, NO_LOW_GRAVITY = 7, TOO_HIGH = 8, TOO_MANY = 9, PICK = 10, NO_ESSENTIA = 11, NO_RESEARCH = 12, BETTER_CORE = 13, NO_MAGIC = 14;
     /** 2.22.0, the large machines': the last is a part of its batch missing. */
     public static final int NO_WATER = 15, SEEKING = 16, DRY = 17, NO_MUD = 18, LACKS = 19, COILS = 20, COLD = 21, ROTOR = 22, FILTER = 23, POLLUTION_OFF = 24;
@@ -188,11 +188,21 @@ public class TileSoloMachine extends TileRecipeMachine
         return m instanceof TileSoloMachine ? (TileSoloMachine) m : null;
     }
 
+    /** 2.30.0: its kind, read off its block once: a tick asks some twenty times. The game says when the block is another. */
+    MachineKind known;
+
+    @Override
+    public void updateContainingBlockInfo() {
+        super.updateContainingBlockInfo();
+        known = null;
+    }
+
     public MachineKind kind() {
+        if (known != null) return known;
         if (worldObj != null) {
             Block b = getBlockType();
             SoloKind k = b instanceof BlockSoloMachine ? SoloKind.at(((BlockSoloMachine) b).page, getBlockMetadata()) : null;
-            if (k != null) kind = k;
+            if (k != null) known = kind = k;
         }
         return kind == null ? SoloKind.BENDER : kind;
     }
@@ -307,6 +317,100 @@ public class TileSoloMachine extends TileRecipeMachine
         return 1 + tier();
     }
 
+    // ---- 2.30.0: its power tag --------------------------------------------------------------------------------------------
+
+    /** Made when it first has one. */
+    private com.valier.tweaks.grid.PowerTag power;
+    /** The side a small generator's power went last; -1: its front. */
+    int gaveTo = -1;
+
+    public com.valier.tweaks.grid.PowerTag link() {
+        return power;
+    }
+
+    /** The Grid network named, "" for none. */
+    public String powerTag() {
+        String[] n = names(tags[TAG_POWER]);
+        return n.length == 0 ? "" : n[0];
+    }
+
+    public int mode() {
+        return mode;
+    }
+
+    public String team() {
+        return scope();
+    }
+
+    public java.util.UUID owner() {
+        return owner;
+    }
+
+    @Override
+    boolean single() {
+        return shape() == ONE;
+    }
+
+    @Override
+    void turned() {
+        gaveTo = -1;
+        plug();
+    }
+
+    /** Built, and not switched off. */
+    public boolean ready() {
+        return length > 0 && !isInvalid() && !unloaded && allowed();
+    }
+
+    /** What was on its way when its tag was taken off; what it has no room for waits. */
+    public long takeBack(long left) {
+        long n = (long) Math.min(left, euCap() - eu);
+        if (n <= 0) return left;
+        eu += n;
+        return left - n;
+    }
+
+    /** Amps it takes a tick at its core's voltage. */
+    public long wantedAmps() {
+        return Math.max(1, ampsWanted(volts()));
+    }
+
+    void plug() {
+        if (power == null) {
+            if (tags[TAG_POWER].isEmpty() || !MachineProfile.gregTech()) return;
+            power = new com.valier.tweaks.grid.PowerTag(this);
+        }
+        power.look();
+    }
+
+    public void unplug() {
+        if (power != null) power.drop();
+    }
+
+    @Override
+    void setTag(int i, String text) {
+        super.setTag(i, text);
+        if (i == TAG_POWER) plug();
+    }
+
+    @Override
+    public void invalidate() {
+        unplug();
+        super.invalidate();
+    }
+
+    @Override
+    public void onChunkUnload() {
+        unplug();
+        super.onChunkUnload();
+    }
+
+    @Override
+    public void updateEntity() {
+        if (!worldObj.isRemote && clock % 20 == 7) plug();
+        super.updateEntity();
+    }
+
     double euCap() {
         if (kind()==SoloKind.BEAM) return TransferWork.cap(this);
         if (kind()==SoloKind.LOCKER) return LockerWork.cap(this);
@@ -314,7 +418,7 @@ public class TileSoloMachine extends TileRecipeMachine
         if (kind()==SoloKind.LIGHTNING) return StormWork.HV_CAP;
         if (RoutingWork.handles(kind())) return 0;
         if (PowerRules.solar(kind())) return kind() == SoloKind.SOLAR_PANEL ? 4096 : 0;
-        if (kind() == SoloKind.ACCUMULATOR) return volts() * 2048.0;
+        if (PowerRules.store(kind()) > 0) return volts() * (double) PowerRules.store(kind());
         if (kind() == SoloKind.TRANSFORMER) return volts() * 256.0;
         if (kind() == SoloKind.POLLUTION_DETECTOR) return 0;
         if (PowerRules.source(kind())) return volts() * 64.0;
@@ -944,6 +1048,7 @@ public class TileSoloMachine extends TileRecipeMachine
         if (parlour != null) t.setTag("ParlourTicket", parlour.copy());
         if (ledger != null) t.setTag("ArcanePower", ledger.write());
         t.setDouble("EU", eu);
+        if (power != null && power.kept() > 0) t.setLong("TagEU", power.kept());
         if (dryFlow != null || kind() == SoloKind.TRANSFORMER)
             TransformerFlow.write(this, t, ampTick, ampsIn);
         if (eu > 0 && gridBand > 0) t.setLong("GridBand", gridBand);
@@ -971,6 +1076,10 @@ public class TileSoloMachine extends TileRecipeMachine
         if (t.hasKey("ArcanePower")) ledger().read(t.getCompoundTag("ArcanePower"));
         double stored = t.getDouble("EU");
         eu = Double.isFinite(stored) ? Math.max(0, stored) : 0;
+        if (t.getLong("TagEU") > 0) {
+            power = new com.valier.tweaks.grid.PowerTag(this);
+            power.keep(t.getLong("TagEU"));
+        }
         gridState = null;
         gridBand = eu > 0 ? t.getLong("GridBand") : 0;
         NBTTagCompound dry = TransformerFlow.read(this, t);

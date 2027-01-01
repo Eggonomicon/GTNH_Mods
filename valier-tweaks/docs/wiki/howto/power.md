@@ -7,6 +7,7 @@ find: wireless energy cable transmit
 | | Good for | |
 | --- | --- | --- |
 | **Grid Plug and Point** | Everything, over any distance, also in another dimension | Both ends must be loaded |
+| **Power tag** (from 2.30.0) | Our own generators and machines, over any distance | [A name on the Tags page](sides.md), no block at all |
 | **[Lumen Bridge](arcane_lumen_bridge.md)** | One block far away, HV to UV | No cable, loses 5% at 100 blocks |
 | **[Runic Step Tower](runic_step_tower.md)** | A long cable | Raise the voltage for the way |
 

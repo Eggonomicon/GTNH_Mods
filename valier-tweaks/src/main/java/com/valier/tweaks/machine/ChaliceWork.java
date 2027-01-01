@@ -151,7 +151,10 @@ final class ChaliceWork extends DrawerWork {
 
     /** As much as the best orb its owner has used holds. */
     static int cap(String who) {
-        return SoulNetworkHandler.getMaximumForOrbTier(SoulNetworkHandler.getCurrentMaxOrb(who));
+        int most = 0;
+        // It knows six orbs, and calls 1 the most of any above them
+        for (int t = SoulNetworkHandler.getCurrentMaxOrb(who); t > 0 && most <= 1; t--) most = SoulNetworkHandler.getMaximumForOrbTier(t);
+        return most;
     }
 
     /** Its light: the blood stands as high in it as in its tank. */

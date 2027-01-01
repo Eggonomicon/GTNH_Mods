@@ -614,7 +614,7 @@ final class XLTurbineWork extends GrandWork {
         int level=PowerRules.boost(m.overclock,m.charge,m.drain(m.overclock));
         m.status=TileRecipeMachine.FULL;
         int x=m.xCoord+d.offsetX,y=m.yCoord,z=m.zCoord+d.offsetZ;
-        TileEntity te=w.getTileEntity(x,y,z);
+        TileEntity te=com.valier.tweaks.grid.PowerTag.front(m,w,x,y,z);
         if (te==null || te==m || te.isInvalid() || te.getWorldObj()!=w || te.xCoord!=x || te.yCoord!=y || te.zCoord!=z
             || TileSoloMachine.of(te)==m) return;
         long packets=maxPackets(te,amps*(1+level));

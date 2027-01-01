@@ -507,6 +507,7 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
         GL11.glPopMatrix();
         GL11.glPopAttrib();
         GL11.glColor4f(1, 1, 1, 1);
+        if (magic && d2 < 24 * 24) HallFx.soul(te, x, y, z, partial, HallAura.deep(k.colour), 1.03, .3 + .04 * level, 1.7 + .35 * level); // 2.30.0
     }
 
     /** Magic at work: circles of runes turning over it, one more at each level. */
@@ -541,8 +542,8 @@ public class RenderSoloMachine extends TileEntitySpecialRenderer {
         if (p == null || p.getDistanceSq(b.xCoord, b.yCoord, b.zCoord) > 24 * 24) return;
         double x = b.xCoord + .2 + .6 * r.nextDouble(), z = b.zCoord + .2 + .6 * r.nextDouble();
         String what;
+        if (!(b.kind() instanceof SoloKind)) return; // the large ones have light of their own: HallAura
         if ((b.shownLevel & 8) != 0) what = "witchMagic";
-        else if (!(b.kind() instanceof SoloKind)) return; // the large ones' models move by themselves
         else switch ((SoloKind) b.kind()) {
             case DEHYDRATOR:
             case STEAM_TURBINE:

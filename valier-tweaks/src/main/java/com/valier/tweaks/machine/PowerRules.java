@@ -87,6 +87,50 @@ public final class PowerRules {
             || k == SoloKind.SEMIFLUID || k == GrandKind.TEMPEST || k == GrandKind.STARFIRE;
     }
 
+    /**
+     * 2.30.0: those that burn as they please and keep the EU until it is wanted: how many times their voltage they hold.
+     * 0: the others, which turn fuel to EU as it leaves.
+     */
+    static int store(MachineKind k) {
+        if (k == SoloKind.STEAM_TURBINE || k == SoloKind.COMBUSTION || k == SoloKind.GAS_TURBINE || k == SoloKind.SEMIFLUID || fuelled(k)) return 8192;
+        return k == SoloKind.ACCUMULATOR || k == GrandKind.TEMPEST || k == GrandKind.STARFIRE || engine(k) ? 32768 : 0;
+    }
+
+    /** 2.30.0: the small burners give their power on every side. */
+    public static boolean anySide(MachineKind k) {
+        return k instanceof SoloKind && k != SoloKind.ACCUMULATOR && store(k) > 0;
+    }
+
+    /** 2.30.0: what a power tag does for it ({@link com.valier.tweaks.grid.PowerTag}). mode: a bank's third one supplies. */
+    public static int tagged(MachineKind k, int mode) {
+        if (k == SoloKind.ACCUMULATOR || k == GrandKind.LAPOTRONIC) return mode == 2 ? 2 : 1;
+        if (source(k)) return 2;
+        if (k instanceof SoloKind) return k == SoloKind.BEAM || k == SoloKind.LOCKER || GridWork.managed(k) || solar(k) || k == SoloKind.TRANSFORMER || k == SoloKind.POLLUTION_DETECTOR || RoutingWork.handles(k)
+            || TileSignal.handles((SoloKind) k) || TesseractWork.handles((SoloKind) k) || TileEngraving.handles((SoloKind) k) || k == SoloKind.SEISMIC ? 0 : 1;
+        GrandKind g = (GrandKind) k;
+        switch (g) {
+            case ACTIVE_TRANSFORMER:
+            case MANUAL:
+            case SOLAR_TOWER:
+            case XL_EXCHANGER:
+            case PILE:
+            case WINDMILL:
+            case THERMAL_BOILER:
+            case BIO_CHAMBER:
+            case COOLING:
+            case EXTREME:
+            case RAIN:
+                return 0;
+            default:
+                return g.kiln() ? 0 : 1;
+        }
+    }
+
+    /** Whether what it says is that nobody takes its power. */
+    public static boolean brimming(MachineKind k, int status, double eu, double cap) {
+        return status == TileRecipeMachine.FULL && store(k) > 0 && cap > 0 && eu >= cap * .98;
+    }
+
     public static boolean link(MachineKind k) {
         return k == SoloKind.TRANSFORMER || k == SoloKind.ACCUMULATOR;
     }
@@ -102,6 +146,7 @@ public final class PowerRules {
     static boolean output(MachineKind k, int mode, int face, int side) {
         if (k == SoloKind.TRANSFORMER) return TransformerFlow.port(mode, face, side, false);
         if (GridWork.managed(k)) return GridWork.port(k, mode, face, side, false);
+        if (anySide(k)) return side >= 0 && side < 6;
         return side == face && (source(k) || link(k)) && (k != SoloKind.ACCUMULATOR || mode != 1);
     }
 

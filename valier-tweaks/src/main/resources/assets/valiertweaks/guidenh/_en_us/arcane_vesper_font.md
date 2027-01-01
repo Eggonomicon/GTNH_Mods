@@ -20,13 +20,13 @@ Blood magic slates, wisp essence, enchanted things: magic burns well. The Vesper
 | --- | --- |
 | **Made from** | The LV Magic Energy Converter |
 | **Gives** | 4 A of 32 V |
-| **A reinforced slate** | 418,000 EU, a tenth more than GregTech's gets |
+| **A reinforced slate** | 418,000 EU |
 
 ## On magic
 
 | | x1 | x2 | x3 | x4 |
 | --- | --- | --- | --- | --- |
-| Amps out of the front | 4 | 8 | 12 | 16 |
+| Amps out | 4 | 8 | 12 | 16 |
 
 The fuel lasts just as long at x4: the magic pays for the rest. Use wire that carries the amps.
 

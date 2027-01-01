@@ -14,3 +14,21 @@ arcane_lectern 2.30.0
 sides 2.30.0
 howto-enchant 2.30.0
 howto-blood 2.30.0
+arcane_combustion_generator 2.30.0 power on any side (until then the front alone), a store of millions, Power full, and the power tag.
+arcane_comet_engine 2.30.0 power on any side (until then the front alone), a store of millions, Power full, and the power tag.
+arcane_gas_turbine 2.30.0 power on any side (until then the front alone), a store of millions, Power full, and the power tag.
+arcane_plasma_orb 2.30.0 power on any side (until then the front alone), a store of millions, Power full, and the power tag.
+arcane_semifluid_generator 2.30.0 power on any side (until then the front alone), a store of millions, Power full, and the power tag.
+arcane_steam_turbine 2.30.0 power on any side (until then the front alone), a store of millions, Power full, and the power tag.
+arcane_vitriol_cell 2.30.0 power on any side (until then the front alone), a store of millions, Power full, and the power tag.
+fuels 2.30.0 power on any side (until then the front alone), a store of millions, Power full, and the power tag.
+geothermal 2.30.0 power on any side (until then the front alone), a store of millions, Power full, and the power tag.
+power 2.30.0 power on any side (until then the front alone), a store of millions, Power full, and the power tag.
+cinderheart_engine 2.30.0 the power tag and a store of millions.
+pitchfire_burner 2.30.0 the power tag and a store of millions.
+starfire_gas_turbine 2.30.0 the power tag and a store of millions.
+tempest_steam_turbine 2.30.0 the power tag and a store of millions.
+wyrmheart_engine 2.30.0 the power tag and a store of millions.
+arcane_battery_buffer 2.30.0 the power tag and a store of millions.
+howto-power 2.30.0 the power tag.
+howto-tags 2.30.0 the power tag.

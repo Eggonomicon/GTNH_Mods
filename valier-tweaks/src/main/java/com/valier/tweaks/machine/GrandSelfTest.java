@@ -646,7 +646,7 @@ public class GrandSelfTest {
             check(EngineWork.available(k) && GrandWork.of(k) instanceof EngineWork, "engine installed");
             check(b.length==depth && !b.pulls() && b.parallel()==1, "engine dimensions and reserved slots");
             SoloSelfTest.tier(b,8);
-            check(b.volts()==524288 && b.euCap()==130.0*b.volts(), "the core's voltage, and room for two ticks");
+            check(b.volts()==524288 && b.euCap()==32768.0*b.volts(), "the core's voltage, and room for 32,768 packets");
             check(b.valid(0,EngineWork.donor(k)) && b.valid(2,EngineWork.donor(k)) && !b.valid(3,EngineWork.donor(k)) && !b.valid(0,new ItemStack(net.minecraft.init.Items.stick)), "three places for more engines");
             if (depth==10) {
                 net.minecraft.nbt.NBTTagCompound t=new net.minecraft.nbt.NBTTagCompound();

@@ -278,7 +278,7 @@ final class TurbineWork extends GrandWork {
         }
         int x = m.xCoord + front.offsetX, y = m.yCoord, z = m.zCoord + front.offsetZ;
         if (!w.blockExists(x, y, z)) return;
-        TileEntity te = w.getTileEntity(x, y, z);
+        TileEntity te = com.valier.tweaks.grid.PowerTag.front(m, w, x, y, z);
         if (te == null || te == m || te.isInvalid() || te.getWorldObj() != w
             || te.xCoord != x || te.yCoord != y || te.zCoord != z || TileSoloMachine.of(te) == m) return;
         ItemStack blade = m.slots[slot];

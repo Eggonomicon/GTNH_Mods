@@ -1441,7 +1441,7 @@ By tag a machine still brings only what it can use soon, so it doesn't empty you
 ![The Arcane Librarium and the Crimson Chalice](docs/screenshots-2300/halls.png)
 
 - **Arcane Librarium** (9 x 9 x 7, HV+): all the pack's enchanting. Read a book into it once and it writes that enchantment on anything, with mana, life essence, essentia or liquid experience, half of what each mod's own enchanter takes. **Bind**, **Exalt** (past the highest level: 1 with EV, 2 with LuV, 3 with UV), **Write**, **Unbind** and **Enchant**. Books fly round it, a great book turns its pages, and the room shines in the colour of its ink. 8.5 µs a tick at work.
-- **Crimson Chalice** (7 x 7 x 6, MV+): Blood Magic's altar at all six tiers and the Ritual of the Binding, for half the life essence, up to 64 at once. It also fills its owner's soul network, and a Duskbell Arena near it fills the Chalice. 13 µs a tick at work.
+- **Crimson Chalice** (7 x 7 x 6, MV+): Blood Magic's altar at all six tiers and the Ritual of the Binding, sparing with life essence, up to 64 at once. It also fills its owner's soul network, and a Duskbell Arena near it fills the Chalice. 13 µs a tick at work.
 - **Arcane Lectern** (one block): EnderIO's Enchanter, a level 30 table and an anvil in one, on liquid experience. It also takes enchantments off, and keeps both. 3.4 µs a tick at work.
 
 ![The Arcane Lectern and the Satchel Dock](docs/screenshots-2300/small.png)
@@ -1449,6 +1449,13 @@ By tag a machine still brings only what it can use soon, so it doesn't empty you
 ![The menu and its Sides page](docs/screenshots-2300/menus.png)
 
 - **Sides**: every machine has a Sides page. Each side, for items and for fluids: in and out, only in, only out, pull in, push out or closed. Chests, barrels, tanks and other machines work side by side with no pipe. A machine with no side set does nothing for it.
+- **Power tags**: write a Grid network's name in a generator's and a machine's Tags page, and the power goes from one to the other with no plug, point or cable. Battery Buffer and Lapotronic Bank give on Supply and fill else.
+- **Generators** keep millions of EU (262,144 at LV, four times that for each better core), say **Power full**, and the small ones feed any of their six sides.
+- **Turning**: a wrench or the menu's **Turn** button turns a machine. The tooltip says which side one looks at.
+- **Light**: every multiblock on magic has a light of its own: wind, fire, water, frost, sparks, stars, life, runes, dust or darkness. x4 raises a beam and lightning.
+
+![Every multiblock has a light of its own](docs/screenshots-2300/light.jpg)
+
 - **Programmed circuits**: the button shows the real circuit with its number, and copies one from your hand.
 - **Tags**: several barrels in one box, with commas. A barrel that holds the product comes before an empty one.
 - **Satchel Dock**: an altar with the Satchel or Flask floating over it.

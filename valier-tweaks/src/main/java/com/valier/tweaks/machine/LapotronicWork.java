@@ -212,7 +212,7 @@ final class LapotronicWork extends SoloWork {
         int x = m.xCoord + front.offsetX, y = m.yCoord, z = m.zCoord + front.offsetZ;
         b.retry = m.clock + 5;
         if (!world.blockExists(x, y, z) || !TeamScope.mayMine(m.owner, world, x, z)) return 0;
-        TileEntity target = world.getTileEntity(x, y, z);
+        TileEntity target = com.valier.tweaks.grid.PowerTag.front(m, world, x, y, z);
         if (target == null || target == m || target.isInvalid() || TileSoloMachine.of(target) == m) return 0;
         int max = BankPackets.OUT * (1 + BankPackets.affordable(m, tick));
         int offer = (int)Math.min(max, available / voltage);

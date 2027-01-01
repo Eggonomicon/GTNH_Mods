@@ -349,7 +349,7 @@ final class UniversalWork extends GrandWork {
         if (look && !ready(m) || !loaded(m,w,d) || !m.allowed()) return;
         int x=m.xCoord+d.offsetX,y=m.yCoord,z=m.zCoord+d.offsetZ;
         m.status=TileRecipeMachine.FULL;
-        TileEntity te=w.getTileEntity(x,y,z);
+        TileEntity te=com.valier.tweaks.grid.PowerTag.front(m,w,x,y,z);
         if (te==null || te==m || te.isInvalid() || te.getWorldObj()!=w || te.xCoord!=x || te.yCoord!=y || te.zCoord!=z
             || TileSoloMachine.of(te)==m) return;
         long lane=1+(budget-1)/voltage,v=budget/lane,base=lane*v;

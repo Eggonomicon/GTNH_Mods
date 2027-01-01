@@ -213,8 +213,8 @@
         "id": "valiertweaks:arcane_boiler",
         "damage": 0
       },
-      "x": 72,
-      "y": 30,
+      "x": 114,
+      "y": 72,
       "main": true,
       "requires": [
         "machines.shell"
@@ -302,8 +302,8 @@
         "id": "valiertweaks:machine_part",
         "damage": 1
       },
-      "x": 114,
-      "y": 30,
+      "x": 156,
+      "y": 72,
       "requires": [
         "machines.boiler"
       ],
@@ -357,8 +357,8 @@
         "id": "minecraft:lava_bucket",
         "damage": 0
       },
-      "x": 114,
-      "y": -12,
+      "x": 198,
+      "y": 72,
       "requires": [
         "machines.run"
       ],
@@ -412,8 +412,8 @@
         "id": "valiertweaks:fluid_barrel",
         "damage": 0
       },
-      "x": 114,
-      "y": 72,
+      "x": 198,
+      "y": 30,
       "requires": [
         "machines.run"
       ],
@@ -484,15 +484,34 @@
     {
       "key": "machines.sides",
       "name": "§e§lThis Side Up",
-      "desc": "§eWhy§r\nA chest on top and a barrel below, or two machines side by side, need no pipe at all. You only have to say which side does what.\n\n§eTry it§r\n1. Put a chest on top of any Valier machine and another one under it.\n2. Open the machine and press §6Sides§r.\n3. For items, set §6Top§r to §9Pull in§r and §6Bottom§r to §9Push out§r. Click for the next setting, right-click for the one before.\n4. Put something it can work on in the upper chest.\n\nFluids have buttons of their own, for tanks and fluid barrels.\n\n§eMachine to machine§r\nSet one machine's side towards the next one to §9Push out§r. A Macerator, an Ore Washer and a Centrifuge in a row pass everything on by themselves.\n\n§ePick the recipe§r\nSome recipes in NEI show a programmed circuit. Our machines need no such item: click the circuit button in the menu until its number is right. Right-click goes back. Clicking it with a circuit in your hand copies its number.\n\n§eTwo products, two barrels§r\nOn the Tags page, put commas between the names: §6oxygen, hydrogen§r. Each product goes to the barrel that already holds it, and else to the first empty one.\n\n[note]Front is the side with the machine's face. Closed lets nothing through. A multiblock's sides are those of its hatches.[/note]",
+      "desc": "§eWhy§r\nA chest on top and a barrel below, or two machines side by side, need no pipe at all. You only have to say which side does what.\n\n§eTry it§r\n1. Put a chest on top of any Valier machine and another one under it.\n2. Open the machine and press §6Sides§r.\n3. For items, set §6Top§r to §9Pull in§r and §6Bottom§r to §9Push out§r. Click for the next setting, right-click for the one before.\n4. Put something it can work on in the upper chest.\n\nFluids have buttons of their own, for tanks and fluid barrels.\n\n§eMachine to machine§r\nSet one machine's side towards the next one to §9Push out§r. A Macerator, an Ore Washer and a Centrifuge in a row pass everything on by themselves.\n\n§ePick the recipe§r\nSome recipes in NEI show a programmed circuit. Our machines need no such item: click the circuit button in the menu until its number is right. Right-click goes back. Clicking it with a circuit in your hand copies its number.\n\n§eTwo products, two barrels§r\nOn the Tags page, put commas between the names: §6oxygen, hydrogen§r. Each product goes to the barrel that already holds it, and else to the first empty one.\n\n§eTurn it§r\nRight-click a side with a wrench and it is the front. The tooltip at the top of the screen says which side you look at.\n\n[note]Front is the side with the machine's face. Closed lets nothing through. A multiblock's sides are those of its hatches.[/note]",
       "icon": {
         "id": "minecraft:hopper",
         "damage": 0
       },
-      "x": 156,
-      "y": 72,
+      "x": 240,
+      "y": 30,
       "requires": [
         "machines.tags"
+      ],
+      "tasks": [
+        {
+          "type": "checkbox"
+        }
+      ]
+    },
+    {
+      "key": "machines.power_tag",
+      "name": "§e§lPower by Name",
+      "desc": "§eWhy§r\nA turbine by the boiler and a machine two rooms away need a cable, or a Grid Plug and a Grid Point. A name does the same.\n\n§eTry it§r\n1. Run an §6Arcane Steam Turbine§r on steam.\n2. Open it, press §6Tags§r and write §6power§r in the last box, §6Power to§r.\n3. Open a machine that runs on EU, and write §6power§r in its box §6Power from§r.\n4. Take its cable away. It fills all the same.\n\n§eCheck the result§r\nThe machine's EU bar rises, and the turbine burns steam only while someone takes the power.\n\n§eWith the Valier Grid§r\nThe name is a Grid network of your team. Grid Cells, plugs and points of that name work with it, so a Cell keeps what is left over.\n\n§eIf it stalls§r\n§6Power full§r on the turbine: nobody with that name takes any. Look for a slip in the name. Only your own team's machines answer.\n\n[note]A small generator without a power tag feeds any side: a cable, a buffer or a Grid Plug. Its voltage must fit: an LV plug takes nothing from a generator with an HV core. A Battery Buffer gives by its tag on Supply, and is filled on the other settings.[/note]",
+      "icon": {
+        "id": "valiertweaks:grid_plug",
+        "damage": 0
+      },
+      "x": 240,
+      "y": 72,
+      "requires": [
+        "machines.sides"
       ],
       "tasks": [
         {
@@ -599,7 +618,7 @@
         "id": "valiertweaks:arcane_boiler",
         "damage": 0
       },
-      "x": 198,
+      "x": 114,
       "y": 30,
       "requires": [
         "machines.magic"
@@ -649,7 +668,7 @@
         "id": "valiertweaks:magic_source",
         "damage": 0
       },
-      "x": 198,
+      "x": 114,
       "y": -12,
       "main": true,
       "requires": [
@@ -707,7 +726,7 @@
         "id": "valiertweaks:magic_source",
         "damage": 1
       },
-      "x": 240,
+      "x": 72,
       "y": -12,
       "requires": [
         "machines.well"
@@ -821,7 +840,7 @@
         "id": "valiertweaks:machine_part",
         "damage": 4
       },
-      "x": 198,
+      "x": 282,
       "y": 114,
       "requires": [
         "machines.casing"
@@ -895,7 +914,7 @@
         "id": "valiertweaks:machine_part",
         "damage": 4
       },
-      "x": 234,
+      "x": 318,
       "y": 108,
       "main": true,
       "requires": [
@@ -976,7 +995,7 @@
         "id": "valiertweaks:steam_machine",
         "damage": 1
       },
-      "x": 282,
+      "x": 366,
       "y": 114,
       "main": true,
       "requires": [
@@ -1063,7 +1082,7 @@
         "id": "valiertweaks:steam_machine",
         "damage": 2
       },
-      "x": 240,
+      "x": 324,
       "y": 156,
       "requires": [
         "machines.pattern"
@@ -1149,7 +1168,7 @@
         "id": "valiertweaks:steam_machine",
         "damage": 3
       },
-      "x": 156,
+      "x": 240,
       "y": 156,
       "requires": [
         "machines.pattern"
@@ -1235,7 +1254,7 @@
         "id": "valiertweaks:steam_machine",
         "damage": 0
       },
-      "x": 282,
+      "x": 366,
       "y": 156,
       "requires": [
         "machines.pattern"
@@ -1321,7 +1340,7 @@
         "id": "valiertweaks:steam_machine",
         "damage": 4
       },
-      "x": 198,
+      "x": 282,
       "y": 156,
       "requires": [
         "machines.pattern"
@@ -1407,7 +1426,7 @@
         "id": "valiertweaks:steam_machine",
         "damage": 5
       },
-      "x": 240,
+      "x": 324,
       "y": 72,
       "requires": [
         "machines.pattern"
@@ -1493,7 +1512,7 @@
         "id": "valiertweaks:steam_machine",
         "damage": 6
       },
-      "x": 282,
+      "x": 366,
       "y": 72,
       "requires": [
         "machines.pattern"
@@ -1579,7 +1598,7 @@
         "id": "valiertweaks:steam_machine",
         "damage": 7
       },
-      "x": 324,
+      "x": 408,
       "y": 72,
       "requires": [
         "machines.pattern"
@@ -1665,7 +1684,7 @@
         "id": "gregtech:gt.metaitem.01",
         "damage": 6032
       },
-      "x": 114,
+      "x": 198,
       "y": 156,
       "main": true,
       "requires": [
@@ -1737,7 +1756,7 @@
         "id": "valiertweaks:steam_machine",
         "damage": 3
       },
-      "x": 114,
+      "x": 198,
       "y": 198,
       "main": true,
       "requires": [
@@ -1792,7 +1811,7 @@
         "id": "valiertweaks:machine_part",
         "damage": 0
       },
-      "x": 198,
+      "x": 282,
       "y": 72,
       "requires": [
         "machines.pattern"
@@ -1873,7 +1892,7 @@
         "id": "valiertweaks:conduit",
         "damage": 0
       },
-      "x": 282,
+      "x": 366,
       "y": 198,
       "requires": [
         "machines.pattern"
@@ -1928,7 +1947,7 @@
         "id": "valiertweaks:steam_machine",
         "damage": 1
       },
-      "x": 324,
+      "x": 408,
       "y": 198,
       "requires": [
         "machines.feeding"
@@ -1983,7 +2002,7 @@
         "id": "valiertweaks:steam_machine",
         "damage": 7
       },
-      "x": 324,
+      "x": 408,
       "y": 114,
       "main": true,
       "requires": [
@@ -8879,7 +8898,7 @@
         "id": "valiertweaks:steam_machine",
         "damage": 8
       },
-      "x": 324,
+      "x": 408,
       "y": 156,
       "requires": [
         "machines.pattern",
@@ -9079,7 +9098,7 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 8
       },
-      "x": 198,
+      "x": 282,
       "y": 198,
       "requires": [
         "machines.pattern"
@@ -9106,7 +9125,7 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 9
       },
-      "x": 240,
+      "x": 324,
       "y": 198,
       "requires": [
         "machines.grand_ember_cokery"
@@ -9224,7 +9243,7 @@
     {
       "key": "machines.solo_steam_turbine",
       "name": "§b§lArcane Steam Turbine",
-      "desc": "§eWhy§r\nThe first power from steam. It turns steam into EU and gives back distilled water for the boiler.\n\n§eTry it§r\nPoint the front at a correctly rated battery or cable. Supply ordinary steam from the boiler and attach a separate distilled-water receiver.\n\n§eCheck the result§r\nThe electrical reserve rises under steam and condensate collects. Try a charged 2x setting with a consumer drawing power.\n\n§eIf it stalls§r\nCheck condensate space and electrical demand. A full reserve or less than a full electrical packet can pause delivery.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "desc": "§eWhy§r\nThe first power from steam. It turns steam into EU and gives back distilled water for the boiler.\n\n§eTry it§r\nPut a correctly rated battery, cable or Grid Plug on any side. Supply ordinary steam from the boiler and attach a separate distilled-water receiver.\n\n§eCheck the result§r\nThe electrical reserve rises under steam and condensate collects. Try a charged 2x setting with a consumer drawing power.\n\n§eIf it stalls§r\nCheck condensate space and electrical demand. §6Power full§r means that nobody takes the EU: its store is full and it burns no more steam.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_4",
         "damage": 8
@@ -9253,7 +9272,7 @@
     {
       "key": "machines.solo_combustion_generator",
       "name": "§b§lArcane Combustion Generator",
-      "desc": "§eWhy§r\nDiesel stores far better than steam. This is power for a base with no boiler, or for the hours when the boiler is off.\n\n§eTry it§r\nChoose one diesel fuel from the engine fuel list. Pipe it in, connect the front to a compatible load and start at base speed.\n\n§eCheck the result§r\nFuel falls as the receiving buffer charges. Compare the fuel draw under the same load after enabling a paid boost.\n\n§eIf it stalls§r\nGas and semifluid lists are separate. Verify the fuel category, cable rating and receiving capacity.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "desc": "§eWhy§r\nDiesel stores far better than steam. This is power for a base with no boiler, or for the hours when the boiler is off.\n\n§eTry it§r\nChoose one diesel fuel from the engine fuel list. Pipe it in, connect a compatible load to any side and start at base speed.\n\n§eCheck the result§r\nFuel falls as the receiving buffer charges. Compare the fuel draw under the same load after enabling a paid boost.\n\n§eIf it stalls§r\nGas and semifluid lists are separate. Verify the fuel category, cable rating and receiving capacity.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_4",
         "damage": 9
@@ -9289,7 +9308,7 @@
     {
       "key": "machines.solo_gas_turbine",
       "name": "§b§lArcane Gas Turbine",
-      "desc": "§eWhy§r\nGas is what oil and the Pyrolyser leave over. Burn it here and nothing from the refinery is wasted.\n\n§eTry it§r\nPick a gas from the turbine fuel list and pipe it to the compact turbine. Point its front at a rated consumer.\n\n§eCheck the result§r\nObserve the gas and EU gauges together. A charged boost raises the available delivery rate when there is demand.\n\n§eIf it stalls§r\nCheck the turbine fuel list before feeding a gas. A full battery cannot accept another packet.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "desc": "§eWhy§r\nGas is what oil and the Pyrolyser leave over. Burn it here and nothing from the refinery is wasted.\n\n§eTry it§r\nPick a gas from the turbine fuel list and pipe it to the compact turbine. Put a rated consumer on any side.\n\n§eCheck the result§r\nObserve the gas and EU gauges together. A charged boost raises the available delivery rate when there is demand.\n\n§eIf it stalls§r\nCheck the turbine fuel list before feeding a gas. A full battery cannot accept another packet.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_4",
         "damage": 10
@@ -9322,7 +9341,7 @@
     {
       "key": "machines.solo_semifluid_generator",
       "name": "§b§lArcane Semifluid Generator",
-      "desc": "§eWhy§r\nCreosote, seed oil and other thick liquids pile up early. This makes them worth keeping.\n\n§eTry it§r\nChoose a liquid on the semifluid fuel list, reserve a separate tank for it and cable the front to a compatible buffer.\n\n§eCheck the result§r\nWith a load connected, watch the buffer gain energy as this specific fuel falls.\n\n§eIf it stalls§r\nIf the generator ignores a liquid, check its fuel list and clear the previous fluid from the supply.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "desc": "§eWhy§r\nCreosote, seed oil and other thick liquids pile up early. This makes them worth keeping.\n\n§eTry it§r\nChoose a liquid on the semifluid fuel list, reserve a separate tank for it and cable any side to a compatible buffer.\n\n§eCheck the result§r\nWith a load connected, watch the buffer gain energy as this specific fuel falls.\n\n§eIf it stalls§r\nIf the generator ignores a liquid, check its fuel list and clear the previous fluid from the supply.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_4",
         "damage": 11
@@ -10888,7 +10907,7 @@
     {
       "key": "machines.solo_caldera",
       "name": "§b§lArcane Caldera",
-      "desc": "§eWhy§r\nLava is everywhere, and this turns it into EU.\n\n§eTry it§r\nFit an EV core. Put a battery buffer or EV wire at the front and pipe lava into any other side.\n\n§eCheck the result§r\nThe crucible turns and 8,192 EU a tick leave the front, as 4 A of 2,048 V. Fill the buffer: it stops and burns nothing. Pyrotheum and cryotheum dust work as well, in the input slots.\n\n§eIf it stalls§r\nNothing happens below an EV core. A better core gives four times as much at a higher voltage: check your wires first. On magic it sends up to 16 A, from the same lava.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "desc": "§eWhy§r\nLava is everywhere, and this turns it into EU.\n\n§eTry it§r\nFit an EV core. Put a battery buffer or EV wire on one side and pipe lava into another.\n\n§eCheck the result§r\nThe crucible turns and 8,192 EU a tick leave it, as 4 A of 2,048 V. Fill the buffer: it stops and burns nothing. Pyrotheum and cryotheum dust work as well, in the input slots.\n\n§eIf it stalls§r\nNothing happens below an EV core. A better core gives four times as much at a higher voltage: check your wires first. On magic it sends up to 16 A, from the same lava.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_6",
         "damage": 3
@@ -10920,7 +10939,7 @@
     {
       "key": "machines.solo_vitriol_cell",
       "name": "§b§lArcane Vitriol Cell",
-      "desc": "§eWhy§r\nSulfuric acid is a by-product you often have too much of. This makes power out of it, with nothing lost and no pollution.\n\n§eTry it§r\nFit an MV core. Put a battery buffer or MV wire at the front and pipe in sulfuric acid.\n\n§eCheck the result§r\n512 EU a tick leave the front, as 4 A of 128 V, and the twin drops climb. NEI lists every acid it takes, and the EU in each.\n\n§eIf it stalls§r\nOne kind of acid at a time: let the tank run empty before you change it. When nothing takes the EU, it waits. On magic it sends up to 16 A, from the same acid.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "desc": "§eWhy§r\nSulfuric acid is a by-product you often have too much of. This makes power out of it, with nothing lost and no pollution.\n\n§eTry it§r\nFit an MV core. Put a battery buffer or MV wire on any side and pipe in sulfuric acid.\n\n§eCheck the result§r\n512 EU a tick leave it, as 4 A of 128 V, and the twin drops climb. NEI lists every acid it takes, and the EU in each.\n\n§eIf it stalls§r\nOne kind of acid at a time: let the tank run empty before you change it. When nothing takes the EU, it waits. On magic it sends up to 16 A, from the same acid.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_6",
         "damage": 4
@@ -10952,7 +10971,7 @@
     {
       "key": "machines.solo_comet_engine",
       "name": "§b§lArcane Comet Engine",
-      "desc": "§eWhy§r\nRocket fuel holds a lot of power for its size. This engine gets all of it, where a Rocket Engine loses a fifth or more.\n\n§eTry it§r\nFit an EV core. Put a battery buffer or EV wire at the front and pipe in one of the rocket fuels NEI lists.\n\n§eCheck the result§r\nThe plume lights and 8,192 EU a tick leave the front, as 4 A of 2,048 V. A bucket lasts for minutes.\n\n§eIf it stalls§r\nIt pollutes while it runs; a Scrubber nearby takes care of that. When nothing takes the EU it stops, and so does the smoke. On magic it sends up to 16 A, from the same fuel.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "desc": "§eWhy§r\nRocket fuel holds a lot of power for its size. This engine gets all of it, where a Rocket Engine loses a fifth or more.\n\n§eTry it§r\nFit an EV core. Put a battery buffer or EV wire on any side and pipe in one of the rocket fuels NEI lists.\n\n§eCheck the result§r\nThe plume lights and 8,192 EU a tick leave it, as 4 A of 2,048 V. A bucket lasts for minutes.\n\n§eIf it stalls§r\nIt pollutes while it runs; a Scrubber nearby takes care of that. When nothing takes the EU it stops, and so does the smoke. On magic it sends up to 16 A, from the same fuel.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_6",
         "damage": 5
@@ -10984,7 +11003,7 @@
     {
       "key": "machines.solo_plasma_orb",
       "name": "§b§lArcane Plasma Orb",
-      "desc": "§eWhy§r\nA fusion reactor's plasma is the richest fuel there is. The Orb gets every EU of it; a Plasma Generator at EV loses half.\n\n§eTry it§r\nFit the best core you have, EV or better. Put a battery buffer at the front and pipe in helium plasma, or any other that NEI lists.\n\n§eCheck the result§r\nBoth rings turn. With an EV core 8,192 EU a tick leave the front, and four times as much with each better core.\n\n§eIf it stalls§r\nOne kind of plasma at a time. A single mB lasts a while, so the tank hardly moves: watch the buffer instead. On magic it sends up to 16 A, from the same plasma.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "desc": "§eWhy§r\nA fusion reactor's plasma is the richest fuel there is. The Orb gets every EU of it.\n\n§eTry it§r\nFit the best core you have, EV or better. Put a battery buffer on any side and pipe in helium plasma, or any other that NEI lists.\n\n§eCheck the result§r\nBoth rings turn. With an EV core 8,192 EU a tick leave it, and four times as much with each better core.\n\n§eIf it stalls§r\nOne kind of plasma at a time. A single mB lasts a while, so the tank hardly moves: watch the buffer instead. On magic it sends up to 16 A, from the same plasma.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:arcane_machine_6",
         "damage": 6
@@ -14455,7 +14474,7 @@
     {
       "key": "machines.grand_daystar_array",
       "name": "§d§lDaystar Array",
-      "desc": "§eWhy§r\nA Dyson Swarm is the last word in power without fuel, but GregTech's needs a tower of 16 by 16 blocks, a quantum computer that never rests, and a dimension with a strong sun. This one needs none of those. It makes 20 million EU a tick of each module.\n\n§eTry it§r\nPut a Dyson Swarm Ground Unit on a crafting table with two UEV emitters, a UEV hull, UEV circuits, Runic Brass and a Runic Brass Core. It is nine wide, nine deep and five high. Hold G on it for the floors. Fit a UEV core.\n\n§eUse it§r\n1. Put in Dyson Swarm Modules. They join the swarm, up to 10,000.\n2. Pipe in Gelid Cryotheum. A minute takes 30,000 mB.\n3. Join a cable to the front, or set Wireless and it goes to your team's wireless EU network.\n\n§eCheck the result§r\nThe menu shows how many modules fly, how many are lost in an hour, and the EU of a tick: 20 million for each module.\n\n§eOverclock it§r\nOn magic it goes up to four times the EU from the same modules and coolant.\n\n§eIf it stalls§r\nLacks means that the coolant ran out. If nothing takes its EU it waits, and nothing is used up. To move it, set Recall first and take the modules out.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "desc": "§eWhy§r\nA Dyson Swarm is the last word in power without fuel. This one needs no great tower, no computer and no dimension with a strong sun. It makes 20 million EU a tick of each module.\n\n§eTry it§r\nPut a Dyson Swarm Ground Unit on a crafting table with two UEV emitters, a UEV hull, UEV circuits, Runic Brass and a Runic Brass Core. It is nine wide, nine deep and five high. Hold G on it for the floors. Fit a UEV core.\n\n§eUse it§r\n1. Put in Dyson Swarm Modules. They join the swarm, up to 10,000.\n2. Pipe in Gelid Cryotheum. A minute takes 30,000 mB.\n3. Join a cable to the front, or set Wireless and it goes to your team's wireless EU network.\n\n§eCheck the result§r\nThe menu shows how many modules fly, how many are lost in an hour, and the EU of a tick: 20 million for each module.\n\n§eOverclock it§r\nOn magic it goes up to four times the EU from the same modules and coolant.\n\n§eIf it stalls§r\nLacks means that the coolant ran out. If nothing takes its EU it waits, and nothing is used up. To move it, set Recall first and take the modules out.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
       "icon": {
         "id": "valiertweaks:grand_machine_9",
         "damage": 0

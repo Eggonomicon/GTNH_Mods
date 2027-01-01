@@ -356,7 +356,7 @@ final class RocketWork extends GrandWork {
         if (look && !ready(m) || !loaded(m,w,d,look) || !m.allowed()) return;
         int x=m.xCoord+d.offsetX,y=m.yCoord,z=m.zCoord+d.offsetZ;
         m.status=TileRecipeMachine.FULL;
-        TileEntity te=w.getTileEntity(x,y,z);
+        TileEntity te=com.valier.tweaks.grid.PowerTag.front(m,w,x,y,z);
         if (te==null || te==m || te.isInvalid() || te.getWorldObj()!=w || te.xCoord!=x || te.yCoord!=y || te.zCoord!=z
             || TileSoloMachine.of(te)==m || maxPackets(te,1)<1) return;
         // A cold shaft cannot request power yet. Do not spend fuel or charge

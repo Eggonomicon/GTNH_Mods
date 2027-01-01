@@ -161,7 +161,7 @@ final class SolarWork extends SoloWork {
         ForgeDirection face = ForgeDirection.getOrientation(m.facing);
         int x = m.xCoord + face.offsetX, y = m.yCoord, z = m.zCoord + face.offsetZ;
         if (!w.blockExists(x, y, z)) return 0;
-        TileEntity neighbor = w.getTileEntity(x, y, z);
+        TileEntity neighbor = com.valier.tweaks.grid.PowerTag.front(m, w, x, y, z);
         if (neighbor == null || neighbor == m || TileSoloMachine.of(neighbor) == m) return 0;
         return GridEnergy.pushRated(neighbor, face, (long) m.eu, VOLTS, PANEL_AMPS);
     }

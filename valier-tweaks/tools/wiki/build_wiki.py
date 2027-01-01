@@ -710,9 +710,10 @@ class Site:
         side = "".join(f'<h4>{h}</h4><ul>' + "".join(f'<li><a href="{u}.html"{" class=on" if u == url else ""}>{t}</a></li>' for u, t in ls) + "</ul>" for h, ls in self.side)
         first = re.search(r"<p>(.*?)</p>", body, re.S)
         desc = re.sub(r"\s+", " ", re.sub("<[^>]+>", "", first[1]))[:150] if first else title
-        f = DOCS / "soon.txt"  # pages of what the server doesn't have yet: "<page> <version>" a line; take them out at go-live
-        late = dict(l.split() for l in f.read_text(encoding="utf-8").splitlines() if l.strip()) if f.exists() else {}
-        soon = f'<div class="note">Comes with version {late[url]}. It is not on the server yet.</div>' if url in late else ""
+        f = DOCS / "soon.txt"  # what the server doesn't have yet: "<page> <version>" a line, or "<page> <version> <what of it>"; take them out at go-live
+        late = {x[0]: x[1:] for x in (l.split(None, 2) for l in f.read_text("utf8").splitlines()) if len(x) > 1} if f.exists() else {}
+        soon = "" if url not in late else f'<div class="note">New in version {late[url][0]}, not on the server yet: {E(late[url][1])}</div>' if len(late[url]) > 1 \
+            else f'<div class="note">Comes with version {late[url][0]}. It is not on the server yet.</div>'
         page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} · Valier Wiki</title><meta name="description" content="{E(html.unescape(desc))}"><link rel="icon" href="icons/valiertweaks-machine_part-4.png"><script>try{{var t=localStorage.getItem("valier-theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script><link rel="stylesheet" href="style.css"></head><body>
 <header><a class="brand" href="index.html"><img src="icons/valiertweaks-machine_part-4.png" width="30" height="30" alt="">Valier Wiki</a>

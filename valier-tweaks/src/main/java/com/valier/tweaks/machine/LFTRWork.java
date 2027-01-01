@@ -381,7 +381,7 @@ final class LFTRWork extends GrandWork {
         int x=m.xCoord+d.offsetX, z=m.zCoord+d.offsetZ, y=m.yCoord;
         m.status=TileRecipeMachine.FULL;
         if (!w.blockExists(x,y,z)) return;
-        TileEntity te=w.getTileEntity(x,y,z);
+        TileEntity te=com.valier.tweaks.grid.PowerTag.front(m,w,x,y,z);
         if (te==null || te==m || te.isInvalid() || te.getWorldObj()!=w || te.xCoord!=x || te.yCoord!=y || te.zCoord!=z
             || TileSoloMachine.of(te)==m) return;
         int oc=m.overclock>=1 && m.overclock<=3 && Double.isFinite(m.charge)

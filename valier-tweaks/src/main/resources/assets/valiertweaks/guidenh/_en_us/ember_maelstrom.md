@@ -24,7 +24,7 @@ A whirl of fire in a black ring. It burns magical things for EU, and stands in f
 
 - **Twice the EU when it is hot.** Heat it for five minutes to get there. After five minutes of fire it gets twice that.
 - **What it burns.** Every solid magic fuel of GregTech's, and also embers, wisp essence and blaze powder.
-- **16 A of its core's voltage**, 64 A on magic. GregTech's gives 1 A.
+- **16 A of its core's voltage**, 64 A on magic.
 - **Nothing is wasted.** If nobody takes the EU, it burns nothing.
 
 ## Use it

@@ -25,7 +25,7 @@ Holds a swarm of **Dyson Swarm Modules** in the light of the nearest star and se
 - **20 million EU a tick** from every module.
 - **No computer.** It needs no computation, and loses few modules.
 - **Half the coolant**: 30,000 mB of Gelid Cryotheum a minute.
-- **Full sun anywhere.** In your own dimension GregTech's makes one hundredth. This one makes at least what it would in the Overworld, and more where the sun is stronger.
+- **Full sun anywhere.** In your own dimension this one makes at least what it would in the Overworld, and more where the sun is stronger.
 - **405 blocks of space** instead of 16 x 16 x 20.
 
 ## Use it

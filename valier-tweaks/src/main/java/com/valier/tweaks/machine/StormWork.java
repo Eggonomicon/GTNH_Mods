@@ -175,7 +175,7 @@ final class StormWork extends SoloWork {
         ForgeDirection face = ForgeDirection.getOrientation(m.facing);
         int x = m.xCoord + face.offsetX, y = m.yCoord, z = m.zCoord + face.offsetZ;
         if (!w.blockExists(x, y, z) || !TeamScope.mayMine(m.owner, w, x, z)) return 0;
-        TileEntity te = w.getTileEntity(x, y, z);
+        TileEntity te = com.valier.tweaks.grid.PowerTag.front(m, w, x, y, z);
         if (te == null || te == m || te.isInvalid() || te.getWorldObj() != w || TileSoloMachine.of(te) == m) return 0;
         return GridEnergy.pushRated(te, face, budget, volts, amps);
     }

@@ -52,7 +52,7 @@ public final class MachineWaila implements IWailaDataProvider {
                     t.setInteger("Percent", (int) Math.min(100, 100 * s.job.done / s.job.total));
                     t.setInteger("At", Math.min(s.job.parallel, s.parallel()));
                 }
-                tag.setTag(KEY, t);
+                tag.setTag(KEY, sided(t, te));
                 return tag;
             }
             if (m instanceof TileSoloMachine) { // 2.20.0
@@ -60,6 +60,8 @@ public final class MachineWaila implements IWailaDataProvider {
                 t.setInteger("SoloStatus", s.status);
                 t.setInteger("Tier", s.tier());
                 t.setDouble("EU", s.eu);
+                t.setDouble("Cap", s.euCap());
+                t.setBoolean("Brimming", PowerRules.brimming(s.kind(), s.status, s.eu, s.euCap()));
                 RecipeMenu.usage(t, s.used);
                 t.setBoolean("OnMagic", s.onMagic);
                 t.setInteger("Charge", (int) s.charge);
@@ -68,7 +70,7 @@ public final class MachineWaila implements IWailaDataProvider {
                     t.setInteger("Percent", (int) Math.min(100, 100 * s.job.done / s.job.total));
                     t.setInteger("At", s.job.shown(s.parallel()));
                 }
-                tag.setTag(KEY, t);
+                tag.setTag(KEY, sided(t, te));
                 return tag;
             }
             if (!(m instanceof TileArcaneBoiler)) return tag;
@@ -87,12 +89,35 @@ public final class MachineWaila implements IWailaDataProvider {
             t.setBoolean("Blocked", s.blocked);
             t.setInteger("Progress", (int) (100 * s.progress / TileMagicSource.PERIOD[s.kind()]));
         }
-        tag.setTag(KEY, t);
+        tag.setTag(KEY, sided(t, te));
         return tag;
+    }
+
+    /** 2.30.0: which way its front looks. */
+    private static NBTTagCompound sided(NBTTagCompound t, TileEntity te) {
+        TileMachine m = te instanceof TileMachineIO ? ((TileMachineIO) te).machine() : null;
+        if (m != null) t.setByte("Front", (byte) m.facing());
+        return t;
     }
 
     @Override
     public List<String> getWailaBody(ItemStack stack, List<String> tip, IWailaDataAccessor accessor, IWailaConfigHandler config) {
+        List<String> out = body(stack, tip, accessor, config);
+        if (out == null || accessor == null || config != null && !config.getConfig(OPTION, true)) return out;
+        NBTTagCompound all = accessor.getNBTData();
+        String side = all == null || accessor.getSide() == null ? null : looked(all.getCompoundTag(KEY).getByte("Front"), accessor.getSide().ordinal());
+        if (side != null) out.add(side);
+        return out;
+    }
+
+    /** "Left side, front faces north"; null when it has no front. */
+    static String looked(int front, int side) {
+        int own = front < 2 || front > 5 ? -1 : Sides.of(front, side);
+        if (own < 0) return null;
+        return EnumChatFormatting.WHITE + Sides.SIDE[own] + (own == 2 ? "" : (own > 3 ? " side" : "") + EnumChatFormatting.GRAY + ", front faces " + net.minecraftforge.common.util.ForgeDirection.getOrientation(front).name().toLowerCase(java.util.Locale.ROOT));
+    }
+
+    private List<String> body(ItemStack stack, List<String> tip, IWailaDataAccessor accessor, IWailaConfigHandler config) {
         if (tip == null || accessor == null || config != null && !config.getConfig(OPTION, true)) return tip;
         NBTTagCompound all = accessor.getNBTData();
         if (all == null || !all.hasKey(KEY)) return tip;
@@ -105,9 +130,10 @@ public final class MachineWaila implements IWailaDataProvider {
         }
         if (t.hasKey("SoloStatus")) {
             int st = Math.max(0, Math.min(SOLO_STATUS.length - 1, t.getInteger("SoloStatus")));
-            tip.add((TileSoloMachine.trouble(st) ? EnumChatFormatting.RED : w) + SOLO_STATUS[st]
+            boolean brim = t.getBoolean("Brimming");
+            tip.add((brim ? EnumChatFormatting.GREEN : TileSoloMachine.trouble(st) ? EnumChatFormatting.RED : w) + (brim ? "Power full" : SOLO_STATUS[st])
                 + (t.hasKey("At") ? g + ", " + t.getInteger("At") + " at once, " + t.getInteger("Percent") + "%" : ""));
-            tip.add(w + ItemVoltageCore.NAME[Math.max(1, t.getInteger("Tier")) % ItemVoltageCore.NAME.length] + g + String.format(", %,.0f EU", t.getDouble("EU"))
+            tip.add(w + ItemVoltageCore.NAME[Math.max(1, t.getInteger("Tier")) % ItemVoltageCore.NAME.length] + g + String.format(t.getDouble("Cap") > 0 ? ", %,.0f of %,.0f EU" : ", %,.0f EU", t.getDouble("EU"), t.getDouble("Cap"))
                 + (st != TileSoloMachine.RUNNING ? "" : t.getBoolean("OnMagic") ? p + ", on magic" : g + String.format(", uses %,d EU/t", RecipeMenu.usage(t)))
                 + (t.getInteger("Level") > 0 ? p + ", x" + TileSoloMachine.MULT[t.getInteger("Level") & 3] : ""));
             if (t.getInteger("Charge") > 0) tip.add(p + String.format("Magic %,d", t.getInteger("Charge")));

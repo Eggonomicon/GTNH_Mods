@@ -37,7 +37,7 @@ public class TileGridPoint extends TileGrid implements gregtech.api.interfaces.t
         for (int s = 0; s < 6 && want < cap; s++) {
             if (nearKind[s] == 0) continue;
             want += GridEnergy.demand(near[s], nearKind[s], ForgeDirection.getOrientation(s), cap - want, GridTier.volts(tier),
-                GridTier.amps(tier));
+                amps());
         }
         return Math.min(cap, want);
     }
@@ -70,7 +70,7 @@ public class TileGridPoint extends TileGrid implements gregtech.api.interfaces.t
                 continue;
             }
             if (used >= budget) continue;
-            used += GridEnergy.push(te, k, d, budget - used, GridTier.volts(tier), GridTier.amps(tier), cableVolts());
+            used += GridEnergy.push(te, k, d, budget - used, GridTier.volts(tier), amps(), cableVolts());
         }
         deliveredRf = rfUsed;
         return Math.min(used, budget);

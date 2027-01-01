@@ -225,7 +225,7 @@ WORK = {
     "thaumic_essentia_smeltery": ([], ["Essentia", "Magical Fuel"], "From whole loads of items and fluids."),
     "starfall_altar": (["Life Essence"], ["Ore"], "It calls the meteors of Blood Magic's ritual."),
     "everbloom_conservatory": (["Water"], [], "Any fertilizer makes it quicker."),
-    "arcane_librarium": (["Enchanted Book", "Mana", "Life Essence", "Essentia", "Liquid XP"], [], "Knows every enchantment it has read, and writes it on anything."),
+    "arcane_librarium": (["?Mana", "?Life Essence", "?Essentia"], [], "Knows every enchantment it has read, and writes it on anything. Mana, life essence, essentia or liquid experience: one of them is enough."),
     "crimson_chalice": (["Life Essence"], [], "Everything Blood Magic's altar makes, at every tier, and the Ritual of the Binding."),
     "moonshade_distillery": (["Essentia", "Water", "Life Essence", "Mana"], [], "All the alchemy in the pack: crucible recipes, witches' brews, blood alchemy, petals and potions."),
     "waning_vault": ([], ["Radon", "Helium"], "From decaying dusts."),

@@ -24,7 +24,7 @@ Makes things out of particles. It does the work of GregTech's Beam Crafter **and
 
 - GregTech's collider throws dice for every particle, and lets go the ones you didn't want. This one makes only the kinds the recipe names.
 - No beam pipes, no focus and no energy to tune. You give it the items and it finds the particles.
-- **245 blocks of space**, where GregTech's collider alone fills a stadium.
+- **245 blocks of space** are all it takes.
 
 ## Running it
 

@@ -78,7 +78,11 @@ public final class SoloWorkSelfTest extends SoloSelfTest {
     }
 
     /** One that throws shouldn't hide what the rest do. */
+    /** VALIER_PART=ore: that part alone. */
+    private static final String ONE = System.getenv("VALIER_PART");
+
     private void part(String name, Try t) {
+        if (ONE != null && !ONE.equals(name)) return;
         try {
             t.go();
         } catch (Throwable e) {

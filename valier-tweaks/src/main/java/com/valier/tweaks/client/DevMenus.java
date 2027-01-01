@@ -68,11 +68,16 @@ public final class DevMenus {
         menu("magic-source", ValierGui.MAGIC_SOURCE, 17, 0, Z);
         menu("bender", ValierGui.SOLO_MACHINE, 19, 0, Z);
         menu("reactor", ValierGui.SOLO_MACHINE, 21, 0, Z);
+        menu("bender-tags", ValierGui.SOLO_MACHINE, 19, 0, Z);
+        menu("bender-sides", ValierGui.SOLO_MACHINE, 19, 0, Z);
+        menu("turbine", ValierGui.SOLO_MACHINE, 25, 0, Z);
+        menu("turbine-tags", ValierGui.SOLO_MACHINE, 25, 0, Z);
         menu("chest", ValierGui.CHEST, 23, 0, Z);
         menu("satchel", ValierGui.SATCHEL, 1, HAND, 0);
         menu("flask", ValierGui.SATCHEL, 2, HAND, 0);
         menu("boiler", ValierGui.BOILER, 0, 1, FAR);
         menu("steam", ValierGui.STEAM_MACHINE, 14, 1, FAR);
+        menu("steam-tags", ValierGui.STEAM_MACHINE, 14, 1, FAR);
         menu("steam-unfinished", ValierGui.STEAM_MACHINE, 28, 1, FAR);
         menu("hall", ValierGui.SOLO_MACHINE, 42, 0, FAR);
         menu("hall-tags", ValierGui.SOLO_MACHINE, 42, 0, FAR);
@@ -118,6 +123,7 @@ public final class DevMenus {
             MachineShots.keepSolo(w, 42, y0, FAR, 5, 2);
             MachineShots.keepSolo(w, 19, y0, Z, 3, 1);
             MachineShots.keepSolo(w, 21, y0, Z, 2, 0);
+            MachineShots.keepFull(w, 25, y0, Z);
             int a = ask;
             if (a == done || a < 0) return;
             Object[] m = ALL.get(a);
@@ -160,6 +166,7 @@ public final class DevMenus {
             MachineShots.source(w, 17, y, Z, 1);
             MachineShots.solo(w, 19, y, Z, SoloKind.BENDER, 2);
             MachineShots.solo(w, 21, y, Z, SoloKind.REACTOR, 2);
+            MachineShots.solo(w, 25, y, Z, SoloKind.STEAM_TURBINE, 2);
             w.setBlock(23, y, Z, ModBlocks.arcaneChest);
             com.valier.tweaks.storage.TileArcaneChest.picture(w, 23, y, Z, 2, false);
             MachineShots.boiler(w, 0, y, FAR, 2, 5, true, 3, 15_000);
@@ -221,7 +228,8 @@ public final class DevMenus {
             ValierScreen g = mc.currentScreen instanceof ValierScreen ? (ValierScreen) mc.currentScreen : null;
             if (in == 16 && g == null) ValierTweaks.LOG.error("[DevProgress] FAIL no menu for " + name);
             if (g == null) return;
-            if (in == 14 && name.equals("hall-tags")) ((GuiMachine) g).tagPage = true;
+            if (in == 14 && name.endsWith("-tags")) ((GuiMachine) g).tagPage = true;
+            if (in == 14 && name.endsWith("-sides")) ((GuiMachine) g).sidePage = true;
             if (in == 14 && name.equals("glass-stock")) ((GuiGlass) g).pictureTab(5);
             if (in == 18) {
                 shot(mc, name + "-light");

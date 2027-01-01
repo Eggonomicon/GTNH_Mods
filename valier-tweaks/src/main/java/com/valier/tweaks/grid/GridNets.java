@@ -132,6 +132,7 @@ public final class GridNets {
     public void onChunkUnload(ChunkEvent.Unload event) {
         if (event.world.isRemote || NETS.isEmpty()) return;
         for (Object o : event.getChunk().chunkTileEntityMap.values()) if (o instanceof TileGrid) leave((TileGrid) o);
+            else if (o instanceof com.valier.tweaks.machine.TileSoloMachine) ((com.valier.tweaks.machine.TileSoloMachine) o).unplug();
     }
 
     @SubscribeEvent

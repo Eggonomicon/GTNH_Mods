@@ -20,7 +20,6 @@ Ore under your base without a mine shaft: it drills by itself, leaves no hole in
 | --- | --- |
 | **Reach** | 12 blocks each way at LV, 8 more each core, 40 at most |
 | **Order** | Straight down first, then ring by ring |
-| **Beside a GregTech miner** | Four times as fast for a fifth of the EU an ore |
 
 ## Your first run
 

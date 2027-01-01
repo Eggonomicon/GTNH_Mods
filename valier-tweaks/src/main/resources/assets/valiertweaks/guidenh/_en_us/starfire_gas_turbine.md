@@ -27,13 +27,15 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 1. Fit an **HV** [Voltage Core](voltage_cores.md) or better.
 2. Put a turbine rotor in, and spare ones beside it.
 3. Pipe in any fuel on the gas turbine's list in NEI.
-4. Take the EU from the **front** of the controller.
+4. Take the EU from the **front** of the controller, or write a Grid network's name in **Power to** on its [Tags page](sides.md).
+
+**It keeps what nobody takes:** 16.8 million EU with an HV core, 67 million at EV, four times that for each core above. Once full it says **Power full** and burns nothing.
 
 The whole story, step by step: [Power and clean air](power.md).
 
 ## When it stops
 
-- **Full**: nothing takes the EU.
+- **Power full**: nothing takes the EU.
 - Liquid fuels for the diesel generator don't burn here.
 
 ## Blocks

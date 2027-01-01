@@ -261,7 +261,7 @@ final class LeyWork extends GrandWork {
         ForgeDirection d = ForgeDirection.getOrientation(m.facing);
         int x = m.xCoord + d.offsetX, y = m.yCoord, z = m.zCoord + d.offsetZ;
         if (!w.blockExists(x, y, z)) return 0;
-        TileEntity te = w.getTileEntity(x, y, z);
+        TileEntity te = com.valier.tweaks.grid.PowerTag.front(m, w, x, y, z);
         if (te == null || te == m || te.isInvalid() || TileSoloMachine.of(te) == m) return 0;
         long amps = Math.min(AMPS * 4, 1 + (eu - 1) / m.volts()), volts = Math.min(m.volts(), eu / amps); // whole packets
         return Math.max(0, GridEnergy.pushRated(te, d, volts * amps, volts, amps));

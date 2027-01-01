@@ -20,18 +20,19 @@ Diesel stores far better than steam. This is power for a base with no boiler, or
 | --- | --- |
 | **Burns** | Everything on NEI's diesel generator page, for all the EU listed |
 | **Gives** | 4 A of its core's voltage |
+| **Holds** | 262,144 EU with an LV core, 1 million at MV, 4.2 million at HV, four times that for each core above. It burns nothing once it is full. |
 
 ## On magic
 
 | | x1 | x2 | x3 | x4 |
 | --- | --- | --- | --- | --- |
-| Amps out of the front | 4 | 8 | 12 | 16 |
+| Amps out | 4 | 8 | 12 | 16 |
 
 The fuel lasts just as long at x4: the magic pays for the rest. Use wire that carries the amps.
 
 ## Your first run
 
-Choose one diesel fuel from the engine fuel list. Pipe it in, connect the front to a compatible load and start at base speed.
+Choose one diesel fuel from the engine fuel list. Pipe it in, connect a compatible load to any side and start at base speed.
 
 Fuel falls as the receiving buffer charges. Compare the fuel draw under the same load after enabling a paid boost.
 
