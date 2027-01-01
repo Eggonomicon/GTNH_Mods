@@ -22,7 +22,7 @@ The bigger ones are faster but get a little less out of the same fuel. None take
 
 1. Infuse GregTech's Magic Energy Converter. Upgrade it with two emitters, two circuits and a hull of the same tier, two brass plates and a crafting core.
 2. Turn its **front** to a battery buffer of the same voltage. It sends **4 amps**. The cable must carry them.
-3. Leave the circuit at **0** and put in a fuel. NEI lists them under **Magic Fuels**. A **reinforced slate** is a good start.
+3. Set no circuit and put in a fuel. NEI lists them under **Magic Fuels**. A **reinforced slate** is a good start.
 4. A blank slate comes back. Give it a way out.
 
 It also takes magical fluids by pipe, and fuel out of a barrel named in **Items from**.
@@ -35,5 +35,5 @@ x2, x3 and x4 send 8, 12 and 16 amps for the same fuel. The magic goes into its 
 
 - The buffer is full. It burns nothing then.
 - The empty slate or bottle has no room.
-- The circuit isn't 0.
+- A circuit is set.
 - The buffer has another voltage. **Never put an HV generator on an LV line.**

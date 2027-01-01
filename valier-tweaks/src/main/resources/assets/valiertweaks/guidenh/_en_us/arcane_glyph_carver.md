@@ -31,7 +31,7 @@ The stamp comes down and carves eight at a time. The ghost is only a picture: no
 
 - **Two samples, or one of another block**: it makes nothing. One ghost, of the same family.
 
-The ghost has to be another look of the very same block, and there can be only one. With none, it makes the first look there is. Leave the circuit at 0 and the output clear.
+The ghost has to be another look of the very same block, and there can be only one. With none, it makes the first look there is. Set no circuit and the output clear.
 
 ## Goes with
 

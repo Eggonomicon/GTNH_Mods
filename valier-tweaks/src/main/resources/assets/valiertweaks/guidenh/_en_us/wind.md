@@ -21,7 +21,7 @@ The projector shows everything but the rotor: you place that yourself.
 
 ## Grinding
 
-Put the ingredient in the **first slot**. It takes macerator recipes up to LV with one ingredient and no fluid, and gives the first result only. Leave the circuit at 0.
+Put the ingredient in the **first slot**. It takes macerator recipes up to LV with one ingredient and no fluid, and gives the first result only. Set no circuit.
 
 | Wind | At once |
 | --- | --- |

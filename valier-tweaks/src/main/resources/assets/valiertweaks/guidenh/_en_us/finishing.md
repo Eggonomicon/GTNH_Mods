@@ -8,7 +8,7 @@ navigation:
 
 # Finishing blocks
 
-Two small workshops for builders. Both start with an **LV** [Voltage Core](voltage_cores.md) and make two at once, one more with each better core. Leave the circuit at 0.
+Two small workshops for builders. Both start with an **LV** [Voltage Core](voltage_cores.md) and make two at once, one more with each better core. Set no circuit.
 
 ## Glyph Carver
 

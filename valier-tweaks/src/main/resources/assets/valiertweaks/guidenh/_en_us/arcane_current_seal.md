@@ -33,7 +33,7 @@ Set circuit 1 and see one packet a tick go through. Set 4 and see four. Then try
 
 ## When it stops
 
-Circuit 0 shuts it. It passes a voltage on and never changes it, so the line must have just its core's voltage. A long cable that loses some of it is refused.
+With no circuit set it is shut. It passes a voltage on and never changes it, so the line must have just its core's voltage. A long cable that loses some of it is refused.
 
 ## Goes with
 

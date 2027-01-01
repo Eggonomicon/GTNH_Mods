@@ -427,7 +427,8 @@ public abstract class ValierScreen extends GuiContainer {
     // ---- 2.29.0: the look button -------------------------------------------------------------------------------------------
 
     private Widget lookButton;
-    private boolean lookPressed;
+    /** The button goes up over what it was pressed on, which is no slot: the container must not hear of it. */
+    boolean lookPressed;
 
     /** The tab at the panel's lower left corner that turns the look, or null for a menu with one look only. */
     Widget lookButton() {
@@ -622,6 +623,8 @@ public abstract class ValierScreen extends GuiContainer {
         BooleanSupplier visible, on;
         IntConsumer wheel;
         boolean flat;
+        /** 2.32.1: drawn in place of a picture. */
+        Runnable art;
 
         Widget(int x, int y, int w, int h, IntConsumer click) {
             this.x = x;
@@ -675,6 +678,7 @@ public abstract class ValierScreen extends GuiContainer {
             boolean hasPicture = icon != null || item != null;
             if (icon != null) icon(icon.get(), ix, iy);
             if (item != null) item(item.get(), ix, iy);
+            if (art != null) art.run();
             if (badge != null) {
                 GL11.glPushMatrix();
                 GL11.glTranslatef(0, 0, 300);

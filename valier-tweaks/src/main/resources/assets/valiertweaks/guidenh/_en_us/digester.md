@@ -34,7 +34,7 @@ Seen from above, the second layer, with **O** for the coils:
 
 ## Your first monazite
 
-1. Leave the circuit at 0.
+1. Set no circuit.
 2. Put in **2 Crushed Monazite Ore** and pipe in **700 mB of Nitric Acid**.
 3. Take out 1 Silicon Dioxide Dust and pipe away 400 mB of Muddy Monazite Rare Earth Solution.
 

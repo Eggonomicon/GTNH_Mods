@@ -30,7 +30,7 @@ It takes everything GregTech's Extreme Heat Exchanger does.
 | Ticks a conversion | 10 | 5 | 3.3 | 2.5 |
 | Steam | 110% | 120% | 130% | 140% |
 
-At circuit 0, 128,000 mB of hot coolant and 160,000 mB of distilled water give 128,000 mB of coolant and 28,160,000 mB of supercritical steam.
+With no circuit set, 128,000 mB of hot coolant and 160,000 mB of distilled water give 128,000 mB of coolant and 28,160,000 mB of supercritical steam.
 
 - **Give the steam and the cold fluid a hatch each**, and room for both. Without it, or without enough water, it takes nothing.
 - **A full load gives the better steam.** Below a limit, shown in NEI, it is a lower grade. Circuits 2 to 24 each lower that limit by 150 mB, for 1.5% less steam.

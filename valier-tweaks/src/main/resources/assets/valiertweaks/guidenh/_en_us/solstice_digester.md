@@ -26,7 +26,7 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 
 1. Place the coils by hand: see **Inside** below.
 2. Fit an **IV** [Voltage Core](voltage_cores.md) or better.
-3. Leave the circuit at 0. Put in the ore and pipe in the acid.
+3. Set no circuit. Put in the ore and pipe in the acid.
 4. Take the dust and the solution out of any side.
 
 The whole story, step by step: [Solstice Digester](digester.md).

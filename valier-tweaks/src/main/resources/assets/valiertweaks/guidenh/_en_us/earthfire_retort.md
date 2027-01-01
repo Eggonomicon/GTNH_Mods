@@ -24,17 +24,17 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 
 ## Running it
 
-1. It takes no voltage core and no power. Leave the circuit at 0.
-2. Put in plain logs, up to nine stacks. It starts with all that is in it.
+1. It takes no voltage core and no power. Set no circuit.
+2. Put in logs of any wood, mixed as you like, up to nine stacks. It starts with all that is in it.
 3. Take the brittle charcoal out of any side.
 
 The whole story, step by step: [Earthfire Retort](charcoal.md).
 
 ## When it stops
 
-- Something in it isn't a plain log.
+- Something in it isn't a log: planks, for example.
 - There isn't room for one charcoal per log.
-- The circuit isn't 0, or redstone holds it.
+- A circuit is set, or redstone holds it.
 
 ## Blocks
 

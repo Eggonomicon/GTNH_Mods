@@ -40,6 +40,8 @@ abstract class GuiMachine extends ValierScreen {
     boolean tagPage, sidePage, thirdPage;
     /** For its pictures (DevProgress): 1 the sides, 2 the tags, 3 its own third. */
     static volatile int devPage;
+    /** And what the line over its inventory says, as there is no GregTech behind them. */
+    static volatile String devNote;
     int size = 5;
 
     /** own: its slots; back: the page button's name for its own page; the filter's 6 places start at filterX, filterY. */
@@ -465,6 +467,14 @@ abstract class GuiMachine extends ValierScreen {
     }
 
     // ---- input ------------------------------------------------------------------------------------------------------
+
+    /** 2.32.1: the wheel over a button that turns. */
+    @Override
+    public void handleMouseInput() {
+        super.handleMouseInput();
+        int dir = wheel();
+        if (dir != 0) wheelWidgets(mouseX(), mouseY(), dir);
+    }
 
     @Override
     protected void mouseClicked(int mx, int my, int button) {

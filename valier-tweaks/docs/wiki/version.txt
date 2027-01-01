@@ -1,1 +1,1 @@
-valiertweaks 2.27.0
+valiertweaks 2.32.0

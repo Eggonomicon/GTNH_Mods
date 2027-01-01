@@ -14,7 +14,7 @@ GregTech's charcoal pile, in a closed oven. **One Brittle Charcoal per log**, wi
 
 1. Craft the controller from GregTech's Charcoal Pile Igniter, four blocks of bricks and four dirt.
 2. Build the solid cube the projector shows. It takes no voltage core.
-3. Leave the circuit at 0 and put in one plain log.
+3. Set no circuit and put in one log of any wood.
 4. Take out one Brittle Charcoal. Craft it into one charcoal, or place it and break it for one or two.
 
 ## Big batches

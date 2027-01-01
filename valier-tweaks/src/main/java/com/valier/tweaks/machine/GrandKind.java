@@ -289,7 +289,7 @@ public enum GrandKind implements MachineKind {
             case PRECISE:
                 return "IV or higher. Match floor casings, precision units and tiered glass. Keep the trench clear.";
             case PILE:
-                return "Use plain logs with no circuit. Reserve output space for every brittle charcoal block.";
+                return "Use logs of any wood with no circuit. Reserve output space for every brittle charcoal block.";
             case TRANSFORM:
                 return "LuV or higher. Fit thirty glass panels by hand. Clear the rear muffler.";
             case FISHING:

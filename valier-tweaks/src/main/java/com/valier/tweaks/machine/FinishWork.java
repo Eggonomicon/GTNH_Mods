@@ -138,7 +138,7 @@ final class FinishWork extends SoloWork {
 
     @Override
     String note(TileSoloMachine m) {
-        return kind == SoloKind.AUTO_CHISEL ? "One ghost target, circuit 0" : "Drawer / side / trim / front";
+        return kind == SoloKind.AUTO_CHISEL ? "One ghost target, no circuit" : "Drawer / side / trim / front";
     }
 
     private static void material(NBTTagCompound expected, String key, ItemStack s) {

@@ -26,7 +26,7 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 
 1. Put up the six columns of glass by hand: see **Inside** below.
 2. Fit an **LuV** [Voltage Core](voltage_cores.md) or better.
-3. Leave the circuit at 0 and put in what you want turned.
+3. Set no circuit and put in what you want turned.
 4. Take the result out of any side.
 
 The whole story, step by step: [Prism Inverter](transform.md).

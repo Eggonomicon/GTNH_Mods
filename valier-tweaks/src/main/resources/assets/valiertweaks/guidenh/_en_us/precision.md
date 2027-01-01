@@ -36,7 +36,7 @@ NEI shows the grade a recipe needs.
 
 ## Your first Micro Heater
 
-1. Fit an **IV core**, choose **Precision** and leave the circuit at 0.
+1. Fit an **IV core**, choose **Precision** and set no circuit.
 2. Put in 1 coated circuit board, 1 ULPIC chip, 2 ULV coils and 1 small tantalum battery.
 3. Pipe in 144 mB of molten red alloy and 144 mB of molten aluminium.
 

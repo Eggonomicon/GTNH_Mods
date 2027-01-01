@@ -102,7 +102,10 @@ public abstract class RecipeMenu extends MachineMenu {
 
     @Override
     boolean act(EntityPlayer p, int action, int a, int button, ItemStack stack, String text) {
-        if (action == CIRCUIT && a > 0 && MachineProfile.gregTech() && SteamRecipes.circuit(p.inventory.getItemStack()) >= 0) b.setCircuit(SteamRecipes.circuit(p.inventory.getItemStack())); // 2.30.0: one in the hand
+        if (action == CIRCUIT && a == 2) { // 2.32.1: that very one, out of all of them
+            if (button < 0 || button > 24) return false;
+            b.setCircuit(button);
+        } else if (action == CIRCUIT && a > 0 && MachineProfile.gregTech() && SteamRecipes.circuit(p.inventory.getItemStack()) >= 0) b.setCircuit(SteamRecipes.circuit(p.inventory.getItemStack())); // 2.30.0: one in the hand
         else if (action == CIRCUIT) b.setCircuit(b.circuit + (a > 0 ? 1 : a < 0 ? -1 : -b.circuit));
         else if (action == MODE) b.setMode(b.mode + 1);
         else {

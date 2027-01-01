@@ -430,6 +430,11 @@ public class SoloMenu extends RecipeMenu {
         return slot == TileSoloMachine.CORE ? !PowerRules.solar(kind) && PowerRules.vesper(kind) == 0 && !PowerRules.storm(kind) && !PowerRules.isotope(kind) && ItemVoltageCore.is(st) : super.fits(slot, st);
     }
 
+    /** The number of a programmed circuit; -1: it isn't one. */
+    public static int number(ItemStack s) {
+        return s != null && MachineProfile.gregTech() ? SteamRecipes.circuit(s) : -1;
+    }
+
     /** GregTech's circuit of that number, to show; null without GregTech. */
     public static ItemStack circuit(int n) {
         if (!MachineProfile.gregTech()) return null;

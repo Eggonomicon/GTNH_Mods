@@ -53,6 +53,7 @@ public final class DevProgress {
     private static final int FROM = System.getenv("VALIER_FROM") == null ? GrandKind.LEYHEART.ordinal() : Integer.parseInt(System.getenv("VALIER_FROM"));
     /** 2.30.0, env VALIER_KINDS: these halls instead, by their ids. */
     private static final String[] PICKED = System.getenv("VALIER_KINDS") == null ? null : System.getenv("VALIER_KINDS").split(",");
+    private static final String[] NOTES = System.getenv("VALIER_NOTES") == null ? null : System.getenv("VALIER_NOTES").split(";");
     private static final int COUNT = PICKED != null ? PICKED.length : HALLS ? Math.min(5, GrandKind.values().length - FROM) : 5;
 
     private static GrandKind hall(int k) {
@@ -327,6 +328,7 @@ public final class DevProgress {
                 hall("auric_observatory-7-fed", k * HALL - 3.4, 4.6, WORKS - 1.4, -38, 4, 17000, 0, -1);
                 hall("auric_observatory-8-born", k * HALL - 7, 7, WORKS - 7, -42, 12, 17000, 3, 9);
             }
+            if (PICKED != null) view("menu-circuits", 0, 4, WORKS - 6, 0, 10, 5000, 401); // 2.32.1
             if (FROM != GrandKind.LEYHEART.ordinal()) return;
             double x = 4 * HALL;
             for (int since : new int[] { 14, 30, 50, 57, 64, 72, 82 }) hall("starfall_altar-5-" + since, x - 26, 10, WORKS - 26, -42, -14, since == 30 ? 5000 : 17000, 3, since);
@@ -389,6 +391,7 @@ public final class DevProgress {
             for (int k = 0; k < COUNT; k++) MachineShots.hall(w, k * HALL, y0, WORKS, hallLevel, hallSince);
             int a = ask;
             GuiMachine.devPage = a / 100;
+            if (NOTES != null && a >= 1) GuiMachine.devNote = NOTES[(a % 100 - 1) % NOTES.length];
             if (a != done && a >= 1 && a % 100 <= 5) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, (a % 100 - 1) * HALL, y0, WORKS);
             done = a;
             return;

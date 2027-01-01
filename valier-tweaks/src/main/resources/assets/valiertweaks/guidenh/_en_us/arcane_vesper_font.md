@@ -32,7 +32,7 @@ The fuel lasts just as long at x4: the magic pays for the rest. Use wire that ca
 
 ## Your first run
 
-Infuse the LV Magic Energy Converter and upgrade it. Turn the Font's front to an LV battery buffer. Leave the circuit at 0. It takes no voltage core.
+Infuse the LV Magic Energy Converter and upgrade it. Turn the Font's front to an LV battery buffer. Set no circuit. It takes no voltage core.
 
 Put in one reinforced slate. 418,000 EU flow into the buffer, 4 amps at a time, and a blank slate comes back.
 

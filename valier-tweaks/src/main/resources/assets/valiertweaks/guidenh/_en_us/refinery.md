@@ -34,7 +34,7 @@ It works with **72 field restriction coils of one grade**: 64 in slot 8 and 8 in
 
 ## The first Mk III
 
-1. Fit a **UHV core** and the coils of grade 1. Leave the circuit at 0.
+1. Fit a **UHV core** and the coils of grade 1. Set no circuit.
 2. Slots 1 to 7: 4 extremely unstable naquadah dust, 27 tiberium dust, 2 high density uranium, 1 high density plutonium.
 3. Pipe in 800 mB of heavy and 1,000 mB of light naquadah fuel.
 4. Give it 1,100,000 EU a tick.

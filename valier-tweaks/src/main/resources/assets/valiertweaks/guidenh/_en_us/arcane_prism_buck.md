@@ -32,7 +32,7 @@ Put an LV machine at one side and see it fill. Turn the mode up and add more. Wi
 
 ## When it stops
 
-Circuit 0 turns it off. To change the voltage let it run empty first: it says so. The front has no outlet. Use a cable that carries the amps you pick.
+With no circuit set it is off. To change the voltage let it run empty first: it says so. The front has no outlet. Use a cable that carries the amps you pick.
 
 ## Goes with
 

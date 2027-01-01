@@ -18,7 +18,7 @@ Three blocks for a base that has outgrown its first cables. None of them loses a
 
 ## Arcane Prism Buck
 
-Needs an IV core or better. The circuit is the voltage: 1 ULV, 2 LV, 3 MV and so on. The mode is the amps, for all four sides together. Circuit 0 is off.
+Needs an IV core or better. The circuit is the voltage: 1 ULV, 2 LV, 3 MV and so on. The mode is the amps, for all four sides together. No circuit is off.
 
 ## Arcane Current Seal
 

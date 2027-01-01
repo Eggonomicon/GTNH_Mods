@@ -2,8 +2,6 @@ package com.valier.tweaks.machine;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLog;
-import net.minecraft.block.material.Material;
-import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -64,22 +62,21 @@ final class PileWork extends SoloWork {
         }
     }
 
-    /** Restrict the native log test to plain wood blocks with no tile or returned container. */
-    private static boolean log(ItemStack s) {
-        if (s == null || !(s.getItem() instanceof ItemBlock) || s.hasTagCompound() || s.stackSize <= 0
-            || s.getMaxStackSize() < 2 || s.stackSize > Math.min(64, s.getMaxStackSize())
-            || s.getItem().hasContainerItem(s)) return false;
-        int meta = s.getItemDamage();
-        Block b = Block.getBlockFromItem(s.getItem());
-        if (meta < 0 || meta > 15 || b == null || b == Blocks.air || b.getMaterial() != Material.wood
-            || b.hasTileEntity(meta)) return false;
-        if (b == Blocks.log) return meta <= 3;
-        if (b == Blocks.log2) return meta <= 1;
-        if (b instanceof BlockLog) return true;
-        for (int id : OreDictionary.getOreIDs(s.copy()))
-            if ("logWood".equals(OreDictionary.getOreName(id))) return true;
-        return false;
+    private static final int LOG = OreDictionary.getOreID("logWood");
+
+    /**
+     * 2.32.1: every log of every mod: what the ore dictionary calls one, or a block that is one by its class. Until then only
+     * plain wooden blocks were taken, so none that keep their kind of wood in NBT or a tile.
+     */
+    static boolean log(ItemStack s) {
+        if (s == null || s.getItem() == null || s.stackSize <= 0 || s.stackSize > 64 || s.getItem().hasContainerItem(s)) return false;
+        if (s.getItem() instanceof ItemBlock && Block.getBlockFromItem(s.getItem()) instanceof BlockLog) return true;
+        for (int id : OreDictionary.getOreIDs(s)) if (id == LOG) return true;
+        return LOOSE.contains(cpw.mods.fml.common.registry.GameRegistry.findUniqueIdentifierFor(s.getItem()) + "");
     }
+
+    /** Logs their mods tell nobody of. */
+    private static final java.util.Set<String> LOOSE = new java.util.HashSet<>(java.util.Arrays.asList("HardcoreEnderExpansion:spooky_log", "TwilightForest:tile.GiantLog"));
 
     @Override
     boolean takes(ItemStack[] filter, int mode, ItemStack s) {
@@ -93,8 +90,8 @@ final class PileWork extends SoloWork {
 
     @Override
     String note(TileSoloMachine m) {
-        return m.circuit == 0 ? "Plain stacked logs only | one brittle charcoal block per log"
-            : "Remove the circuit before loading a pile";
+        return m.circuit == 0 ? "One brittle charcoal per log"
+            : "It works only with no circuit set";
     }
 
     /** No traversal of the wood supply or terrain. Check only the chunks touching this fixed shell. */

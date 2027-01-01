@@ -337,7 +337,7 @@ final class CondenserWork {
         if (n == null) {
             if (m.own.hasKey(KEY)) forget(m);
             if (m.mode == 0 && !p.isSneaking()) p.addChatMessage(new ChatComponentText(
-                "Bulk Condense: name one barrel in Items from and another in Items to, leave the inputs empty and the circuit at 0."));
+                "Bulk Condense: name one barrel in Items from and another in Items to, leave the inputs empty and set no circuit."));
             return false;
         }
         if (!scope.equals(n.getString("Scope"))) {

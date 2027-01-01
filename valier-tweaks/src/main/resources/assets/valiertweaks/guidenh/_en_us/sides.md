@@ -14,9 +14,10 @@ How things get into a machine and out of it, and how it knows which recipe you w
 
 NEI shows a circuit with a number in some recipes. Our machines need no circuit item.
 
-1. Open the machine. The square button with a **circuit** on it is beside the mode button.
-2. **Click** it, or turn the wheel, for the next number. **Right-click** goes back. **Middle-click** sets none.
-3. Or click it with a programmed circuit in your hand: it reads the number, and you keep the circuit.
+1. Open the machine. The **circuit slot** is beside the mode button. With no circuit set it shows only the outline of one.
+2. **Shift-click** it to see all 24 circuits, and click the one you want. Click the chosen one again for none. Shift-click picks and closes.
+3. Or **click** it, or turn the wheel, for the next number. **Right-click** goes back. **Middle-click** or **shift-right-click** sets none.
+4. Or click it with a programmed circuit in your hand, or drag one onto it from NEI: it reads the number, and you keep the circuit.
 
 The number stays until you change it.
 

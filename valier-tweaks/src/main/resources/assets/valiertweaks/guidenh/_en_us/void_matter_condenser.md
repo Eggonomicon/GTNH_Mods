@@ -24,7 +24,7 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 
 ## A singularity
 
-1. Build it, fit the voltage core NEI asks for, and choose **Condense**. Leave the circuit at **0** and the input slots empty.
+1. Build it, fit the voltage core NEI asks for, and choose **Condense**. Set no circuit and the input slots empty.
 2. Name the barrel with the blocks in **Items from**. Name another barrel, with room for the singularity, in **Items to**. One name each. Both barrels must belong to your team.
 3. The machine takes the blocks straight out of the barrel, all **7,296** at once if they are there. If not, it takes what there is and waits for the rest.
 4. The singularity lands in the second barrel, and the next one starts.
@@ -46,7 +46,7 @@ One recipe takes 18% of the time and 70% of the EU a tick that NEI shows.
 ## When it stops
 
 - A barrel's name is spelled differently, or the barrel isn't your team's.
-- Something lies in an input slot or tank, or the circuit isn't 0.
+- Something lies in an input slot or tank, or a circuit is set.
 - The second barrel is full.
 - The blocks are of another kind than those it began with.
 - It was broken while the first barrel was full: put it back in the same place, make room and cancel once more. The blocks are kept until then.

@@ -27,7 +27,7 @@ Drag the picture to turn it. The **Layer** slider takes it apart layer by layer.
 1. Fit an **UV** [Voltage Core](voltage_cores.md) or better.
 2. Pipe in the hot fluid and distilled water. NEI shows both under the extreme heat exchanger.
 3. Give the steam and the cold fluid a hatch each.
-4. Leave the circuit at 0 for the most steam.
+4. Set no circuit for the most steam.
 
 The whole story, step by step: [Cooling and heat recovery](thermal.md).
 

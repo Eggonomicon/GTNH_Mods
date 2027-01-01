@@ -63,7 +63,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar, l::eclipse, l::crown, l::leyheart, l::starwell, l::maelstrom, l::pillar, l::starfall, l::everbloom, l::moonshade, l::benches, l::souls, l::lines, l::chalice, l::lectern, l::librarium, l::sides, l::building, l::grove, l::observatory };
+        Part[] all = { l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar, l::eclipse, l::crown, l::leyheart, l::starwell, l::maelstrom, l::pillar, l::starfall, l::everbloom, l::moonshade, l::benches, l::souls, l::lines, l::chalice, l::lectern, l::librarium, l::sides, l::building, l::grove, l::observatory, l::pile, l::circuits };
         for (Part q : LAST > 0 ? java.util.Arrays.copyOfRange(all, all.length - LAST, all.length) : all) {
             l.nanos = l.steps = 0;
             try {
@@ -149,8 +149,61 @@ final class LateSelfTest {
 
     // ---- 42 ---------------------------------------------------------------------------------------------------------------------
 
+    /** 2.32.1: the circuit slot, as its menu sends it. */
+    private void circuits() {
+        stand(GrandKind.PILE);
+        fresh(0);
+        net.minecraftforge.common.util.FakePlayer p = new net.minecraftforge.common.util.FakePlayer((net.minecraft.world.WorldServer) t.world, new com.mojang.authlib.GameProfile(m.owner, "DialTester"));
+        SoloMenu menu = new SoloMenu(p, m, t.world, m.xCoord, m.yCoord, m.zCoord);
+        String s = "";
+        for (int n = 24; n >= 0; n--) {
+            menu.act(p, MachineMenu.CIRCUIT, 2, n, null, null);
+            if (m.circuit != n) s += n + " gave " + m.circuit + "; ";
+        }
+        m.circuit = 7;
+        for (int n : new int[] { -1, 25, 1000 }) if (menu.act(p, MachineMenu.CIRCUIT, 2, n, null, null) || m.circuit != 7) s += n + " was taken; ";
+        p.inventory.setItemStack(SteamRecipes.circuit(9)); // what the mouse holds does not count for the chooser
+        menu.act(p, MachineMenu.CIRCUIT, 2, 3, null, null);
+        if (m.circuit != 3) s += "the chooser read the hand; ";
+        menu.act(p, MachineMenu.CIRCUIT, 1, 0, null, null);
+        if (m.circuit != 9) s += "the hand was not read: " + m.circuit + "; ";
+        p.inventory.setItemStack(null);
+        menu.act(p, MachineMenu.CIRCUIT, 1, 0, null, null);
+        menu.act(p, MachineMenu.CIRCUIT, -1, 0, null, null);
+        menu.act(p, MachineMenu.CIRCUIT, -1, 0, null, null);
+        if (m.circuit != 8) s += "steps: " + m.circuit + "; ";
+        menu.act(p, MachineMenu.CIRCUIT, 0, 0, null, null);
+        if (m.circuit != 0) s += "none: " + m.circuit + "; ";
+        check(s.isEmpty() && SoloMenu.number(SteamRecipes.circuit(24)) == 24 && SoloMenu.number(new ItemStack(Blocks.log)) == -1, "Circuit slot: each of 24 by its number, none, one in the hand, steps, and nothing beyond (" + s + ")");
+        m.circuit = 0;
+    }
+
     private void pile() {
         stand(GrandKind.PILE);
+        // 2.32.1: each log there is, and the blocks of wood that are none for the ore dictionary
+        int logs = 0;
+        StringBuilder no = new StringBuilder(), odd = new StringBuilder();
+        for (ItemStack o : net.minecraftforge.oredict.OreDictionary.getOres("logWood")) for (int meta = 0; meta < 4; meta++) {
+            boolean any = o.getItemDamage() == net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE;
+            if (!any && meta > 0) break;
+            ItemStack one = new ItemStack(o.getItem(), 1, any ? meta : o.getItemDamage());
+            logs++;
+            if (!GrandWork.of(GrandKind.PILE).takes(null, 0, one)) no.append(one.getUnlocalizedName()).append(' ');
+            if (Block.getBlockFromItem(one.getItem()).hasTileEntity(one.getItemDamage())) odd.append(one.getUnlocalizedName()).append(' ');
+        }
+        StringBuilder none = new StringBuilder();
+        for (Object o : Block.blockRegistry) {
+            ItemStack one = new ItemStack((Block) o);
+            String name = String.valueOf(Block.blockRegistry.getNameForObject(o));
+            if (one.getItem() != null && (((Block) o).isWood(t.world, 0, 0, 0) || name.toLowerCase().matches(".*(log|wood|trunk|stem)s?[0-9]*$")) && !PileWork.log(one)) none.append(name).append(' ');
+        }
+        SelfTest.log("LOGS " + logs + " in logWood; with a tile: " + odd + "; wood by name or nature, not taken: " + none);
+        for (String id : new String[] { "HardcoreEnderExpansion:spooky_log", "TwilightForest:tile.GiantLog" }) { // in no dictionary
+            Block b = (Block) Block.blockRegistry.getObject(id);
+            if (b == null || b == Blocks.air || !PileWork.log(new ItemStack(b))) no.append(id).append(' ');
+        }
+        if (PileWork.log(new ItemStack(Blocks.planks)) || PileWork.log(new ItemStack(Blocks.dirt))) no.append("planks or dirt");
+        check(logs > 50 && no.length() == 0, "Earthfire Retort: takes every log in the ore dictionary, " + logs + " of them (" + no + ")");
         ItemStack brittle = gregtech.api.enums.ItemList.Block_BrittleCharcoal.get(1);
         String s = "";
         for (int n : new int[] { 1, 64, 576 }) for (int level = 0; level < 4; level += 3) {
@@ -162,6 +215,21 @@ final class LateSelfTest {
             if (n == 64) SelfTest.log(String.format("RIVAL Earthfire Retort x%d: 64 logs in %d ticks, GregTech's pile %d; no EU, %.0f magic", level + 1, ticks, theirs, magic));
         }
         check(m.length == 5 && s.isEmpty(), "Earthfire Retort: 1, 64 and 576 logs, a brittle block each, 2.5 times as fast as a pile, 10 times on magic (" + s + ")");
+        fresh(0);
+        int kinds = 0;
+        for (ItemStack o : net.minecraftforge.oredict.OreDictionary.getOres("logWood")) { // of nine mods where there are as many
+            boolean has = false;
+            for (int i = 0; i < kinds; i++) has |= m.slots[i].getItem() == o.getItem();
+            if (!has && kinds < 9) {
+                ItemStack one = new ItemStack(o.getItem(), 7, o.getItemDamage() == 32767 ? 0 : o.getItemDamage());
+                one.setTagCompound(new net.minecraft.nbt.NBTTagCompound()); // some keep their kind of wood in one
+                one.getTagCompound().setString("meta", "3");
+                m.slots[kinds++] = one;
+            }
+        }
+        m.changed = true;
+        int mixed = run(brittle, 0, 100_000);
+        check(kinds == 9 && mixed == 63, "Earthfire Retort: nine kinds of log at once, with NBT, a brittle block each (" + mixed + " of " + kinds * 7 + ")");
         fresh(0);
         m.slots[0] = new ItemStack(Blocks.planks, 64);
         for (int i = 0; i < 200; i++) step(0);

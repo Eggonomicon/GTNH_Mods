@@ -132,7 +132,7 @@ final class ChemicalWork extends GrandWork {
 
     @Override
     String note(TileSoloMachine m) {
-        return "MV+ | Select circuit 0-24 | Fit one listed catalyst in slot 9";
+        return "MV+ | Set the circuit from NEI | Fit one listed catalyst in slot 9";
     }
 
     private static long budget(TileGrandMachine m) {

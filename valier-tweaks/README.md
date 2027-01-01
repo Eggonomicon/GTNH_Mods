@@ -1436,6 +1436,17 @@ By tag a machine still brings only what it can use soon, so it doesn't empty you
 - By hand: 2 nichrome rods, an HV piston, 2 thaumium plates, an Obsidian and a Dark Steel Chest, wrench and screwdriver. Assembler: one rod and one plate, 15 s at HV.
 - **The guide has a page for every single block** (hold G): recipes to begin with and their circuit numbers, a first run step by step, what its button does and why it stops. `tools/guide_singles.py` writes them from the lessons and looks every recipe up in the game's own lists. The tooltips say what each machine does.
 
+## The circuit slot, every log, and lines that fit (2.32.1)
+
+- **The circuit slot** of every machine's menu works as GregTech's: with no circuit it shows only the outline of one, and a
+  **shift-click** opens all 24 to choose from (`GuiRecipeMachine.picking`). The chosen one clicked again is none; a shift-click
+  picks and closes. A circuit can also be dragged onto it from NEI. Action `CIRCUIT` with `a = 2` sets exactly number `b`, 0 to
+  24, anything else is refused. The wheel over buttons works in these menus now: it never reached them before.
+- **The Earthfire Retort takes every log**: all that is `logWood`, each block that is a log by its class, and two logs no
+  dictionary knows (`PileWork.log`). Forestry's and Extra Trees' were refused before, as they keep their wood in NBT.
+- **The line over the inventory** goes onto a second row where it is long, and never under "Core ..." beside it. What is longer
+  still ends in dots and is whole in its tip.
+
 ## The Auric Observatory (2.32.0)
 
 ![The Auric Observatory](docs/screenshots-2320/observatory.png)

@@ -455,18 +455,22 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         return "";
     }
 
+    /** What is written beside the core's place. */
+    private String coreName() {
+        MachineKind k = ((SoloMenu) c).kind;
+        return targetAddress() ? "Fixed HV" : routing() || k == GrandKind.PILE || k == GrandKind.WINDMILL ? "No core" : "Core " + tierName();
+    }
+
+    /** Up to that. */
+    @Override
+    int statusRoom() {
+        return 233 - fontRendererObj.getStringWidth(coreName()) - 4 - 8;
+    }
+
     @Override
     void drawMainText() {
         super.drawMainText();
-        if (targetAddress()) {
-            write("Fixed HV", 181, 133, TEXT);
-            return;
-        }
-        if (routing()) {
-            write("No core", 191, 133, TEXT);
-            return;
-        }
-        write("Core " + tierName(), 233 - fontRendererObj.getStringWidth("Core " + tierName()), 133, TEXT);
+        write(coreName(), 233 - fontRendererObj.getStringWidth(coreName()), 133, TEXT);
     }
 
     @Override
@@ -475,6 +479,8 @@ public class GuiSoloMachine extends GuiRecipeMachine {
             return lines("Fixed HV. No voltage core.");
         if (routing() && gx >= 236 && gx < 254 && gy >= 127 && gy < 145)
             return lines("No core needed. No EU input.");
+        if ((((SoloMenu) c).kind == GrandKind.PILE || ((SoloMenu) c).kind == GrandKind.WINDMILL) && gx >= 236 && gx < 254 && gy >= 127 && gy < 145)
+            return lines("No core and no EU needed.");
         ItemStack core = ((net.minecraft.inventory.Slot) inventorySlots.inventorySlots.get(TileSoloMachine.CORE)).getStack();
         if (core == null && gx >= 236 && gx < 254 && gy >= 127 && gy < 145) return lines(EnumChatFormatting.WHITE + "Voltage Core", "None: it is LV.",
             EnumChatFormatting.GRAY + "MV to UXV on compatible machines.");

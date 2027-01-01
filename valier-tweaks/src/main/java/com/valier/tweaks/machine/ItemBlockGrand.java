@@ -91,7 +91,7 @@ public class ItemBlockGrand extends ItemBlock {
             return;
         }
         if (k == GrandKind.PILE) {
-            tip.add(g + "Sealed charcoal kiln. Load up to nine stacks of plain logs.");
+            tip.add(g + "Sealed charcoal kiln. Load up to nine stacks of logs of any wood.");
             tip.add(l + "One brittle block per log. No core or fire. Magic speeds a paid job.");
             return;
         }

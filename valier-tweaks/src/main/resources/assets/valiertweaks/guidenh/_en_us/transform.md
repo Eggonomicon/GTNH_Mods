@@ -33,7 +33,7 @@ Seen from above, layers 3 to 7, with **O** for glass:
 
 ## Certus quartz from nether quartz
 
-1. Leave the circuit at 0.
+1. Set no circuit.
 2. Put in one Nether Quartz Dust. Take out one Certus Quartz Dust.
 3. Put in a stack. It does them one after another.
 
