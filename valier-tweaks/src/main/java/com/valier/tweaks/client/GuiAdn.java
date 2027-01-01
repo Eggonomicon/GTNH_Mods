@@ -214,16 +214,16 @@ public class GuiAdn extends ValierScreen {
     private void writeSentinel() {
         NBTTagCompound t = sentinelState(), k = t.getCompoundTag("Key");
         boolean fluid = k.hasKey("Fluid");
-        if (!s().getBoolean("On")) write("No Astral Loom on this network yet.", 30, 37, 0x9A4A1A);
-        else if (thing() == null) write("Click with a thing in the hand.", 30, 41, 0x707070);
+        if (!s().getBoolean("On")) writeIn("No Astral Loom here yet.", 30, 37, 0x9A4A1A);
+        else if (thing() == null) writeIn("Click with a thing in the hand.", 30, 41, 0x707070);
         else {
-            write(fontRendererObj.trimStringToWidth(com.valier.tweaks.adn.EnvoyMenu.title(k), 140), 30, 37, 0x303030);
+            writeIn(fontRendererObj.trimStringToWidth(com.valier.tweaks.adn.EnvoyMenu.title(k), 140), 30, 37, 0x303030);
             long r = t.getLong("Rate");
-            write(fontRendererObj.trimStringToWidth(number(k.getLong("N")) + (fluid ? " mB" : "") + (r == 0 ? "" : " (" + (r > 0 ? "+" : "-") + number(Math.abs(r)) + " a minute)"), 140), 30, 47, 0x2E5D8A);
+            writeIn(fontRendererObj.trimStringToWidth(number(k.getLong("N")) + (fluid ? " mB" : "") + (r == 0 ? "" : " (" + (r > 0 ? "+" : "-") + number(Math.abs(r)) + " a minute)"), 140), 30, 47, 0x2E5D8A);
         }
-        if (typing() != null) write(mode() >= 4 ? "Name" : "Amount", 8, 63, TEXT);
+        if (typing() != null) writeIn(mode() >= 4 ? "Name" : "Amount", 8, 63, TEXT);
         boolean on = t.getBoolean("Power");
-        write(mode() == 3 ? "Give it redstone to order." : mode() == 4 ? on ? "Sending." : "Not sending: no redstone comes in." : on ? "Redstone: on" : "Redstone: off", 8, 102, on ? 0xA02020 : 0x505050);
+        writeIn(mode() == 3 ? "Give it redstone to order." : mode() == 4 ? on ? "Sending." : "Not sending: no redstone." : on ? "Redstone: on" : "Redstone: off", 8, 102, on ? 0xA02020 : 0x505050);
         if (!t.getString("Why")
             .isEmpty()) writeSplit(t.getString("Why"), 8, 113, 160, 0x9A4A1A);
     }
@@ -282,7 +282,7 @@ public class GuiAdn extends ValierScreen {
 
     private void writeGate() {
         int m = gateState().getInteger("Mode");
-        write(m == 2 ? "Blocks to set down, first to last" : m == 3 ? "Items to drop, first to last" : "Filter", 8, 79, TEXT);
+        writeIn(m == 2 ? "Blocks to set down, first to last" : m == 3 ? "Items to drop, first to last" : "Filter", 8, 79, TEXT);
         String no = s().getBoolean("On") ? gateState().getString("Why") : "No Astral Loom on this network yet.";
         writeSplit(no.isEmpty() ? "It works on the block its front looks at." : no, 8, 113, 160, no.isEmpty() ? 0x707070 : 0x9A4A1A);
     }
@@ -361,15 +361,15 @@ public class GuiAdn extends ValierScreen {
     }
 
     private void writeLarder() {
-        if (!s().getBoolean("On")) write("No Astral Loom on this network yet.", 8, 37, 0x9A4A1A);
-        else write("Shelves, filled from the network", 8, 37, TEXT);
+        if (!s().getBoolean("On")) writeIn("No Astral Loom on this network yet.", 8, 37, 0x9A4A1A);
+        else writeIn("Shelves, filled from the network", 8, 37, TEXT);
         if (typing() == null) writeSplit("Click a shelf with the thing it should hold. Hoppers, pipes and machines take it from here.", 8, 74, 160, 0x505050);
         else {
             boolean fluid = shelf(shelf).getCompoundTag("Key")
                 .hasKey("Fluid");
-            write(fit(com.valier.tweaks.adn.EnvoyMenu.title(shelf(shelf).getCompoundTag("Key")), 160), 8, 72, 0x303030);
-            write(fluid ? "Keep mB" : "Keep", 8, 87, TEXT);
-            write(String.format("In the network: %s%s", number(shelf(shelf).getLong("Net")), fluid ? " mB" : ""), 8, 104, 0x2E5D8A);
+            writeIn(fit(com.valier.tweaks.adn.EnvoyMenu.title(shelf(shelf).getCompoundTag("Key")), 160), 8, 72, 0x303030);
+            writeIn(fluid ? "Keep mB" : "Keep", 8, 87, TEXT);
+            writeIn(String.format("In the network: %s%s", number(shelf(shelf).getLong("Net")), fluid ? " mB" : ""), 8, 104, 0x2E5D8A);
             writeSplit("What is put into the Larder goes to the network.", 8, 116, 160, 0x707070);
         }
     }
@@ -423,8 +423,8 @@ public class GuiAdn extends ValierScreen {
     @Override
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
         NBTTagCompound s = s();
-        write(c.kind == BlockAdn.VAULT ? "Folio Vault" : c.kind == BlockAdn.BRIDGE ? "Astral Bridge" : c.kind == BlockAdn.SENTINEL ? "Astral Sentinel" : c.kind == BlockAdn.GATE ? "Astral Gate" : c.kind == BlockAdn.LARDER ? "Astral Larder" : "Astral Loom", 8, 6, TEXT);
-        write("Network", 8, 20, TEXT);
+        writeIn(c.kind == BlockAdn.VAULT ? "Folio Vault" : c.kind == BlockAdn.BRIDGE ? "Astral Bridge" : c.kind == BlockAdn.SENTINEL ? "Astral Sentinel" : c.kind == BlockAdn.GATE ? "Astral Gate" : c.kind == BlockAdn.LARDER ? "Astral Larder" : "Astral Loom", 8, 6, TEXT);
+        writeIn("Network", 8, 20, TEXT);
         boolean on = s.getBoolean("On");
         if (c.kind == BlockAdn.SENTINEL) {
             writeSentinel();
@@ -440,9 +440,9 @@ public class GuiAdn extends ValierScreen {
         }
         if (c.kind == BlockAdn.VAULT) {
             String p = Integer.toString(s.getInteger("Priority"));
-            write("Priority", 74, 6, TEXT);
-            write(p, 143 - fontRendererObj.getStringWidth(p) / 2, 6, 0x303030);
-            write(on ? String.format("%s items, %,d kinds in all", number(s.getLong("Items")), s.getInteger("Kinds"))
+            writeIn("Priority", 74, 6, TEXT);
+            writeIn(p, 143 - fontRendererObj.getStringWidth(p) / 2, 6, 0x303030);
+            writeIn(on ? String.format("%s items, %,d kinds in all", number(s.getLong("Items")), s.getInteger("Kinds"))
                 : "No Astral Loom on this network yet.", 8, 36, on ? 0x2E5D8A : 0x9A4A1A);
             return;
         }
@@ -451,33 +451,33 @@ public class GuiAdn extends ValierScreen {
             String no = on ? b.getString("State") : "No Astral Loom on this network yet.";
             if (!no.isEmpty()) writeSplit(no, 8, 38, 160, 0x9A4A1A);
             else {
-                write(String.format("From ME: %,d items, %,d fluids", b.getInteger("Kinds0"), b.getInteger("Kinds1")), 8, 37, 0x2E5D8A);
-                write(String.format("%,d aspects, %,d things it can make", b.getInteger("Kinds2"), b.getInteger("Can")), 8, 47, 0x303030);
-                write(String.format("To ME: %,d recipes", b.getInteger("Offers")), 8, 57, 0x303030);
+                writeIn(String.format("From ME: %,d items, %,d fluids", b.getInteger("Kinds0"), b.getInteger("Kinds1")), 8, 37, 0x2E5D8A);
+                writeIn(String.format("%,d aspects, %,d things it can make", b.getInteger("Kinds2"), b.getInteger("Can")), 8, 47, 0x303030);
+                writeIn(String.format("To ME: %,d recipes", b.getInteger("Offers")), 8, 57, 0x303030);
             }
-            write("ME priority", 8, 150, TEXT);
+            writeIn("ME priority", 8, 150, TEXT);
             String p = Integer.toString(b.getInteger("Priority"));
-            write(p, 134 - fontRendererObj.getStringWidth(p) / 2, 150, 0x303030);
+            writeIn(p, 134 - fontRendererObj.getStringWidth(p) / 2, 150, 0x303030);
             writeSplit(b.getBoolean("Bus") ? "An ME Storage Bus on the Loom shows ME this network already: it is not counted twice." : "No channel needed. A barrel in both networks counts twice in ME.", 8, 168, 160, b.getBoolean("Bus") ? 0x9A4A1A : 0x707070);
             return;
         }
         if (on && !s.getBoolean("Mine")) {
-            write("This network has its Loom already, at", 8, 38, 0x9A4A1A);
-            write(fontRendererObj.trimStringToWidth(s.getString("Loom"), 160), 8, 48, 0x9A4A1A);
-            write("Give this one another name.", 8, 58, 0x9A4A1A);
+            writeIn("This network has a Loom, at", 8, 38, 0x9A4A1A);
+            writeIn(fontRendererObj.trimStringToWidth(s.getString("Loom"), 160), 8, 48, 0x9A4A1A);
+            writeIn("Give this one another name.", 8, 58, 0x9A4A1A);
             return;
         }
         if (!on) {
-            write("Joining its network..", 8, 38, 0x2E5D8A);
+            writeIn("Joining its network..", 8, 38, 0x2E5D8A);
             return;
         }
-        write(String.format("Items: %s of %s", number(s.getLong("Items")), number(s.getLong("Most"))), 8, 37, 0x303030);
-        write(String.format("Fluids: %s of %s mB", number(s.getLong("Fluid")), number(s.getLong("FluidMost"))), 8, 48, 0x303030);
-        write(String.format("Essentia: %s of %s", number(s.getLong("Essentia")), number(s.getLong("EssentiaMost"))), 8, 59, 0x303030);
-        write(String.format("Kinds: %,d of %,d", s.getInteger("Kinds"), s.getInteger("KindsMost")), 8, 70, 0x303030);
-        write(String.format("%,d folios in %,d Vaults", s.getInteger("Folios"), s.getInteger("Vaults")), 8, 81, 0x303030);
-        write("Barrel channels", 8, 100, TEXT);
-        write(String.format("%,d barrel stores in it", s.getInteger("Barrels")), 8, 110, 0x505050);
+        writeIn(String.format("Items: %s of %s", number(s.getLong("Items")), number(s.getLong("Most"))), 8, 37, 0x303030);
+        writeIn(String.format("Fluids: %s of %s mB", number(s.getLong("Fluid")), number(s.getLong("FluidMost"))), 8, 48, 0x303030);
+        writeIn(String.format("Essentia: %s of %s", number(s.getLong("Essentia")), number(s.getLong("EssentiaMost"))), 8, 59, 0x303030);
+        writeIn(String.format("Kinds: %,d of %,d", s.getInteger("Kinds"), s.getInteger("KindsMost")), 8, 70, 0x303030);
+        writeIn(String.format("%,d folios in %,d Vaults", s.getInteger("Folios"), s.getInteger("Vaults")), 8, 81, 0x303030);
+        writeIn("Barrel channels", 8, 100, TEXT);
+        writeIn(String.format("%,d barrel stores in it", s.getInteger("Barrels")), 8, 110, 0x505050);
         if (s.getTagList("Channels", 10)
             .tagCount() == 0) writeSplit("Link barrels to a channel in their own menu, or put a Barrel Controller against the Loom.", 8, 126, 160, 0x707070);
     }

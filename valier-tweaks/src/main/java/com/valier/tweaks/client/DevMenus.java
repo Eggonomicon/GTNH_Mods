@@ -60,6 +60,8 @@ public final class DevMenus {
         menu("conduit", -2, 3, 0, Z);
         menu("spawner", ValierGui.LOOT, 6, 0, Z);
         menu("barrel", ValierGui.BARREL, 8, 0, Z);
+        menu("barrel-named", ValierGui.BARREL, 8, 1, Z);
+        menu("barrel-long", ValierGui.BARREL, 8, 2, Z);
         menu("barrel-controller", ValierGui.BARREL_CONTROLLER, 9, 0, Z);
         menu("fluid-barrel", ValierGui.TANK_BARREL, 11, 0, Z);
         menu("fluid-controller", ValierGui.TANK_CONTROLLER, 12, 0, Z);
@@ -91,6 +93,10 @@ public final class DevMenus {
         menu("gate", ValierGui.ADN, 45, 0, 0);
         menu("larder", ValierGui.ADN, 51, 0, 0);
         menu("far", ValierGui.FAR, 15, HAND, 0);
+    }
+
+    private static void link(TileEntity barrel, String name) {
+        com.valier.tweaks.storage.OuterStore.link(barrel, ((com.valier.tweaks.storage.TileBarrel) barrel).scopeOf(null), name);
     }
 
     public static void register() {
@@ -157,6 +163,12 @@ public final class DevMenus {
             w.setBlock(8, y, Z, ModBlocks.barrel, 4, 3);
             ((IInventory) w.getTileEntity(8, y, Z)).setInventorySlotContents(0, new ItemStack(Items.diamond, 64));
             w.setBlock(9, y, Z, ModBlocks.barrelController);
+            // 2.32.3: long names, which ran out of the menus
+            w.setBlock(8, y + 1, Z, ModBlocks.barrel, 0, 3);
+            ((IInventory) w.getTileEntity(8, y + 1, Z)).setInventorySlotContents(0, new ItemStack(Items.golden_apple, 64));
+            DevMenus.link(w.getTileEntity(8, y + 1, Z), "Uranium_235_Dust");
+            w.setBlock(8, y + 2, Z, ModBlocks.barrel, 0, 3);
+            DevMenus.link(w.getTileEntity(8, y + 2, Z), "Enriched_Naquadah_Dust_Impure_12");
             w.setBlock(11, y, Z, ModBlocks.fluidBarrel, 4, 3);
             TileFluidBarrel f = (TileFluidBarrel) w.getTileEntity(11, y, Z);
             f.fill(ForgeDirection.UNKNOWN, new FluidStack(FluidRegistry.WATER, (int) Math.min(Integer.MAX_VALUE, f.capacity() / 2)), true);
@@ -185,6 +197,7 @@ public final class DevMenus {
 
         private boolean launched, quitting;
         private int ticks, t = -1;
+        private boolean caught;
 
         @SubscribeEvent
         public void onClientTick(TickEvent.ClientTickEvent event) {
@@ -216,7 +229,7 @@ public final class DevMenus {
             if (t < 60) return;
             if (at >= ALL.size()) {
                 quitting = true;
-                ValierTweaks.LOG.info("[DevProgress] done");
+                ValierTweaks.LOG.info("[DevProgress] done; " + ValierScreen.LINES + " lines looked at, a long one is caught: " + caught);
                 mc.shutdown();
                 return;
             }
@@ -239,6 +252,12 @@ public final class DevMenus {
             if (in == 23) {
                 shot(mc, name + "-arcane");
                 time(mc, g, name);
+            }
+            if (in == 20 && name.equals("barrel-named")) { // the old line must fail the check, or the check is worth nothing
+                org.lwjgl.opengl.GL11.glPushMatrix();
+                org.lwjgl.opengl.GL11.glTranslatef(g.left(), g.top(), 0);
+                caught = !g.inside("Channel: Uranium_235_Dust (1 barrel)", 8) && g.inside("Uranium_235_Dust (1 barrel)", 8);
+                org.lwjgl.opengl.GL11.glPopMatrix();
             }
             if (in == 25) turn(g, name);
         }

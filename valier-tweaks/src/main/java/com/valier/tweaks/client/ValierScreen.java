@@ -322,7 +322,40 @@ public abstract class ValierScreen extends GuiContainer {
 
     /** Text on the panel, its colour given for the grey one. */
     void write(String s, int x, int y, int rgb) {
+        if (DevMenus.ENABLED) inside(s, x);
         fontRendererObj.drawString(s, x, y, arcane() ? MenuLook.ink(rgb) : rgb);
+    }
+
+    static int LINES;
+    private static final java.util.Set<String> OUT = new java.util.HashSet<>();
+
+    /** The menu test: no line may run over the panel's edge, wherever the matrix puts it. */
+    boolean inside(String s, int x) {
+        LINES++;
+        java.nio.FloatBuffer b = org.lwjgl.BufferUtils.createFloatBuffer(16);
+        GL11.glGetFloat(GL11.GL_MODELVIEW_MATRIX, b);
+        float x0 = b.get(12) + x * b.get(0), x1 = x0 + fontRendererObj.getStringWidth(s) * b.get(0), out = Math.max(x1 - (guiLeft + xSize - 4), guiLeft + 4 - x0);
+        if (out > 0 && OUT.add(getClass().getSimpleName() + s)) ValierTweaks.LOG.error(String.format("[DevProgress] FAIL %s: \"%s\" runs %.0f px out", getClass().getSimpleName(), s, out));
+        return out <= 0;
+    }
+
+    /** 2.32.3: a line that must end inside the panel: a little smaller when it is too long, and cut only when that isn't enough. */
+    void writeIn(String s, int x, int y, int rgb) {
+        writeIn(s, x, y, xSize - 8 - x, rgb);
+    }
+
+    void writeIn(String s, int x, int y, int w, int rgb) {
+        int have = fontRendererObj.getStringWidth(s);
+        if (have <= w) {
+            write(s, x, y, rgb);
+            return;
+        }
+        float f = Math.max(0.8F, (float) w / have);
+        GL11.glPushMatrix();
+        GL11.glTranslatef(x, y + 4 * (1 - f), 0);
+        GL11.glScalef(f, f, 1);
+        write(fit(s, (int) Math.ceil(w / f)), 0, 0, rgb);
+        GL11.glPopMatrix();
     }
 
     void writeSplit(String s, int x, int y, int w, int rgb) {

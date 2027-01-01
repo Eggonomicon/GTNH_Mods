@@ -73,9 +73,9 @@ public class GuiBarrelController extends ValierScreen {
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
         write("Valier Barrel Controller", 8, 5, TEXT);
         String barrels = String.format("%,d barrel%s", c.barrels, c.barrels == 1 ? "" : "s");
-        if (c.stores != c.barrels) barrels += String.format(" (%,d stores: linked ones share)", c.stores);
-        write(barrels, 8, 18, 0x303030);
-        write(String.format("%,d kinds of item, %,d empty", c.kinds, c.empties), 8, 29, 0x505050);
+        if (c.stores != c.barrels) barrels += String.format(" in %,d stores", c.stores);
+        writeIn(barrels, 8, 18, 0x303030);
+        writeIn(String.format("%,d kinds of item, %,d empty", c.kinds, c.empties), 8, 29, 0x505050);
         write("Fill empty barrels: " + (c.fillEmpty ? "on" : "off"), 30, 49, TEXT);
         if (c.capped) write(fontRendererObj.trimStringToWidth(String.format("At its most: %,d barrels.", c.max),
             160), 8, 68, 0x9A1A1A);

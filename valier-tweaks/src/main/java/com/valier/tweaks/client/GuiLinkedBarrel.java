@@ -63,7 +63,7 @@ abstract class GuiLinkedBarrel extends ValierScreen {
             row.text = () -> k < channels().size() ? trim(channels().get(k)[0] + ": " + channels().get(k)[1]) : "";
             row.colour = () -> k < channels().size() && channels().get(k)[0].equalsIgnoreCase(channel()) ? 0xE6A0FF : 0xFFFFFF;
             row.tip = () -> k < channels().size() ? lines(EnumChatFormatting.WHITE + channels().get(k)[0], channels().get(k)[1],
-                channels().get(k)[2] + " barrels", EnumChatFormatting.GRAY + "Click to pick it.") : null;
+                channels().get(k)[2] + (channels().get(k)[2].equals("1") ? " barrel" : " barrels"), EnumChatFormatting.GRAY + "Click to pick it.") : null;
         }
         Keyboard.enableRepeatEvents(true);
     }
@@ -74,11 +74,11 @@ abstract class GuiLinkedBarrel extends ValierScreen {
     }
 
     String trim(String s) {
-        return fontRendererObj.trimStringToWidth(s, 156);
+        return fit(s, 156);
     }
 
     String trimTo(String s, int w) {
-        return fontRendererObj.trimStringToWidth(s, w);
+        return fit(s, w);
     }
 
     @Override
@@ -92,8 +92,11 @@ abstract class GuiLinkedBarrel extends ValierScreen {
 
     /** The channel's line, and under the list the note, or that there are no channels yet. */
     void drawChannel() {
+        // 2.32.3: a long name ran out of the menu. "Channel" goes first (the field below shows what it is), then the name's end;
+        // how many barrels share it always shows
+        String many = " (" + barrels() + (barrels() == 1 ? " barrel)" : " barrels)"), all = "Channel: " + channel() + many;
         write(channel().isEmpty() ? "Channel: not linked"
-            : "Channel: " + channel() + " (" + barrels() + (barrels() == 1 ? " barrel)" : " barrels)"), 8, 73, TEXT);
+            : fontRendererObj.getStringWidth(all) <= 160 ? all : fit(channel(), 160 - fontRendererObj.getStringWidth(many)) + many, 8, 73, TEXT);
         if (!note().isEmpty()) write(trimTo(note(), 160), 8, 132, 0x9A1A1A);
         else if (channels().isEmpty()) write("Your team has no channels yet.", 8, 104, 0x707070);
     }

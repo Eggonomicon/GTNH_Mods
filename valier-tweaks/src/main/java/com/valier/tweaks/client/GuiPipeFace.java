@@ -474,8 +474,8 @@ public class GuiPipeFace extends ValierScreen {
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
         String title = conduit() ? (PipeTier.wireless(c.pipe.tier()) ? com.valier.tweaks.pipe.BlockConduit.name(c.pipe.tier()) : PipeTier.NAMES[c.pipe.tier()] + " Conduit")
             : PipeTier.NAMES[c.pipe.tier()] + (c.fluid() ? " Fluid Pipe" : c.essentia() ? " Essentia Tube" : " Item Pipe");
-        write(title, 8, 5, TEXT);
         String face = c.source() ? "Source (endless)" : SIDES[c.side] + " face";
+        writeIn(title, 8, 5, xSize - 20 - fontRendererObj.getStringWidth(face), TEXT);
         write(face, xSize - 8 - fontRendererObj.getStringWidth(face), 5, 0x707070);
         write(c.fluid() ? "mB" : "Move", 8, 42, TEXT);
         write("Every", 87, 42, TEXT);

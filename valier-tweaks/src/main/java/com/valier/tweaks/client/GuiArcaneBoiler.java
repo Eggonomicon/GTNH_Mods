@@ -92,7 +92,7 @@ public class GuiArcaneBoiler extends GuiMachine {
         write("Overclock", 8, 89, TEXT);
         write("Burn only", 8, 111, TEXT);
         if (i("Overclock") > i("Level")) write("No magic left: running at x" + TileArcaneBoiler.MULT[i("Level")], 8, 130, 0x9A1A1A);
-        else write(String.format("Up to %,d mB/t for %.1f burn ticks/t", i("Rate"), i("Fuel") / 100.0), 8, 130, 0x606060);
+        else writeIn(String.format("Up to %,d mB/t for %.1f burn ticks/t", i("Rate"), i("Fuel") / 100.0), 8, 130, 0x606060);
     }
 
     @Override

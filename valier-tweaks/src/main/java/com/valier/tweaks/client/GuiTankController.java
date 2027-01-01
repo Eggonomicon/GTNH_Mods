@@ -135,16 +135,16 @@ public class GuiTankController extends ValierScreen {
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
         write(fluid() ? "Valier Fluid Controller" : "Valier Essentia Controller", 8, 5, TEXT);
         write(String.format("%,d barrel%s", c.barrels, c.barrels == 1 ? "" : "s"), 8, 18, 0x303030);
-        write(String.format("%,d %s%s, %,d empty", c.kinds, fluid() ? "fluid" : "aspect", c.kinds == 1 ? "" : "s",
+        writeIn(String.format("%,d %s%s, %,d empty", c.kinds, fluid() ? "fluid" : "aspect", c.kinds == 1 ? "" : "s",
             c.empties), 8, 29, 0x505050);
         String unit = fluid() ? " mB" : "";
-        write(fontRendererObj.trimStringToWidth(String.format("%,d / %,d%s in all", c.amount, c.capacity, unit), 160),
+        writeIn(String.format("%,d / %,d%s in all", c.amount, c.capacity, unit),
             8, 41, 0x303030);
         write("Fill empty barrels: " + (c.fillEmpty ? "on" : "off"), 30, 67, TEXT);
         if (c.capped) write(fontRendererObj.trimStringToWidth(String.format("At its most: %,d barrels.", c.max), 160),
             8, 85, 0x9A1A1A);
-        else if (c.barrels == 0) write(fluid() ? "Place Valier Fluid Barrels against it."
-            : "Place Valier Essentia Barrels against it.", 8, 85, 0x707070);
+        else if (c.barrels == 0) write(fluid() ? "Set Fluid Barrels against it."
+            : "Set Essentia Barrels against it.", 8, 85, 0x707070);
         else write(fontRendererObj.trimStringToWidth(String.format("Reaches %d blocks, chained.", c.range),
             160), 8, 85, 0x707070);
         write(c.top.isEmpty() ? "Holds nothing yet." : fluid() ? "Holds most of (buckets):" : "Holds most of:", 8, 96,

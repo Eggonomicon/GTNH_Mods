@@ -29,7 +29,7 @@ public abstract class StationHand {
     }
 
     /** The first of its slots: place k is slot FIRST + k. */
-    public static final int FIRST = 1000;
+    public static final int FIRST = 100_000;
     /** The most one slot says it has. */
     static final int MOST = 1_000_000_000;
 

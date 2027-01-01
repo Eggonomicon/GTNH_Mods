@@ -138,7 +138,7 @@ public class GuiEnvoy extends ValierScreen {
         write("Arcane Envoy", 8, 6, TEXT);
         write("Network", 8, 20, TEXT);
         int n = c.rites.tagCount();
-        write(n == 0 ? "No recipe yet: use NEI's + button" : n + (n == 1 ? " recipe" : " recipes")
+        writeIn(n == 0 ? "No recipe yet: use NEI's + button" : n + (n == 1 ? " recipe" : " recipes")
             + (n > ROWS * COLS ? " (wheel: more)" : ""), 8, 48, TEXT);
         String said = s().getString("Said");
         boolean on = s().getBoolean("On");

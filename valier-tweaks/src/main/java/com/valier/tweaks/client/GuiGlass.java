@@ -430,9 +430,9 @@ public class GuiGlass extends ValierScreen {
         else if (view == FLUIDS || view == ESSENTIA) {
             long all = 0;
             for (GlassMenu.Shown e : list) all += e.count;
-            write(view == FLUIDS ? String.format("%,d fluids, %s buckets", list.size(), number(all / 1000)) : String.format("%,d aspects, %s essentia", list.size(), number(all)), 8, y, 0x505050);
-        } else if (view == MAKE) write(list.isEmpty() ? "Nothing yet: teach an Envoy recipes." : fit(String.format("%,d things can be made. Click one.", list.size()), 176), 8, y, 0x505050);
-        else write(String.format("%s of %s items, %,d kinds", number(s().getLong("Items")), number(s().getLong("Most")), s().getInteger("Kinds")), 8,
+            writeIn(view == FLUIDS ? String.format("%,d fluids, %s buckets", list.size(), number(all / 1000)) : String.format("%,d aspects, %s essentia", list.size(), number(all)), 8, y, 0x505050);
+        } else if (view == MAKE) write(list.isEmpty() ? "Teach an Envoy recipes first." : fit(String.format("%,d things can be made. Click one.", list.size()), 176), 8, y, 0x505050);
+        else writeIn(String.format("%s of %s items, %,d kinds", number(s().getLong("Items")), number(s().getLong("Most")), s().getInteger("Kinds")), 8,
             y, 0x505050);
     }
 

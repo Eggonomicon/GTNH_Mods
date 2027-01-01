@@ -1453,6 +1453,12 @@ By tag a machine still brings only what it can use soon, so it doesn't empty you
 - **Tested** with `selftest arcanechest`: 20,000 random clicks at a controller with pipes, locks and sorts between them and every item
   counted after each; and 3,200 on a real client (`-PvalierDevClient=stationbarrels`), its screen never wrong.
 
+### Lines that stay in their menu (2.32.3)
+
+A barrel's channel line ran out of its menu when the name was long. Every line in every menu now ends inside it: a little smaller
+where that is enough, else cut with "..". How many barrels share a channel always shows. `-PvalierDevClient=menus` opens all
+37 menus and fails on any line that crosses an edge.
+
 ## Crafting stations see the Arcane Compressed Chest (2.32.2: every player needs it)
 
 ![A crafting station beside the chest](docs/screenshots-2322/station.png)
