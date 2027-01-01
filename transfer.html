@@ -7,7 +7,7 @@
 <ol><li>Build GregTech's HV Microwave Energy Transmitter. It goes into the recipe.</li><li>Look at the block you want to power and press <strong>F3</strong>. Note its x, y and z.</li><li>Write them in the bridge's <strong>Tags</strong>, under <strong>Send EU to</strong>: <code>120, 64, -300</code>.</li><li>Bring HV power to any side of the bridge. It sends at once, in the voltage the receiver wants.</li></ol>
 <p>The receiver may be any GregTech machine, energy hatch or battery buffer that takes EU, or one of our own machines.</p>
 <h2 id="what-it-sends">What it sends</h2>
-<div class="wide"><table><thead><tr><th></th><th>Packets a tick</th><th>Lost at 100 blocks</th></tr></thead><tbody><tr><td>GregTech's</td><td>1</td><td>10%</td></tr><tr><td>Lumen Bridge</td><td>4</td><td>5%</td></tr><tr><td>At x4, on magic</td><td>16</td><td>1.25%</td></tr></tbody></table></div>
+<div class="wide"><table><thead><tr><th></th><th>Packets a tick</th><th>Lost at 100 blocks</th></tr></thead><tbody><tr><td>Lumen Bridge</td><td>4</td><td>5%</td></tr><tr><td>At x4, on magic</td><td>16</td><td>1.25%</td></tr></tbody></table></div>
 <p>The loss grows with the distance. A <strong>voltage core</strong> lets it take EV and more. The receiver still takes no more amps than it can.</p>
 <h2 id="another-dimension">Another dimension</h2>
 <p>Put a <strong>block of osmiridium</strong> right under the bridge and write the dimension as a fourth number: <code>120, 64, -300, -1</code>. It counts as a hundred times the distance.</p>
