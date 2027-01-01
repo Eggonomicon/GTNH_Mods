@@ -10,6 +10,8 @@ compressed-chest 2.28.0
 menus 2.29.0
 arcane_librarium 2.30.0
 crimson_chalice 2.30.0
+manaspring_grove 2.31.0
+howto-mana 2.31.0
 arcane_lectern 2.30.0
 sides 2.30.0
 howto-enchant 2.30.0

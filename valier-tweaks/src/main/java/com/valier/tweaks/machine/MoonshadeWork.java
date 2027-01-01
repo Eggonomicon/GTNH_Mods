@@ -77,6 +77,7 @@ final class MoonshadeWork extends DrawerWork {
             c.mana = mana;
             c.plain = plain;
             c.empties = empties;
+            c.lent.addAll(lent);
             c.in.put(item + "@" + meta, new ItemStack(was.getItem(), was.stackSize, meta));
             return c;
         }
@@ -294,7 +295,6 @@ final class MoonshadeWork extends DrawerWork {
         int now = crafts.size() + (Blood.here() ? Blood.size() : 0) + (AlchemyLists.Flora.here() ? AlchemyLists.Flora.size() : 0) + (AlchemyLists.Tablet.here() ? AlchemyLists.Tablet.size() : 0);
         if (now == size) return;
         List<Brew> l = new ArrayList<>();
-        Set<String> exact = new HashSet<>();
         wild.clear();
         for (Object o : crafts) if (o instanceof CrucibleRecipe) {
             CrucibleRecipe r = (CrucibleRecipe) o;
@@ -354,17 +354,7 @@ final class MoonshadeWork extends DrawerWork {
         if (AlchemyLists.Flora.here()) theirs(l, "Botania's brews and petals", () -> AlchemyLists.Flora.read());
         theirs(l, "the potions", () -> AlchemyLists.Potions.read());
         if (AlchemyLists.Tablet.here()) theirs(l, "Valier Magic's exchanges", () -> AlchemyLists.Tablet.read());
-        for (Brew b : l) for (String k : b.in.keySet()) if (!k.endsWith("@" + OreDictionary.WILDCARD_VALUE)) exact.add(k.substring(0, k.indexOf('@')));
-        for (int at = 0; at < l.size(); at++) { // what it adds is looked at too
-            Brew b = l.get(at);
-            for (String k : new ArrayList<>(b.in.keySet())) if (k.endsWith("@" + OreDictionary.WILDCARD_VALUE)) {
-                String item = k.substring(0, k.lastIndexOf('@'));
-                ItemStack was = b.in.remove(k);
-                if (exact.contains(item)) for (int i = 1; i < 16; i++) l.add(b.with(item, was, i)); // some of them have recipes of their own: one for each
-                else wild.add(item); // any of them counts as the first
-                b.in.put(item + "@0", new ItemStack(was.getItem(), was.stackSize, 0));
-            }
-        }
+        wild.addAll(any(l));
         Set<net.minecraftforge.fluids.Fluid> pours = new HashSet<>();
         for (Brew b : l) for (FluidStack f : b.fluid) pours.add(f.getFluid());
         if (Blood.here()) pours.add(Blood.fluid());
@@ -382,6 +372,23 @@ final class MoonshadeWork extends DrawerWork {
         byTag = tags;
         fluids = pours;
         if (MachineProfile.loaded()) size = now;
+    }
+
+    /** Parts of any kind: where some kinds have recipes of their own, one recipe for each; the others count as their first. */
+    static Set<String> any(List<Brew> l) {
+        Set<String> exact = new HashSet<>(), wild = new HashSet<>();
+        for (Brew b : l) for (String k : b.in.keySet()) if (!k.endsWith("@" + OreDictionary.WILDCARD_VALUE)) exact.add(k.substring(0, k.indexOf('@')));
+        for (int at = 0; at < l.size(); at++) { // what it adds is looked at too
+            Brew b = l.get(at);
+            for (String k : new ArrayList<>(b.in.keySet())) if (k.endsWith("@" + OreDictionary.WILDCARD_VALUE)) {
+                String item = k.substring(0, k.lastIndexOf('@'));
+                ItemStack was = b.in.remove(k);
+                if (exact.contains(item)) for (int i = 1; i < 16; i++) l.add(b.with(item, was, i)); // some of them have recipes of their own: one for each
+                else wild.add(item); // any of them counts as the first
+                b.in.put(item + "@0", new ItemStack(was.getItem(), was.stackSize, 0));
+            }
+        }
+        return wild;
     }
 
     private static int gives(Brew b, String out) {

@@ -40,6 +40,7 @@ public final class HallFx {
             case CHALICE:
                 return 10;
             case MOONSHADE:
+            case GROVE:
                 return 12;
             case STARWELL:
             case PILLAR:
@@ -56,7 +57,7 @@ public final class HallFx {
 
     /** Those with a light that never quite goes out. */
     private static boolean rests(GrandKind k) {
-        return k == GrandKind.LIBRARIUM || k == GrandKind.CHALICE;
+        return k == GrandKind.LIBRARIUM || k == GrandKind.CHALICE || k == GrandKind.GROVE;
     }
 
     static void draw(TileGrandMachine b, double x, double y, double z, float partial) {
@@ -124,6 +125,9 @@ public final class HallFx {
                     break;
                 case CHALICE:
                     chalice(t, time, boost, detail, b, b.shownStar == 0 ? -1 : since(b, time, partial));
+                    break;
+                case GROVE:
+                    grove(t, time, boost, detail, b, f, b.shownStar == 0 ? -1 : since(b, time, partial));
                     break;
                 case MOONSHADE:
                     moonshade(t, time, boost, detail, b, f);
@@ -379,6 +383,119 @@ public final class HallFx {
         if (detail > 0) for (int i = 0; i < 60; i++) { // sparks thrown out
             double a = i * 2.4, v = 8 + 20 * noise(i * 19), up = 8 + 14 * noise(i * 23);
             board(t, STAR, v * w * Math.cos(a), 2 + up * w - 14 * w * w, v * w * Math.sin(a), .8 * fade, i % 4 == 0 ? violet : c, fade);
+        }
+    }
+
+    /**
+     * 2.31.0: an island that floats on light. Its spring shines as it is full, two falls of light run from it into the
+     * hall, a blossom opens beside it for each kind it has eaten of late, petals drift upward, and the gate of leaves
+     * opens while the elves trade.
+     */
+    private static void grove(Tessellator t, double time, int boost, int detail, TileGrandMachine b, ForgeDirection f, double since) {
+        boolean on = b.shownFire;
+        int cyan = 0x28B8FF, pale = 0xBFF4FF, green = 0x38E860, rose = 0xFF74BC, c = b.shownTint == 0 ? cyan : b.shownTint, bloom = Math.min(8, b.shownMany >> 4);
+        double full = Math.min(1, (b.shownMany & 15) / 14.0), breath = .5 + .5 * Math.sin(time * .05), flare = since < 0 || since > 40 ? 0 : 1 - since / 40;
+        double sx = at(f, 0, -.375, true), sz = at(f, 0, -.375, false), y = 3.53;
+        // the spring
+        flat(t, GLOW, sx, y - .02, sz, 1.75, 0, cyan, .5 + .5 * full);
+        flat(t, SPLASH, sx, y, sz, 1.08, time * .5, pale, .35 + .5 * full);
+        flat(t, SPLASH, sx, y + .01, sz, .9, -time * .8, c, .3 + .5 * full);
+        for (int i = 0; i < 2; i++) { // rings that spread on it
+            double p = (time * .011 + i * .5) % 1;
+            flat(t, SHOCK, sx, y + .02, sz, 1.12 * p, 0, 0xFFFFFF, .7 * (1 - p));
+        }
+        board(t, GLOW, sx, y + .55, sz, 1.5 + .25 * breath + 1.6 * flare, on ? c : cyan, .22 + .2 * full + .4 * flare);
+        board(t, STAR, sx, 4.15, sz, .5 + .1 * breath, 0xFFFFFF, .5 + .4 * full);
+        // the well that bears it
+        flat(t, RUNES, 0, .95, 0, 1.95, time * (on ? .9 : .25), cyan, on ? .95 : .55);
+        flat(t, GLOW, 0, .93, 0, 1.9, 0, cyan, .5 + .2 * breath);
+        beam(t, 0, .92, 0, 1.1, .95, cyan, .2 + .1 * breath, time * .015);
+        board(t, GLOW, 0, 1.5, 0, 1.3 + .15 * breath, cyan, .4);
+        // the two falls
+        double run = time * (on ? .035 : .018), strong = .35 + .65 * full;
+        for (int s = -1; s < 2; s += 2) {
+            double bx = at(f, 2.81 * s, -.375, true), bz = at(f, 2.81 * s, -.375, false);
+            int steps = detail == 0 ? 5 : 11;
+            for (int q = 0; q < (detail == 0 ? 1 : 3); q++) {
+                double[] was = null;
+                for (int i = 0; i <= steps; i++) {
+                    double u = i / (double) steps, out = 2.7 + .13 * Math.sin(Math.min(1, u * 3) * Math.PI / 2), side = -.375 + (q - 1) * .14 * (detail == 0 ? 0 : 1) + .03 * Math.sin(u * 9 + time * .2 + q * 2);
+                    double[] now = { at(f, out * s, side, true), 3.5 - 2.58 * u * (.35 + .65 * u), at(f, out * s, side, false) };
+                    double wave = .55 + .45 * Math.sin(u * 16 - run * 22 + q * 1.9);
+                    if (was != null) line(t, was, now, .1 + .05 * wave, q == 1 ? pale : cyan, strong * (.45 + .55 * wave));
+                    was = now;
+                }
+            }
+            flat(t, GLOW, bx, .96, bz, .75, 0, cyan, .5 + .4 * full);
+            double p = (time * .03 + .5 * s) % 1;
+            flat(t, SHOCK, bx, .97, bz, .15 + .4 * p, 0, 0xFFFFFF, .8 * (1 - p) * strong);
+            board(t, WISP, bx, 1.1, bz, .5 + .06 * Math.sin(time * .2 + s), pale, .4 * strong);
+            if (detail == 2) for (int i = 0; i < 7; i++) { // spray
+                double w = (time * (.03 + .01 * noise(i)) + noise(i * 7 + s)) % 1, a = i * 2.4 + s;
+                board(t, STAR, bx + .42 * w * Math.cos(a), .98 + 1.3 * w * (1 - w), bz + .42 * w * Math.sin(a), .07, pale, strong * (1 - w));
+            }
+        }
+        // a blossom for each kind it has eaten
+        for (int i = 0; i < 8; i++) {
+            double a = (i + .5) * Math.PI / 4, px = sx + 1.63 * Math.cos(a), pz = sz + 1.63 * Math.sin(a);
+            if (i >= bloom) continue;
+            double beat = .5 + .5 * Math.sin(time * .08 + i * .9);
+            int hue = i % 3 == 0 ? rose : i % 3 == 1 ? 0xFFD060 : 0xB07CFF;
+            board(t, GLOW, px, 3.85, pz, .42 + .08 * beat, hue, .55);
+            if (detail > 0) for (int q = 0; q < 5; q++) {
+                double w = q * 1.2566 + time * .02 + i;
+                tumble(t, PETAL, px + .13 * Math.cos(w), 3.82 + .02 * beat, pz + .13 * Math.sin(w), .14, w, hue, .95);
+            }
+            board(t, STAR, px, 3.88, pz, .15 + .04 * beat, 0xFFF6D8, 1);
+        }
+        // the gate
+        boolean elves = on && c == green;
+        double gate = elves ? 1 : .28;
+        double gx = at(f, 0, 2, true), gz = at(f, 0, 2, false);
+        int bars = detail == 0 ? 5 : 13;
+        for (int i = 0; i < bars; i++) { // a curtain of light between its posts
+            double q = -1 + 2 * (i + .5) / bars, top = 5.1 + 1.25 * Math.sqrt(1 - q * q), ripple = .5 + .5 * Math.sin(time * (elves ? .16 : .05) + i * 1.1);
+            line(t, new double[] { at(f, 1.2 * q, 2, true), 3.45, at(f, 1.2 * q, 2, false) }, new double[] { at(f, 1.2 * q, 2, true), top, at(f, 1.2 * q, 2, false) }, 1.35 / bars, i % 3 == 0 ? 0xD8FFC8 : green, gate * (.3 + .45 * ripple));
+        }
+        board(t, GLOW, gx, 4.8, gz, 1.5 + .2 * breath, green, .5 * gate);
+        if (elves) {
+            board(t, STAR, gx, 4.8, gz, 1 + .25 * breath, 0xF0FFE0, .9);
+            for (int i = 0; i < (detail == 2 ? 22 : 8); i++) { // what comes through it
+                double p = (time * (.009 + .004 * noise(i * 5)) + noise(i * 3)) % 1, q = (noise(i * 11) - .5) * 1.8, back = 2 - 2.3 * p;
+                board(t, i % 3 == 0 ? LEAF : STAR, at(f, q * (1 - .5 * p), back, true), 4 + 1.7 * noise(i * 13) - .4 * p, at(f, q * (1 - .5 * p), back, false), i % 3 == 0 ? .13 : .1, i % 2 == 0 ? green : 0xF4FFC0, Math.sin(p * Math.PI));
+            }
+        }
+        if (flare > 0) { // something is done: the spring leaps, and blossom flies
+            double w = 1 - flare;
+            flat(t, SHOCK, sx, y + .04, sz, .6 + 3 * Math.sqrt(w), 0, c, flare);
+            flat(t, SHOCK, sx, y + .05, sz, .3 + 2.2 * Math.sqrt(w), 0, 0xFFFFFF, flare);
+            beam(t, sx, y, sz, 7, .45 * flare + .05, c, .8 * flare, time * .05);
+            int drops = detail == 2 ? 30 : 10;
+            for (int i = 0; i < drops; i++) {
+                double a = i * 2.4, v = .4 + 1.5 * noise(i * 19), up = 1.6 + 1.6 * noise(i * 23);
+                board(t, DROP, sx + v * w * Math.cos(a), y + 4 * up * w * (1 - w), sz + v * w * Math.sin(a), .1 + .05 * noise(i * 3), i % 4 == 0 ? 0xFFFFFF : c, 1);
+            }
+        }
+        if (detail == 0) return;
+        for (int x = -1; x < 2; x += 2) for (int z = -1; z < 2; z += 2) { // its four stones bear it up
+            double px = 3.5 * x, pz = 3.5 * z;
+            board(t, GLOW, px, 3.97, pz, .55 + .1 * Math.sin(time * .1 + x + 2 * z), cyan, .7);
+            if (on) for (int q = 0; q < 2; q++) line(t, new double[] { px, 3.97, pz }, new double[] { 2.1 * x * .9, 2.6, 2.1 * z * .9 }, .05 + .05 * q, q == 0 ? 0xFFFFFF : cyan, (.3 + .4 * Math.max(0, Math.sin(time * .2 + x * 2 + z))) / (1 + q));
+        }
+        int petals = (detail == 2 ? 26 + 5 * bloom : 12) + (on ? 10 * boost : 0);
+        for (int i = 0; i < petals; i++) { // petals that drift upward
+            double p = (time * (.0028 + .0016 * noise(i) + (on ? .0008 * boost : 0)) + noise(i * 7 + 3)) % 1, a = i * 2.4 + p * (4 + 2 * noise(i * 5)), r = 1 + 2.5 * noise(i * 11) * (1 - .45 * p);
+            tumble(t, i % 6 == 5 ? LEAF : PETAL, r * Math.cos(a), 3.5 + 6.2 * p, r * Math.sin(a), .1 + .05 * noise(i * 3), time * (.04 + .04 * noise(i * 13)) + i, i % 6 == 5 ? green : i % 3 == 0 ? 0xFFE6F2 : rose,
+                Math.min(1, 5 * Math.sin(p * Math.PI)) * .9);
+        }
+        if (detail < 2) return;
+        for (int i = 0; i < (on ? 34 : 18); i++) { // motes that rise from the well past the island
+            double p = (time * (.005 + .004 * noise(i * 7)) + noise(i * 13)) % 1, a = i * 2.4 + p * 2, r = 1.2 + 2.2 * Math.sin(Math.min(1, p * 1.6) * Math.PI / 2);
+            board(t, STAR, r * Math.cos(a), 1 + 4.2 * p, r * Math.sin(a), .07 + .05 * noise(i), i % 4 == 0 ? 0xFFF0B0 : cyan, Math.sin(p * Math.PI));
+        }
+        for (int i = 0; i < 14; i++) { // fireflies among the leaves
+            double w = time * (.012 + .01 * noise(i * 17)) + i * 5.1, blink = Math.pow(.5 + .5 * Math.sin(time * .1 + i * 2.7), 3);
+            board(t, STAR, 2.6 * Math.sin(w) * Math.cos(i), 3.9 + 1.6 * noise(i * 19), 2.6 * Math.cos(w * .8 + i), .13, 0xF4FF9A, blink);
         }
     }
 

@@ -84,6 +84,8 @@ final class GrandCrafting {
                 return new Object[] { 2, EverbloomWork.donor(), ItemList.Electric_Pump_MV };
             case LIBRARIUM:
                 return new Object[] { 3, LibraryWork.donor(), LibraryWork.inks() };
+            case GROVE:
+                return new Object[] { 2, GroveWork.donor(), GroveWork.altar() };
             case CHALICE:
                 return new Object[] { 2, ChaliceWork.donor(), ItemList.Electric_Pump_MV };
             case MOONSHADE:
@@ -1015,7 +1017,7 @@ final class GrandCrafting {
             }
             if (k.ley() && !LeyWork.available() || k == GrandKind.PILLAR && !PillarWork.available() || k == GrandKind.STARFALL && !StarfallWork.available()
                 || k == GrandKind.EVERBLOOM && !EverbloomWork.available() || k == GrandKind.MOONSHADE && !MoonshadeWork.available()
-                || k == GrandKind.LIBRARIUM && !LibraryWork.available() || k == GrandKind.CHALICE && !ChaliceWork.available()) continue;
+                || k == GrandKind.LIBRARIUM && !LibraryWork.available() || k == GrandKind.CHALICE && !ChaliceWork.available() || k == GrandKind.GROVE && !GroveWork.available()) continue;
             if (k == GrandKind.QUANTUM && !QuantumWork.available() || k == GrandKind.ARENA && !ArenaWork.available() || k == GrandKind.DECAY && !DecayWork.available() || k == GrandKind.SMELTERY && !SmelteryWork.available()
                 || k == GrandKind.PLASMA && !PlasmaWork.available() || k == GrandKind.COLLIDER && !CollideWork.available() || k == GrandKind.CHIPWORKS && !ChipWork.available() || k == GrandKind.STILLPOINT && !StillWork.available() || k == GrandKind.STARDOCK && !DockWork.available() || k == GrandKind.DAYSTAR && !DaystarWork.available() || k == GrandKind.ECLIPSE && !EclipseWork.available() || k == GrandKind.CROWN && !CrownWork.available()) continue;
             Object[] o = of(k);

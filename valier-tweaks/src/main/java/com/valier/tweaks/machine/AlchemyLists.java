@@ -71,7 +71,7 @@ final class AlchemyLists {
                 many.merge(axis((String) o), l.size(), Math::min);
             }
             int all = 1;
-            for (int n : many.values()) all = Math.min(96, all * n);
+            for (int n : many.values()) all = Math.min(inputs.size() == 1 ? 1024 : 96, all * n);
             List<List<ItemStack>> ways = new ArrayList<>();
             for (int w = 0; w < all; w++) {
                 Map<String, Integer> at = new HashMap<>();
@@ -118,6 +118,12 @@ final class AlchemyLists {
                     }
                 }
             }
+            petals(l);
+            exchanges(l);
+            return l;
+        }
+
+        static void petals(List<Brew> l) {
             for (Object o : BotaniaAPI.petalRecipes) {
                 RecipePetals r = (RecipePetals) o;
                 if (MoonshadeWork.ok(r.getOutput())) for (List<ItemStack> in : ways(r.getInputs())) {
@@ -126,6 +132,9 @@ final class AlchemyLists {
                     if (MoonshadeWork.need(b, in.toArray(new ItemStack[0]))) l.add(b);
                 }
             }
+        }
+
+        static void exchanges(List<Brew> l) {
             for (Object o : BotaniaAPI.manaInfusionRecipes) {
                 RecipeManaInfusion r = (RecipeManaInfusion) o;
                 if (r.isAlchemy() && MoonshadeWork.ok(r.getOutput())) for (List<ItemStack> in : ways(Collections.singletonList(r.getInput()))) {
@@ -135,10 +144,9 @@ final class AlchemyLists {
                     if (MoonshadeWork.need(b, in.toArray(new ItemStack[0]))) l.add(b);
                 }
             }
-            return l;
         }
 
-        private static List<IManaPool> pools(TileSoloMachine m) {
+        static List<IManaPool> pools(TileSoloMachine m) {
             List<IManaPool> l = new ArrayList<>();
             for (ForgeDirection d : ForgeDirection.VALID_DIRECTIONS) {
                 int x = m.xCoord + d.offsetX, y = m.yCoord + d.offsetY, z = m.zCoord + d.offsetZ;

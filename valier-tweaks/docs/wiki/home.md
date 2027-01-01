@@ -45,6 +45,10 @@ Not on the server yet. The machines below come with the next update.
 - Every multiblock has a light of its own when magic drives it.
 - Tagged barrels keep up with every machine, a big turbine on full overclock too.
 
+## Coming in 2.31.0
+
+- [Manaspring Grove](manaspring_grove.md): mana from food and fuel, and all Botania makes of it.
+
 ## Multiblocks
 
 GROUPS

@@ -2103,5 +2103,175 @@ def chalice():
                    '....########....', '.....######.....', '.......##.......', '......####......', '.......##.......', '.......##.......', '.....######.....', '....########....'])
 
 
-for hall in (librarium, chalice):
+def moss(x, y):
+    """Short grass with a flower here and there."""
+    v, f = grain(x, y), grain(x, y, 9)
+    if f > .485: return (255, 240, 170) if (x + y) % 2 else (190, 240, 255)
+    blade = .16 * ((x * 5 + y * 3) % 7 < 2) - .12 * ((x * 3 + y * 7) % 11 < 3)
+    k = 1 + .5 * v + blade
+    return (44 * k, 122 * k, 62 * k)
+
+
+def rock(x, y):
+    """Pale living rock, in rough layers."""
+    lay = (y + int(2.4 * math.sin(x / 32 * 2 * math.pi) + 1.4 * math.sin(x / 32 * 6 * math.pi))) % 8
+    k = (.62 if lay == 0 else 1.12 if lay == 1 else .94) + .26 * grain(x, y) - .2 * (grain(x // 3, y // 8, 4) > .36)
+    return (132 * k, 128 * k, 150 * k)
+
+
+def grove():
+    """2.31.0: an island afloat over a well of light, with a spring of mana on it, trees in blossom, and a gate of leaves that opens when the elves trade."""
+    skin('grove_moss', moss)
+    skin('grove_rock', rock)
+    m = Model('manaspring_grove', 9, 8, 9, 0x58E0FF)
+    c, cyan, green, gold, rose = 72, 0x28B8FF, 0x4CF07A, 0xFFD98A, 0xFF7CC4
+    m.plate(144, 144)
+    m.panel(c)
+    dais(m, c, ((9, 11.4, 56, 'hull'), (11.4, 13.6, 42, 'hull_dark')), 36)
+    # the well the island hangs over
+    m.tube('gold', Y, c, 0, c, 13.4, 15.4, 27, inner=23, sides=32)
+    m.tube('chamber_void', Y, c, 0, c, 13, 14, 23.4, sides=32)
+    m.part = 3
+    m.tube('glow', Y, c, 0, c, 14, 14.4, 15, inner=12.6, sides=32, light=cyan)
+    m.part = 0
+    for k in range(12):
+        a = k * math.pi / 6
+        m.box('rune', c + 34.5 * math.cos(a) - 1.8, 13.2, c + 34.5 * math.sin(a) - 1.8, c + 34.5 * math.cos(a) + 1.8, 14.2, c + 34.5 * math.sin(a) + 1.8, light=cyan if k % 3 else gold)
+    # two basins where the falls come down
+    for s in (-1, 1):
+        x = c + s * 45
+        m.tube('grove_rock', Y, x, 0, c - 6, 9, 16, 10.6, 9.6, inner=7.4, sides=14)
+        m.tube('gold', Y, x, 0, c - 6, 15.4, 16.8, 9.8, inner=7.6, sides=14)
+        m.part = 3
+        m.tube('glow', Y, x, 0, c - 6, 14, 14.6, 7.4, sides=14, light=cyan)
+        m.part = 0
+    # four standing stones hold it up with their light
+    for x in (12, 132):
+        for z in (12, 132):
+            dx, dz = (1 if x < c else -1), (1 if z < c else -1)
+            m.box('hull_dark', x - 8, 9, z - 8, x + 8, 15, z + 8)
+            m.box('gold', x - 8.4, 14, z - 8.4, x + 8.4, 15.8, z + 8.4)
+            for q in range(7):
+                r = 5.8 - .42 * q
+                m.box('grove_rock', x - r + dx * .7 * q, 15 + 5.6 * q, z - r + dz * .7 * q, x + r + dx * .7 * q, 20.8 + 5.6 * q, z + r + dz * .7 * q)
+            m.box('gold', x - 5.6 + dx * 1.6, 27.4, z - 5.6 + dz * 1.6, x + 5.6 + dx * 1.6, 29, z + 5.6 + dz * 1.6)
+            m.box('rune', x - 1.8 + dx * .8, 18, z - 5.9, x + 1.8 + dx * .8, 25, z + 5.9, light=cyan)
+            m.box('grove_moss', x - 4 + dx * 4, 53.6, z - 4 + dz * 4, x + 4 + dx * 4, 55.4, z + 4 + dz * 4)
+            m.part = 3
+            m.crystal('glow', x + dx * 4, 58, 69, z + dz * 4, 2.6, cyan)
+            m.part = 0
+            for (ox, oz) in ((-5, 2), (4, -5)):
+                m.box('verdant_bough', x + ox - 2.6, 9.4, z + oz - 2.6, x + ox + 2.6, 13 + abs(ox), z + oz + 2.6)
+    # the island: living rock that tapers to a point, moss on it
+    prof = [(20, 2), (25, 7), (30, 12.5), (35, 20), (40, 28.5), (44.6, 36), (48.6, 41.6), (52, 44)]
+    for (y0, r0), (y1, r1) in zip(prof, prof[1:]):
+        m.tube('grove_rock', Y, c, 0, c, y0, y1, r0, r1, sides=18)
+    for k in range(26): # rough lumps of it
+        a, u = k * 2.39996, .12 + .8 * ((k * 7) % 13) / 13
+        y = 24 + 26 * u
+        r = 5 + 35 * u ** 1.15
+        w = 3 + 2.4 * ((k * 5) % 7) / 7
+        x, z = c + r * math.cos(a), c + r * math.sin(a)
+        m.box('grove_rock', x - w, y - 1.3 * w, z - w, x + w, y + w, z + w, turn=[Y, x, 0, z, 37 * k])
+    for k in range(9): # roots, and stones of light between them
+        a, r = k * 2 * math.pi / 9 + .2, 15 + 11 * (k % 3) / 2
+        x, z, y = c + r * math.cos(a), c + r * math.sin(a), 30 + .62 * r
+        for q in range(4):
+            m.tube('timber', Y, x + 1.1 * math.sin(k + q * 1.7), 0, z + 1.1 * math.cos(k * 2 + q * 1.3), y - 3.6 * (q + 1), y - 3.6 * q + .8, 1.25 - .26 * q, 1.5 - .26 * q, sides=6)
+        a += math.pi / 9
+        m.crystal('glow', c + (r + 2) * math.cos(a), y - 9 - 2 * (k % 2), y, c + (r + 2) * math.sin(a), 1.7, cyan if k % 3 else green)
+    m.tube('grove_moss', Y, c, 0, c, 52, 54.4, 45, 43.6, sides=18)
+    for k in range(18): # its edge hangs over
+        a, h = (k + .5) * math.pi / 9, 2.4 + 3.4 * ((k * 5) % 7) / 7
+        if k in (17, 8, 9, 0): continue
+        x, z = c + 42.6 * math.cos(a), c + 42.6 * math.sin(a)
+        m.box('verdant_bough', x - 1.6, 53 - h, z - 7, x + 1.6, 54, z + 7, turn=[Y, x, 0, z, -math.degrees(a)])
+    # the spring: a ring of stones, a lip of gold, and channels to the two falls
+    sz = c - 6
+    m.tube('grove_rock', Y, c, 0, sz, 53.6, 57.6, 24, 22.6, inner=18, sides=24)
+    m.tube('gold', Y, c, 0, sz, 57, 58.6, 21.4, inner=18.2, sides=24)
+    m.tube('chamber_void', Y, c, 0, sz, 54, 55, 18.4, sides=24)
+    for k in range(12):
+        a = (k + .5) * math.pi / 6
+        m.box('grove_rock', c + 22.6 * math.cos(a) - 2.4, 53.6, sz + 22.6 * math.sin(a) - 2.4, c + 22.6 * math.cos(a) + 2.4, 58.4 + 1.2 * (k % 3), sz + 22.6 * math.sin(a) + 2.4, turn=[Y, c + 22.6 * math.cos(a), 0, sz + 22.6 * math.sin(a), 30 * k + 15])
+    for s in (-1, 1):
+        x0, x1 = sorted((c + s * 19, c + s * 45))
+        m.box('grove_rock', x0, 53.6, sz - 5, x1, 56.8, sz - 3.2)
+        m.box('grove_rock', x0, 53.6, sz + 3.2, x1, 56.8, sz + 5)
+        m.part = 3
+        m.box('glow', x0, 55.4, sz - 3.2, x1, 56, sz + 3.2, cyan)
+        m.part = 0
+    # a flower of crystal stands in the spring
+    m.tube('gold', Y, c, 0, sz, 55, 60, 3.4, 1.4, sides=10)
+    m.part = 2
+    m.m[2] = [0, Y, c, 0, sz, .9]
+    m.crystal('glow', c, 60, 73, sz, 2.8, cyan)
+    for k in range(6):
+        a = k * math.pi / 3
+        for q in range(3):
+            m.crystal('lens' if q == 1 else 'bloom_petal', c + (2.6 + 1.7 * q) * math.cos(a), 59.6 + 1.5 * q, 65 + 1.9 * q, sz + (2.6 + 1.7 * q) * math.sin(a), 1.25)
+    m.part = 0
+    # the gate of leaves behind it
+    gz, half, spring = c + 32, 23, 82
+    arch = [(c - half * math.cos(math.pi * k / 14), spring + 24 * math.sin(math.pi * k / 14)) for k in range(15)]
+    for s in (-1, 1):
+        x = c + s * half
+        m.tube('grove_rock', Y, x, 0, gz, 53.6, 58, 6, 4.6, sides=10)
+        m.tube('timber', Y, x, 0, gz, 57, spring + 1, 3.6, 2.9, sides=10)
+        for y in (62, 73):
+            m.tube('gold', Y, x, 0, gz, y, y + 1.6, 4.1, sides=10)
+        m.crystal('glow', x, 64.6, 72.4, gz - 3.2, 1.5, green)
+    for a, b in zip(arch, arch[1:]):
+        bar(m, 'timber', a[0], a[1], b[0], b[1], gz - 2.8, gz + 2.8, 5.4)
+        bar(m, 'gold', a[0], a[1], b[0], b[1], gz - 3.3, gz + 3.3, 1.2)
+    for k, (x, y) in enumerate(arch): # leaves all over it, blossom between them
+        r = 4.2 + 1.5 * ((k * 5) % 4) / 3
+        ox, oy = (x - c) / half * 2.6, (y - spring) / 24 * 2.6
+        m.box('verdant_bough', x + ox - r, y + oy - r * .8, gz - r, x + ox + r, y + oy + r * .8, gz + r, turn=[Z, x + ox, y + oy, 0, 25 * k])
+        if k % 2: ball(m, 'bloom_petal', x + ox * 1.9, y + oy * 1.9, gz - 3.8, 2.5, n=4, sides=8)
+    for s in (-1, 1):
+        for q in range(4):
+            m.box('verdant_bough', c + s * half - 4.4, 59 + 6.4 * q, gz - 4 + (q % 2) * 3, c + s * half + 4.4, 62.4 + 6.4 * q, gz + 1.6 + (q % 2) * 3)
+    m.part = 3
+    m.crystal('glow', c, spring + 25, spring + 35, gz, 2.8, gold)
+    m.part = 0
+    # two trees in blossom
+    for s, z, h in ((-1, c + 14, 22), (1, c + 12, 18)):
+        x = c + s * 33
+        for q in range(5):
+            m.tube('timber', Y, x + s * .8 * q * q / 4, 0, z + .5 * q, 54 + h * q / 5, 54.6 + h * (q + 1) / 5, 2.6 - .3 * q, 2.3 - .3 * q, sides=8)
+        for k, (ox, oy, oz, r) in enumerate(((0, 2, 0, 8), (-5, -1, 3, 5.6), (5, -.6, -3, 5.8), (1, 6, 1, 5.6), (-1, 0, -6, 4.8))):
+            ball(m, 'verdant_bough' if k == 1 else 'bloom_petal', x + s * 3 + ox, 54 + h + oy, z + 2 + oz, r, n=6, sides=10)
+    # tufts, stones and toadstools on the moss
+    for k in range(22):
+        a, r = k * 2.39996 + .7, 29 + 11 * ((k * 3) % 5) / 4
+        x, z = c + r * math.cos(a), c + r * math.sin(a)
+        if abs(z - sz) < 8 or (z > gz - 9 and abs(x - c) < 30) or math.hypot(x - c, z - sz) < 27: continue
+        if k % 3 == 0: m.box('verdant_bough', x - 2.2, 54, z - 2.2, x + 2.2, 57.4, z + 2.2, turn=[Y, x, 0, z, 40 * k])
+        elif k % 3 == 1:
+            m.tube('book_page', Y, x, 0, z, 54, 57, .8, sides=6)
+            m.tube('glow', Y, x, 0, z, 56.6, 58.4, 2.4, .6, sides=8, light=(rose, cyan, gold)[k % 9 // 3])
+        else: m.box('grove_rock', x - 2, 54, z - 1.6, x + 2, 56, z + 1.6, turn=[Y, x, 0, z, 25 * k])
+    # small islands that go round the great one
+    m.part = 1
+    m.m[1] = [0, Y, c, 0, c, .25]
+    for k, (r, y, w) in enumerate(((56, 70, 6), (58, 84, 4.6), (54, 62, 4.2), (57, 92, 3.8))):
+        a = k * math.pi / 2 + .5
+        x, z = c + r * math.cos(a), c + r * math.sin(a)
+        for q in range(3):
+            m.tube('grove_rock', Y, x, 0, z, y - 2.6 * (q + 1), y - 2.6 * q, w * (.66 - .3 * q), w * (.96 - .3 * q), sides=9)
+        m.tube('grove_moss', Y, x, 0, z, y, y + 1.3, w, w * .9, sides=9)
+        m.crystal('glow', x, y - 14, y - 7, z, 1.1, cyan)
+        if k % 2 == 0:
+            m.tube('timber', Y, x, 0, z, y + 1, y + 6, .9, sides=6)
+            ball(m, 'bloom_petal', x, y + 8, z, 3.4, n=5, sides=8)
+        else: m.crystal('glow', x, y + 1, y + 7, z, 1.3, (rose, gold)[k // 2])
+    m.part = 0
+    m.crown([(x, 16, z - 10, 1.1) for x in (12, 132) for z in (12, 132)])
+    m.save()
+    glyph(m.name, ['.......##.......', '......####......', '......#++#......', '..##..#++#..##..', '..#+#.#++#.#+#..', '..#++##++##++#..', '...#++#++#++#...', '....#++++++#....',
+                   '.....######.....', '................', '..############..', '.#++++++++++++#.', '..############..', '....#++++++#....', '......####......', '.......##.......'])
+
+
+for hall in (grove,):
     hall()

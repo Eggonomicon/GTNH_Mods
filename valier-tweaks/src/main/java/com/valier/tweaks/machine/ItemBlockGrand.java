@@ -393,6 +393,12 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "Exalt goes past the highest level: one more with an EV core, two with LuV, three with UV.");
             return;
         }
+        if (k == GrandKind.GROVE) {
+            tip.add(g + "MV+ | Botania's pool, altar, petals, Pure Daisy and elven trades in one hall. It makes its own mana.");
+            tip.add(l + "It eats food, fuel from coal up, leaves and flowers. Eight kinds in turn bring it into full bloom, and bloom makes more mana.");
+            tip.add(l + "The same food again and again counts for less. Runes are lent, not used up. Fill pools gives its mana to pools that touch the controller.");
+            return;
+        }
         if (k == GrandKind.CHALICE) {
             tip.add(g + "MV+ | Blood Magic's altar at every tier and the Ritual of Binding, up to 64 at once.");
             tip.add(l + "Life essence from its tank, then from your own network. Fill network pours the tank into it, no orb needed.");

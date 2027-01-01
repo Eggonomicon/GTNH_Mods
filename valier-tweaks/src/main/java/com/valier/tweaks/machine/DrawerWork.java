@@ -31,6 +31,8 @@ abstract class DrawerWork extends GrandWork {
         /** By {@link #part}: the item and how many. */
         final Map<String, ItemStack> in = new LinkedHashMap<>();
         final List<FluidStack> fluid = new ArrayList<>();
+        /** Those of its parts that are only lent: one set is enough for any number, and stays in the drawers. */
+        final java.util.Set<String> lent = new java.util.HashSet<>();
         int tier;
 
         /** EU for one, but for what depends on the machine. */
@@ -95,7 +97,7 @@ abstract class DrawerWork extends GrandWork {
         long n = 0;
         for (ItemStack w : make) if (w != null) for (Row r : of(w)) {
             ItemStack i = r.in.get(part);
-            if (i != null) n = Math.max(n, Math.max(2L * i.stackSize, Math.min(STOCK, (long) i.stackSize * LANES)));
+            if (i != null) n = Math.max(n, r.lent.contains(part) ? i.stackSize : Math.max(2L * i.stackSize, Math.min(STOCK, (long) i.stackSize * LANES)));
         }
         return (int) Math.min(1 << 30, n);
     }
@@ -257,7 +259,10 @@ abstract class DrawerWork extends GrandWork {
     /** How many its parts and fluids are enough for. */
     private static int enough(TileGrandMachine m, Row r, Map<String, Long> t) {
         long n = LANES;
-        for (Map.Entry<String, ItemStack> e : r.in.entrySet()) n = Math.min(n, t.getOrDefault(e.getKey(), 0L) / e.getValue().stackSize);
+        for (Map.Entry<String, ItemStack> e : r.in.entrySet()) {
+            long sets = t.getOrDefault(e.getKey(), 0L) / e.getValue().stackSize;
+            if (sets < 1 || !r.lent.contains(e.getKey())) n = Math.min(n, sets);
+        }
         for (FluidStack f : r.fluid) if (n > 0) n = Math.min(n, pours(m, f) / f.amount);
         return (int) n;
     }
@@ -366,7 +371,7 @@ abstract class DrawerWork extends GrandWork {
             j.total = Math.max(2, Math.ceil(one * p));
             j.power = each * p / j.total;
             j.eut = (int) Math.max(1, Math.min(Integer.MAX_VALUE, Math.ceil(j.power / p)));
-            for (Map.Entry<String, ItemStack> e : r.in.entrySet()) use(m, e.getKey(), e.getValue().stackSize * p);
+            for (Map.Entry<String, ItemStack> e : r.in.entrySet()) if (!r.lent.contains(e.getKey())) use(m, e.getKey(), e.getValue().stackSize * p);
             for (FluidStack f : r.fluid) {
                 long left = (long) f.amount * p;
                 for (int i = 0; i < m.fluidIn.length && left > 0; i++) if (m.fluidIn[i] != null && m.fluidIn[i].isFluidEqual(f)) {

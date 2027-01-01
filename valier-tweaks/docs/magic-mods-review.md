@@ -8,7 +8,7 @@
 |---|---|---|---:|---|
 | 1 | **Moonshade Distillery** | All the alchemy in the pack: Thaumcraft crucible and Thaumatorium; Witchery kettle, cauldron, distillery, spinning wheel; Blood Magic chemistry set; Botania brewery, petals and catalyst; potions | 1,175 | You asked for it. Most hand work of all, and the best looking |
 | 2 | **Crimson Chalice** (built, 2.30.0) | Blood Magic altar, binding ritual | 83 | Feeds the Starfall Altar with life essence, so two halls make one loop |
-| 3 | **Manaspring Grove** | Botania mana pool, runic altar, elven portal, Pure Daisy | 138 | Mana has no automation of ours at all today |
+| 3 | **Manaspring Grove** (built, 2.31.0) | Botania mana pool, runic altar, elven portal, Pure Daisy | 138 | Mana has no automation of ours at all today |
 | 4 | **Auric Observatory** | Node hunting, node jars, wand recharging | none: it is a system | The only one here that is a game of its own |
 | 5 | **Warded Atelier** | Arcane worktable, Thaumic Energistics' Arcane Assembler | 622 | Very useful, least spectacular |
 
@@ -39,7 +39,7 @@
 - **What it does:** every altar tier by core, whole stacks at once, plus binding. Life essence from its tank or your own network at half the price.
 - **The loop:** *hunt, brew, call.* The Duskbell Arena's kills already fill a Blood Altar beside it; they would fill the Chalice too. That feeds the Starfall Altar, whose ore builds the next tier.
 
-## 3. Manaspring Grove
+## 3. Manaspring Grove (built, 2.31.0)
 
 - **Looks:** a small floating island with a pool of light, petals drifting upwards, and a gate of leaves that opens when elves trade.
 - **What it does:** makes its own mana from magic fuel, food and flowers, then does pool, runes, petals, trades and brews.

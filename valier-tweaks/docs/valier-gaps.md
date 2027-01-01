@@ -73,6 +73,7 @@ Each recipe is run in our machine and must give GregTech's goods and chances, in
 | EnderIO Soul Binder | Arcane Soul Vessel (2.27.0) | `soloworks`: every binding, up to 12 mobs each |
 | EnderIO Painter | Arcane Veil Painter (2.27.0) | `soloworks`: every kind of painted block |
 | Blood Magic altar, all tiers, and the Ritual of the Binding | Crimson Chalice (2.30.0) | `soloworks`: all 56 altar recipes and 19 bindings made, each at half the life essence |
+| Botania Mana Pool with its catalysts, Runic Altar, Petal Apothecary, Pure Daisy, Terrestrial Agglomeration Plate, Alfheim Portal; its generating flowers | Manaspring Grove (2.31.0) | `soloworks`: every recipe of Botania's lists made from just its parts and three quarters of its mana |
 | EnderIO Enchanter; enchanting table; anvil | Arcane Lectern (2.30.0) | `soloworks`: every book of the Enchanter's list, level 30, binding, unbinding |
 | Those, Thaumic Tinkerer's Osmotic Enchanter and Botania's Mana Enchanter | Arcane Librarium (2.30.0) | `soloworks`: all 101 enchantments read and written with mana, life essence and experience; 64 with essentia, the rest have no aspects |
 | EnderIO Farming Station | Arcane Greenhouse (Garden) and Verdant Arboretum (2.24.0) | by its code it looks at one block every second tick, so it gives half a harvest a tick at most; a full Garden gives four at EV |

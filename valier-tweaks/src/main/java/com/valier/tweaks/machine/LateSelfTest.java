@@ -63,7 +63,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar, l::eclipse, l::crown, l::leyheart, l::starwell, l::maelstrom, l::pillar, l::starfall, l::everbloom, l::moonshade, l::benches, l::souls, l::lines, l::chalice, l::lectern, l::librarium, l::sides, l::building };
+        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar, l::eclipse, l::crown, l::leyheart, l::starwell, l::maelstrom, l::pillar, l::starfall, l::everbloom, l::moonshade, l::benches, l::souls, l::lines, l::chalice, l::lectern, l::librarium, l::sides, l::building, l::grove };
         for (Part q : LAST > 0 ? java.util.Arrays.copyOfRange(all, all.length - LAST, all.length) : all) {
             l.nanos = l.steps = 0;
             try {
@@ -6750,6 +6750,224 @@ final class LateSelfTest {
             check(Enchanting.poured(g, red) == 1500, "Crimson Chalice: a Duskbell Arena fills it half as much again (" + Enchanting.poured(g, red) + ")");
         } finally {
             SoloThaum.Infuser.tester = null;
+        }
+    }
+
+    /** Puts a food into the Grove as a pipe does: one slot, taken at the next look. */
+    private void feed(ItemStack s, int n) {
+        s = s.copy();
+        s.stackSize = n;
+        m.slots[0] = s;
+        m.changed = true;
+        for (int i = 0; i < 12; i++) step(0);
+    }
+
+    private void grove() {
+        check(made(BlockGrandMachine.item(GrandKind.GROVE, 1)), "2.31.0: the Manaspring Grove can be made");
+        TileGrandMachine g = stand(GrandKind.GROVE);
+        GroveWork w = (GroveWork) DrawerWork.at(g);
+        check(g.length > 0 && w != null, "Manaspring Grove: stands whole");
+
+        // Nothing of Botania's is missing, and each for three quarters of the mana
+        String missing = "";
+        int lists = 0;
+        java.util.function.BiPredicate<ItemStack, Integer> here = (o, mana) -> {
+            for (MoonshadeWork.Brew b : w.of(o)) if (b.out[0].stackSize == o.stackSize && (mana < 0 || b.mana == (int) Math.ceil(mana * .75))) return true;
+            return false;
+        };
+        for (Object o : vazkii.botania.api.BotaniaAPI.manaInfusionRecipes) {
+            vazkii.botania.api.recipe.RecipeManaInfusion r = (vazkii.botania.api.recipe.RecipeManaInfusion) o;
+            lists++;
+            if (MoonshadeWork.ok(r.getOutput()) && !here.test(r.getOutput(), r.getManaToConsume())) missing += "pool " + r.getInput() + " to " + r.getOutput() + "; ";
+        }
+        for (Object o : vazkii.botania.api.BotaniaAPI.runeAltarRecipes) if (o.getClass() == vazkii.botania.api.recipe.RecipeRuneAltar.class) {
+            vazkii.botania.api.recipe.RecipeRuneAltar r = (vazkii.botania.api.recipe.RecipeRuneAltar) o;
+            lists++;
+            if (!here.test(r.getOutput(), r.getManaUsage())) missing += "rune " + r.getOutput() + "; ";
+        }
+        for (Object o : vazkii.botania.api.BotaniaAPI.petalRecipes) if (o.getClass() == vazkii.botania.api.recipe.RecipePetals.class) {
+            vazkii.botania.api.recipe.RecipePetals r = (vazkii.botania.api.recipe.RecipePetals) o;
+            lists++;
+            if (!here.test(r.getOutput(), -1)) missing += "petals " + r.getOutput() + "; ";
+        }
+        for (Object o : vazkii.botania.api.BotaniaAPI.elvenTradeRecipes) if (o.getClass() == vazkii.botania.api.recipe.RecipeElvenTrade.class) {
+            vazkii.botania.api.recipe.RecipeElvenTrade r = (vazkii.botania.api.recipe.RecipeElvenTrade) o;
+            lists++;
+            boolean back = false;
+            for (List<ItemStack> in : AlchemyLists.Flora.ways(r.getInputs())) back |= in.size() == 1 && TileMachine.same(in.get(0), r.getOutput());
+            if (!back && MoonshadeWork.ok(r.getOutput()) && !here.test(r.getOutput(), GroveWork.TRADE)) missing += "trade " + r.getInputs() + " to " + r.getOutput() + "; ";
+        }
+        for (Object o : vazkii.botania.api.BotaniaAPI.pureDaisyRecipes) {
+            vazkii.botania.api.recipe.RecipePureDaisy r = (vazkii.botania.api.recipe.RecipePureDaisy) o;
+            ItemStack out = new ItemStack(r.getOutput(), 1, r.getOutputMeta());
+            lists++;
+            if (MoonshadeWork.ok(out) && !here.test(out, 0)) missing += "daisy " + r.getInput() + " to " + out + "; ";
+        }
+        SelfTest.log("Manaspring Grove: " + lists + " recipes of Botania's, " + w.all().size() + " rows; missing " + missing);
+        check(missing.isEmpty() && lists > 150, "Manaspring Grove: every one of Botania's " + lists + " recipes is in it, for three quarters of the mana (" + missing + ")");
+
+        // Each of them made, two of each, from just its parts and just that much mana
+        String bad = "";
+        int right = 0, tried = 0;
+        for (MoonshadeWork.Brew b : w.all()) {
+            tried++;
+            fresh(Math.max(GroveWork.MIN_TIER, b.tier));
+            g.filter[0] = b.out[0].copy();
+            int lentLeft = 0;
+            boolean lets = true, first = true;
+            for (Map.Entry<String, ItemStack> e : b.in.entrySet()) {
+                boolean lent = b.lent.contains(e.getKey());
+                ItemStack one = DrawerWork.stack(e.getKey(), 1);
+                lets &= g.isItemValidForSlot(0, one);
+                int n = e.getValue().stackSize * (lent ? 1 : 2);
+                if (lent) lentLeft += n;
+                if (first && n <= one.getMaxStackSize()) { // the first through a slot, the rest straight into the drawers
+                    one.stackSize = n;
+                    g.slots[0] = one;
+                } else DrawerWork.add(g, DrawerWork.PARTS, e.getKey(), n);
+                first = false;
+            }
+            if (!b.fluid.isEmpty()) g.fluidIn[0] = new FluidStack(b.fluid.get(0), b.fluid.get(0).amount * 2);
+            GroveWork.gain(g, 2L * b.mana);
+            int got = 0, other = 0, kept = 0;
+            for (ItemStack s : all(0, 9000)) if (TileMachine.same(s, b.out[0])) got += s.stackSize;
+            else other += s.stackSize;
+            for (Object k : DrawerWork.parts(g).func_150296_c()) kept += DrawerWork.parts(g).getInteger((String) k);
+            int most = b.plain ? 2 * b.out[0].stackSize : 3 * b.out[0].stackSize;
+            boolean ok = lets && got >= 2 * b.out[0].stackSize && got <= most && GroveWork.own(g) == 0 && kept == lentLeft && (g.fluidIn[0] == null || g.fluidIn[0].amount == 0);
+            if (ok) right++;
+            else if (bad.length() < 900) bad += b.from + " " + b.out[0].getDisplayName() + " " + got + " other " + other + (lets ? "" : " refused") + " left " + GroveWork.own(g) + " " + DrawerWork.parts(g) + " " + w.note(g) + "; ";
+        }
+        check(right == tried && tried > 150, "Manaspring Grove: " + right + " of " + tried + " made from their parts and just their mana, runes given back, conjured things never more (" + bad + ")");
+
+        // What it eats
+        fresh(4);
+        long was = 0;
+        String meals = "";
+        ItemStack[] menu = { new ItemStack(Items.bread), new ItemStack(Items.coal), new ItemStack(Blocks.leaves), new ItemStack(Blocks.red_flower), new ItemStack(Items.cake), new ItemStack(Items.cooked_beef), new ItemStack(Items.baked_potato), new ItemStack(Items.blaze_rod) };
+        for (int i = 0; i < menu.length; i++) {
+            int n = menu[i].getMaxStackSize() == 1 ? 1 : 5;
+            feed(menu[i], n);
+            long more = GroveWork.own(g) - was, want = (long) (GroveWork.feeds(menu[i]) * (.8 + .2 * i) * n);
+            was = GroveWork.own(g);
+            if (more != want || want <= 0 || g.slots[0] != null || GroveWork.bloom(g) != i + 1) meals += menu[i].getDisplayName() + " " + more + " of " + want + " bloom " + GroveWork.bloom(g) + "; ";
+        }
+        SelfTest.log("Manaspring Grove: bread " + GroveWork.feeds(menu[0]) + ", coal " + GroveWork.feeds(menu[1]) + ", cake " + GroveWork.feeds(menu[4]) + ", steak " + GroveWork.feeds(menu[5]) + ", blaze rod " + GroveWork.feeds(menu[7]) + " mana, before bloom");
+        check(meals.isEmpty(), "Manaspring Grove: eight kinds of food bring it into full bloom, each worth more than the last (" + meals + ")");
+        for (int i = 0; i < 8; i++) feed(menu[0], 1);
+        was = GroveWork.own(g);
+        feed(menu[0], 10);
+        check(GroveWork.bloom(g) == 1 && GroveWork.own(g) - was == (long) (GroveWork.feeds(menu[0]) * .8 * 10), "Manaspring Grove: the same food again and again lets the bloom fade (" + GroveWork.bloom(g) + ")");
+        String tag = g.own.toString();
+        reload();
+        check(tag.equals(g.own.toString()) && GroveWork.bloom(g) == 1, "Manaspring Grove: mana and meals come over a restart");
+        String takes = "";
+        for (ItemStack s : new ItemStack[] { new ItemStack(Blocks.planks), new ItemStack(Items.lava_bucket), new ItemStack(Items.diamond), new ItemStack(Items.wooden_sword) }) if (g.isItemValidForSlot(0, s)) takes += s.getDisplayName() + "; ";
+        java.util.Map<String, Integer> fuels = new java.util.TreeMap<>();
+        for (String ore : net.minecraftforge.oredict.OreDictionary.getOreNames()) for (ItemStack s : net.minecraftforge.oredict.OreDictionary.getOres(ore, false)) {
+            ItemStack one = s.copy();
+            if (one.getItemDamage() == net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE) one.setItemDamage(0);
+            if (one.getItem() instanceof net.minecraft.item.ItemFood || GroveWork.feeds(one) < 1000) continue;
+            fuels.put(ore, GroveWork.feeds(one));
+        }
+        SelfTest.log("Manaspring Grove: fuels by name " + fuels);
+        check(takes.isEmpty() && g.isItemValidForSlot(0, menu[0]), "Manaspring Grove: eats no planks, tools or buckets (" + takes + ")");
+        GroveWork.gain(g, GroveWork.cap(g.tier()) - GroveWork.own(g) - 100);
+        feed(menu[0], 20);
+        check(g.slots[0] != null && g.slots[0].stackSize == 20 && GroveWork.own(g) == GroveWork.cap(g.tier()) - 100, "Manaspring Grove: full, it leaves its food alone");
+
+        // Iron, bread and coal from three barrels by name: the iron is worked, the rest is eaten, what it has no use for stays
+        String sc = String.valueOf(com.valier.tweaks.pipe.TeamScope.of(SoloSelfTest.OWNER)), err = "";
+        serverutils.lib.data.Universe u = serverutils.lib.data.Universe.get();
+        boolean mine = u.getPlayer(SoloSelfTest.OWNER) == null;
+        if (mine) u.players.put(SoloSelfTest.OWNER, new serverutils.lib.data.ForgePlayer(u, SoloSelfTest.OWNER, "vtlate"));
+        com.valier.tweaks.storage.ChannelRig.clear("vtgrove_");
+        ItemStack[] shelf = { new ItemStack(Items.iron_ingot), new ItemStack(Items.bread), new ItemStack(Items.coal), new ItemStack(Items.diamond) };
+        int[] has = { 100, 500, 300, 50 };
+        for (int i = 0; i < 4; i++) {
+            String a = com.valier.tweaks.storage.ChannelRig.items(t.world, g.xCoord + 8 + i, t.y, g.zCoord + 12, SoloSelfTest.OWNER, "vtgrove_" + i, shelf[i], has[i]);
+            if (a != null) err += a;
+        }
+        fresh(3);
+        ItemStack steelIngot = DrawerWork.stack("Botania:manaResource@0", 1);
+        g.filter[0] = steelIngot.copy();
+        g.setTag(TileRecipeMachine.TAG_IN, "vtgrove_0, vtgrove_1, vtgrove_2, vtgrove_3");
+        int ingots = 0;
+        for (int i = 0; i < 900; i++) {
+            step(0);
+            for (ItemStack s : outs()) if (TileMachine.same(s, steelIngot)) ingots += s.stackSize;
+        }
+        long[] left = new long[4];
+        for (int i = 0; i < 4; i++) left[i] = com.valier.tweaks.storage.ChannelRig.items(sc, "vtgrove_" + i);
+        g.setTag(TileRecipeMachine.TAG_IN, "");
+        com.valier.tweaks.storage.ChannelRig.clear("vtgrove_");
+        check(err.isEmpty() && ingots >= 100 && left[0] == 0 && left[1] < 500 && left[2] < 300 && left[3] == 50, "Manaspring Grove: iron, bread and coal from barrels by name become " + ingots + " Manasteel, and the diamonds stay (" + java.util.Arrays.toString(left) + ", bloom " + GroveWork.bloom(g) + ", " + GroveWork.own(g) + " mana, " + err + ")");
+
+        // Runes are lent: one set for many; too little mana, a core too low
+        MoonshadeWork.Brew rune = null, terra = null;
+        for (MoonshadeWork.Brew b : w.all()) {
+            if (b.from.equals("runes") && b.lent.size() > 1 && (rune == null || b.mana > rune.mana)) rune = b;
+            if (b.from.equals("terra")) terra = b;
+        }
+        fresh(rune.tier);
+        g.filter[0] = rune.out[0].copy();
+        for (Map.Entry<String, ItemStack> e : rune.in.entrySet()) DrawerWork.add(g, DrawerWork.PARTS, e.getKey(), e.getValue().stackSize * (rune.lent.contains(e.getKey()) ? 1 : 16));
+        GroveWork.gain(g, 16L * rune.mana);
+        int got = 0;
+        for (ItemStack s : all(0, 20_000)) if (TileMachine.same(s, rune.out[0])) got += s.stackSize;
+        check(got >= 16 * rune.out[0].stackSize && GroveWork.own(g) == 0 && DrawerWork.parts(g).func_150296_c().size() == rune.lent.size(), "Manaspring Grove: one set of runes serves for sixteen (" + got + ", " + DrawerWork.parts(g) + ")");
+        g.filter[0] = null;
+        g.changed = true;
+        int home = 0;
+        for (ItemStack s : all(0, 200)) home += s.stackSize;
+        check(DrawerWork.parts(g).hasNoTags() && home >= rune.lent.size(), "Manaspring Grove: with another choice it gives the lent runes back (" + home + ")");
+        fresh(3);
+        g.filter[0] = terra.out[0].copy();
+        for (Map.Entry<String, ItemStack> e : terra.in.entrySet()) DrawerWork.add(g, DrawerWork.PARTS, e.getKey(), 1);
+        GroveWork.gain(g, terra.mana);
+        boolean low = all(0, 60).isEmpty() && g.job == null && GroveWork.own(g) == terra.mana;
+        SoloSelfTest.tier(m, 4);
+        GroveWork.gain(g, -1);
+        boolean dry = all(0, 60).isEmpty() && g.job == null && w.note(g).contains("Lacks 1 mana");
+        check(low && dry, "Manaspring Grove: waits for a better core and for the last of its mana, and takes nothing (" + low + ", " + dry + " " + w.note(g) + ")");
+
+        // The pools that touch it: its own mana first, theirs after that; and filling them
+        pool = null;
+        pool(g);
+        pool.recieveMana(100_000 - pool.getCurrentMana());
+        GroveWork.gain(g, terra.mana - 60_000 - GroveWork.own(g));
+        g.changed = true;
+        List<ItemStack> steel = all(0, 20_000);
+        check(!steel.isEmpty() && TileMachine.same(steel.get(0), terra.out[0]) && GroveWork.own(g) == 0 && pool.getCurrentMana() == 40_000, "Manaspring Grove: its own mana first, then from the pool beside it (" + GroveWork.own(g) + ", " + pool.getCurrentMana() + ")");
+        fresh(3);
+        g.setMode(GroveWork.POUR);
+        pool.recieveMana(-pool.getCurrentMana());
+        GroveWork.gain(g, 3_000_000);
+        all(0, 2000);
+        check(pool.isFull() && GroveWork.own(g) == 3_000_000 - pool.getCurrentMana(), "Manaspring Grove: fills the pool to the brim and pays just that (" + pool.getCurrentMana() + ", " + GroveWork.own(g) + " left)");
+        long idle = g.own.getLong("Mana");
+        for (int i = 0; i < 100; i++) step(0);
+        check(g.own.getLong("Mana") == idle && g.job == null, "Manaspring Grove: with full pools it rests");
+        t.world.setBlockToAir(((net.minecraft.tileentity.TileEntity) pool).xCoord, ((net.minecraft.tileentity.TileEntity) pool).yCoord, ((net.minecraft.tileentity.TileEntity) pool).zCoord);
+        pool = null;
+        g.setMode(0);
+
+        // A restart in the middle
+        MoonshadeWork.Brew steelRow = null;
+        for (MoonshadeWork.Brew b : w.all()) if (b.from.equals("pool") && b.mana > 1000 && (steelRow == null || b.mana > steelRow.mana)) steelRow = b;
+        for (int level = 0; level < 4; level += 3) {
+            fresh(4);
+            g.filter[0] = steelRow.out[0].copy();
+            for (Map.Entry<String, ItemStack> e : steelRow.in.entrySet()) DrawerWork.add(g, DrawerWork.PARTS, e.getKey(), 64 * e.getValue().stackSize);
+            GroveWork.gain(g, 64L * steelRow.mana);
+            g.changed = true;
+            for (int i = 0; i < 8; i++) step(level);
+            boolean busy = g.job != null;
+            reload();
+            got = 0;
+            for (ItemStack s : all(level, 50_000)) if (TileMachine.same(s, steelRow.out[0])) got += s.stackSize;
+            SelfTest.log(String.format("RIVAL Manaspring Grove x%d: 64 %s in %d ticks, %.0f EU, %d mana, %.0f magic", level + 1, steelRow.out[0].getDisplayName(), ticks, eu, 64L * steelRow.mana, magic));
+            check(busy && got >= 64 * steelRow.out[0].stackSize && got <= 160 * steelRow.out[0].stackSize && GroveWork.own(g) == 0, "Manaspring Grove x" + (level + 1) + ": a restart in the middle loses and doubles nothing (" + got + ")");
         }
     }
 

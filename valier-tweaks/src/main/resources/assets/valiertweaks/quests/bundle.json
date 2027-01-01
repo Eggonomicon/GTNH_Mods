@@ -2244,7 +2244,7 @@
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 30,
-      "y:3": 156
+      "y:3": 198
      },
      "30:10": {
       "questIDHigh:4": -2824086724828504898,
@@ -2283,8 +2283,8 @@
       "questIDLow:4": -5393022734752698191,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 72,
-      "y:3": 114
+      "x:3": -12,
+      "y:3": 198
      },
      "35:10": {
       "questIDHigh:4": -457444336102384653,
@@ -2331,8 +2331,8 @@
       "questIDLow:4": -7833498002729431140,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 30,
-      "y:3": 114
+      "x:3": 72,
+      "y:3": 198
      },
      "41:10": {
       "questIDHigh:4": 6507408747615116260,
@@ -2403,8 +2403,8 @@
       "questIDLow:4": -9160009584687232281,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 114,
-      "y:3": 114
+      "x:3": 30,
+      "y:3": 240
      },
      "50:10": {
       "questIDHigh:4": -8442307506874722926,
@@ -2603,16 +2603,16 @@
       "questIDLow:4": -8469589653551695552,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 72,
-      "y:3": 198
+      "x:3": 114,
+      "y:3": 114
      },
      "75:10": {
       "questIDHigh:4": -7202192757810506676,
       "questIDLow:4": -7247529741477478965,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 114,
-      "y:3": 198
+      "x:3": 30,
+      "y:3": 156
      },
      "76:10": {
       "questIDHigh:4": 7165381309977875781,
@@ -2819,7 +2819,7 @@
       "questIDLow:4": -7219060521298154056,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 30,
+      "x:3": 114,
       "y:3": 198
      },
      "102:10": {
@@ -2956,7 +2956,7 @@
       "sizeX:3": 24,
       "sizeY:3": 24,
       "x:3": 156,
-      "y:3": 114
+      "y:3": 198
      },
      "119:10": {
       "questIDHigh:4": -7657265285935901890,
@@ -3123,16 +3123,16 @@
       "questIDLow:4": -8717970476150588992,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": 156,
-      "y:3": 198
+      "x:3": -12,
+      "y:3": 114
      },
      "140:10": {
       "questIDHigh:4": 2233236010060830322,
       "questIDLow:4": -8674671581258866470,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": -12,
-      "y:3": 198
+      "x:3": 30,
+      "y:3": 114
      },
      "141:10": {
       "questIDHigh:4": 3286454972423887360,
@@ -3147,10 +3147,18 @@
       "questIDLow:4": -6005610113565003048,
       "sizeX:3": 24,
       "sizeY:3": 24,
-      "x:3": -12,
+      "x:3": 156,
       "y:3": 114
      },
      "143:10": {
+      "questIDHigh:4": 8038122145407195099,
+      "questIDLow:4": -5701181658132934334,
+      "sizeX:3": 24,
+      "sizeY:3": 24,
+      "x:3": 72,
+      "y:3": 114
+     },
+     "144:10": {
       "questIDHigh:4": -6026066687932738805,
       "questIDLow:4": -7106250899783070877,
       "sizeX:3": 36,
@@ -3158,7 +3166,7 @@
       "x:3": 66,
       "y:3": 150
      },
-     "144:10": {
+     "145:10": {
       "questIDHigh:4": -6620809385830362782,
       "questIDLow:4": -6041867688182322278,
       "sizeX:3": 36,
@@ -3166,7 +3174,7 @@
       "x:3": 276,
       "y:3": 150
      },
-     "145:10": {
+     "146:10": {
       "questIDHigh:4": 6206588324264632302,
       "questIDLow:4": -7235763486233491840,
       "sizeX:3": 36,
@@ -3174,7 +3182,7 @@
       "x:3": 486,
       "y:3": 150
      },
-     "146:10": {
+     "147:10": {
       "questIDHigh:4": 8890548198443143926,
       "questIDLow:4": -5783336493201444722,
       "sizeX:3": 36,
@@ -3182,7 +3190,7 @@
       "x:3": 696,
       "y:3": 150
      },
-     "147:10": {
+     "148:10": {
       "questIDHigh:4": 6875415669092668156,
       "questIDLow:4": -8457518170086124654,
       "sizeX:3": 36,
@@ -44240,7 +44248,89 @@
      "taskID:8": "bq_standard:retrieval"
     }
    }
+  },
+  {
+   "preRequisites:9": {
+    "0:10": {
+     "questIDHigh:4": -6026066687932738805,
+     "questIDLow:4": -7106250899783070877
+    }
+   },
+   "properties:10": {
+    "betterquesting:10": {
+     "autoClaim:1": 0,
+     "completion_animation:8": "default",
+     "completion_particle:8": "default",
+     "confetti_icon:10": {
+      "Count:3": 0,
+      "Damage:2": 0,
+      "OreDict:8": "",
+      "id:8": "minecraft:stick"
+     },
+     "countAsQuest:1": 1,
+     "desc:8": "§eWhy§r\nBotania wants a garden of flowers, spreaders that aim, a pool, an altar you walk round with a wand, and a portal. Each of them does one thing at a time, and somebody has to throw the parts in. The Grove is one hall for all of it. It makes its own mana from food and fuel, so a farm's leftovers turn into Manasteel, runes, Terrasteel and elven goods.\n\n§eTry it§r\nCraft it with a Mana Pool and a Runic Altar. It is nine wide, nine deep and seven high. Hold G on it for the floors. Fit an MV core.\n\n§eUse it§r\n1. Put what you want under Make, such as a Manasteel Ingot. Drag it from NEI.\n2. Put in the parts, or name their barrel in Tags, at Items from.\n3. Feed it. Put bread, coal, leaves or any other food into the same slots, or name barrels of them in Items from. It eats at once.\n\n§eCheck the result§r\nOrder Manasteel Ingots, put in 16 iron ingots and 30 loaves of bread. The spring fills with light, and the ingots come out together. The menu shows the mana it has.\n\n§eKeep it in bloom§r\nThe garden remembers its last eight meals. Each different kind among them opens a blossom round the spring, and every blossom makes the next meal worth more. Always bread gives 0.8 times its mana. Eight kinds in turn give 2.2 times. So name several barrels, with commas between them.\n\n§eRunes§r\nRunes are only lent. One set serves for a whole batch and comes back when you ask for something else. Each rune you make also takes one Livingrock.\n\n§ePetals§r\nPetal recipes want water, a bucket for each thing. Pipe it in.\n\n§eFill your pools§r\nSet a Mana Pool right beside the main block and the mode to Fill pools. The Grove pours its mana into it, for your spreaders, the Moonshade Distillery and the Arcane Librarium.\n\n§eOverclock it§r\nAt x4 it works four times as fast for no more EU, and now and then gives one more.\n\n§eIf it stalls§r\nThe menu says how much mana is missing, or which part. Big runes want an HV core, Terrasteel and elven trades an EV core. A food that is a part of something under Make is not eaten.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+     "globalShare:1": 1,
+     "icon:10": {
+      "Count:3": 1,
+      "Damage:2": 12,
+      "OreDict:8": "",
+      "id:8": "valiertweaks:grand_machine_9"
+     },
+     "isGlobal:1": 0,
+     "isMain:1": 0,
+     "isSilent:1": 0,
+     "lockedProgress:1": 0,
+     "name:8": "§b§lManaspring Grove",
+     "notification_duration:5": -1.0,
+     "notification_effect:3": -1,
+     "notification_fade_in:5": -1.0,
+     "notification_fade_out:5": -1.0,
+     "notification_icon_offset_y:3": -2147483648,
+     "notification_icon_scale:5": -1.0,
+     "notification_pos_x:3": -2147483648,
+     "notification_pos_y:3": -2147483648,
+     "notification_show_icon:8": "default",
+     "notification_style:8": "default",
+     "notification_subtitle:8": "",
+     "notification_subtitle_scale:5": -1.0,
+     "notification_title:8": "",
+     "notification_title_scale:5": -1.0,
+     "particle_count:3": -1,
+     "partySingleReward:1": 0,
+     "questLogic:8": "AND",
+     "repeatTime:3": -1,
+     "repeat_relative:1": 1,
+     "simultaneous:1": 0,
+     "snd_complete:8": "random.levelup",
+     "snd_update:8": "random.levelup",
+     "taskLogic:8": "AND",
+     "visibility:8": "NORMAL"
+    }
+   },
+   "questIDHigh:4": 8038122145407195099,
+   "questIDLow:4": -5701181658132934334,
+   "rewards:9": {},
+   "tasks:9": {
+    "0:10": {
+     "autoConsume:1": 0,
+     "consume:1": 0,
+     "groupDetect:1": 0,
+     "ignoreNBT:1": 1,
+     "index:3": 0,
+     "partialMatch:1": 1,
+     "requireOnlyOneItem:1": 0,
+     "requiredItems:9": {
+      "0:10": {
+       "Count:3": 1,
+       "Damage:2": 12,
+       "OreDict:8": "",
+       "id:8": "valiertweaks:grand_machine_9"
+      }
+     },
+     "taskID:8": "bq_standard:retrieval"
+    }
+   }
   }
  ],
- "version": "e09dedd68882f07b"
+ "version": "cf524b50aad1402b"
 }

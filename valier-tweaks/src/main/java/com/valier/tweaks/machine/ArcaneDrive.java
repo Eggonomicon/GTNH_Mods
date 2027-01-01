@@ -50,6 +50,7 @@ final class ArcaneDrive {
         if (k == GrandKind.STARFALL) return StarfallWork.MIN_TIER;
         if (k == GrandKind.EVERBLOOM) return EverbloomWork.MIN_TIER;
         if (k == GrandKind.LIBRARIUM) return LibraryWork.MIN_TIER;
+        if (k == GrandKind.GROVE) return GroveWork.MIN_TIER;
         if (k == GrandKind.CHALICE) return ChaliceWork.MIN_TIER;
         if (k == GrandKind.MOONSHADE) return MoonshadeWork.MIN_TIER;
         if (k == GrandKind.CROWN) return CrownWork.MIN_TIER;

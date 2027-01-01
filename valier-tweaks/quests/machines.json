@@ -9153,7 +9153,7 @@
         "damage": 10
       },
       "x": 30,
-      "y": 156,
+      "y": 198,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -9570,8 +9570,8 @@
         "id": "valiertweaks:grand_machine_2",
         "damage": 15
       },
-      "x": 72,
-      "y": 114,
+      "x": -12,
+      "y": 198,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -9863,8 +9863,8 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 5
       },
-      "x": 30,
-      "y": 114,
+      "x": 72,
+      "y": 198,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -10224,8 +10224,8 @@
         "id": "valiertweaks:grand_machine_3",
         "damage": 14
       },
-      "x": 114,
-      "y": 114,
+      "x": 30,
+      "y": 240,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -12142,8 +12142,8 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 7
       },
-      "x": 72,
-      "y": 198,
+      "x": 114,
+      "y": 114,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -12274,8 +12274,8 @@
         "id": "valiertweaks:grand_machine_5",
         "damage": 8
       },
-      "x": 114,
-      "y": 198,
+      "x": 30,
+      "y": 156,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -13355,7 +13355,7 @@
         "id": "valiertweaks:grand_machine_7",
         "damage": 2
       },
-      "x": 30,
+      "x": 114,
       "y": 198,
       "requires": [
         {
@@ -13942,7 +13942,7 @@
         "damage": 3
       },
       "x": 156,
-      "y": 114,
+      "y": 198,
       "requires": [
         {
           "key": "machines.grand_blocks",
@@ -14655,8 +14655,8 @@
         "id": "valiertweaks:grand_machine_9",
         "damage": 8
       },
-      "x": 156,
-      "y": 198,
+      "x": -12,
+      "y": 114,
       "requires": [
         "machines.core_mv"
       ],
@@ -14683,8 +14683,8 @@
         "id": "valiertweaks:grand_machine_9",
         "damage": 9
       },
-      "x": -12,
-      "y": 198,
+      "x": 30,
+      "y": 114,
       "requires": [
         "machines.core_mv"
       ],
@@ -14740,7 +14740,7 @@
         "id": "valiertweaks:grand_machine_9",
         "damage": 11
       },
-      "x": -12,
+      "x": 156,
       "y": 114,
       "requires": [
         "machines.core_mv"
@@ -14752,6 +14752,34 @@
             {
               "id": "valiertweaks:grand_machine_9",
               "damage": 11
+            }
+          ],
+          "consume": false
+        }
+      ],
+      "rewards": [],
+      "line": "valiermultiblocks"
+    },
+    {
+      "key": "machines.grand_manaspring_grove",
+      "name": "§b§lManaspring Grove",
+      "desc": "§eWhy§r\nBotania wants a garden of flowers, spreaders that aim, a pool, an altar you walk round with a wand, and a portal. Each of them does one thing at a time, and somebody has to throw the parts in. The Grove is one hall for all of it. It makes its own mana from food and fuel, so a farm's leftovers turn into Manasteel, runes, Terrasteel and elven goods.\n\n§eTry it§r\nCraft it with a Mana Pool and a Runic Altar. It is nine wide, nine deep and seven high. Hold G on it for the floors. Fit an MV core.\n\n§eUse it§r\n1. Put what you want under Make, such as a Manasteel Ingot. Drag it from NEI.\n2. Put in the parts, or name their barrel in Tags, at Items from.\n3. Feed it. Put bread, coal, leaves or any other food into the same slots, or name barrels of them in Items from. It eats at once.\n\n§eCheck the result§r\nOrder Manasteel Ingots, put in 16 iron ingots and 30 loaves of bread. The spring fills with light, and the ingots come out together. The menu shows the mana it has.\n\n§eKeep it in bloom§r\nThe garden remembers its last eight meals. Each different kind among them opens a blossom round the spring, and every blossom makes the next meal worth more. Always bread gives 0.8 times its mana. Eight kinds in turn give 2.2 times. So name several barrels, with commas between them.\n\n§eRunes§r\nRunes are only lent. One set serves for a whole batch and comes back when you ask for something else. Each rune you make also takes one Livingrock.\n\n§ePetals§r\nPetal recipes want water, a bucket for each thing. Pipe it in.\n\n§eFill your pools§r\nSet a Mana Pool right beside the main block and the mode to Fill pools. The Grove pours its mana into it, for your spreaders, the Moonshade Distillery and the Arcane Librarium.\n\n§eOverclock it§r\nAt x4 it works four times as fast for no more EU, and now and then gives one more.\n\n§eIf it stalls§r\nThe menu says how much mana is missing, or which part. Big runes want an HV core, Terrasteel and elven trades an EV core. A food that is a part of something under Make is not eaten.\n\n[note]Start at x1. An overclock runs on magic alone: it never uses more EU, steam or fuel, and without charge the machine simply goes on at x1. A violet crown shows it is on.[/note]",
+      "icon": {
+        "id": "valiertweaks:grand_machine_9",
+        "damage": 12
+      },
+      "x": 72,
+      "y": 114,
+      "requires": [
+        "machines.core_mv"
+      ],
+      "tasks": [
+        {
+          "type": "retrieval",
+          "items": [
+            {
+              "id": "valiertweaks:grand_machine_9",
+              "damage": 12
             }
           ],
           "consume": false

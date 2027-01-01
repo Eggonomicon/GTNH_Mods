@@ -1436,6 +1436,16 @@ By tag a machine still brings only what it can use soon, so it doesn't empty you
 - By hand: 2 nichrome rods, an HV piston, 2 thaumium plates, an Obsidian and a Dark Steel Chest, wrench and screwdriver. Assembler: one rod and one plate, 15 s at HV.
 - **The guide has a page for every single block** (hold G): recipes to begin with and their circuit numbers, a first run step by step, what its button does and why it stops. `tools/guide_singles.py` writes them from the lessons and looks every recipe up in the game's own lists. The tooltips say what each machine does.
 
+## The Manaspring Grove (2.31.0)
+
+![The Manaspring Grove](docs/screenshots-2310/grove.png)
+
+- **Manaspring Grove** (9 x 9 x 7, MV+): Botania in one hall. Mana Pool with and without catalysts, Runic Altar, Petal Apothecary, Pure Daisy, Terrasteel and the elven trades, up to 64 at once, sparing with mana.
+- **It makes its own mana** from food, cake, fuel from coal up, leaves and flowers, and holds 16 million at MV. Diamonds, planks and rare dusts it leaves alone. 10 to 22 µs a tick at work.
+- **A garden that remembers**: its last eight meals count. Each kind among them opens a blossom round the spring and makes the next meal worth more, from 0.8 to 2.2 times.
+- **Runes are lent**: one set serves for a whole batch and comes back.
+- **Fill pools** pours its mana into the pools that touch its main block. Under Make it drinks from them when its own runs out.
+
 ## The Librarium, the Chalice and the Lectern (2.30.0)
 
 ![The Arcane Librarium and the Crimson Chalice](docs/screenshots-2300/halls.png)
