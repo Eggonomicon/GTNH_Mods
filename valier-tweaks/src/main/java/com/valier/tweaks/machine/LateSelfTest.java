@@ -7820,7 +7820,20 @@ final class LateSelfTest {
         g.setTag(TileSoloMachine.TAG_MAGIC, "");
         g.setTag(TileRecipeMachine.TAG_FLUID_OUT, "");
         look(21);
-        check(VisTag.of(sc, "vtsky").isEmpty(), "Auric Observatory: the name goes when its tag does");
+        boolean off = VisTag.of(sc, "vtsky").isEmpty();
+        g.setTag(TileRecipeMachine.TAG_FLUID_OUT, "vtsky");
+        look(21);
+        boolean on = VisTag.of(sc, "vtsky").size() == 1;
+        long kept = sum(ObservatoryWork.sky(g).vis);
+        int many = ObservatoryWork.sky(g).stars.size();
+        g.onChunkUnload();
+        check(off && on && VisTag.of(sc, "vtsky").isEmpty(), "Auric Observatory: the name goes when its tag does, and when its land is unloaded (" + off + on + ")");
+        g.validate();
+        look(21);
+        k = ObservatoryWork.sky(g);
+        check(k.stars.size() == many && sum(k.vis) >= kept && VisTag.of(sc, "vtsky").size() == 1, "Auric Observatory: loaded again it has its stars and its vis, and gives by name (" + k.stars.size() + " " + sum(k.vis) + " of " + kept + ")");
+        g.setTag(TileRecipeMachine.TAG_FLUID_OUT, "");
+        look(21);
         t.world.setBlockToAir(x, t.y, z);
 
         com.valier.tweaks.storage.ChannelRig.clear("vtsky_");

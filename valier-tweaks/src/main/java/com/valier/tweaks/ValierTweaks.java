@@ -280,6 +280,7 @@ public class ValierTweaks {
 
     @Mod.EventHandler
     public void serverStopped(cpw.mods.fml.common.event.FMLServerStoppedEvent event) {
+        com.valier.tweaks.machine.VisTag.clear(); // 2.32.0
         com.valier.tweaks.adn.AdnNets.stopped(); // the folios' last changes
     }
 

@@ -6,7 +6,7 @@ find: thaumcraft vis wand recharge aura node jar energized relay arcane workbenc
 ---
 1. Build an [Auric Observatory](auric_observatory.md) and fit an HV core.
 2. Put aura nodes into jars, Thaumcraft's own way, and put the jars into its slots.
-3. Put in a wand. It fills and comes out. With pipes or tags for both it goes round by itself.
+3. Put in a wand. It fills and comes out. With a pipe in and a pipe out it goes round by itself.
 
 **More vis:** name barrels of shards in **Items from**, or essentia barrels in **Essentia from**. The stars grow and get brighter. Keep several kinds: each one more makes all of them give 6% more.
 

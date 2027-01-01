@@ -10,7 +10,7 @@ import java.util.Map;
  * 2.32.0: vis by tag. An Auric Observatory gives the name its vis goes by; what names it under "Magic from" runs on that vis,
  * wherever it stands. Nothing is looked for in the world: who gives tells this list, who takes asks it.
  */
-final class VisTag {
+public final class VisTag {
 
     /** Charge in one vis, and the saving of it as magical fuel. */
     static final double CHARGE = 10, SAVING = .3;
@@ -26,6 +26,11 @@ final class VisTag {
     private static final Map<String, List<Giver>> ALL = new HashMap<>();
 
     private VisTag() {}
+
+    /** The server has stopped: what the next world names is its own. */
+    public static void clear() {
+        ALL.clear();
+    }
 
     private static String key(String scope, String name) {
         return scope + '\n' + name.trim().toLowerCase(java.util.Locale.ROOT);

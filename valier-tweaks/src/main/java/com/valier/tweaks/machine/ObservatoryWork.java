@@ -88,9 +88,13 @@ final class ObservatoryWork extends GrandWork {
                 Star s = Star.read(l.getCompoundTagAt(i));
                 if (s != null) stars.add(s);
             }
-            if (m.own.getIntArray(VIS).length != 6) m.own.setIntArray(VIS, new int[6]);
-            vis = m.own.getIntArray(VIS); // the saved ones themselves
+            vis = m.own.getIntArray(VIS).length == 6 ? m.own.getIntArray(VIS) : new int[6]; // the saved ones themselves
             count();
+        }
+
+        /** From its first star on its vis is saved: the array itself, so what changes in it is saved too. */
+        void keep() {
+            if (m.own.getIntArray(VIS) != vis) m.own.setIntArray(VIS, vis);
         }
 
         void count() {
@@ -118,6 +122,7 @@ final class ObservatoryWork extends GrandWork {
                 l.appendTag(t);
             }
             m.own.setTag(STARS, l);
+            keep();
             count();
             m.rows = shown(this);
             m.changed = true;
