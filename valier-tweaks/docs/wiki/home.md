@@ -20,8 +20,9 @@ HOWTOS
 
 ## New on the server
 
-Since 1 January 2027, with version 2.32.1:
+Since 1 January 2027, with version 2.32.2:
 
+- Craft straight from an [Arcane Compressed Chest](compressed-chest.md): set a Tinkers' Crafting Station beside it.
 - **Shift-click** a machine's [circuit slot](sides.md) to choose from all 24 circuits.
 - The [Earthfire Retort](earthfire_retort.md) takes the logs of every wood.
 - [Auric Observatory](auric_observatory.md): your aura nodes as living stars. It stores their vis, grows them and joins them by fixed rules.
