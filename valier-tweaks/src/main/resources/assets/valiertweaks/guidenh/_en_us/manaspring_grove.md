@@ -31,7 +31,7 @@ An island that floats over a well of light, with a spring of mana on it and a ga
 
 1. Fit an **MV core** or better.
 2. Put what you want under **Make**, such as a Manasteel Ingot. You can drag it from NEI.
-3. Put in the parts, or name their barrel in **Items from**.
+3. Put in the parts (Steel or Thaumium Ingots for Manasteel), or name their barrel in **Items from**.
 4. **Feed it**: put food or fuel into the same slots, or name a barrel of it in **Items from** too. It eats at once, and the menu shows the mana.
 
 | Core | MV | HV | EV and better |

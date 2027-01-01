@@ -6876,20 +6876,27 @@ final class LateSelfTest {
         feed(menu[0], 20);
         check(g.slots[0] != null && g.slots[0].stackSize == 20 && GroveWork.own(g) == GroveWork.cap(g.tier()) - 100, "Manaspring Grove: full, it leaves its food alone");
 
-        // Iron, bread and coal from three barrels by name: the iron is worked, the rest is eaten, what it has no use for stays
+        // Ingots, bread and coal from three barrels by name: the ingots are worked, the rest is eaten, what it has no use for stays
         String sc = String.valueOf(com.valier.tweaks.pipe.TeamScope.of(SoloSelfTest.OWNER)), err = "";
         serverutils.lib.data.Universe u = serverutils.lib.data.Universe.get();
         boolean mine = u.getPlayer(SoloSelfTest.OWNER) == null;
         if (mine) u.players.put(SoloSelfTest.OWNER, new serverutils.lib.data.ForgePlayer(u, SoloSelfTest.OWNER, "vtlate"));
         com.valier.tweaks.storage.ChannelRig.clear("vtgrove_");
-        ItemStack[] shelf = { new ItemStack(Items.iron_ingot), new ItemStack(Items.bread), new ItemStack(Items.coal), new ItemStack(Items.diamond) };
+        ItemStack steelIngot = DrawerWork.stack("Botania:manaResource@0", 1);
+        String from = "";
+        MoonshadeWork.Brew ingot = null;
+        for (MoonshadeWork.Brew b : w.of(steelIngot)) {
+            from += b.from + " " + b.in + " " + b.mana + "; ";
+            if (ingot == null && b.in.size() == 1) ingot = b;
+        }
+        SelfTest.log("Manaspring Grove: Manasteel from " + from);
+        ItemStack[] shelf = { DrawerWork.stack(ingot.in.keySet().iterator().next(), 1), new ItemStack(Items.bread), new ItemStack(Items.coal), new ItemStack(Items.diamond) };
         int[] has = { 100, 500, 300, 50 };
         for (int i = 0; i < 4; i++) {
             String a = com.valier.tweaks.storage.ChannelRig.items(t.world, g.xCoord + 8 + i, t.y, g.zCoord + 12, SoloSelfTest.OWNER, "vtgrove_" + i, shelf[i], has[i]);
             if (a != null) err += a;
         }
         fresh(3);
-        ItemStack steelIngot = DrawerWork.stack("Botania:manaResource@0", 1);
         g.filter[0] = steelIngot.copy();
         g.setTag(TileRecipeMachine.TAG_IN, "vtgrove_0, vtgrove_1, vtgrove_2, vtgrove_3");
         int ingots = 0;
@@ -6901,7 +6908,7 @@ final class LateSelfTest {
         for (int i = 0; i < 4; i++) left[i] = com.valier.tweaks.storage.ChannelRig.items(sc, "vtgrove_" + i);
         g.setTag(TileRecipeMachine.TAG_IN, "");
         com.valier.tweaks.storage.ChannelRig.clear("vtgrove_");
-        check(err.isEmpty() && ingots >= 100 && left[0] == 0 && left[1] < 500 && left[2] < 300 && left[3] == 50, "Manaspring Grove: iron, bread and coal from barrels by name become " + ingots + " Manasteel, and the diamonds stay (" + java.util.Arrays.toString(left) + ", bloom " + GroveWork.bloom(g) + ", " + GroveWork.own(g) + " mana, " + err + ")");
+        check(err.isEmpty() && ingots >= 100 && left[0] == 0 && left[1] < 500 && left[2] < 300 && left[3] == 50, "Manaspring Grove: " + shelf[0].getDisplayName() + ", bread and coal from barrels by name become " + ingots + " Manasteel, and the diamonds stay (" + java.util.Arrays.toString(left) + ", bloom " + GroveWork.bloom(g) + ", " + GroveWork.own(g) + " mana, " + err + ")");
 
         // Runes are lent: one set for many; too little mana, a core too low
         MoonshadeWork.Brew rune = null, terra = null;

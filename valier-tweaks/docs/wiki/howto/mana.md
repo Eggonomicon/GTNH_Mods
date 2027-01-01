@@ -6,7 +6,7 @@ find: botania mana pool manasteel rune runic altar terrasteel elven trade alfhei
 ---
 1. Build a [Manaspring Grove](manaspring_grove.md) and fit an MV core. HV does every rune, EV does Terrasteel and elven trades.
 2. Put what you want under **Make** and name a barrel with the parts in **Items from**.
-3. Name barrels of food and fuel there too, with commas: `iron, bread, coal, apples`. It eats them and makes mana, until it is full. So give it barrels of its own, not your pantry.
+3. Name barrels of food and fuel there too, with commas: `steel, bread, coal, apples`. It eats them and makes mana, until it is full. So give it barrels of its own, not your pantry.
 
 **More mana from the same food:** give it many kinds. Eight different meals in turn make each worth 2.2 times its mana, always the same one only 0.8 times.
 
