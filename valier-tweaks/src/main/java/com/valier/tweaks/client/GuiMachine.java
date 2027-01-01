@@ -37,8 +37,8 @@ abstract class GuiMachine extends ValierScreen {
     private final int own, filterX, filterY;
     private final GuiTextField[] fields;
     private final String[] known;
-    boolean tagPage, sidePage;
-    /** For its pictures (DevProgress): 1 the sides, 2 the tags. */
+    boolean tagPage, sidePage, thirdPage;
+    /** For its pictures (DevProgress): 1 the sides, 2 the tags, 3 its own third. */
     static volatile int devPage;
     int size = 5;
 
@@ -97,7 +97,43 @@ abstract class GuiMachine extends ValierScreen {
     }
 
     boolean main() {
-        return formed() && !tagPage && !sidePage;
+        return formed() && !tagPage && !sidePage && !thirdPage;
+    }
+
+    /** 2.32.0: a page more that it has, by the name of its button, or null. */
+    String thirdName() {
+        return null;
+    }
+
+    List<String> thirdNameTip() {
+        return lines(thirdName());
+    }
+
+    boolean third() {
+        return formed() && thirdPage;
+    }
+
+    void drawThird(int mx, int my) {}
+
+    void drawThirdText() {}
+
+    List<String> thirdTip(int gx, int gy) {
+        return null;
+    }
+
+    int left() {
+        return guiLeft;
+    }
+
+    int top() {
+        return guiTop;
+    }
+
+    void frame(int x0, int y0, int x1, int y1, int c) {
+        drawRect(x0, y0, x1, y0 + 1, c);
+        drawRect(x0, y1 - 1, x1, y1, c);
+        drawRect(x0, y0 + 1, x0 + 1, y1 - 1, c);
+        drawRect(x1 - 1, y0 + 1, x1, y1 - 1, c);
     }
 
     @Override
@@ -155,7 +191,7 @@ abstract class GuiMachine extends ValierScreen {
         Widget page = add(xSize - 82, 4, 38, 13, b -> {
             leaveFields();
             sidePage = !sidePage;
-            tagPage = false;
+            tagPage = thirdPage = false;
         });
         page.visible = this::formed;
         page.text = () -> sidePage ? back : "Sides";
@@ -226,6 +262,7 @@ abstract class GuiMachine extends ValierScreen {
         if (devPage > 0) {
             sidePage = devPage == 1;
             tagPage = devPage == 2;
+            thirdPage = devPage == 3 && thirdName() != null;
         }
         Keyboard.enableRepeatEvents(true);
         int gap = gap();
@@ -240,12 +277,22 @@ abstract class GuiMachine extends ValierScreen {
         Widget page = add(xSize - 42, 4, 36, 13, b -> {
             leaveFields();
             tagPage = !tagPage;
-            sidePage = false;
+            sidePage = thirdPage = false;
         });
         page.visible = this::formed;
         page.text = () -> tagPage ? back : "Tags";
         page.tip = () -> tagPage ? lines("Back to the machine") : pageTip();
         if (hasSides()) sides();
+        if (thirdName() != null) {
+            Widget own = add(xSize - 122, 4, 38, 13, b -> {
+                leaveFields();
+                thirdPage = !thirdPage;
+                tagPage = sidePage = false;
+            });
+            own.visible = this::formed;
+            own.text = () -> thirdPage ? back : thirdName();
+            own.tip = () -> thirdPage ? lines("Back to the machine") : thirdNameTip();
+        }
         for (int n = 0; n < visibleFilters(); n++) {
             int k = n;
             Widget w = add(filterX + 19 * n, filterY, 18, 18, b -> send(MachineMenu.FILTER, k, b));
@@ -353,6 +400,7 @@ abstract class GuiMachine extends ValierScreen {
                 item(filter(n), guiLeft + filterX + 1 + 19 * n, guiTop + filterY + 1);
             }
         }
+        if (third()) drawThird(mx, my);
         if (formed() && sidePage) for (int n = 0; n < 6; n++) item(beside(n), guiLeft + 56, guiTop + 35 + 17 * n);
         drawWidgets(mx, my);
         if (formed() && tagPage) for (GuiTextField f : fields) field(f);
@@ -364,7 +412,7 @@ abstract class GuiMachine extends ValierScreen {
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mx, int my) {
-        int most = xSize - 12 - (formed() ? hasSides() ? 84 : 44 : 0); // up to its first button
+        int most = xSize - 12 - (formed() ? (hasSides() ? 84 : 44) + (thirdName() != null ? 40 : 0) : 0); // up to its first button
         write(fontRendererObj.getStringWidth(title) <= most ? title : fontRendererObj.trimStringToWidth(title, most - 6) + "...", 8, 7, TEXT);
         write("Inventory", (xSize - 160) / 2, 143, TEXT);
         if (!formed()) {
@@ -387,7 +435,8 @@ abstract class GuiMachine extends ValierScreen {
                 write("Several barrels: commas between, like", 8, 121, 0x606060);
                 write("oxygen, hydrogen", 8, 131, 0x606060);
             }
-        } else if (sidePage) {
+        } else if (third()) drawThirdText();
+        else if (sidePage) {
             write("Items", 126 - fontRendererObj.getStringWidth("Items") / 2, 25, TEXT);
             write("Fluids", 210 - fontRendererObj.getStringWidth("Fluids") / 2, 25, TEXT);
             for (int n = 0; n < 6; n++) write(Sides.SIDE[n], 8, 40 + 17 * n, TEXT);
@@ -400,6 +449,7 @@ abstract class GuiMachine extends ValierScreen {
         int gx = mx - guiLeft, gy = my - guiTop, gap = gap();
         List<String> tip = null;
         if (main()) tip = mainTip(gx, gy);
+        else if (third()) tip = thirdTip(gx, gy);
         else if (formed() && tagPage) for (int n = 0; n < tag.length; n++) if (gx >= 6 && gx < xSize - 8 && gy >= 23 + gap * n && gy < 23 + gap * n + 17) {
             tip = new java.util.ArrayList<>(java.util.Arrays.asList(tagTip[n]));
             tip.add(0, EnumChatFormatting.WHITE + tag[n] + "...");

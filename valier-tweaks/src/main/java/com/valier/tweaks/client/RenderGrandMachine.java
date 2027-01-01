@@ -44,7 +44,8 @@ public class RenderGrandMachine extends TileEntitySpecialRenderer implements ISi
             HallFx.draw(b, x, y, z, partial);
             return;
         }
-        if (m != null) m.live(b.getWorldObj(), b.xCoord, b.yCoord, b.zCoord, x, y, z, partial, ArtModel.facing(b.facing()), true, b.shownFire, b.shownFire ? b.shownLevel & 7 : 0);
+        if (m != null) m.live(b.getWorldObj(), b.xCoord, b.yCoord, b.zCoord, x, y, z, partial, ArtModel.facing(b.facing()), true,
+            b.shownFire || b.kind() == com.valier.tweaks.machine.GrandKind.OBSERVATORY && !b.shownRows.isEmpty(), b.shownFire ? b.shownLevel & 7 : 0); // its rings turn as long as it has stars
         HallFx.draw(b, x, y, z, partial);
         GrandKind k = b.kind();
         int sections = k.shape.sections(b.length());

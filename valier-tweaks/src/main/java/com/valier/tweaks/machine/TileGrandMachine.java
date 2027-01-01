@@ -704,6 +704,7 @@ public class TileGrandMachine extends TileSoloMachine {
             if (tome != null) DrawerWork.drop(this, tome);
         }
         if (own.hasKey("Reserve49") && MachineProfile.gregTech()) CondenserWork.broken(this);
+        if (kind() == GrandKind.OBSERVATORY && MachineProfile.gregTech() && GrandWork.of(kind()) != null) ObservatoryWork.broken(this);
         if (kind() == GrandKind.DAYSTAR && MachineProfile.gregTech()) DaystarWork.broken(this);
         if (kind() == GrandKind.ECLIPSE && MachineProfile.gregTech()) EclipseWork.broken(this);
         super.dropAll();
@@ -714,6 +715,13 @@ public class TileGrandMachine extends TileSoloMachine {
         if (posed()) return;
         spill();
         if (clock % 5 == 0 && ComponentSlots.drawers(kind()) && MachineProfile.gregTech()) DrawerWork.sweep(this);
+        if (kind() == GrandKind.OBSERVATORY && MachineProfile.gregTech() && GrandWork.of(kind()) != null) {
+            if (clock % 5 == 0) ObservatoryWork.sweep(this);
+            if (clock % 20 == 0) {
+                ObservatoryWork.pull(this);
+                ObservatoryWork.look(this, clock % 40 == 0);
+            }
+        }
         if (kind() == GrandKind.EVERBLOOM && own.hasKey(EverbloomWork.HAUL) && GrandWork.of(kind()) instanceof DrawerWork) ((DrawerWork) GrandWork.of(kind())).swept(this);
         if (kind() == GrandKind.XL_EXCHANGER || kind() == GrandKind.DEEP_RIG) {
             SoloWork w = MachineProfile.gregTech() && MachineProfile.canRun(this) ? GrandWork.of(kind()) : null;

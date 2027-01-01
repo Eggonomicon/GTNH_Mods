@@ -84,6 +84,8 @@ final class GrandCrafting {
                 return new Object[] { 2, EverbloomWork.donor(), ItemList.Electric_Pump_MV };
             case LIBRARIUM:
                 return new Object[] { 3, LibraryWork.donor(), LibraryWork.inks() };
+            case OBSERVATORY:
+                return new Object[] { 3, ObservatoryWork.donor(), ItemList.Emitter_HV };
             case GROVE:
                 return new Object[] { 2, GroveWork.donor(), GroveWork.altar() };
             case CHALICE:
@@ -1017,7 +1019,7 @@ final class GrandCrafting {
             }
             if (k.ley() && !LeyWork.available() || k == GrandKind.PILLAR && !PillarWork.available() || k == GrandKind.STARFALL && !StarfallWork.available()
                 || k == GrandKind.EVERBLOOM && !EverbloomWork.available() || k == GrandKind.MOONSHADE && !MoonshadeWork.available()
-                || k == GrandKind.LIBRARIUM && !LibraryWork.available() || k == GrandKind.CHALICE && !ChaliceWork.available() || k == GrandKind.GROVE && !GroveWork.available()) continue;
+                || k == GrandKind.LIBRARIUM && !LibraryWork.available() || k == GrandKind.CHALICE && !ChaliceWork.available() || k == GrandKind.GROVE && !GroveWork.available() || k == GrandKind.OBSERVATORY && !ObservatoryWork.available()) continue;
             if (k == GrandKind.QUANTUM && !QuantumWork.available() || k == GrandKind.ARENA && !ArenaWork.available() || k == GrandKind.DECAY && !DecayWork.available() || k == GrandKind.SMELTERY && !SmelteryWork.available()
                 || k == GrandKind.PLASMA && !PlasmaWork.available() || k == GrandKind.COLLIDER && !CollideWork.available() || k == GrandKind.CHIPWORKS && !ChipWork.available() || k == GrandKind.STILLPOINT && !StillWork.available() || k == GrandKind.STARDOCK && !DockWork.available() || k == GrandKind.DAYSTAR && !DaystarWork.available() || k == GrandKind.ECLIPSE && !EclipseWork.available() || k == GrandKind.CROWN && !CrownWork.available()) continue;
             Object[] o = of(k);
@@ -1030,6 +1032,11 @@ final class GrandCrafting {
             if (k == GrandKind.LIBRARIUM) { // two enchanters and our own lectern
                 SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THM", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'M', BlockSoloMachine.item(SoloKind.LECTERN, 1), 'H',
                     SoloCrafting.HULL[t], 'B', brass, 'K', core);
+                continue;
+            }
+            if (k == GrandKind.OBSERVATORY) { // the node transducer, and the stabilizer it stands over
+                SoloCrafting.craft(BlockGrandMachine.item(k, 1), "CXC", "THM", "BKB", 'C', ValierRecipes.circuit(t), 'X', o[1], 'T', o[2], 'M', ObservatoryWork.second(), 'H', SoloCrafting.HULL[t], 'B', brass,
+                    'K', core);
                 continue;
             }
             if (k == GrandKind.MOONSHADE) { // the witch's distillery and kettle, and the crucible

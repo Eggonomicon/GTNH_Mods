@@ -148,6 +148,8 @@ abstract class GrandWork extends SoloWork {
                 return MachineProfile.gregTech() && EverbloomWork.available() ? new EverbloomWork() : null;
             case LIBRARIUM:
                 return LibraryWork.available() ? new LibraryWork() : null;
+            case OBSERVATORY:
+                return ObservatoryWork.available() ? new ObservatoryWork() : null;
             case GROVE:
                 return MachineProfile.gregTech() && GroveWork.available() ? new GroveWork() : null;
             case CHALICE:

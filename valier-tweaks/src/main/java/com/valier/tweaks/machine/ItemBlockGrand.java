@@ -393,6 +393,12 @@ public class ItemBlockGrand extends ItemBlock {
             tip.add(l + "Exalt goes past the highest level: one more with an EV core, two with LuV, three with UV.");
             return;
         }
+        if (k == GrandKind.OBSERVATORY) {
+            tip.add(g + "HV+ | Keeps aura nodes as stars: 4 with an HV core, up to 12. Put them in jarred.");
+            tip.add(l + "Their vis fills wands, feeds vis relays within 8 blocks, and runs any machine that names its tag under Magic from.");
+            tip.add(l + "It grows them on shards and primal essentia, and joins two into one by fixed rules. Nothing is left to luck. A star is never lost.");
+            return;
+        }
         if (k == GrandKind.GROVE) {
             tip.add(g + "MV+ | Botania's pool, altar, petals, Pure Daisy and elven trades in one hall. It makes its own mana.");
             tip.add(l + "It eats food, fuel from coal up, leaves and flowers. Eight kinds in turn bring it into full bloom, and bloom makes more mana.");

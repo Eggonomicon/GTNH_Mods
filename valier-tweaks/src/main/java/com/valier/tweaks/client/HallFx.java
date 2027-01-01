@@ -41,6 +41,7 @@ public final class HallFx {
                 return 10;
             case MOONSHADE:
             case GROVE:
+            case OBSERVATORY:
                 return 12;
             case STARWELL:
             case PILLAR:
@@ -57,7 +58,7 @@ public final class HallFx {
 
     /** Those with a light that never quite goes out. */
     private static boolean rests(GrandKind k) {
-        return k == GrandKind.LIBRARIUM || k == GrandKind.CHALICE || k == GrandKind.GROVE;
+        return k == GrandKind.LIBRARIUM || k == GrandKind.CHALICE || k == GrandKind.GROVE || k == GrandKind.OBSERVATORY;
     }
 
     static void draw(TileGrandMachine b, double x, double y, double z, float partial) {
@@ -128,6 +129,9 @@ public final class HallFx {
                     break;
                 case GROVE:
                     grove(t, time, boost, detail, b, f, b.shownStar == 0 ? -1 : since(b, time, partial));
+                    break;
+                case OBSERVATORY:
+                    observatory(t, time, boost, detail, b, b.shownStar == 0 ? -1 : since(b, time, partial));
                     break;
                 case MOONSHADE:
                     moonshade(t, time, boost, detail, b, f);
@@ -383,6 +387,122 @@ public final class HallFx {
         if (detail > 0) for (int i = 0; i < 60; i++) { // sparks thrown out
             double a = i * 2.4, v = 8 + 20 * noise(i * 19), up = 8 + 14 * noise(i * 23);
             board(t, STAR, v * w * Math.cos(a), 2 + up * w - 14 * w * w, v * w * Math.sin(a), .8 * fade, i % 4 == 0 ? violet : c, fade);
+        }
+    }
+
+    /** Where a star is on its way round the sun of the orrery, in blocks from there. */
+    private static double[] star(int i, double time) {
+        double r = 1.05 + .33 * (i * 5 % 4) + .1 * noise(i * 17), a = time * (.011 + .006 * noise(i * 3 + 1)) * (i % 2 == 0 ? 1 : -1) + i * 2.4, lean = .25 + .9 * noise(i * 7 + 2), w = i * 1.9;
+        double x = r * Math.cos(a), y = r * Math.sin(a) * Math.sin(lean), z = r * Math.sin(a) * Math.cos(lean);
+        return new double[] { x * Math.cos(w) - z * Math.sin(w), y, x * Math.sin(w) + z * Math.cos(w) };
+    }
+
+    private static final int[] VIS = com.valier.tweaks.machine.Star.COLOUR, DEEP = { 0xFFD830, 0xFF4A08, 0x18A0FF, 0x38C818, 0xC8D4FF, 0x8038F0 };
+
+    /**
+     * 2.32.0: the stars of the orrery: each goes its own way round, in the colours of its aspects, its kind to be seen in it,
+     * fine lines between them like a constellation. Fed, one drinks light from the vessels; joined, two whirl into one.
+     */
+    private static void observatory(Tessellator t, double time, int boost, int detail, TileGrandMachine b, double since) {
+        boolean on = b.shownFire;
+        String rows = b.shownRows;
+        int n = rows.length() / 5, one = on ? (b.shownMany >> 4) - 1 : -1, two = on ? (b.shownMany & 15) - 1 : -1, c = b.shownTint == 0 ? 0xFFC040 : b.shownTint, gold = 0xFFC95A, blue = 0x2A6CFF;
+        double y = 5, flare = since < 0 || since > 40 ? 0 : 1 - since / 40, breath = .5 + .5 * Math.sin(time * .05);
+        // the sun in its middle
+        board(t, GLOW, 0, y, 0, .5 + .05 * breath + 2.4 * flare, 0xFF8A10, .26 + .5 * flare);
+        board(t, STAR, 0, y, 0, .2 + .03 * breath + 1.6 * flare, 0xFFC860, .6);
+        // the chart on the floor, and the horizon
+        flat(t, RUNES, 0, .9, 0, 2.95, time * (on ? .5 : .15), blue, on ? .8 : .45);
+        flat(t, GLOW, 0, .89, 0, 3, 0, blue, .3 + .1 * breath);
+        flat(t, RING, 0, y, 0, 2.95, 0, gold, .3);
+        beam(t, 0, y, 0, 5.5, .28 + .06 * breath, n > 0 ? blue : gold, n > 0 ? .3 + .1 * Math.min(4, boost) : .12, time * .01);
+        double[][] at = new double[n][];
+        for (int i = 0; i < n; i++) at[i] = star(i, time);
+        if (one >= 0 && two >= 0 && one < n && two < n) for (int s = 0; s < 2; s++) { // two whirl about the middle, near and nearer
+            double turn = time * (.16 + .05 * boost) + s * Math.PI, r = .75 + .35 * Math.sin(time * .03);
+            at[s == 0 ? one : two] = new double[] { r * Math.cos(turn), .25 * Math.sin(turn * .5), r * Math.sin(turn) };
+        }
+        if (n > 1) for (int i = 0; i < n; i++) { // the constellation
+            double[] p = at[i], q = at[(i + 1) % n];
+            if (n == 2 && i == 1) break;
+            line(t, new double[] { p[0], y + p[1], p[2] }, new double[] { q[0], y + q[1], q[2] }, .018, 0xA8C4FF, .5 + .25 * Math.sin(time * .06 + i));
+        }
+        for (int i = 0; i < n; i++) {
+            int type = rows.charAt(5 * i) - '0', mod = rows.charAt(5 * i + 1) - '1', p = Math.min(5, Math.max(0, rows.charAt(5 * i + 2) - '0')), q = Math.min(5, Math.max(0, rows.charAt(5 * i + 3) - '0'));
+            double size = .26 + .034 * (rows.charAt(5 * i + 4) - '0'), glow = mod == 0 ? 1 : mod == 1 ? .65 : mod == 2 ? .42 : .85, x = at[i][0], h = y + at[i][1], z = at[i][2], beat = .5 + .5 * Math.sin(time * .09 + i * 1.7);
+            boolean busy = i == one || i == two;
+            if (type == 1) size *= .85 + .3 * Math.abs(Math.sin(time * .7 + i) * Math.sin(time * .31));
+            if (busy) size *= 1.25;
+            board(t, GLOW, x, h, z, size * (2.1 + .25 * beat), DEEP[p], .75 * glow);
+            board(t, GLOW, x, h, z, size * (1.35 + .2 * beat), DEEP[q], .7 * glow);
+            board(t, STAR, x, h, z, size * (1.1 + .12 * beat), DEEP[p], glow);
+            board(t, STAR, x, h, z, size * .42, VIS[p], .75 * glow);
+            if (detail == 0) continue;
+            if (type == 5) tilted(t, RING, h, x, z, size * 1.5, time * 2 + 60 * i, 24, 0xFFFFFF, .8 * glow); // pure: a clean halo
+            if (type == 2) tilted(t, RING, h, x, z, size * 1.35, -time * 3 + 60 * i, 60, 0x7A18F0, glow); // sinister
+            if (type == 4) tilted(t, SPLASH, h, x, z, size * 1.6, -time * 9, 15, 0xFF4410, glow); // hungry: a whirl that draws in
+            if (type == 3) for (int k = 0; k < 3; k++) { // tainted: motes of taint about it
+                double a = time * .07 + k * 2.09 + i;
+                board(t, WISP, x + size * 1.1 * Math.cos(a), h + size * .6 * Math.sin(a * 1.4), z + size * 1.1 * Math.sin(a), size * .5, 0xB020D0, .9 * glow);
+            }
+            if (type == 1 && detail == 2 && noise((long) (time / 5) * 31 + i) > .55) { // unstable: it crackles
+                long seed = (long) (time / 3) * 7 + i;
+                bolt(t, x, h, z, x + 1.1 * (noise(seed) - .5), h + 1.1 * (noise(seed + 9) - .5), z + 1.1 * (noise(seed + 17) - .5), seed, .012, VIS[p]);
+            }
+            if (detail == 2 && !busy) for (int k = 1; k < 9; k++) { // its tail
+                double[] w = star(i, time - 2.2 * k);
+                board(t, STAR, w[0], y + w[1], w[2], size * .55 * (1 - k / 9.0), DEEP[k % 2 == 0 ? p : q], .55 * glow * (1 - k / 9.0));
+            }
+        }
+        if (one >= 0 && one < n && two < 0) { // it drinks from the six vessels
+            double x = at[one][0], h = y + at[one][1], z = at[one][2];
+            for (int k = 0; k < 6; k++) {
+                double a = (k + .5) * Math.PI / 3, vx = 2.56 * Math.cos(a), vz = 2.56 * Math.sin(a);
+                int drops = detail == 2 ? 6 + 2 * boost : 2;
+                for (int i = 0; i < drops; i++) {
+                    double u = (time * (.016 + .004 * boost) + i / (double) drops + k * .13) % 1, e = u * u * (3 - 2 * u), swirl = .5 * Math.sin(u * Math.PI);
+                    board(t, STAR, vx + (x - vx) * e - swirl * Math.sin(a), 1.6 + (h - 1.6) * e, vz + (z - vz) * e + swirl * Math.cos(a), .1 + .05 * Math.sin(u * Math.PI), VIS[k], 1.2 * Math.sin(u * Math.PI));
+                }
+            }
+            board(t, SHOCK, x, h, z, .9 * (1 - time * .03 % 1), c, time * .03 % 1);
+        }
+        if (one >= 0 && two >= 0 && one < n && two < n) { // what ties the two
+            double[] p = at[one], q = at[two];
+            for (int i = 0; i < (detail == 2 ? 3 : 1); i++) bolt(t, p[0], y + p[1], p[2], q[0], y + q[1], q[2], (long) (time / 2) * 5 + i * 77, .02, c);
+            tilted(t, SPLASH, y, 0, 0, 1.5, time * 7, 10, c, .55);
+            tilted(t, RUNES, y, 0, 0, 1.9, -time * 2, -18, c, .9);
+            board(t, GLOW, 0, y, 0, 1.3 + .2 * breath, c, .4);
+        }
+        if (flare > 0) { // a star is born, or brighter than it was
+            double w = 1 - flare;
+            flat(t, SHOCK, 0, y, 0, .4 + 4.6 * Math.sqrt(w), 0, c, flare);
+            tilted(t, SHOCK, y, 0, 0, .3 + 3.4 * Math.sqrt(w), 0, 62, 0xFFFFFF, flare);
+            board(t, STAR, 0, y, 0, 2.6 * flare, 0xFFFFFF, flare);
+            beam(t, 0, y, 0, 10, .6 * flare + .05, c, .9 * flare, time * .06);
+            if (detail > 0) for (int i = 0; i < (detail == 2 ? 34 : 12); i++) {
+                double a = i * 2.4, up = 2 * noise(i * 11) - 1, r = (1 + 2.4 * noise(i * 19)) * Math.sqrt(w), flatly = Math.sqrt(1 - up * up);
+                board(t, STAR, r * flatly * Math.cos(a), y + r * up, r * flatly * Math.sin(a), .12 + .06 * noise(i), i % 3 == 0 ? 0xFFFFFF : VIS[i % 6], 1.2 * flare);
+            }
+        }
+        if (detail == 0) return;
+        for (int k = 0; k < 6; k++) { // the vessels
+            double a = (k + .5) * Math.PI / 3, vx = 2.56 * Math.cos(a), vz = 2.56 * Math.sin(a), beat = .5 + .5 * Math.sin(time * .07 + k);
+            board(t, GLOW, vx, 1.55, vz, .42 + .06 * beat, DEEP[k], .75);
+            board(t, STAR, vx, 1.55, vz, .2 + .04 * beat, VIS[k], .8);
+        }
+        for (int k = 0; k < 8; k++) { // the lamps
+            double a = Math.atan2(k < 2 ? -4 : k < 4 ? -2 : k < 6 ? 2 : 4, (k < 2 || k > 5 ? 2 : 4) * (k % 2 == 0 ? -1 : 1));
+            board(t, GLOW, 3.97 * Math.cos(a), 2.9, 3.97 * Math.sin(a), .42, 0xFFB040, .6);
+        }
+        for (int k = 0; k < 8; k++) board(t, RUNE + k, 3.05 * Math.cos(k * Math.PI / 4 + time * .006), y + .32 + .05 * Math.sin(time * .05 + k), 3.05 * Math.sin(k * Math.PI / 4 + time * .006), .2, on ? c : blue, .9);
+        if (detail < 2) return;
+        for (int i = 0; i < 46; i++) { // small stars that hang under the dome, and twinkle
+            double a = i * 2.4 + time * .0012, r = .7 + 3.1 * noise(i * 5), h = 6.6 + 2.2 * noise(i * 7) * (1 - r / 6), w = Math.pow(.5 + .5 * Math.sin(time * (.05 + .06 * noise(i * 3)) + i), 2);
+            board(t, STAR, r * Math.cos(a), h, r * Math.sin(a), .06 + .07 * noise(i * 11), i % 5 == 0 ? gold : 0xC8DCFF, .25 + .75 * w);
+        }
+        if (n > 0) for (int i = 0; i < 20; i++) { // vis that rises through the eye of the dome
+            double u = (time * (.006 + .004 * noise(i * 7)) + noise(i * 13)) % 1, a = i * 2.4 + u * 5, r = .9 * (1 - u) + .25;
+            board(t, STAR, r * Math.cos(a), y + .6 + 5 * u, r * Math.sin(a), .08, VIS[i % 6], Math.sin(u * Math.PI));
         }
     }
 
@@ -817,6 +937,39 @@ public final class HallFx {
         return (cell / 4 + .01 + .98 * at) / 8;
     }
 
+    // ---- 2.32.0: in a menu, by pixels ----------------------------------------------------------------------------------------------
+
+    static void begin() {
+        GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_CURRENT_BIT);
+        GL11.glDisable(GL11.GL_LIGHTING);
+        GL11.glDisable(GL11.GL_ALPHA_TEST);
+        GL11.glDisable(GL11.GL_CULL_FACE);
+        GL11.glEnable(GL11.GL_BLEND);
+        OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE, 1, 0);
+        Minecraft.getMinecraft().renderEngine.bindTexture(SHEET);
+        GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_LINEAR);
+    }
+
+    static void sprite(int cell, double x, double y, double r, double turn, int c, double a) {
+        if (r <= 0 || a <= .01) return;
+        double w = Math.toRadians(turn % 360), p = r * Math.cos(w), q = r * Math.sin(w);
+        Tessellator t = Tessellator.instance;
+        t.startDrawingQuads();
+        colour(t, c, a);
+        t.addVertexWithUV(x - p + q, y - q - p, 0, u(cell, 0), v(cell, 0));
+        t.addVertexWithUV(x - p - q, y - q + p, 0, u(cell, 0), v(cell, 1));
+        t.addVertexWithUV(x + p - q, y + q + p, 0, u(cell, 1), v(cell, 1));
+        t.addVertexWithUV(x + p + q, y + q - p, 0, u(cell, 1), v(cell, 0));
+        t.draw();
+    }
+
+    static void end() {
+        GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_NEAREST);
+        OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, 1, 0);
+        GL11.glPopAttrib();
+        GL11.glColor4f(1, 1, 1, 1);
+    }
+
     /** Lies on the ground at that height, turned by so many degrees. */
     static void flat(Tessellator t, int cell, double x, double y, double z, double r, double turn, int c, double a) {
         if (r <= 0 || a <= .01) return;
@@ -844,12 +997,17 @@ public final class HallFx {
 
     /** A ring about the point at height y, leaning by so many degrees, its lean going round. */
     static void tilted(Tessellator t, int cell, double y, double r, double round, double lean, int c, double a) {
+        tilted(t, cell, y, 0, 0, r, round, lean, c, a);
+    }
+
+    static void tilted(Tessellator t, int cell, double y, double x, double z, double r, double round, double lean, int c, double a) {
+        if (r <= 0 || a <= .01) return;
         colour(t, c, a);
         double w = Math.toRadians(round % 360), l = Math.toRadians(lean), cw = Math.cos(w), sw = Math.sin(w), cl = Math.cos(l), sl = Math.sin(l);
         for (int i = 0; i < 4; i++) {
             double p = i == 0 || i == 1 ? -r : r, q = i == 0 || i == 3 ? -r : r;
             double px = p * cl, py = p * sl;
-            t.addVertexWithUV(px * cw - q * sw, y + py, px * sw + q * cw, u(cell, i < 2 ? 0 : 1), v(cell, i == 0 || i == 3 ? 0 : 1));
+            t.addVertexWithUV(x + px * cw - q * sw, y + py, z + px * sw + q * cw, u(cell, i < 2 ? 0 : 1), v(cell, i == 0 || i == 3 ? 0 : 1));
         }
     }
 

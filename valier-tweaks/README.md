@@ -1436,6 +1436,16 @@ By tag a machine still brings only what it can use soon, so it doesn't empty you
 - By hand: 2 nichrome rods, an HV piston, 2 thaumium plates, an Obsidian and a Dark Steel Chest, wrench and screwdriver. Assembler: one rod and one plate, 15 s at HV.
 - **The guide has a page for every single block** (hold G): recipes to begin with and their circuit numbers, a first run step by step, what its button does and why it stops. `tools/guide_singles.py` writes them from the lessons and looks every recipe up in the game's own lists. The tooltips say what each machine does.
 
+## The Auric Observatory (2.32.0)
+
+![The Auric Observatory](docs/screenshots-2320/observatory.png)
+
+- **Auric Observatory** (11 x 11 x 8, HV+): aura nodes in jars become living stars under an open dome, 4 with an HV core and 12 from ZPM. They fill a store of all six vis, 500 of each at HV. 1.5 µs a tick with twelve stars.
+- **They grow** on shards and essentia, up to 100 in an aspect at HV and 1,000 at UHV, and get brighter from fading to bright.
+- **They join** two into one by a fixed table that the guide prints. The menu shows the result first. Both stay until it is done.
+- **Its vis** fills wands, feeds Thaumcraft's vis relays, and drives the overclock of your machines by name: 1 vis is 10 charge.
+- **Nothing is lost**: taken out or broken, a star is Thaumcraft's own jar again with all it had.
+
 ## The Manaspring Grove (2.31.0)
 
 ![The Manaspring Grove](docs/screenshots-2310/grove.png)

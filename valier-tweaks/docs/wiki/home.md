@@ -49,6 +49,10 @@ Not on the server yet. The machines below come with the next update.
 
 - [Manaspring Grove](manaspring_grove.md): mana from food and fuel, and all Botania makes of it.
 
+## Coming in 2.32.0
+
+- [Auric Observatory](auric_observatory.md): your aura nodes as living stars. It stores their vis, grows them and joins them by fixed rules.
+
 ## Multiblocks
 
 GROUPS

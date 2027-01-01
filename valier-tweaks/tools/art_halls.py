@@ -2273,5 +2273,175 @@ def grove():
                    '.....######.....', '................', '..############..', '.#++++++++++++#.', '..############..', '....#++++++#....', '......####......', '.......##.......'])
 
 
-for hall in (grove,):
+def night(x, y):
+    """A chart of the sky: deep blue, fine gold circles, small stars."""
+    n, d = grain(x, y, 21), math.hypot(x - 15.5, y - 15.5)
+    if n > .482: return (255, 246, 214)
+    if n > .462: return (130, 170, 255)
+    if abs(d - 11) < .55 or abs(x - y) < 1 and d < 11: return (150, 112, 46)
+    k = 1 + .5 * grain(x // 2, y // 2, 5)
+    return (14 * k, 20 * k, 62 * k)
+
+
+def brass(x, y):
+    """Turned brass with fine lines engraved in it."""
+    k = 1 + .18 * grain(x, y // 3, 2) - .3 * (y % 8 == 0) + .16 * (y % 8 == 1) - .14 * (x % 8 == 0 and y % 8 < 5)
+    return (206 * k, 150 * k, 62 * k)
+
+
+def observatory():
+    """2.32.0: a brass orrery under an open dome, with telescopes, six vessels of vis, and room inside its rings for stars of light."""
+    skin('star_chart', night)
+    skin('brass', brass)
+    m = Model('auric_observatory', 11, 8, 11, 0xFFC95A)
+    c, gold, blue, hub = 88, 0xFFC95A, 0x3C78FF, 80
+    vis = (0xFFF070, 0xFF6A18, 0x30C0FF, 0x58D030, 0xE4E8FF, 0x9A58F0)
+    pol = lambda a, r: (c + r * math.cos(a), c + r * math.sin(a))
+    # the floor: a round terrace with a chart of the sky let into it
+    m.tube('hull_dark', Y, c, 0, c, 0, 6, 87, sides=32)
+    m.tube('gold', Y, c, 0, c, 4.6, 6.4, 87.6, inner=80, sides=32)
+    m.tube('hull', Y, c, 0, c, 6, 9, 86, sides=32)
+    for k in range(32):
+        x, z = pol((k + .5) * math.pi / 16, 86.6)
+        m.box('stud', x - 1, 1.6, z - 1, x + 1, 3.6, z + 1)
+    m.panel(c)
+    dais(m, c, ((9, 11, 64, 'hull_dark'), (11, 13, 54, 'hull')), 40)
+    m.tube('star_chart', Y, c, 0, c, 11, 13.3, 49, sides=40)
+    m.tube('brass', Y, c, 0, c, 13, 14, 50.4, inner=48.4, sides=40)
+    m.tube('brass', Y, c, 0, c, 13, 13.7, 33.6, inner=32.4, sides=36)
+    for k in range(24): # the hours round the edge
+        x, z = pol(k * math.pi / 12, 59)
+        w = 2 if k % 6 == 0 else 1.2
+        m.box('rune' if k % 2 == 0 else 'gold', x - w, 10.6, z - w, x + w, 11.9 + .5 * (k % 6 == 0), z + w, blue if k % 2 == 0 else None, turn=[Y, x, 0, z, -15 * k])
+    for k in range(8): # rays over the chart
+        a = (k + .5) * math.pi / 4
+        x0, z0 = pol(a, 17)
+        x1, z1 = pol(a, 48)
+        upright(m, 'brass', x0, z0, x1, z1, 13, 13.8, .8)
+    # the foot of the orrery, and the cradle of its rings
+    m.tube('hull_dark', Y, c, 0, c, 13, 17, 16, 14.6, sides=24)
+    m.tube('gold', Y, c, 0, c, 16.4, 18, 14.8, sides=24)
+    m.tube('hull', Y, c, 0, c, 18, 22, 11, 7, sides=20)
+    m.tube('brass', Y, c, 0, c, 22, 34, 5, 3.6, sides=16)
+    for y in (24, 29, 33): m.tube('gold', Y, c, 0, c, y, y + 1.4, 5.8, sides=16)
+    m.part = 3
+    m.tube('glow', Y, c, 0, c, 18.2, 19.6, 12.2, inner=10.4, sides=24, light=blue)
+    m.part = 0
+    for k in range(4): # four arms in a bow from the foot to the horizon ring
+        a = (k + .5) * math.pi / 2
+        for q in range(40):
+            u, v = q / 40, (q + 1) / 40
+            r, y0, y1 = 3 + 42 * math.sin(u * math.pi / 2), 33 + 44 * (1 - math.cos(u * math.pi / 2)), 33 + 44 * (1 - math.cos(v * math.pi / 2))
+            x, z = pol(a, r)
+            m.tube('gold' if q % 13 == 12 else 'brass', Y, x, 0, z, y0 - 1.5, y1 + 1.5, 1.9 + .6 * (q % 13 == 12), sides=8)
+        x, z = pol(a, 46)
+        ball(m, 'gold', x, 76, z, 3.6, n=5, sides=10)
+    m.tube('brass', Y, c, 0, c, hub - 1.6, hub + 1.6, 48, inner=43.5, sides=48)
+    for s in (-1, 1): m.tube('gold', Y, c, 0, c, hub + s * 2 - .6, hub + s * 2 + .6, 48.6, inner=47, sides=48)
+    for k in range(36):
+        x, z = pol(k * math.pi / 18, 45.6)
+        w = 1.1 if k % 3 == 0 else .6
+        m.box('stud', x - w, hub + 1.4, z - w, x + w, hub + 2.4, z + w, turn=[Y, x, 0, z, -10 * k])
+    # the rings that turn: two meridians one way, the path of the sun the other
+    m.part = 1
+    m.m[1] = [0, Y, c, 0, c, .8]
+    m.tube('brass', Z, c, hub, 0, c - 1.8, c + 1.8, 42, inner=39.4, sides=48)
+    m.tube('gold', X, 0, hub, c, c - 1.4, c + 1.4, 41.4, inner=39.8, sides=48)
+    for s in (-1, 1):
+        m.tube('gold', Y, c, 0, c, hub + s * 41.5 - 2.6, hub + s * 41.5 + 2.6, 3, sides=12)
+    for k in range(12):
+        a = k * math.pi / 6
+        m.box('stud', c + 42 * math.cos(a) - 1, hub + 42 * math.sin(a) - 1, c - 2.3, c + 42 * math.cos(a) + 1, hub + 42 * math.sin(a) + 1, c + 2.3, turn=[Z, c + 42 * math.cos(a), hub + 42 * math.sin(a), 0, 30 * k])
+    for k, (r, y, w, s, l) in enumerate(((30, 12, 3.4, 'copper', None), (34, -10, 2.6, 'lens', None), (22, -20, 2.2, 'glow', blue))): # planets on thin arms
+        a = k * 2.1
+        x, z = pol(a, r)
+        m.box('steel', c, hub + y - .4, c - .4, c + r, hub + y + .4, c + .4, turn=[Y, c, 0, c, -math.degrees(a)])
+        if l: m.crystal(s, x, hub + y - w * 1.4, hub + y + w * 1.4, z, w, l)
+        else: ball(m, s, x, hub + y, z, w, n=6, sides=12)
+        m.tube('gold', Y, x, 0, z, hub + y - .5, hub + y + .5, w + 1.7, inner=w + .9, sides=16)
+    m.part = 2
+    m.m[2] = [0, X, 0, hub, c, 1.3]
+    m.tube('brass', Y, c, 0, c, hub - 2.2, hub + 2.2, 37.6, inner=35.6, sides=44)
+    for k in range(12): # the signs on it
+        x, z = pol(k * math.pi / 6, 38)
+        m.box('rune', x - 1.7, hub - 1.7, z - 1.7, x + 1.7, hub + 1.7, z + 1.7, gold if k % 3 else blue, turn=[Y, x, 0, z, -30 * k])
+    m.part = 0
+    m.tube('steel', Y, c, 0, c, 34, 124, .7, sides=8) # its axis
+    # eight pillars with lamps, and the ring they carry
+    spots = [(c + x, c + z) for x, z in ((-32, -64), (32, -64), (-64, -32), (64, -32), (-64, 32), (64, 32), (-32, 64), (32, 64))]
+    for k, (x, z) in enumerate(spots):
+        m.tube('hull_dark', Y, x, 0, z, 9, 14, 8, 7, sides=12)
+        m.tube('gold', Y, x, 0, z, 13.4, 15.2, 7.2, sides=12)
+        m.tube('hull', Y, x, 0, z, 15, 84, 4.8, 4, sides=12)
+        for q in range(6):
+            a = q * math.pi / 3
+            m.tube('brass', Y, x + 4.6 * math.cos(a), 0, z + 4.6 * math.sin(a), 15, 82, .8, .7, sides=6)
+        for y in (34, 58): m.tube('gold', Y, x, 0, z, y, y + 2, 6, sides=12)
+        m.tube('gold', Y, x, 0, z, 80, 87, 5, 8.6, sides=12)
+        d = math.hypot(x - c, z - c)
+        ix, iz = x - 8 * (x - c) / d, z - 8 * (z - c) / d
+        m.box('gold', ix - .7, 50, iz - .7, ix + .7, 57, iz + .7)
+        m.crystal('glow', ix, 42, 51, iz, 2.2, gold)
+        m.tube('gold', Y, ix, 0, iz, 50, 51.2, 2.4, sides=8)
+    m.tube('hull_dark', Y, c, 0, c, 86, 92, 78, inner=65, sides=40)
+    m.tube('gold', Y, c, 0, c, 85, 87, 78.6, inner=64.4, sides=40)
+    m.tube('gold', Y, c, 0, c, 91.4, 93, 78.6, inner=66, sides=40)
+    for k in range(32):
+        x, z = pol((k + .5) * math.pi / 16, 78.2)
+        m.box('rune' if k % 4 == 0 else 'stud', x - 1.3, 87.8, z - 1.3, x + 1.3, 90.4, z + 1.3, blue if k % 4 == 0 else None, turn=[Y, x, 0, z, -(k + .5) * 11.25])
+    # the open dome
+    arc = lambda u: (20 + 51 * math.cos(u * math.pi / 2) ** .9, 92 + 29 * math.sin(u * math.pi / 2))
+    for x, z in spots:
+        a = math.atan2(z - c, x - c)
+        for q in range(44):
+            r0, y0 = arc(q / 44)
+            r1, y1 = arc((q + 1) / 44)
+            px, pz = pol(a, r0)
+            m.tube('gold' if q % 15 == 13 else 'hull', Y, px, 0, pz, y0 - 2, y1 + 1.4, 2.9 - .02 * q + .7 * (q % 15 == 13), sides=8)
+    for u, w in ((.3, 1.8), (.62, 1.5)):
+        r, y = arc(u)
+        m.tube('brass', Y, c, 0, c, y - w / 2, y + w / 2, r + 1, inner=r - 1, sides=40)
+    m.tube('hull_dark', Y, c, 0, c, 117, 122, 24, 22, inner=17, sides=28)
+    m.tube('gold', Y, c, 0, c, 121, 123.4, 23, inner=17, sides=28)
+    for k in range(4): # a cross that holds the axis
+        a = k * math.pi / 2
+        x, z = pol(a, 18)
+        upright(m, 'gold', c, c, x, z, 121, 122.4, 1.2)
+    m.crystal('glow', c, 121, 128, c, 2.2, gold)
+    for k in range(8):
+        x, z = pol((k + .5) * math.pi / 4, 21)
+        m.crystal('glow', x, 122, 127, z, 1.4, blue)
+    # two telescopes that look out past the ribs, left and right
+    for s in (-1, 1):
+        x, z = c + 62 * s, c
+        m.tube('hull_dark', Y, x, 0, z, 9, 12, 8, 7, sides=14)
+        for k in range(3):
+            a = k * 2 * math.pi / 3 + .5
+            for q in range(5): m.tube('timber', Y, x + (6 - 1.1 * q) * math.cos(a), 0, z + (6 - 1.1 * q) * math.sin(a), 11.4 + 4 * q, 16 + 4 * q, 1.1, sides=6)
+        m.tube('gold', Y, x, 0, z, 29, 34, 2.4, 3.4, sides=10)
+        t = [Z, x, 38, 0, -38 * s]
+        m.tube('brass', Y, x, 0, z, 22, 44, 3.4, 3.8, sides=14, turn=t)
+        m.tube('brass', Y, x, 0, z, 42, 58, 4.6, 5, sides=14, turn=t)
+        m.tube('steel', Y, x, 0, z, 16, 24, 2.2, sides=10, turn=t)
+        for y, r in ((22, 4), (42, 5.2), (56, 5.8), (16, 2.8)): m.tube('gold', Y, x, 0, z, y, y + 1.8, r, sides=14, turn=t)
+        m.tube('glow', Y, x, 0, z, 57.6, 58.2, 4.2, sides=14, light=blue, turn=t)
+    # six vessels, one for each kind of vis
+    for k in range(6):
+        a = (k + .5) * math.pi / 3
+        x, z = pol(a, 41)
+        m.tube('hull_dark', Y, x, 0, z, 13, 18, 5, 4, sides=10)
+        m.tube('gold', Y, x, 0, z, 17.4, 19, 4.4, sides=10)
+        m.crystal('glow', x, 19.4, 30, z, 2.5, vis[k])
+        for q in range(4):
+            b = a + q * math.pi / 2
+            m.box('gold', x + 3.5 * math.cos(b) - .45, 18, z + 3.5 * math.sin(b) - .45, x + 3.5 * math.cos(b) + .45, 31, z + 3.5 * math.sin(b) + .45)
+        m.tube('gold', Y, x, 0, z, 30.6, 32, 4.3, sides=10)
+        m.tube('gold', Y, x, 0, z, 32, 34.4, 2.4, .8, sides=8)
+    m.crown([(x, 93, z, 1.5) for x, z in spots])
+    m.save()
+    glyph(m.name, ['.......##.......', '.......##.......', '....########....', '..###..++..###..', '.##....++....##.', '.#...++++++...#.', '##..++....++..##', '#..++..##..++..#',
+                   '#..++..##..++..#', '##..++....++..##', '.#...++++++...#.', '.##....++....##.', '..###..++..###..', '....########....', '.......##.......', '.....######.....'])
+
+
+for hall in (observatory,):
     hall()

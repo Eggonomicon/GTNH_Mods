@@ -411,6 +411,11 @@ public abstract class TileMachine extends TileMachineIO {
         return charge + n <= chargeCap();
     }
 
+    /** 2.32.0: whether "Magic from" may name an Auric Observatory's vis. Its own may not. */
+    boolean takesVis() {
+        return true;
+    }
+
     /** Charge of a saving: the saving of the whole is the mean of what is in it. */
     void addCharge(double n, double save) {
         double total = charge + n;
@@ -465,7 +470,7 @@ public abstract class TileMachine extends TileMachineIO {
     }
 
     void pullMagic(int tag, String sc) {
-        if (!tags[tag].isEmpty() && thirst() > 0) for (String n : names(tags[tag])) {
+        if (!tags[tag].isEmpty() && takesVis() && thirst() > 0) for (String n : names(tags[tag])) {
             if (sc == null) sc = scope();
             String a = ChannelAccess.peekEssentia(sc, n);
             if (a != null && thirst(a) > 0) addEssentia(a, ChannelAccess.takeEssentia(sc, n, thirst(a)));
@@ -473,6 +478,11 @@ public abstract class TileMachine extends TileMachineIO {
         if (!tags[tag].isEmpty() && charge < chargeCap() * 3 / 4) {
             if (sc == null) sc = scope();
             for (String n : names(tags[tag])) {
+                double vis = takesVis() ? VisTag.charge(sc, n, chargeCap() - charge) : 0; // 2.32.0: the vis of an Auric Observatory
+                if (vis > 0) {
+                    addCharge(vis, VisTag.SAVING);
+                    continue;
+                }
                 MagicFuels.Fuel f = MagicFuels.of(ChannelAccess.peekItem(sc, n));
                 if (f != null) {
                     ItemStack got = ChannelAccess.takeItem(sc, n, (int) ((chargeCap() - charge) / f.charge));

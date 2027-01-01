@@ -322,6 +322,11 @@ public final class DevProgress {
                 hall(g.id() + "-4-far", x - 20, 9, WORKS - 20, -42, -8, 17000, 3, g == GrandKind.PILLAR ? 8 : g == GrandKind.STARFALL ? 38 : -1);
             }
             for (int k = 0; k < COUNT; k++) view("menu-" + hall(k).id(), k * HALL, 4, WORKS - 6, 0, 10, 5000, 1 + k);
+            for (int k = 0; k < COUNT; k++) if (hall(k) == GrandKind.OBSERVATORY) { // 2.32.0
+                view("menu-sky", k * HALL, 4, WORKS - 6, 0, 10, 5000, 301 + k);
+                hall("auric_observatory-7-fed", k * HALL - 3.4, 4.6, WORKS - 1.4, -38, 4, 17000, 0, -1);
+                hall("auric_observatory-8-born", k * HALL - 7, 7, WORKS - 7, -42, 12, 17000, 3, 9);
+            }
             if (FROM != GrandKind.LEYHEART.ordinal()) return;
             double x = 4 * HALL;
             for (int since : new int[] { 14, 30, 50, 57, 64, 72, 82 }) hall("starfall_altar-5-" + since, x - 26, 10, WORKS - 26, -42, -14, since == 30 ? 5000 : 17000, 3, since);
@@ -383,7 +388,8 @@ public final class DevProgress {
         if (HALLS) {
             for (int k = 0; k < COUNT; k++) MachineShots.hall(w, k * HALL, y0, WORKS, hallLevel, hallSince);
             int a = ask;
-            if (a != done && a >= 1 && a <= 5) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, (a - 1) * HALL, y0, WORKS);
+            GuiMachine.devPage = a / 100;
+            if (a != done && a >= 1 && a % 100 <= 5) p.openGui(ValierTweaks.instance, ValierGui.SOLO_MACHINE, w, (a % 100 - 1) * HALL, y0, WORKS);
             done = a;
             return;
         }

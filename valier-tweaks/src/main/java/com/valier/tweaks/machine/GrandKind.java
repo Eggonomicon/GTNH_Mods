@@ -155,7 +155,9 @@ public enum GrandKind implements MachineKind {
     LIBRARIUM("arcane_librarium", "Arcane Librarium", 0x4C7CFF, 1, true, 1, 1, 1, "Bind", "Exalt", "Write", "Unbind", "Enchant"),
     CHALICE("crimson_chalice", "Crimson Chalice", 0xFF3048, 1, true, 1, 1, 1, "Make", "Fill network"),
     // 2.31.0
-    GROVE("manaspring_grove", "Manaspring Grove", 0x58E0FF, 1, true, 1, 1, 1, "Make", "Fill pools");
+    GROVE("manaspring_grove", "Manaspring Grove", 0x58E0FF, 1, true, 1, 1, 1, "Make", "Fill pools"),
+    // 2.32.0
+    OBSERVATORY("auric_observatory", "Auric Observatory", 0xFFC95A, 1, false, 1, 1, 1);
 
     /** The Cinder Manufactory's furnace. */
     static final int SMELT = 3;
@@ -400,6 +402,8 @@ public enum GrandKind implements MachineKind {
                 return "HV+. Read an enchanted book into it once. Then put it under Make, and it writes that on whatever you put in.";
             case CHALICE:
                 return "MV+. Every blood altar tier and the Ritual of Binding. Put the item under Make.";
+            case OBSERVATORY:
+                return "HV+. Put in aura nodes in jars. Their vis goes to wands, vis relays and, by tag, to your machines. Sky: feed and join them.";
             case GROVE:
                 return "MV+. Feed it food and fuel: it makes mana. Put what you want from Botania under Make.";
             case MOONSHADE:

@@ -9,7 +9,7 @@
 | 1 | **Moonshade Distillery** | All the alchemy in the pack: Thaumcraft crucible and Thaumatorium; Witchery kettle, cauldron, distillery, spinning wheel; Blood Magic chemistry set; Botania brewery, petals and catalyst; potions | 1,175 | You asked for it. Most hand work of all, and the best looking |
 | 2 | **Crimson Chalice** (built, 2.30.0) | Blood Magic altar, binding ritual | 83 | Feeds the Starfall Altar with life essence, so two halls make one loop |
 | 3 | **Manaspring Grove** (built, 2.31.0) | Botania mana pool, runic altar, elven portal, Pure Daisy | 138 | Mana has no automation of ours at all today |
-| 4 | **Auric Observatory** | Node hunting, node jars, wand recharging | none: it is a system | The only one here that is a game of its own |
+| 4 | **Auric Observatory** (built, 2.32.0) | Node hunting, node jars, wand recharging | none: it is a system | The only one here that is a game of its own |
 | 5 | **Warded Atelier** | Arcane worktable, Thaumic Energistics' Arcane Assembler | 622 | Very useful, least spectacular |
 
 **Recommendation:** build 1 now, with the farm and the Forestry and EnderIO machines. Then 2 and 3. Decide on 4 after playing with them.
@@ -45,7 +45,7 @@
 - **What it does:** makes its own mana from magic fuel, food and flowers, then does pool, runes, petals, trades and brews.
 - **The loop:** *a garden that remembers.* Feeding it different things keeps it in bloom, and bloom makes more mana. The same food again and again counts for less, as with Botania's own flowers.
 
-## 4. Auric Observatory
+## 4. Auric Observatory (built, 2.32.0)
 
 - **Looks:** a brass orrery under an open dome, with your aura nodes as living stars in it.
 - **What it does:** keeps nodes, grows them, joins them, and gives their vis by tag to the Atelier and to wands.

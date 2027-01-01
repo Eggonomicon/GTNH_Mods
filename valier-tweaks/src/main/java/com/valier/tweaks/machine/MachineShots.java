@@ -204,6 +204,35 @@ public final class MachineShots {
         return cpw.mods.fml.common.registry.GameRegistry.findItem("Thaumcraft", thaumcraft);
     }
 
+    /** Ten stars of every kind, as {@link ObservatoryWork#shown} writes them. */
+    private static final String SKY = "00027" + "11147" + "20535" + "30218" + "40306" + "51048" + "00206" + "50407" + "12134" + "21539";
+
+    /** 2.32.0: the same sky for a picture of the menu, where there is no Thaumcraft. */
+    static net.minecraft.nbt.NBTTagCompound sky() {
+        net.minecraft.nbt.NBTTagCompound t = new net.minecraft.nbt.NBTTagCompound();
+        net.minecraft.nbt.NBTTagList l = new net.minecraft.nbt.NBTTagList();
+        int[] give = new int[6], vis = { 31_200, 48_700, 22_900, 50_000, 39_400, 12_600 };
+        for (int k = 0; k < SKY.length() / 5; k++) {
+            Star s = new Star();
+            s.id = k + 1;
+            s.type = SKY.charAt(5 * k) - '0';
+            s.mod = SKY.charAt(5 * k + 1) - '1';
+            int z = SKY.charAt(5 * k + 4) - '0', a = SKY.charAt(5 * k + 2) - '0', b = SKY.charAt(5 * k + 3) - '0';
+            for (int p = 0; p < 6; p++) s.primal[p] = z * (p == a ? 9 : p == b ? 7 : (k + p) % 3);
+            for (int p = 0; p < 6; p++) give[p] += (int) (s.gives(p) * 1.3 * 20);
+            l.appendTag(s.write());
+            l.getCompoundTagAt(k).setInteger("ValierStar", s.id);
+        }
+        t.setTag("Stars", l);
+        t.setIntArray("Vis", vis);
+        t.setIntArray("Gives", give);
+        t.setInteger("Store", 50_000);
+        t.setInteger("Room", 10);
+        t.setInteger("Cap", 400);
+        t.setInteger("Feed", 3);
+        return t;
+    }
+
     /** One of the halls of light at work; the star, or the rider, always that many ticks ago. */
     public static void hall(World w, int x, int y, int z, int level, int since) {
         keepSolo(w, x, y, z, 8, level);
@@ -211,8 +240,9 @@ public final class MachineShots {
         if (!(te instanceof TileGrandMachine)) return;
         TileGrandMachine m = (TileGrandMachine) te;
         m.star = since < 0 ? 0 : w.getTotalWorldTime() - since;
-        m.tint = m.kind() == GrandKind.LIBRARIUM ? 0x18A8FF : m.kind() == GrandKind.STARFALL ? 0x6FA8FF : m.kind() == GrandKind.LEYHEART ? 0xC58CFF : m.kind() == GrandKind.MOONSHADE ? 0x7CF05A : m.kind() == GrandKind.CHALICE ? 0xFF2038 : m.kind() == GrandKind.GROVE ? 0x38E860 : 0;
-        m.many = m.kind() == GrandKind.STARFALL ? 8 : m.kind() == GrandKind.MOONSHADE || m.kind() == GrandKind.CHALICE ? 15 : m.kind() == GrandKind.LIBRARIUM ? 60 : m.kind() == GrandKind.GROVE ? 8 * 16 + 13 : 0;
+        m.tint = m.kind() == GrandKind.LIBRARIUM ? 0x18A8FF : m.kind() == GrandKind.STARFALL ? 0x6FA8FF : m.kind() == GrandKind.LEYHEART ? 0xC58CFF : m.kind() == GrandKind.MOONSHADE ? 0x7CF05A : m.kind() == GrandKind.CHALICE ? 0xFF2038 : m.kind() == GrandKind.GROVE ? 0x38E860 : m.kind() == GrandKind.OBSERVATORY ? level == 0 ? 0xFFC040 : 0x8A3CFF : 0;
+        m.many = m.kind() == GrandKind.STARFALL ? 8 : m.kind() == GrandKind.MOONSHADE || m.kind() == GrandKind.CHALICE ? 15 : m.kind() == GrandKind.LIBRARIUM ? 60 : m.kind() == GrandKind.GROVE ? 8 * 16 + 13 : m.kind() == GrandKind.OBSERVATORY ? level == 0 ? 16 * 3 : 16 + 2 : 0;
+        if (m.kind() == GrandKind.OBSERVATORY) m.rows = SKY;
         if (m.kind() == GrandKind.EVERBLOOM) m.rows = System.getenv("VALIER_ROWS") == null ? "" : System.getenv("VALIER_ROWS");
         if (since >= 0 || m.tint != 0 || !m.rows.isEmpty()) m.sync();
     }

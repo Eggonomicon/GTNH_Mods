@@ -10,6 +10,8 @@ import net.minecraft.world.World;
 public class SoloMenu extends RecipeMenu {
 
     public static final int ROUTE_KEY = 51, ROUTE_COUNT = 52, ROUTE_TARGET = 53;
+    /** 2.32.0: the Auric Observatory's stars, by their numbers. */
+    public static final int STAR_FEED = 54, STAR_JOIN = 55, STAR_TAKE = 56;
 
     public boolean routing() {
         return kind == SoloKind.ITEM_ROUTER || kind == SoloKind.RECIPE_FILTER;
@@ -36,6 +38,8 @@ public class SoloMenu extends RecipeMenu {
             if (action != OVERCLOCK && action != REDSTONE || text != null) return false;
             return super.act(p, action, a, 0, null, null);
         }
+        if (action >= STAR_FEED && action <= STAR_TAKE) return kind == GrandKind.OBSERVATORY && m instanceof TileGrandMachine && p != null && p.openContainer == this && canInteractWith(p) && MachineProfile.gregTech()
+            && SoloWork.of(kind) != null && ObservatoryWork.act((TileGrandMachine) m, action, a, button);
         if (TesseractWork.handles(kind) && action == TAG && a == 1) return super.act(p, TAG, TileSoloMachine.TAG_MAGIC, button, stack, text);
         if (!routing()) return super.act(p, action, a, button, stack, text);
         if (m == null || m.kind() != kind || p == null || p.openContainer != this || !canInteractWith(p)
@@ -99,6 +103,9 @@ public class SoloMenu extends RecipeMenu {
         at[9] = new int[] { 198, 40 };
         return at;
     }
+
+    /** For its pictures. */
+    private static final boolean DEMO = System.getenv("VALIER_PICTURES") != null;
 
     private final TileSoloMachine m;
     public final MachineKind kind;
@@ -179,6 +186,8 @@ public class SoloMenu extends RecipeMenu {
         if (m instanceof TileGrandMachine && MachineProfile.gregTech()
             && (kind == GrandKind.ENGRAVER || kind == GrandKind.POLARIZER)) note = FocusWork.note((TileGrandMachine) m);
         if (note != null) t.setString("Note", note);
+        if (kind == GrandKind.OBSERVATORY && w == null && DEMO) t.setTag("Sky", MachineShots.sky());
+        if (kind == GrandKind.OBSERVATORY && w != null && m.length > 0) t.setTag("Sky", ObservatoryWork.state((TileGrandMachine) m));
         if (m.essentia.isEmpty()) return;
         NBTTagCompound e = new NBTTagCompound();
         for (java.util.Map.Entry<String, Integer> a : m.essentia.entrySet()) e.setInteger(a.getKey(), a.getValue());

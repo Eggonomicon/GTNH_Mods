@@ -63,7 +63,7 @@ final class LateSelfTest {
 
     static void go(SoloWorkSelfTest t) {
         LateSelfTest l = new LateSelfTest(t);
-        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar, l::eclipse, l::crown, l::leyheart, l::starwell, l::maelstrom, l::pillar, l::starfall, l::everbloom, l::moonshade, l::benches, l::souls, l::lines, l::chalice, l::lectern, l::librarium, l::sides, l::building, l::grove };
+        Part[] all = { l::pile, l::storm, l::transform, l::fishing, l::signals, l::digester, l::chemical, l::condenser, l::vesper, l::grout, l::locker, l::bridge, l::mantle, l::folds, l::focus, l::potions, l::tower, l::cell, l::salt, l::sun, l::sparge, l::works, l::refinery, l::saltReactor, l::bed, l::billing, l::gas, l::cascade, l::choirs, l::bank, l::switchyard, l::trifold, l::comet, l::caustic, l::ember, l::press, l::containment, l::rays, l::pond, l::vat, l::quench, l::parcel, l::spire, l::vein, l::well, l::retort, l::matter, l::orrery, l::nano, l::cathedral, l::skyfire, l::procession, l::prism, l::aurora, l::wyrm, l::scribe, l::mnemonic, l::halls, l::spin, l::arena, l::decay, l::plasma, l::smelt, l::ward, l::collide, l::chips, l::still, l::dock, l::daystar, l::eclipse, l::crown, l::leyheart, l::starwell, l::maelstrom, l::pillar, l::starfall, l::everbloom, l::moonshade, l::benches, l::souls, l::lines, l::chalice, l::lectern, l::librarium, l::sides, l::building, l::grove, l::observatory };
         for (Part q : LAST > 0 ? java.util.Arrays.copyOfRange(all, all.length - LAST, all.length) : all) {
             l.nanos = l.steps = 0;
             try {
@@ -7488,5 +7488,353 @@ final class LateSelfTest {
     private static TileMachine tick(TileMachine q) {
         q.clock++;
         return q;
+    }
+
+    // ---- 2.32.0: the Auric Observatory --------------------------------------------------------------------------------------------
+
+    private static Star star(int type, int mod, int... primal) {
+        Star s = new Star();
+        s.type = type;
+        s.mod = mod;
+        s.node = "valiertest";
+        System.arraycopy(primal, 0, s.primal, 0, 6);
+        return s;
+    }
+
+    /** What makes one the same as another: not its number nor where its jar was filled. */
+    private static String looks(Star s) {
+        return s.type + " " + s.mod + " " + java.util.Arrays.toString(s.primal) + " " + s.other;
+    }
+
+    private static long sum(int[] v) {
+        long n = 0;
+        for (int i : v) n += i;
+        return n;
+    }
+
+    private void look(int ticks) {
+        for (int i = 0; i < ticks; i++) step(0);
+    }
+
+    /** As if so many ticks had gone by: in a test the world's own clock stands still. */
+    private void shine(TileGrandMachine g, int ticks) {
+        for (int i = 0; i < ticks; i += 20) {
+            ObservatoryWork.sky(g).seen = t.world.getTotalWorldTime() - 20;
+            ObservatoryWork.look(g, false);
+        }
+    }
+
+    /** As fresh, and its old sky no longer gives to anyone. */
+    private void anew(int tier) {
+        if (GrandWork.of(GrandKind.OBSERVATORY) != null) GrandWork.of(GrandKind.OBSERVATORY).stopped(m);
+        fresh(tier);
+        ((TileGrandMachine) m).essentia.clear();
+    }
+
+    private void observatory() {
+        // The rules by themselves: every pair, whichever is named first
+        int[][] want = { { 0, 1, 2, 3, 4, 5 }, { 1, 1, 4, 3 - 1, 5, 5 }, { 2, 4, 2, 1, 3, 0 }, { 3, 2, 1, 3, 2, 0 }, { 4, 5, 3, 2, 4, 0 }, { 5, 5, 0, 0, 0, 5 } };
+        String bad = "";
+        for (int a = 0; a < 6; a++) for (int b = 0; b < 6; b++) for (int q = -1; q < 3; q++) for (int r = -1; r < 3; r++) {
+            Star x = star(a, q, 57, 30, 0, 99, 1, 120), y = star(b, r, 30, 57, 9, 99, 0, 100);
+            x.id = 4;
+            y.id = 9;
+            x.other.put("lux", 11);
+            y.other.put("lux", 4);
+            y.other.put("vitreus", 8);
+            Star one = Star.join(x, y, 100), two = Star.join(y, x, 100);
+            int better = Star.grade(q) >= Star.grade(r) ? q : r;
+            if (!looks(one).equals(looks(two)) || one.id != 4 || two.id != 4 || one.type != want[a][b] || one.mod != better || !java.util.Arrays.equals(one.primal, new int[] { 72, 72, 9, 100, 1, 120 }) || one.other.get("lux") != 13 || one.other.get("vitreus") != 8)
+                bad += a + " " + b + " " + q + " " + r + ": " + looks(one) + "; ";
+        }
+        check(bad.isEmpty(), "2.32.0: every pair of stars makes the same third, either way round, as the guide says (" + bad + ")");
+        check(made(BlockGrandMachine.item(GrandKind.OBSERVATORY, 1)), "2.32.0: the Auric Observatory can be made");
+
+        TileGrandMachine g = stand(GrandKind.OBSERVATORY);
+        check(g.length > 0 && GrandWork.of(GrandKind.OBSERVATORY) instanceof ObservatoryWork, "Auric Observatory: stands whole");
+
+        // Jars in, as many as it has room for, and back as they were
+        anew(3);
+        Star[] in = { star(0, -1, 60, 60, 60, 60, 60, 60), star(1, 0, 10, 0, 90, 0, 0, 5), star(2, 1, 0, 0, 0, 80, 0, 70), star(5, 2, 50, 0, 0, 0, 200, 0), star(4, -1, 1, 1, 1, 1, 1, 1) };
+        in[1].other.put("praecantatio", 21);
+        in[1].other.put("lux", 7);
+        boolean lets = true;
+        for (int i = 0; i < 5; i++) {
+            ItemStack j = ObservatoryWork.jar(in[i]);
+            boolean ok = g.isItemValidForSlot(i, j);
+            lets &= ok == i < 4;
+            if (ok) g.slots[i] = j;
+            m.changed = true;
+            look(i % 2 == 0 ? 0 : 6);
+        }
+        look(12);
+        List<Star> has = ObservatoryWork.sky(g).stars;
+        String got = "";
+        for (int i = 0; i < 4 && i < has.size(); i++) if (!looks(has.get(i)).equals(looks(in[i]))) got += looks(has.get(i)) + "; ";
+        check(lets && has.size() == 4 && got.isEmpty() && g.slots[0] == null && g.slots[3] == null, "Auric Observatory: four jars become four stars with an HV core, a fifth stays out (" + lets + " " + has.size() + " " + got + ")");
+        String tag = g.own.getTag(ObservatoryWork.STARS).toString();
+        reload();
+        look(1);
+        check(tag.equals(g.own.getTag(ObservatoryWork.STARS).toString()) && ObservatoryWork.sky(g).stars.size() == 4, "Auric Observatory: its stars come over a restart");
+        int second = ObservatoryWork.sky(g).stars.get(1).id;
+        boolean out = ObservatoryWork.act(g, SoloMenu.STAR_TAKE, second, 0);
+        look(12);
+        ItemStack jar = null;
+        int jars = 0;
+        for (ItemStack s : outs()) if (ObservatoryWork.jar(s) != null) {
+            jar = s;
+            jars += s.stackSize;
+        }
+        thaumcraft.api.aspects.AspectList al = jar == null ? null : ((thaumcraft.common.blocks.ItemJarNode) jar.getItem()).getAspects(jar);
+        check(out && jars == 1 && al != null && looks(ObservatoryWork.jar(jar)).equals(looks(in[1])) && al.getAmount(thaumcraft.api.aspects.Aspect.MAGIC) == 21 && ((thaumcraft.common.blocks.ItemJarNode) jar.getItem()).getNodeType(jar) == thaumcraft.api.nodes.NodeType.UNSTABLE
+            && ((thaumcraft.common.blocks.ItemJarNode) jar.getItem()).getNodeModifier(jar) == thaumcraft.api.nodes.NodeModifier.BRIGHT && ObservatoryWork.sky(g).stars.size() == 3, "Auric Observatory: one taken out is Thaumcraft's own jar again, its aspects, kind and brightness as they were (" + jars + " " + (jar == null ? null : jar.getTagCompound()) + ")");
+
+        // What one gives beside an energized node, then wands
+        anew(3);
+        g.slots[0] = ObservatoryWork.jar(star(0, -1, 60, 60, 60, 60, 60, 60));
+        look(6);
+        ObservatoryWork.Sky k = ObservatoryWork.sky(g);
+        java.util.Arrays.fill(k.vis, 0);
+        shine(g, 200);
+        int theirs = (int) Math.sqrt(60) * 200;
+        SelfTest.log(String.format("RIVAL Auric Observatory: a plain star of 60 each gives %.2f vis of each kind in 10 s, Thaumcraft's energized node %.2f while it is drawn from, and it stores none", k.vis[0] / 100.0, theirs / 100.0));
+        check(k.vis[0] == k.vis[5] && k.vis[0] >= theirs * 1.2 && k.vis[0] <= theirs * 1.5, "Auric Observatory: its vis is a little more than an energized node's (" + k.vis[0] + " of " + theirs + ")");
+        long had = sum(k.vis);
+        ItemStack wand = new ItemStack(thaumcraft.common.config.ConfigItems.itemWandCasting);
+        thaumcraft.common.items.wands.ItemWandCasting wc = (thaumcraft.common.items.wands.ItemWandCasting) wand.getItem();
+        boolean wandIn = g.isItemValidForSlot(0, wand);
+        g.slots[0] = wand;
+        look(6);
+        long inWand = 0;
+        for (String a : Star.PRIMAL) inWand += wc.getVis(wand, thaumcraft.api.aspects.Aspect.getAspect(a));
+        long paid = had - sum(k.vis);
+        java.util.Arrays.fill(k.vis, 50_000);
+        look(12);
+        ItemStack full = null;
+        for (ItemStack s : outs()) if (s.getItem() == wc) full = s;
+        check(wandIn && inWand > 0 && inWand == paid && g.slots[0] == null && full != null && wc.getAllVis(full).getAmount(thaumcraft.api.aspects.Aspect.AIR) == wc.getMaxVis(full) && !g.isItemValidForSlot(0, full), "Auric Observatory: a wand gets just the vis that leaves it, and comes out when it is full (" + inWand + " of " + paid + ")");
+        java.util.Arrays.fill(k.vis, 0);
+        shine(g, 400_000);
+        check(k.vis[2] == ObservatoryWork.store(3), "Auric Observatory: it stores 500 vis of each with an HV core and no more (" + k.vis[2] + ")");
+
+        // Kinds together
+        k.stars.clear();
+        for (int i = 0; i < 4; i++) k.add(star(i, -1, 64, 64, 64, 64, 64, 64));
+        k.changed();
+        double plain = 8 * 1.25 * 1.18;
+        check(k.kinds == 4 && Math.abs(k.gives[0] - plain * 4.2) < .01 && Math.abs(k.gives[1] - plain * 4.7) < .01 && Math.abs(k.gives[3] - plain * 4.7) < .01, "Auric Observatory: four kinds together give 18% more, each what its kind does (" + java.util.Arrays.toString(k.gives) + ")");
+
+        // Growing: nothing for nothing, no further than its core allows, and the pair of it on magic
+        String grow = "";
+        double[] ate = new double[2], grew = new double[2];
+        for (int level = 0; level < 4; level += 3) {
+            anew(3);
+            g.slots[0] = ObservatoryWork.jar(star(0, 2, 20, 20, 20, 20, 20, 20));
+            look(6);
+            for (int p = 0; p < 6; p++) g.slots[p] = new ItemStack(thaumcraft.common.config.ConfigItems.itemShard, 64, p);
+            g.slots[6] = new ItemStack(thaumcraft.common.config.ConfigItems.itemShard, 32, 6);
+            m.changed = true;
+            ObservatoryWork.sweep(g); // before it begins to eat
+            int food = 0;
+            for (int n : g.essentia.values()) food += n;
+            if (food != 6 * 64 * 4 + 32 * 12) grow += "food " + food + "; ";
+            Star s = ObservatoryWork.sky(g).stars.get(0);
+            int was = s.size();
+            all(level, 60);
+            for (int i = 0; i < 400 && g.job == null; i++) step(level);
+            if (s.mod != 2 && level == 0 || g.job == null) grow += "too soon; ";
+            all(level, 20_000);
+            s = ObservatoryWork.sky(g).stars.get(0);
+            int left = 0;
+            for (int n : g.essentia.values()) left += n;
+            ate[level / 3] = food - left;
+            grew[level / 3] = s.size() - was;
+            for (int p : s.primal) if (p > 100) grow += "over " + p + "; ";
+            if (s.mod != Star.BRIGHT || s.size() != 600 || g.job != null) grow += looks(s) + " job " + (g.job != null) + "; ";
+            SelfTest.log(String.format("Auric Observatory x%d: %d to %d on %.0f food, %d ticks, %.0f EU, %.0f charge", level + 1, was, s.size(), ate[level / 3], ticks, eu, magic));
+        }
+        check(grow.isEmpty() && ate[1] < ate[0] * .97 && ate[1] > ate[0] * .8, "Auric Observatory: a fading star of 120 grows to 600 and shines bright, no further, and on magic takes less food (" + grow + ate[0] + " " + ate[1] + ")");
+        g.essentia.put("aer", 500);
+        g.essentia.put("terra", 500);
+        m.changed = true;
+        all(0, 400);
+        check(g.essentia.get("aer") == 500 && g.essentia.get("terra") == 500 && g.job == null, "Auric Observatory: what can't grow eats nothing");
+
+        // The one chosen, and a restart in the middle of a meal
+        anew(3);
+        k = ObservatoryWork.sky(g);
+        k.add(star(0, -1, 10, 0, 0, 0, 0, 0));
+        k.add(star(4, -1, 50, 50, 50, 50, 50, 50));
+        k.changed();
+        int big = k.stars.get(1).id;
+        ObservatoryWork.act(g, SoloMenu.STAR_FEED, big, 0);
+        for (String a : Star.PRIMAL) g.essentia.put(a, 30);
+        m.changed = true;
+        for (int i = 0; i < 60 && g.job == null; i++) step(0);
+        boolean mid = g.job != null && g.job.extra.getInteger("A") == big;
+        int still = ObservatoryWork.sky(g).get(big).size();
+        reload();
+        all(0, 20_000);
+        Star fed = ObservatoryWork.sky(g).get(big), small = ObservatoryWork.sky(g).stars.get(0);
+        int over = 0;
+        for (int n : g.essentia.values()) over += n;
+        check(mid && still == 300 && small.size() == 10 && fed.size() == 402 && over == 6, "Auric Observatory: the star chosen eats, a hungry one for half, and a restart in between costs nothing (" + mid + " " + still + " " + small.size() + " " + fed.size() + " left " + over + ")");
+
+        // Two into one: as shown before, both whole until then, over a restart
+        anew(4);
+        k = ObservatoryWork.sky(g);
+        k.add(star(2, 1, 90, 0, 0, 120, 0, 40));
+        k.add(star(3, -1, 40, 70, 0, 120, 0, 10));
+        k.add(star(0, -1, 5, 5, 5, 5, 5, 5));
+        k.changed();
+        int a1 = k.stars.get(0).id, b1 = k.stars.get(1).id;
+        String shown = looks(Star.join(k.stars.get(0), k.stars.get(1), ObservatoryWork.cap(4)));
+        boolean no = ObservatoryWork.act(g, SoloMenu.STAR_JOIN, a1, a1) || ObservatoryWork.act(g, SoloMenu.STAR_JOIN, a1, 999), yes = ObservatoryWork.act(g, SoloMenu.STAR_JOIN, b1, a1);
+        for (int i = 0; i < 60 && g.job == null; i++) step(0);
+        ObservatoryWork.act(g, SoloMenu.STAR_TAKE, a1, 0); // not while it is joined
+        look(12);
+        boolean both = ObservatoryWork.sky(g).stars.size() == 3 && g.job != null && g.own.getIntArray(ObservatoryWork.LEAVE).length == 0;
+        reload();
+        all(0, 20_000);
+        k = ObservatoryWork.sky(g);
+        int found = k.stars.size();
+        for (ItemStack s : outs()) if (ObservatoryWork.jar(s) != null) found += 10;
+        Star born = k.get(Math.min(a1, b1));
+        SelfTest.log(String.format("Auric Observatory: joining took %d ticks and %.0f EU; %s", ticks, eu, shown));
+        check(!no && yes && both && found == 2 && born != null && looks(born).equals(shown), "Auric Observatory: two become the one it showed, both there until it is done, over a restart (" + no + yes + both + found + " " + (born == null ? null : looks(born)) + ")");
+
+        // One that waits to be joined while another eats, and is taken out: no joining then
+        anew(3);
+        k = ObservatoryWork.sky(g);
+        for (int i = 0; i < 3; i++) k.add(star(i, -1, 30 + i, 30, 30, 30, 30, 30));
+        k.changed();
+        g.essentia.put("aer", 200);
+        m.changed = true;
+        for (int i = 0; i < 60 && g.job == null; i++) step(0);
+        int c1 = k.stars.get(1).id, c2 = k.stars.get(2).id;
+        String gone = looks(k.stars.get(2));
+        boolean asked = g.job != null && ObservatoryWork.act(g, SoloMenu.STAR_JOIN, c1, c2) && ObservatoryWork.act(g, SoloMenu.STAR_TAKE, c2, 0);
+        String came = "";
+        for (ItemStack s : all(0, 20_000)) if (ObservatoryWork.jar(s) != null) came += looks(ObservatoryWork.jar(s));
+        check(asked && came.equals(gone) && g.own.getIntArray(ObservatoryWork.PAIR).length == 0 && ObservatoryWork.sky(g).stars.size() == 2, "Auric Observatory: one taken out while it waits to be joined comes out as it was (" + asked + " " + came + ")");
+
+        relays(g);
+        byTag(g);
+
+        // What it costs the server with a full sky
+        anew(7);
+        k = ObservatoryWork.sky(g);
+        for (int i = 0; i < 12; i++) k.add(star(i % 6, i % 4 - 1, 300 + i, 200, 300, 400, 100, 600));
+        k.changed();
+        check(ObservatoryWork.room(g.tier()) == 12 && !g.isItemValidForSlot(0, ObservatoryWork.jar(in[0])), "Auric Observatory: twelve stars with a ZPM core are all it holds");
+        look(400);
+        nanos = steps = 0;
+        look(8000);
+        check(nanos / 1000.0 / steps < 15, String.format("Auric Observatory: %.2f us a tick with twelve stars", nanos / 1000.0 / steps));
+
+        // Broken: every star in its jar
+        int dropped = 0;
+        g.dropAll();
+        for (Object o : t.world.loadedEntityList) if (o instanceof net.minecraft.entity.item.EntityItem && ObservatoryWork.jar(((net.minecraft.entity.item.EntityItem) o).getEntityItem()) != null) {
+            dropped += ((net.minecraft.entity.item.EntityItem) o).getEntityItem().stackSize;
+            ((net.minecraft.entity.item.EntityItem) o).setDead();
+        }
+        check(dropped == 12 && !g.own.hasKey(ObservatoryWork.STARS), "Auric Observatory: broken, it drops its twelve stars in their jars (" + dropped + ")");
+    }
+
+    /** Thaumcraft's relays find it as they find an energized node. */
+    private void relays(TileGrandMachine g) {
+        anew(3);
+        ObservatoryWork.Sky k = ObservatoryWork.sky(g);
+        k.add(star(0, -1, 60, 60, 60, 60, 60, 60));
+        k.changed();
+        java.util.Arrays.fill(k.vis, 10_000);
+        ForgeDirection f = ForgeDirection.getOrientation(g.facing());
+        int x = g.xCoord + 5 * f.offsetX, y = g.yCoord, z = g.zCoord + 5 * f.offsetZ;
+        t.world.setBlock(x, y - 1, z, Blocks.stone, 0, 3);
+        t.world.setBlock(x, y, z, thaumcraft.common.config.ConfigBlocks.blockMetalDevice, 14, 3);
+        net.minecraft.tileentity.TileEntity te = t.world.getTileEntity(x, y, z);
+        int got = 0;
+        boolean seen = false;
+        if (te instanceof thaumcraft.common.tiles.TileVisRelay) {
+            thaumcraft.common.tiles.TileVisRelay r = (thaumcraft.common.tiles.TileVisRelay) te;
+            r.orientation = 1;
+            for (int i = 0; i < 90; i++) {
+                step(0);
+                r.updateEntity();
+            }
+            seen = thaumcraft.api.visnet.VisNetHandler.isNodeValid(r.getParent()) && r.getParent().get() == k.source;
+            java.util.Arrays.fill(k.vis, 10_000);
+            for (int i = 0; i < 5; i++) got += thaumcraft.api.visnet.VisNetHandler.drainVis(t.world, x + 2, y, z, thaumcraft.api.aspects.Aspect.FIRE, 300);
+        }
+        check(seen && got == 1500 && k.vis[1] == 8500 && k.vis[0] == 10_000, "Auric Observatory: a vis relay before it finds it, and what is drawn from that leaves it (" + te + " " + seen + " " + got + " " + k.vis[1] + ")");
+        g.unform();
+        boolean gone = !(te instanceof thaumcraft.common.tiles.TileVisRelay) || !thaumcraft.api.visnet.VisNetHandler.isNodeValid(((thaumcraft.common.tiles.TileVisRelay) te).getParent());
+        int none = thaumcraft.api.visnet.VisNetHandler.drainVis(t.world, x + 2, y, z, thaumcraft.api.aspects.Aspect.FIRE, 300);
+        check(gone && none == 0, "Auric Observatory: unmade, it gives the relay nothing more (" + gone + " " + none + ")");
+        t.world.setBlockToAir(x, y, z);
+        t.world.setBlockToAir(x, y - 1, z);
+        g.check();
+        for (int i = 0; i < 25; i++) g.updateEntity();
+    }
+
+    /** Its vis by name, to a machine of the same team, and essentia to it from barrels. */
+    private void byTag(TileGrandMachine g) {
+        anew(3);
+        ObservatoryWork.Sky k = ObservatoryWork.sky(g);
+        k.add(star(0, -1, 60, 60, 60, 60, 60, 60));
+        k.changed();
+        g.setTag(TileRecipeMachine.TAG_FLUID_OUT, "vtsky");
+        look(20);
+        java.util.Arrays.fill(k.vis, 10_000);
+        k.vis[3] = 300;
+        int x = g.xCoord + 12, z = g.zCoord + 12;
+        TileSoloMachine b = t.machine(SoloKind.BENDER, x, z);
+        SoloSelfTest.fresh(b);
+        b.owner = SoloSelfTest.OWNER;
+        b.check();
+        b.setTag(TileSoloMachine.TAG_MAGIC, "other, vtsky");
+        long was = sum(k.vis);
+        double empty = b.charge = 0, room = b.chargeCap();
+        b.pullTags();
+        double first = b.charge, paid = (was - sum(k.vis)) * VisTag.CHARGE / 100;
+        check(first > 0 && Math.abs(first - paid) <= 1 && first <= room && Math.abs(b.saving - VisTag.SAVING) < .01, "Auric Observatory: a machine far off runs on its vis by name, a hundredth for a hundredth (" + first + " for " + paid + " of " + room + ")");
+        b.owner = java.util.UUID.fromString("00000000-0000-0000-0000-00000000aaaa");
+        b.charge = 0;
+        was = sum(k.vis);
+        b.pullTags();
+        check(b.charge == 0 && sum(k.vis) == was, "Auric Observatory: another team with the same name gets none");
+        b.owner = SoloSelfTest.OWNER;
+        java.util.Arrays.fill(k.vis, 10);
+        b.pullTags();
+        check(b.charge > 0 && b.charge <= 6 && sum(k.vis) == 0, "Auric Observatory: with little left it gives what there is (" + b.charge + ")");
+        int[] none = { 100, 0, 0, 0, 0, 0 };
+        k.vis[0] = 150;
+        String sc = g.scope();
+        boolean pay = VisTag.pay(sc, "vtsky", none, false) && k.vis[0] == 150 && VisTag.pay(sc, "VTSKY", none, true) && k.vis[0] == 50 && !VisTag.pay(sc, "vtsky", none, true) && k.vis[0] == 50;
+        check(pay, "Auric Observatory: a price in vis is paid whole or not at all");
+        g.charge = 0;
+        g.setTag(TileSoloMachine.TAG_MAGIC, "vtsky");
+        g.pullTags();
+        check(g.charge == 0 && k.vis[0] >= 50, "Auric Observatory: its own vis is no fuel to it");
+        g.setTag(TileSoloMachine.TAG_MAGIC, "");
+        g.setTag(TileRecipeMachine.TAG_FLUID_OUT, "");
+        look(21);
+        check(VisTag.of(sc, "vtsky").isEmpty(), "Auric Observatory: the name goes when its tag does");
+        t.world.setBlockToAir(x, t.y, z);
+
+        com.valier.tweaks.storage.ChannelRig.clear("vtsky_");
+        String err = com.valier.tweaks.storage.ChannelRig.essentia(t.world, x, t.y, z, SoloSelfTest.OWNER, "vtsky_a", "aer", 700) + com.valier.tweaks.storage.ChannelRig.essentia(t.world, x + 1, t.y, z, SoloSelfTest.OWNER, "vtsky_l", "lux", 700);
+        k.stars.get(0).primal[0] = 100; // what has no room for it leaves it in store
+        k.changed();
+        g.essentia.clear();
+        g.setTag(TileRecipeMachine.TAG_FLUID_IN, "vtsky_a, vtsky_l");
+        look(41);
+        int air = g.essentia.getOrDefault("aer", 0), left = com.valier.tweaks.storage.ChannelAccess.takeEssentia(sc, "vtsky_a", 9999), lux = com.valier.tweaks.storage.ChannelAccess.takeEssentia(sc, "vtsky_l", 9999);
+        check("nullnull".equals(err) && air == 700 && left == 0 && lux == 700 && g.essentia.size() == 1, "Auric Observatory: essentia of the six from barrels by name, and no other (" + err + " " + air + " " + left + " " + lux + ")");
+        g.setTag(TileRecipeMachine.TAG_FLUID_IN, "");
+        com.valier.tweaks.storage.ChannelRig.clear("vtsky_");
+        t.world.setBlockToAir(x, t.y, z);
+        t.world.setBlockToAir(x + 1, t.y, z);
     }
 }

@@ -260,6 +260,7 @@ public class TileSoloMachine extends TileRecipeMachine
         if (slot < IN && RoutingWork.handles(kind())) return RoutingWork.slot(this, slot, s);
         if (slot == CORE || !super.valid(slot, s)) return false; // pipes leave its core alone
         if (slot < IN && kind() == GrandKind.LIBRARIUM) return !MachineProfile.gregTech() || LibraryWork.slot((TileGrandMachine) this, s);
+        if (slot < IN && kind() == GrandKind.OBSERVATORY) return MachineProfile.gregTech() && SoloWork.of(kind()) != null && ObservatoryWork.lets((TileGrandMachine) this, s);
         if (slot < IN && kind() == SoloKind.PAINTER) return SoulWork.slot(this, slot, s);
         if (slot < IN && kind() == SoloKind.DRAWER_FRAMER) return MachineProfile.gregTech() && FinishWork.slot(slot, s);
         if (slot < IN && SoloKind.genetics(kind()))
@@ -722,25 +723,36 @@ public class TileSoloMachine extends TileRecipeMachine
 
     @Override
     int thirst() {
-        if (kind() == GrandKind.MOONSHADE || kind() == GrandKind.LIBRARIUM) return thirst(null);
+        if (kind() == GrandKind.MOONSHADE || kind() == GrandKind.LIBRARIUM || kind() == GrandKind.OBSERVATORY) return thirst(null);
         return kind() == GrandKind.LEYHEART ? Math.max(0, LeyWork.HOLD - essentiaHeld()) : 0;
     }
 
     @Override
     int thirst(String aspect) {
-        if (kind() != GrandKind.MOONSHADE && kind() != GrandKind.LIBRARIUM) return thirst();
+        if (kind() != GrandKind.MOONSHADE && kind() != GrandKind.LIBRARIUM && kind() != GrandKind.OBSERVATORY) return thirst();
         SoloWork w = SoloWork.of(kind());
+        if (kind() == GrandKind.OBSERVATORY) return w == null ? 0 : ObservatoryWork.thirst((TileGrandMachine) this, aspect);
         if (w instanceof LibraryWork) return ((LibraryWork) w).thirst((TileGrandMachine) this, aspect);
         return w instanceof MoonshadeWork ? ((MoonshadeWork) w).thirst(this, aspect) : 0;
     }
 
+    @Override
+    boolean takesVis() {
+        return kind() != GrandKind.OBSERVATORY;
+    }
+
     /** Its essentia is for its own work. */
     private boolean brews() {
-        return kind() == SoloKind.INFUSER || kind() == GrandKind.LEYHEART || kind() == GrandKind.MOONSHADE || kind() == GrandKind.LIBRARIUM;
+        return kind() == SoloKind.INFUSER || kind() == GrandKind.LEYHEART || kind() == GrandKind.MOONSHADE || kind() == GrandKind.LIBRARIUM || kind() == GrandKind.OBSERVATORY;
     }
 
     @Override
     int addEssentia(String tag, int n) {
+        if (kind() == GrandKind.OBSERVATORY) { // the stars' food first, then fuel
+            int food = Math.max(0, Math.min(n, thirst(tag)));
+            if (food > 0) essentia.merge(tag, food, Integer::sum);
+            return food + (n > food ? Math.max(0, super.addEssentia(tag, n - food)) : 0);
+        }
         if (kind() == GrandKind.MOONSHADE || kind() == GrandKind.LIBRARIUM ? thirst(tag) <= 0 : kind() != GrandKind.LEYHEART) return super.addEssentia(tag, n);
         n = Math.min(n, thirst(tag));
         if (n > 0) essentia.merge(tag, n, Integer::sum);

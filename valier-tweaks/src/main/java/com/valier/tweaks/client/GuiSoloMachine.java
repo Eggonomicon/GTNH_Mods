@@ -67,6 +67,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
     @Override
     public void initGui() {
         super.initGui();
+        if (sky != null) sky.init();
         if (!routing()) return;
         for (int j = 0; j < (sieve() ? 1 : 9); j++) {
             final int n = j;
@@ -99,6 +100,42 @@ public class GuiSoloMachine extends GuiRecipeMachine {
             c.kind.modes(), c.kind.colour());
         if (large()) tanks(c.wideTanks() ? TileGrandMachine.WIDE_TANKS : SoloMenu.usesSecondTray(c.kind) ? TileGrandMachine.COMPONENT_TANKS : TileGrandMachine.TANKS_IN, TileGrandMachine.TANKS_OUT);
         if (routing() || targetAddress()) tanks(0, 0);
+        if (c.kind == GrandKind.OBSERVATORY) {
+            sky = new SkyPage(this);
+            tanks(0, 0);
+        }
+    }
+
+    /** 2.32.0: the Auric Observatory's stars. */
+    private SkyPage sky;
+
+    private boolean stars() {
+        return ((SoloMenu) c).kind == GrandKind.OBSERVATORY;
+    }
+
+    @Override
+    String thirdName() {
+        return stars() ? "Sky" : null;
+    }
+
+    @Override
+    List<String> thirdNameTip() {
+        return lines(EnumChatFormatting.WHITE + "Sky", "Its stars: what each is, which one to feed,", "which two to join, and taking one out.");
+    }
+
+    @Override
+    void drawThird(int mx, int my) {
+        sky.draw(mx, my);
+    }
+
+    @Override
+    void drawThirdText() {
+        sky.text();
+    }
+
+    @Override
+    List<String> thirdTip(int gx, int gy) {
+        return sky.tip(gx, gy);
     }
 
     @Override
@@ -148,7 +185,8 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         if (k == SoloKind.TESSERACT_GENERATOR) return new String[] { "Name", "Magic from" };
         if (k == SoloKind.TESSERACT_TERMINAL) return new String[] { "Anchor's name" };
         String[] t = TAG.clone();
-        if (uses(k)) t[2] = "Essentia from";
+        if (uses(k) || k == GrandKind.OBSERVATORY) t[2] = "Essentia from";
+        if (k == GrandKind.OBSERVATORY) t[3] = "Vis to";
         if (k == SoloKind.TRANSPOSER || k == com.valier.tweaks.machine.GrandKind.SMELTERY) t[3] = "Essentia to";
         int power = com.valier.tweaks.machine.PowerRules.tagged(k, 0); // 2.30.0
         if (power == 0) return t;
@@ -167,6 +205,11 @@ public class GuiSoloMachine extends GuiRecipeMachine {
         if (k == SoloKind.BEAM) return new String[][] {
             { "The place of the block to power: x, y, z.", "A fourth number is another dimension, which", "needs a block of osmiridium under this one.", "Empty: it sends nothing." }, TAG_TIP[4] };
         String[][] t = TAG_TIP.clone();
+        if (k == GrandKind.OBSERVATORY) {
+            t[0] = new String[] { "Barrels of shards, and of nodes in jars." };
+            t[2] = new String[] { "Essentia barrels of aer, ignis, aqua, terra,", "ordo and perditio: food for its stars." };
+            t[3] = new String[] { "A name of your own. Any machine of your team", "with this name under Magic from runs on its", "vis, however far. 1 vis is 10 charge." };
+        }
         if (uses(k)) t[2] = new String[] { "Essentia barrels, one for each aspect:", "\"ignis, ordo, vitreus\"." };
         if (uses(k)) t[0] = new String[] { "Barrels its parts are in. It takes them straight", "from there, so an infusion may have any number." };
         if (k == SoloKind.TRANSPOSER || k == com.valier.tweaks.machine.GrandKind.SMELTERY) t[3] = new String[] { "Essentia barrels: each aspect goes to the one", "holding it, or to an empty one." };
@@ -204,6 +247,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
     @Override
     void drawMain(int mx, int my) {
         super.drawMain(mx, my);
+        if (sky != null) sky.gauges();
         if (((SoloMenu) c).kind == SoloKind.TRANSPOSER) gauge(FLUID_X[2], essentia() / 4096.0, null, 0xFFB050FF);
     }
 
@@ -440,6 +484,7 @@ public class GuiSoloMachine extends GuiRecipeMachine {
             for (Object k : e.func_150296_c()) if (l.size() < 14) l.add(EnumChatFormatting.GRAY + Character.toString(Character.toUpperCase(((String) k).charAt(0))) + ((String) k).substring(1) + " " + e.getInteger((String) k));
             return l;
         }
-        return super.mainTip(gx, gy);
+        List<String> own = sky == null ? null : sky.gaugeTip(gx, gy);
+        return own != null ? own : super.mainTip(gx, gy);
     }
 }
