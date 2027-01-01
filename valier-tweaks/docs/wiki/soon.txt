@@ -1,3 +1,0 @@
-sides 2.32.1 choosing a circuit with a shift-click, or by dragging one from NEI.
-earthfire_retort 2.32.1 the logs of every wood; until then it takes plain ones only.
-charcoal 2.32.1 the logs of every wood; until then it takes plain ones only.

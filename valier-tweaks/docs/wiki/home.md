@@ -20,8 +20,10 @@ HOWTOS
 
 ## New on the server
 
-Since 1 January 2027, with version 2.32.0:
+Since 1 January 2027, with version 2.32.1:
 
+- **Shift-click** a machine's [circuit slot](sides.md) to choose from all 24 circuits.
+- The [Earthfire Retort](earthfire_retort.md) takes the logs of every wood.
 - [Auric Observatory](auric_observatory.md): your aura nodes as living stars. It stores their vis, grows them and joins them by fixed rules.
 - [Manaspring Grove](manaspring_grove.md): mana from food and fuel, and all Botania makes of it.
 - [Arcane Librarium](arcane_librarium.md) and [Arcane Lectern](arcane_lectern.md): all the pack's enchanting.
@@ -32,12 +34,6 @@ Since 1 January 2027, with version 2.32.0:
 - [Sides, tags and circuits](sides.md): say which side of a machine takes, gives, fetches or hands on. **Power tags** bring EU from a generator to a machine by name.
 - [Arcane Compressed Chest](compressed-chest.md): 243 kinds of item, 16,384 of each. A soul vial gives a [Loot Spawner](loot-spawner.md) another mob.
 - [An arcane look for every menu](menus.md), turned on and off with one click. Pipes, conduits, spawners and barrels have it too.
-
-## Coming in 2.32.1
-
-- **Shift-click** a machine's [circuit slot](sides.md) to choose from all 24 circuits.
-- The [Earthfire Retort](earthfire_retort.md) takes the logs of every wood.
-- Long lines in the menus no longer run over the edge.
 
 ## Multiblocks
 
