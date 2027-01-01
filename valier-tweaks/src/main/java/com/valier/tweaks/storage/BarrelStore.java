@@ -34,6 +34,8 @@ public final class BarrelStore {
     Runnable onChange;
     /** Changed since the barrels showing it were last told. */
     boolean dirty;
+    /** Another number after every change. */
+    int version;
     /**
      * A Creative barrel's (2.3.1): it gives its item forever (its count stays {@link #ENDLESS}, taking leaves it), and
      * takes nothing in, unless void overflow is on: then its item goes in and is destroyed. Its item is set by hand
@@ -182,6 +184,7 @@ public final class BarrelStore {
     }
 
     void changed() {
+        version++;
         if (onChange != null) onChange.run();
         if (!dirty) {
             dirty = true;

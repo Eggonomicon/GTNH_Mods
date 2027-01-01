@@ -40,9 +40,12 @@ import com.valier.tweaks.TweaksConfig;
  * second.</li>
  * </ul>
  */
-@cpw.mods.fml.common.Optional.Interface(iface = "appeng.api.implementations.tiles.ITileStorageMonitorable", modid = "appliedenergistics2")
+@cpw.mods.fml.common.Optional.InterfaceList({
+    @cpw.mods.fml.common.Optional.Interface(iface = "appeng.api.implementations.tiles.ITileStorageMonitorable", modid = "appliedenergistics2"),
+    @cpw.mods.fml.common.Optional.Interface(iface = "tconstruct.api.IExtendedStackLimitProvider", modid = "TConstruct") })
 public class TileBarrelController extends TileEntity
-    implements ISidedInventory, ManyStorage, appeng.api.implementations.tiles.ITileStorageMonitorable {
+    implements ISidedInventory, ManyStorage, appeng.api.implementations.tiles.ITileStorageMonitorable, StationHand.Host,
+    tconstruct.api.IExtendedStackLimitProvider {
 
     /** Bumped when a barrel appears or goes (loaded, unloaded, placed, broken) or relinks; where is kept in a ring. */
     public static long topology;
@@ -465,6 +468,7 @@ public class TileBarrelController extends TileEntity
 
     @Override
     public ItemStack getStackInSlot(int slot) {
+        if (slot >= StationHand.FIRST) return station.get(slot);
         TileBarrel b = barrelOf(slot);
         if (b == null) return null;
         handedOut.add(slot);
@@ -473,6 +477,7 @@ public class TileBarrelController extends TileEntity
 
     @Override
     public ItemStack decrStackSize(int slot, int n) {
+        if (slot >= StationHand.FIRST) return station.decr(slot, n);
         TileBarrel b = barrelOf(slot);
         return b == null ? null : b.decrStackSize(TileBarrel.OUT, n);
     }
@@ -484,6 +489,10 @@ public class TileBarrelController extends TileEntity
 
     @Override
     public void setInventorySlotContents(int slot, ItemStack s) {
+        if (slot >= StationHand.FIRST) {
+            station.set(slot, s);
+            return;
+        }
         if (slot == IN) {
             if (s == null || s.stackSize <= 0) return;
             long took = insert(s, s.stackSize, false, false);
@@ -501,6 +510,7 @@ public class TileBarrelController extends TileEntity
     /** Another mod changed a stack it was given in place: the barrels it came from follow. */
     @Override
     public void markDirty() {
+        station.followAll();
         if (!handedOut.isEmpty()) {
             for (int slot : handedOut) {
                 TileBarrel b = slot >= 1 && slot <= storeBarrel.size() ? storeBarrel.get(slot - 1) : null;
@@ -511,9 +521,41 @@ public class TileBarrelController extends TileEntity
         if (worldObj != null && !worldObj.isRemote) worldObj.markTileEntityChunkModified(xCoord, yCoord, zCoord, this);
     }
 
+    // ---- a crafting station beside it (2.32.3) ------------------------------------------------------------------------
+
+    private final BarrelHand station = new BarrelHand(this) {
+
+        @Override
+        List<BarrelStore> stores() {
+            network();
+            return stores;
+        }
+
+        @Override
+        int stamp() {
+            return rebuilds;
+        }
+
+        @Override
+        boolean fills() {
+            return fillEmpty;
+        }
+    };
+
+    @Override
+    public StationHand station() {
+        return station;
+    }
+
+    @Override
+    @cpw.mods.fml.common.Optional.Method(modid = "TConstruct")
+    public int getExtendedStackLimit(int slot, ItemStack s) {
+        return slot >= StationHand.FIRST ? station.most(slot, s) : Math.min(64, s.getMaxStackSize());
+    }
+
     @Override
     public String getInventoryName() {
-        return "Valier Barrel Controller";
+        return "Barrel Controller"; // all that fits over it in a crafting station
     }
 
     @Override
@@ -539,6 +581,7 @@ public class TileBarrelController extends TileEntity
 
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack s) {
+        if (slot >= StationHand.FIRST) return station.takes(slot, s);
         return slot == IN && s != null && insert(s, s.stackSize, true, false) >= s.stackSize;
     }
 
@@ -550,12 +593,12 @@ public class TileBarrelController extends TileEntity
 
     @Override
     public boolean canInsertItem(int slot, ItemStack s, int side) {
-        return slot == IN && isItemValidForSlot(IN, s);
+        return slot >= StationHand.FIRST ? station.takes(slot, s) : slot == IN && isItemValidForSlot(IN, s);
     }
 
     @Override
     public boolean canExtractItem(int slot, ItemStack s, int side) {
-        return slot != IN;
+        return slot >= StationHand.FIRST || slot != IN;
     }
 
     /** An AE2 storage bus on it sees and reaches the whole network (only with AE2). */

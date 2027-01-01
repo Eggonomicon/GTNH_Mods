@@ -12,9 +12,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.cleanroommc.bogosorter.ShortcutHandler;
 import com.cleanroommc.bogosorter.mixins.early.minecraft.SlotAccessor;
-import com.valier.tweaks.storage.TileArcaneChest;
+import com.valier.tweaks.storage.StationHand;
 
-/** 2.32.2: "drop all" over an Arcane Compressed Chest's slot in a crafting station drops one stack, not thousands as one item. */
+/** 2.32.2: "drop all" over one of our storages' slots in a crafting station drops one stack, not thousands as one item. */
 @Mixin(value = ShortcutHandler.class, remap = false)
 public abstract class MixinShortcutHandler {
 
@@ -22,7 +22,7 @@ public abstract class MixinShortcutHandler {
         at = @At("HEAD"), cancellable = true)
     private static void valiertweaks$oneStack(EntityPlayer player, Container container, SlotAccessor slot, boolean same, CallbackInfo ci) {
         Slot s = (Slot) (Object) slot;
-        if (!TileArcaneChest.isStation(s)) return;
+        if (StationHand.of(s) == null) return;
         ci.cancel();
         ItemStack all = s.getStack();
         if (all != null) player.dropPlayerItemWithRandomChoice(s.decrStackSize(Math.max(1, all.getMaxStackSize())), true);

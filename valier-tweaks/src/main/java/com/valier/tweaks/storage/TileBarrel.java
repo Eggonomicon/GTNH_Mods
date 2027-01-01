@@ -22,9 +22,12 @@ import com.valier.tweaks.pipe.TeamScope;
  * Valier pipes skip the slots ({@link BigStorage}). Players' computers get the item, count and capacity for the label
  * ({@link #shownItem}), sent at most every 10 ticks ({@link BarrelSync}).
  */
-@cpw.mods.fml.common.Optional.Interface(iface = "appeng.api.implementations.tiles.ITileStorageMonitorable", modid = "appliedenergistics2")
+@cpw.mods.fml.common.Optional.InterfaceList({
+    @cpw.mods.fml.common.Optional.Interface(iface = "appeng.api.implementations.tiles.ITileStorageMonitorable", modid = "appliedenergistics2"),
+    @cpw.mods.fml.common.Optional.Interface(iface = "tconstruct.api.IExtendedStackLimitProvider", modid = "TConstruct") })
 public class TileBarrel extends TileEntity
-    implements ISidedInventory, BigStorage, appeng.api.implementations.tiles.ITileStorageMonitorable {
+    implements ISidedInventory, BigStorage, appeng.api.implementations.tiles.ITileStorageMonitorable, StationHand.Host,
+    tconstruct.api.IExtendedStackLimitProvider {
 
     public static final int IN = 0, OUT = 1;
     private static final int[] SLOTS = { IN, OUT };
@@ -217,6 +220,7 @@ public class TileBarrel extends TileEntity
 
     @Override
     public ItemStack getStackInSlot(int slot) {
+        if (slot >= StationHand.FIRST) return station.get(slot);
         if (slot != OUT) return null;
         reconcile();
         BarrelStore st = store();
@@ -245,6 +249,7 @@ public class TileBarrel extends TileEntity
 
     @Override
     public ItemStack decrStackSize(int slot, int n) {
+        if (slot >= StationHand.FIRST) return station.decr(slot, n);
         if (slot != OUT || n <= 0) return null;
         reconcile();
         BarrelStore st = store();
@@ -265,6 +270,10 @@ public class TileBarrel extends TileEntity
 
     @Override
     public void setInventorySlotContents(int slot, ItemStack s) {
+        if (slot >= StationHand.FIRST) {
+            station.set(slot, s);
+            return;
+        }
         BarrelStore st = store();
         if (slot == IN) {
             if (s != null && s.stackSize > 0) {
@@ -288,8 +297,48 @@ public class TileBarrel extends TileEntity
 
     @Override
     public void markDirty() {
+        station.followAll();
         reconcile();
         markChunk();
+    }
+
+    // ---- a crafting station beside it (2.32.3) ------------------------------------------------------------------------
+
+    private final BarrelHand station = new BarrelHand(this) {
+
+        private java.util.List<BarrelStore> one = java.util.Collections.emptyList();
+        private int stamp;
+
+        @Override
+        java.util.List<BarrelStore> stores() {
+            BarrelStore st = store();
+            if (one.isEmpty() || one.get(0) != st) { // linked to a channel, or not any more
+                one = java.util.Collections.singletonList(st);
+                stamp++;
+            }
+            return one;
+        }
+
+        @Override
+        int stamp() {
+            return stamp;
+        }
+
+        @Override
+        boolean fills() {
+            return true;
+        }
+    };
+
+    @Override
+    public StationHand station() {
+        return station;
+    }
+
+    @Override
+    @cpw.mods.fml.common.Optional.Method(modid = "TConstruct")
+    public int getExtendedStackLimit(int slot, ItemStack s) {
+        return slot >= StationHand.FIRST ? station.most(slot, s) : Math.min(64, s.getMaxStackSize());
     }
 
     @Override
@@ -320,6 +369,7 @@ public class TileBarrel extends TileEntity
 
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack s) {
+        if (slot >= StationHand.FIRST) return station.takes(slot, s);
         return slot == IN && s != null && store().room(s, s.stackSize) >= s.stackSize;
     }
 
@@ -330,12 +380,12 @@ public class TileBarrel extends TileEntity
 
     @Override
     public boolean canInsertItem(int slot, ItemStack s, int side) {
-        return slot == IN && isItemValidForSlot(IN, s);
+        return slot >= StationHand.FIRST ? station.takes(slot, s) : slot == IN && isItemValidForSlot(IN, s);
     }
 
     @Override
     public boolean canExtractItem(int slot, ItemStack s, int side) {
-        return slot == OUT;
+        return slot >= StationHand.FIRST || slot == OUT;
     }
 
     // ---- saving and the label ------------------------------------------------------------------------------------

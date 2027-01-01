@@ -19,7 +19,7 @@ Set a Tinkers' Crafting Station right beside the chest (from 2.32.2). Everything
 - **A shift-click on the result** puts it into the chest if the chest has that kind already, else into your inventory.
 - **The sort button** puts the kinds in order.
 
-The station looks at one chest only. If another stands beside it too, move one of them away.
+The station looks at one chest only. If another stands beside it too, move one of them away. It works beside a [Barrel Controller or a barrel](barrels.md#crafting-from-barrels) too, when no chest touches it.
 
 ## Beside the Compressed Chest
 

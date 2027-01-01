@@ -1090,7 +1090,7 @@
     {
       "key": "logistics.barrels.controller",
       "name": "§c§lBarrel Controller",
-      "desc": "§eGoal:§r Craft a §6Valier Barrel Controller§r.\n\n1. Recipe: 5 stone, 2 comparators, a Basic barrel in the middle and a diamond.\n2. It reaches every barrel touching it, and every barrel touching those, in a chain (up to 2,048 barrels within 64 blocks).\n3. Whatever goes in goes to the barrel holding that item. Enchanted books go by their enchantment. An item no barrel holds is refused and stays where it came from, unless you turn on §6Fill empty barrels§r in its menu.\n4. Right-click with an item puts the stack in. A quick second right-click puts in everything you carry that a barrel already holds. An empty hand opens the menu.",
+      "desc": "§eGoal:§r Craft a §6Valier Barrel Controller§r.\n\n1. Recipe: 5 stone, 2 comparators, a Basic barrel in the middle and a diamond.\n2. It reaches every barrel touching it, and every barrel touching those, in a chain (up to 2,048 barrels within 64 blocks).\n3. Whatever goes in goes to the barrel holding that item. Enchanted books go by their enchantment. An item no barrel holds is refused and stays where it came from, unless you turn on §6Fill empty barrels§r in its menu.\n4. Right-click with an item puts the stack in. A quick second right-click puts in everything you carry that a barrel already holds. An empty hand opens the menu.\n5. Set a Tinkers' §6Crafting Station§r right beside it to craft from all its barrels. NEI's ? button takes what a recipe needs out of them. No chest may touch the station, or it uses that.",
       "icon": {
         "id": "valiertweaks:barrel_controller",
         "damage": 0

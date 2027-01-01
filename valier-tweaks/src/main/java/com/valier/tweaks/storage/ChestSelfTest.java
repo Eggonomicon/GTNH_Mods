@@ -65,7 +65,10 @@ public final class ChestSelfTest {
         run("clicks", this::clicks);
         run("slots", this::slots);
         run("item", this::item);
-        if (cpw.mods.fml.common.Loader.isModLoaded("TConstruct")) run("crafting station", () -> new StationSelfTest(this).run()); // 2.32.2
+        if (cpw.mods.fml.common.Loader.isModLoaded("TConstruct")) {
+            run("crafting station", () -> new StationSelfTest(this).run()); // 2.32.2
+            run("crafting station at barrels", () -> new BarrelStationSelfTest(this).run()); // 2.32.3
+        }
         run("recipe", this::recipe);
         run("perf", this::perf);
         run("moving", this::moving);

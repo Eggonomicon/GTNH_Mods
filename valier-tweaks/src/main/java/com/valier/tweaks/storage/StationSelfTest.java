@@ -30,9 +30,9 @@ import tconstruct.tools.inventory.CraftingStationContainer;
 import tconstruct.tools.logic.CraftingStationLogic;
 
 /** Part of {@code selftest arcanechest} (2.32.2): a Tinkers' crafting station beside an Arcane Compressed Chest, clicked as a player would. */
-final class StationSelfTest {
+class StationSelfTest {
 
-    private static final int OWN = 10, SIDE = 46, NONE = -999;
+    static final int OWN = 10, SIDE = 46, NONE = -999;
 
     final ChestSelfTest t;
     final int x, y, z;

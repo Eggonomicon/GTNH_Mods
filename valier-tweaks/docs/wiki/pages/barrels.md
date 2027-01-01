@@ -19,3 +19,15 @@ One item, fluid or essentia in each, a great deal of it, and readable from acros
 ## Barrel Controller
 
 {{readme Valier Barrel Controller}}
+
+## Crafting from barrels
+
+Set a Tinkers' Crafting Station right beside a Barrel Controller (from 2.32.3). It shows what all the barrels hold, each kind in one slot with its full number. Beside a single barrel it shows that barrel.
+
+- **NEI's ? button** fills a recipe from the barrels.
+- **Click** for a stack, right-click for half, shift-click for a stack straight to you.
+- **Shift-click in your inventory** puts things into the barrels that hold them, locked empty ones too. What no barrel holds stays with you, unless **Fill empty barrels** is on in the controller's menu.
+- **A full barrel** takes what fits and you keep the rest, even with void overflow on.
+- **The keep amount** is for pipes and machines. At a crafting station you can take that too, as with a click on the barrel.
+
+Only one of its neighbours is used: an ordinary chest or [Arcane Compressed Chest](compressed-chest.md) first, then a controller, then a barrel. Close the station and open it again to see kinds that are new.

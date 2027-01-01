@@ -1436,6 +1436,23 @@ By tag a machine still brings only what it can use soon, so it doesn't empty you
 - By hand: 2 nichrome rods, an HV piston, 2 thaumium plates, an Obsidian and a Dark Steel Chest, wrench and screwdriver. Assembler: one rod and one plate, 15 s at HV.
 - **The guide has a page for every single block** (hold G): recipes to begin with and their circuit numbers, a first run step by step, what its button does and why it stops. `tools/guide_singles.py` writes them from the lessons and looks every recipe up in the game's own lists. The tooltips say what each machine does.
 
+## Crafting stations see barrels and controllers (2.32.3: every player needs it)
+
+![A crafting station beside a Barrel Controller](docs/screenshots-2323/station.png)
+
+- **A Tinkers' Crafting Station beside a Barrel Controller** shows what all its barrels hold, each kind in one slot with the sum of
+  them (`BarrelHand`); beside one barrel, that barrel. Linked barrels count once, as everywhere.
+- **Only when no chest stands beside it**: what a station used before, it uses still. Then a controller comes before a barrel. To
+  other mods a barrel still says that a player can't use it as a chest.
+- **A player's hands**: the keep amount is theirs to take, and a shift-click finds locked and ore dictionary barrels. An empty barrel
+  takes a new kind only with Fill empty barrels on. Nothing is voided from here: what doesn't fit stays with the player.
+- **The screen** can't know that a barrel is full or locked, so after such a click it is told everything once.
+- **Cost**: an open station looks at its storage's slots only when something in it changed: 2 µs a tick at 40 barrels, 5 µs at 1,040
+  (230 µs before that). A closed one costs nothing.
+- **One code for all three** (`StationHand`): chest, barrel and controller only say what they hold.
+- **Tested** with `selftest arcanechest`: 20,000 random clicks at a controller with pipes, locks and sorts between them and every item
+  counted after each; and 3,200 on a real client (`-PvalierDevClient=stationbarrels`), its screen never wrong.
+
 ## Crafting stations see the Arcane Compressed Chest (2.32.2: every player needs it)
 
 ![A crafting station beside the chest](docs/screenshots-2322/station.png)

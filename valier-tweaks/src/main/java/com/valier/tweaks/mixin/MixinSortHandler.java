@@ -21,11 +21,11 @@ import com.cleanroommc.bogosorter.common.sort.ItemSortContainer;
 import com.cleanroommc.bogosorter.common.sort.NbtSortRule;
 import com.cleanroommc.bogosorter.common.sort.SlotGroup;
 import com.cleanroommc.bogosorter.common.sort.SortHandler;
-import com.valier.tweaks.storage.TileArcaneChest;
+import com.valier.tweaks.storage.StationHand;
 
 /**
  * 2.32.2: the sort button in a crafting station beside an Arcane Compressed Chest. It would write the slots anew in stacks of
- * 64 and throw the rest out; the chest puts its kinds in the player's order itself.
+ * 64 and throw the rest out; the storage puts its kinds in the player's order itself.
  */
 @Mixin(value = SortHandler.class, remap = false)
 public abstract class MixinSortHandler {
@@ -51,7 +51,8 @@ public abstract class MixinSortHandler {
             .isEmpty()) return;
         Slot first = (Slot) (Object) group.getSlots()
             .get(0);
-        if (!TileArcaneChest.isStation(first)) return;
+        StationHand at = StationHand.of(first);
+        if (at == null) return;
         ci.cancel();
         LinkedList<ItemSortContainer> all = gatherItems(group);
         currentNbtSortRules.set(nbtSortRules);
@@ -59,6 +60,6 @@ public abstract class MixinSortHandler {
         currentNbtSortRules.set(Collections.emptyList());
         List<ItemStack> order = new ArrayList<>();
         for (ItemSortContainer c : all) order.add(c.getItemStack());
-        ((TileArcaneChest) first.inventory).arrange(order);
+        at.arrange(order);
     }
 }

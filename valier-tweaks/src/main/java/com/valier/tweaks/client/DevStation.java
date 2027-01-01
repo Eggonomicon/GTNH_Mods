@@ -20,7 +20,10 @@ import net.minecraftforge.common.DimensionManager;
 
 import com.valier.tweaks.ModBlocks;
 import com.valier.tweaks.ValierTweaks;
+import com.valier.tweaks.storage.BarrelStore;
 import com.valier.tweaks.storage.TileArcaneChest;
+import com.valier.tweaks.storage.TileBarrel;
+import com.valier.tweaks.storage.TileBarrelController;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -33,7 +36,9 @@ import cpw.mods.fml.common.registry.GameRegistry;
  */
 public final class DevStation {
 
-    static final boolean ENABLED = "station".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
+    /** {@code stationbarrels} (2.32.3): the same beside a Barrel Controller with 60 barrels, some locked, some full, some empty. */
+    private static final boolean BARRELS = "stationbarrels".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
+    static final boolean ENABLED = BARRELS || "station".equalsIgnoreCase(System.getProperty("valiertweaks.devclient"));
     private static final String WORLD = "valier-devstation";
     private static final int ROUNDS = 400, EACH = 8;
     private static volatile int y = -1, phase;
@@ -57,6 +62,39 @@ public final class DevStation {
         ValierTweaks.LOG.info("[DevStation] " + (ok ? "PASS " : "FAIL ") + what);
     }
 
+    private static long items() {
+        if (!BARRELS) return chest().items();
+        long n = 0;
+        for (int i = 0; i < 60; i++) n += ((TileBarrel) DimensionManager.getWorld(0)
+            .getTileEntity(2 + i % 10, y + i / 10, 0)).store()
+                .count();
+        return n;
+    }
+
+    /** A controller, and barrels on it. */
+    private static void barrels(WorldServer w, int h) {
+        w.setBlock(1, h, 0, ModBlocks.barrelController, 0, 3);
+        int i = 0, n = 0;
+        java.util.Iterator<?> items = net.minecraft.item.Item.itemRegistry.iterator();
+        for (; i < 60; i++) {
+            w.setBlock(2 + i % 10, h + i / 10, 0, ModBlocks.barrel, i == 0 ? 2 : 0, 3);
+            BarrelStore st = ((TileBarrel) w.getTileEntity(2 + i % 10, h + i / 10, 0)).store();
+            if (i == 0) st.insert(new ItemStack(Items.iron_ingot), 12_345, false);
+            else if (i == 1) st.insert(new ItemStack(Items.gold_ingot), 640, false);
+            else if (i == 2) st.insert(new ItemStack(Items.diamond), 4090, false); // all but full
+            else if (i == 3) st.insert(new ItemStack(Items.iron_sword), 3, false);
+            else if (i < 45) {
+                ItemStack s = null;
+                while (s == null && items.hasNext()) {
+                    Object o = items.next();
+                    if (++n > 256 && n % 9 == 0) s = new ItemStack((net.minecraft.item.Item) o);
+                }
+                st.insert(s, n * 31 % 700 + 1, false);
+            }
+        }
+        ((TileBarrelController) w.getTileEntity(1, h, 0)).fillEmpty = true;
+    }
+
     private static TileArcaneChest chest() {
         return (TileArcaneChest) DimensionManager.getWorld(0)
             .getTileEntity(1, y, 0);
@@ -72,14 +110,17 @@ public final class DevStation {
             int h = w.getHeightValue(0, 0);
             Block station = GameRegistry.findBlock("TConstruct", "CraftingStation");
             w.setBlock(0, h, 0, station, 0, 3);
-            w.setBlock(1, h, 0, ModBlocks.arcaneChest, 0, 3);
-            TileArcaneChest c = (TileArcaneChest) w.getTileEntity(1, h, 0);
-            c.put(new ItemStack(Items.iron_ingot), 12_345, false);
-            c.put(new ItemStack(Items.gold_ingot), 640, false);
-            c.put(new ItemStack(Blocks.log), 99, false);
-            c.put(new ItemStack(Items.iron_sword), 3, false);
-            int n = 0;
-            for (Object o : net.minecraft.item.Item.itemRegistry) if (++n > 256 && n % 9 == 0 && c.kinds() < 40) c.put(new ItemStack((net.minecraft.item.Item) o), n * 31 % 700 + 1, false);
+            if (BARRELS) barrels(w, h);
+            else {
+                w.setBlock(1, h, 0, ModBlocks.arcaneChest, 0, 3);
+                TileArcaneChest c = (TileArcaneChest) w.getTileEntity(1, h, 0);
+                c.put(new ItemStack(Items.iron_ingot), 12_345, false);
+                c.put(new ItemStack(Items.gold_ingot), 640, false);
+                c.put(new ItemStack(Blocks.log), 99, false);
+                c.put(new ItemStack(Items.iron_sword), 3, false);
+                int n = 0;
+                for (Object o : net.minecraft.item.Item.itemRegistry) if (++n > 256 && n % 9 == 0 && c.kinds() < 40) c.put(new ItemStack((net.minecraft.item.Item) o), n * 31 % 700 + 1, false);
+            }
             EntityPlayerMP p = (EntityPlayerMP) w.playerEntities.get(0);
             p.playerNetServerHandler.setPlayerLocation(.5, h, 2.5, 180, 30);
             p.inventory.addItemStackToInventory(new ItemStack(Items.diamond, 12));
@@ -87,9 +128,15 @@ public final class DevStation {
             y = h;
         }
         if (y >= 0 && round > ROUNDS / 2 && phase < 5 && w.getTotalWorldTime() % 3 == 0 && round < ROUNDS) { // others use it meanwhile
-            TileArcaneChest c = chest();
-            ItemStack o = c.decrStackSize(r.nextInt(30), 1 + r.nextInt(5));
-            if (o != null && r.nextBoolean()) c.put(o, o.stackSize, false);
+            if (BARRELS) {
+                TileBarrelController c = (TileBarrelController) w.getTileEntity(1, y, 0);
+                ItemStack o = c.decrStackSize(1 + r.nextInt(50), 1 + r.nextInt(5));
+                if (o != null && r.nextBoolean()) c.setInventorySlotContents(0, o);
+            } else {
+                TileArcaneChest c = chest();
+                ItemStack o = c.decrStackSize(r.nextInt(30), 1 + r.nextInt(5));
+                if (o != null && r.nextBoolean()) c.put(o, o.stackSize, false);
+            }
         }
     }
 
@@ -139,7 +186,7 @@ public final class DevStation {
     }
 
     private static void shot(Minecraft mc, String name) {
-        ScreenShotHelper.saveScreenshot(mc.mcDataDir, "progress-station-" + name + ".png", mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
+        ScreenShotHelper.saveScreenshot(mc.mcDataDir, "progress-station-" + (BARRELS ? "barrels-" : "") + name + ".png", mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
     }
 
     private void open(Minecraft mc) {
@@ -158,7 +205,7 @@ public final class DevStation {
                 .equals("CraftingStationGui") && mc.thePlayer.openContainer.inventorySlots.size() > 46 + 40 && d == null, "the crafting station opens and shows what is in the chest ("
                     + mc.currentScreen + ", " + d + ")");
             shot(mc, "1-open");
-            ingots = chest().items();
+            ingots = items();
         }
         if (now == 65) Nei.fill((GuiContainer) mc.currentScreen);
         if (now == 85) {
@@ -171,7 +218,7 @@ public final class DevStation {
             ItemStack out = mc.thePlayer.openContainer.getSlot(0)
                 .getStack();
             String d = differs(mc);
-            check(grid == 9 && out != null && d == null && chest().items() == ingots - 9, "NEI fills in the recipe of an iron block from the chest (" + grid + " ingots, result " + out + ", the chest " + (chest().items() - ingots) + ", " + d + ")");
+            check(grid == 9 && out != null && d == null && items() == ingots - 9, "NEI fills in the recipe of an iron block from the chest (" + grid + " ingots, result " + out + ", the chest " + (items() - ingots) + ", " + d + ")");
             shot(mc, "2-nei");
         }
         if (now >= 90 && round < ROUNDS) {
