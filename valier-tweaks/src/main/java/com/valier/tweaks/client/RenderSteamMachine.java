@@ -187,19 +187,38 @@ public class RenderSteamMachine extends TileEntitySpecialRenderer {
                     MachineMesh.tube(2, 0, 0, 0, .44, .62, .1, .1, 8, true, true);
                 }
                 return;
-            case MIXER: // a floating ring with spokes and a stirring rod
+            case MIXER: // 2.30.0: a closed wheel on a stirring rod, which hangs from its beam; its blades reach into the brew
                 if (brass) {
-                    for (int i = 0; i < 12; i++) {
-                        double a = Math.PI / 6 * i, c = Math.cos(a), s = Math.sin(a);
-                        MachineMesh.box(c * .82 - .14, -.06, s * .82 - .14, c * .82 + .14, .08 + (i % 3 == 0 ? .1 : 0), s * .82 + .14);
-                    }
-                    MachineMesh.box(-.8, -.02, -.05, .8, .05, .05);
-                    MachineMesh.tube(1, 0, 0, 0, -1.0, .3, .07, .07, 6, true, true);
-                    MachineMesh.box(-.3, -1.0, -.04, .3, -.84, .04);
+                    wheel(-.07, .09, .7, .88, 16);
+                    MachineMesh.box(-.72, -.03, -.055, .72, .05, .055);
+                    MachineMesh.box(-.055, -.03, -.72, .055, .05, .72);
+                    MachineMesh.tube(1, 0, 0, 0, -.1, .13, .17, .17, 8, true, true);
+                    MachineMesh.tube(1, 0, 0, 0, -1.2, .48, .065, .065, 6, true, true);
+                }
+                if (metal) {
+                    MachineMesh.box(-.5, -1.2, -.04, .5, -.84, .04);
+                    MachineMesh.box(-.04, -1.2, -.5, .04, -.84, .5);
                 }
                 return;
             default:
                 if (brick) return;
+        }
+    }
+
+    /** A flat ring, closed on every side. */
+    private static void wheel(double y0, double y1, double in, double out, int n) {
+        for (int i = 0; i < n; i++) {
+            double a0 = 2 * Math.PI * i / n, a1 = 2 * Math.PI * (i + 1) / n, c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+            double u0 = a0 * out, u1 = a1 * out, mc = Math.cos((a0 + a1) / 2), ms = Math.sin((a0 + a1) / 2);
+            MachineMesh.shade(mc, 0, ms);
+            MachineMesh.q(out * c0, y0, out * s0, u0, 1, out * c1, y0, out * s1, u1, 1, out * c1, y1, out * s1, u1, 0, out * c0, y1, out * s0, u0, 0);
+            MachineMesh.shade(-mc, 0, -ms);
+            MachineMesh.q(in * c0, y0, in * s0, u0, 1, in * c1, y0, in * s1, u1, 1, in * c1, y1, in * s1, u1, 0, in * c0, y1, in * s0, u0, 0);
+            for (int e = -1; e <= 1; e += 2) {
+                double y = e < 0 ? y0 : y1;
+                MachineMesh.shade(0, e, 0);
+                MachineMesh.q(in * c0, y, in * s0, u0, .2, in * c1, y, in * s1, u1, .2, out * c1, y, out * s1, u1, .6, out * c0, y, out * s0, u0, .6);
+            }
         }
     }
 
@@ -417,7 +436,15 @@ public class RenderSteamMachine extends TileEntitySpecialRenderer {
             bars(.96, top - .04, .8, 1.06, top + .08, l - .7);
             for (int d = 1; d <= l; d += Math.max(1, l - 1)) { // posts with crystals at the corners
                 double z = d == 1 ? .4 : l - .35;
+                if (d > 1) bars(1.06, 1.5, z - .1, 1.26, 2.1, z + .1); // at the back the wall is lower
                 bars(1.0, 2.1, z - .16, 1.32, 2.24, z + .16);
+            }
+            for (int d = 1; d < l; d += 2) { // what the stirring rods hang from
+                double z = d + .5;
+                bars(1.1, top, z - .09, 1.28, 2.62, z + .09);
+                bars(1.04, top, z - .15, 1.34, top + .14, z + .15);
+                bar(-1.28, 2.62, z - .09, 1.28, 2.8, z + .09);
+                MachineMesh.tube(1, 0, 0, z, 2.56, 2.9, .17, .17, 8, true, true);
             }
         }
     }
@@ -481,6 +508,7 @@ public class RenderSteamMachine extends TileEntitySpecialRenderer {
             RenderArcaneBoiler.crystal(s * 1.28, .68, l - .24, .09, .34);
             if (k == SteamKind.MIXER) {
                 RenderArcaneBoiler.crystal(s * 1.16, 2.24, .4, .12, .5);
+                RenderArcaneBoiler.crystal(s * 1.16, 2.24, l - .35, .1, .4);
             }
             for (int d = 1; d < l - 1; d++) {
                 double wave = .5 + .5 * Math.sin(time * .11 + d * 1.7);
