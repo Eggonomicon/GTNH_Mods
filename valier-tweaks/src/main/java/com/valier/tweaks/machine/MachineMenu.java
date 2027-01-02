@@ -119,6 +119,10 @@ public abstract class MachineMenu extends Container implements ValierMenu {
                 if (a < 0 || a >= Sides.ALL) return false;
                 Sides.set(b, a, button == 2 ? 0 : (b.sides == null ? 0 : b.sides[a]) + (button == 1 ? -1 : 1));
                 return true;
+            case com.valier.tweaks.storage.StoreSides.SET: // 2.33.0: from the side tabs
+                if (a < 0 || a >= Sides.ALL || button < 0 || button >= Sides.MODES) return false;
+                Sides.set(b, a, button);
+                return true;
             case TURN:
                 return b.turn(-1);
             case BUILD:

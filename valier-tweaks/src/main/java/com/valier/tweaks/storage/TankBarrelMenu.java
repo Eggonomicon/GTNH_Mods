@@ -24,7 +24,7 @@ import com.valier.tweaks.pipe.ValierMenu;
  * {@link TankChannels}). The server sends its
  * state as one compound; buttons come back with {@link BarrelMenu}'s codes.
  */
-public class TankBarrelMenu extends Container implements ValierMenu {
+public class TankBarrelMenu extends Container implements ValierMenu, SideMenu {
 
     final TileTankBarrel tile;
     final World world;
@@ -55,6 +55,23 @@ public class TankBarrelMenu extends Container implements ValierMenu {
 
     boolean server() {
         return tile != null && !world.isRemote;
+    }
+
+    private int[] sides = new int[0];
+
+    @Override
+    public int[] sides() {
+        return sides;
+    }
+
+    @Override
+    public int[] at() {
+        return new int[] { x, y, z };
+    }
+
+    @Override
+    public int sideKinds() {
+        return kind == BlockTankBarrel.FLUID ? StoreSides.FLUIDS : 0;
     }
 
     @Override
@@ -109,6 +126,10 @@ public class TankBarrelMenu extends Container implements ValierMenu {
                 BarrelMenu.mouse(player);
                 break;
             }
+            case StoreSides.SET:
+                if (tile.sides() != null) tile.sides()
+                    .set(a, b);
+                break;
             case BarrelMenu.SKIN:
                 tile.setSkin(BarrelSkin.step(tile.skin, a < 0 ? -1 : 1));
                 break;
@@ -144,6 +165,8 @@ public class TankBarrelMenu extends Container implements ValierMenu {
         t.setInteger("Kind", tile.kind());
         t.setInteger("Tier", tile.tier);
         t.setInteger("Skin", tile.skin);
+        if (tile.sides() != null) t.setIntArray("Sides", tile.sides()
+            .shown());
         t.setLong("Amount", st.amount);
         t.setLong("Capacity", st.capacity());
         t.setBoolean("Locked", st.locked);
@@ -173,6 +196,7 @@ public class TankBarrelMenu extends Container implements ValierMenu {
 
     @Override
     public void receive(NBTTagCompound t) {
+        sides = t.getIntArray("Sides");
         kind = t.getInteger("Kind");
         tier = t.getInteger("Tier");
         skin = BarrelSkin.clamp(t.getInteger("Skin"));

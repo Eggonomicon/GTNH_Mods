@@ -24,7 +24,7 @@ import com.valier.tweaks.TweaksConfig;
  * chunks). It never ticks for that: the network is found once and again only after a tank barrel within its reach
  * appeared, went or changed channel ({@link #changed}); a barrel that took another fluid or aspect since is noticed when it is next used.
  */
-public abstract class TileTankController extends TileEntity {
+public abstract class TileTankController extends TileEntity implements StoreSides.Host {
 
     /** Bumped when a tank barrel appears or goes (loaded, unloaded, placed, broken); where is kept in a ring. */
     static long topology;
@@ -51,6 +51,14 @@ public abstract class TileTankController extends TileEntity {
     boolean capped;
     /** Times the network was found (the self-test reads it). */
     int rebuilds;
+
+    /** 2.33.0: what it pumps by itself; null for essentia. */
+    private final StoreSides sides = kind() == BlockTankBarrel.FLUID ? new StoreSides(this, StoreSides.FLUIDS) : null;
+
+    @Override
+    public StoreSides sides() {
+        return sides;
+    }
 
     @Override
     public boolean canUpdate() {
@@ -175,6 +183,7 @@ public abstract class TileTankController extends TileEntity {
     @Override
     public void validate() {
         super.validate();
+        if (sides != null) sides.loaded();
         builtFor = -1;
         OuterStore.loads++; // 2.25.0
         if (worldObj != null && !worldObj.isRemote) BarrelSync.controllerLoaded(this);
@@ -183,18 +192,21 @@ public abstract class TileTankController extends TileEntity {
     @Override
     public void invalidate() {
         super.invalidate();
+        if (sides != null) sides.gone();
         BarrelSync.controllerGone(this);
     }
 
     @Override
     public void onChunkUnload() {
         super.onChunkUnload();
+        if (sides != null) sides.gone();
         BarrelSync.controllerGone(this);
     }
 
     @Override
     public void writeToNBT(NBTTagCompound nbt) {
         super.writeToNBT(nbt);
+        if (sides != null) sides.write(nbt);
         if (fillEmpty) nbt.setBoolean("FillEmpty", true);
         nbt.setByte("Facing", (byte) facing);
         BarrelSkin.write(nbt, skin);
@@ -203,6 +215,7 @@ public abstract class TileTankController extends TileEntity {
     @Override
     public void readFromNBT(NBTTagCompound nbt) {
         super.readFromNBT(nbt);
+        if (sides != null) sides.read(nbt);
         fillEmpty = nbt.getBoolean("FillEmpty");
         facing = TileBarrel.facingOf(nbt.getByte("Facing"));
         skin = BarrelSkin.read(nbt);

@@ -24,7 +24,7 @@ import com.valier.tweaks.pipe.PipeFaceMessage;
 import com.valier.tweaks.pipe.ValierMenu;
 
 /** The menu of an Arcane Compressed Chest: its kinds are told once, then only what changed; clicks ask the server for a kind by its number. */
-public class ChestMenu extends Container implements ValierMenu {
+public class ChestMenu extends Container implements ValierMenu, SideMenu {
 
     /** a = the kind's number, b = 0 a stack, 1 half, 2 a stack into the inventory, 3 one more onto the hand. */
     public static final int TAKE = 50;
@@ -65,7 +65,7 @@ public class ChestMenu extends Container implements ValierMenu {
 
     final TileArcaneChest tile;
     private final World world;
-    private final int x, y, z;
+    public final int x, y, z;
     /** The client's: by number. */
     public final Map<Integer, Shown> shown = new HashMap<>();
     public int news, kinds;
@@ -115,6 +115,23 @@ public class ChestMenu extends Container implements ValierMenu {
         return tile != null && !world.isRemote;
     }
 
+    private int[] sides = new int[0];
+
+    @Override
+    public int[] sides() {
+        return sides;
+    }
+
+    @Override
+    public int[] at() {
+        return new int[] { x, y, z };
+    }
+
+    @Override
+    public int sideKinds() {
+        return StoreSides.ITEMS;
+    }
+
     @Override
     public boolean canInteractWith(EntityPlayer p) {
         if (p.getDistanceSq(x + .5, y + .5, z + .5) > 64) return false;
@@ -134,7 +151,11 @@ public class ChestMenu extends Container implements ValierMenu {
     public void apply(EntityPlayer p, int action, int a, int b, ItemStack stack, String text) {
         if (!server() || !canInteractWith(p) || !LootSpawners.mayChange(p, world, x, y, z)) return;
         ItemStack held = p.inventory.getItemStack();
-        if (action == TAKE) take(p, tile.byId(a), b, held);
+        if (action == StoreSides.SET) {
+            tile.sides()
+                .set(a, b);
+            told = false;
+        } else if (action == TAKE) take(p, tile.byId(a), b, held);
         else if (action == PUT && held != null) {
             held.stackSize -= tile.put(held, b == 1 ? 1 : held.stackSize, false);
             if (held.stackSize <= 0) p.inventory.setItemStack(null);
@@ -246,6 +267,8 @@ public class ChestMenu extends Container implements ValierMenu {
         NBTTagCompound t = new NBTTagCompound();
         t.setTag("L", l);
         t.setInteger("Kinds", tile.kinds());
+        t.setIntArray("Sides", tile.sides()
+            .shown());
         t.setLong("Items", tile.items());
         for (Object o : crafters)
             if (o instanceof EntityPlayerMP && ((EntityPlayerMP) o).playerNetServerHandler != null) ValierTweaks.NET.sendTo(new PipeFaceMessage(windowId, t), (EntityPlayerMP) o);
@@ -253,6 +276,7 @@ public class ChestMenu extends Container implements ValierMenu {
 
     @Override
     public void receive(NBTTagCompound t) {
+        sides = t.getIntArray("Sides");
         NBTTagList l = t.getTagList("L", 10);
         for (int i = 0; i < l.tagCount(); i++) {
             NBTTagCompound r = l.getCompoundTagAt(i);

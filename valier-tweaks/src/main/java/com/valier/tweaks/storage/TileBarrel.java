@@ -26,7 +26,7 @@ import com.valier.tweaks.pipe.TeamScope;
     @cpw.mods.fml.common.Optional.Interface(iface = "appeng.api.implementations.tiles.ITileStorageMonitorable", modid = "appliedenergistics2"),
     @cpw.mods.fml.common.Optional.Interface(iface = "tconstruct.api.IExtendedStackLimitProvider", modid = "TConstruct") })
 public class TileBarrel extends TileEntity
-    implements ISidedInventory, BigStorage, appeng.api.implementations.tiles.ITileStorageMonitorable, StationHand.Host,
+    implements ISidedInventory, BigStorage, appeng.api.implementations.tiles.ITileStorageMonitorable, StationHand.Host, StoreSides.Host,
     tconstruct.api.IExtendedStackLimitProvider {
 
     public static final int IN = 0, OUT = 1;
@@ -68,6 +68,14 @@ public class TileBarrel extends TileEntity
     public ItemStack nameFor;
     public String essenceName;
     public Object[] essenceIcon;
+
+    /** 2.33.0: what it fetches and hands over by itself. */
+    private final StoreSides sides = new StoreSides(this, StoreSides.ITEMS);
+
+    @Override
+    public StoreSides sides() {
+        return sides;
+    }
 
     public TileBarrel() {
         own.onChange = this::ownChanged;
@@ -139,6 +147,7 @@ public class TileBarrel extends TileEntity
         super.validate();
         if (worldObj != null && !worldObj.isRemote) {
             BarrelSync.loaded(this);
+            sides.loaded();
             TileBarrelController.changed(this); // a barrel appeared: controllers near it look for their barrels again
         }
     }
@@ -146,6 +155,7 @@ public class TileBarrel extends TileEntity
     @Override
     public void invalidate() {
         super.invalidate();
+        sides.gone();
         unwatch();
         TileBarrelController.changed(this);
     }
@@ -153,6 +163,7 @@ public class TileBarrel extends TileEntity
     @Override
     public void onChunkUnload() {
         super.onChunkUnload();
+        sides.gone();
         unwatch();
         TileBarrelController.changed(this);
     }
@@ -402,6 +413,7 @@ public class TileBarrel extends TileEntity
             nbt.setString("Channel", channel);
         }
         nbt.setTag("Store", own.write(new NBTTagCompound()));
+        sides.write(nbt);
     }
 
     @Override
@@ -418,6 +430,7 @@ public class TileBarrel extends TileEntity
         scope = nbt.getString("Scope");
         channel = nbt.getString("Channel");
         own.read(nbt.getCompoundTag("Store"));
+        sides.read(nbt);
         linked = null;
     }
 

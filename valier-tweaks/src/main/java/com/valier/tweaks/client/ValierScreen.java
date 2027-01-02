@@ -457,6 +457,69 @@ public abstract class ValierScreen extends GuiContainer {
         return guiTop;
     }
 
+    // ---- 2.33.0: the side tabs ---------------------------------------------------------------------------------------------
+
+    SideTabs sideTabs;
+    /** The click was for the tabs: letting go is too. */
+    private boolean tabHeld;
+
+    /** Its block's sides as tabs, or null. */
+    SideTabs makeTabs() {
+        return SideTabs.of(this);
+    }
+
+    int high() {
+        return ySize;
+    }
+
+    /** Text outside the panel or over it, which the menu test's edges don't count for. */
+    void small(String s, int x, int y, int rgb) {
+        fontRendererObj.drawString(s, x, y, arcane() ? MenuLook.ink(rgb) : rgb);
+    }
+
+    void letter(String s, int x, int y) {
+        small(s, x - fontRendererObj.getStringWidth(s) / 2, y, 0x707070);
+    }
+
+    void tip(List<String> l, int mx, int my) {
+        drawHoveringText(l, mx, my, fontRendererObj);
+    }
+
+    void clickSound() {
+        mc.getSoundHandler()
+            .playSound(net.minecraft.client.audio.PositionedSoundRecord.func_147674_a(new ResourceLocation("gui.button.press"), 1.0F));
+    }
+
+    /** Nothing under the open side's panel says what it is. */
+    @Override
+    @SuppressWarnings("rawtypes")
+    protected void drawHoveringText(List l, int mx, int my, net.minecraft.client.gui.FontRenderer f) {
+        if (sideTabs == null || !sideTabs.quiet(mx, my)) super.drawHoveringText(l, mx, my, f);
+    }
+
+    @Override
+    public void drawScreen(int mx, int my, float partial) {
+        boolean under = sideTabs != null && sideTabs.over(mx, my) && mc.thePlayer.inventory.getItemStack() == null;
+        super.drawScreen(under ? -1000 : mx, under ? -1000 : my, partial);
+        if (sideTabs != null) sideTabs.last(mx, my);
+    }
+
+    @Override
+    public void handleMouseInput() {
+        if (Mouse.getEventButton() >= 0 && pressTabs(mouseX(), mouseY(), Mouse.getEventButton(), Mouse.getEventButtonState())) return;
+        super.handleMouseInput();
+    }
+
+    /** A button down or up: whether it was for the tabs. */
+    boolean pressTabs(int mx, int my, int button, boolean down) {
+        if (!down) {
+            boolean was = tabHeld;
+            tabHeld = false;
+            return was;
+        }
+        return tabHeld = sideTabs != null && sideTabs.shown() && sideTabs.press(mx, my, button);
+    }
+
     // ---- 2.29.0: the look button -------------------------------------------------------------------------------------------
 
     private Widget lookButton;
@@ -489,6 +552,8 @@ public abstract class ValierScreen extends GuiContainer {
     public void initGui() {
         MenuLook.refresh();
         super.initGui();
+        if (sideTabs == null) sideTabs = makeTabs();
+        if (sideTabs != null) sideTabs.resized();
     }
 
     /** The button came up over the tab it was pressed on: not a click beside the panel, which would throw what the mouse holds. */
@@ -502,6 +567,7 @@ public abstract class ValierScreen extends GuiContainer {
     }
 
     void drawWidgets(int mx, int my) {
+        if (sideTabs != null) sideTabs.draw(mx, my);
         drawLook(mx, my);
         for (Widget w : widgets) if (w.shown()) w.draw(mx, my);
     }
@@ -615,6 +681,7 @@ public abstract class ValierScreen extends GuiContainer {
     }
 
     void wheelWidgets(int mx, int my, int dir) {
+        if (sideTabs != null && sideTabs.over(mx, my)) return;
         for (Widget w : widgets) if (w.shown() && w.wheel != null && w.over(mx, my)) w.wheel.accept(dir);
     }
 
@@ -631,6 +698,7 @@ public abstract class ValierScreen extends GuiContainer {
 
     /** Whether NEI's item panel should keep clear of this area (tabs outside the panel). */
     public boolean overTabs(int x, int y, int w, int h) {
+        if (sideTabs != null && sideTabs.covers(x, y, w, h)) return true; // 2.33.0
         Widget l = lookButton(); // 2.29.0
         return l != null && x < guiLeft + l.x + l.w && x + w > guiLeft + l.x && y < guiTop + l.y + l.h && y + h > guiTop + l.y;
     }

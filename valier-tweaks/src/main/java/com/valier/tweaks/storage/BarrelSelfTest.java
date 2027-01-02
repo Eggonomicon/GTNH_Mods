@@ -84,6 +84,7 @@ public final class BarrelSelfTest {
             menu();
             fixes();
             square();
+            new StoreSidesSelfTest(this).run(); // 2.33.0
             creative();
             ae2();
         } catch (Throwable t) {

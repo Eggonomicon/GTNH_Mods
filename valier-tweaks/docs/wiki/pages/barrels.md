@@ -20,6 +20,24 @@ One item, fluid or essentia in each, a great deal of it, and readable from acros
 
 {{readme Valier Barrel Controller}}
 
+## Pull in and push out
+
+The small tabs down the left of the menu are the block's six sides (from 2.33.0). Barrels, fluid barrels, compressed chests, Barrel Controllers and Fluid Controllers have them, and so do the machines.
+
+1. Click the tab of a side. It shows what stands there.
+2. Press **Pull in** to fetch from that block, or **Push out** to fill it. Press it again to stop.
+
+It works as a GregTech conveyor or pump set to import or export does, and you need no cover.
+
+- It moves all that fits, up to 4,096 items a side, twice a second.
+- **Keep** still counts: a barrel leaves that many behind.
+- A locked barrel fetches only its own item. An empty, unlocked one takes the first it finds.
+- Pipes and hoppers still work on every side.
+- A barrel and its own controller move nothing between them, and neither do two barrels of one channel.
+- Essentia barrels have no tabs.
+
+**A furnace line with no pipes:** put a barrel of ore on a GregTech furnace and set its bottom to **Push out**. Put a second barrel beside the furnace and set the side towards it to **Pull in**.
+
 ## A name from the item
 
 Click the square at the top left of a barrel's menu with an item in hand (from 2.32.4). The item goes in, and the channel name fills itself in: Iron Dust gives `Iron_Dust`. Then press **Link**.

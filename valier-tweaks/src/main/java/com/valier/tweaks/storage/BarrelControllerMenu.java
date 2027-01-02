@@ -26,7 +26,7 @@ import com.valier.tweaks.pipe.ValierMenu;
  * "fill empty barrels" switch and its look ({@link BarrelSkin}, 2.4.4). The state goes out as one compound ({@link PipeFaceMessage}) at most twice a second while
  * it is open; the switch comes back as a {@link com.valier.tweaks.pipe.PipeActionMessage}.
  */
-public class BarrelControllerMenu extends Container implements ValierMenu {
+public class BarrelControllerMenu extends Container implements ValierMenu, SideMenu {
 
     /** SKIN (2.4.4): a = 1 for the next look, -1 for the one before. */
     public static final int FILL = 40, SKIN = 41;
@@ -56,6 +56,23 @@ public class BarrelControllerMenu extends Container implements ValierMenu {
         return tile != null && !world.isRemote;
     }
 
+    private int[] sides = new int[0];
+
+    @Override
+    public int[] sides() {
+        return sides;
+    }
+
+    @Override
+    public int[] at() {
+        return new int[] { x, y, z };
+    }
+
+    @Override
+    public int sideKinds() {
+        return StoreSides.ITEMS;
+    }
+
     @Override
     public boolean canInteractWith(EntityPlayer player) {
         if (player.getDistanceSq(x + 0.5, y + 0.5, z + 0.5) > 64.0) return false;
@@ -71,6 +88,8 @@ public class BarrelControllerMenu extends Container implements ValierMenu {
     public void apply(EntityPlayer player, int action, int a, int b, ItemStack stack, String text) {
         if (!server() || !LootSpawners.mayChange(player, world, x, y, z)) return;
         if (action == SKIN) tile.setSkin(BarrelSkin.step(tile.skin, a < 0 ? -1 : 1));
+        else if (action == StoreSides.SET) tile.sides()
+            .set(a, b);
         else if (action == FILL) {
             tile.fillEmpty = !tile.fillEmpty;
             tile.markDirty();
@@ -116,6 +135,8 @@ public class BarrelControllerMenu extends Container implements ValierMenu {
         t.setBoolean("Fill", tile.fillEmpty);
         t.setBoolean("Capped", tile.capped);
         t.setInteger("Skin", tile.skin);
+        t.setIntArray("Sides", tile.sides()
+            .shown());
         // The kinds held most of (summed over barrels holding the same item).
         Map<TileBarrelController.Key, long[]> sum = new HashMap<>();
         Map<TileBarrelController.Key, ItemStack> item = new HashMap<>();
@@ -142,6 +163,7 @@ public class BarrelControllerMenu extends Container implements ValierMenu {
 
     @Override
     public void receive(NBTTagCompound t) {
+        sides = t.getIntArray("Sides");
         barrels = t.getInteger("Barrels");
         stores = t.getInteger("Stores");
         kinds = t.getInteger("Kinds");

@@ -1436,6 +1436,22 @@ By tag a machine still brings only what it can use soon, so it doesn't empty you
 - By hand: 2 nichrome rods, an HV piston, 2 thaumium plates, an Obsidian and a Dark Steel Chest, wrench and screwdriver. Assembler: one rod and one plate, 15 s at HV.
 - **The guide has a page for every single block** (hold G): recipes to begin with and their circuit numbers, a first run step by step, what its button does and why it stops. `tools/guide_singles.py` writes them from the lessons and looks every recipe up in the game's own lists. The tooltips say what each machine does.
 
+## Side tabs: pull in and push out (2.33.0: every player needs it)
+
+![A barrel that fetches from the chest on it and fills the one below](docs/screenshots-2330/tabs.png)
+
+- **Six small tabs** down the left of the menu, one a side, in every machine with a Sides page and in item barrels, fluid barrels,
+  compressed chests, Barrel Controllers and Fluid Controllers. Each shows the block there and arrows for what moves (gold items, blue
+  fluids). A click opens the side: **Pull in**, **Push out**, or neither.
+- **Machines** had this on the Sides page (2.30.0), which stays; the tabs set the same. For the storage blocks it is new
+  (`StoreSides`): items to and from any inventory on that side, fluids to and from any tank. No cover item is needed.
+- **How much:** all that fits, at most 4,096 items a side and round; a round is half a second. Keep amounts are kept, locks hold.
+- **Nothing goes in circles:** a controller and its barrels, and barrels of one channel, hand each other nothing.
+- **Cost:** a block with no side set is never looked at. Nothing moved: the next look comes later, up to every two seconds. Measured:
+  256 barrels each handing over 4,096 items a round 82 us a tick, the same with nothing to move 3.5 us.
+- A barrel picked up forgets its sides. Pipes and hoppers work on every side as before.
+- **Tested**: `selftest barrels`, GregTech's furnace included, and `-PvalierDevClient=sidetabs`, a survival player's clicks.
+
 ## A barrel's channel named by its item (2.32.4: every player needs it)
 
 ![A barrel's menu after iron blocks were dropped on its square](docs/screenshots-2324/square.png)

@@ -35,7 +35,7 @@ import net.minecraftforge.common.util.ForgeDirection;
     @cpw.mods.fml.common.Optional.Interface(iface = "appeng.api.implementations.tiles.ITileStorageMonitorable", modid = "appliedenergistics2"),
     @cpw.mods.fml.common.Optional.Interface(iface = "tconstruct.api.IExtendedStackLimitProvider", modid = "TConstruct") })
 public class TileArcaneChest extends TileEntity
-    implements ISidedInventory, ManyStorage, appeng.api.implementations.tiles.ITileStorageMonitorable, StationHand.Host,
+    implements ISidedInventory, ManyStorage, appeng.api.implementations.tiles.ITileStorageMonitorable, StationHand.Host, StoreSides.Host,
     tconstruct.api.IExtendedStackLimitProvider {
 
     public static final int KINDS = 243, EACH = 16_384, IN = KINDS;
@@ -83,6 +83,14 @@ public class TileArcaneChest extends TileEntity
     private int[] slots = new int[0];
     /** Broken by someone who took it along. */
     boolean pickedUp;
+
+    /** 2.33.0: what it fetches and hands over by itself. */
+    private final StoreSides sides = new StoreSides(this, StoreSides.ITEMS);
+
+    @Override
+    public StoreSides sides() {
+        return sides;
+    }
 
     @Override
     public boolean canUpdate() {
@@ -253,8 +261,27 @@ public class TileArcaneChest extends TileEntity
     }
 
     @Override
+    public void validate() {
+        super.validate();
+        sides.loaded();
+    }
+
+    @Override
+    public void invalidate() {
+        super.invalidate();
+        sides.gone();
+    }
+
+    @Override
+    public void onChunkUnload() {
+        super.onChunkUnload();
+        sides.gone();
+    }
+
+    @Override
     public void writeToNBT(NBTTagCompound t) {
         super.writeToNBT(t);
+        sides.write(t);
         t.setByte("Facing", (byte) facing);
         if (claim != null) t.setString("Claim", claim.toString());
         t.setTag("Chest", write());
@@ -263,6 +290,7 @@ public class TileArcaneChest extends TileEntity
     @Override
     public void readFromNBT(NBTTagCompound t) {
         super.readFromNBT(t);
+        sides.read(t);
         facing = t.getByte("Facing") < 2 ? 2 : t.getByte("Facing");
         claim = ItemBlockArcaneChest.id(t.getString("Claim"));
         read(t.getCompoundTag("Chest"));

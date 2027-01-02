@@ -16,7 +16,7 @@ import net.minecraft.tileentity.TileEntity;
  * {@link TankChannels}). Players' computers get what it holds and how much for its face, at most every 10 ticks
  * ({@link BarrelSync}); comparators read how full it is.
  */
-public abstract class TileTankBarrel extends TileEntity {
+public abstract class TileTankBarrel extends TileEntity implements StoreSides.Host {
 
     public int tier;
     /** The side its label faces (2 to 5). */
@@ -53,6 +53,14 @@ public abstract class TileTankBarrel extends TileEntity {
         own.onChange = this::markChunk;
     }
 
+    /** 2.33.0: what it pumps by itself; null for essentia. */
+    private final StoreSides sides = kind() == BlockTankBarrel.FLUID ? new StoreSides(this, StoreSides.FLUIDS) : null;
+
+    @Override
+    public StoreSides sides() {
+        return sides;
+    }
+
     @Override
     public boolean canUpdate() {
         return false;
@@ -61,6 +69,7 @@ public abstract class TileTankBarrel extends TileEntity {
     @Override
     public void validate() {
         super.validate();
+        if (sides != null) sides.loaded();
         gone = false;
         if (worldObj != null && !worldObj.isRemote) BarrelSync.tankLoaded(this); // a tick later: its neighbours are there
         TileTankController.changed(this); // 2.15.0: controllers near it find their barrels again
@@ -69,6 +78,7 @@ public abstract class TileTankBarrel extends TileEntity {
     @Override
     public void invalidate() {
         super.invalidate();
+        if (sides != null) sides.gone();
         unwatch();
         BarrelSync.tankGone(this);
         TileTankController.changed(this);
@@ -77,6 +87,7 @@ public abstract class TileTankBarrel extends TileEntity {
     @Override
     public void onChunkUnload() {
         super.onChunkUnload();
+        if (sides != null) sides.gone();
         unwatch();
         BarrelSync.tankGone(this);
         TileTankController.changed(this);
@@ -221,6 +232,7 @@ public abstract class TileTankBarrel extends TileEntity {
     @Override
     public void writeToNBT(NBTTagCompound nbt) {
         super.writeToNBT(nbt);
+        if (sides != null) sides.write(nbt);
         nbt.setByte("Tier", (byte) tier);
         nbt.setByte("Facing", (byte) facing);
         BarrelSkin.write(nbt, skin);
@@ -235,6 +247,7 @@ public abstract class TileTankBarrel extends TileEntity {
     @Override
     public void readFromNBT(NBTTagCompound nbt) {
         super.readFromNBT(nbt);
+        if (sides != null) sides.read(nbt);
         tier = BlockTankBarrel.tier(nbt.getByte("Tier"));
         facing = TileBarrel.facingOf(nbt.getByte("Facing"));
         skin = BarrelSkin.read(nbt);

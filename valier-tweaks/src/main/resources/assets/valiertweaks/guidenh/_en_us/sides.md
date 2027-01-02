@@ -27,7 +27,17 @@ The number stays until you change it.
 
 **Turn it:** right-click a side with a wrench and that side is the front. Right-click the front to turn it a quarter round. **Turn** on the Sides page does the same. A finished multiblock stays as it is built: turn its controller before you build the rest.
 
-Press **Sides** in the menu. Each side has one button for items and one for fluids. **Front** is the side with the machine's face. The little picture is what stands there now.
+**The small tabs** down the left of the menu are its six sides. Each shows what stands there, or a letter when nothing does.
+
+1. Click a tab.
+2. Press **Pull in** or **Push out**, for items or for fluids. Press it again to stop.
+3. An arrow on the tab shows what moves: gold for items, blue for fluids, to the right for in, to the left for out.
+
+It works as a GregTech conveyor or pump set to import or export does, and you need no cover. The third button is for pipes and hoppers: in and out, only in, only out, or closed.
+
+**Barrels, fluid barrels, compressed chests and controllers** have the same tabs.
+
+**All sides at once:** press **Sides** in the menu. Each side has one button for items and one for fluids. **Front** is the side with the machine's face. The little picture is what stands there now.
 
 | A side set to | Does |
 | --- | --- |
@@ -43,7 +53,7 @@ Click for the next, right-click for the one before.
 ### Chest on top, chest below
 
 1. Put a chest on the machine and one under it.
-2. **Sides**, items: **Top** to **Pull in**, **Bottom** to **Push out**.
+2. Click the **Top** tab and press **Pull in**, then the **Bottom** tab and **Push out**.
 
 It takes only what its recipes can use. Barrels and double chests work just the same, and tanks do for fluids.
 

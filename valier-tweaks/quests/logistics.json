@@ -1010,7 +1010,7 @@
     {
       "key": "logistics.barrels.settings",
       "name": "§c§lLock, Keep and Void",
-      "desc": "§eGoal:§r Learn a barrel's settings.\n\nSneak + right-click a barrel with an empty hand for its menu:\n§6Lock§r: it keeps its item even at 0, so nothing else takes its place.\n§6Void overflow§r: when full, it still takes its item and destroys it. Use it as a cobblestone sink.\n§6Ore dictionary§r: items that share an ore name with its item go in as its item.\n§6Keep§r: hoppers, pipes and the like leave this many behind.\n§6Channel§r: see Linked Barrels.",
+      "desc": "§eGoal:§r Learn a barrel's settings.\n\nSneak + right-click a barrel with an empty hand for its menu:\n§6Lock§r: it keeps its item even at 0, so nothing else takes its place.\n§6Void overflow§r: when full, it still takes its item and destroys it. Use it as a cobblestone sink.\n§6Ore dictionary§r: items that share an ore name with its item go in as its item.\n§6Keep§r: hoppers, pipes and the like leave this many behind.\n§6Channel§r: see Linked Barrels.\n\n§6The tabs on the left§r are its six sides. Click one, then §6Pull in§r to fetch from the block there or §6Push out§r to fill it, as a GregTech conveyor does. You need no cover.",
       "icon": {
         "id": "valiertweaks:barrel",
         "damage": 0

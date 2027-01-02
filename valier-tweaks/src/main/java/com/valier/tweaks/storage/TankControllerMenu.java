@@ -25,7 +25,7 @@ import com.valier.tweaks.pipe.ValierMenu;
  * barrels it reaches, how full they are in all, what they hold most of, "fill empty barrels" and its look. The state
  * goes out at most twice a second while it is open.
  */
-public class TankControllerMenu extends Container implements ValierMenu {
+public class TankControllerMenu extends Container implements ValierMenu, SideMenu {
 
     final TileTankController tile;
     final World world;
@@ -52,6 +52,23 @@ public class TankControllerMenu extends Container implements ValierMenu {
         return tile != null && !world.isRemote;
     }
 
+    private int[] sides = new int[0];
+
+    @Override
+    public int[] sides() {
+        return sides;
+    }
+
+    @Override
+    public int[] at() {
+        return new int[] { x, y, z };
+    }
+
+    @Override
+    public int sideKinds() {
+        return kind == BlockTankBarrel.FLUID ? StoreSides.FLUIDS : 0;
+    }
+
     @Override
     public boolean canInteractWith(EntityPlayer player) {
         if (player.getDistanceSq(x + 0.5, y + 0.5, z + 0.5) > 64.0) return false;
@@ -67,6 +84,8 @@ public class TankControllerMenu extends Container implements ValierMenu {
     public void apply(EntityPlayer player, int action, int a, int b, ItemStack stack, String text) {
         if (!server() || !LootSpawners.mayChange(player, world, x, y, z)) return;
         if (action == BarrelControllerMenu.SKIN) tile.setSkin(BarrelSkin.step(tile.skin, a < 0 ? -1 : 1));
+        else if (action == StoreSides.SET && tile.sides() != null) tile.sides()
+            .set(a, b);
         else if (action == BarrelControllerMenu.FILL) {
             tile.fillEmpty = !tile.fillEmpty;
             tile.markDirty();
@@ -108,11 +127,14 @@ public class TankControllerMenu extends Container implements ValierMenu {
         t.setBoolean("Fill", tile.fillEmpty);
         t.setBoolean("Capped", tile.capped);
         t.setInteger("Skin", tile.skin);
+        if (tile.sides() != null) t.setIntArray("Sides", tile.sides()
+            .shown());
         return t;
     }
 
     @Override
     public void receive(NBTTagCompound t) {
+        sides = t.getIntArray("Sides");
         kind = t.getInteger("Kind");
         barrels = t.getInteger("Barrels");
         kinds = t.getInteger("Kinds");

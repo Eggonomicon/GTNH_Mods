@@ -44,7 +44,7 @@ import com.valier.tweaks.TweaksConfig;
     @cpw.mods.fml.common.Optional.Interface(iface = "appeng.api.implementations.tiles.ITileStorageMonitorable", modid = "appliedenergistics2"),
     @cpw.mods.fml.common.Optional.Interface(iface = "tconstruct.api.IExtendedStackLimitProvider", modid = "TConstruct") })
 public class TileBarrelController extends TileEntity
-    implements ISidedInventory, ManyStorage, appeng.api.implementations.tiles.ITileStorageMonitorable, StationHand.Host,
+    implements ISidedInventory, ManyStorage, appeng.api.implementations.tiles.ITileStorageMonitorable, StationHand.Host, StoreSides.Host,
     tconstruct.api.IExtendedStackLimitProvider {
 
     /** Bumped when a barrel appears or goes (loaded, unloaded, placed, broken) or relinks; where is kept in a ring. */
@@ -93,6 +93,14 @@ public class TileBarrelController extends TileEntity
     private long peekTick = Long.MIN_VALUE;
     private int peekBuilt = -1;
     private int peekFrom;
+
+    /** 2.33.0: what it fetches and hands over by itself. */
+    private final StoreSides sides = new StoreSides(this, StoreSides.ITEMS);
+
+    @Override
+    public StoreSides sides() {
+        return sides;
+    }
 
     @Override
     public boolean canUpdate() {
@@ -614,6 +622,7 @@ public class TileBarrelController extends TileEntity
     @Override
     public void validate() {
         super.validate();
+        sides.loaded();
         builtFor = -1;
         OuterStore.loads++; // 2.25.0: a network's Loom may stand beside it
     }
@@ -621,12 +630,14 @@ public class TileBarrelController extends TileEntity
     @Override
     public void invalidate() {
         super.invalidate();
+        sides.gone();
         if (ae != null) ControllerAe.Hook.gone(this);
     }
 
     @Override
     public void onChunkUnload() {
         super.onChunkUnload();
+        sides.gone();
         if (ae != null) ControllerAe.Hook.gone(this);
     }
 
@@ -655,6 +666,7 @@ public class TileBarrelController extends TileEntity
     @Override
     public void writeToNBT(NBTTagCompound nbt) {
         super.writeToNBT(nbt);
+        sides.write(nbt);
         if (fillEmpty) nbt.setBoolean("FillEmpty", true);
         nbt.setByte("Facing", (byte) facing);
         BarrelSkin.write(nbt, skin);
@@ -663,6 +675,7 @@ public class TileBarrelController extends TileEntity
     @Override
     public void readFromNBT(NBTTagCompound nbt) {
         super.readFromNBT(nbt);
+        sides.read(nbt);
         fillEmpty = nbt.getBoolean("FillEmpty");
         facing = TileBarrel.facingOf(nbt.getByte("Facing"));
         skin = BarrelSkin.read(nbt);

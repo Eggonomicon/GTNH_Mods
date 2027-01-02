@@ -27,7 +27,7 @@ import com.valier.tweaks.pipe.ValierMenu;
  * as one compound ({@link PipeFaceMessage}); buttons come back as {@link com.valier.tweaks.pipe.PipeActionMessage}s
  * with the codes below.
  */
-public class BarrelMenu extends Container implements ValierMenu {
+public class BarrelMenu extends Container implements ValierMenu, SideMenu {
 
     /** SKIN (2.4.4): a = 1 for the next look, -1 for the one before. */
     public static final int LOCK = 30, VOID = 31, KEEP = 32, LINK = 33, UNLINK = 34, ORE = 35, SKIN = 36;
@@ -59,6 +59,23 @@ public class BarrelMenu extends Container implements ValierMenu {
 
     boolean server() {
         return tile != null && !world.isRemote;
+    }
+
+    private int[] sides = new int[0];
+
+    @Override
+    public int[] sides() {
+        return sides;
+    }
+
+    @Override
+    public int[] at() {
+        return new int[] { x, y, z };
+    }
+
+    @Override
+    public int sideKinds() {
+        return StoreSides.ITEMS;
     }
 
     @Override
@@ -116,6 +133,10 @@ public class BarrelMenu extends Container implements ValierMenu {
             }
             case DROP:
                 drop(player, st, a == 1);
+                break;
+            case StoreSides.SET:
+                tile.sides()
+                    .set(a, b);
                 break;
             case SKIN:
                 tile.setSkin(BarrelSkin.step(tile.skin, a < 0 ? -1 : 1));
@@ -192,6 +213,8 @@ public class BarrelMenu extends Container implements ValierMenu {
         t.setLong("Keep", st.keep);
         t.setInteger("Tier", tile.tier);
         t.setInteger("Skin", tile.skin);
+        t.setIntArray("Sides", tile.sides()
+            .shown());
         t.setBoolean("Locked", st.locked);
         t.setBoolean("Void", st.voidOverflow);
         t.setBoolean("Ore", st.ore);
@@ -219,6 +242,7 @@ public class BarrelMenu extends Container implements ValierMenu {
 
     @Override
     public void receive(NBTTagCompound t) {
+        sides = t.getIntArray("Sides");
         item = t.hasKey("Item", 10) ? ItemStack.loadItemStackFromNBT(t.getCompoundTag("Item")) : null;
         count = t.getLong("Amount");
         capacity = t.getLong("Capacity");

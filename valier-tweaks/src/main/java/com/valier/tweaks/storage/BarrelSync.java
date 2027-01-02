@@ -128,6 +128,7 @@ public final class BarrelSync {
         }
         TileBarrelController.refreshWatched();
         tanks();
+        StoreSides.tick(tick); // 2.33.0
         if (tick % 10 != 0 || DIRTY.isEmpty()) return;
         BarrelStore[] now = DIRTY.toArray(new BarrelStore[0]);
         DIRTY.clear();
@@ -188,5 +189,6 @@ public final class BarrelSync {
         PULLERS.clear();
         CTRL_LOADED.clear();
         CTRL_PULLERS.clear();
+        StoreSides.forget();
     }
 }

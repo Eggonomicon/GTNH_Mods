@@ -37,7 +37,7 @@ import com.valier.tweaks.TweaksConfig;
  * for by item from its lookup, and a face pulling everything (or by mod, wear or ore name) looks at {@link #MANY_LOOK}
  * kinds a transfer, going round all of them over its transfers.
  */
-final class ItemMover {
+public final class ItemMover {
 
     private ItemMover() {}
 
@@ -511,7 +511,7 @@ final class ItemMover {
     }
 
     /** The inventory at a place (a double chest as one), or null; never loads a chunk. */
-    static IInventory inventory(World w, int x, int y, int z) {
+    public static IInventory inventory(World w, int x, int y, int z) {
         if (y < 0 || y >= w.getHeight() || !w.blockExists(x, y, z)) return null;
         TileEntity te = w.getTileEntity(x, y, z);
         if (te == null || te.isInvalid() || TilePipe.isPipe(te) || !(te instanceof IInventory)) return null;
@@ -539,17 +539,17 @@ final class ItemMover {
     }
 
     /** A slot as the pipes see it: a barrel's whole store is one big stack in its output slot ({@link BigStorage}). */
-    static ItemStack peek(IInventory inv, int slot) {
+    public static ItemStack peek(IInventory inv, int slot) {
         if (inv instanceof BigStorage) return slot == BigStorage.OUT_SLOT ? ((BigStorage) inv).bigPeek() : null;
         return inv.getStackInSlot(slot);
     }
 
-    static ItemStack take(IInventory inv, int slot, int n) {
+    public static ItemStack take(IInventory inv, int slot, int n) {
         if (inv instanceof BigStorage) return slot == BigStorage.OUT_SLOT ? ((BigStorage) inv).bigExtract(n) : null;
         return inv.decrStackSize(slot, n);
     }
 
-    static int[] slots(IInventory inv, int side) {
+    public static int[] slots(IInventory inv, int side) {
         if (inv instanceof ISidedInventory) {
             int[] s = ((ISidedInventory) inv).getAccessibleSlotsFromSide(side);
             return s == null ? new int[0] : s;
@@ -569,7 +569,7 @@ final class ItemMover {
     }
 
     /** How many of s (up to max) fit, by the inventory's rules for that side, without changing anything. */
-    static int space(IInventory inv, int side, ItemStack s, int max) {
+    public static int space(IInventory inv, int side, ItemStack s, int max) {
         if (max <= 0) return 0;
         if (inv instanceof BigStorage) return Math.min(max, ((BigStorage) inv).bigRoom(s, max));
         if (inv instanceof ManyStorage) return Math.min(max, ((ManyStorage) inv).manyRoom(s, max));
@@ -586,7 +586,7 @@ final class ItemMover {
     }
 
     /** Puts s in as a hopper does (stacks first, then empty slots); returns what didn't fit. */
-    static ItemStack insert(IInventory inv, int side, ItemStack s) {
+    public static ItemStack insert(IInventory inv, int side, ItemStack s) {
         if (inv == null || s == null) return s;
         if (inv instanceof BigStorage) {
             s.stackSize -= ((BigStorage) inv).bigInsert(s, s.stackSize);
@@ -619,7 +619,7 @@ final class ItemMover {
     }
 
     /** What the destinations didn't take goes back into the slot it came from, or anywhere it fits; returns the rest. */
-    static ItemStack putBack(IInventory inv, int slot, int side, ItemStack s) {
+    public static ItemStack putBack(IInventory inv, int slot, int side, ItemStack s) {
         if (inv instanceof BigStorage || inv instanceof ManyStorage) return insert(inv, side, s);
         ItemStack in = inv.getStackInSlot(slot);
         if (in == null) {

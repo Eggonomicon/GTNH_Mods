@@ -213,16 +213,51 @@ abstract class GuiMachine extends ValierScreen {
 
     /** What stands before one of its sides; for a multiblock that is its hatches' own business. */
     private ItemStack beside(int side) {
-        net.minecraft.world.World w = mc.theWorld;
-        net.minecraft.tileentity.TileEntity te = w == null ? null : w.getTileEntity(c.x, c.y, c.z);
-        if (grows() || !(te instanceof TileMachine)) return null;
-        net.minecraftforge.common.util.ForgeDirection d = Sides.way(((TileMachine) te).facing(), side);
-        int x = c.x + d.offsetX, y = c.y + d.offsetY, z = c.z + d.offsetZ;
-        try {
-            return w.isAirBlock(x, y, z) ? null : w.getBlock(x, y, z).getPickBlock(new net.minecraft.util.MovingObjectPosition(x, y, z, d.getOpposite().ordinal(), net.minecraft.util.Vec3.createVectorHelper(x + .5, y + .5, z + .5)), w, x, y, z, mc.thePlayer);
-        } catch (RuntimeException none) {
-            return null;
-        }
+        net.minecraft.tileentity.TileEntity te = mc.theWorld == null ? null : mc.theWorld.getTileEntity(c.x, c.y, c.z);
+        return grows() || !(te instanceof TileMachine) ? null : SideTabs.beside(mc.theWorld, c.x, c.y, c.z, Sides.way(((TileMachine) te).facing(), side));
+    }
+
+    /** 2.33.0: its sides as tabs, on every page. */
+    @Override
+    SideTabs makeTabs() {
+        return !hasSides() ? null : new SideTabs(this, new SideTabs.Of() {
+
+            @Override
+            public boolean shown() {
+                return formed();
+            }
+
+            @Override
+            public int mode(int i) {
+                return side(i);
+            }
+
+            @Override
+            public int kinds() {
+                return 3;
+            }
+
+            @Override
+            public boolean machine() {
+                return true;
+            }
+
+            @Override
+            public boolean hall() {
+                return grows();
+            }
+
+            @Override
+            public int facing() {
+                net.minecraft.tileentity.TileEntity te = mc.theWorld.getTileEntity(c.x, c.y, c.z);
+                return te instanceof TileMachine ? ((TileMachine) te).facing() : 3;
+            }
+
+            @Override
+            public int[] at() {
+                return new int[] { c.x, c.y, c.z };
+            }
+        });
     }
 
     /** It comes in one size. */
